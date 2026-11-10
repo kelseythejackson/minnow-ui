@@ -1,0 +1,227 @@
+# CLAUDE.md — Minnow
+
+Governing guide for all contributors and AI assistants. Read fully before every task.
+If a rule here conflicts with a request, stop and flag the conflict.
+
+## 1. Overview
+
+Minnow is a library of platform-agnostic web components built with Lit, accessible by
+default, following the WAI-ARIA APG patterns (https://www.w3.org/WAI/ARIA/apg/patterns/).
+
+**Goals**
+- Consistent rendering and behavior across evergreen browsers.
+- Fill feature gaps in native elements without losing native semantics.
+- Work in plain HTML and in any framework; no framework dependency.
+- Every component follows the build specification in section 7.
+
+**Non-goals**
+- Framework-specific wrappers (may come later as separate packages).
+- Legacy browser support or polyfills.
+- Layout primitives, page templates, or product-specific components.
+- Re-implementing a native element that already behaves consistently and needs no extra features.
+
+## 2. Tech stack and conventions
+
+- Lit 3.3, TypeScript strict mode, shadow DOM (open mode) for every component.
+- Decorators: `experimentalDecorators: true`, `useDefineForClassFields: false`.
+- Browsers: last 2 versions of Chrome, Edge, Firefox, Safari (macOS and iOS).
+- Tests: Web Test Runner + Playwright (Chromium, Firefox, WebKit), `@open-wc/testing`, axe-core.
+- API docs generated from JSDoc into a Custom Elements Manifest.
+
+**Naming**
+- Element: `minnow-<component-name>` (lowercase, hyphenated). Class: `MinnowComponentName`.
+- Sub-elements: `minnow-<parent>-<child>` (e.g. `minnow-tab`, `minnow-tab-panel`).
+- Events: `minnow-<verb>` (see section 6). CSS custom properties: `--minnow-<component>-<property>`.
+
+**Structure**
+```
+src/
+  components/<name>/
+    <name>.ts            # class, registration, JSDoc for manifest
+    <name>.styles.ts     # css`` only
+    <name>.test.ts       # unit, keyboard, axe tests
+    <name>.spec.md       # stage 1–2 output: APG research + API contract
+    <name>.docs.md       # usage, examples, a11y notes
+  internal/              # shared controllers and mixins (not exported)
+  tokens/tokens.css      # global design tokens
+docs/                    # long-form guides linked from this file
+```
+
+**Commands** (npm)
+- `npm run build`: compile `src/` to `dist/` (ESM + declarations) via `tsconfig.build.json`; tests excluded.
+- `npm run typecheck`: type-check all sources, including tests, without emitting.
+- `npm run lint`: ESLint (TypeScript + Lit rules), then Prettier check.
+- `npm run format`: rewrite files with Prettier.
+- `npm test`: run `src/**/*.test.ts` in Chromium, Firefox, and WebKit.
+- `npm run test:watch`: re-run tests on change, Chromium only.
+
+## 3. Accessibility requirements
+
+1. **APG first.** Each component names the APG pattern it implements and links it in
+   `<name>.spec.md`. Deviations must be listed there with a reason.
+2. **Native before ARIA.** Use a native element when one provides the semantics.
+   Add ARIA only for states or roles HTML cannot express.
+3. **Semantics placement rule.**
+   - Native element exists: render it in the shadow root; forward the accessible name to it.
+   - No native element: set the role and states on the host with `ElementInternals`
+     (`internals.role`, `internals.ariaChecked`, ...). Never sprout `role`/`aria-*` attributes on the host.
+   - Elements linked by IDREF (`aria-controls`, `aria-labelledby`, `aria-activedescendant`,
+     `aria-describedby`, `<label for>`) must be in the same tree. See `docs/shadow-dom-a11y.md`.
+4. **Keyboard.** Implement every key in the APG pattern's keyboard table; no extras without
+   a documented reason. Composite widgets use roving tabindex unless the pattern requires
+   `aria-activedescendant`.
+5. **Focus.** Visible `:focus-visible` indicator with 3:1 contrast; never remove outlines
+   without replacement. Focus is never lost: when focused content is removed or closed,
+   move focus to the documented target. Overlays restore focus to their invoker.
+6. **WCAG 2.2 AA** is the floor: contrast, 24×24 CSS px minimum target size, reflow,
+   `prefers-reduced-motion`, `forced-colors`, and RTL all supported.
+7. **Screen reader testing.** Automated checks are necessary but not sufficient. Before merge,
+   test manually with NVDA + Firefox, VoiceOver + Safari (macOS), and one mobile pairing
+   (VoiceOver iOS or TalkBack). Record name, role, state, and state-change announcements in
+   `<name>.spec.md`.
+
+## 4. Styling and theming
+
+- Three token tiers, all CSS custom properties: global (`--minnow-color-blue-600`),
+  semantic (`--minnow-color-action-bg`), component (`--minnow-button-bg`).
+  Components read component tokens with a semantic-token fallback, never raw values.
+- Every structural shadow element gets a `part`. The root is always `part="base"`.
+  Parts are public API; renaming one is a breaking change.
+- Theming order of preference: tokens, then `::part`, never selectors that pierce internals.
+- State styling uses host attributes (`:host([disabled])`) or `internals.states` (`:state(...)`).
+- Use logical properties only (`inline-size`, `padding-inline`). No physical left/right.
+- `:host` sets `display` and honors `[hidden]`. Inherit font from the page.
+- Details: `docs/theming.md`.
+
+## 5. Known shadow DOM and cross-browser difficulties
+
+| Pattern | Difficulty | Mitigation |
+|---|---|---|
+| All | IDREFs cannot cross shadow boundaries | Placement rule (section 3.3); set ARIA element-reflection properties (`ariaDescribedByElements`, ...) from a shared controller; fall back to string props (`label`) |
+| Button | Shadow `<button>` cannot submit the host's form; no implicit (Enter) submission | Form-associated host calls `form.requestSubmit()`; text-entry components handle Enter themselves |
+| Checkbox, Switch | Label association and form participation | Role on host via `ElementInternals`; form-associated so `<label for>` works; verify naming in each screen reader |
+| Tabs, Accordion | `aria-controls` / `aria-labelledby` between tab and panel | Tab and panel are light-DOM siblings with host roles; parent assigns IDs |
+| Dialog | Focus trap, inertness, naming from slotted heading | Wrap native `<dialog>` + `showModal()`; name via `label` prop or element reflection; test initial focus with slotted content |
+| Tooltip | `aria-describedby` from trigger to tooltip; top-layer positioning | Tooltip owns the relationship via the shared controller; Popover API; Esc dismiss and hoverable content (WCAG 1.4.13) |
+| Menu Button | Roving focus across slotted items; `activeElement` retargeting | Items are light-DOM hosts; controller resolves deep active element |
+| Combobox | `aria-activedescendant` from input to options; uneven screen reader support | Input and listbox render in the same shadow root; options mirrored from light-DOM data elements; extra screen reader matrix |
+
+New difficulties found during a build are added to this table in the same PR.
+
+## 6. API design standards
+
+- **Properties vs. attributes.** Primitives (string, number, boolean) get an attribute and
+  reflect only when used for styling or when native HTML reflects them. Objects and arrays
+  are property-only. Boolean attributes default to `false`. Attribute names are kebab-case.
+- **Mirror native names** when a native equivalent exists (`disabled`, `name`, `value`,
+  `type`, `checked`, `open`).
+- **Events.** Let native composed events (`click`, `focus`, `keydown`) pass through; do not
+  re-emit them. Custom events are `minnow-<verb>` (`minnow-toggle`, `minnow-open`), typed
+  `CustomEvent`, `bubbles: true, composed: true`, state in `detail`. Cancelable "before"
+  events are `minnow-before-<verb>`. Events fire on user action only, not on programmatic
+  property changes.
+- **Slots.** Default slot for primary content; named slots `start` / `end` for adornments.
+  Do not use props for content that could be markup.
+- **Forms.** Any control with a value or submit behavior sets `static formAssociated = true`
+  and uses `ElementInternals` for value, validity, `formDisabledCallback`,
+  `formResetCallback`, and `formStateRestoreCallback`.
+- **Docs.** Every public property, attribute, event, slot, part, and custom property has
+  JSDoc (`@attr`, `@fires`, `@slot`, `@csspart`, `@cssprop`). Undocumented API is private.
+
+## 7. Component build specification
+
+Run the stages in order. Do not start a stage until the previous one meets its done criteria.
+Replace `<name>` with the component and `<pattern>` with the APG pattern URL.
+
+**Stage 1 — Research the pattern**
+- Input: `<pattern>`, product requirements.
+- Actions: read the APG pattern and its examples; list roles, states, properties, the
+  keyboard table, and focus rules; check section 5 for known difficulties; note what the
+  native element already does and where browsers diverge.
+- Done: `<name>.spec.md` has the pattern link, role/state table, keyboard table, focus
+  rules, and flagged risks.
+
+**Stage 2 — Define the API**
+- Input: stage 1 spec.
+- Actions: specify properties, attributes, events, slots, parts, tokens, and form behavior
+  per section 6; decide semantics placement per section 3.3.
+- Done: API table added to `<name>.spec.md` and approved by a human reviewer before coding.
+
+**Stage 3 — Scaffold**
+- Input: approved API.
+- Actions: create the folder per section 2; class with typed properties, empty render,
+  registration, JSDoc stubs, one smoke test.
+- Done: element registers, renders, type-checks, smoke test passes.
+
+**Stage 4 — Semantics and ARIA**
+- Input: scaffold, role/state table.
+- Actions: render the native element or set host role via internals; wire every state to
+  its property; forward the accessible name.
+- Done: accessibility tree shows the correct name, role, and state in Chromium, Firefox,
+  and WebKit; axe reports no violations.
+
+**Stage 5 — Keyboard and focus**
+- Input: keyboard table, focus rules.
+- Actions: implement each key; implement focus movement and restoration; use shared
+  controllers from `src/internal/` rather than new one-off logic.
+- Done: one test per row of the keyboard table, all passing with real key events.
+
+**Stage 6 — Styling and tokens**
+- Input: design spec, section 4.
+- Actions: add parts and component tokens; style all states (hover, focus-visible, active,
+  disabled, plus pattern states); verify forced-colors, reduced motion, RTL, 200% zoom.
+- Done: no raw values in styles; contrast and target size verified; all states visible in docs.
+
+**Stage 7 — Tests**
+- Input: implemented component.
+- Actions: unit tests for every property and event; axe test for every state and variant;
+  keyboard tests; form tests if form-associated.
+- Done: tests pass in all three engines; every row of the role/state and keyboard tables
+  maps to at least one test.
+
+**Stage 8 — Documentation**
+- Input: final API.
+- Actions: complete JSDoc; write `<name>.docs.md` with usage, examples for each variant and
+  state, accessibility notes, and do/don't guidance; regenerate the manifest.
+- Done: docs build; every public API item appears; examples are copy-paste runnable.
+
+**Stage 9 — Cross-browser and screen reader verification**
+- Input: docs examples.
+- Actions: manual pass in each supported browser; run the screen reader matrix in section 3.7.
+- Done: results table recorded in `<name>.spec.md`; defects fixed or logged with a workaround.
+
+**Stage 10 — Review**
+- Input: complete PR.
+- Actions: run the PR checklist (section 8); update section 5 if anything new was learned.
+- Done: checklist complete, reviewer approved.
+
+## 8. Definition of done and PR checklist
+
+A component is done when all 10 stages meet their criteria and this checklist passes:
+
+- [ ] Spec links the APG pattern; deviations are listed with reasons
+- [ ] Semantics follow the placement rule; no unnecessary ARIA
+- [ ] Every APG key is implemented and tested
+- [ ] Focus is visible, never lost, and restored where required
+- [ ] axe passes for every state and variant in Chromium, Firefox, WebKit
+- [ ] Screen reader results recorded for the full matrix
+- [ ] Only tokens in styles; parts documented; forced-colors, RTL, reduced motion checked
+- [ ] Works in plain HTML with no framework; form behavior tested if applicable
+- [ ] JSDoc complete; manifest regenerated; docs page has examples for all states
+- [ ] No breaking change to public API, parts, or tokens without a changelog entry
+- [ ] Section 5 updated with any new difficulty
+
+## 9. Backlog (in build order)
+
+| # | Component | Why here |
+|---|---|---|
+| 1 | Button | Most used; other components compose it; establishes form association, tokens, tests |
+| 2 | Checkbox | First host-role and value-bearing form control; establishes the form mixin |
+| 3 | Switch | Reuses the checkbox machinery with a different role |
+| 4 | Disclosure | Simplest show/hide; establishes the `open` API and events |
+| 5 | Accordion | Composes Disclosure; first parent/child coordination |
+| 6 | Tabs | First composite widget; establishes the roving tabindex controller |
+| 7 | Dialog | First overlay; establishes focus restoration and top-layer use |
+| 8 | Tooltip | First anchored popover; establishes the cross-root description controller |
+| 9 | Menu Button | Combines Button, popover, and roving focus |
+| 10 | Combobox | Hardest pattern; depends on everything above |
