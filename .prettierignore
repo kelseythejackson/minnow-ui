@@ -1,0 +1,7 @@
+dist/
+node_modules/
+package-lock.json
+
+# Hand-maintained governance docs; not reformatted by tooling.
+CLAUDE.md
+docs/decisions.md
