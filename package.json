@@ -10,10 +10,25 @@
     ".": {
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
-    }
+    },
+    "./button": {
+      "types": "./dist/components/button/button.d.ts",
+      "default": "./dist/components/button/button.js"
+    },
+    "./tokens.css": "./src/tokens/tokens.css",
+    "./custom-elements.json": "./custom-elements.json",
+    "./package.json": "./package.json"
   },
+  "customElements": "custom-elements.json",
+  "sideEffects": [
+    "./dist/index.js",
+    "./dist/components/*/*.js",
+    "*.css"
+  ],
   "files": [
-    "dist"
+    "dist",
+    "src/tokens/tokens.css",
+    "custom-elements.json"
   ],
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
@@ -25,7 +40,9 @@
     "docs:manifest": "cem analyze --config custom-elements-manifest.config.js",
     "docs:sync": "node site/scripts/sync-content.mjs",
     "docs:dev": "npm run docs:manifest && npm run docs:sync && cd site && astro dev",
-    "docs:build": "npm run docs:manifest && npm run docs:sync && cd site && astro build"
+    "docs:build": "npm run docs:manifest && npm run docs:sync && cd site && astro build",
+    "prepack": "npm run build",
+    "changeset": "changeset"
   },
   "dependencies": {
     "lit": "^3.3.3"
@@ -33,6 +50,7 @@
   "devDependencies": {
     "@astrojs/markdown-remark": "^7.3.8",
     "@astrojs/starlight": "^0.42.10",
+    "@changesets/cli": "^3.0.3",
     "@custom-elements-manifest/analyzer": "^0.11.0",
     "@eslint/js": "^10.0.1",
     "@open-wc/testing": "^5.0.0",
@@ -48,5 +66,16 @@
     "prettier": "^3.9.10",
     "typescript": "~6.0",
     "typescript-eslint": "^8.72.2"
+  },
+  "keywords": [
+    "web-components",
+    "custom-elements",
+    "lit",
+    "accessibility",
+    "a11y",
+    "wai-aria"
+  ],
+  "publishConfig": {
+    "access": "public"
   }
 }
