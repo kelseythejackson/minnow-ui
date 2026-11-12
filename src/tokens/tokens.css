@@ -79,6 +79,13 @@
   --minnow-scale-radius-8: 0.5rem;
   --minnow-scale-radius-full: 9999px;
 
+  /* Border width scale (px) */
+  --minnow-scale-border-width-1: 1px;
+  --minnow-scale-border-width-2: 2px;
+
+  /* Size scale (step name = size in px at a 16px root) */
+  --minnow-scale-size-24: 1.5rem;
+
   /* Focus ring primitives */
   --minnow-scale-outline-width-2: 2px;
   --minnow-scale-outline-width-3: 3px;
@@ -121,6 +128,12 @@
   --minnow-radius-md: var(--minnow-scale-radius-4);
   --minnow-radius-lg: var(--minnow-scale-radius-8);
   --minnow-radius-full: var(--minnow-scale-radius-full);
+
+  /* Borders */
+  --minnow-border-width: var(--minnow-scale-border-width-1);
+
+  /* Minimum pointer target size (WCAG 2.2 SC 2.5.8, CLAUDE.md 3.6: 24×24 CSS px) */
+  --minnow-target-size-min: var(--minnow-scale-size-24);
 
   /* Focus ring (CLAUDE.md 3.5: visible, at least 3:1 against adjacent colors) */
   --minnow-focus-ring-width: var(--minnow-scale-outline-width-2);
