@@ -1,0 +1,129 @@
+/*
+ * Minnow design tokens: global and semantic tiers.
+ *
+ * PLACEHOLDER VALUES
+ * No token source has been chosen yet (docs/decisions.md, decision 6). Token names are
+ * stable API; values will be replaced when a real source (e.g. Figma Variables or DTCG
+ * JSON) is adopted.
+ *
+ * Tiers (CLAUDE.md section 4, docs/theming.md):
+ *   Global    raw palette and scales; no meaning. Components never read these.
+ *   Semantic  UI roles; always reference a global token.
+ *   Component not defined here; read in <name>.styles.ts with a semantic fallback.
+ *
+ * Contrast (WCAG 2.x relative luminance), computed for the semantic pairs below:
+ *   Pair                                   Colors              Ratio    Required
+ *   text on surface                        #1b1b1f / #ffffff   17.17:1  4.5:1 (1.4.3)
+ *   text on surface-raised                 #1b1b1f / #f7f7f8   16.04:1  4.5:1 (1.4.3)
+ *   text-subtle on surface                 #55555e / #ffffff    7.38:1  4.5:1 (1.4.3)
+ *   text-subtle on surface-raised          #55555e / #f7f7f8    6.89:1  4.5:1 (1.4.3)
+ *   action-fg on action-bg                 #ffffff / #2453d6    6.40:1  4.5:1 (1.4.3)
+ *   action-fg on action-bg-hover           #ffffff / #1c43b3    8.39:1  4.5:1 (1.4.3)
+ *   action-fg on action-bg-pressed         #ffffff / #183891   10.43:1  4.5:1 (1.4.3)
+ *   disabled-fg on disabled-bg             #6b6b75 / #f7f7f8    4.92:1  none (exempt), still passes 4.5:1
+ *   focus-ring-color on surface            #2453d6 / #ffffff    6.40:1  3:1 (1.4.11, CLAUDE.md 3.5)
+ *   focus-ring-color on surface-raised     #2453d6 / #f7f7f8    5.97:1  3:1 (1.4.11, CLAUDE.md 3.5)
+ *   border on surface                      #6b6b75 / #ffffff    5.27:1  3:1 (1.4.11)
+ *   action-bg on surface                   #2453d6 / #ffffff    6.40:1  3:1 (1.4.11)
+ * The focus ring is drawn with a positive offset, so it sits on the surface color, not on
+ * the action background. Re-run these checks whenever a value changes.
+ */
+
+:root {
+  /* ------------------------------------------------------------------ */
+  /* Global tier                                                         */
+  /* ------------------------------------------------------------------ */
+
+  /* Neutral scale */
+  --minnow-color-gray-0: #ffffff;
+  --minnow-color-gray-50: #f7f7f8;
+  --minnow-color-gray-100: #ececee;
+  --minnow-color-gray-200: #d9d9de;
+  --minnow-color-gray-300: #bcbcc4;
+  --minnow-color-gray-400: #93939d;
+  --minnow-color-gray-500: #6b6b75;
+  --minnow-color-gray-600: #55555e;
+  --minnow-color-gray-700: #41414a;
+  --minnow-color-gray-800: #2d2d33;
+  --minnow-color-gray-900: #1b1b1f;
+  --minnow-color-gray-950: #111114;
+
+  /* Accent scale */
+  --minnow-color-blue-50: #eff4ff;
+  --minnow-color-blue-100: #dce6fd;
+  --minnow-color-blue-200: #bfd2fc;
+  --minnow-color-blue-300: #93b3f9;
+  --minnow-color-blue-400: #608cf3;
+  --minnow-color-blue-500: #3a6aea;
+  --minnow-color-blue-600: #2453d6;
+  --minnow-color-blue-700: #1c43b3;
+  --minnow-color-blue-800: #183891;
+  --minnow-color-blue-900: #172f73;
+  --minnow-color-blue-950: #111d45;
+
+  /* Spacing scale (step name = size in px at a 16px root) */
+  --minnow-scale-space-0: 0;
+  --minnow-scale-space-2: 0.125rem;
+  --minnow-scale-space-4: 0.25rem;
+  --minnow-scale-space-8: 0.5rem;
+  --minnow-scale-space-12: 0.75rem;
+  --minnow-scale-space-16: 1rem;
+  --minnow-scale-space-24: 1.5rem;
+  --minnow-scale-space-32: 2rem;
+  --minnow-scale-space-48: 3rem;
+
+  /* Radius scale (step name = size in px at a 16px root) */
+  --minnow-scale-radius-0: 0;
+  --minnow-scale-radius-2: 0.125rem;
+  --minnow-scale-radius-4: 0.25rem;
+  --minnow-scale-radius-8: 0.5rem;
+  --minnow-scale-radius-full: 9999px;
+
+  /* Focus ring primitives */
+  --minnow-scale-outline-width-2: 2px;
+  --minnow-scale-outline-width-3: 3px;
+  --minnow-scale-outline-offset-2: 2px;
+  --minnow-scale-outline-color-accent: var(--minnow-color-blue-600);
+
+  /* ------------------------------------------------------------------ */
+  /* Semantic tier                                                       */
+  /* ------------------------------------------------------------------ */
+
+  /* Surfaces and text */
+  --minnow-color-surface: var(--minnow-color-gray-0);
+  --minnow-color-surface-raised: var(--minnow-color-gray-50);
+  --minnow-color-text: var(--minnow-color-gray-900);
+  --minnow-color-text-subtle: var(--minnow-color-gray-600);
+  --minnow-color-border: var(--minnow-color-gray-500);
+
+  /* Primary action */
+  --minnow-color-action-bg: var(--minnow-color-blue-600);
+  --minnow-color-action-bg-hover: var(--minnow-color-blue-700);
+  --minnow-color-action-bg-pressed: var(--minnow-color-blue-800);
+  --minnow-color-action-fg: var(--minnow-color-gray-0);
+
+  /* Disabled (exempt from 1.4.3, kept above 4.5:1 anyway) */
+  --minnow-color-disabled-bg: var(--minnow-color-gray-50);
+  --minnow-color-disabled-fg: var(--minnow-color-gray-500);
+
+  /* Spacing */
+  --minnow-space-0: var(--minnow-scale-space-0);
+  --minnow-space-1: var(--minnow-scale-space-4);
+  --minnow-space-2: var(--minnow-scale-space-8);
+  --minnow-space-3: var(--minnow-scale-space-12);
+  --minnow-space-4: var(--minnow-scale-space-16);
+  --minnow-space-6: var(--minnow-scale-space-24);
+  --minnow-space-8: var(--minnow-scale-space-32);
+
+  /* Radius */
+  --minnow-radius-none: var(--minnow-scale-radius-0);
+  --minnow-radius-sm: var(--minnow-scale-radius-2);
+  --minnow-radius-md: var(--minnow-scale-radius-4);
+  --minnow-radius-lg: var(--minnow-scale-radius-8);
+  --minnow-radius-full: var(--minnow-scale-radius-full);
+
+  /* Focus ring (CLAUDE.md 3.5: visible, at least 3:1 against adjacent colors) */
+  --minnow-focus-ring-width: var(--minnow-scale-outline-width-2);
+  --minnow-focus-ring-offset: var(--minnow-scale-outline-offset-2);
+  --minnow-focus-ring-color: var(--minnow-scale-outline-color-accent);
+}

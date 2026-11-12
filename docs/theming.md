@@ -11,30 +11,37 @@ when this guide was written (2026-11-11).
 
 All tokens are CSS custom properties prefixed `--minnow-`.
 
-| Tier      | Purpose                                                                               | Defined in                                   | Example                                                                        |
-| --------- | ------------------------------------------------------------------------------------- | -------------------------------------------- | ------------------------------------------------------------------------------ |
-| Global    | The raw palette and scales. No meaning attached.                                      | `src/tokens/tokens.css`                      | `--minnow-color-blue-600`, `--minnow-space-2`, `--minnow-radius-md`            |
-| Semantic  | A role in the UI, pointing at a global token.                                         | `src/tokens/tokens.css`                      | `--minnow-color-action-bg`, `--minnow-color-text`, `--minnow-focus-ring-color` |
-| Component | One property of one component. Not given a value by Minnow; it is a hook for themers. | Read in `<name>.styles.ts`, set by consumers | `--minnow-button-bg`, `--minnow-switch-track-bg`                               |
+| Tier      | Purpose                                                                               | Defined in                                   | Example                                                                                           |
+| --------- | ------------------------------------------------------------------------------------- | -------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| Global    | The raw palette and scales. No meaning attached.                                      | `src/tokens/tokens.css`                      | `--minnow-color-blue-600`, `--minnow-scale-space-8`, `--minnow-scale-radius-4`                    |
+| Semantic  | A role in the UI, pointing at a global token.                                         | `src/tokens/tokens.css`                      | `--minnow-color-action-bg`, `--minnow-space-2`, `--minnow-radius-md`, `--minnow-focus-ring-color` |
+| Component | One property of one component. Not given a value by Minnow; it is a hook for themers. | Read in `<name>.styles.ts`, set by consumers | `--minnow-button-bg`, `--minnow-switch-track-bg`                                                  |
+
+Global names describe the raw value: colors are `--minnow-color-<hue>-<step>`, and the other
+scales use a `--minnow-scale-` prefix with the step named for its size in px at a 16px root
+(`--minnow-scale-space-8` is `0.5rem`). Semantic names describe the role and are the only
+names components read as fallbacks.
 
 ```css
-/* src/tokens/tokens.css */
+/* src/tokens/tokens.css (excerpt) */
 :root {
   /* Global */
-  --minnow-color-blue-600: #1d4ed8;
-  --minnow-color-blue-700: #1e40af;
-  --minnow-color-gray-900: #111827;
-  --minnow-color-white: #ffffff;
-  --minnow-space-2: 0.5rem;
-  --minnow-radius-md: 0.375rem;
+  --minnow-color-gray-0: #ffffff;
+  --minnow-color-gray-900: #1b1b1f;
+  --minnow-color-blue-600: #2453d6;
+  --minnow-color-blue-700: #1c43b3;
+  --minnow-scale-space-8: 0.5rem;
+  --minnow-scale-radius-4: 0.25rem;
+  --minnow-scale-outline-width-2: 2px;
 
   /* Semantic */
   --minnow-color-action-bg: var(--minnow-color-blue-600);
   --minnow-color-action-bg-hover: var(--minnow-color-blue-700);
-  --minnow-color-action-text: var(--minnow-color-white);
+  --minnow-color-action-fg: var(--minnow-color-gray-0);
   --minnow-color-text: var(--minnow-color-gray-900);
-  --minnow-focus-ring-color: var(--minnow-color-blue-600);
-  --minnow-focus-ring-width: 2px;
+  --minnow-space-2: var(--minnow-scale-space-8);
+  --minnow-radius-md: var(--minnow-scale-radius-4);
+  --minnow-focus-ring-width: var(--minnow-scale-outline-width-2);
 }
 ```
 
@@ -53,7 +60,7 @@ export const styles = css`
   [part='base'] {
     font: inherit;
     background: var(--minnow-button-bg, var(--minnow-color-action-bg));
-    color: var(--minnow-button-text, var(--minnow-color-action-text));
+    color: var(--minnow-button-fg, var(--minnow-color-action-fg));
     padding-block: var(--minnow-button-padding-block, var(--minnow-space-2));
     border-radius: var(--minnow-button-radius, var(--minnow-radius-md));
   }
