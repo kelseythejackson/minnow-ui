@@ -85,6 +85,8 @@ docs/                    # long-form guides linked from this file
 - Three token tiers, all CSS custom properties: global (`--minnow-color-blue-600`),
   semantic (`--minnow-color-action-bg`), component (`--minnow-button-bg`).
   Components read component tokens with a semantic-token fallback, never raw values.
+  CSS system colors (`CanvasText`, `ButtonText`, ...) are the user's palette, not raw values:
+  inside `@media (forced-colors: active)`, component tokens may be set to them.
 - Every structural shadow element gets a `part`. The root is always `part="base"`.
   Parts are public API; renaming one is a breaking change.
 - Theming order of preference: tokens, then `::part`, never selectors that pierce internals.
@@ -99,8 +101,9 @@ docs/                    # long-form guides linked from this file
 |---|---|---|
 | All | IDREFs cannot cross shadow boundaries | Placement rule (section 3.3); set ARIA element-reflection properties (`ariaDescribedByElements`, ...) from a shared controller; fall back to string props (`label`) |
 | Button | Shadow `<button>` cannot submit the host's form; no implicit (Enter) submission | Form-associated host calls `form.requestSubmit()`; text-entry components handle Enter themselves |
-| Checkbox, Switch | Label association and form participation | Role on host via `ElementInternals`; form-associated so `<label for>` works; verify naming in each screen reader |
-| Tabs, Accordion | `aria-controls` / `aria-labelledby` between tab and panel | Tab and panel are light-DOM siblings with host roles; parent assigns IDs |
+| Checkbox | Label association and form participation | Native `<input type="checkbox">` in the shadow root (section 3.3), wrapped in a shadow `<label>` around the default slot; host is form-associated (a labelable element) and forwards `aria-label`; an external `<label for>` focuses/activates but does not name the inner input until Reference Target ships; verify naming in each screen reader |
+| Switch | No cross-browser native switch; label association and form participation | Role on host via `ElementInternals`; reuses the checkbox form machinery; form-associated so `<label for>` works; verify naming in each screen reader |
+| Tabs, Accordion | `aria-controls` / `aria-labelledby` between tab and panel | Tab and panel are light-DOM siblings with host roles; parent links them with `internals.ariaControlsElements` / `ariaLabelledByElements` (no IDs). Accordion header `<button>` is in the shadow root and references the light-DOM panel by element reflection; panel `region` labelling is optional per APG |
 | Dialog | Focus trap, inertness, naming from slotted heading | Wrap native `<dialog>` + `showModal()`; name via `label` prop or element reflection; test initial focus with slotted content |
 | Tooltip | `aria-describedby` from trigger to tooltip; top-layer positioning | Tooltip owns the relationship via the shared controller; Popover API; Esc dismiss and hoverable content (WCAG 1.4.13) |
 | Menu Button | Roving focus across slotted items; `activeElement` retargeting | Items are light-DOM hosts; controller resolves deep active element |
@@ -216,8 +219,8 @@ A component is done when all 10 stages meet their criteria and this checklist pa
 | # | Component | Why here |
 |---|---|---|
 | 1 | Button | Most used; other components compose it; establishes form association, tokens, tests |
-| 2 | Checkbox | First host-role and value-bearing form control; establishes the form mixin |
-| 3 | Switch | Reuses the checkbox machinery with a different role |
+| 2 | Checkbox | First value-bearing form control; establishes the form mixin |
+| 3 | Switch | Reuses the checkbox form machinery; first host-role control |
 | 4 | Disclosure | Simplest show/hide; establishes the `open` API and events |
 | 5 | Accordion | Composes Disclosure; first parent/child coordination |
 | 6 | Tabs | First composite widget; establishes the roving tabindex controller |
