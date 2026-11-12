@@ -33,6 +33,8 @@ names components read as fallbacks.
   --minnow-scale-space-8: 0.5rem;
   --minnow-scale-radius-4: 0.25rem;
   --minnow-scale-outline-width-2: 2px;
+  --minnow-scale-border-width-1: 1px;
+  --minnow-scale-size-24: 1.5rem;
 
   /* Semantic */
   --minnow-color-action-bg: var(--minnow-color-blue-600);
@@ -42,8 +44,30 @@ names components read as fallbacks.
   --minnow-space-2: var(--minnow-scale-space-8);
   --minnow-radius-md: var(--minnow-scale-radius-4);
   --minnow-focus-ring-width: var(--minnow-scale-outline-width-2);
+  --minnow-border-width: var(--minnow-scale-border-width-1);
+  --minnow-target-size-min: var(--minnow-scale-size-24);
 }
 ```
+
+### Semantic tokens available today
+
+All values are placeholders (`docs/decisions.md`, decision 6); the names are stable.
+
+| Group          | Tokens                                                                                                                                                    |
+| -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Surfaces, text | `--minnow-color-surface`, `--minnow-color-surface-raised`, `--minnow-color-text`, `--minnow-color-text-subtle`, `--minnow-color-border`                   |
+| Primary action | `--minnow-color-action-bg`, `--minnow-color-action-bg-hover`, `--minnow-color-action-bg-pressed`, `--minnow-color-action-fg`                              |
+| Disabled       | `--minnow-color-disabled-bg`, `--minnow-color-disabled-fg`                                                                                                |
+| Spacing        | `--minnow-space-0`, `-1`, `-2`, `-3`, `-4`, `-6`, `-8`                                                                                                    |
+| Radius         | `--minnow-radius-none`, `-sm`, `-md`, `-lg`, `-full`                                                                                                      |
+| Borders        | `--minnow-border-width`: default width for control borders, including transparent borders that only become visible in forced colors (section 6)           |
+| Target size    | `--minnow-target-size-min`: minimum inline and block size of any pointer target, 24×24 CSS px (WCAG 2.2 SC 2.5.8, CLAUDE.md 3.6); see "Target size" below |
+| Focus ring     | `--minnow-focus-ring-width`, `--minnow-focus-ring-offset`, `--minnow-focus-ring-color`                                                                    |
+
+`src/tokens/tokens.css` is the source of truth; its header lists the computed contrast ratio of
+every text/background and non-text pair. Add a semantic token there (and a row here) when a
+component needs a role that does not exist yet, rather than reading a global token or a raw
+value.
 
 Raw values (hex codes, lengths) live **only** in global tokens. Components read the
 component token with a semantic fallback, and nothing else:
@@ -72,6 +96,21 @@ a theme change "the action color" in one place.
 
 Custom properties inherit through shadow boundaries, which is why tokens work as the primary
 theming API without any piercing selector.
+
+### Target size
+
+Every interactive part sets a minimum size from a component token that falls back to
+`--minnow-target-size-min`, so the 24×24 CSS px floor holds even when a themer removes padding:
+
+```css
+[part='base'] {
+  min-inline-size: var(--minnow-button-min-size, var(--minnow-target-size-min));
+  min-block-size: var(--minnow-button-min-size, var(--minnow-target-size-min));
+}
+```
+
+A themer may raise the minimum. Lowering it below 24×24 CSS px is the themer's responsibility
+under WCAG 2.5.8.
 
 ## 2. Theming order: tokens first
 
@@ -170,15 +209,23 @@ Interaction states use pseudo-classes on the part:
 | Hover          | `[part='base']:hover`                                     |
 | Active         | `[part='base']:active`                                    |
 | Focus          | `[part='base']:focus-visible` (never `:focus` alone)      |
-| Disabled       | `:host([disabled])`                                       |
+| Disabled       | `:host([disabled])`, or `[part='base']:disabled` (below)  |
 | Pattern states | `:host([checked])`, `:host([open])`, `:host(:state(...))` |
 
-Focus indicator, using `outline` (which survives forced-colors mode, see section 6):
+For a component that renders a native element (Branch A in `docs/shadow-dom-a11y.md`), style
+the disabled state with `:disabled` on that element rather than `:host([disabled])`. The inner
+element is also disabled by an ancestor `<fieldset disabled>`, which does not set the host's
+`disabled` attribute, so `:host([disabled])` would miss that case.
+
+Focus indicator, using `outline` (which survives forced-colors mode, see section 6), with every
+value from a token:
 
 ```css
 [part='base']:focus-visible {
-  outline: var(--minnow-focus-ring-width) solid var(--minnow-focus-ring-color);
-  outline-offset: 2px;
+  outline-style: solid;
+  outline-width: var(--minnow-button-focus-ring-width, var(--minnow-focus-ring-width));
+  outline-color: var(--minnow-button-focus-ring-color, var(--minnow-focus-ring-color));
+  outline-offset: var(--minnow-button-focus-ring-offset, var(--minnow-focus-ring-offset));
 }
 ```
 
@@ -190,7 +237,9 @@ touch devices.
 CLAUDE.md section 3.6 requires `prefers-reduced-motion` support.
 
 - Put durations in tokens (`--minnow-motion-duration-short`, `-medium`) and set them in
-  `tokens.css`, so one media query covers every component:
+  `tokens.css`, so one media query covers every component. These tokens are **not in
+  `tokens.css` yet**: no component animates so far (Button has no motion). Add them, with the
+  reduced-motion override below, in the PR of the first component that animates.
 
 ```css
 /* src/tokens/tokens.css */
@@ -246,7 +295,9 @@ the user's palette.
   }
 }
 [part='track'] {
-  border: 1px solid var(--minnow-switch-track-border, transparent);
+  border-style: solid;
+  border-width: var(--minnow-switch-track-border-width, var(--minnow-border-width));
+  border-color: var(--minnow-switch-track-border, transparent);
 }
 ```
 
@@ -255,8 +306,11 @@ the user's palette.
    (see `docs/shadow-dom-a11y.md`) such as Switch or Tab does not get `ButtonText` /
    `ButtonFace` automatically, so set them.
 4. **Never carry state in `box-shadow` or background alone.** Shadows disappear and
-   backgrounds are flattened. Add a transparent border or outline that becomes visible in
-   forced colors, and show checked/selected with `Highlight` or `SelectedItem`
+   backgrounds are flattened. Add a transparent border, sized by `--minnow-border-width`, that
+   becomes visible in forced colors, and show checked/selected with `Highlight` or
+   `SelectedItem`. Button does this: `--minnow-button-border-color` is `transparent` normally
+   and `ButtonBorder` in forced colors, and a pressed toggle uses `Highlight` / `HighlightText`
+   there, because its inner-ring `box-shadow` is removed
    ([Microsoft Edge blog](https://blogs.windows.com/msedgedev/2020/09/17/styling-for-windows-high-contrast-with-new-standards-for-forced-colors/)).
 5. **Focus rings use `outline`,** not `box-shadow`, so they survive (same source).
 6. **`forced-color-adjust: none` only when we set every color ourselves** on that element:
@@ -307,6 +361,7 @@ is not supported in every engine (**verify**), so do not rely on it.
 - [ ] `:host` sets `display` and honors `[hidden]`; font inherited
 - [ ] Hover, focus-visible, active, disabled, and pattern states all styled
 - [ ] Focus ring uses `outline`, 3:1 contrast
-- [ ] Targets at least 24×24 CSS px
+- [ ] Targets at least 24×24 CSS px, via a `--minnow-<name>-min-size` token falling back to
+      `--minnow-target-size-min`
 - [ ] Forced colors, reduced motion, RTL, and 200% zoom checked
 - [ ] Every component token documented with `@cssprop`

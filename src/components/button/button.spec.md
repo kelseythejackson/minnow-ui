@@ -69,8 +69,17 @@ No other keys. Both rows come from the APG Keyboard Interaction section.
 ## Focus rules
 
 - Focusable element: the shadow `<button>`. The host uses `delegatesFocus: true`, so
-  `host.focus()`, clicks on the host, and `<label>` activation focus the inner button.
-- Tab order: one tab stop. The host has no `tabindex`.
+  `host.focus()` focuses the inner button in every engine.
+- Pointer and label focus: a click on the host, or activating a `<label for>` that targets it,
+  focuses the inner button exactly when the same action would focus a native `<button>` in
+  that engine. Chromium and Firefox focus it; WebKit / Safari (default settings) does not
+  focus buttons on click or label activation, native or Minnow.
+- Tab order: one tab stop, like a native `<button>`; the host has no `tabindex`. Safari leaves
+  buttons, native or Minnow, out of the Tab order unless "Press Tab to highlight each item on a
+  webpage" is on (or the user presses `Option+Tab`).
+- These are platform behaviors, so the focus tests assert parity with a native `<button>` in the
+  same engine rather than a fixed outcome. (Wording corrected 2026-11-11 after Stage 5 testing in
+  WebKit; the approved behavior, `delegatesFocus` on a native button, is unchanged.)
 - On activation: focus stays on the button. Moving focus elsewhere is the owner's job (see
   Deviations); Dialog and Menu Button will restore focus to the button that opened them.
 - Disabled: leaves the tab order (native). If the button is focused when it becomes disabled,
@@ -239,31 +248,136 @@ Recorded 2026-11-11 with the Stage 2 approval.
 
 ## Screen reader results
 
-<!-- Stage 9, CLAUDE.md 3.7. Record what is announced for name, role, state, and each state
-change. Note AT and browser versions. -->
+<!-- Stage 9, CLAUDE.md 3.7. Steps and expected results written 2026-11-11 by the build agent,
+which cannot run screen readers. Every "Actual" and "Result" cell is for the human tester. -->
 
-| Scenario     | NVDA + Firefox | VoiceOver + Safari (macOS) | Mobile: <VoiceOver iOS / TalkBack + browser> |
-| ------------ | -------------- | -------------------------- | -------------------------------------------- |
-| Name         |                |                            |                                              |
-| Role         |                |                            |                                              |
-| State        |                |                            |                                              |
-| State change |                |                            |                                              |
+### Test page
 
-Versions tested: <NVDA x, Firefox x; macOS x, Safari x; iOS/Android x, ...>
+1. `npm install && npm run build`.
+2. Create `button-example.html` in the repository root from the "Plain HTML setup" page in
+   `button.docs.md`, and paste **all** examples from that file into `<main>`, in order.
+3. `python3 -m http.server 8000` from the repository root; open
+   `http://localhost:8000/button-example.html`.
+4. Reload the page before each pairing so toggle states start from their defaults.
+
+### How to read "Expected"
+
+"Must convey" lists the name, role, and state the screen reader has to communicate. Exact
+wording differs between screen readers and versions, so record what is actually spoken. A row
+passes when every item in "Must convey" is announced and nothing extra or wrong is announced
+(for example a duplicate button, an unlabeled group, or the hidden icon text).
+
+### Scenarios (same for every pairing)
+
+| #   | Element (example)                  | Must convey                                                                                                                                      |
+| --- | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| S1  | "Say hello" (default)              | Name "Say hello"; role button; no state. Exactly one button, not a group plus a button.                                                          |
+| S2  | "Say hello", activate              | Activation works by the pairing's activation gesture; the alert dialog opens and is announced.                                                   |
+| S3  | Close icon button (icon-only)      | Name "Close"; role button. The icon is not read.                                                                                                 |
+| S4  | "+ New message" (adornments)       | Name "New message"; the "+" is not read.                                                                                                         |
+| S5  | "Inbox 3" (adornments)             | Name "Inbox 3"; role button.                                                                                                                     |
+| S6  | "Mute" (toggle), initial           | Name "Mute"; role toggle button; state not pressed.                                                                                              |
+| S7  | "Mute", activate once              | State change to pressed is announced; name stays "Mute"; the "Muted" status text changes (it is not a live region, so it need not be announced). |
+| S8  | "Mute", activate again             | State change to not pressed is announced.                                                                                                        |
+| S9  | "Bold" (toggle, initially pressed) | Name "Bold"; role toggle button; state pressed.                                                                                                  |
+| S10 | "Unavailable" (disabled)           | Name "Unavailable"; role button; state unavailable / dimmed. Reachable by reading (virtual cursor), skipped by Tab.                              |
+| S11 | "Ship" (disabled by fieldset)      | Name "Ship"; role button; state unavailable / dimmed. The fieldset is announced as a group named "Shipping" when entering it.                    |
+| S12 | Disabled "Bold" (toggle-disabled)  | Name "Bold"; role toggle button; state pressed and unavailable / dimmed.                                                                         |
+| S13 | "Buy" (submit), activate           | Form submits: the result text shows `item=Coffee&action=buy`. Focus stays on "Buy" (re-read the focused element).                                |
+| S14 | Buttons list / rotor               | The pairing's list of buttons shows every button once, with the names above.                                                                     |
+| S15 | Arabic button (rtl)                | Name "رسالة جديدة" in Arabic (if an Arabic voice is installed); the "+" is not read.                                                             |
+
+### NVDA + Firefox (Windows)
+
+Steps: start NVDA; open the test page in Firefox; NVDA is in browse mode.
+
+| #   | Steps                                                                                       | Actual announcement | Result |
+| --- | ------------------------------------------------------------------------------------------- | ------------------- | ------ |
+| S1  | Press `B` (next button) until "Say hello"; then press `Tab` from the page start to reach it |                     |        |
+| S2  | With "Say hello" focused, press `Enter`; dismiss; press `Space`                             |                     |        |
+| S3  | Press `B` to reach the Close button                                                         |                     |        |
+| S4  | Press `B` to "New message"                                                                  |                     |        |
+| S5  | Press `B` to "Inbox"                                                                        |                     |        |
+| S6  | Press `B` to "Mute"                                                                         |                     |        |
+| S7  | `Tab` to "Mute" (focus mode); press `Space`                                                 |                     |        |
+| S8  | Press `Space` again                                                                         |                     |        |
+| S9  | Press `B` to "Bold"                                                                         |                     |        |
+| S10 | Arrow down to "Unavailable"; then `Tab` past the previous button and confirm it is skipped  |                     |        |
+| S11 | Arrow into the Shipping fieldset and to "Ship"                                              |                     |        |
+| S12 | Arrow to the disabled "Bold"                                                                |                     |        |
+| S13 | `Tab` to "Buy"; press `Enter`; press `NVDA+Tab` to re-read focus                            |                     |        |
+| S14 | Press `NVDA+F7`, choose "Buttons"                                                           |                     |        |
+| S15 | Press `B` to the Arabic button                                                              |                     |        |
+
+Versions tested: NVDA \_\_\_, Firefox \_\_\_, Windows \_\_\_
+
+### VoiceOver + Safari (macOS)
+
+Steps: turn on VoiceOver (`Cmd+F5`); open the test page in Safari. In Safari settings,
+Advanced, turn on "Press Tab to highlight each item on a webpage" for the `Tab` steps (Safari
+skips buttons on `Tab` by default; `Option+Tab` also works). `VO` = `Control+Option`.
+
+| #   | Steps                                                                       | Actual announcement | Result |
+| --- | --------------------------------------------------------------------------- | ------------------- | ------ |
+| S1  | `VO+Right Arrow` to "Say hello"; then `Tab` to it                           |                     |        |
+| S2  | With "Say hello" focused, press `VO+Space`; dismiss; press `Space`; `Enter` |                     |        |
+| S3  | `VO+Right Arrow` to the Close button                                        |                     |        |
+| S4  | `VO+Right Arrow` to "New message"                                           |                     |        |
+| S5  | `VO+Right Arrow` to "Inbox"                                                 |                     |        |
+| S6  | `VO+Right Arrow` to "Mute"                                                  |                     |        |
+| S7  | Press `VO+Space`                                                            |                     |        |
+| S8  | Press `VO+Space` again                                                      |                     |        |
+| S9  | `VO+Right Arrow` to "Bold"                                                  |                     |        |
+| S10 | `VO+Right Arrow` to "Unavailable"; `Tab` past it and confirm it is skipped  |                     |        |
+| S11 | `VO+Right Arrow` into the Shipping group and to "Ship"                      |                     |        |
+| S12 | `VO+Right Arrow` to the disabled "Bold"                                     |                     |        |
+| S13 | Focus "Buy"; `VO+Space`; `VO+F3` to describe the focused item               |                     |        |
+| S14 | `VO+U`, rotate to "Form Controls" or "Buttons"                              |                     |        |
+| S15 | `VO+Right Arrow` to the Arabic button                                       |                     |        |
+
+Versions tested: macOS \_\_\_, Safari \_\_\_
+
+### VoiceOver + Safari (iOS)
+
+Steps: turn on VoiceOver (Settings, Accessibility, VoiceOver); open the test page in Safari
+(use the computer's LAN address instead of `localhost`).
+
+| #   | Steps                                                         | Actual announcement | Result |
+| --- | ------------------------------------------------------------- | ------------------- | ------ |
+| S1  | Swipe right until "Say hello"                                 |                     |        |
+| S2  | Double-tap; dismiss the alert                                 |                     |        |
+| S3  | Swipe right to the Close button                               |                     |        |
+| S4  | Swipe right to "New message"                                  |                     |        |
+| S5  | Swipe right to "Inbox"                                        |                     |        |
+| S6  | Swipe right to "Mute"                                         |                     |        |
+| S7  | Double-tap                                                    |                     |        |
+| S8  | Double-tap again                                              |                     |        |
+| S9  | Swipe right to "Bold"                                         |                     |        |
+| S10 | Swipe right to "Unavailable"; double-tap does nothing         |                     |        |
+| S11 | Swipe right to "Ship"                                         |                     |        |
+| S12 | Swipe right to the disabled "Bold"                            |                     |        |
+| S13 | Double-tap "Buy"; swipe left and right to check focus returns |                     |        |
+| S14 | Rotor (two-finger rotate) to "Buttons"; swipe down through it |                     |        |
+| S15 | Swipe right to the Arabic button                              |                     |        |
+
+Versions tested: iOS \_\_\_, device \_\_\_
 
 ## Cross-browser results
 
-<!-- Stage 9 manual pass. Pass / fail / defect link, with notes. -->
+<!-- Stage 9 manual pass. Pass / fail / defect link, with notes. Same test page as above. -->
 
-| Check                         | Chrome | Edge | Firefox | Safari (macOS) | Safari (iOS) |
-| ----------------------------- | ------ | ---- | ------- | -------------- | ------------ |
-| Rendering and states          |        |      |         |                |              |
-| Keyboard                      |        |      |         |                |              |
-| Focus visible                 |        |      |         |                |              |
-| Forced colors                 |        |      |         |                |              |
-| RTL                           |        |      |         |                |              |
-| 200% zoom / reflow            |        |      |         |                |              |
-| Reduced motion                |        |      |         |                |              |
-| Form behavior (if applicable) |        |      |         |                |              |
+| Check                | How to check                                                                                                                                                                                                                | Chrome | Edge | Firefox | Safari (macOS) | Safari (iOS) |
+| -------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------ | ---- | ------- | -------------- | ------------ |
+| Rendering and states | Every example renders; default, hover (pointer devices), active (hold mouse down), pressed toggle (darker fill plus inner ring), disabled, and fieldset-disabled look distinct.                                             |        |      |         |                |              |
+| Keyboard             | Focus each button; `Enter` and `Space` activate it; `Space` does not scroll the page; disabled buttons do nothing.                                                                                                          |        |      |         |                |              |
+| Tab order            | `Tab` through the page: each enabled button is one stop, disabled ones are skipped. Compare with a native `<button>` (Safari skips both unless its Tab setting is on).                                                      |        |      |         |                |              |
+| Focus visible        | Keyboard focus shows a clear outline offset from the button on every example, including the pressed toggle and the themed (red) button. Mouse clicks do not leave an outline.                                               |        |      |         |                |              |
+| Target size          | The icon-only button is at least 24×24 CSS px (DevTools box model).                                                                                                                                                         |        |      |         |                |              |
+| Forced colors        | Windows: Settings, Accessibility, Contrast themes, pick one. Buttons have a visible border; pressed toggle uses the highlight color; disabled text is gray. Safari: record "n/a" if the platform has no forced-colors mode. |        |      |         |                |              |
+| RTL                  | The Arabic example: "+" on the right; text right-aligned; focus outline intact.                                                                                                                                             |        |      |         |                |              |
+| 200% zoom / reflow   | Zoom to 200%, and separately narrow the window to 320 CSS px wide: no clipped text, no horizontal scrolling caused by a button; labels wrap instead of overflowing.                                                         |        |      |         |                |              |
+| Reduced motion       | Turn on the OS "reduce motion" setting: nothing animates (the button has no motion either way).                                                                                                                             |        |      |         |                |              |
+| Touch                | On touch devices, tapping a button does not leave a hover color behind.                                                                                                                                                     |        |      |         |                |              |
+| Form behavior        | "Buy" shows `item=Coffee&action=buy`, "Save for later" shows `action=save`; "Reset" restores "Ada"; "Search" (form attribute) navigates to `/?q=…`.                                                                         |        |      |         |                |              |
 
 Defects and workarounds: <list, or "none">

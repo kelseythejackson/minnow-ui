@@ -29,6 +29,25 @@ export interface MinnowToggleEventDetail {
  * @csspart start - Container for the `start` slot.
  * @csspart label - Container for the default slot.
  * @csspart end - Container for the `end` slot.
+ *
+ * @cssprop --minnow-button-bg - Background. Falls back to `--minnow-color-action-bg`.
+ * @cssprop --minnow-button-bg-hover - Background on hover. Falls back to `--minnow-color-action-bg-hover`.
+ * @cssprop --minnow-button-bg-active - Background while being pressed (`:active`). Falls back to `--minnow-color-action-bg-pressed`.
+ * @cssprop --minnow-button-bg-pressed - Background of a pressed toggle. Falls back to `--minnow-color-action-bg-pressed`.
+ * @cssprop --minnow-button-fg - Text and `currentColor` icon color. Falls back to `--minnow-color-action-fg`.
+ * @cssprop --minnow-button-bg-disabled - Background when disabled. Falls back to `--minnow-color-disabled-bg`.
+ * @cssprop --minnow-button-fg-disabled - Text color when disabled. Falls back to `--minnow-color-disabled-fg`.
+ * @cssprop --minnow-button-padding-block - Block padding. Falls back to `--minnow-space-2`.
+ * @cssprop --minnow-button-padding-inline - Inline padding. Falls back to `--minnow-space-4`.
+ * @cssprop --minnow-button-gap - Space between `start`, label, and `end`. Falls back to `--minnow-space-2`.
+ * @cssprop --minnow-button-radius - Corner radius. Falls back to `--minnow-radius-md`.
+ * @cssprop --minnow-button-border-width - Border width; also the pressed ring width. Falls back to `--minnow-border-width`.
+ * @cssprop --minnow-button-border-color - Border color. Transparent by default; `ButtonBorder` in forced colors.
+ * @cssprop --minnow-button-border-color-pressed - Inner ring color of a pressed toggle. Falls back to `--minnow-color-action-fg`.
+ * @cssprop --minnow-button-focus-ring-color - Focus outline color. Falls back to `--minnow-focus-ring-color`.
+ * @cssprop --minnow-button-focus-ring-width - Focus outline width. Falls back to `--minnow-focus-ring-width`.
+ * @cssprop --minnow-button-focus-ring-offset - Focus outline offset. Falls back to `--minnow-focus-ring-offset`.
+ * @cssprop --minnow-button-min-size - Minimum block and inline size (24×24 CSS px target). Falls back to `--minnow-target-size-min`.
  */
 @customElement('minnow-button')
 export class MinnowButton extends LitElement {

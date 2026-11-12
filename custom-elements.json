@@ -6,7 +6,440 @@
       "kind": "javascript-module",
       "path": "src/index.ts",
       "declarations": [],
-      "exports": []
+      "exports": [
+        {
+          "kind": "js",
+          "name": "MinnowButton",
+          "declaration": {
+            "name": "MinnowButton",
+            "module": "./components/button/button.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "MinnowButtonType",
+          "declaration": {
+            "name": "MinnowButtonType",
+            "module": "./components/button/button.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "MinnowToggleEventDetail",
+          "declaration": {
+            "name": "MinnowToggleEventDetail",
+            "module": "./components/button/button.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/button/button.styles.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "styles",
+          "default": "css` :host { display: inline-block; } :host([hidden]) { display: none; } [part='base'] { display: inline-flex; align-items: center; justify-content: center; gap: var(--minnow-button-gap, var(--minnow-space-2)); box-sizing: border-box; min-inline-size: var(--minnow-button-min-size, var(--minnow-target-size-min)); min-block-size: var(--minnow-button-min-size, var(--minnow-target-size-min)); margin: var(--minnow-space-0); padding-block: var(--minnow-button-padding-block, var(--minnow-space-2)); padding-inline: var(--minnow-button-padding-inline, var(--minnow-space-4)); border-width: var(--minnow-button-border-width, var(--minnow-border-width)); border-style: solid; border-color: var(--minnow-button-border-color, transparent); border-radius: var(--minnow-button-radius, var(--minnow-radius-md)); background-color: var(--minnow-button-bg, var(--minnow-color-action-bg)); color: var(--minnow-button-fg, var(--minnow-color-action-fg)); font: inherit; letter-spacing: inherit; text-align: center; cursor: pointer; } [part='start'], [part='label'], [part='end'] { display: inline-flex; align-items: center; } [part='start'][hidden], [part='end'][hidden] { display: none; } /* Hover only on devices that hover, so touch does not leave a sticky hover color. */ @media (hover: hover) { [part='base']:hover { background-color: var(--minnow-button-bg-hover, var(--minnow-color-action-bg-hover)); } } [part='base']:active { background-color: var(--minnow-button-bg-active, var(--minnow-color-action-bg-pressed)); } /* Pressed toggle: darker background plus an inner ring, so state is not color alone. */ :host([toggle][pressed]) [part='base'] { background-color: var(--minnow-button-bg-pressed, var(--minnow-color-action-bg-pressed)); box-shadow: inset 0 0 0 var(--minnow-button-border-width, var(--minnow-border-width)) var(--minnow-button-border-color-pressed, var(--minnow-color-action-fg)); } /* Focus: replace the UA ring only where a visible replacement is drawn (CLAUDE.md 3.5). */ [part='base']:focus-visible { outline-style: solid; outline-width: var(--minnow-button-focus-ring-width, var(--minnow-focus-ring-width)); outline-color: var(--minnow-button-focus-ring-color, var(--minnow-focus-ring-color)); outline-offset: var(--minnow-button-focus-ring-offset, var(--minnow-focus-ring-offset)); } [part='base']:focus:not(:focus-visible) { outline-style: none; } /* Disabled: own attribute or a disabled ancestor (the inner button carries both). */ [part='base']:disabled { background-color: var(--minnow-button-bg-disabled, var(--minnow-color-disabled-bg)); color: var(--minnow-button-fg-disabled, var(--minnow-color-disabled-fg)); box-shadow: none; cursor: not-allowed; } /* * Forced colors: the native button already gets ButtonText / ButtonFace. Give it a visible * edge, show pressed with Highlight (box-shadow is removed in this mode), and use GrayText * for disabled. System colors are set only as token values (CLAUDE.md section 4). */ @media (forced-colors: active) { :host { --minnow-button-border-color: ButtonBorder; --minnow-button-fg-disabled: GrayText; } :host([toggle][pressed]) { --minnow-button-bg-pressed: Highlight; --minnow-button-fg: HighlightText; } } `",
+          "description": "Styles for minnow-button. Every value is a component token with a semantic fallback from\nsrc/tokens/tokens.css (CLAUDE.md section 4); system colors appear only as token values\ninside the forced-colors block. Logical properties only.\n\nReduced motion: the button has no transitions or animations, so there is nothing to reduce.\nAny motion added later must use motion tokens and honor prefers-reduced-motion."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "styles",
+          "declaration": {
+            "name": "styles",
+            "module": "src/components/button/button.styles.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/button/button.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A button that performs an action, submits or resets a form, or toggles a pressed state.\nImplements the WAI-ARIA APG Button pattern with a native `<button>` in its shadow root.",
+          "name": "MinnowButton",
+          "cssProperties": [
+            {
+              "description": "Background. Falls back to `--minnow-color-action-bg`.",
+              "name": "--minnow-button-bg"
+            },
+            {
+              "description": "Background on hover. Falls back to `--minnow-color-action-bg-hover`.",
+              "name": "--minnow-button-bg-hover"
+            },
+            {
+              "description": "Background while being pressed (`:active`). Falls back to `--minnow-color-action-bg-pressed`.",
+              "name": "--minnow-button-bg-active"
+            },
+            {
+              "description": "Background of a pressed toggle. Falls back to `--minnow-color-action-bg-pressed`.",
+              "name": "--minnow-button-bg-pressed"
+            },
+            {
+              "description": "Text and `currentColor` icon color. Falls back to `--minnow-color-action-fg`.",
+              "name": "--minnow-button-fg"
+            },
+            {
+              "description": "Background when disabled. Falls back to `--minnow-color-disabled-bg`.",
+              "name": "--minnow-button-bg-disabled"
+            },
+            {
+              "description": "Text color when disabled. Falls back to `--minnow-color-disabled-fg`.",
+              "name": "--minnow-button-fg-disabled"
+            },
+            {
+              "description": "Block padding. Falls back to `--minnow-space-2`.",
+              "name": "--minnow-button-padding-block"
+            },
+            {
+              "description": "Inline padding. Falls back to `--minnow-space-4`.",
+              "name": "--minnow-button-padding-inline"
+            },
+            {
+              "description": "Space between `start`, label, and `end`. Falls back to `--minnow-space-2`.",
+              "name": "--minnow-button-gap"
+            },
+            {
+              "description": "Corner radius. Falls back to `--minnow-radius-md`.",
+              "name": "--minnow-button-radius"
+            },
+            {
+              "description": "Border width; also the pressed ring width. Falls back to `--minnow-border-width`.",
+              "name": "--minnow-button-border-width"
+            },
+            {
+              "description": "Border color. Transparent by default; `ButtonBorder` in forced colors.",
+              "name": "--minnow-button-border-color"
+            },
+            {
+              "description": "Inner ring color of a pressed toggle. Falls back to `--minnow-color-action-fg`.",
+              "name": "--minnow-button-border-color-pressed"
+            },
+            {
+              "description": "Focus outline color. Falls back to `--minnow-focus-ring-color`.",
+              "name": "--minnow-button-focus-ring-color"
+            },
+            {
+              "description": "Focus outline width. Falls back to `--minnow-focus-ring-width`.",
+              "name": "--minnow-button-focus-ring-width"
+            },
+            {
+              "description": "Focus outline offset. Falls back to `--minnow-focus-ring-offset`.",
+              "name": "--minnow-button-focus-ring-offset"
+            },
+            {
+              "description": "Minimum block and inline size (24×24 CSS px target). Falls back to `--minnow-target-size-min`.",
+              "name": "--minnow-button-min-size"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The native `<button>`.",
+              "name": "base"
+            },
+            {
+              "description": "Container for the `start` slot.",
+              "name": "start"
+            },
+            {
+              "description": "Container for the default slot.",
+              "name": "label"
+            },
+            {
+              "description": "Container for the `end` slot.",
+              "name": "end"
+            }
+          ],
+          "slots": [
+            {
+              "description": "Button label. Main source of the accessible name.",
+              "name": ""
+            },
+            {
+              "description": "Leading adornment, e.g. an icon. Give decorative icons `aria-hidden=\"true\"`.",
+              "name": "start"
+            },
+            {
+              "description": "Trailing adornment, e.g. an icon or count.",
+              "name": "end"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "shadowRootOptions",
+              "type": {
+                "text": "ShadowRootInit"
+              },
+              "static": true,
+              "default": "{ ...LitElement.shadowRootOptions, delegatesFocus: true, }",
+              "description": "Focus goes to the inner native `<button>`: one tab stop, no host `tabindex`."
+            },
+            {
+              "kind": "field",
+              "name": "formAssociated",
+              "type": {
+                "text": "boolean"
+              },
+              "static": true,
+              "default": "true",
+              "description": "Form-associated so the host can submit and reset its form (CLAUDE.md section 5)."
+            },
+            {
+              "kind": "field",
+              "name": "internals",
+              "type": {
+                "text": "ElementInternals"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "formDisabled",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false",
+              "description": "Disabled by an ancestor `<fieldset disabled>`. Recomputed before each render."
+            },
+            {
+              "kind": "field",
+              "name": "hasStart",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false",
+              "description": "Whether the `start` / `end` slots have content; empty containers are hidden."
+            },
+            {
+              "kind": "field",
+              "name": "hasEnd",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "type",
+              "type": {
+                "text": "MinnowButtonType"
+              },
+              "default": "'button'",
+              "description": "What a click does in a form. Defaults to `'button'`, unlike native `<button>`.",
+              "attribute": "type",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Disables the button: removes it from the tab order and blocks activation.",
+              "attribute": "disabled",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Name sent with the form data when this button submits the form.",
+              "attribute": "name",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Value sent with `name` when this button submits the form.",
+              "attribute": "value",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Accessible name when the visible content is not enough, e.g. icon-only buttons.",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "toggle",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Makes this a toggle button that exposes and flips `pressed`.",
+              "attribute": "toggle",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "pressed",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Toggle state. Ignored unless `toggle` is set. Setting it in code fires no event.",
+              "attribute": "pressed",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "form",
+              "type": {
+                "text": "HTMLFormElement | null"
+              },
+              "description": "The form this button belongs to, or `null`.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "isDisabled",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "description": "True when disabled by its own `disabled` property or by a disabled ancestor.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "suppressClickWhenDisabled",
+              "privacy": "private",
+              "readonly": true,
+              "description": "Clicks on slotted content or the host itself can reach listeners even when the inner\nbutton is disabled (spec, Flagged risks). Stop them while disabled."
+            },
+            {
+              "kind": "field",
+              "name": "handleActivate",
+              "privacy": "private",
+              "readonly": true,
+              "description": "Activation by click, Enter, or Space: the native button fires `click` for all three.\nToggles first, then performs the form action for `type`."
+            },
+            {
+              "kind": "field",
+              "name": "handleSlotChange",
+              "privacy": "private",
+              "readonly": true
+            }
+          ],
+          "events": [
+            {
+              "description": "The user toggled a `toggle` button. `detail: { pressed: boolean }`.",
+              "name": "minnow-toggle"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "type",
+              "type": {
+                "text": "MinnowButtonType"
+              },
+              "default": "'button'",
+              "description": "What a click does in a form. Defaults to `'button'`, unlike native `<button>`.",
+              "fieldName": "type"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Disables the button: removes it from the tab order and blocks activation.",
+              "fieldName": "disabled"
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Name sent with the form data when this button submits the form.",
+              "fieldName": "name"
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Value sent with `name` when this button submits the form.",
+              "fieldName": "value"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Accessible name when the visible content is not enough, e.g. icon-only buttons.",
+              "fieldName": "label"
+            },
+            {
+              "name": "toggle",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Makes this a toggle button that exposes and flips `pressed`.",
+              "fieldName": "toggle"
+            },
+            {
+              "name": "pressed",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Toggle state. Ignored unless `toggle` is set. Setting it in code fires no event.",
+              "fieldName": "pressed"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "summary": "Button. Spec: src/components/button/button.spec.md",
+          "tagName": "minnow-button",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "MinnowButton",
+          "declaration": {
+            "name": "MinnowButton",
+            "module": "src/components/button/button.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "minnow-button",
+          "declaration": {
+            "name": "MinnowButton",
+            "module": "src/components/button/button.ts"
+          }
+        }
+      ]
     }
   ]
 }
