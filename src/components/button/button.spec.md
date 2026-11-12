@@ -1,0 +1,260 @@
+# `minnow-button` specification
+
+**Status:** Stage 2 approved; ready for Stage 3
+**Approval:** Kelsey Jackson, 2026-11-11 (API approved with the decisions recorded under
+"Reviewer decisions")
+
+## APG pattern link
+
+- Pattern: [Button Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/button/) (fetched 2026-11-11)
+- Examples read:
+  - [Button Examples](https://www.w3.org/WAI/ARIA/apg/patterns/button/examples/button/): a
+    "Print Page" command button on a `div` and a "Mute" toggle button on an `a`, made into
+    buttons with `role="button"`, `tabindex="0"`, and `aria-pressed`.
+  - [Button Examples (IDL)](https://www.w3.org/WAI/ARIA/apg/patterns/button/examples/button_idl/):
+    the same examples, with `role` and `ariaPressed` set through ARIA IDL reflection; decorative
+    SVG icons use `aria-hidden="true"`.
+  - Both examples say they are not production code and cite "No ARIA is better than Bad ARIA".
+    Minnow uses the native element instead of rebuilding it (see Semantics placement decision).
+- Product requirements: none provided. This spec covers one visual style (the primary action);
+  more variants need a product decision (decision 7).
+- Native element: `<button>`.
+- What the native element already does:
+  - Role `button`; accessible name from content, `aria-label`, or `aria-labelledby`.
+  - Focusable and in the tab order; Enter and Space activate it and fire `click`.
+  - `disabled` removes it from the tab order, blocks activation, and exposes the disabled state.
+  - `type` (`submit` default, `reset`, `button`), `name`, `value`, and `form*` attributes for
+    form submission, plus `popovertarget` / `commandfor` invoker attributes.
+  - Forced-colors mode applies `ButtonText` / `ButtonFace` because the semantics are native.
+- Where browsers diverge or shadow DOM changes native behavior (all **verify** in Stage 4–5 tests):
+  - Inside a shadow root the native `<button>` has no form owner, so its `type`, `name`,
+    `value`, and `form*` attributes do nothing (CLAUDE.md section 5, Button row).
+  - Whether Enter activates on keydown and Space on keyup in all three engines.
+  - Whether `click` still reaches listeners when the user clicks slotted content inside a
+    disabled `<button>`, in each engine.
+  - What each engine does with focus when a focused button becomes disabled.
+  - How a disabled form-associated host (`disabled` attribute, or a disabled `<fieldset>`)
+    affects focus and events on the inner button.
+
+## Deviations
+
+| Deviation                                                                                                                                     | Reason                                                                                                                                                                                                                                                   | Source / evidence                                                                                                                  |
+| --------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| Unavailable state uses native `disabled` on the inner `<button>`, not `aria-disabled="true"`. The button leaves the tab order while disabled. | CLAUDE.md 3.2 (native before ARIA). Native `disabled` exposes the same disabled state, blocks activation without script, and works with `<fieldset disabled>` via `formDisabledCallback`. No focusable-while-disabled mode (decision 5).                 | APG roles section: "When the action is unavailable, aria-disabled is set to true."                                                 |
+| Menu button behavior (`aria-haspopup`, `aria-expanded`) is not part of `minnow-button`.                                                       | The APG Button pattern defers to the Menu Button pattern for this. Minnow builds it as Menu Button (backlog #9), which will need a package-internal hook to set these states on the inner `<button>`.                                                    | APG About section: a button is exposed as a menu button when `aria-haspopup` is `menu` or `true`.                                  |
+| Description (`aria-describedby`) has no public API in this version.                                                                           | An author's `aria-describedby` IDREF on the host cannot reach the inner `<button>`, and the host has no role to carry it. The fix is the shared description controller planned for Tooltip (backlog #8); see Flagged risks and decision 4.               | APG roles section: "If a description exists, aria-describedby references the element containing it." CLAUDE.md section 5, All row. |
+| Focus after activation is not managed by the button.                                                                                          | APG lists focus outcomes by action type (open dialog, close dialog, Apply, wizard step, shortcut). The button cannot know the action; the component that owns it (Dialog, Menu Button, the app) moves focus. The docs page will repeat the APG guidance. | APG Keyboard Interaction section.                                                                                                  |
+
+## Roles, states, and properties
+
+| Item            | Value(s)                          | Set on                                        | Driven by (property / condition)                                                  | APG requirement                                             |
+| --------------- | --------------------------------- | --------------------------------------------- | --------------------------------------------------------------------------------- | ----------------------------------------------------------- |
+| Role            | `button`                          | Shadow `<button part="base">` (implicit)      | Always                                                                            | Element has role `button`                                   |
+| Accessible name | Text                              | Shadow `<button>`                             | Slotted default content; `label` → `aria-label` on the shadow `<button>` when set | Name from content, or `aria-label` / `aria-labelledby`      |
+| Description     | Text                              | Shadow `<button>` (`ariaDescribedByElements`) | Not in this version; shared controller later                                      | `aria-describedby` if a description exists                  |
+| Disabled        | native `disabled`                 | Shadow `<button>`                             | `disabled` property, or form-disabled via `formDisabledCallback`                  | `aria-disabled="true"` when unavailable (see Deviations)    |
+| Pressed         | `aria-pressed="true"` / `"false"` | Shadow `<button>`                             | Rendered only when `toggle` is true; value from `pressed`                         | Toggle buttons: `aria-pressed` true when on, false when off |
+| Hidden icons    | `aria-hidden="true"`              | Author's slotted icon                         | Author responsibility; documented in docs page                                    | From the IDL example (decorative SVG)                       |
+| Host semantics  | none (generic)                    | Host                                          | Never: no `role` or `aria-*` on the host (CLAUDE.md 3.3)                          | n/a                                                         |
+
+## Keyboard
+
+| Key   | Action                                                                                                                                                          | Provided natively?                                                                  | Test                                                                                               |
+| ----- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| Enter | Activates the button: fires `click`; submits or resets the form for `type="submit"` / `"reset"`; flips `pressed` and fires `minnow-toggle` when `toggle` is set | Activation and `click`: yes. Form action and toggle: Minnow, in the `click` handler | Real Enter key press on the focused button, in all three engines, for each `type` and for `toggle` |
+| Space | Same as Enter                                                                                                                                                   | Same as Enter                                                                       | Real Space key press, same matrix; also asserts the page does not scroll                           |
+
+No other keys. Both rows come from the APG Keyboard Interaction section.
+
+## Focus rules
+
+- Focusable element: the shadow `<button>`. The host uses `delegatesFocus: true`, so
+  `host.focus()`, clicks on the host, and `<label>` activation focus the inner button.
+- Tab order: one tab stop. The host has no `tabindex`.
+- On activation: focus stays on the button. Moving focus elsewhere is the owner's job (see
+  Deviations); Dialog and Menu Button will restore focus to the button that opened them.
+- Disabled: leaves the tab order (native). If the button is focused when it becomes disabled,
+  browsers may drop focus to `<body>` (**verify** per engine). CLAUDE.md 3.5 says focus is never
+  lost, so the docs page will tell authors to move focus before disabling a focused button
+  (decision 5: native `disabled` only).
+- Removal: if the button is removed while focused, the owner chooses the target; the button
+  has no documented target of its own.
+- Indicator: `:focus-visible` on `[part='base']`, drawn with `outline` using the focus ring tokens
+  (`--minnow-focus-ring-width` / `-offset` / `-color`), at least 3:1 against the surface
+  (6.40:1 with the current placeholder tokens). `outline` survives forced-colors mode.
+
+## Flagged risks
+
+| Source (section 5 row or "new")                                           | Difficulty                                                                                                                                                                                                                                                                                | Mitigation                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                | Status                                                 |
+| ------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ |
+| All                                                                       | IDREFs cannot cross shadow boundaries: an author's `aria-labelledby` / `aria-describedby` on the host cannot reach the inner `<button>`                                                                                                                                                   | Name: slotted content, plus the `label` string prop as the fallback (section 5 mitigation). Description: element reflection from the shared controller, which points outward (shadow → light DOM, in scope). Deferred to Tooltip (backlog #8)                                                                                                                                                                                                                                                                                             | Name: designed. Description: deferred (decision 4)     |
+| Button                                                                    | Shadow `<button>` cannot submit the host's form                                                                                                                                                                                                                                           | Host is form-associated (`static formAssociated = true`). On click: `type="submit"` → `internals.form.requestSubmit()`; `type="reset"` → `internals.form.reset()`. The inner `<button>` always renders `type="button"` so it never has its own default action                                                                                                                                                                                                                                                                             | Designed                                               |
+| Button                                                                    | No implicit (Enter) submission: Enter in a text field only finds native submit buttons                                                                                                                                                                                                    | Minnow text-entry components handle Enter themselves and call `form.requestSubmit()` (section 5). Native `<input>` fields in a form whose only submit button is `minnow-button` may not submit on Enter; record that in the docs page (**verify** per engine)                                                                                                                                                                                                                                                                             | Documented; nothing to build in Button                 |
+| Button (detail of the row above)                                          | Submitter data is lost. `requestSubmit()` with no submitter leaves the button's `name` / `value` out of the form data and sets `event.submitter` to `null`. `requestSubmit(submitter)` only accepts a native submit button, and passing a custom element throws (docs/shadow-dom-a11y.md) | Decision 3, option A: when `type="submit"` and `name` is non-empty, call `internals.setFormValue(value)` just before `form.requestSubmit()` and `internals.setFormValue(null)` right after, so `name=value` is in the form data only for this submission. Known limits, to document: `event.submitter` is `null`; `form*` overrides are not supported. Stage 7 tests: native navigation submit, `new FormData(form)` inside a `submit` listener, a cancelled `submit` (value must still be cleared), and a form with two `minnow-button`s | Decided (A); **verify** form data in all three engines |
+| New                                                                       | Native invoker attributes (`popovertarget`, `commandfor`, `formaction`, `formmethod`, `formnovalidate`, `formtarget`, `formenctype`) do nothing on a shadow `<button>`: IDREF targets are out of scope and there is no form owner                                                         | Not supported (decision 3 chose option A, which cannot pass `form*` overrides); documented as a limitation. To add to CLAUDE.md section 5 at Stage 10                                                                                                                                                                                                                                                                                                                                                                                     | Open: add to section 5 in the Button PR                |
+| New                                                                       | Disabled button and events: clicks on slotted content or host padding may still dispatch `click` to listeners on the host while disabled (**verify**)                                                                                                                                     | Host listens for `click` in the capture phase and stops it when `disabled` or form-disabled; covered by a Stage 7 test in all three engines                                                                                                                                                                                                                                                                                                                                                                                               | Designed, pending verification                         |
+| New                                                                       | Focus lost when a focused button becomes disabled (CLAUDE.md 3.5)                                                                                                                                                                                                                         | Document the author responsibility (decision 5: native `disabled` only, no focusable-disabled mode)                                                                                                                                                                                                                                                                                                                                                                                                                                       | Open                                                   |
+| Checkbox, Switch, Tabs, Accordion, Dialog, Tooltip, Menu Button, Combobox | n/a                                                                                                                                                                                                                                                                                       | Not this pattern. Tooltip and Menu Button will depend on Button's description and `aria-haspopup` / `aria-expanded` hooks                                                                                                                                                                                                                                                                                                                                                                                                                 | n/a                                                    |
+
+## Semantics placement decision
+
+- Branch: **A, native element in the shadow root.** `minnow-button` renders
+  `<button part="base" type="button">` in its shadow root.
+- Why: HTML has a native `<button>` that already provides the role, accessible name from
+  content, focus, Enter / Space activation, the disabled state, and forced-colors system
+  colors (CLAUDE.md 3.2, 3.3). Branch B would rebuild all of that with ARIA. The one thing
+  shadow placement breaks, form submission, is covered by the section 5 Button mitigation.
+  This is also the Branch A example in docs/shadow-dom-a11y.md section 2.
+- Accessible name source(s), in order of precedence:
+  1. `label` property → `aria-label` on the shadow `<button>` (for icon-only buttons; it
+     replaces the content name, as `aria-label` does natively).
+  2. Slotted content (default, `start`, and `end` slots), which counts as the inner button's
+     content for name computation.
+  - An author's `aria-label` / `aria-labelledby` attribute on the host is not forwarded in this
+    version. The docs page will point to `label`.
+- Cross-tree relationships:
+  - Name: none (slotted content and `aria-label` are both on the shadow `<button>`).
+  - Description: shadow `<button>` → light-DOM description element, through
+    `ariaDescribedByElements` (shadow → ancestor tree, in scope). Deferred.
+  - Form: host → owning `<form>` through `ElementInternals.form` (not an IDREF).
+  - Host `form` attribute (`<minnow-button form="f1">`): handled by the browser for
+    form-associated custom elements, since the host is in the light DOM (**verify**).
+
+## API
+
+### Properties and attributes
+
+| Property   | Attribute        | Type                              | Default     | Reflects      | Native equivalent                               | Description                                                                                                                                                            |
+| ---------- | ---------------- | --------------------------------- | ----------- | ------------- | ----------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `type`     | `type`           | `'submit' \| 'reset' \| 'button'` | `'button'`  | Yes           | `button.type`                                   | What a click does in a form. Default is `'button'`, unlike native `'submit'` (decision 1): submitting needs an explicit `type="submit"`. Has no effect outside a form. |
+| `disabled` | `disabled`       | `boolean`                         | `false`     | Yes           | `button.disabled`                               | Disables the button: removes it from the tab order, blocks activation, styles it as disabled.                                                                          |
+| `name`     | `name`           | `string`                          | `''`        | Yes           | `button.name`                                   | Name sent with the form data when this button submits the form (decision 3, option A).                                                                                 |
+| `value`    | `value`          | `string`                          | `''`        | Yes           | `button.value`                                  | Value sent with `name` when this button submits the form (decision 3, option A).                                                                                       |
+| `label`    | `label`          | `string \| undefined`             | `undefined` | No            | none (maps to `aria-label` on the inner button) | Accessible name when the visible content is not enough, e.g. icon-only buttons. String fallback from CLAUDE.md section 5, All row.                                     |
+| `toggle`   | `toggle`         | `boolean`                         | `false`     | Yes (styling) | none                                            | Makes this a toggle button: renders `aria-pressed` and flips `pressed` on activation.                                                                                  |
+| `pressed`  | `pressed`        | `boolean`                         | `false`     | Yes (styling) | none (ARIA `aria-pressed`)                      | Toggle state. Ignored unless `toggle` is true. Setting it in code does not fire an event.                                                                              |
+| `form`     | none (read-only) | `HTMLFormElement \| null`         | n/a         | n/a           | `button.form`                                   | The owning form, from `ElementInternals.form`.                                                                                                                         |
+
+The host's `form` _attribute_ (to associate with a form by ID) is handled by the platform for
+form-associated custom elements, so it needs no property of its own (**verify** in Stage 7).
+
+Not included: `formaction`, `formenctype`, `formmethod`, `formnovalidate`, `formtarget`,
+`popovertarget`, `popovertargetaction`, `command`, `commandfor`, `autofocus` handling, and any
+`href` or link mode (APG: buttons do actions, links navigate; use `<a>`). See Flagged risks.
+
+### Events
+
+| Event                                 | Detail type            | Cancelable | Fired when                                                                                                                               |
+| ------------------------------------- | ---------------------- | ---------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| `click` (native)                      | n/a                    | n/a        | Passes through from the shadow `<button>` (composed); not re-emitted. Not dispatched while disabled.                                     |
+| `focus` / `blur` / `keydown` (native) | n/a                    | n/a        | Pass through; not re-emitted.                                                                                                            |
+| `minnow-toggle`                       | `{ pressed: boolean }` | No         | The user activates a button with `toggle` set (click, Enter, or Space), after `pressed` has changed. Not fired for programmatic changes. |
+
+Form `submit` and `reset` events are fired by the form itself, as with a native button.
+
+### Slots
+
+| Slot      | Purpose                                   | Notes                                                                                                                     |
+| --------- | ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| (default) | Button label content                      | Main source of the accessible name. For a toggle, the label must not change with state (APG).                             |
+| `start`   | Leading adornment, e.g. an icon           | Rendered before the label in reading direction (RTL-aware). Decorative icons need `aria-hidden="true"` (APG IDL example). |
+| `end`     | Trailing adornment, e.g. an icon or count | Same as `start`, after the label.                                                                                         |
+
+### Parts
+
+| Part    | Element                            | Description                                     |
+| ------- | ---------------------------------- | ----------------------------------------------- |
+| `base`  | `<button>`                         | The native button; the root of the shadow tree. |
+| `start` | `<span>` wrapping the `start` slot | Leading adornment container.                    |
+| `label` | `<span>` wrapping the default slot | Label container.                                |
+| `end`   | `<span>` wrapping the `end` slot   | Trailing adornment container.                   |
+
+### Tokens
+
+| Component token                     | Semantic fallback                    | Used for                                                                                                                                                                                 |
+| ----------------------------------- | ------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `--minnow-button-bg`                | `--minnow-color-action-bg`           | Background                                                                                                                                                                               |
+| `--minnow-button-bg-hover`          | `--minnow-color-action-bg-hover`     | Background on hover                                                                                                                                                                      |
+| `--minnow-button-bg-active`         | `--minnow-color-action-bg-pressed`   | Background while being pressed (`:active`)                                                                                                                                               |
+| `--minnow-button-bg-pressed`        | `--minnow-color-action-bg-pressed`   | Background of a toggle when `pressed`                                                                                                                                                    |
+| `--minnow-button-fg`                | `--minnow-color-action-fg`           | Text and `currentColor` icons                                                                                                                                                            |
+| `--minnow-button-bg-disabled`       | `--minnow-color-disabled-bg`         | Background when disabled                                                                                                                                                                 |
+| `--minnow-button-fg-disabled`       | `--minnow-color-disabled-fg`         | Text when disabled                                                                                                                                                                       |
+| `--minnow-button-padding-block`     | `--minnow-space-2`                   | Block padding                                                                                                                                                                            |
+| `--minnow-button-padding-inline`    | `--minnow-space-4`                   | Inline padding                                                                                                                                                                           |
+| `--minnow-button-gap`               | `--minnow-space-2`                   | Space between `start`, label, and `end`                                                                                                                                                  |
+| `--minnow-button-radius`            | `--minnow-radius-md`                 | Corner radius                                                                                                                                                                            |
+| `--minnow-button-focus-ring-color`  | `--minnow-focus-ring-color`          | Focus outline color                                                                                                                                                                      |
+| `--minnow-button-focus-ring-width`  | `--minnow-focus-ring-width`          | Focus outline width                                                                                                                                                                      |
+| `--minnow-button-focus-ring-offset` | `--minnow-focus-ring-offset`         | Focus outline offset                                                                                                                                                                     |
+| `--minnow-button-min-size`          | `--minnow-target-size-min` (Stage 6) | Minimum block and inline size for the 24×24 CSS px target (CLAUDE.md 3.6). Falls back to a new semantic token `--minnow-target-size-min`, added to `tokens.css` in Stage 6 (decision 6). |
+
+Forced colors (`@media (forced-colors: active)`): the native `<button>` already gets
+`ButtonText` / `ButtonFace`. Set `--minnow-button-bg-pressed: Highlight` with `HighlightText`
+text for a pressed toggle (state otherwise shown only by background), and
+`--minnow-button-fg-disabled: GrayText`. Do not use `forced-color-adjust: none`.
+
+Contrast with the current placeholder tokens (from `src/tokens/tokens.css`): fg on bg 6.40:1,
+on hover 8.39:1, on active / pressed 10.43:1, disabled 4.92:1. A pressed toggle must also
+differ from unpressed by more than color alone, e.g. an inset border (Stage 6).
+
+### Form behavior
+
+- Form-associated: **yes** (`static formAssociated = true`). The button has submit and reset
+  behavior (CLAUDE.md section 6, Forms).
+- Value submitted: none by default (`setFormValue(null)`). When this button submits the form
+  and `name` is non-empty, `name=value` is set with `internals.setFormValue(value)` just before
+  `form.requestSubmit()` and cleared right after (decision 3, option A), so it appears only for
+  that submission, as natively. `event.submitter` is `null`.
+- Validity: none. Buttons are not validated natively; `setValidity` is never called.
+- `formDisabledCallback(disabled)`: stores a form-disabled flag that disables the inner
+  `<button>` exactly like `disabled`, without changing the public `disabled` property (a
+  `<fieldset disabled>` does not set `disabled` on native buttons either).
+- `formResetCallback`: no-op. Native buttons hold no value to reset, and `pressed` is not form
+  state (**decision**: a toggle's `pressed` survives form reset, as `aria-pressed` would).
+- `formStateRestoreCallback`: no-op (no submitted state to restore).
+
+## Reviewer decisions
+
+Recorded 2026-11-11 with the Stage 2 approval.
+
+1. **Default `type`:** `'button'`. Differs from the native default (`'submit'`); the name and
+   values still mirror native. Docs must show `type="submit"` for submit buttons.
+2. **Toggle:** included in this version (`toggle`, `pressed`, `minnow-toggle`).
+3. **Submitter `name` / `value`:** option A, `setFormValue` around `requestSubmit()`.
+   `event.submitter` is `null` and `form*` overrides are not supported.
+4. **Description:** deferred to the Tooltip build (shared description controller).
+5. **Disabled:** native `disabled` only; no focusable-while-disabled mode.
+6. **Target size:** add a semantic `--minnow-target-size-min` to `tokens.css` in Stage 6.
+7. **Variants:** primary only for now.
+
+## Screen reader results
+
+<!-- Stage 9, CLAUDE.md 3.7. Record what is announced for name, role, state, and each state
+change. Note AT and browser versions. -->
+
+| Scenario     | NVDA + Firefox | VoiceOver + Safari (macOS) | Mobile: <VoiceOver iOS / TalkBack + browser> |
+| ------------ | -------------- | -------------------------- | -------------------------------------------- |
+| Name         |                |                            |                                              |
+| Role         |                |                            |                                              |
+| State        |                |                            |                                              |
+| State change |                |                            |                                              |
+
+Versions tested: <NVDA x, Firefox x; macOS x, Safari x; iOS/Android x, ...>
+
+## Cross-browser results
+
+<!-- Stage 9 manual pass. Pass / fail / defect link, with notes. -->
+
+| Check                         | Chrome | Edge | Firefox | Safari (macOS) | Safari (iOS) |
+| ----------------------------- | ------ | ---- | ------- | -------------- | ------------ |
+| Rendering and states          |        |      |         |                |              |
+| Keyboard                      |        |      |         |                |              |
+| Focus visible                 |        |      |         |                |              |
+| Forced colors                 |        |      |         |                |              |
+| RTL                           |        |      |         |                |              |
+| 200% zoom / reflow            |        |      |         |                |              |
+| Reduced motion                |        |      |         |                |              |
+| Form behavior (if applicable) |        |      |         |                |              |
+
+Defects and workarounds: <list, or "none">

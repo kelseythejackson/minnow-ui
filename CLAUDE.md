@@ -54,6 +54,9 @@ docs/                    # long-form guides linked from this file
 - `npm run format`: rewrite files with Prettier.
 - `npm test`: run `src/**/*.test.ts` in Chromium, Firefox, and WebKit.
 - `npm run test:watch`: re-run tests on change, Chromium only.
+- `npm run docs:manifest`: generate `custom-elements.json` from `src/` JSDoc (`@attr`, `@fires`,
+  `@slot`, `@csspart`, `@cssprop`) with the Custom Elements Manifest analyzer in Lit mode;
+  config in `custom-elements-manifest.config.js`.
 
 ## 3. Accessibility requirements
 
