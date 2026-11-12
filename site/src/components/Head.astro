@@ -1,0 +1,34 @@
+---
+// Starlight Head override: keep the default head, register every Minnow component from
+// source (live examples and site UI use the real components), and give each code block a
+// minnow-button "Copy code" control in place of Expressive Code's native copy button.
+import Default from '@astrojs/starlight/components/Head.astro';
+---
+
+<Default />
+
+<script>
+  import '../../../src/index.ts';
+
+  for (const block of document.querySelectorAll<HTMLElement>('.expressive-code')) {
+    const pre = block.querySelector('pre');
+    if (!pre) continue;
+
+    const wrapper = document.createElement('div');
+    wrapper.className = 'minnow-copy not-content';
+    const button = document.createElement('minnow-button');
+    button.textContent = 'Copy code';
+    const status = document.createElement('span');
+    status.setAttribute('role', 'status');
+    wrapper.append(button, status);
+    block.after(wrapper);
+
+    button.addEventListener('click', () => {
+      status.textContent = '';
+      navigator.clipboard.writeText(pre.innerText).then(
+        () => (status.textContent = 'Copied.'),
+        () => (status.textContent = 'Copy failed. Select the code and copy it manually.'),
+      );
+    });
+  }
+</script>

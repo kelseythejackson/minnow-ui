@@ -22,12 +22,17 @@
     "format": "prettier --write .",
     "test": "wtr",
     "test:watch": "wtr --watch",
-    "docs:manifest": "cem analyze --config custom-elements-manifest.config.js"
+    "docs:manifest": "cem analyze --config custom-elements-manifest.config.js",
+    "docs:sync": "node site/scripts/sync-content.mjs",
+    "docs:dev": "npm run docs:manifest && npm run docs:sync && cd site && astro dev",
+    "docs:build": "npm run docs:manifest && npm run docs:sync && cd site && astro build"
   },
   "dependencies": {
     "lit": "^3.3.3"
   },
   "devDependencies": {
+    "@astrojs/markdown-remark": "^7.3.8",
+    "@astrojs/starlight": "^0.42.10",
     "@custom-elements-manifest/analyzer": "^0.11.0",
     "@eslint/js": "^10.0.1",
     "@open-wc/testing": "^5.0.0",
@@ -36,6 +41,7 @@
     "@web/test-runner": "^1.0.0",
     "@web/test-runner-commands": "^1.0.1",
     "@web/test-runner-playwright": "^1.0.0",
+    "astro": "^7.4.1",
     "eslint": "^10.14.0",
     "eslint-config-prettier": "^10.1.8",
     "eslint-plugin-lit": "^2.3.1",

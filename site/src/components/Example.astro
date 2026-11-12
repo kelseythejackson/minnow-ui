@@ -1,0 +1,22 @@
+---
+/**
+ * A live example: renders the example's HTML (including its inline scripts) on a Minnow
+ * surface. The source is shown by the code block that follows it on the page.
+ *
+ * The canvas always uses Minnow's light surface tokens, so component contrast is the verified
+ * contrast from tokens.css in both site themes.
+ */
+interface Props {
+  /** Example id from the `<!-- example: id -->` comment in <name>.docs.md. */
+  name: string;
+  /** Example HTML. */
+  code: string;
+}
+
+const { name, code } = Astro.props;
+---
+
+<figure class="minnow-example not-content">
+  <figcaption class="minnow-example__caption">Live example: {name}</figcaption>
+  <div class="minnow-example__canvas" set:html={code} />
+</figure>

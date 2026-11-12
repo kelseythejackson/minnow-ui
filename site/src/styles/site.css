@@ -1,0 +1,78 @@
+/*
+ * Docs site styles. Live examples sit on Minnow's own surface so components keep the contrast
+ * verified in src/tokens/tokens.css, whatever the site theme.
+ */
+
+.minnow-example {
+  margin-block: 1.5rem 0.5rem;
+  border: 1px solid var(--sl-color-gray-5);
+  border-radius: 0.5rem;
+  overflow: hidden;
+}
+
+.minnow-example__caption {
+  padding-block: 0.25rem;
+  padding-inline: 1rem;
+  font-size: var(--sl-text-sm);
+  color: var(--sl-color-gray-2);
+  background-color: var(--sl-color-gray-6);
+}
+
+.minnow-example__canvas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--minnow-space-4);
+  padding: var(--minnow-space-6);
+  color: var(--minnow-color-text);
+  background-color: var(--minnow-color-surface);
+  /* Example forms and fields keep a visible boundary (WCAG 1.4.11). */
+  & form,
+  & fieldset {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--minnow-space-4);
+  }
+  & fieldset {
+    border: 1px solid var(--minnow-color-border);
+    padding: var(--minnow-space-4);
+  }
+  & input {
+    border: 1px solid var(--minnow-color-border);
+    border-radius: var(--minnow-radius-sm);
+    padding: var(--minnow-space-1) var(--minnow-space-2);
+    color: var(--minnow-color-text);
+    background-color: var(--minnow-color-surface);
+    font: inherit;
+  }
+  & label {
+    display: inline-flex;
+    gap: var(--minnow-space-2);
+    align-items: center;
+  }
+  & p,
+  & output {
+    margin: 0;
+  }
+}
+
+.minnow-copy {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-block: 0.5rem 0;
+}
+
+/*
+ * Dark theme: Minnow's default focus ring is tuned for its light surface and is only 2.77:1
+ * on Starlight's dark page background (WCAG 1.4.11 needs 3:1). Theme it with the semantic token
+ * (docs/theming.md section 2), and restore the default inside light example canvases.
+ */
+:root[data-theme='dark'] {
+  --minnow-focus-ring-color: var(--sl-color-text-accent);
+}
+
+:root[data-theme='dark'] .minnow-example__canvas {
+  --minnow-focus-ring-color: var(--minnow-scale-outline-color-accent);
+}

@@ -57,6 +57,9 @@ docs/                    # long-form guides linked from this file
 - `npm run docs:manifest`: generate `custom-elements.json` from `src/` JSDoc (`@attr`, `@fires`,
   `@slot`, `@csspart`, `@cssprop`) with the Custom Elements Manifest analyzer in Lit mode;
   config in `custom-elements-manifest.config.js`.
+- `npm run docs:dev`: regenerate the manifest and the generated site pages (`docs:sync`), then
+  serve the Astro Starlight docs site in `site/` with live reload.
+- `npm run docs:build`: same generation steps, then build the static docs site to `site/dist/`.
 
 ## 3. Accessibility requirements
 

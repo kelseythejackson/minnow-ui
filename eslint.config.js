@@ -5,7 +5,7 @@ import lit from 'eslint-plugin-lit';
 import prettier from 'eslint-config-prettier';
 
 export default tseslint.config(
-  { ignores: ['dist/', 'node_modules/'] },
+  { ignores: ['dist/', 'node_modules/', 'site/dist/', 'site/.astro/', 'site/node_modules/'] },
 
   js.configs.recommended,
 
@@ -31,6 +31,12 @@ export default tseslint.config(
   {
     files: ['*.config.js'],
     languageOptions: { globals: { process: 'readonly' } },
+  },
+
+  // Docs site Node scripts (content generator).
+  {
+    files: ['site/scripts/**/*.mjs'],
+    languageOptions: { globals: { console: 'readonly', process: 'readonly' } },
   },
 
   // Must stay last: turns off stylistic rules that conflict with Prettier.
