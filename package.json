@@ -23,6 +23,10 @@
       "types": "./dist/components/switch/switch.d.ts",
       "default": "./dist/components/switch/switch.js"
     },
+    "./disclosure": {
+      "types": "./dist/components/disclosure/disclosure.d.ts",
+      "default": "./dist/components/disclosure/disclosure.js"
+    },
     "./tokens.css": "./src/tokens/tokens.css",
     "./custom-elements.json": "./custom-elements.json",
     "./package.json": "./package.json"

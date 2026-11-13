@@ -5,11 +5,12 @@ follows a [WAI-ARIA APG pattern](https://www.w3.org/WAI/ARIA/apg/patterns/), kee
 semantics wherever a native element exists, and targets WCAG 2.2 AA. They are standard custom
 elements, so they work in plain HTML and in any framework.
 
-| Component | Element             | Import            |
-| --------- | ------------------- | ----------------- |
-| Button    | `<minnow-button>`   | `minnow/button`   |
-| Checkbox  | `<minnow-checkbox>` | `minnow/checkbox` |
-| Switch    | `<minnow-switch>`   | `minnow/switch`   |
+| Component  | Element               | Import              |
+| ---------- | --------------------- | ------------------- |
+| Button     | `<minnow-button>`     | `minnow/button`     |
+| Checkbox   | `<minnow-checkbox>`   | `minnow/checkbox`   |
+| Switch     | `<minnow-switch>`     | `minnow/switch`     |
+| Disclosure | `<minnow-disclosure>` | `minnow/disclosure` |
 
 ## Install
 
@@ -46,7 +47,8 @@ tells the browser where Lit and Minnow are. Serve your project folder (the one c
           "minnow": "/node_modules/minnow/dist/index.js",
           "minnow/button": "/node_modules/minnow/dist/components/button/button.js",
           "minnow/checkbox": "/node_modules/minnow/dist/components/checkbox/checkbox.js",
-          "minnow/switch": "/node_modules/minnow/dist/components/switch/switch.js"
+          "minnow/switch": "/node_modules/minnow/dist/components/switch/switch.js",
+          "minnow/disclosure": "/node_modules/minnow/dist/components/disclosure/disclosure.js"
         }
       }
     </script>

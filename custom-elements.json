@@ -46,6 +46,22 @@
             "name": "MinnowSwitch",
             "module": "./components/switch/switch.js"
           }
+        },
+        {
+          "kind": "js",
+          "name": "MinnowDisclosure",
+          "declaration": {
+            "name": "MinnowDisclosure",
+            "module": "./components/disclosure/disclosure.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "MinnowOpenEventDetail",
+          "declaration": {
+            "name": "MinnowOpenEventDetail",
+            "module": "./components/disclosure/disclosure.js"
+          }
         }
       ]
     },
@@ -1123,6 +1139,319 @@
           "declaration": {
             "name": "MinnowCheckbox",
             "module": "src/components/checkbox/checkbox.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/disclosure/disclosure.styles.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "styles",
+          "default": "css` :host { display: block; } :host([hidden]) { display: none; } [part='button'] { display: flex; align-items: center; gap: var(--minnow-disclosure-gap, var(--minnow-space-2)); box-sizing: border-box; min-block-size: var(--minnow-disclosure-min-size, var(--minnow-target-size-min)); min-inline-size: var(--minnow-disclosure-min-size, var(--minnow-target-size-min)); margin: var(--minnow-space-0); padding-block: var(--minnow-disclosure-padding-block, var(--minnow-space-2)); padding-inline: var(--minnow-disclosure-padding-inline, var(--minnow-space-2)); border-style: none; border-radius: var(--minnow-disclosure-radius, var(--minnow-radius-md)); background-color: var(--minnow-disclosure-bg, transparent); color: var(--minnow-disclosure-fg, var(--minnow-color-text)); font: inherit; letter-spacing: inherit; text-align: start; cursor: pointer; } [part='icon'] { display: inline-flex; flex: none; inline-size: var(--minnow-disclosure-icon-size, var(--minnow-control-size)); block-size: var(--minnow-disclosure-icon-size, var(--minnow-control-size)); } [part='icon'] svg { display: block; inline-size: inherit; block-size: inherit; forced-color-adjust: auto; } .closed-rtl, .open { display: none; } :host(:dir(rtl)) .closed-ltr { display: none; } :host(:dir(rtl)) .closed-rtl { display: inline; } :host([open]) .closed-ltr, :host([open]) .closed-rtl { display: none; } :host([open]) .open { display: inline; } /* Hover only on devices that hover, so touch does not leave a sticky hover color. */ @media (hover: hover) { [part='button']:hover { background-color: var(--minnow-disclosure-bg-hover, var(--minnow-color-surface-raised)); } } /* Focus: replace the UA ring only where a visible replacement is drawn (CLAUDE.md 3.5). */ [part='button']:focus-visible { outline-style: solid; outline-width: var(--minnow-disclosure-focus-ring-width, var(--minnow-focus-ring-width)); outline-color: var(--minnow-disclosure-focus-ring-color, var(--minnow-focus-ring-color)); outline-offset: var(--minnow-disclosure-focus-ring-offset, var(--minnow-focus-ring-offset)); } [part='button']:focus:not(:focus-visible) { outline-style: none; } :host([open]) [part='content'] { padding: var(--minnow-disclosure-content-padding, var(--minnow-space-2)); } `",
+          "description": "Styles for minnow-disclosure. Every value is a component token with a semantic fallback from\nsrc/tokens/tokens.css (CLAUDE.md section 4). Logical properties only.\n\nState styling uses `:host([open])` (open contract rule 1: `open` reflects). The state is\nshown by the icon's direction, not by colour: closed points to inline-end (right in LTR, left\nin RTL), open points down. The three shapes are separate paths, so no transform is needed.\n\nClosed content: `hidden=\"until-found\"` (set in the template) gives `content-visibility:\nhidden`, so it is not rendered, not focusable, and not in the accessibility tree. Its padding\napplies only while open, so a closed disclosure takes no space below the button.\n\nReduced motion: there are no transitions or animations, so there is nothing to remove. Any\nopen/close animation added later must be removed under prefers-reduced-motion and forced\ncolors (APG card example).\n\nForced colors: the native button gets ButtonText / ButtonFace from the browser, and the icon\nuses currentColor with forced-color-adjust: auto, so no forced-colors overrides are needed."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "styles",
+          "declaration": {
+            "name": "styles",
+            "module": "src/components/disclosure/disclosure.styles.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/disclosure/disclosure.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Shows and hides content with a button. Implements the WAI-ARIA APG Disclosure pattern with a\nnative `<button aria-expanded>` in its shadow root, and establishes Minnow's open contract.",
+          "name": "MinnowDisclosure",
+          "cssProperties": [
+            {
+              "description": "Button text and icon. Falls back to `--minnow-color-text`.",
+              "name": "--minnow-disclosure-fg"
+            },
+            {
+              "description": "Button background. Transparent by default.",
+              "name": "--minnow-disclosure-bg"
+            },
+            {
+              "description": "Button background on hover. Falls back to `--minnow-color-surface-raised`.",
+              "name": "--minnow-disclosure-bg-hover"
+            },
+            {
+              "description": "Button corners. Falls back to `--minnow-radius-md`.",
+              "name": "--minnow-disclosure-radius"
+            },
+            {
+              "description": "Button block padding. Falls back to `--minnow-space-2`.",
+              "name": "--minnow-disclosure-padding-block"
+            },
+            {
+              "description": "Button inline padding. Falls back to `--minnow-space-2`.",
+              "name": "--minnow-disclosure-padding-inline"
+            },
+            {
+              "description": "Space between the icon and the summary. Falls back to `--minnow-space-2`.",
+              "name": "--minnow-disclosure-gap"
+            },
+            {
+              "description": "Icon size. Falls back to `--minnow-control-size`.",
+              "name": "--minnow-disclosure-icon-size"
+            },
+            {
+              "description": "Content padding while open. Falls back to `--minnow-space-2`.",
+              "name": "--minnow-disclosure-content-padding"
+            },
+            {
+              "description": "Minimum block and inline size of the button (24×24 CSS px target). Falls back to `--minnow-target-size-min`.",
+              "name": "--minnow-disclosure-min-size"
+            },
+            {
+              "description": "Focus outline color. Falls back to `--minnow-focus-ring-color`.",
+              "name": "--minnow-disclosure-focus-ring-color"
+            },
+            {
+              "description": "Focus outline width. Falls back to `--minnow-focus-ring-width`.",
+              "name": "--minnow-disclosure-focus-ring-width"
+            },
+            {
+              "description": "Focus outline offset. Falls back to `--minnow-focus-ring-offset`.",
+              "name": "--minnow-disclosure-focus-ring-offset"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "Root; wraps the button and the content.",
+              "name": "base"
+            },
+            {
+              "description": "The native disclosure button; carries the focus outline.",
+              "name": "button"
+            },
+            {
+              "description": "The marker: points to inline-end when closed and down when open.",
+              "name": "icon"
+            },
+            {
+              "description": "Container for the `summary` slot.",
+              "name": "summary"
+            },
+            {
+              "description": "The container that is shown and hidden; the button's `aria-controls` target.",
+              "name": "content"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The button's label. Phrasing content only.",
+              "name": "summary"
+            },
+            {
+              "description": "The content that is shown and hidden.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "shadowRootOptions",
+              "type": {
+                "text": "ShadowRootInit"
+              },
+              "static": true,
+              "default": "{ ...LitElement.shadowRootOptions, delegatesFocus: true, }",
+              "description": "Focus goes to the inner native button: one tab stop, no host `tabindex`."
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Accessible name of the button when the summary is not enough.",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "focusWasInContent",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false",
+              "description": "Focus was inside the content when it started to close (open contract rule 5)."
+            },
+            {
+              "kind": "method",
+              "name": "focusIsInContent",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "description": "Whether focus is on slotted content (a light-DOM child that is not the summary)."
+            },
+            {
+              "kind": "field",
+              "name": "handleClick",
+              "privacy": "private",
+              "readonly": true,
+              "description": "Enter, Space, and pointer clicks all arrive as `click` on the native button."
+            },
+            {
+              "kind": "field",
+              "name": "handleBeforeMatch",
+              "privacy": "private",
+              "readonly": true,
+              "description": "Find-in-page found a match in the closed content (spec, decision D). The browser reveals\nit; this is a user action, so the open contract's events fire. If a `minnow-before-open`\nlistener cancels, the content is hidden again."
+            },
+            {
+              "kind": "field",
+              "name": "open",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Whether the content is shown. Reflects to the `open` attribute.",
+              "attribute": "open",
+              "reflects": true
+            },
+            {
+              "kind": "method",
+              "name": "show",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Opens without firing events."
+            },
+            {
+              "kind": "method",
+              "name": "hide",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Closes without firing events."
+            },
+            {
+              "kind": "method",
+              "name": "toggle",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "force",
+                  "optional": true,
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ],
+              "description": "Toggles, or sets to `force` when given, without firing events. Returns the new state."
+            },
+            {
+              "kind": "method",
+              "name": "requestOpen",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "next",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ]
+            }
+          ],
+          "events": [
+            {
+              "description": "The user is about to open it. Cancelable. `detail: { open: true }`.",
+              "name": "minnow-before-open"
+            },
+            {
+              "description": "The user is about to close it. Cancelable. `detail: { open: false }`.",
+              "name": "minnow-before-close"
+            },
+            {
+              "description": "The user opened it; the content is rendered. `detail: { open: true }`.",
+              "name": "minnow-open"
+            },
+            {
+              "description": "The user closed it. `detail: { open: false }`.",
+              "name": "minnow-close"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Accessible name of the button when the summary is not enough.",
+              "fieldName": "label"
+            },
+            {
+              "name": "open",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Whether the content is shown. Reflects to the `open` attribute.",
+              "fieldName": "open"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "summary": "Disclosure. Spec: src/components/disclosure/disclosure.spec.md",
+          "tagName": "minnow-disclosure",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "MinnowOpenEventDetail",
+          "declaration": {
+            "name": "MinnowOpenEventDetail",
+            "module": "../../internal/open-contract.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "MinnowDisclosure",
+          "declaration": {
+            "name": "MinnowDisclosure",
+            "module": "src/components/disclosure/disclosure.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "minnow-disclosure",
+          "declaration": {
+            "name": "MinnowDisclosure",
+            "module": "src/components/disclosure/disclosure.ts"
           }
         }
       ]

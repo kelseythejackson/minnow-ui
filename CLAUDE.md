@@ -123,7 +123,11 @@ docs/                    # long-form guides linked from this file
 | Host-role controls (Switch) | WebKit keeps focus on a host whose `tabindex` is removed, unlike a native control being disabled | Blur the host when it becomes disabled while focused (match native) |
 | Host-role controls (Switch) | WebKit focuses a `tabindex` host on click and `<label for>`, and keeps it in the Tab order, where Safari's defaults neither focus nor tab to a native checkbox | Keep the host focusable and in the Tab order so keyboard users always have a route (WCAG 2.1.1); documented; tests assert native parity in Chromium and Firefox and the difference in WebKit |
 | Switch | Toggling happens in the host's own `click` listener, so page `click` listeners on the switch run after `input` and `change`, and cancelling `click` there does not revert the toggle | Documented as known differences from a native checkbox; tests assert the order and the cancellation rule |
-| Tabs, Accordion | `aria-controls` / `aria-labelledby` between tab and panel | Tab and panel are light-DOM siblings with host roles; parent links them with `internals.ariaControlsElements` / `ariaLabelledByElements` (no IDs). Accordion header `<button>` is in the shadow root and references the light-DOM panel by element reflection; panel `region` labelling is optional per APG |
+| Tabs, Accordion | `aria-controls` / `aria-labelledby` between tab and panel | Tab and panel are light-DOM siblings with host roles; parent links them with `internals.ariaControlsElements` / `ariaLabelledByElements` (no IDs). Accordion composes Disclosure: the header `<button>` and the panel container are both in the disclosure's shadow root (content slotted), so `aria-controls`, and an optional `region` labelled by the button, are same-tree IDs with no element reflection; panel `region` labelling is optional per APG |
+| Disclosure | Native `<details>` / `<summary>`: `summary` has no ARIA role (VoiceOver: "disclosure triangle"), cannot sit inside a heading (Accordion needs a button in a heading), and `toggle` is asynchronous and fires for script changes | A shadow `<button aria-expanded aria-controls>`; Minnow's open contract (section 6) instead of `toggle`; docs recommend native `<details>` when none of this matters |
+| Disclosure | Find-in-page with `hidden="until-found"` through a shadow boundary. `window.find()` does not reveal even native closed content in Chromium or WebKit, so only Firefox can be tested automatically; Safari's support is partial (no scroll to the match) | The shadow content container uses `hidden="until-found"`; `beforematch` (verified in Firefox to fire on the shadow container) opens it through the open contract. Tests assert parity with native `<details>` per engine; Ctrl+F in Chrome and Safari is a Stage 9 manual check |
+| Open-state components | Lit renders asynchronously, so events "after render" would come a microtask later than the user action; closing hidden content with focus inside drops focus to `<body>` | `requestOpen()` flushes the render with `performUpdate()` before dispatching `minnow-open` / `minnow-close`; detect focus inside the content in `willUpdate` (before it is hidden) and focus the documented target in `updated` |
+| All (docs tooling) | The manifest analyzer records an unnamed event when `dispatchEvent` builds the name at run time, and a public `role` field for `x.role =` in a constructor | Dispatch through a module-level helper and document events with `@fires`; set `ElementInternals` roles in a module-level function |
 | Dialog | Focus trap, inertness, naming from slotted heading | Wrap native `<dialog>` + `showModal()`; name via `label` prop or element reflection; test initial focus with slotted content |
 | Tooltip | `aria-describedby` from trigger to tooltip; top-layer positioning | Tooltip owns the relationship via the shared controller; Popover API; Esc dismiss and hoverable content (WCAG 1.4.13) |
 | Menu Button | Roving focus across slotted items; `activeElement` retargeting | Items are light-DOM hosts; controller resolves deep active element |
@@ -143,6 +147,14 @@ New difficulties found during a build are added to this table in the same PR.
   `CustomEvent`, `bubbles: true, composed: true`, state in `detail`. Cancelable "before"
   events are `minnow-before-<verb>`. Events fire on user action only, not on programmatic
   property changes.
+- **Open contract.** Every component with an open state (Disclosure, Accordion, Dialog,
+  Tooltip, Select, Menu Button, Combobox): `open` is a boolean property and attribute,
+  default `false`, that reflects; `show()`, `hide()`, and `toggle(force?)` set it without
+  events. A user action fires cancelable `minnow-before-open` / `minnow-before-close` before
+  the change, then `minnow-open` / `minnow-close` once it has rendered, all with
+  `detail: { open }`; changes made in code fire nothing. If focus is inside the content when
+  it closes, it moves to the documented target. Shared code: `src/internal/open-contract.ts`;
+  rules and per-component misfits: `disclosure.spec.md`.
 - **Slots.** Default slot for primary content; named slots `start` / `end` for adornments.
   Do not use props for content that could be markup.
 - **Forms.** Any control with a value or submit behavior sets `static formAssociated = true`

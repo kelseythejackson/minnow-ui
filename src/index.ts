@@ -5,3 +5,7 @@ export {
 } from './components/button/button.js';
 export { MinnowCheckbox } from './components/checkbox/checkbox.js';
 export { MinnowSwitch } from './components/switch/switch.js';
+export {
+  MinnowDisclosure,
+  type MinnowOpenEventDetail,
+} from './components/disclosure/disclosure.js';
