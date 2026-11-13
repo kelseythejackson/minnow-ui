@@ -62,6 +62,22 @@
             "name": "MinnowOpenEventDetail",
             "module": "./components/disclosure/disclosure.js"
           }
+        },
+        {
+          "kind": "js",
+          "name": "MinnowTooltip",
+          "declaration": {
+            "name": "MinnowTooltip",
+            "module": "./components/tooltip/tooltip.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "MinnowTooltipPlacement",
+          "declaration": {
+            "name": "MinnowTooltipPlacement",
+            "module": "./components/tooltip/tooltip.js"
+          }
         }
       ]
     },
@@ -1379,6 +1395,10 @@
                   "type": {
                     "text": "boolean"
                   }
+                },
+                {
+                  "name": "cancelable",
+                  "default": "true"
                 }
               ]
             }
@@ -2109,6 +2129,566 @@
           "declaration": {
             "name": "MinnowSwitch",
             "module": "src/components/switch/switch.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/tooltip/tooltip.styles.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "styles",
+          "default": "css` :host { display: inline; } :host(:not([open])), :host([hidden]) { display: none; } [part='base'] { box-sizing: border-box; max-inline-size: var(--minnow-tooltip-max-inline-size, var(--minnow-popup-max-inline-size)); overflow: visible; padding-block: var(--minnow-tooltip-padding-block, var(--minnow-space-1)); padding-inline: var(--minnow-tooltip-padding-inline, var(--minnow-space-2)); border-style: solid; border-width: var(--minnow-tooltip-border-width, var(--minnow-border-width)); border-color: var(--minnow-tooltip-border-color, var(--minnow-color-border)); border-radius: var(--minnow-tooltip-radius, var(--minnow-radius-md)); background-color: var(--minnow-tooltip-bg, var(--minnow-color-surface-raised)); color: var(--minnow-tooltip-fg, var(--minnow-color-text)); box-shadow: var(--minnow-tooltip-shadow, var(--minnow-shadow-raised)); font: inherit; letter-spacing: inherit; overflow-wrap: break-word; } [part='base'][data-placement='block-start'] { margin-block-end: var(--minnow-tooltip-offset, var(--minnow-space-1)); } [part='base'][data-placement='block-end'] { margin-block-start: var(--minnow-tooltip-offset, var(--minnow-space-1)); } [part='base'][data-placement='inline-start'] { margin-inline-end: var(--minnow-tooltip-offset, var(--minnow-space-1)); } [part='base'][data-placement='inline-end'] { margin-inline-start: var(--minnow-tooltip-offset, var(--minnow-space-1)); } @media (forced-colors: active) { :host { --minnow-tooltip-bg: Canvas; --minnow-tooltip-fg: CanvasText; --minnow-tooltip-border-color: CanvasText; --minnow-tooltip-shadow: none; } } `",
+          "description": "Styles for minnow-tooltip. Every value is a component token with a semantic fallback from\nsrc/tokens/tokens.css (CLAUDE.md section 4); system colors appear only as token values\ninside the forced-colors block. Logical properties only. Positioning comes from\n`anchoredPopupStyles` (src/internal/anchored-popup.ts), applied before these styles.\n\nClosed: the host itself is display: none. A trigger's aria-describedby reference to a\ndirectly referenced hidden element still includes its text, so the description is available\nwhile closed; hiding only the inner popover would leave it empty (measured in Chromium,\nStage 4).\n\nOffset: a margin on the side facing the trigger, so the trigger's focus ring stays visible.\nWhen the popup flips (`position-try-fallbacks: flip-block, flip-inline`), the browser swaps\nthe margins with it.\n\nReduced motion: there are no transitions or animations, so there is nothing to reduce. Any\nfade added later must be removed under prefers-reduced-motion: reduce (spec, Tokens).\n\nForced colors: Canvas background, CanvasText text and border, no shadow (the border carries\nthe edge). System colors are set only as token values (CLAUDE.md section 4)."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "styles",
+          "declaration": {
+            "name": "styles",
+            "module": "src/components/tooltip/tooltip.styles.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/tooltip/tooltip.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A short description shown when its trigger is hovered or receives keyboard focus. Follows the\nWAI-ARIA APG Tooltip pattern (work in progress) and WCAG 2.2 SC 1.4.13: the host has role\n`tooltip` through `ElementInternals`, and the trigger's focusable element references it as\nits description.",
+          "name": "MinnowTooltip",
+          "cssProperties": [
+            {
+              "description": "Background. Falls back to `--minnow-color-surface-raised`.",
+              "name": "--minnow-tooltip-bg"
+            },
+            {
+              "description": "Text. Falls back to `--minnow-color-text`.",
+              "name": "--minnow-tooltip-fg"
+            },
+            {
+              "description": "Border width. Falls back to `--minnow-border-width`.",
+              "name": "--minnow-tooltip-border-width"
+            },
+            {
+              "description": "Border color (3:1 against the page). Falls back to `--minnow-color-border`.",
+              "name": "--minnow-tooltip-border-color"
+            },
+            {
+              "description": "Corners. Falls back to `--minnow-radius-md`.",
+              "name": "--minnow-tooltip-radius"
+            },
+            {
+              "description": "Block padding. Falls back to `--minnow-space-1`.",
+              "name": "--minnow-tooltip-padding-block"
+            },
+            {
+              "description": "Inline padding. Falls back to `--minnow-space-2`.",
+              "name": "--minnow-tooltip-padding-inline"
+            },
+            {
+              "description": "Gap between the trigger and the tooltip. Falls back to `--minnow-space-1`.",
+              "name": "--minnow-tooltip-offset"
+            },
+            {
+              "description": "Line length before the text wraps. Falls back to `--minnow-popup-max-inline-size`.",
+              "name": "--minnow-tooltip-max-inline-size"
+            },
+            {
+              "description": "Elevation. Falls back to `--minnow-shadow-raised`; none in forced colors.",
+              "name": "--minnow-tooltip-shadow"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The visible tooltip box, in the top layer.",
+              "name": "base"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The tooltip text. Text and inline phrasing only; no links, buttons, or form controls.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "internals",
+              "type": {
+                "text": "ElementInternals"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "explicitTrigger",
+              "type": {
+                "text": "Element | null"
+              },
+              "privacy": "private",
+              "default": "null",
+              "description": "The trigger set through the `trigger` property; wins over `for`."
+            },
+            {
+              "kind": "field",
+              "name": "linkedTrigger",
+              "type": {
+                "text": "Element | null"
+              },
+              "privacy": "private",
+              "default": "null",
+              "description": "The trigger currently linked, and the element that carries the description."
+            },
+            {
+              "kind": "field",
+              "name": "linkedTarget",
+              "type": {
+                "text": "Element | null"
+              },
+              "privacy": "private",
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "pointerOnTrigger",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false",
+              "description": "Where the user's pointer and keyboard focus are (spec, behaviour rules B1–B4)."
+            },
+            {
+              "kind": "field",
+              "name": "pointerOnTooltip",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "keyboardFocused",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "dismissed",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false",
+              "description": "Set by Escape; it does not reopen until the trigger loses hover and focus."
+            },
+            {
+              "kind": "field",
+              "name": "openTimer",
+              "type": {
+                "text": "ReturnType<typeof setTimeout> | undefined"
+              },
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "closeTimer",
+              "type": {
+                "text": "ReturnType<typeof setTimeout> | undefined"
+              },
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "observer",
+              "type": {
+                "text": "MutationObserver | null"
+              },
+              "privacy": "private",
+              "default": "null",
+              "description": "Watches for the trigger being removed or disabled while open (B10)."
+            },
+            {
+              "kind": "field",
+              "name": "htmlFor",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "ID of the trigger element, in the same tree.",
+              "attribute": "for",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "trigger",
+              "type": {
+                "text": "Element | null"
+              },
+              "description": "The trigger element. Setting it wins over `for`; reading it returns the resolved trigger,\nor `null`."
+            },
+            {
+              "kind": "field",
+              "name": "placement",
+              "type": {
+                "text": "MinnowTooltipPlacement"
+              },
+              "default": "'block-start'",
+              "description": "Preferred side of the trigger, in logical terms. Flips when there is no room.",
+              "attribute": "placement",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "hoverDelay",
+              "type": {
+                "text": "number"
+              },
+              "default": "500",
+              "description": "Milliseconds a pointer must rest on the trigger before the tooltip opens.",
+              "attribute": "hover-delay"
+            },
+            {
+              "kind": "field",
+              "name": "focusDelay",
+              "type": {
+                "text": "number"
+              },
+              "default": "0",
+              "description": "Milliseconds after keyboard focus before the tooltip opens.",
+              "attribute": "focus-delay"
+            },
+            {
+              "kind": "field",
+              "name": "closeDelay",
+              "type": {
+                "text": "number"
+              },
+              "default": "150",
+              "description": "Milliseconds the tooltip stays after the pointer leaves, so it can move onto the tooltip.",
+              "attribute": "close-delay"
+            },
+            {
+              "kind": "method",
+              "name": "show",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Opens it anchored to the trigger, without events. Does nothing without a trigger."
+            },
+            {
+              "kind": "method",
+              "name": "toggle",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "force",
+                  "optional": true,
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ],
+              "description": "Toggles, or sets to `force` when given, without events. Returns the new state, which stays\n`false` without a trigger."
+            },
+            {
+              "kind": "method",
+              "name": "closeForAnother",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Closed because another tooltip opened (B9): immediate, with the open contract's events."
+            },
+            {
+              "kind": "method",
+              "name": "clearTimers",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "watchWhileOpen",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Listeners and observers that exist only while open; removed on close and disconnect."
+            },
+            {
+              "kind": "method",
+              "name": "stopWatchingWhileOpen",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "scheduleOpen",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "delay",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ],
+              "description": "B1 / B2: open after a delay, unless dismissed or the trigger is disabled."
+            },
+            {
+              "kind": "method",
+              "name": "scheduleClose",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "B3 / B4: close after the grace period once neither hover nor keyboard focus remains."
+            },
+            {
+              "kind": "field",
+              "name": "handleTriggerPointerEnter",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleTriggerPointerLeave",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleTooltipPointerEnter",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleTooltipPointerLeave",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleTriggerFocusIn",
+              "privacy": "private",
+              "readonly": true,
+              "description": "B2: keyboard focus only; a click or tap does not match :focus-visible (B8, Deviations)."
+            },
+            {
+              "kind": "field",
+              "name": "handleTriggerFocusOut",
+              "privacy": "private",
+              "readonly": true,
+              "description": "B4: blur closes at once when the pointer is not over the trigger or tooltip."
+            },
+            {
+              "kind": "field",
+              "name": "handleDocumentKeydown",
+              "privacy": "private",
+              "readonly": true,
+              "description": "B5: Escape dismisses from anywhere without moving focus or the pointer, and cannot be\ncancelled (decision G). The event is consumed so an enclosing dialog does not also close."
+            },
+            {
+              "kind": "method",
+              "name": "linkTrigger",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Links the trigger's description target to this tooltip (spec, \"Description controller\"),\nwhether or not the tooltip is visible. A Minnow trigger that has not rendered yet is linked\nonce it has."
+            },
+            {
+              "kind": "method",
+              "name": "unlinkTrigger",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "name": "open",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Whether the content is shown. Reflects to the `open` attribute.",
+              "attribute": "open",
+              "reflects": true
+            },
+            {
+              "kind": "method",
+              "name": "hide",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Closes without firing events."
+            },
+            {
+              "kind": "method",
+              "name": "requestOpen",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "next",
+                  "type": {
+                    "text": "boolean"
+                  }
+                },
+                {
+                  "name": "cancelable",
+                  "default": "true"
+                }
+              ]
+            }
+          ],
+          "events": [
+            {
+              "description": "A hover or keyboard focus is about to open it. Cancelable. `detail: { open: true }`.",
+              "name": "minnow-before-open"
+            },
+            {
+              "description": "Pointer leave, blur, Escape, or another tooltip opening is about to close it. Cancelable, except for Escape. `detail: { open: false }`.",
+              "name": "minnow-before-close"
+            },
+            {
+              "description": "The user opened it; it is shown and positioned. `detail: { open: true }`.",
+              "name": "minnow-open"
+            },
+            {
+              "description": "The user closed it. `detail: { open: false }`.",
+              "name": "minnow-close"
+            }
+          ],
+          "attributes": [
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "ID of the trigger element, in the same tree.",
+              "name": "for",
+              "default": "''",
+              "fieldName": "htmlFor"
+            },
+            {
+              "type": {
+                "text": "MinnowTooltipPlacement"
+              },
+              "description": "Preferred side of the trigger, in logical terms. Flips when there is no room.",
+              "name": "placement",
+              "default": "'block-start'",
+              "fieldName": "placement"
+            },
+            {
+              "type": {
+                "text": "number"
+              },
+              "description": "Milliseconds a pointer must rest on the trigger before the tooltip opens.",
+              "name": "hover-delay",
+              "default": "500",
+              "fieldName": "hoverDelay"
+            },
+            {
+              "type": {
+                "text": "number"
+              },
+              "description": "Milliseconds after keyboard focus before the tooltip opens.",
+              "name": "focus-delay",
+              "default": "0",
+              "fieldName": "focusDelay"
+            },
+            {
+              "type": {
+                "text": "number"
+              },
+              "description": "Milliseconds the tooltip stays after the pointer leaves, so it can move onto the tooltip.",
+              "name": "close-delay",
+              "default": "150",
+              "fieldName": "closeDelay"
+            },
+            {
+              "name": "open",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Whether it is shown. Reflects. Has no effect without a trigger.",
+              "fieldName": "open"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "summary": "Tooltip. Spec: src/components/tooltip/tooltip.spec.md",
+          "tagName": "minnow-tooltip",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "MinnowTooltip",
+          "declaration": {
+            "name": "MinnowTooltip",
+            "module": "src/components/tooltip/tooltip.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "minnow-tooltip",
+          "declaration": {
+            "name": "MinnowTooltip",
+            "module": "src/components/tooltip/tooltip.ts"
           }
         }
       ]

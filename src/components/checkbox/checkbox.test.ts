@@ -2,6 +2,7 @@ import { html, type TemplateResult } from 'lit';
 import { expect, fixture, oneEvent } from '@open-wc/testing';
 import { emulateMedia, sendKeys, sendMouse } from '@web/test-runner-commands';
 import { MinnowCheckbox } from './checkbox.js';
+import { addDescription, removeDescription } from '../../internal/describedby-controller.js';
 
 function control(el: MinnowCheckbox): HTMLInputElement {
   const input = el.shadowRoot?.querySelector<HTMLInputElement>('[part="control"]');
@@ -1332,6 +1333,27 @@ describe('minnow-checkbox', () => {
           await expect(styleOf(el, 'indicator').color).to.equal(resolveColor('GrayText'));
         }
       });
+    });
+  });
+
+  // Package-internal description hook added for Tooltip (tooltip.spec.md decision I).
+  describe('description target', () => {
+    it('a description added to the host lands on the inner <input>', async () => {
+      const wrapper = await fixture<HTMLDivElement>(html`
+        <div>
+          <minnow-checkbox>Save</minnow-checkbox>
+          <p id="desc">Saves the draft</p>
+        </div>
+      `);
+      const el = wrapper.querySelector<MinnowCheckbox>('minnow-checkbox')!;
+      await el.updateComplete;
+      const desc = wrapper.querySelector('#desc')!;
+      const inner = el.shadowRoot!.querySelector('[part="control"]')!;
+      await expect(addDescription(el, desc) === inner).to.equal(true);
+      await expect((inner.ariaDescribedByElements ?? []).map((e) => e.id)).to.deep.equal(['desc']);
+      await expect(el.getAttributeNames().filter((n) => n.startsWith('aria-'))).to.deep.equal([]);
+      removeDescription(inner, desc);
+      await expect(inner.ariaDescribedByElements).to.equal(null);
     });
   });
 });

@@ -2,6 +2,7 @@ import { html, type TemplateResult } from 'lit';
 import { expect, fixture, oneEvent } from '@open-wc/testing';
 import { emulateMedia, sendKeys, sendMouse } from '@web/test-runner-commands';
 import { MinnowButton } from './button.js';
+import { addDescription, removeDescription } from '../../internal/describedby-controller.js';
 
 function base(el: MinnowButton): HTMLButtonElement {
   const button = el.shadowRoot?.querySelector<HTMLButtonElement>('[part="base"]');
@@ -882,6 +883,27 @@ describe('minnow-button', () => {
         const el = await fixture<MinnowButton>(html`<minnow-button disabled>Save</minnow-button>`);
         await expect(styleOf(el).color).to.equal(resolveColor('GrayText'));
       });
+    });
+  });
+
+  // Package-internal description hook added for Tooltip (tooltip.spec.md decision I).
+  describe('description target', () => {
+    it('a description added to the host lands on the inner <button>', async () => {
+      const wrapper = await fixture<HTMLDivElement>(html`
+        <div>
+          <minnow-button>Save</minnow-button>
+          <p id="desc">Saves the draft</p>
+        </div>
+      `);
+      const el = wrapper.querySelector<MinnowButton>('minnow-button')!;
+      await el.updateComplete;
+      const desc = wrapper.querySelector('#desc')!;
+      const inner = el.shadowRoot!.querySelector('[part="base"]')!;
+      await expect(addDescription(el, desc) === inner).to.equal(true);
+      await expect((inner.ariaDescribedByElements ?? []).map((e) => e.id)).to.deep.equal(['desc']);
+      await expect(el.getAttributeNames().filter((n) => n.startsWith('aria-'))).to.deep.equal([]);
+      removeDescription(inner, desc);
+      await expect(inner.ariaDescribedByElements).to.equal(null);
     });
   });
 });

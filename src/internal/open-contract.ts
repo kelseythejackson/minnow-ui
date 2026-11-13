@@ -36,9 +36,10 @@ export declare class OpenContractInterface {
 
   /**
    * Applies a change requested by the user. Returns `false` if a `minnow-before-*` listener
-   * cancelled it or the state is already `next`.
+   * cancelled it or the state is already `next`. `cancelable: false` makes the before-event
+   * non-cancelable (Tooltip's Escape dismissal, tooltip.spec.md decision G).
    */
-  protected requestOpen(next: boolean): boolean;
+  protected requestOpen(next: boolean, cancelable?: boolean): boolean;
 }
 
 /**
@@ -85,13 +86,13 @@ export function OpenContractMixin<T extends Constructor<LitElement>>(
       return this.open;
     }
 
-    protected requestOpen(next: boolean): boolean {
+    protected requestOpen(next: boolean, cancelable = true): boolean {
       if (next === this.open) return false;
       const proceed = dispatchOpenEvent(
         this,
         next ? 'minnow-before-open' : 'minnow-before-close',
         next,
-        true,
+        cancelable,
       );
       if (!proceed) return false;
       this.open = next;

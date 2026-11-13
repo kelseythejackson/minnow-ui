@@ -86,6 +86,10 @@
   /* Size scale (step name = size in px at a 16px root) */
   --minnow-scale-size-16: 1rem;
   --minnow-scale-size-24: 1.5rem;
+  --minnow-scale-size-320: 20rem;
+
+  /* Shadow scale (step name = blur radius in px) */
+  --minnow-scale-shadow-8: 0 0.125rem 0.5rem rgb(17 17 20 / 0.2);
 
   /* Focus ring primitives */
   --minnow-scale-outline-width-2: 2px;
@@ -138,6 +142,11 @@
 
   /* Minimum pointer target size (WCAG 2.2 SC 2.5.8, CLAUDE.md 3.6: 24×24 CSS px) */
   --minnow-target-size-min: var(--minnow-scale-size-24);
+
+  /* Popups: tooltips, listboxes, menus (anchored to a trigger, in the top layer) */
+  --minnow-shadow-raised: var(--minnow-scale-shadow-8);
+  --minnow-popup-max-inline-size: var(--minnow-scale-size-320);
+  --minnow-popup-max-block-size: var(--minnow-scale-size-320);
 
   /* Focus ring (CLAUDE.md 3.5: visible, at least 3:1 against adjacent colors) */
   --minnow-focus-ring-width: var(--minnow-scale-outline-width-2);

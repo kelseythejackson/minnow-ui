@@ -9,3 +9,4 @@ export {
   MinnowDisclosure,
   type MinnowOpenEventDetail,
 } from './components/disclosure/disclosure.js';
+export { MinnowTooltip, type MinnowTooltipPlacement } from './components/tooltip/tooltip.js';

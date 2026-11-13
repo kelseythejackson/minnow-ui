@@ -3,6 +3,7 @@ import { customElement, property } from 'lit/decorators.js';
 import { live } from 'lit/directives/live.js';
 import type { PropertyValues } from 'lit';
 import { CheckedStateMixin } from '../../internal/checked-state.js';
+import { descriptionTarget } from '../../internal/describedby-controller.js';
 import { styles } from './checkbox.styles.js';
 
 /**
@@ -158,6 +159,15 @@ export class MinnowCheckbox extends CheckedStateMixin(LitElement) {
   private readonly handleChange = (): void => {
     this.dispatchEvent(new Event('change', { bubbles: true }));
   };
+
+  /**
+   * @internal Package-internal hook for the description controller
+   * (src/internal/describedby-controller.ts): descriptions such as a `minnow-tooltip` attach to
+   * the inner native checkbox, which is the element with the checkbox role.
+   */
+  [descriptionTarget](): Element | null {
+    return this.input;
+  }
 
   override render() {
     // The input has no name, value, or form owner in the shadow root; the host reports value

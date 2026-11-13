@@ -2,6 +2,7 @@ import { LitElement, html, nothing } from 'lit';
 import { customElement, property, state } from 'lit/decorators.js';
 import { FormAssociatedMixin } from '../../internal/form-associated.js';
 import { resetForm, submitForm } from '../../internal/form-actions.js';
+import { descriptionTarget } from '../../internal/describedby-controller.js';
 import { styles } from './button.styles.js';
 
 /** Values accepted by `MinnowButton.type`. */
@@ -109,6 +110,15 @@ export class MinnowButton extends FormAssociatedMixin(LitElement) {
     if (this.type === 'submit') submitForm(this.internals, this.name, this.value);
     else if (this.type === 'reset') resetForm(this.internals);
   };
+
+  /**
+   * @internal Package-internal hook for the description controller
+   * (src/internal/describedby-controller.ts): descriptions such as a `minnow-tooltip` attach to
+   * the inner native button, which is the element with the button role.
+   */
+  [descriptionTarget](): Element | null {
+    return this.renderRoot?.querySelector('[part="base"]') ?? null;
+  }
 
   private readonly handleSlotChange = (event: Event): void => {
     const slot = event.target as HTMLSlotElement;
