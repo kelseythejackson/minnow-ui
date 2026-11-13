@@ -1,0 +1,127 @@
+# Minnow build backlog
+
+Drafted 2026-11-12. This expands CLAUDE.md section 9 with dependencies and a build order chosen
+so that no component waits on one scheduled after it. It **proposes a reorder**; CLAUDE.md
+section 9 is unchanged and wins until the two are reconciled (see "Follow-ups").
+
+## Status
+
+| Component   | Status                                                                            |
+| ----------- | --------------------------------------------------------------------------------- |
+| Button      | Built and merged                                                                  |
+| Checkbox    | Built and merged; Stage 9 manual results and Stage 10 reviewer approval pending   |
+| Select      | Spec approved 2026-11-12 (not in CLAUDE.md section 9 yet); build waits on Tooltip |
+| Switch      | Not started                                                                       |
+| Disclosure  | Not started                                                                       |
+| Accordion   | Not started                                                                       |
+| Tabs        | Not started                                                                       |
+| Dialog      | Not started                                                                       |
+| Tooltip     | Not started                                                                       |
+| Menu Button | Not started                                                                       |
+| Combobox    | Not started                                                                       |
+
+## What blocks what: shared foundations
+
+Components rarely depend on each other directly. They depend on shared contracts and code that
+the first component to need them establishes. These are the real bottlenecks.
+
+| Foundation                                                                                                                    | Established by                        | Needed by                                                 | Status                                                  |
+| ----------------------------------------------------------------------------------------------------------------------------- | ------------------------------------- | --------------------------------------------------------- | ------------------------------------------------------- |
+| Form association (`form-associated.ts`, `form-actions.ts`, `fieldset-disabled.ts`)                                            | Button                                | Every form control                                        | Done                                                    |
+| Form value and validation (`form-control.ts`)                                                                                 | Checkbox                              | Switch, Select, Combobox                                  | Done. Select adds an optional `validationAnchor()` hook |
+| Open contract: the `open` property and the `minnow-open` / `minnow-close` events                                              | Disclosure                            | Accordion, Dialog, Tooltip, Select, Menu Button, Combobox | Not started. Gates six components                       |
+| Anchored popup: Popover API, CSS anchor positioning, popup tokens (`--minnow-shadow-raised`, `--minnow-popup-max-block-size`) | Tooltip                               | Select, Menu Button, Combobox                             | Not started. Gates three components                     |
+| Description controller (cross-root `aria-describedby`)                                                                        | Tooltip                               | Retrofit to Button and Checkbox; Select, Combobox         | Not started                                             |
+| Element-reflection links (`ariaControlsElements`, `ariaLabelledByElements`)                                                   | Accordion or Tabs, whichever is first | The other of the two                                      | Not started                                             |
+| Roving tabindex controller                                                                                                    | Tabs                                  | Menu Button                                               | Not started                                             |
+| Type-ahead                                                                                                                    | Select                                | Menu Button                                               | Not started                                             |
+| Listbox with `aria-activedescendant`, and `minnow-option`                                                                     | Select                                | Combobox                                                  | Spec approved                                           |
+| Modal top layer and focus restoration (native `<dialog>`)                                                                     | Dialog                                | Nothing else in this backlog                              | Not started                                             |
+
+## Dependency graph
+
+```mermaid
+graph LR
+  Button[Button: done] --> MenuButton[Menu Button]
+  Checkbox[Checkbox: done] --> Switch
+  Checkbox --> Select
+  Disclosure --> Accordion
+  Disclosure --> Dialog
+  Disclosure --> Tooltip
+  Tooltip --> Select
+  Tooltip --> MenuButton
+  Tabs --> MenuButton
+  Select --> MenuButton
+  Select --> Combobox
+```
+
+The longest chain is **Disclosure → Tooltip → Select → Combobox**. Anything that delays a
+component on that chain delays everything after it. Switch, Accordion, Dialog, and Menu Button
+are leaves: nothing waits on them, so they can be built whenever there is capacity.
+
+## Build order
+
+| #   | Component       | Needs first                                          | Establishes                                                  | Unblocks                                                                   |
+| --- | --------------- | ---------------------------------------------------- | ------------------------------------------------------------ | -------------------------------------------------------------------------- |
+| 1   | Button (done)   | Nothing                                              | Form association, tokens, test setup                         | Menu Button                                                                |
+| 2   | Checkbox (done) | Button's form association                            | Form value and validation mixin                              | Switch, Select, Combobox                                                   |
+| 3   | Switch          | Checkbox                                             | First host-role control (`ElementInternals` role and states) | Nothing (leaf)                                                             |
+| 4   | Disclosure      | Nothing                                              | Open contract                                                | Accordion, Dialog, Tooltip, and everything with a popup                    |
+| 5   | Tooltip         | Disclosure                                           | Anchored popup, description controller                       | Select, Menu Button, Combobox; description support for Button and Checkbox |
+| 6   | Select          | Checkbox, Disclosure, Tooltip                        | Type-ahead, listbox with active descendant, `minnow-option`  | Menu Button, Combobox                                                      |
+| 7   | Accordion       | Disclosure                                           | Parent/child coordination, element-reflection links          | Nothing (leaf)                                                             |
+| 8   | Tabs            | Nothing (reuses Accordion's links if built after it) | Roving tabindex controller                                   | Menu Button                                                                |
+| 9   | Dialog          | Disclosure                                           | Modal top layer, focus restoration                           | Nothing (leaf)                                                             |
+| 10  | Menu Button     | Button, Tooltip, Tabs, Select                        | Menu with roving focus in a popup                            | Nothing (leaf)                                                             |
+| 11  | Combobox        | Select and everything above                          | Editable combobox with filtering                             | Nothing (last)                                                             |
+
+Changes from CLAUDE.md section 9:
+
+- **Tooltip moves from 8th to 5th.** It establishes the anchored popup that Select, Menu Button,
+  and Combobox all need, so leaving it late holds up three components.
+- **Select is added at 6th**, directly after Tooltip, as approved in its spec (decision H).
+- **Accordion, Tabs, and Dialog move after Select.** Nothing on the long chain needs them.
+  Tabs must still come before Menu Button.
+- Switch stays 3rd because it is small and reuses the Checkbox machinery while it is fresh, but
+  it is a leaf and can move anywhere.
+
+## Working in parallel
+
+If more than one person or session is building, these groups have no unmet dependencies inside
+them and can run at the same time:
+
+| Wave | Can start once       | Components                                 |
+| ---- | -------------------- | ------------------------------------------ |
+| 1    | Now                  | Switch, Disclosure, Tabs                   |
+| 2    | Disclosure is merged | Tooltip, Accordion, Dialog                 |
+| 3    | Tooltip is merged    | Select, then Menu Button (also needs Tabs) |
+| 4    | Select is merged     | Combobox                                   |
+
+Every component PR touches the same shared files: `CLAUDE.md` section 5, `src/tokens/tokens.css`,
+`src/index.ts`, and the `exports` map in `package.json`. Merge one component at a time and
+rebase the others to avoid conflicts there.
+
+## Risks to the order
+
+- **Tooltip is on the long chain and its APG pattern may be unsettled.** From memory, the APG
+  marks the Tooltip pattern as work in progress; **verify** in Tooltip's Stage 1. If the Tooltip
+  spec stalls, build the anchored popup foundation on its own (styles and tokens in
+  `src/internal/` and `tokens.css`) so Select is not held up, and let Tooltip adopt it later.
+- **The open contract is decided in Disclosure but used by six components.** Review Disclosure's
+  Stage 2 API with Dialog, Tooltip, and Select in mind (cancelable `minnow-before-*` events,
+  whether events fire for programmatic changes), so later components do not force a change.
+- **Focus when a focused control becomes disabled** (Button audit H1, Checkbox decision G) is
+  still open and applies to every control that can be disabled. Decide it before Switch.
+
+## Follow-ups
+
+Each change to CLAUDE.md is shown as a diff for approval before editing.
+
+- CLAUDE.md section 9: replace the table with the build order above, or link to this file.
+- CLAUDE.md sections 2, 3.3, and 6: the notes listed in `select.spec.md` under "Reviewer
+  decisions" (naming exception for `minnow-option`, shadow-root ARIA widgets, native-shaped
+  form events).
+- After Tooltip: add description support to Button and Checkbox (deferred in both specs).
+- Checkbox: record Stage 9 manual results and Stage 10 approval.
+- Not blocking any build: replace placeholder token values; add the `LICENSE` file (see
+  `docs/decisions.md`).
