@@ -4,11 +4,44 @@
  *
  * Public API is read from the class JSDoc tags required by CLAUDE.md section 6:
  * @attr, @fires, @slot, @csspart, @cssprop. The analyzer handles these natively.
+ *
+ * src/internal/ is analyzed so members that components get from the shared form mixins
+ * (FormAssociatedMixin, FormControlMixin) appear on each component. The internal modules are
+ * not exported by the package, so `dropInternalModules` removes them from the output after
+ * inheritance has been resolved.
  */
+
+const INTERNAL = 'src/internal/';
+
+/** Removes src/internal modules and references to them; inherited members stay. */
+function dropInternalModules() {
+  return {
+    name: 'minnow-drop-internal-modules',
+    packageLinkPhase({ customElementsManifest }) {
+      const isInternal = (ref) => (ref?.module ?? '').replace(/^\//, '').startsWith(INTERNAL);
+      customElementsManifest.modules = customElementsManifest.modules.filter(
+        (mod) => !mod.path.startsWith(INTERNAL),
+      );
+      for (const mod of customElementsManifest.modules) {
+        for (const decl of mod.declarations ?? []) {
+          if (decl.mixins) {
+            decl.mixins = decl.mixins.filter((mixin) => !isInternal(mixin));
+            if (!decl.mixins.length) delete decl.mixins;
+          }
+          for (const item of [...(decl.members ?? []), ...(decl.attributes ?? [])]) {
+            if (isInternal(item.inheritedFrom)) delete item.inheritedFrom;
+          }
+        }
+      }
+    },
+  };
+}
+
 export default {
   globs: ['src/**/*.ts'],
-  exclude: ['src/**/*.test.ts', 'src/internal/**'],
+  exclude: ['src/**/*.test.ts'],
   outdir: '.',
   litelement: true,
   packagejson: false,
+  plugins: [dropInternalModules()],
 };

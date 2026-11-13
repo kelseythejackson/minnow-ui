@@ -30,6 +30,630 @@
             "name": "MinnowToggleEventDetail",
             "module": "./components/button/button.js"
           }
+        },
+        {
+          "kind": "js",
+          "name": "MinnowCheckbox",
+          "declaration": {
+            "name": "MinnowCheckbox",
+            "module": "./components/checkbox/checkbox.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/checkbox/checkbox.styles.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "styles",
+          "default": "css` :host { display: inline-block; } :host([hidden]) { display: none; } [part='base'] { display: inline-grid; grid-template-areas: 'control label'; align-items: center; column-gap: var(--minnow-checkbox-gap, var(--minnow-space-2)); box-sizing: border-box; min-inline-size: var(--minnow-checkbox-min-size, var(--minnow-target-size-min)); min-block-size: var(--minnow-checkbox-min-size, var(--minnow-target-size-min)); color: var(--minnow-checkbox-fg, var(--minnow-color-text)); cursor: pointer; } [part='control'], [part='indicator'] { grid-area: control; justify-self: center; inline-size: var(--minnow-checkbox-size, var(--minnow-control-size)); block-size: var(--minnow-checkbox-size, var(--minnow-control-size)); } [part='control'] { appearance: none; box-sizing: border-box; margin: var(--minnow-space-0); border-width: var(--minnow-checkbox-border-width, var(--minnow-border-width)); border-style: solid; border-color: var(--minnow-checkbox-border-color, var(--minnow-color-border)); border-radius: var(--minnow-checkbox-radius, var(--minnow-radius-sm)); background-color: var(--minnow-checkbox-bg, var(--minnow-color-surface)); cursor: inherit; } /* Clicks pass through the indicator to the input. */ [part='indicator'] { display: block; pointer-events: none; color: var(--minnow-checkbox-indicator-color, var(--minnow-color-action-fg)); } [part='indicator'] svg { display: block; inline-size: inherit; block-size: inherit; forced-color-adjust: auto; } [part='label'] { grid-area: label; } /* Indicator: checkmark when checked, dash when indeterminate (which takes precedence). */ .check, .dash { display: none; } :host(:state(checked)) .check { display: inline; } :host(:state(indeterminate)) .check { display: none; } :host(:state(indeterminate)) .dash { display: inline; } :host(:state(checked)) [part='control'], :host(:state(indeterminate)) [part='control'] { border-color: var(--minnow-checkbox-bg-checked, var(--minnow-color-action-bg)); background-color: var(--minnow-checkbox-bg-checked, var(--minnow-color-action-bg)); } /* Hover only on devices that hover, so touch does not leave a sticky hover color. */ @media (hover: hover) { [part='base']:hover [part='control'] { border-color: var(--minnow-checkbox-border-color-hover, var(--minnow-color-action-bg)); } :host(:state(checked)) [part='base']:hover [part='control'], :host(:state(indeterminate)) [part='base']:hover [part='control'] { border-color: var(--minnow-checkbox-bg-checked-hover, var(--minnow-color-action-bg-hover)); background-color: var( --minnow-checkbox-bg-checked-hover, var(--minnow-color-action-bg-hover) ); } } /* Focus: replace the UA ring only where a visible replacement is drawn (CLAUDE.md 3.5). */ [part='control']:focus-visible { outline-style: solid; outline-width: var(--minnow-checkbox-focus-ring-width, var(--minnow-focus-ring-width)); outline-color: var(--minnow-checkbox-focus-ring-color, var(--minnow-focus-ring-color)); outline-offset: var(--minnow-checkbox-focus-ring-offset, var(--minnow-focus-ring-offset)); } [part='control']:focus:not(:focus-visible) { outline-style: none; } /* Disabled: own attribute or a disabled ancestor. After the checked rules, so it wins. */ :host(:state(disabled)) [part='base'] { color: var(--minnow-checkbox-fg-disabled, var(--minnow-color-disabled-fg)); cursor: not-allowed; } :host(:state(disabled)) [part='control'], :host(:state(disabled)) [part='base']:hover [part='control'] { border-color: var(--minnow-checkbox-border-color-disabled, var(--minnow-color-disabled-fg)); background-color: var(--minnow-checkbox-bg-disabled, var(--minnow-color-disabled-bg)); } :host(:state(disabled)) [part='indicator'] { color: var(--minnow-checkbox-fg-disabled, var(--minnow-color-disabled-fg)); } /* * Forced colors: give the box a ButtonText edge on Canvas, draw the indicator in CanvasText * (checked keeps the Canvas background, so state is shown by the mark, not by fill), and use * GrayText for disabled. System colors are set only as token values (CLAUDE.md section 4). */ @media (forced-colors: active) { :host { --minnow-checkbox-border-color: ButtonText; --minnow-checkbox-border-color-hover: ButtonText; --minnow-checkbox-bg: Canvas; --minnow-checkbox-bg-checked: Canvas; --minnow-checkbox-bg-checked-hover: Canvas; --minnow-checkbox-indicator-color: CanvasText; --minnow-checkbox-border-color-disabled: GrayText; --minnow-checkbox-bg-disabled: Canvas; --minnow-checkbox-fg-disabled: GrayText; } /* The checked rule paints the border with the checked background; keep the edge. */ :host(:state(checked):not(:state(disabled))) [part='control'], :host(:state(indeterminate):not(:state(disabled))) [part='control'] { border-color: var(--minnow-checkbox-border-color); } } `",
+          "description": "Styles for minnow-checkbox. Every value is a component token with a semantic fallback from\nsrc/tokens/tokens.css (CLAUDE.md section 4); system colors appear only as token values\ninside the forced-colors block. Logical properties only.\n\nState styling uses custom states set through `ElementInternals` (`:state(checked)`,\n`:state(indeterminate)`, `:state(disabled)`); `disabled` also covers `<fieldset disabled>`.\n\nThe native input is the box (`appearance: none`); the checkmark or dash is an SVG layered\nover it in the same grid area, drawn with `currentColor` so forced colors keep it visible.\n\nReduced motion: the checkbox has no transitions or animations, so there is nothing to\nreduce. Any motion added later must use motion tokens and honor prefers-reduced-motion."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "styles",
+          "declaration": {
+            "name": "styles",
+            "module": "src/components/checkbox/checkbox.styles.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/checkbox/checkbox.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A checkbox with checked, unchecked, and mixed (indeterminate) states that takes part in\nforms. Implements the WAI-ARIA APG Checkbox pattern with a native `<input type=\"checkbox\">`\nin its shadow root.",
+          "name": "MinnowCheckbox",
+          "cssProperties": [
+            {
+              "description": "Box inline and block size. Falls back to `--minnow-control-size`.",
+              "name": "--minnow-checkbox-size"
+            },
+            {
+              "description": "Box corner radius. Falls back to `--minnow-radius-sm`.",
+              "name": "--minnow-checkbox-radius"
+            },
+            {
+              "description": "Box border width. Falls back to `--minnow-border-width`.",
+              "name": "--minnow-checkbox-border-width"
+            },
+            {
+              "description": "Box border when unchecked. Falls back to `--minnow-color-border`.",
+              "name": "--minnow-checkbox-border-color"
+            },
+            {
+              "description": "Box border when unchecked, on hover. Falls back to `--minnow-color-action-bg`.",
+              "name": "--minnow-checkbox-border-color-hover"
+            },
+            {
+              "description": "Box background when unchecked. Falls back to `--minnow-color-surface`.",
+              "name": "--minnow-checkbox-bg"
+            },
+            {
+              "description": "Box background and border when checked or indeterminate. Falls back to `--minnow-color-action-bg`.",
+              "name": "--minnow-checkbox-bg-checked"
+            },
+            {
+              "description": "Box background and border when checked or indeterminate, on hover. Falls back to `--minnow-color-action-bg-hover`.",
+              "name": "--minnow-checkbox-bg-checked-hover"
+            },
+            {
+              "description": "Checkmark and dash. Falls back to `--minnow-color-action-fg`.",
+              "name": "--minnow-checkbox-indicator-color"
+            },
+            {
+              "description": "Label text. Falls back to `--minnow-color-text`.",
+              "name": "--minnow-checkbox-fg"
+            },
+            {
+              "description": "Box border when disabled. Falls back to `--minnow-color-disabled-fg`.",
+              "name": "--minnow-checkbox-border-color-disabled"
+            },
+            {
+              "description": "Box background when disabled. Falls back to `--minnow-color-disabled-bg`.",
+              "name": "--minnow-checkbox-bg-disabled"
+            },
+            {
+              "description": "Label text and indicator when disabled. Falls back to `--minnow-color-disabled-fg`.",
+              "name": "--minnow-checkbox-fg-disabled"
+            },
+            {
+              "description": "Space between the box and the label. Falls back to `--minnow-space-2`.",
+              "name": "--minnow-checkbox-gap"
+            },
+            {
+              "description": "Minimum block and inline size of `base` (24×24 CSS px target). Falls back to `--minnow-target-size-min`.",
+              "name": "--minnow-checkbox-min-size"
+            },
+            {
+              "description": "Focus outline color. Falls back to `--minnow-focus-ring-color`.",
+              "name": "--minnow-checkbox-focus-ring-color"
+            },
+            {
+              "description": "Focus outline width. Falls back to `--minnow-focus-ring-width`.",
+              "name": "--minnow-checkbox-focus-ring-width"
+            },
+            {
+              "description": "Focus outline offset. Falls back to `--minnow-focus-ring-offset`.",
+              "name": "--minnow-checkbox-focus-ring-offset"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The `<label>` that wraps the box and the label text; the pointer target.",
+              "name": "base"
+            },
+            {
+              "description": "The native `<input type=\"checkbox\">`, drawn as the box.",
+              "name": "control"
+            },
+            {
+              "description": "The checkmark or dash drawn over the box.",
+              "name": "indicator"
+            },
+            {
+              "description": "Container for the default slot.",
+              "name": "label"
+            }
+          ],
+          "slots": [
+            {
+              "description": "Label text. Names the checkbox; clicking it toggles the checkbox.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "shadowRootOptions",
+              "type": {
+                "text": "ShadowRootInit"
+              },
+              "static": true,
+              "default": "{ ...LitElement.shadowRootOptions, delegatesFocus: true, }",
+              "description": "Focus goes to the inner native input: one tab stop, no host `tabindex`."
+            },
+            {
+              "kind": "field",
+              "name": "checkedValue",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "indeterminateValue",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "checkedPendingRender",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false",
+              "description": "`checked` changed in code and the inner input has not been re-rendered yet."
+            },
+            {
+              "kind": "field",
+              "name": "indeterminatePendingRender",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "checkedDirty",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false",
+              "description": "Set once the live state has been changed by the user or by script. From then on, the\n`checked` attribute no longer changes `checked` (native dirty checkedness flag)."
+            },
+            {
+              "kind": "field",
+              "name": "checked",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Live checked state. Starts from `defaultChecked`; has no attribute (the `checked`\nattribute sets `defaultChecked`, as natively)."
+            },
+            {
+              "kind": "field",
+              "name": "defaultCheckedValue",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "defaultChecked",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Initial checked state, restored on form reset. Set by the `checked` attribute. Until the\nstate is dirty, `checked` follows it at once (native).",
+              "attribute": "checked",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "indeterminate",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows the mixed state. Cleared when the user toggles. Not submitted and not reset.",
+              "attribute": "indeterminate"
+            },
+            {
+              "kind": "field",
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "The checkbox must be checked for its form to submit.",
+              "attribute": "required",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "default": "'on'",
+              "description": "Value submitted with `name` when checked.",
+              "attribute": "value",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Accessible name when there is no visible label text.",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "input",
+              "type": {
+                "text": "HTMLInputElement | null"
+              },
+              "privacy": "private",
+              "description": "The inner native checkbox, once rendered.",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "applyDefaultChecked",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Sets the live state to the default without marking it dirty (attribute change, reset)."
+            },
+            {
+              "kind": "method",
+              "name": "formValue",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "FormValue"
+                }
+              },
+              "description": "Submits `name=value` only when checked; the restore state records checkedness."
+            },
+            {
+              "kind": "method",
+              "name": "validationTarget",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "HTMLInputElement | null"
+                }
+              },
+              "description": "Copies the state that affects validity onto the inner input first, so validity is\ncurrent even before the next render (e.g. `el.checked = true; el.checkValidity()`).\n`checked` is copied only when code changed it: during a user click the input already\nholds the new state, and copying the old one would undo the toggle."
+            },
+            {
+              "kind": "field",
+              "name": "forwardHostClick",
+              "privacy": "private",
+              "readonly": true,
+              "description": "A click aimed at the host itself (an external `<label for>`, `host.click()`, or a click\non bare slotted text) does not reach the inner input. Replace it with a click on the\ninput, which toggles natively and reaches host listeners once (spec, decision D)."
+            },
+            {
+              "kind": "field",
+              "name": "handleLabelClick",
+              "privacy": "private",
+              "readonly": true,
+              "description": "Shadow content other than the input (the label text, the indicator) gets its own click\nbefore the label re-dispatches it to the input. Stop that first click at the label, so\nhost listeners see one click per activation, like a native checkbox."
+            },
+            {
+              "kind": "field",
+              "name": "handleInput",
+              "privacy": "private",
+              "readonly": true,
+              "description": "User toggle (click, Space, label): `input` fires after the native state changed."
+            },
+            {
+              "kind": "field",
+              "name": "handleChange",
+              "privacy": "private",
+              "readonly": true,
+              "description": "The native `change` is not composed and stops at the shadow root; re-fire it on the host."
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Disables the checkbox: removes it from the tab order, blocks activation, and leaves it out of the form data and validation.",
+              "attribute": "disabled",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Form field name. Nothing is submitted while it is empty.",
+              "attribute": "name",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "form",
+              "type": {
+                "text": "HTMLFormElement | null"
+              },
+              "description": "The owning form, or `null`. Use the `form` attribute to associate with a form by ID.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "customValidityMessage",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "private",
+              "default": "''"
+            },
+            {
+              "kind": "field",
+              "name": "labels",
+              "type": {
+                "text": "NodeList"
+              },
+              "description": "`<label>` elements associated with the control.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "validity",
+              "type": {
+                "text": "ValidityState"
+              },
+              "description": "The control's validity state, current even right after a property change.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "validationMessage",
+              "type": {
+                "text": "string"
+              },
+              "description": "The browser's validation message, or `''` when valid.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "willValidate",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the control takes part in constraint validation (`false` while disabled).",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "checkValidity",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "description": "Returns `true` if valid; otherwise fires `invalid` on the host and returns `false`."
+            },
+            {
+              "kind": "method",
+              "name": "reportValidity",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "description": "Like `checkValidity()`, and also shows the browser's validation message."
+            },
+            {
+              "kind": "method",
+              "name": "setCustomValidity",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "message",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "Sets a custom validation message (`customError`); an empty string clears it."
+            },
+            {
+              "kind": "method",
+              "name": "syncFormState",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Pushes the current value and validity to `ElementInternals`. Runs after every update and\nbefore any validity read, so validity is current even right after a property change."
+            },
+            {
+              "kind": "field",
+              "name": "formAssociated",
+              "type": {
+                "text": "boolean"
+              },
+              "static": true,
+              "default": "true",
+              "description": "Form-associated, so the host takes part in its form (CLAUDE.md section 5)."
+            },
+            {
+              "kind": "field",
+              "name": "internals",
+              "type": {
+                "text": "ElementInternals"
+              },
+              "privacy": "protected",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "formDisabled",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false",
+              "description": "Disabled by an ancestor `<fieldset disabled>`. Recomputed before each render."
+            },
+            {
+              "kind": "field",
+              "name": "isDisabled",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "protected",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "setCustomState",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "name",
+                  "type": {
+                    "text": "string"
+                  }
+                },
+                {
+                  "name": "on",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ],
+              "description": "Adds or removes a custom state for `:state(...)` styling (CLAUDE.md section 4)."
+            },
+            {
+              "kind": "field",
+              "name": "suppressClickWhenDisabled",
+              "privacy": "private",
+              "readonly": true,
+              "description": "Clicks on slotted content or the host can reach listeners while disabled. Stop them."
+            }
+          ],
+          "events": [
+            {
+              "description": "The user toggled the checkbox. Native-shaped `Event` (bubbles, not composed).",
+              "name": "change"
+            }
+          ],
+          "attributes": [
+            {
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Initial checked state, restored on form reset. Set by the `checked` attribute. Until the\nstate is dirty, `checked` follows it at once (native).",
+              "name": "checked",
+              "fieldName": "defaultChecked"
+            },
+            {
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows the mixed state. Cleared when the user toggles. Not submitted and not reset.",
+              "name": "indeterminate",
+              "fieldName": "indeterminate"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Disables the checkbox: removes it from the tab order, blocks activation, and leaves it out of the form data and validation.",
+              "fieldName": "disabled"
+            },
+            {
+              "type": {
+                "text": "boolean"
+              },
+              "description": "The checkbox must be checked for its form to submit.",
+              "name": "required",
+              "default": "false",
+              "fieldName": "required"
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Form field name. Nothing is submitted while it is empty.",
+              "fieldName": "name"
+            },
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "Value submitted with `name` when checked.",
+              "name": "value",
+              "default": "'on'",
+              "fieldName": "value"
+            },
+            {
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Accessible name when there is no visible label text.",
+              "name": "label",
+              "fieldName": "label"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "summary": "Checkbox. Spec: src/components/checkbox/checkbox.spec.md",
+          "tagName": "minnow-checkbox",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "MinnowCheckbox",
+          "declaration": {
+            "name": "MinnowCheckbox",
+            "module": "src/components/checkbox/checkbox.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "minnow-checkbox",
+          "declaration": {
+            "name": "MinnowCheckbox",
+            "module": "src/components/checkbox/checkbox.ts"
+          }
         }
       ]
     },
@@ -182,35 +806,6 @@
             },
             {
               "kind": "field",
-              "name": "formAssociated",
-              "type": {
-                "text": "boolean"
-              },
-              "static": true,
-              "default": "true",
-              "description": "Form-associated so the host can submit and reset its form (CLAUDE.md section 5)."
-            },
-            {
-              "kind": "field",
-              "name": "internals",
-              "type": {
-                "text": "ElementInternals"
-              },
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "formDisabled",
-              "type": {
-                "text": "boolean"
-              },
-              "privacy": "private",
-              "default": "false",
-              "description": "Disabled by an ancestor `<fieldset disabled>`. Recomputed before each render."
-            },
-            {
-              "kind": "field",
               "name": "hasStart",
               "type": {
                 "text": "boolean"
@@ -237,28 +832,6 @@
               "default": "'button'",
               "description": "What a click does in a form. Defaults to `'button'`, unlike native `<button>`.",
               "attribute": "type",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "disabled",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Disables the button: removes it from the tab order and blocks activation.",
-              "attribute": "disabled",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "name",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "description": "Name sent with the form data when this button submits the form.",
-              "attribute": "name",
               "reflects": true
             },
             {
@@ -305,32 +878,6 @@
             },
             {
               "kind": "field",
-              "name": "form",
-              "type": {
-                "text": "HTMLFormElement | null"
-              },
-              "description": "The form this button belongs to, or `null`.",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "isDisabled",
-              "type": {
-                "text": "boolean"
-              },
-              "privacy": "private",
-              "description": "True when disabled by its own `disabled` property or by a disabled ancestor.",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "suppressClickWhenDisabled",
-              "privacy": "private",
-              "readonly": true,
-              "description": "Clicks on slotted content or the host itself can reach listeners even when the inner\nbutton is disabled (spec, Flagged risks). Stop them while disabled."
-            },
-            {
-              "kind": "field",
               "name": "handleActivate",
               "privacy": "private",
               "readonly": true,
@@ -341,6 +888,107 @@
               "name": "handleSlotChange",
               "privacy": "private",
               "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Disables the button: removes it from the tab order and blocks activation.",
+              "attribute": "disabled",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Name sent with the form data when this button submits the form.",
+              "attribute": "name",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "form",
+              "type": {
+                "text": "HTMLFormElement | null"
+              },
+              "description": "The form this button belongs to, or `null`.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "formAssociated",
+              "type": {
+                "text": "boolean"
+              },
+              "static": true,
+              "default": "true",
+              "description": "Form-associated, so the host takes part in its form (CLAUDE.md section 5)."
+            },
+            {
+              "kind": "field",
+              "name": "internals",
+              "type": {
+                "text": "ElementInternals"
+              },
+              "privacy": "protected",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "formDisabled",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false",
+              "description": "Disabled by an ancestor `<fieldset disabled>`. Recomputed before each render."
+            },
+            {
+              "kind": "field",
+              "name": "isDisabled",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "protected",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "setCustomState",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "name",
+                  "type": {
+                    "text": "string"
+                  }
+                },
+                {
+                  "name": "on",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ],
+              "description": "Adds or removes a custom state for `:state(...)` styling (CLAUDE.md section 4)."
+            },
+            {
+              "kind": "field",
+              "name": "suppressClickWhenDisabled",
+              "privacy": "private",
+              "readonly": true,
+              "description": "Clicks on slotted content or the host can reach listeners while disabled. Stop them."
             }
           ],
           "events": [
@@ -350,15 +998,6 @@
             }
           ],
           "attributes": [
-            {
-              "name": "type",
-              "type": {
-                "text": "MinnowButtonType"
-              },
-              "default": "'button'",
-              "description": "What a click does in a form. Defaults to `'button'`, unlike native `<button>`.",
-              "fieldName": "type"
-            },
             {
               "name": "disabled",
               "type": {
@@ -376,6 +1015,15 @@
               "default": "''",
               "description": "Name sent with the form data when this button submits the form.",
               "fieldName": "name"
+            },
+            {
+              "name": "type",
+              "type": {
+                "text": "MinnowButtonType"
+              },
+              "default": "'button'",
+              "description": "What a click does in a form. Defaults to `'button'`, unlike native `<button>`.",
+              "fieldName": "type"
             },
             {
               "name": "value",

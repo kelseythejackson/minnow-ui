@@ -15,6 +15,10 @@
       "types": "./dist/components/button/button.d.ts",
       "default": "./dist/components/button/button.js"
     },
+    "./checkbox": {
+      "types": "./dist/components/checkbox/checkbox.d.ts",
+      "default": "./dist/components/checkbox/checkbox.js"
+    },
     "./tokens.css": "./src/tokens/tokens.css",
     "./custom-elements.json": "./custom-elements.json",
     "./package.json": "./package.json"
@@ -23,6 +27,8 @@
   "sideEffects": [
     "./dist/index.js",
     "./dist/components/*/*.js",
+    "./src/index.ts",
+    "./src/components/*/*.ts",
     "*.css"
   ],
   "files": [

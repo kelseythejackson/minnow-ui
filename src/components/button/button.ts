@@ -1,7 +1,6 @@
 import { LitElement, html, nothing } from 'lit';
 import { customElement, property, state } from 'lit/decorators.js';
-import type { PropertyValues } from 'lit';
-import { isDisabledByFieldset } from '../../internal/fieldset-disabled.js';
+import { FormAssociatedMixin } from '../../internal/form-associated.js';
 import { resetForm, submitForm } from '../../internal/form-actions.js';
 import { styles } from './button.styles.js';
 
@@ -22,6 +21,12 @@ export interface MinnowToggleEventDetail {
  * @slot - Button label. Main source of the accessible name.
  * @slot start - Leading adornment, e.g. an icon. Give decorative icons `aria-hidden="true"`.
  * @slot end - Trailing adornment, e.g. an icon or count.
+ *
+ * @attr {boolean} disabled - Disables the button: removes it from the tab order and blocks activation.
+ * @attr {string} name - Name sent with the form data when this button submits the form.
+ * @prop {boolean} disabled - Disables the button: removes it from the tab order and blocks activation.
+ * @prop {string} name - Name sent with the form data when this button submits the form.
+ * @prop {HTMLFormElement | null} form - The form this button belongs to, or `null`.
  *
  * @fires minnow-toggle - The user toggled a `toggle` button. `detail: { pressed: boolean }`.
  *
@@ -50,7 +55,7 @@ export interface MinnowToggleEventDetail {
  * @cssprop --minnow-button-min-size - Minimum block and inline size (24×24 CSS px target). Falls back to `--minnow-target-size-min`.
  */
 @customElement('minnow-button')
-export class MinnowButton extends LitElement {
+export class MinnowButton extends FormAssociatedMixin(LitElement) {
   static override styles = styles;
 
   /** Focus goes to the inner native `<button>`: one tab stop, no host `tabindex`. */
@@ -59,13 +64,10 @@ export class MinnowButton extends LitElement {
     delegatesFocus: true,
   };
 
-  /** Form-associated so the host can submit and reset its form (CLAUDE.md section 5). */
-  static formAssociated = true;
-
-  private readonly internals: ElementInternals = this.attachInternals();
-
-  /** Disabled by an ancestor `<fieldset disabled>`. Recomputed before each render. */
-  private formDisabled = false;
+  // Form association (`formAssociated`, `internals`, `disabled`, `name`, `form`, the
+  // fieldset-disabled state, the form callbacks, and click suppression while disabled) comes
+  // from FormAssociatedMixin (src/internal/form-associated.ts). The button submits a value
+  // only while it submits its form (submitForm), so it does not use FormControlMixin.
 
   /** Whether the `start` / `end` slots have content; empty containers are hidden. */
   @state() private hasStart = false;
@@ -73,12 +75,6 @@ export class MinnowButton extends LitElement {
 
   /** What a click does in a form. Defaults to `'button'`, unlike native `<button>`. */
   @property({ reflect: true }) type: MinnowButtonType = 'button';
-
-  /** Disables the button: removes it from the tab order and blocks activation. */
-  @property({ type: Boolean, reflect: true }) disabled = false;
-
-  /** Name sent with the form data when this button submits the form. */
-  @property({ reflect: true }) name = '';
 
   /** Value sent with `name` when this button submits the form. */
   @property({ reflect: true }) value = '';
@@ -91,52 +87,6 @@ export class MinnowButton extends LitElement {
 
   /** Toggle state. Ignored unless `toggle` is set. Setting it in code fires no event. */
   @property({ type: Boolean, reflect: true }) pressed = false;
-
-  constructor() {
-    super();
-    // Capture phase on the host runs before listeners on slotted content and on the host.
-    this.addEventListener('click', this.suppressClickWhenDisabled, { capture: true });
-  }
-
-  /** The form this button belongs to, or `null`. */
-  get form(): HTMLFormElement | null {
-    return this.internals.form;
-  }
-
-  /** True when disabled by its own `disabled` property or by a disabled ancestor. */
-  private get isDisabled(): boolean {
-    return this.disabled || this.formDisabled;
-  }
-
-  /**
-   * @internal Form-associated custom element callback. The argument also reflects the host's
-   * own `disabled` attribute, so it is not stored; the fieldset state is recomputed from the
-   * DOM in `willUpdate` (see src/internal/fieldset-disabled.ts).
-   */
-  formDisabledCallback(): void {
-    this.requestUpdate();
-  }
-
-  /** @internal No value to reset; `pressed` is not form state (spec, Form behavior). */
-  formResetCallback(): void {}
-
-  /** @internal No submitted state to restore (spec, Form behavior). */
-  formStateRestoreCallback(): void {}
-
-  protected override willUpdate(changed: PropertyValues<this>): void {
-    super.willUpdate(changed);
-    this.formDisabled = isDisabledByFieldset(this);
-  }
-
-  /**
-   * Clicks on slotted content or the host itself can reach listeners even when the inner
-   * button is disabled (spec, Flagged risks). Stop them while disabled.
-   */
-  private readonly suppressClickWhenDisabled = (event: MouseEvent): void => {
-    if (!this.isDisabled) return;
-    event.preventDefault();
-    event.stopImmediatePropagation();
-  };
 
   /**
    * Activation by click, Enter, or Space: the native button fires `click` for all three.

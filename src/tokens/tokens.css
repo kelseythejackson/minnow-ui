@@ -84,6 +84,7 @@
   --minnow-scale-border-width-2: 2px;
 
   /* Size scale (step name = size in px at a 16px root) */
+  --minnow-scale-size-16: 1rem;
   --minnow-scale-size-24: 1.5rem;
 
   /* Focus ring primitives */
@@ -131,6 +132,9 @@
 
   /* Borders */
   --minnow-border-width: var(--minnow-scale-border-width-1);
+
+  /* Visual size of a small control's box, e.g. a checkbox (not its pointer target) */
+  --minnow-control-size: var(--minnow-scale-size-16);
 
   /* Minimum pointer target size (WCAG 2.2 SC 2.5.8, CLAUDE.md 3.6: 24×24 CSS px) */
   --minnow-target-size-min: var(--minnow-scale-size-24);
