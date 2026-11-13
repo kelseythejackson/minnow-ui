@@ -19,6 +19,10 @@
       "types": "./dist/components/checkbox/checkbox.d.ts",
       "default": "./dist/components/checkbox/checkbox.js"
     },
+    "./switch": {
+      "types": "./dist/components/switch/switch.d.ts",
+      "default": "./dist/components/switch/switch.js"
+    },
     "./tokens.css": "./src/tokens/tokens.css",
     "./custom-elements.json": "./custom-elements.json",
     "./package.json": "./package.json"

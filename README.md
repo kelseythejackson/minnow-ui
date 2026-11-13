@@ -9,6 +9,7 @@ elements, so they work in plain HTML and in any framework.
 | --------- | ------------------- | ----------------- |
 | Button    | `<minnow-button>`   | `minnow/button`   |
 | Checkbox  | `<minnow-checkbox>` | `minnow/checkbox` |
+| Switch    | `<minnow-switch>`   | `minnow/switch`   |
 
 ## Install
 
@@ -44,7 +45,8 @@ tells the browser where Lit and Minnow are. Serve your project folder (the one c
           "@lit/reactive-element/": "/node_modules/@lit/reactive-element/",
           "minnow": "/node_modules/minnow/dist/index.js",
           "minnow/button": "/node_modules/minnow/dist/components/button/button.js",
-          "minnow/checkbox": "/node_modules/minnow/dist/components/checkbox/checkbox.js"
+          "minnow/checkbox": "/node_modules/minnow/dist/components/checkbox/checkbox.js",
+          "minnow/switch": "/node_modules/minnow/dist/components/switch/switch.js"
         }
       }
     </script>

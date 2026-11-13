@@ -2,7 +2,7 @@ import { LitElement, html, nothing } from 'lit';
 import { customElement, property } from 'lit/decorators.js';
 import { live } from 'lit/directives/live.js';
 import type { PropertyValues } from 'lit';
-import { FormControlMixin } from '../../internal/form-control.js';
+import { CheckedStateMixin } from '../../internal/checked-state.js';
 import { styles } from './checkbox.styles.js';
 
 /**
@@ -14,13 +14,12 @@ import { styles } from './checkbox.styles.js';
  *
  * @slot - Label text. Names the checkbox; clicking it toggles the checkbox.
  *
- * @attr {boolean} checked - Initial checked state (`defaultChecked`), restored on form reset. The live state is the `checked` property.
  * @attr {boolean} indeterminate - Shows the mixed state. Not reflected: the property changes without changing the attribute.
  * @attr {boolean} disabled - Disables the checkbox: removes it from the tab order, blocks activation, and leaves it out of the form data and validation.
  * @attr {boolean} required - The checkbox must be checked for its form to submit.
  * @attr {string} name - Form field name. Nothing is submitted while it is empty.
- * @attr {string} value - Value submitted with `name` when checked. Defaults to `on`.
  * @attr {string} label - Accessible name when there is no visible label text.
+ * @prop {boolean} required - The checkbox must be checked for its form to submit.
  * @prop {boolean} disabled - Disables the checkbox: removes it from the tab order, blocks activation, and leaves it out of the form data and validation.
  * @prop {string} name - Form field name. Nothing is submitted while it is empty.
  * @prop {HTMLFormElement | null} form - The owning form, or `null`. Use the `form` attribute to associate with a form by ID.
@@ -52,7 +51,7 @@ import { styles } from './checkbox.styles.js';
  * @cssprop --minnow-checkbox-focus-ring-offset - Focus outline offset. Falls back to `--minnow-focus-ring-offset`.
  */
 @customElement('minnow-checkbox')
-export class MinnowCheckbox extends FormControlMixin(LitElement) {
+export class MinnowCheckbox extends CheckedStateMixin(LitElement) {
   static override styles = styles;
 
   /** Focus goes to the inner native input: one tab stop, no host `tabindex`. */
@@ -61,60 +60,12 @@ export class MinnowCheckbox extends FormControlMixin(LitElement) {
     delegatesFocus: true,
   };
 
-  private checkedValue = false;
+  // `checked`, `defaultChecked` (the `checked` attribute), the dirty flag, `required`,
+  // `value`, the form value, reset, and restore come from CheckedStateMixin
+  // (src/internal/checked-state.ts). This class adds the inner native input.
+
   private indeterminateValue = false;
-
-  /** `checked` changed in code and the inner input has not been re-rendered yet. */
-  private checkedPendingRender = false;
   private indeterminatePendingRender = false;
-
-  /**
-   * Set once the live state has been changed by the user or by script. From then on, the
-   * `checked` attribute no longer changes `checked` (native dirty checkedness flag).
-   */
-  private checkedDirty = false;
-
-  /**
-   * Live checked state. Starts from `defaultChecked`; has no attribute (the `checked`
-   * attribute sets `defaultChecked`, as natively).
-   */
-  @property({ attribute: false })
-  get checked(): boolean {
-    // Once rendered, the inner input is the source of truth unless code has set a value it
-    // has not received yet. So during a click, every listener (even a capture listener on
-    // the document) sees the toggled state, and a cancelled click reverts it, as natively.
-    const input = this.input;
-    return input && !this.checkedPendingRender ? input.checked : this.checkedValue;
-  }
-  set checked(value: boolean) {
-    const old = this.checked;
-    this.checkedValue = Boolean(value);
-    this.checkedDirty = true;
-    this.checkedPendingRender = true;
-    this.requestUpdate('checked', old);
-    // Always render, even when the value equals what the input shows, so the pending flag
-    // is cleared in updated() and the getter reads the input again.
-    this.requestUpdate();
-    // Form value and validity are current at once, as natively (e.g. before requestSubmit()).
-    this.syncFormState();
-  }
-
-  private defaultCheckedValue = false;
-
-  /**
-   * Initial checked state, restored on form reset. Set by the `checked` attribute. Until the
-   * state is dirty, `checked` follows it at once (native).
-   */
-  @property({ type: Boolean, attribute: 'checked', reflect: true })
-  get defaultChecked(): boolean {
-    return this.defaultCheckedValue;
-  }
-  set defaultChecked(value: boolean) {
-    const old = this.defaultCheckedValue;
-    this.defaultCheckedValue = Boolean(value);
-    this.requestUpdate('defaultChecked', old);
-    if (!this.checkedDirty) this.applyDefaultChecked();
-  }
 
   /** Shows the mixed state. Cleared when the user toggles. Not submitted and not reset. */
   @property({ type: Boolean })
@@ -132,12 +83,6 @@ export class MinnowCheckbox extends FormControlMixin(LitElement) {
     this.requestUpdate();
   }
 
-  /** The checkbox must be checked for its form to submit. */
-  @property({ type: Boolean, reflect: true }) required = false;
-
-  /** Value submitted with `name` when checked. */
-  @property({ reflect: true }) value = 'on';
-
   /** Accessible name when there is no visible label text. */
   @property() label?: string;
 
@@ -153,42 +98,19 @@ export class MinnowCheckbox extends FormControlMixin(LitElement) {
   }
 
   protected override updated(changed: PropertyValues<this>): void {
-    this.checkedPendingRender = false;
     this.indeterminatePendingRender = false;
     super.updated(changed);
-    this.setCustomState('checked', this.checked);
     this.setCustomState('indeterminate', this.indeterminate);
   }
 
   /**
-   * @internal Form reset: back to `defaultChecked`, and the `checked` attribute applies again.
-   * `indeterminate` is not reset (native).
+   * Once rendered, the inner input is the source of truth unless code has set a value it has
+   * not received yet. So during a click, every listener (even a capture listener on the
+   * document) sees the toggled state, and a cancelled click reverts it, as natively.
+   * (`indeterminate` is not reset on form reset: native.)
    */
-  override formResetCallback(): void {
-    this.checkedDirty = false;
-    this.applyDefaultChecked();
-  }
-
-  /** Sets the live state to the default without marking it dirty (attribute change, reset). */
-  private applyDefaultChecked(): void {
-    const old = this.checked;
-    this.checkedValue = this.defaultCheckedValue;
-    this.checkedPendingRender = true;
-    this.requestUpdate('checked', old);
-    // Always render, even when the value equals what the input shows, so the pending flag
-    // is cleared in updated() and the getter reads the input again.
-    this.requestUpdate();
-    this.syncFormState();
-  }
-
-  /** @internal Back/forward and autofill restore the saved checkedness (native). */
-  override formStateRestoreCallback(state: File | string | FormData | null): void {
-    this.checked = state === 'on';
-  }
-
-  /** Submits `name=value` only when checked; the restore state records checkedness. */
-  protected override formValue() {
-    return this.checked ? { value: this.value, state: 'on' } : { value: null, state: 'off' };
+  protected override liveChecked(): boolean | null {
+    return this.input?.checked ?? null;
   }
 
   /**

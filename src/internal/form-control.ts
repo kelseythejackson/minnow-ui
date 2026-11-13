@@ -16,6 +16,8 @@ import {
  * - override `formValue()` to return what the form submits;
  * - override `validationTarget()` to return the inner native control after copying the
  *   host's validation-relevant state onto it, so its localized validity is mirrored;
+ * - optionally override `validationAnchor()` to point the browser's validation message at
+ *   another element (default: the validation target), e.g. the host when the target is hidden;
  * - override `formResetCallback()` / `formStateRestoreCallback()` to reset or restore value;
  * - call `syncFormState()` whenever value or validity may have changed outside an update.
  */
@@ -48,6 +50,7 @@ export declare class FormControlInterface extends FormAssociatedInterface {
 
   protected formValue(): FormValue;
   protected validationTarget(): ValidationTarget | null;
+  protected validationAnchor(target: ValidationTarget): HTMLElement;
   protected syncFormState(): void;
 }
 
@@ -108,6 +111,15 @@ export function FormControlMixin<T extends Constructor<LitElement>>(
     }
 
     /**
+     * The element the browser's validation message points at: the host itself or any
+     * shadow-including descendant (`ElementInternals.setValidity()`). Defaults to the
+     * validation target.
+     */
+    protected validationAnchor(target: ValidationTarget): HTMLElement {
+      return target;
+    }
+
+    /**
      * Pushes the current value and validity to `ElementInternals`. Runs after every update and
      * before any validity read, so validity is current even right after a property change.
      */
@@ -123,7 +135,11 @@ export function FormControlMixin<T extends Constructor<LitElement>>(
       if (!target.willValidate || target.validity.valid) {
         this.internals.setValidity({});
       } else {
-        this.internals.setValidity(target.validity, target.validationMessage, target);
+        this.internals.setValidity(
+          target.validity,
+          target.validationMessage,
+          this.validationAnchor(target),
+        );
       }
     }
 
