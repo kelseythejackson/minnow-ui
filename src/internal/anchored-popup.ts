@@ -4,8 +4,9 @@ import { css } from 'lit';
  * Anchored popup foundation (tooltip.spec.md, "Anchored popup foundation"). A `popover="manual"`
  * element shown in the top layer and positioned next to its trigger with CSS anchor positioning,
  * no JavaScript positioning. Built for Tooltip; Select's listbox, Menu Button, and Combobox will
- * reuse it. Only what Tooltip uses is here: Select adds its own `max-block-size` / `overflow`
- * and `anchor-size()` width when it adopts this (decided 2026-11-12).
+ * reuse it. Built for Tooltip; Select added three opt-in rules for list popups (select.spec.md
+ * decision P): `data-align="start"`, `data-match-anchor-width`, and `data-scroll`. Tooltip
+ * opts into none of them.
  *
  * The anchor is set by element reference, not `anchor-name`: `showPopover({ source })` makes
  * `source` the popover's implicit anchor element (HTML "show popover" steps), and
@@ -60,5 +61,38 @@ export const anchoredPopupStyles = css`
   [popover][data-placement='inline-end'] {
     position-area: self-inline-end;
     align-self: anchor-center;
+  }
+
+  /*
+   * Opt-in for list popups (Select; Menu Button and Combobox next), select.spec.md decision P.
+   * data-align="start": aligned with the anchor's inline-start edge, growing toward inline-end
+   * (like a native select), instead of centred. Only the block-end side is built (Select).
+   */
+  [popover][data-placement='block-end'][data-align='start'] {
+    position-area: self-block-end span-self-inline-end;
+    justify-self: self-start;
+  }
+
+  /* data-match-anchor-width: at least as wide as the anchor. */
+  [popover][data-match-anchor-width] {
+    min-inline-size: anchor-size(self-inline);
+  }
+
+  /*
+   * data-scroll: scrolls within a maximum height that never exceeds the space available on its
+   * side (in a position-area, 100% is that space). The component sets the maximum through the
+   * private --_minnow-popup-max-block-size; the default is the semantic popup token. The side
+   * with more room is tried first, so a long list opens where it has space instead of shrinking.
+   * Known defect: WebKit reports support for position-try-order but ignores it, so there a
+   * list near the bottom of the viewport stays below, squeezed into the space left (measured in
+   * Select's Stage 6; accepted 2026-11-12).
+   */
+  [popover][data-scroll] {
+    max-block-size: min(
+      var(--_minnow-popup-max-block-size, var(--minnow-popup-max-block-size)),
+      100%
+    );
+    overflow-y: auto;
+    position-try-order: most-block-size;
   }
 `;

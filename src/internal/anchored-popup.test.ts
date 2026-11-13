@@ -8,11 +8,24 @@ import { anchoredPopupStyles, hideAnchored, showAnchored } from './anchored-popu
 class AnchoredPopupTest extends LitElement {
   static override styles = anchoredPopupStyles;
   @property() placement = 'block-start';
+  /** Opt-ins for list popups (select.spec.md decision P). */
+  @property({ type: Boolean }) list = false;
   get popup(): HTMLElement {
     return this.shadowRoot!.querySelector('[popover]')!;
   }
   override render() {
-    return html`<div popover="manual" data-placement=${this.placement}>Popup</div>`;
+    return this.list
+      ? html`<div
+          popover="manual"
+          data-placement=${this.placement}
+          data-align="start"
+          data-match-anchor-width
+          data-scroll
+          style="--_minnow-popup-max-block-size: 100px; box-sizing: border-box"
+        >
+          ${Array.from({ length: 30 }, (_, i) => html`<div>Item ${i}</div>`)}
+        </div>`
+      : html`<div popover="manual" data-placement=${this.placement}>Popup</div>`;
   }
 }
 
@@ -159,5 +172,78 @@ describe('anchored-popup', () => {
     } finally {
       document.documentElement.removeAttribute('dir');
     }
+  });
+
+  describe('list opt-ins (select.spec.md decision P)', () => {
+    /** A wide trigger with a list popup below it. */
+    async function list(top: string, dir = 'ltr') {
+      const wrapper = await fixture<HTMLDivElement>(html`
+        <div
+          dir=${dir}
+          style="position: fixed; inset-block-start: ${top}; inset-inline-start: 200px"
+        >
+          <button style="inline-size: 240px">Trigger</button>
+          <anchored-popup-test placement="block-end" list></anchored-popup-test>
+        </div>
+      `);
+      const el = wrapper.querySelector('anchored-popup-test')!;
+      await el.updateComplete;
+      const trigger = wrapper.querySelector('button')!;
+      showAnchored(el.popup, trigger);
+      return { el, t: trigger.getBoundingClientRect(), p: el.popup.getBoundingClientRect() };
+    }
+
+    it('data-align="start": aligned with the anchor start edge, not centred', async () => {
+      const { t, p } = await list('100px');
+      await expect([Math.round(p.top - t.bottom), Math.round(p.left - t.left)]).to.deep.equal([
+        0, 0,
+      ]);
+    });
+
+    it('data-match-anchor-width: at least as wide as the anchor', async () => {
+      const { t, p } = await list('100px');
+      expect(p.width).to.be.at.least(t.width - 0.5);
+    });
+
+    it('data-scroll: scrolls within the maximum the component sets', async () => {
+      const { el, p } = await list('100px');
+      await expect([
+        Math.round(p.height),
+        el.popup.scrollHeight > el.popup.clientHeight,
+      ]).to.deep.equal([100, true]);
+    });
+
+    // Known WebKit defect (select.spec.md, Flagged risks): WebKit reports support for
+    // position-try-order but ignores it, so a capped list near the bottom stays below, squeezed
+    // into the space left. Asserted here so a fix is noticed.
+    it('data-scroll: opens on the side with room near the bottom (known defect in WebKit)', async () => {
+      const { t, p } = await list(`${innerHeight - 40}px`);
+      const webkit =
+        !navigator.userAgent.includes('Chrome') && !navigator.userAgent.includes('Firefox');
+      if (webkit) {
+        await expect([Math.round(p.top - t.bottom), p.bottom <= innerHeight + 1]).to.deep.equal([
+          0,
+          true,
+        ]);
+      } else {
+        await expect([Math.round(t.top - p.bottom), p.top >= 0]).to.deep.equal([0, true]);
+      }
+    });
+
+    it('RTL page: start alignment follows the direction (right edges match)', async () => {
+      document.documentElement.dir = 'rtl';
+      try {
+        const { t, p } = await list('100px', 'rtl');
+        await expect(Math.round(t.right - p.right)).to.equal(0);
+      } finally {
+        document.documentElement.removeAttribute('dir');
+      }
+    });
+
+    it('a popup without the opt-ins is unchanged: centred, no size rules', async () => {
+      const { el, t, p } = await anchored('block-end');
+      await expect(Math.abs(t.left + t.width / 2 - (p.left + p.width / 2)) < 1).to.equal(true);
+      await expect(getComputedStyle(el.popup).maxHeight).to.equal('none');
+    });
   });
 });

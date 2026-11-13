@@ -6,37 +6,37 @@ section 9 is unchanged and wins until the two are reconciled (see "Follow-ups").
 
 ## Status
 
-| Component   | Status                                                                                                  |
-| ----------- | ------------------------------------------------------------------------------------------------------- |
-| Button      | Built and merged                                                                                        |
-| Checkbox    | Built and merged; Stage 9 manual results and Stage 10 reviewer approval pending                         |
-| Select      | Spec approved 2026-11-12 (not in CLAUDE.md section 9 yet); build waits on Tooltip                       |
-| Switch      | Stages 1–8 done and committed 2026-11-12; Stage 9 manual results and Stage 10 reviewer approval pending |
-| Disclosure  | Stages 1–8 done 2026-11-12 (uncommitted); Stage 9 manual results and Stage 10 reviewer approval pending |
-| Accordion   | Not started                                                                                             |
-| Tabs        | Not started                                                                                             |
-| Dialog      | Not started                                                                                             |
-| Tooltip     | Not started                                                                                             |
-| Menu Button | Not started                                                                                             |
-| Combobox    | Not started                                                                                             |
+| Component   | Status                                                                                                         |
+| ----------- | -------------------------------------------------------------------------------------------------------------- |
+| Button      | Built and merged                                                                                               |
+| Checkbox    | Built and merged; Stage 9 manual results and Stage 10 reviewer approval pending                                |
+| Select      | Stages 1–8 done 2026-11-12 (uncommitted); Stage 9 script written, manual results and Stage 10 approval pending |
+| Switch      | Stages 1–8 done and committed 2026-11-12; Stage 9 manual results and Stage 10 reviewer approval pending        |
+| Disclosure  | Stages 1–8 done and committed 2026-11-12; Stage 9 manual results and Stage 10 reviewer approval pending        |
+| Accordion   | Not started                                                                                                    |
+| Tabs        | Not started                                                                                                    |
+| Dialog      | Not started                                                                                                    |
+| Tooltip     | Stages 1–8 done and committed 2026-11-12; Stage 9 manual results and Stage 10 reviewer approval pending        |
+| Menu Button | Not started                                                                                                    |
+| Combobox    | Not started                                                                                                    |
 
 ## What blocks what: shared foundations
 
 Components rarely depend on each other directly. They depend on shared contracts and code that
 the first component to need them establishes. These are the real bottlenecks.
 
-| Foundation                                                                                                                                                   | Established by                                               | Needed by                                                 | Status                                                                                                         |
-| ------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------ | --------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
-| Form association (`form-associated.ts`, `form-actions.ts`, `fieldset-disabled.ts`)                                                                           | Button                                                       | Every form control                                        | Done                                                                                                           |
-| Form value and validation (`form-control.ts`); checked state (`checked-state.ts`)                                                                            | Checkbox; checked state extracted with Switch                | Switch, Select, Combobox                                  | Done. Switch added the optional `validationAnchor()` hook that Select will reuse                               |
-| Open contract: the reflected `open` property, `show()` / `hide()` / `toggle()`, cancelable `minnow-before-*`, `minnow-open` / `minnow-close`, focus on close | Disclosure                                                   | Accordion, Dialog, Tooltip, Select, Menu Button, Combobox | Established 2026-11-12: `src/internal/open-contract.ts`; rules in `disclosure.spec.md` and CLAUDE.md section 6 |
-| Anchored popup: Popover API, CSS anchor positioning, popup tokens (`--minnow-shadow-raised`, `--minnow-popup-max-block-size`)                                | Tooltip                                                      | Select, Menu Button, Combobox                             | Not started. Gates three components                                                                            |
-| Description controller (cross-root `aria-describedby`)                                                                                                       | Tooltip                                                      | Retrofit to Button and Checkbox; Select, Combobox         | Not started                                                                                                    |
-| Element-reflection links (`ariaControlsElements`, `ariaLabelledByElements`)                                                                                  | Tabs (Accordion no longer needs them: Disclosure decision C) | Nothing else in this backlog                              | Not started                                                                                                    |
-| Roving tabindex controller                                                                                                                                   | Tabs                                                         | Menu Button                                               | Not started                                                                                                    |
-| Type-ahead                                                                                                                                                   | Select                                                       | Menu Button                                               | Not started                                                                                                    |
-| Listbox with `aria-activedescendant`, and `minnow-option`                                                                                                    | Select                                                       | Combobox                                                  | Spec approved                                                                                                  |
-| Modal top layer and focus restoration (native `<dialog>`)                                                                                                    | Dialog                                                       | Nothing else in this backlog                              | Not started                                                                                                    |
+| Foundation                                                                                                                                                      | Established by                                               | Needed by                                                 | Status                                                                                                                                                                                    |
+| --------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ | --------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Form association (`form-associated.ts`, `form-actions.ts`, `fieldset-disabled.ts`)                                                                              | Button                                                       | Every form control                                        | Done                                                                                                                                                                                      |
+| Form value and validation (`form-control.ts`); checked state (`checked-state.ts`)                                                                               | Checkbox; checked state extracted with Switch                | Switch, Select, Combobox                                  | Done. Switch added the optional `validationAnchor()` hook that Select will reuse                                                                                                          |
+| Open contract: the reflected `open` property, `show()` / `hide()` / `toggle()`, cancelable `minnow-before-*`, `minnow-open` / `minnow-close`, focus on close    | Disclosure                                                   | Accordion, Dialog, Tooltip, Select, Menu Button, Combobox | Established 2026-11-12: `src/internal/open-contract.ts`; rules in `disclosure.spec.md` and CLAUDE.md section 6                                                                            |
+| Anchored popup: Popover API, CSS anchor positioning, popup tokens (`--minnow-shadow-raised`, `--minnow-popup-max-block-size`, `--minnow-popup-max-inline-size`) | Tooltip                                                      | Select, Menu Button, Combobox                             | Established 2026-11-12: `src/internal/anchored-popup.ts`; Select added opt-in list rules (start alignment, anchor width, scrolling). Three engine defects recorded in CLAUDE.md section 5 |
+| Description controller (cross-root `aria-describedby`)                                                                                                          | Tooltip                                                      | Select, Combobox                                          | Established 2026-11-12: `src/internal/describedby-controller.ts`; Button, Checkbox, and Select have the hook                                                                              |
+| Element-reflection links (`ariaControlsElements`, `ariaLabelledByElements`)                                                                                     | Tabs (Accordion no longer needs them: Disclosure decision C) | Nothing else in this backlog                              | Not started                                                                                                                                                                               |
+| Roving tabindex controller                                                                                                                                      | Tabs                                                         | Menu Button                                               | Not started                                                                                                                                                                               |
+| Type-ahead                                                                                                                                                      | Select                                                       | Menu Button                                               | Established 2026-11-12: `src/internal/type-ahead.ts` (with tests); header names Menu Button as the next user                                                                              |
+| Listbox with `aria-activedescendant`, and `minnow-option`                                                                                                       | Select                                                       | Combobox                                                  | Established 2026-11-12: `src/components/select/option.ts` and the shadow listbox in `select.ts`                                                                                           |
+| Modal top layer and focus restoration (native `<dialog>`)                                                                                                       | Dialog                                                       | Nothing else in this backlog                              | Not started                                                                                                                                                                               |
 
 ## Dependency graph
 
@@ -120,10 +120,11 @@ rebase the others to avoid conflicts there.
 Each change to CLAUDE.md is shown as a diff for approval before editing.
 
 - CLAUDE.md section 9: replace the table with the build order above, or link to this file.
-- CLAUDE.md sections 2, 3.3, and 6: the notes listed in `select.spec.md` under "Reviewer
-  decisions" (naming exception for `minnow-option`, shadow-root ARIA widgets, native-shaped
-  form events).
-- After Tooltip: add description support to Button and Checkbox (deferred in both specs).
+- CLAUDE.md section 9 gained a Select row (before Combobox) on 2026-11-12; the full reorder
+  above is still to be reconciled. Sections 2, 3.3, 5, and 6 gained the Tooltip and Select
+  notes the same day.
+- Button and Checkbox descriptions: code and tests done 2026-11-12 with Tooltip. Still open:
+  their docs ("not supported yet") and specs ("deferred") need updating.
 - Checkbox: record Stage 9 manual results and Stage 10 approval.
 - Not blocking any build: replace placeholder token values; add the `LICENSE` file (see
   `docs/decisions.md`).

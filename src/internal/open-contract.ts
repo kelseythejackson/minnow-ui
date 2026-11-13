@@ -37,9 +37,11 @@ export declare class OpenContractInterface {
   /**
    * Applies a change requested by the user. Returns `false` if a `minnow-before-*` listener
    * cancelled it or the state is already `next`. `cancelable: false` makes the before-event
-   * non-cancelable (Tooltip's Escape dismissal, tooltip.spec.md decision G).
+   * non-cancelable (Tooltip's Escape dismissal, tooltip.spec.md decision G). `afterApply`, if
+   * given, runs after the change is applied and rendered and before `minnow-open` /
+   * `minnow-close` (Select commits its value there, select.spec.md decision O).
    */
-  protected requestOpen(next: boolean, cancelable?: boolean): boolean;
+  protected requestOpen(next: boolean, cancelable?: boolean, afterApply?: () => void): boolean;
 }
 
 /**
@@ -86,7 +88,7 @@ export function OpenContractMixin<T extends Constructor<LitElement>>(
       return this.open;
     }
 
-    protected requestOpen(next: boolean, cancelable = true): boolean {
+    protected requestOpen(next: boolean, cancelable = true, afterApply?: () => void): boolean {
       if (next === this.open) return false;
       const proceed = dispatchOpenEvent(
         this,
@@ -99,6 +101,7 @@ export function OpenContractMixin<T extends Constructor<LitElement>>(
       // Render now, so `minnow-open` / `minnow-close` listeners see the new state applied
       // (content visible, aria-expanded updated) in the same turn as the user action.
       this.performUpdate();
+      afterApply?.();
       dispatchOpenEvent(this, next ? 'minnow-open' : 'minnow-close', next, false);
       return true;
     }

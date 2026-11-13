@@ -31,6 +31,8 @@ default, following the WAI-ARIA APG patterns (https://www.w3.org/WAI/ARIA/apg/pa
 **Naming**
 - Element: `minnow-<component-name>` (lowercase, hyphenated). Class: `MinnowComponentName`.
 - Sub-elements: `minnow-<parent>-<child>` (e.g. `minnow-tab`, `minnow-tab-panel`).
+  Exception: `minnow-option` (`src/components/select/option.ts`) is shared by Select and
+  Combobox, so it has no parent name (select.spec.md decision C).
 - Events: `minnow-<verb>` (see section 6). CSS custom properties: `--minnow-<component>-<property>`.
 
 **Structure**
@@ -71,6 +73,9 @@ docs/                    # long-form guides linked from this file
    - Native element exists: render it in the shadow root; forward the accessible name to it.
    - No native element: set the role and states on the host with `ElementInternals`
      (`internals.role`, `internals.ariaChecked`, ...). Never sprout `role`/`aria-*` attributes on the host.
+   - Composite widget whose ARIA relationships must stay in one tree (a combobox with
+     `aria-activedescendant`): render the widget's ARIA elements in the shadow root, with
+     `role`/`aria-*` on those shadow elements, never on the host (section 5, Combobox row).
    - Elements linked by IDREF (`aria-controls`, `aria-labelledby`, `aria-activedescendant`,
      `aria-describedby`, `<label for>`) must be in the same tree. See `docs/shadow-dom-a11y.md`.
 4. **Keyboard.** Implement every key in the APG pattern's keyboard table; no extras without
@@ -109,7 +114,7 @@ docs/                    # long-form guides linked from this file
 |---|---|---|
 | All | IDREFs cannot cross shadow boundaries | Placement rule (section 3.3); set ARIA element-reflection properties (`ariaDescribedByElements`, ...) from a shared controller; fall back to string props (`label`) |
 | All form-associated | Lit renders before reflecting `disabled`, so a `formDisabledCallback` fired by that reflection is dropped and the inner control stays disabled | Do not store the callback argument; compute fieldset-disabled in `willUpdate` with `src/internal/fieldset-disabled.ts`; the callback only calls `requestUpdate()` |
-| All (testing) | The accessibility tree cannot be checked automatically: Playwright 1.65 removed `page.accessibility` (the test runner's `a11ySnapshot` fails), and `ariaSnapshot` is computed by Playwright, not the engine. Neither `ariaSnapshot` nor axe sees roles set through `ElementInternals`, so axe passes a nameless host-role control | DOM-level tests plus axe; Chromium's real tree via CDP for name, role, and state; Firefox and WebKit trees checked in Stage 9; a test asserts axe's blind spot so a fix in axe is noticed |
+| All (testing) | The accessibility tree cannot be checked automatically: Playwright 1.65 removed `page.accessibility` (the test runner's `a11ySnapshot` fails), and `ariaSnapshot` is computed by Playwright, not the engine. `ariaSnapshot` does not see roles set through `ElementInternals`. axe-core 4.14's `getRole` does return them (measured 2026-11-12 in all three engines), yet axe still passes a nameless host-role switch (cause unverified). Keyboard modality in tests: Firefox and WebKit ignore a modifier-only key press, and Firefox decides `:focus-visible` for script focus from how the previous element was focused; `sendMouse` resolves before `pointerenter` is delivered | DOM-level tests plus axe; Chromium's real tree via CDP for name, role, and state; Firefox and WebKit trees checked in Stage 9; a test asserts axe's blind spot so a fix in axe is noticed. Simulate keyboard focus with a real `Tab` from a temporary element; wait two frames after `sendMouse` |
 | Button | Shadow `<button>` cannot submit the host's form; no implicit (Enter) submission | Form-associated host calls `form.requestSubmit()`; text-entry components handle Enter themselves |
 | Button | Native invoker and `form*` attributes (`popovertarget`, `commandfor`, `formaction`, ...) do nothing on a shadow `<button>`; `SubmitEvent.submitter` is `null` | Not supported; documented as a limit. `src/internal/form-actions.ts` sets the form value around `requestSubmit()` so `name=value` is still sent |
 | Button, button-based widgets | WebKit (Safari defaults) leaves buttons out of the Tab order and does not focus them on click or `<label>` activation | Match native `<button>`; tests compare with a native button in the same engine instead of asserting focus; docs and screen reader scripts note the Safari setting |
@@ -119,7 +124,7 @@ docs/                    # long-form guides linked from this file
 | Checkbox | The native control toggles before click listeners run, so host properties synced afterwards are stale during the click, and a re-render then can undo the toggle | Host `checked` / `indeterminate` read the inner input unless a code change is waiting to render; a cancelled click restores both natively |
 | Checkbox | Enter on a native checkbox submits its form in Firefox only; a shadow checkbox has no form owner | No Enter action (APG); documented as a difference from native in Firefox |
 | Switch | No cross-browser native switch (`<input switch>` is Safari-only); label association and form participation | Role and states on the host via `ElementInternals`; host `tabindex` managed by Minnow; Space and Enter dispatch `click`, which toggles. Form-associated, so an external `<label for>` names and activates it, and author `aria-*` on the host (including `aria-describedby`) apply to the switch. Shares checked state with Checkbox (`checked-state.ts`); validity from a hidden native checkbox, anchored to the host with `validationAnchor()`. Verify naming and the switch role in each screen reader |
-| Host-role form controls (Switch) | Chromium exposes a form-associated host as invalid from its validity before any interaction (HTML-AAM forbids this for native controls) | Set `internals.ariaInvalid` to `'false'` until the control is user-invalid (after a user toggle or a submit attempt) |
+| Form-associated hosts (Switch, Select) | Chromium exposes a form-associated host (for Select, the generic host) as invalid from its validity before any interaction (HTML-AAM forbids this for native controls) | Set `internals.ariaInvalid` to `'false'` until the control is user-invalid (after a user toggle or a submit attempt) |
 | Host-role controls (Switch) | WebKit keeps focus on a host whose `tabindex` is removed, unlike a native control being disabled | Blur the host when it becomes disabled while focused (match native) |
 | Host-role controls (Switch) | WebKit focuses a `tabindex` host on click and `<label for>`, and keeps it in the Tab order, where Safari's defaults neither focus nor tab to a native checkbox | Keep the host focusable and in the Tab order so keyboard users always have a route (WCAG 2.1.1); documented; tests assert native parity in Chromium and Firefox and the difference in WebKit |
 | Switch | Toggling happens in the host's own `click` listener, so page `click` listeners on the switch run after `input` and `change`, and cancelling `click` there does not revert the toggle | Documented as known differences from a native checkbox; tests assert the order and the cancellation rule |
@@ -129,8 +134,15 @@ docs/                    # long-form guides linked from this file
 | Open-state components | Lit renders asynchronously, so events "after render" would come a microtask later than the user action; closing hidden content with focus inside drops focus to `<body>` | `requestOpen()` flushes the render with `performUpdate()` before dispatching `minnow-open` / `minnow-close`; detect focus inside the content in `willUpdate` (before it is hidden) and focus the documented target in `updated` |
 | All (docs tooling) | The manifest analyzer records an unnamed event when `dispatchEvent` builds the name at run time, and a public `role` field for `x.role =` in a constructor | Dispatch through a module-level helper and document events with `@fires`; set `ElementInternals` roles in a module-level function |
 | Dialog | Focus trap, inertness, naming from slotted heading | Wrap native `<dialog>` + `showModal()`; name via `label` prop or element reflection; test initial focus with slotted content |
-| Tooltip | `aria-describedby` from trigger to tooltip; top-layer positioning | Tooltip owns the relationship via the shared controller; Popover API; Esc dismiss and hoverable content (WCAG 1.4.13) |
+| Tooltip | `aria-describedby` from trigger to tooltip; top-layer positioning; a description that resolves while closed | Host has role `tooltip` (ElementInternals) and is `display: none` while closed (a hidden element referenced directly still gives its text; hiding only the inner popover gave an empty description in Chromium). The description controller links it. Shadow `popover="manual"` placed by the anchored popup. Escape: a document capture `keydown` listener exists only while open, stops the event (a modal `<dialog>` stays open), and is not cancelable (section 6 exception). `:focus-visible` decides keyboard focus |
+| Description controller (all components) | Setting `ariaDescribedByElements` replaces existing descriptions and empties an author's `aria-describedby` string attribute; references may only point to the same tree or an ancestor tree; Chromium does not fall back to `ariaDescription` when a reference resolves to nothing | `src/internal/describedby-controller.ts`: read the current list, append, remove only its own entry. Set on the trigger's inner element (a `[descriptionTarget]()` hook in Button, Checkbox, and Select), pointing outward. The described element must be in the trigger host's tree or an ancestor. `ariaDescription` only where reflection is missing |
+| Anchored popups (Tooltip, Select; later Menu Button, Combobox) | `anchor-name` is tree-scoped; logical `position-area` keywords resolve against the top layer's containing block; Firefox mirrors a popover that is RTL in an LTR document; Firefox and Safari ignore `position-visibility: anchors-visible` for an anchor clipped by a scroll container; WebKit ignores `position-try-order`, so a capped list near the viewport bottom opens squeezed below | `src/internal/anchored-popup.ts`: implicit anchor (`showPopover({ source })`, `position-anchor: auto`), `self-*` keywords, opt-in list rules (`data-align`, `data-match-anchor-width`, `data-scroll`). The three engine defects are known (no JavaScript positioning, Select decision J); tests assert them so a fix is noticed |
 | Menu Button | Roving focus across slotted items; `activeElement` retargeting | Items are light-DOM hosts; controller resolves deep active element |
+| Select | Naming and description through the shadow root: an external `<label for>` focuses but does not name; author `aria-label` / `aria-describedby` on the host are not forwarded | Shadow `<label>` around the `label` slot referenced by `aria-labelledby` (Chromium names it from the slotted text, measured via CDP); `label` prop → `aria-label`; `<minnow-tooltip>` describes it through the `[descriptionTarget]()` hook |
+| Select | No visible native control to supply validity and anchor the browser's message | Hidden native `<select>` as `validationTarget()`; `validationAnchor()` returns the combobox |
+| Select | APG commit rules: focus leaving commits the active option; the HTML pick algorithm would fire events when the current option is re-picked; the custom list replaces the platform picker on touch | Commit on focus loss (decision K; hover never moves the active option); `input` / `change` only when the value changes (G); custom list everywhere until Firefox ships customizable select (M); touch checked in Stage 9 |
+| Select | Escape inside a modal `<dialog>`; with a `<minnow-tooltip>` on the select both listen for Escape | Consume Escape only while the list is open (tested: the dialog stays open). With a tooltip, the first Escape closes the tooltip, the second the list (documented, tested) |
+| Open-state components (Select) | Cancelable `minnow-before-close` cannot be honoured when focus is already leaving; code could open a disabled control; `input` / `change` must come before `minnow-close` | `requestOpen(next, false, afterApply)`: not cancelable for Tab and focus loss; `afterApply` commits and fires `input` / `change` before the after-event. Opening while disabled keeps `open` false |
 | Combobox | `aria-activedescendant` from input to options; uneven screen reader support | Input and listbox render in the same shadow root; options mirrored from light-DOM data elements; extra screen reader matrix |
 
 New difficulties found during a build are added to this table in the same PR.
@@ -147,10 +159,16 @@ New difficulties found during a build are added to this table in the same PR.
   `CustomEvent`, `bubbles: true, composed: true`, state in `detail`. Cancelable "before"
   events are `minnow-before-<verb>`. Events fire on user action only, not on programmatic
   property changes.
+- **Native-shaped form events.** A form control with no inner native control to emit them
+  dispatches `input` (`Event`, bubbles, composed), then `change` (`Event`, bubbles, not
+  composed) on the host after a user change, matching native. These are not `minnow-` events
+  (Checkbox, Switch, Select decision G).
 - **Open contract.** Every component with an open state (Disclosure, Accordion, Dialog,
   Tooltip, Select, Menu Button, Combobox): `open` is a boolean property and attribute,
   default `false`, that reflects; `show()`, `hide()`, and `toggle(force?)` set it without
-  events. A user action fires cancelable `minnow-before-open` / `minnow-before-close` before
+  events. A user action fires cancelable `minnow-before-open` / `minnow-before-close` (exceptions:
+  Tooltip's Escape dismissal, which WCAG 1.4.13 requires to always work, tooltip.spec.md
+  decision G; Select's close when focus is already leaving, select.spec.md decision O) before
   the change, then `minnow-open` / `minnow-close` once it has rendered, all with
   `detail: { open }`; changes made in code fire nothing. If focus is inside the content when
   it closes, it moves to the documented target. Shared code: `src/internal/open-contract.ts`;
@@ -259,4 +277,5 @@ A component is done when all 10 stages meet their criteria and this checklist pa
 | 7 | Dialog | First overlay; establishes focus restoration and top-layer use |
 | 8 | Tooltip | First anchored popover; establishes the cross-root description controller |
 | 9 | Menu Button | Combines Button, popover, and roving focus |
-| 10 | Combobox | Hardest pattern; depends on everything above |
+| 10 | Select | Select-only combobox: first listbox with `aria-activedescendant`, type-ahead, and `minnow-option`; after Tooltip (select.spec.md decision H) |
+| 11 | Combobox | Hardest pattern; depends on everything above |

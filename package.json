@@ -31,6 +31,10 @@
       "types": "./dist/components/tooltip/tooltip.d.ts",
       "default": "./dist/components/tooltip/tooltip.js"
     },
+    "./select": {
+      "types": "./dist/components/select/select.d.ts",
+      "default": "./dist/components/select/select.js"
+    },
     "./tokens.css": "./src/tokens/tokens.css",
     "./custom-elements.json": "./custom-elements.json",
     "./package.json": "./package.json"
