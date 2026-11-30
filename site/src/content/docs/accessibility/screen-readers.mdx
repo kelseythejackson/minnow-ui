@@ -1,0 +1,24 @@
+---
+title: Screen reader support
+description: Where screen reader testing stands for every Minnow component and pairing.
+sidebar:
+  order: 3
+---
+
+import SupportMatrix from '../../../components/SupportMatrix.astro';
+
+Each component's spec lists the scenarios to test with each screen reader and browser pairing,
+and records what was heard. This table is generated from those records every time the docs are
+built, so it shows exactly what has been tested.
+
+<SupportMatrix />
+
+## What the statuses mean
+
+- **Not tested yet:** the test plan exists, but no results are recorded. Treat the pairing as
+  untested.
+- **Some scenarios recorded:** testing is in progress; the spec has the details.
+- **With failures:** at least one scenario failed. The component's page lists known limits and
+  workarounds.
+
+Results are recorded in `src/components/<name>/<name>.spec.md`, under "Screen reader results".

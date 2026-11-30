@@ -50,49 +50,10 @@ document.querySelector('#tip').trigger = someButtonElement;
   needed to use the page (see "Do and don't").
 - Only one tooltip is open at a time. It also closes if its trigger is removed or disabled.
 
-### Plain HTML setup (no bundler)
+### Plain HTML setup
 
-Every example on this page runs in plain HTML. To try one:
-
-1. In the repository, run `npm install` and `npm run build`.
-2. Save the page below as `tooltip-example.html` in the repository root.
-3. Paste an example where the comment says, run `python3 -m http.server 8000` from the
-   repository root, and open `http://localhost:8000/tooltip-example.html`.
-
-```html
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <title>minnow-tooltip example</title>
-    <link rel="stylesheet" href="/src/tokens/tokens.css" />
-    <script type="importmap">
-      {
-        "imports": {
-          "lit": "/node_modules/lit/index.js",
-          "lit/": "/node_modules/lit/",
-          "lit-html": "/node_modules/lit-html/lit-html.js",
-          "lit-html/": "/node_modules/lit-html/",
-          "lit-element/": "/node_modules/lit-element/",
-          "@lit/reactive-element": "/node_modules/@lit/reactive-element/reactive-element.js",
-          "@lit/reactive-element/": "/node_modules/@lit/reactive-element/"
-        }
-      }
-    </script>
-    <script type="module" src="/dist/index.js"></script>
-  </head>
-  <body>
-    <main>
-      <h1>minnow-tooltip example</h1>
-      <!-- Paste an example here. -->
-    </main>
-  </body>
-</html>
-```
-
-The page loads `tokens.css`. Without it the tooltip still works, but has no colors, border,
-spacing, or maximum width, because component tokens fall back to the semantic tokens defined
-there.
+Every example on this page runs in plain HTML. Set up a test page once, as described in
+[Get started](/get-started/#use-in-plain-html), then paste an example into it.
 
 ## Examples
 
@@ -305,11 +266,11 @@ All four bubble and are composed. They fire for user actions only, never when yo
 
 | Token                              | Falls back to                    |
 | ---------------------------------- | -------------------------------- |
-| `--minnow-tooltip-bg`              | `--minnow-color-surface-raised`  |
-| `--minnow-tooltip-fg`              | `--minnow-color-text`            |
+| `--minnow-tooltip-bg`              | `--minnow-color-surface-inverse` |
+| `--minnow-tooltip-fg`              | `--minnow-color-text-inverse`    |
 | `--minnow-tooltip-border-width`    | `--minnow-border-width`          |
-| `--minnow-tooltip-border-color`    | `--minnow-color-border`          |
-| `--minnow-tooltip-radius`          | `--minnow-radius-md`             |
+| `--minnow-tooltip-border-color`    | `--minnow-color-surface-inverse` |
+| `--minnow-tooltip-radius`          | `--minnow-radius-box`            |
 | `--minnow-tooltip-padding-block`   | `--minnow-space-1`               |
 | `--minnow-tooltip-padding-inline`  | `--minnow-space-2`               |
 | `--minnow-tooltip-offset`          | `--minnow-space-1`               |

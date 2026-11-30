@@ -6,37 +6,61 @@ section 9 is unchanged and wins until the two are reconciled (see "Follow-ups").
 
 ## Status
 
-| Component   | Status                                                                                                         |
-| ----------- | -------------------------------------------------------------------------------------------------------------- |
-| Button      | Built and merged                                                                                               |
-| Checkbox    | Built and merged; Stage 9 manual results and Stage 10 reviewer approval pending                                |
-| Select      | Stages 1–8 done 2026-11-12 (uncommitted); Stage 9 script written, manual results and Stage 10 approval pending |
-| Switch      | Stages 1–8 done and committed 2026-11-12; Stage 9 manual results and Stage 10 reviewer approval pending        |
-| Disclosure  | Stages 1–8 done and committed 2026-11-12; Stage 9 manual results and Stage 10 reviewer approval pending        |
-| Accordion   | Not started                                                                                                    |
-| Tabs        | Not started                                                                                                    |
-| Dialog      | Not started                                                                                                    |
-| Tooltip     | Stages 1–8 done and committed 2026-11-12; Stage 9 manual results and Stage 10 reviewer approval pending        |
-| Menu Button | Not started                                                                                                    |
-| Combobox    | Not started                                                                                                    |
+| Component          | Status                                                                                                         |
+| ------------------ | -------------------------------------------------------------------------------------------------------------- |
+| Button             | Built and merged                                                                                               |
+| Checkbox           | Built and merged; Stage 9 manual results and Stage 10 reviewer approval pending                                |
+| Select             | Stages 1–8 done 2026-11-12 (uncommitted); Stage 9 script written, manual results and Stage 10 approval pending |
+| Switch             | Stages 1–8 done and committed 2026-11-12; Stage 9 manual results and Stage 10 reviewer approval pending        |
+| Disclosure         | Stages 1–8 done and committed 2026-11-12; Stage 9 manual results and Stage 10 reviewer approval pending        |
+| Accordion          | Stages 1–8 done 2026-11-29 (uncommitted); Stage 9 next                                                         |
+| Tabs               | Stages 1–8 done 2026-11-29 (uncommitted); Stage 9 next                                                         |
+| Dialog             | Stages 1–8 done 2026-11-29 (uncommitted); Stage 9 plan written, manual pass next                               |
+| Tooltip            | Stages 1–8 done and committed 2026-11-12; Stage 9 manual results and Stage 10 reviewer approval pending        |
+| Menu Button        | Stages 1–8 done 2026-11-29 (uncommitted); Stage 9 plan written, manual pass next                               |
+| Combobox           | Not started                                                                                                    |
+| Table              | Not started                                                                                                    |
+| Alert              | Stages 1–8 done 2026-11-29 (uncommitted); Stage 9 plan written, manual pass next                               |
+| Alert Dialog       | Stages 1–8 done 2026-11-29 (uncommitted); Stage 9 plan written, manual pass next                               |
+| Link               | Not started                                                                                                    |
+| Landmarks          | Not started                                                                                                    |
+| Breadcrumb         | Stages 1–8 done 2026-11-29 (uncommitted; revised for items); Stage 9 plan written, manual pass next            |
+| Meter              | Stages 1–8 done 2026-11-29 (uncommitted); Stage 9 plan written, manual pass next                               |
+| Utility classes    | Built 2026-11-29 (`src/utilities/`); Stage 9 checks for visually hidden and prose pending                      |
+| Slider             | Not started                                                                                                    |
+| Multi-Thumb Slider | Not started                                                                                                    |
+| Spinbutton         | Not started                                                                                                    |
+| Window Splitter    | Not started                                                                                                    |
+| Radio Group        | Not started                                                                                                    |
+| Toolbar            | Not started                                                                                                    |
+| Menubar            | Not started                                                                                                    |
+| Feed               | Not started                                                                                                    |
+| Carousel           | Not started                                                                                                    |
+| Listbox            | Not started                                                                                                    |
+| Treeview           | Not started                                                                                                    |
+| Treegrid           | Not started                                                                                                    |
 
 ## What blocks what: shared foundations
 
 Components rarely depend on each other directly. They depend on shared contracts and code that
 the first component to need them establishes. These are the real bottlenecks.
 
-| Foundation                                                                                                                                                      | Established by                                               | Needed by                                                 | Status                                                                                                                                                                                    |
-| --------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ | --------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Form association (`form-associated.ts`, `form-actions.ts`, `fieldset-disabled.ts`)                                                                              | Button                                                       | Every form control                                        | Done                                                                                                                                                                                      |
-| Form value and validation (`form-control.ts`); checked state (`checked-state.ts`)                                                                               | Checkbox; checked state extracted with Switch                | Switch, Select, Combobox                                  | Done. Switch added the optional `validationAnchor()` hook that Select will reuse                                                                                                          |
-| Open contract: the reflected `open` property, `show()` / `hide()` / `toggle()`, cancelable `minnow-before-*`, `minnow-open` / `minnow-close`, focus on close    | Disclosure                                                   | Accordion, Dialog, Tooltip, Select, Menu Button, Combobox | Established 2026-11-12: `src/internal/open-contract.ts`; rules in `disclosure.spec.md` and CLAUDE.md section 6                                                                            |
-| Anchored popup: Popover API, CSS anchor positioning, popup tokens (`--minnow-shadow-raised`, `--minnow-popup-max-block-size`, `--minnow-popup-max-inline-size`) | Tooltip                                                      | Select, Menu Button, Combobox                             | Established 2026-11-12: `src/internal/anchored-popup.ts`; Select added opt-in list rules (start alignment, anchor width, scrolling). Three engine defects recorded in CLAUDE.md section 5 |
-| Description controller (cross-root `aria-describedby`)                                                                                                          | Tooltip                                                      | Select, Combobox                                          | Established 2026-11-12: `src/internal/describedby-controller.ts`; Button, Checkbox, and Select have the hook                                                                              |
-| Element-reflection links (`ariaControlsElements`, `ariaLabelledByElements`)                                                                                     | Tabs (Accordion no longer needs them: Disclosure decision C) | Nothing else in this backlog                              | Not started                                                                                                                                                                               |
-| Roving tabindex controller                                                                                                                                      | Tabs                                                         | Menu Button                                               | Not started                                                                                                                                                                               |
-| Type-ahead                                                                                                                                                      | Select                                                       | Menu Button                                               | Established 2026-11-12: `src/internal/type-ahead.ts` (with tests); header names Menu Button as the next user                                                                              |
-| Listbox with `aria-activedescendant`, and `minnow-option`                                                                                                       | Select                                                       | Combobox                                                  | Established 2026-11-12: `src/components/select/option.ts` and the shadow listbox in `select.ts`                                                                                           |
-| Modal top layer and focus restoration (native `<dialog>`)                                                                                                       | Dialog                                                       | Nothing else in this backlog                              | Not started                                                                                                                                                                               |
+| Foundation                                                                                                                                                      | Established by                                               | Needed by                                                                                                    | Status                                                                                                                                                                                    |
+| --------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Form association (`form-associated.ts`, `form-actions.ts`, `fieldset-disabled.ts`)                                                                              | Button                                                       | Every form control                                                                                           | Done                                                                                                                                                                                      |
+| Form value and validation (`form-control.ts`); checked state (`checked-state.ts`)                                                                               | Checkbox; checked state extracted with Switch                | Switch, Select, Combobox, Radio Group, Slider, Multi-Thumb Slider, Spinbutton, Listbox                       | Done. Switch added the optional `validationAnchor()` hook that Select will reuse                                                                                                          |
+| Open contract: the reflected `open` property, `show()` / `hide()` / `toggle()`, cancelable `minnow-before-*`, `minnow-open` / `minnow-close`, focus on close    | Disclosure                                                   | Accordion, Dialog, Tooltip, Select, Menu Button, Combobox, Alert Dialog, Menubar, Treeview (expanding nodes) | Established 2026-11-12: `src/internal/open-contract.ts`; rules in `disclosure.spec.md` and CLAUDE.md section 6                                                                            |
+| Anchored popup: Popover API, CSS anchor positioning, popup tokens (`--minnow-shadow-raised`, `--minnow-popup-max-block-size`, `--minnow-popup-max-inline-size`) | Tooltip                                                      | Select, Menu Button, Combobox, Menubar                                                                       | Established 2026-11-12: `src/internal/anchored-popup.ts`; Select added opt-in list rules (start alignment, anchor width, scrolling). Three engine defects recorded in CLAUDE.md section 5 |
+| Description controller (cross-root `aria-describedby`)                                                                                                          | Tooltip                                                      | Select, Combobox                                                                                             | Established 2026-11-12: `src/internal/describedby-controller.ts`; Button, Checkbox, and Select have the hook                                                                              |
+| Element-reflection links (`ariaControlsElements`, `ariaLabelledByElements`)                                                                                     | Tabs (Accordion no longer needs them: Disclosure decision C) | Nothing else in this backlog                                                                                 | Established 2026-11-29: tab ↔ panel links in `src/components/tabs/tabs.ts`                                                                                                                |
+| Roving tabindex controller                                                                                                                                      | Tabs                                                         | Menu Button, Radio Group, Toolbar, Menubar, Carousel, Treeview                                               | Established 2026-11-29: `src/internal/roving-tabindex.ts`                                                                                                                                 |
+| Type-ahead                                                                                                                                                      | Select                                                       | Menu Button, Listbox, Menubar, Treeview                                                                      | Established 2026-11-12: `src/internal/type-ahead.ts` (with tests); header names Menu Button as the next user                                                                              |
+| Listbox with `aria-activedescendant`, and `minnow-option`                                                                                                       | Select                                                       | Listbox, Combobox                                                                                            | Established 2026-11-12: `src/components/select/option.ts` and the shadow listbox in `select.ts`                                                                                           |
+| Modal top layer and focus restoration (native `<dialog>`)                                                                                                       | Dialog                                                       | Alert Dialog                                                                                                 | Established 2026-11-29: `dialog.ts` (focus on open and close, `method="dialog"` across the shadow boundary); rules in `dialog.spec.md`                                                    |
+| Live-region announcements (`role="alert"` / `status` inserted so every screen reader speaks them)                                                               | Alert (Copy Button's status region is the first instance)    | Alert Dialog, Carousel (slide changes), Feed (loading)                                                       | Not started. Generalize from Copy Button's clear-then-set technique (CLAUDE.md section 5, Copy Button row)                                                                                |
+| Range value model: `min` / `max` / `step`, `aria-valuenow` / `aria-valuetext`, arrow, Page Up / Down, Home / End keys                                           | Slider (Meter shares the read-only half)                     | Multi-Thumb Slider, Spinbutton, Window Splitter                                                              | Not started                                                                                                                                                                               |
+| Tree model: levels, expand and collapse, `aria-level` / `aria-setsize` / `aria-posinset`                                                                        | Treeview                                                     | Treegrid                                                                                                     | Not started                                                                                                                                                                               |
+| Grid navigation: two-dimensional arrow keys over cells                                                                                                          | Treegrid (no Grid component is planned; see Follow-ups)      | Nothing else in this backlog                                                                                 | Not started                                                                                                                                                                               |
 
 ## Dependency graph
 
@@ -53,27 +77,75 @@ graph LR
   Tabs --> MenuButton
   Select --> MenuButton
   Select --> Combobox
+  Dialog --> AlertDialog[Alert Dialog]
+  Alert --> AlertDialog
+  Alert --> Carousel
+  Checkbox --> Slider
+  Slider --> MultiThumb[Multi-Thumb Slider]
+  Slider --> Spinbutton
+  Slider --> WindowSplitter[Window Splitter]
+  Meter -.-> Slider
+  Checkbox --> RadioGroup[Radio Group]
+  Tabs --> RadioGroup
+  RadioGroup --> Toolbar
+  MenuButton --> Toolbar
+  Spinbutton -.-> Toolbar
+  MenuButton --> Menubar
+  Card[Card: done] --> Feed
+  Tabs --> Carousel
+  Select --> Listbox
+  Listbox --> Combobox
+  Tabs --> Treeview
+  Select --> Treeview
+  Disclosure --> Treeview
+  Treeview --> Treegrid
+  Link -.-> Breadcrumb
+  Landmarks -.-> Breadcrumb
+  Table -.-> Treegrid
 ```
 
-The longest chain is **Disclosure → Tooltip → Select → Combobox**. Anything that delays a
-component on that chain delays everything after it. Switch, Accordion, Dialog, and Menu Button
-are leaves: nothing waits on them, so they can be built whenever there is capacity.
+Dotted arrows are soft: the later component reuses something but could be built first.
+
+The longest chains are **Disclosure → Tooltip → Select → Treeview → Treegrid** and
+**Disclosure → Tooltip → Select → Listbox → Combobox**. Anything that delays a
+component on that chain delays everything after it. Switch, Accordion, Alert Dialog, Breadcrumb,
+Multi-Thumb Slider, Window Splitter, Menubar, Feed, and Carousel are leaves: nothing waits on
+them, so they can be built whenever there is capacity.
 
 ## Build order
 
-| #   | Component       | Needs first                                          | Establishes                                                                            | Unblocks                                                                   |
-| --- | --------------- | ---------------------------------------------------- | -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
-| 1   | Button (done)   | Nothing                                              | Form association, tokens, test setup                                                   | Menu Button                                                                |
-| 2   | Checkbox (done) | Button's form association                            | Form value and validation mixin                                                        | Switch, Select, Combobox                                                   |
-| 3   | Switch          | Checkbox                                             | First host-role control (`ElementInternals` role and states)                           | Nothing (leaf)                                                             |
-| 4   | Disclosure      | Nothing                                              | Open contract                                                                          | Accordion, Dialog, Tooltip, and everything with a popup                    |
-| 5   | Tooltip         | Disclosure                                           | Anchored popup, description controller                                                 | Select, Menu Button, Combobox; description support for Button and Checkbox |
-| 6   | Select          | Checkbox, Disclosure, Tooltip                        | Type-ahead, listbox with active descendant, `minnow-option`                            | Menu Button, Combobox                                                      |
-| 7   | Accordion       | Disclosure                                           | Parent/child coordination, heading-wrapped header (adds `heading-level` to Disclosure) | Nothing (leaf)                                                             |
-| 8   | Tabs            | Nothing (reuses Accordion's links if built after it) | Roving tabindex controller                                                             | Menu Button                                                                |
-| 9   | Dialog          | Disclosure                                           | Modal top layer, focus restoration                                                     | Nothing (leaf)                                                             |
-| 10  | Menu Button     | Button, Tooltip, Tabs, Select                        | Menu with roving focus in a popup                                                      | Nothing (leaf)                                                             |
-| 11  | Combobox        | Select and everything above                          | Editable combobox with filtering                                                       | Nothing (last)                                                             |
+| #   | Component          | Needs first                                                           | Establishes                                                                            | Unblocks                                                                   |
+| --- | ------------------ | --------------------------------------------------------------------- | -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| 1   | Button (done)      | Nothing                                                               | Form association, tokens, test setup                                                   | Menu Button                                                                |
+| 2   | Checkbox (done)    | Button's form association                                             | Form value and validation mixin                                                        | Switch, Select, Combobox                                                   |
+| 3   | Switch             | Checkbox                                                              | First host-role control (`ElementInternals` role and states)                           | Nothing (leaf)                                                             |
+| 4   | Disclosure         | Nothing                                                               | Open contract                                                                          | Accordion, Dialog, Tooltip, and everything with a popup                    |
+| 5   | Tooltip            | Disclosure                                                            | Anchored popup, description controller                                                 | Select, Menu Button, Combobox; description support for Button and Checkbox |
+| 6   | Select             | Checkbox, Disclosure, Tooltip                                         | Type-ahead, listbox with active descendant, `minnow-option`                            | Menu Button, Combobox                                                      |
+| 7   | Accordion          | Disclosure                                                            | Parent/child coordination, heading-wrapped header (adds `heading-level` to Disclosure) | Nothing (leaf)                                                             |
+| 8   | Tabs               | Nothing (reuses Accordion's links if built after it)                  | Roving tabindex controller                                                             | Menu Button                                                                |
+| 9   | Dialog             | Disclosure                                                            | Modal top layer, focus restoration                                                     | Nothing (leaf)                                                             |
+| 10  | Menu Button        | Button, Tooltip, Tabs, Select                                         | Menu with roving focus in a popup                                                      | Menubar, Toolbar                                                           |
+| 11  | Alert              | Nothing                                                               | Live-region announcements                                                              | Alert Dialog, Carousel                                                     |
+| 12  | Alert Dialog       | Dialog, Alert                                                         | `alertdialog` role, message as the description                                         | Nothing (leaf)                                                             |
+| 13  | Link               | Nothing                                                               | Link semantics with a consistent visited, focus, and current-page style                | Breadcrumb (soft)                                                          |
+| 14  | Landmarks          | Nothing                                                               | Labelled landmark regions                                                              | Breadcrumb (soft)                                                          |
+| 15  | Breadcrumb         | Link, Landmarks (soft)                                                | `nav` landmark with `aria-current="page"`; separators hidden from screen readers       | Nothing (leaf)                                                             |
+| 16  | Meter              | Nothing                                                               | Read-only range value (`aria-valuenow`, `aria-valuetext`)                              | Slider (soft)                                                              |
+| 17  | Slider             | Checkbox's form control                                               | Range value model and keys; pointer dragging                                           | Multi-Thumb Slider, Spinbutton, Window Splitter                            |
+| 18  | Multi-Thumb Slider | Slider                                                                | Two values in one form control                                                         | Nothing (leaf)                                                             |
+| 19  | Spinbutton         | Slider's range model, Checkbox's form control                         | Text entry with stepping                                                               | Toolbar (soft)                                                             |
+| 20  | Window Splitter    | Slider's range model                                                  | Focusable `separator` that resizes a pane                                              | Nothing (leaf)                                                             |
+| 21  | Radio Group        | Checkbox's checked state, Tabs' roving tabindex                       | Group-level form value across shadow roots                                             | Toolbar                                                                    |
+| 22  | Toolbar            | Tabs' roving tabindex; Button, Radio Group, Menu Button (as contents) | Nested composites inside one roving set                                                | Nothing (leaf)                                                             |
+| 23  | Menubar            | Menu Button                                                           | Submenus, menus side by side                                                           | Nothing (leaf)                                                             |
+| 24  | Feed               | Card                                                                  | `feed` of `article`s, Page Up / Page Down, `aria-busy` while loading                   | Nothing (leaf)                                                             |
+| 25  | Carousel           | Button, Tabs, Alert                                                   | Rotation that pauses on focus and hover, and for reduced motion                        | Nothing (leaf)                                                             |
+| 26  | Listbox            | Select                                                                | Standalone listbox, multi-select                                                       | Combobox                                                                   |
+| 27  | Combobox           | Select, Listbox                                                       | Editable combobox with filtering                                                       | Nothing (leaf)                                                             |
+| 28  | Table              | Nothing                                                               | Table semantics (rows, cells, headers); `aria-sort`                                    | Treegrid (soft)                                                            |
+| 29  | Treeview           | Tabs, Select, Disclosure                                              | Tree model                                                                             | Treegrid                                                                   |
+| 30  | Treegrid           | Treeview, Table (soft)                                                | Grid navigation                                                                        | Nothing (last)                                                             |
 
 Changes from CLAUDE.md section 9:
 
@@ -90,12 +162,17 @@ Changes from CLAUDE.md section 9:
 If more than one person or session is building, these groups have no unmet dependencies inside
 them and can run at the same time:
 
-| Wave | Can start once       | Components                                 |
-| ---- | -------------------- | ------------------------------------------ |
-| 1    | Now                  | Switch, Disclosure, Tabs                   |
-| 2    | Disclosure is merged | Tooltip, Accordion, Dialog                 |
-| 3    | Tooltip is merged    | Select, then Menu Button (also needs Tabs) |
-| 4    | Select is merged     | Combobox                                   |
+| Wave | Can start once                         | Components                                                     |
+| ---- | -------------------------------------- | -------------------------------------------------------------- |
+| 1    | Now                                    | Switch, Disclosure, Tabs                                       |
+| 2    | Disclosure is merged                   | Tooltip, Accordion, Dialog                                     |
+| 3    | Tooltip is merged                      | Select, then Menu Button (also needs Tabs)                     |
+| 4    | Select is merged                       | Listbox, then Combobox; Treeview                               |
+| 5    | Now (nothing unmet)                    | Alert, Link, Landmarks, Table, Breadcrumb, Meter, Slider, Feed |
+| 6    | Slider is merged                       | Multi-Thumb Slider, Spinbutton, Window Splitter                |
+| 7    | Alert is merged                        | Alert Dialog, Carousel                                         |
+| 8    | Menu Button and Radio Group are merged | Toolbar, Menubar                                               |
+| 9    | Treeview is merged                     | Treegrid                                                       |
 
 Every component PR touches the same shared files: `CLAUDE.md` section 5, `src/tokens/tokens.css`,
 `src/index.ts`, and the `exports` map in `package.json`. Merge one component at a time and
@@ -126,5 +203,11 @@ Each change to CLAUDE.md is shown as a diff for approval before editing.
 - Button and Checkbox descriptions: code and tests done 2026-11-12 with Tooltip. Still open:
   their docs ("not supported yet") and specs ("deferred") need updating.
 - Checkbox: record Stage 9 manual results and Stage 10 approval.
+- 2026-11-29: Alert through Treegrid (rows 11–30) added from the APG pattern list. Link,
+  Landmarks, and Table were added at the user's request although CLAUDE.md section 1 lists
+  native elements and page layout as non-goals; section 1 gained the exception on 2026-11-29,
+  and each one's Stage 1 must name the gap it fills over the native elements. Treegrid needs
+  two-dimensional grid navigation, and the APG Grid pattern is not on the list; Treegrid
+  establishes it for now.
 - Not blocking any build: replace placeholder token values; add the `LICENSE` file (see
   `docs/decisions.md`).

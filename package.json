@@ -35,7 +35,49 @@
       "types": "./dist/components/select/select.d.ts",
       "default": "./dist/components/select/select.js"
     },
+    "./card": {
+      "types": "./dist/components/card/card.d.ts",
+      "default": "./dist/components/card/card.js"
+    },
+    "./copy-button": {
+      "types": "./dist/components/copy-button/copy-button.d.ts",
+      "default": "./dist/components/copy-button/copy-button.js"
+    },
+    "./accordion": {
+      "types": "./dist/components/accordion/accordion.d.ts",
+      "default": "./dist/components/accordion/accordion.js"
+    },
+    "./tabs": {
+      "types": "./dist/components/tabs/tabs.d.ts",
+      "default": "./dist/components/tabs/tabs.js"
+    },
+    "./dialog": {
+      "types": "./dist/components/dialog/dialog.d.ts",
+      "default": "./dist/components/dialog/dialog.js"
+    },
+    "./menu-button": {
+      "types": "./dist/components/menu-button/menu-button.d.ts",
+      "default": "./dist/components/menu-button/menu-button.js"
+    },
+    "./alert": {
+      "types": "./dist/components/alert/alert.d.ts",
+      "default": "./dist/components/alert/alert.js"
+    },
+    "./alert-dialog": {
+      "types": "./dist/components/alert-dialog/alert-dialog.d.ts",
+      "default": "./dist/components/alert-dialog/alert-dialog.js"
+    },
+    "./breadcrumb": {
+      "types": "./dist/components/breadcrumb/breadcrumb.d.ts",
+      "default": "./dist/components/breadcrumb/breadcrumb.js"
+    },
+    "./meter": {
+      "types": "./dist/components/meter/meter.d.ts",
+      "default": "./dist/components/meter/meter.js"
+    },
     "./tokens.css": "./src/tokens/tokens.css",
+    "./utilities/layout.css": "./src/utilities/layout.css",
+    "./utilities/style.css": "./src/utilities/style.css",
     "./custom-elements.json": "./custom-elements.json",
     "./package.json": "./package.json"
   },
@@ -50,6 +92,8 @@
   "files": [
     "dist",
     "src/tokens/tokens.css",
+    "src/utilities/layout.css",
+    "src/utilities/style.css",
     "custom-elements.json"
   ],
   "scripts": {

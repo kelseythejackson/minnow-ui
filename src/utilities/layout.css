@@ -1,0 +1,1035 @@
+/*
+ * Minnow layout utilities (src/utilities/utilities.spec.md; CLAUDE.md section 1, "Utility
+ * classes"). Plain CSS: `mn-<utility>[--<modifier>][@<breakpoint>]`, values from tokens only, one
+ * class of specificity (child rules use :where(), so any class of yours wins), logical
+ * properties, and gap rather than margins.
+ *
+ * Breakpoints, mobile first (min-width, in em so they follow text zoom): sm 40em, md 48em,
+ * lg 64em, xl 80em. Responsive variants exist for alignment, flex direction and wrapping, gaps,
+ * grid columns and rows, and justify content.
+ *
+ * Order matters: blocks (stack, cluster, ...) come first and set default gaps; modifiers
+ * (gap, align, justify) come after them, so a modifier on the same element wins.
+ */
+
+/* ---- Stack: a column with consistent space between children ---- */
+
+.mn-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--minnow-space-4);
+}
+
+:where(.mn-stack--split-after-1 > :nth-child(1)) {
+  margin-block-end: auto;
+}
+
+:where(.mn-stack--split-after-2 > :nth-child(2)) {
+  margin-block-end: auto;
+}
+
+:where(.mn-stack--split-after-3 > :nth-child(3)) {
+  margin-block-end: auto;
+}
+
+/* ---- Cluster: a wrapping row of items, tightly spaced ---- */
+
+.mn-cluster {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--minnow-space-2);
+}
+
+/* ---- Split: two groups pushed to opposite ends ---- */
+
+.mn-split {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--minnow-space-2);
+}
+
+/* ---- Flank: one side sized to --mn-flank-size (or its content), the other fluid; they stack
+   when the fluid side would be narrower than --mn-flank-min ---- */
+
+.mn-flank {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--minnow-space-4);
+}
+
+:where(.mn-flank > :first-child) {
+  flex-basis: var(--mn-flank-size, auto);
+  flex-grow: 1;
+}
+
+:where(.mn-flank > :last-child) {
+  flex-basis: 0;
+  flex-grow: 999;
+  min-inline-size: var(--mn-flank-min, 50%);
+}
+
+:where(.mn-flank--end > :first-child) {
+  flex-basis: 0;
+  flex-grow: 999;
+  min-inline-size: var(--mn-flank-min, 50%);
+}
+
+:where(.mn-flank--end > :last-child) {
+  flex-basis: var(--mn-flank-size, auto);
+  flex-grow: 1;
+  min-inline-size: auto;
+}
+
+/* ---- Frame: a fixed aspect ratio; a single image, video, or iframe child fills it ---- */
+
+.mn-frame {
+  aspect-ratio: var(--mn-frame-ratio, 16 / 9);
+  overflow: hidden;
+}
+
+.mn-frame--1x1 {
+  --mn-frame-ratio: 1 / 1;
+}
+
+.mn-frame--4x3 {
+  --mn-frame-ratio: 4 / 3;
+}
+
+.mn-frame--3x2 {
+  --mn-frame-ratio: 3 / 2;
+}
+
+.mn-frame--16x9 {
+  --mn-frame-ratio: 16 / 9;
+}
+
+.mn-frame--21x9 {
+  --mn-frame-ratio: 21 / 9;
+}
+
+:where(.mn-frame > img, .mn-frame > video, .mn-frame > iframe) {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  border: 0;
+}
+
+/* ---- Grid: explicit columns and rows, or auto-fit / auto-fill columns of at least
+   --mn-grid-min (default --minnow-size-grid-min) ---- */
+
+.mn-grid {
+  display: grid;
+  gap: var(--minnow-space-4);
+}
+
+.mn-grid--cols-1 {
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+}
+
+.mn-grid--cols-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.mn-grid--cols-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.mn-grid--cols-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.mn-grid--cols-5 {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.mn-grid--cols-6 {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+.mn-grid--cols-12 {
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+}
+
+.mn-grid--rows-1 {
+  grid-template-rows: repeat(1, auto);
+}
+
+.mn-grid--rows-2 {
+  grid-template-rows: repeat(2, auto);
+}
+
+.mn-grid--rows-3 {
+  grid-template-rows: repeat(3, auto);
+}
+
+.mn-grid--rows-4 {
+  grid-template-rows: repeat(4, auto);
+}
+
+.mn-grid--rows-5 {
+  grid-template-rows: repeat(5, auto);
+}
+
+.mn-grid--rows-6 {
+  grid-template-rows: repeat(6, auto);
+}
+
+.mn-grid--fit {
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(var(--mn-grid-min, var(--minnow-size-grid-min)), 100%), 1fr)
+  );
+}
+
+.mn-grid--fill {
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(min(var(--mn-grid-min, var(--minnow-size-grid-min)), 100%), 1fr)
+  );
+}
+
+/* ---- Flex and wrapping ---- */
+
+.mn-flex {
+  display: flex;
+}
+
+.mn-inline-flex {
+  display: inline-flex;
+}
+
+.mn-flex--row {
+  flex-direction: row;
+}
+
+.mn-flex--column {
+  flex-direction: column;
+}
+
+.mn-wrap {
+  flex-wrap: wrap;
+}
+
+.mn-nowrap {
+  flex-wrap: nowrap;
+}
+
+.mn-wrap-reverse {
+  flex-wrap: wrap-reverse;
+}
+
+/* ---- Gaps (after the blocks, so they override a block's default gap) ---- */
+
+.mn-gap--0 {
+  gap: var(--minnow-space-0);
+}
+
+.mn-row-gap--0 {
+  row-gap: var(--minnow-space-0);
+}
+
+.mn-column-gap--0 {
+  column-gap: var(--minnow-space-0);
+}
+
+.mn-gap--1 {
+  gap: var(--minnow-space-1);
+}
+
+.mn-row-gap--1 {
+  row-gap: var(--minnow-space-1);
+}
+
+.mn-column-gap--1 {
+  column-gap: var(--minnow-space-1);
+}
+
+.mn-gap--2 {
+  gap: var(--minnow-space-2);
+}
+
+.mn-row-gap--2 {
+  row-gap: var(--minnow-space-2);
+}
+
+.mn-column-gap--2 {
+  column-gap: var(--minnow-space-2);
+}
+
+.mn-gap--3 {
+  gap: var(--minnow-space-3);
+}
+
+.mn-row-gap--3 {
+  row-gap: var(--minnow-space-3);
+}
+
+.mn-column-gap--3 {
+  column-gap: var(--minnow-space-3);
+}
+
+.mn-gap--4 {
+  gap: var(--minnow-space-4);
+}
+
+.mn-row-gap--4 {
+  row-gap: var(--minnow-space-4);
+}
+
+.mn-column-gap--4 {
+  column-gap: var(--minnow-space-4);
+}
+
+.mn-gap--6 {
+  gap: var(--minnow-space-6);
+}
+
+.mn-row-gap--6 {
+  row-gap: var(--minnow-space-6);
+}
+
+.mn-column-gap--6 {
+  column-gap: var(--minnow-space-6);
+}
+
+.mn-gap--8 {
+  gap: var(--minnow-space-8);
+}
+
+.mn-row-gap--8 {
+  row-gap: var(--minnow-space-8);
+}
+
+.mn-column-gap--8 {
+  column-gap: var(--minnow-space-8);
+}
+
+/* ---- Alignment (cross axis) ---- */
+
+.mn-align--start {
+  align-items: start;
+}
+
+.mn-align--center {
+  align-items: center;
+}
+
+.mn-align--end {
+  align-items: end;
+}
+
+.mn-align--stretch {
+  align-items: stretch;
+}
+
+.mn-align--baseline {
+  align-items: baseline;
+}
+
+.mn-align-self--start {
+  align-self: start;
+}
+
+.mn-align-self--center {
+  align-self: center;
+}
+
+.mn-align-self--end {
+  align-self: end;
+}
+
+.mn-align-self--stretch {
+  align-self: stretch;
+}
+
+/* ---- Justify content (main axis) ---- */
+
+.mn-justify--start {
+  justify-content: start;
+}
+
+.mn-justify--center {
+  justify-content: center;
+}
+
+.mn-justify--end {
+  justify-content: end;
+}
+
+.mn-justify--between {
+  justify-content: space-between;
+}
+
+.mn-justify--around {
+  justify-content: space-around;
+}
+
+.mn-justify--evenly {
+  justify-content: space-evenly;
+}
+
+/* ---- Responsive variants: mobile first, each breakpoint and up ---- */
+
+@media (min-width: 40em) {
+  .mn-flex--row\@sm {
+    flex-direction: row;
+  }
+  .mn-flex--column\@sm {
+    flex-direction: column;
+  }
+  .mn-wrap\@sm {
+    flex-wrap: wrap;
+  }
+  .mn-nowrap\@sm {
+    flex-wrap: nowrap;
+  }
+  .mn-wrap-reverse\@sm {
+    flex-wrap: wrap-reverse;
+  }
+  .mn-gap--0\@sm {
+    gap: var(--minnow-space-0);
+  }
+  .mn-row-gap--0\@sm {
+    row-gap: var(--minnow-space-0);
+  }
+  .mn-column-gap--0\@sm {
+    column-gap: var(--minnow-space-0);
+  }
+  .mn-gap--1\@sm {
+    gap: var(--minnow-space-1);
+  }
+  .mn-row-gap--1\@sm {
+    row-gap: var(--minnow-space-1);
+  }
+  .mn-column-gap--1\@sm {
+    column-gap: var(--minnow-space-1);
+  }
+  .mn-gap--2\@sm {
+    gap: var(--minnow-space-2);
+  }
+  .mn-row-gap--2\@sm {
+    row-gap: var(--minnow-space-2);
+  }
+  .mn-column-gap--2\@sm {
+    column-gap: var(--minnow-space-2);
+  }
+  .mn-gap--3\@sm {
+    gap: var(--minnow-space-3);
+  }
+  .mn-row-gap--3\@sm {
+    row-gap: var(--minnow-space-3);
+  }
+  .mn-column-gap--3\@sm {
+    column-gap: var(--minnow-space-3);
+  }
+  .mn-gap--4\@sm {
+    gap: var(--minnow-space-4);
+  }
+  .mn-row-gap--4\@sm {
+    row-gap: var(--minnow-space-4);
+  }
+  .mn-column-gap--4\@sm {
+    column-gap: var(--minnow-space-4);
+  }
+  .mn-gap--6\@sm {
+    gap: var(--minnow-space-6);
+  }
+  .mn-row-gap--6\@sm {
+    row-gap: var(--minnow-space-6);
+  }
+  .mn-column-gap--6\@sm {
+    column-gap: var(--minnow-space-6);
+  }
+  .mn-gap--8\@sm {
+    gap: var(--minnow-space-8);
+  }
+  .mn-row-gap--8\@sm {
+    row-gap: var(--minnow-space-8);
+  }
+  .mn-column-gap--8\@sm {
+    column-gap: var(--minnow-space-8);
+  }
+  .mn-grid--cols-1\@sm {
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+  }
+  .mn-grid--cols-2\@sm {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .mn-grid--cols-3\@sm {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .mn-grid--cols-4\@sm {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .mn-grid--cols-5\@sm {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  .mn-grid--cols-6\@sm {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .mn-grid--cols-12\@sm {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+  .mn-grid--rows-1\@sm {
+    grid-template-rows: repeat(1, auto);
+  }
+  .mn-grid--rows-2\@sm {
+    grid-template-rows: repeat(2, auto);
+  }
+  .mn-grid--rows-3\@sm {
+    grid-template-rows: repeat(3, auto);
+  }
+  .mn-grid--rows-4\@sm {
+    grid-template-rows: repeat(4, auto);
+  }
+  .mn-grid--rows-5\@sm {
+    grid-template-rows: repeat(5, auto);
+  }
+  .mn-grid--rows-6\@sm {
+    grid-template-rows: repeat(6, auto);
+  }
+  .mn-align--start\@sm {
+    align-items: start;
+  }
+  .mn-align--center\@sm {
+    align-items: center;
+  }
+  .mn-align--end\@sm {
+    align-items: end;
+  }
+  .mn-align--stretch\@sm {
+    align-items: stretch;
+  }
+  .mn-align--baseline\@sm {
+    align-items: baseline;
+  }
+  .mn-align-self--start\@sm {
+    align-self: start;
+  }
+  .mn-align-self--center\@sm {
+    align-self: center;
+  }
+  .mn-align-self--end\@sm {
+    align-self: end;
+  }
+  .mn-align-self--stretch\@sm {
+    align-self: stretch;
+  }
+  .mn-justify--start\@sm {
+    justify-content: start;
+  }
+  .mn-justify--center\@sm {
+    justify-content: center;
+  }
+  .mn-justify--end\@sm {
+    justify-content: end;
+  }
+  .mn-justify--between\@sm {
+    justify-content: space-between;
+  }
+  .mn-justify--around\@sm {
+    justify-content: space-around;
+  }
+  .mn-justify--evenly\@sm {
+    justify-content: space-evenly;
+  }
+}
+
+@media (min-width: 48em) {
+  .mn-flex--row\@md {
+    flex-direction: row;
+  }
+  .mn-flex--column\@md {
+    flex-direction: column;
+  }
+  .mn-wrap\@md {
+    flex-wrap: wrap;
+  }
+  .mn-nowrap\@md {
+    flex-wrap: nowrap;
+  }
+  .mn-wrap-reverse\@md {
+    flex-wrap: wrap-reverse;
+  }
+  .mn-gap--0\@md {
+    gap: var(--minnow-space-0);
+  }
+  .mn-row-gap--0\@md {
+    row-gap: var(--minnow-space-0);
+  }
+  .mn-column-gap--0\@md {
+    column-gap: var(--minnow-space-0);
+  }
+  .mn-gap--1\@md {
+    gap: var(--minnow-space-1);
+  }
+  .mn-row-gap--1\@md {
+    row-gap: var(--minnow-space-1);
+  }
+  .mn-column-gap--1\@md {
+    column-gap: var(--minnow-space-1);
+  }
+  .mn-gap--2\@md {
+    gap: var(--minnow-space-2);
+  }
+  .mn-row-gap--2\@md {
+    row-gap: var(--minnow-space-2);
+  }
+  .mn-column-gap--2\@md {
+    column-gap: var(--minnow-space-2);
+  }
+  .mn-gap--3\@md {
+    gap: var(--minnow-space-3);
+  }
+  .mn-row-gap--3\@md {
+    row-gap: var(--minnow-space-3);
+  }
+  .mn-column-gap--3\@md {
+    column-gap: var(--minnow-space-3);
+  }
+  .mn-gap--4\@md {
+    gap: var(--minnow-space-4);
+  }
+  .mn-row-gap--4\@md {
+    row-gap: var(--minnow-space-4);
+  }
+  .mn-column-gap--4\@md {
+    column-gap: var(--minnow-space-4);
+  }
+  .mn-gap--6\@md {
+    gap: var(--minnow-space-6);
+  }
+  .mn-row-gap--6\@md {
+    row-gap: var(--minnow-space-6);
+  }
+  .mn-column-gap--6\@md {
+    column-gap: var(--minnow-space-6);
+  }
+  .mn-gap--8\@md {
+    gap: var(--minnow-space-8);
+  }
+  .mn-row-gap--8\@md {
+    row-gap: var(--minnow-space-8);
+  }
+  .mn-column-gap--8\@md {
+    column-gap: var(--minnow-space-8);
+  }
+  .mn-grid--cols-1\@md {
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+  }
+  .mn-grid--cols-2\@md {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .mn-grid--cols-3\@md {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .mn-grid--cols-4\@md {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .mn-grid--cols-5\@md {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  .mn-grid--cols-6\@md {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .mn-grid--cols-12\@md {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+  .mn-grid--rows-1\@md {
+    grid-template-rows: repeat(1, auto);
+  }
+  .mn-grid--rows-2\@md {
+    grid-template-rows: repeat(2, auto);
+  }
+  .mn-grid--rows-3\@md {
+    grid-template-rows: repeat(3, auto);
+  }
+  .mn-grid--rows-4\@md {
+    grid-template-rows: repeat(4, auto);
+  }
+  .mn-grid--rows-5\@md {
+    grid-template-rows: repeat(5, auto);
+  }
+  .mn-grid--rows-6\@md {
+    grid-template-rows: repeat(6, auto);
+  }
+  .mn-align--start\@md {
+    align-items: start;
+  }
+  .mn-align--center\@md {
+    align-items: center;
+  }
+  .mn-align--end\@md {
+    align-items: end;
+  }
+  .mn-align--stretch\@md {
+    align-items: stretch;
+  }
+  .mn-align--baseline\@md {
+    align-items: baseline;
+  }
+  .mn-align-self--start\@md {
+    align-self: start;
+  }
+  .mn-align-self--center\@md {
+    align-self: center;
+  }
+  .mn-align-self--end\@md {
+    align-self: end;
+  }
+  .mn-align-self--stretch\@md {
+    align-self: stretch;
+  }
+  .mn-justify--start\@md {
+    justify-content: start;
+  }
+  .mn-justify--center\@md {
+    justify-content: center;
+  }
+  .mn-justify--end\@md {
+    justify-content: end;
+  }
+  .mn-justify--between\@md {
+    justify-content: space-between;
+  }
+  .mn-justify--around\@md {
+    justify-content: space-around;
+  }
+  .mn-justify--evenly\@md {
+    justify-content: space-evenly;
+  }
+}
+
+@media (min-width: 64em) {
+  .mn-flex--row\@lg {
+    flex-direction: row;
+  }
+  .mn-flex--column\@lg {
+    flex-direction: column;
+  }
+  .mn-wrap\@lg {
+    flex-wrap: wrap;
+  }
+  .mn-nowrap\@lg {
+    flex-wrap: nowrap;
+  }
+  .mn-wrap-reverse\@lg {
+    flex-wrap: wrap-reverse;
+  }
+  .mn-gap--0\@lg {
+    gap: var(--minnow-space-0);
+  }
+  .mn-row-gap--0\@lg {
+    row-gap: var(--minnow-space-0);
+  }
+  .mn-column-gap--0\@lg {
+    column-gap: var(--minnow-space-0);
+  }
+  .mn-gap--1\@lg {
+    gap: var(--minnow-space-1);
+  }
+  .mn-row-gap--1\@lg {
+    row-gap: var(--minnow-space-1);
+  }
+  .mn-column-gap--1\@lg {
+    column-gap: var(--minnow-space-1);
+  }
+  .mn-gap--2\@lg {
+    gap: var(--minnow-space-2);
+  }
+  .mn-row-gap--2\@lg {
+    row-gap: var(--minnow-space-2);
+  }
+  .mn-column-gap--2\@lg {
+    column-gap: var(--minnow-space-2);
+  }
+  .mn-gap--3\@lg {
+    gap: var(--minnow-space-3);
+  }
+  .mn-row-gap--3\@lg {
+    row-gap: var(--minnow-space-3);
+  }
+  .mn-column-gap--3\@lg {
+    column-gap: var(--minnow-space-3);
+  }
+  .mn-gap--4\@lg {
+    gap: var(--minnow-space-4);
+  }
+  .mn-row-gap--4\@lg {
+    row-gap: var(--minnow-space-4);
+  }
+  .mn-column-gap--4\@lg {
+    column-gap: var(--minnow-space-4);
+  }
+  .mn-gap--6\@lg {
+    gap: var(--minnow-space-6);
+  }
+  .mn-row-gap--6\@lg {
+    row-gap: var(--minnow-space-6);
+  }
+  .mn-column-gap--6\@lg {
+    column-gap: var(--minnow-space-6);
+  }
+  .mn-gap--8\@lg {
+    gap: var(--minnow-space-8);
+  }
+  .mn-row-gap--8\@lg {
+    row-gap: var(--minnow-space-8);
+  }
+  .mn-column-gap--8\@lg {
+    column-gap: var(--minnow-space-8);
+  }
+  .mn-grid--cols-1\@lg {
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+  }
+  .mn-grid--cols-2\@lg {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .mn-grid--cols-3\@lg {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .mn-grid--cols-4\@lg {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .mn-grid--cols-5\@lg {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  .mn-grid--cols-6\@lg {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .mn-grid--cols-12\@lg {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+  .mn-grid--rows-1\@lg {
+    grid-template-rows: repeat(1, auto);
+  }
+  .mn-grid--rows-2\@lg {
+    grid-template-rows: repeat(2, auto);
+  }
+  .mn-grid--rows-3\@lg {
+    grid-template-rows: repeat(3, auto);
+  }
+  .mn-grid--rows-4\@lg {
+    grid-template-rows: repeat(4, auto);
+  }
+  .mn-grid--rows-5\@lg {
+    grid-template-rows: repeat(5, auto);
+  }
+  .mn-grid--rows-6\@lg {
+    grid-template-rows: repeat(6, auto);
+  }
+  .mn-align--start\@lg {
+    align-items: start;
+  }
+  .mn-align--center\@lg {
+    align-items: center;
+  }
+  .mn-align--end\@lg {
+    align-items: end;
+  }
+  .mn-align--stretch\@lg {
+    align-items: stretch;
+  }
+  .mn-align--baseline\@lg {
+    align-items: baseline;
+  }
+  .mn-align-self--start\@lg {
+    align-self: start;
+  }
+  .mn-align-self--center\@lg {
+    align-self: center;
+  }
+  .mn-align-self--end\@lg {
+    align-self: end;
+  }
+  .mn-align-self--stretch\@lg {
+    align-self: stretch;
+  }
+  .mn-justify--start\@lg {
+    justify-content: start;
+  }
+  .mn-justify--center\@lg {
+    justify-content: center;
+  }
+  .mn-justify--end\@lg {
+    justify-content: end;
+  }
+  .mn-justify--between\@lg {
+    justify-content: space-between;
+  }
+  .mn-justify--around\@lg {
+    justify-content: space-around;
+  }
+  .mn-justify--evenly\@lg {
+    justify-content: space-evenly;
+  }
+}
+
+@media (min-width: 80em) {
+  .mn-flex--row\@xl {
+    flex-direction: row;
+  }
+  .mn-flex--column\@xl {
+    flex-direction: column;
+  }
+  .mn-wrap\@xl {
+    flex-wrap: wrap;
+  }
+  .mn-nowrap\@xl {
+    flex-wrap: nowrap;
+  }
+  .mn-wrap-reverse\@xl {
+    flex-wrap: wrap-reverse;
+  }
+  .mn-gap--0\@xl {
+    gap: var(--minnow-space-0);
+  }
+  .mn-row-gap--0\@xl {
+    row-gap: var(--minnow-space-0);
+  }
+  .mn-column-gap--0\@xl {
+    column-gap: var(--minnow-space-0);
+  }
+  .mn-gap--1\@xl {
+    gap: var(--minnow-space-1);
+  }
+  .mn-row-gap--1\@xl {
+    row-gap: var(--minnow-space-1);
+  }
+  .mn-column-gap--1\@xl {
+    column-gap: var(--minnow-space-1);
+  }
+  .mn-gap--2\@xl {
+    gap: var(--minnow-space-2);
+  }
+  .mn-row-gap--2\@xl {
+    row-gap: var(--minnow-space-2);
+  }
+  .mn-column-gap--2\@xl {
+    column-gap: var(--minnow-space-2);
+  }
+  .mn-gap--3\@xl {
+    gap: var(--minnow-space-3);
+  }
+  .mn-row-gap--3\@xl {
+    row-gap: var(--minnow-space-3);
+  }
+  .mn-column-gap--3\@xl {
+    column-gap: var(--minnow-space-3);
+  }
+  .mn-gap--4\@xl {
+    gap: var(--minnow-space-4);
+  }
+  .mn-row-gap--4\@xl {
+    row-gap: var(--minnow-space-4);
+  }
+  .mn-column-gap--4\@xl {
+    column-gap: var(--minnow-space-4);
+  }
+  .mn-gap--6\@xl {
+    gap: var(--minnow-space-6);
+  }
+  .mn-row-gap--6\@xl {
+    row-gap: var(--minnow-space-6);
+  }
+  .mn-column-gap--6\@xl {
+    column-gap: var(--minnow-space-6);
+  }
+  .mn-gap--8\@xl {
+    gap: var(--minnow-space-8);
+  }
+  .mn-row-gap--8\@xl {
+    row-gap: var(--minnow-space-8);
+  }
+  .mn-column-gap--8\@xl {
+    column-gap: var(--minnow-space-8);
+  }
+  .mn-grid--cols-1\@xl {
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+  }
+  .mn-grid--cols-2\@xl {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .mn-grid--cols-3\@xl {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .mn-grid--cols-4\@xl {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .mn-grid--cols-5\@xl {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  .mn-grid--cols-6\@xl {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .mn-grid--cols-12\@xl {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+  .mn-grid--rows-1\@xl {
+    grid-template-rows: repeat(1, auto);
+  }
+  .mn-grid--rows-2\@xl {
+    grid-template-rows: repeat(2, auto);
+  }
+  .mn-grid--rows-3\@xl {
+    grid-template-rows: repeat(3, auto);
+  }
+  .mn-grid--rows-4\@xl {
+    grid-template-rows: repeat(4, auto);
+  }
+  .mn-grid--rows-5\@xl {
+    grid-template-rows: repeat(5, auto);
+  }
+  .mn-grid--rows-6\@xl {
+    grid-template-rows: repeat(6, auto);
+  }
+  .mn-align--start\@xl {
+    align-items: start;
+  }
+  .mn-align--center\@xl {
+    align-items: center;
+  }
+  .mn-align--end\@xl {
+    align-items: end;
+  }
+  .mn-align--stretch\@xl {
+    align-items: stretch;
+  }
+  .mn-align--baseline\@xl {
+    align-items: baseline;
+  }
+  .mn-align-self--start\@xl {
+    align-self: start;
+  }
+  .mn-align-self--center\@xl {
+    align-self: center;
+  }
+  .mn-align-self--end\@xl {
+    align-self: end;
+  }
+  .mn-align-self--stretch\@xl {
+    align-self: stretch;
+  }
+  .mn-justify--start\@xl {
+    justify-content: start;
+  }
+  .mn-justify--center\@xl {
+    justify-content: center;
+  }
+  .mn-justify--end\@xl {
+    justify-content: end;
+  }
+  .mn-justify--between\@xl {
+    justify-content: space-between;
+  }
+  .mn-justify--around\@xl {
+    justify-content: space-around;
+  }
+  .mn-justify--evenly\@xl {
+    justify-content: space-evenly;
+  }
+}

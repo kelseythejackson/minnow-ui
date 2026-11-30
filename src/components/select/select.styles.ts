@@ -16,11 +16,16 @@ import { css } from 'lit';
  * (`content: '✓' / ''`), so it is not part of the option's accessible name, and it uses
  * currentColor, so it stays visible in forced colors.
  *
- * Reduced motion: there are no transitions or animations, so there is nothing to reduce. Any
- * added later must be removed under prefers-reduced-motion: reduce.
+ * The active option has a tinted background and an indicator bar at its inline-start edge
+ * (a `::before`, so it flips sides in RTL), so it is not shown by color alone.
  *
- * Forced colors: trigger border ButtonText; active option Highlight / HighlightText; disabled
- * text GrayText; listbox border CanvasText and no shadow (the border carries the edge).
+ * Motion: only the combobox border eases, over `--minnow-motion-duration-short` (0s under
+ * prefers-reduced-motion). Moving the active option is never animated, so keyboard movement
+ * is instant.
+ *
+ * Forced colors: trigger border ButtonText; active option Highlight / HighlightText with the
+ * indicator in HighlightText; disabled text GrayText; listbox border CanvasText and no shadow
+ * (the border carries the edge).
  */
 export const styles = css`
   :host {
@@ -55,11 +60,14 @@ export const styles = css`
     border-style: solid;
     border-width: var(--minnow-select-border-width, var(--minnow-border-width));
     border-color: var(--minnow-select-border-color, var(--minnow-color-border));
-    border-radius: var(--minnow-select-radius, var(--minnow-radius-md));
+    border-radius: var(--minnow-select-radius, var(--minnow-radius-control));
     background-color: var(--minnow-select-bg, var(--minnow-color-surface));
     color: var(--minnow-select-fg, var(--minnow-color-text));
     cursor: pointer;
     user-select: none;
+    transition-property: border-color;
+    transition-duration: var(--minnow-motion-duration-short);
+    transition-timing-function: var(--minnow-motion-easing);
   }
 
   [part='value'] {
@@ -131,12 +139,12 @@ export const styles = css`
     );
     box-sizing: border-box;
     margin-block-start: var(--minnow-select-listbox-offset, var(--minnow-space-1));
-    padding: var(--minnow-space-0);
+    padding: var(--minnow-select-listbox-padding, var(--minnow-space-1));
     border-style: solid;
     border-width: var(--minnow-select-border-width, var(--minnow-border-width));
-    border-color: var(--minnow-select-border-color, var(--minnow-color-border));
-    border-radius: var(--minnow-select-radius, var(--minnow-radius-md));
-    background-color: var(--minnow-select-listbox-bg, var(--minnow-color-surface-raised));
+    border-color: var(--minnow-select-listbox-border-color, var(--minnow-color-border-subtle));
+    border-radius: var(--minnow-select-listbox-radius, var(--minnow-radius-popup));
+    background-color: var(--minnow-select-listbox-bg, var(--minnow-color-surface));
     color: var(--minnow-select-fg, var(--minnow-color-text));
     box-shadow: var(--minnow-select-listbox-shadow, var(--minnow-shadow-raised));
     font: inherit;
@@ -144,6 +152,7 @@ export const styles = css`
   }
 
   [part~='option'] {
+    position: relative;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -152,6 +161,7 @@ export const styles = css`
     min-block-size: var(--minnow-select-min-size, var(--minnow-target-size-min));
     padding-block: var(--minnow-select-padding-block, var(--minnow-space-2));
     padding-inline: var(--minnow-select-padding-inline, var(--minnow-space-3));
+    border-radius: var(--minnow-select-option-radius, var(--minnow-radius-control));
     cursor: pointer;
   }
 
@@ -162,8 +172,19 @@ export const styles = css`
   }
 
   [part~='option-active'] {
-    background-color: var(--minnow-select-option-bg-active, var(--minnow-color-action-bg));
-    color: var(--minnow-select-option-fg-active, var(--minnow-color-action-fg));
+    background-color: var(--minnow-select-option-bg-active, var(--minnow-color-selected-bg));
+    color: var(--minnow-select-option-fg-active, var(--minnow-color-selected-fg));
+  }
+
+  /* The indicator bar: inset from the option's block edges, rounded, at inline-start. */
+  [part~='option-active']::before {
+    content: '';
+    position: absolute;
+    inset-block: var(--minnow-space-2);
+    inset-inline-start: var(--minnow-space-0);
+    inline-size: var(--minnow-select-option-indicator-width, var(--minnow-indicator-width));
+    border-radius: var(--minnow-radius-full);
+    background-color: var(--minnow-select-option-indicator-color, var(--minnow-color-action-bg));
   }
 
   [part~='option-disabled'] {
@@ -178,12 +199,10 @@ export const styles = css`
       --minnow-select-border-color-hover: ButtonText;
       --minnow-select-option-bg-active: Highlight;
       --minnow-select-option-fg-active: HighlightText;
+      --minnow-select-option-indicator-color: HighlightText;
+      --minnow-select-listbox-border-color: CanvasText;
       --minnow-select-fg-disabled: GrayText;
       --minnow-select-listbox-shadow: none;
-    }
-
-    [part='listbox'] {
-      --minnow-select-border-color: CanvasText;
     }
   }
 `;

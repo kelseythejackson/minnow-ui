@@ -297,12 +297,13 @@ Forced colors (`@media (forced-colors: active)`): track border `ButtonText`; thu
 `HighlightText`; disabled border and thumb `GrayText`. No `forced-color-adjust: none`.
 
 RTL: logical properties; "on" moves the thumb to inline-end, so it moves left in RTL.
-Reduced motion: no transition in this version (there are no motion tokens yet); if one is added
-it is removed under `prefers-reduced-motion: reduce`.
+Motion: the thumb slides between the ends over `--minnow-motion-duration-medium` (a logical
+`margin-inline-start`, so it slides the right way in RTL) and the track's colors ease over
+`--minnow-motion-duration-short`; both are 0s under `prefers-reduced-motion: reduce`.
 
-Contrast with the current placeholder tokens: thumb when on (`action-fg` on `action-bg`)
-6.40:1; track border when off (`border` on `surface`) 5.27:1; thumb when off (`border` on
-`surface`) 5.27:1 (from the `tokens.css` header). Measured again in Stage 6.
+Contrast with the Ink tokens (light / dark): thumb when on (`action-fg` on `action-bg`)
+18.73:1 / 17.33:1; track border when off (`border` on `surface`) 5.02:1 / 5.64:1; thumb when
+off (`border` on `surface`) 5.02:1 / 5.64:1 (from the `tokens.css` header).
 
 ### Form behavior
 
@@ -545,7 +546,7 @@ Versions tested: iOS \_\_\_, device \_\_\_
 | Forced colors        | Windows: Settings, Accessibility, Contrast themes, pick one. Every track has a visible border; the thumb is visible in both states and at the correct end; on uses the highlight color; disabled is gray. Safari: record "n/a" if no forced-colors mode. |        |      |         |                |              |
 | RTL                  | The Arabic examples: track to the right of the text; the "on" switch's thumb on the left; focus outline intact.                                                                                                                                          |        |      |         |                |              |
 | 200% zoom / reflow   | Zoom to 200%, and separately narrow the window to 320 CSS px wide: no clipped text or overlapping track; long labels wrap beside the track; no horizontal scrolling caused by a switch.                                                                  |        |      |         |                |              |
-| Reduced motion       | Turn on the OS "reduce motion" setting: nothing animates (the switch has no motion either way).                                                                                                                                                          |        |      |         |                |              |
+| Reduced motion       | Turn on the OS "reduce motion" setting: the thumb jumps to the other end instead of sliding.                                                                                                                                                             |        |      |         |                |              |
 | Touch                | On touch devices, tapping the track or label toggles once, and no hover color is left behind.                                                                                                                                                            |        |      |         |                |              |
 | Form behavior        | "Save" with the required switch off shows the browser's message at the switch; after turning it on, the result shows `consent=on` (plus `updates=beta` if on); "Reset" turns both off.                                                                   |        |      |         |                |              |
 | Back/forward restore | Turn "Notifications" on, follow any link away from the page, press Back: it is still on (browser form restore). Record a native checkbox on the same page for comparison.                                                                                |        |      |         |                |              |

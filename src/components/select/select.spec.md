@@ -427,7 +427,7 @@ part.
 | `--minnow-select-border-color`           | `--minnow-color-border`                                                           | Trigger border (3:1 non-text contrast)                                                |
 | `--minnow-select-border-color-hover`     | `--minnow-color-action-bg`                                                        | Trigger border on hover and when open                                                 |
 | `--minnow-select-border-width`           | `--minnow-border-width`                                                           | Trigger and listbox border                                                            |
-| `--minnow-select-radius`                 | `--minnow-radius-md`                                                              | Trigger and listbox corners                                                           |
+| `--minnow-select-radius`                 | `--minnow-radius-control`                                                         | Trigger corners                                                                       |
 | `--minnow-select-padding-inline`         | `--minnow-space-3`                                                                | Trigger and option inline padding                                                     |
 | `--minnow-select-padding-block`          | `--minnow-space-2`                                                                | Trigger and option block padding                                                      |
 | `--minnow-select-gap`                    | `--minnow-space-2`                                                                | Space between label and trigger, and between value and icon                           |
@@ -435,12 +435,18 @@ part.
 | `--minnow-select-icon-size`              | `--minnow-control-size`                                                           | Icon size                                                                             |
 | `--minnow-select-bg-disabled`            | `--minnow-color-disabled-bg`                                                      | Trigger background when disabled                                                      |
 | `--minnow-select-fg-disabled`            | `--minnow-color-disabled-fg`                                                      | Trigger text, border, and icon when disabled; disabled option text                    |
-| `--minnow-select-listbox-bg`             | `--minnow-color-surface-raised`                                                   | Listbox background                                                                    |
+| `--minnow-select-listbox-bg`             | `--minnow-color-surface`                                                          | Listbox background                                                                    |
+| `--minnow-select-listbox-border-color`   | `--minnow-color-border-subtle`                                                    | Listbox border; `CanvasText` in forced colors                                         |
+| `--minnow-select-listbox-radius`         | `--minnow-radius-popup`                                                           | Listbox corners                                                                       |
+| `--minnow-select-listbox-padding`        | `--minnow-space-1`                                                                | Space between the listbox edge and the options                                        |
 | `--minnow-select-listbox-shadow`         | `--minnow-shadow-raised` (exists since Tooltip: global `--minnow-scale-shadow-8`) | Listbox elevation                                                                     |
 | `--minnow-select-listbox-max-block-size` | `--minnow-popup-max-block-size` (exists since Tooltip: 20rem)                     | Listbox maximum height before it scrolls                                              |
 | `--minnow-select-listbox-offset`         | `--minnow-space-1` (**new component token, decision P, approved**)                | Gap between trigger and listbox, so the trigger's focus ring stays visible while open |
-| `--minnow-select-option-bg-active`       | `--minnow-color-action-bg`                                                        | Active option background                                                              |
-| `--minnow-select-option-fg-active`       | `--minnow-color-action-fg`                                                        | Active option text                                                                    |
+| `--minnow-select-option-bg-active`       | `--minnow-color-selected-bg`                                                      | Active option background                                                              |
+| `--minnow-select-option-fg-active`       | `--minnow-color-selected-fg`                                                      | Active option text                                                                    |
+| `--minnow-select-option-indicator-color` | `--minnow-color-action-bg`                                                        | Bar at the active option's inline-start edge                                          |
+| `--minnow-select-option-indicator-width` | `--minnow-indicator-width`                                                        | Width of that bar                                                                     |
+| `--minnow-select-option-radius`          | `--minnow-radius-control`                                                         | Option corners                                                                        |
 | `--minnow-select-focus-ring-color`       | `--minnow-focus-ring-color`                                                       | Focus outline colour                                                                  |
 | `--minnow-select-focus-ring-width`       | `--minnow-focus-ring-width`                                                       | Focus outline width                                                                   |
 | `--minnow-select-focus-ring-offset`      | `--minnow-focus-ring-offset`                                                      | Focus outline offset                                                                  |
@@ -454,9 +460,12 @@ Forced colors (`@media (forced-colors: active)`): trigger border `ButtonText`; a
 disabled text `GrayText`; listbox border `CanvasText` (the shadow disappears, so the border
 carries the edge). No `forced-color-adjust: none`.
 
-RTL: logical properties only; the icon sits at inline-end. Reduced motion: no transitions
-planned; any added later is removed under `prefers-reduced-motion: reduce`. Contrast of the
-active option pair is the Button fg/bg pair; the rest is measured in Stage 6.
+RTL: logical properties only; the icon sits at inline-end. Motion: only the trigger border
+eases, over `--minnow-motion-duration-short` (0s under `prefers-reduced-motion: reduce`); moving
+the active option is never animated. The active option is a tinted background
+(`--minnow-color-selected-bg`, 15.71:1 for its text in light, 13.28:1 in dark) plus an
+indicator bar at its inline-start edge in `--minnow-color-action-bg`, so it is not shown by
+colour alone.
 
 ### Form behavior
 
@@ -891,7 +900,7 @@ Versions tested: iOS \_\_\_, device \_\_\_
 | Forced colors        | Windows: Settings, Accessibility, Contrast themes, pick one. The combobox and list have visible borders; the active option uses the highlight colors; the current value keeps its check mark; disabled text is gray; no shadow. Safari: record "n/a".                                              |        |      |         |                |              |
 | RTL                  | RTL example: label and value on the right, chevron on the left; the list lines up with the right edge. Extra-cases Arabic select (RTL section in an LTR page): correct in Chrome and Safari; **Firefox places the list far away (known defect)**. Set `dir="rtl"` on `<html>`: correct everywhere. |        |      |         |                |              |
 | 200% zoom / reflow   | Zoom to 200%, and separately narrow the window to 320 CSS px: the combobox and list fit the window; long values are shortened with an ellipsis in the combobox but shown in full in the list; no horizontal scrolling caused by a select.                                                          |        |      |         |                |              |
-| Reduced motion       | Turn on the OS "reduce motion" setting: nothing animates (the select has no motion either way).                                                                                                                                                                                                    |        |      |         |                |              |
+| Reduced motion       | Turn on the OS "reduce motion" setting: the trigger border changes instantly (it eases over 120ms otherwise).                                                                                                                                                                                      |        |      |         |                |              |
 | Touch                | T5–T9 above (and on an Android device with Chrome if available).                                                                                                                                                                                                                                   |        |      |         |                |              |
 | Form behavior        | "Continue" with the placeholder shows the browser's message pointing at "Country"; "Order" shows `drink=tea` (or the chosen drink); "Reset" restores "Tea". Choose another drink, follow a link away, press Back: record whether the value is restored, and compare with "Native size".            |        |      |         |                |              |
 

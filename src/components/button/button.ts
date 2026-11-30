@@ -46,7 +46,8 @@ export interface MinnowToggleEventDetail {
  * @cssprop --minnow-button-padding-block - Block padding. Falls back to `--minnow-space-2`.
  * @cssprop --minnow-button-padding-inline - Inline padding. Falls back to `--minnow-space-4`.
  * @cssprop --minnow-button-gap - Space between `start`, label, and `end`. Falls back to `--minnow-space-2`.
- * @cssprop --minnow-button-radius - Corner radius. Falls back to `--minnow-radius-md`.
+ * @cssprop --minnow-button-radius - Corner radius. Falls back to `--minnow-radius-control`.
+ * @cssprop --minnow-button-font-weight - Label weight. Falls back to `--minnow-font-weight-strong`.
  * @cssprop --minnow-button-border-width - Border width; also the pressed ring width. Falls back to `--minnow-border-width`.
  * @cssprop --minnow-button-border-color - Border color. Transparent by default; `ButtonBorder` in forced colors.
  * @cssprop --minnow-button-border-color-pressed - Inner ring color of a pressed toggle. Falls back to `--minnow-color-action-fg`.

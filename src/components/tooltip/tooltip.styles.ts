@@ -18,6 +18,10 @@ import { css } from 'lit';
  * Reduced motion: there are no transitions or animations, so there is nothing to reduce. Any
  * fade added later must be removed under prefers-reduced-motion: reduce (spec, Tokens).
  *
+ * Colors: inverted (dark on a light page, light on a dark one), so the tooltip reads as a
+ * separate layer. The border defaults to the background color, so it is invisible but keeps
+ * its width; in forced colors it becomes the visible edge.
+ *
  * Forced colors: Canvas background, CanvasText text and border, no shadow (the border carries
  * the edge). System colors are set only as token values (CLAUDE.md section 4).
  */
@@ -39,10 +43,10 @@ export const styles = css`
     padding-inline: var(--minnow-tooltip-padding-inline, var(--minnow-space-2));
     border-style: solid;
     border-width: var(--minnow-tooltip-border-width, var(--minnow-border-width));
-    border-color: var(--minnow-tooltip-border-color, var(--minnow-color-border));
-    border-radius: var(--minnow-tooltip-radius, var(--minnow-radius-md));
-    background-color: var(--minnow-tooltip-bg, var(--minnow-color-surface-raised));
-    color: var(--minnow-tooltip-fg, var(--minnow-color-text));
+    border-color: var(--minnow-tooltip-border-color, var(--minnow-color-surface-inverse));
+    border-radius: var(--minnow-tooltip-radius, var(--minnow-radius-box));
+    background-color: var(--minnow-tooltip-bg, var(--minnow-color-surface-inverse));
+    color: var(--minnow-tooltip-fg, var(--minnow-color-text-inverse));
     box-shadow: var(--minnow-tooltip-shadow, var(--minnow-shadow-raised));
     font: inherit;
     letter-spacing: inherit;

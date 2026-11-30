@@ -1,0 +1,30 @@
+---
+/**
+ * A decorative line-art illustration in the offset-fill style. Colors come from the
+ * --docs-illustration-* custom properties in site.css, so it follows the site theme and forced
+ * colors. Always aria-hidden: whatever it shows is also said in text next to it.
+ */
+import { illustrations } from '../data/illustrations.mjs';
+
+interface Props {
+  name: keyof typeof illustrations;
+  class?: string;
+}
+
+const { name, class: className } = Astro.props;
+const g = illustrations[name];
+if (!g) throw new Error(`No illustration named "${name}"`);
+const outline = [...g.shapes, ...g.key, ...g.lines, ...g.onKey].join('');
+---
+
+<svg
+  class:list={['docs-illustration', className]}
+  viewBox="0 0 120 80"
+  aria-hidden="true"
+  focusable="false"
+>
+  <g class="docs-illustration__fill" transform="translate(5 5)" set:html={g.shapes.join('')} />
+  <g class="docs-illustration__fill-strong" transform="translate(5 5)" set:html={g.key.join('')} />
+  <g class="docs-illustration__ink" set:html={outline} />
+  {g.eye && <circle class="docs-illustration__eye" cx={g.eye[0]} cy={g.eye[1]} r="2.4" />}
+</svg>

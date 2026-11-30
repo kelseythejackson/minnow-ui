@@ -1,0 +1,43 @@
+---
+/** Every key every component responds to, one table per component. */
+import { components, groups } from '../data/components.mjs';
+
+const ordered = groups.flatMap((g) => components.filter((c) => c.group === g));
+---
+
+{
+  ordered.map((c) => (
+    <section class="minnow-keymap" aria-labelledby={`keys-${c.name}`}>
+      <h2 id={`keys-${c.name}`}>
+        <a href={`/components/${c.name}/`}>{c.title}</a>
+      </h2>
+      {c.keys.length === 0 ? (
+        <p>{c.noKeys ?? 'No keys of its own.'}</p>
+      ) : (
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Key</th>
+              <th scope="col">Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            {c.keys.map(([keys, action]) => (
+              <tr>
+                <td>
+                  {keys.map((k, i) => (
+                    <>
+                      {i > 0 && ' '}
+                      <kbd>{k}</kbd>
+                    </>
+                  ))}
+                </td>
+                <td>{action}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )}
+    </section>
+  ))
+}

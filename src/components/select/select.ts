@@ -82,7 +82,7 @@ function optionsOf(host: Element): MinnowOption[] {
  * @cssprop --minnow-select-border-color - Combobox border (3:1 against the page). Falls back to `--minnow-color-border`.
  * @cssprop --minnow-select-border-color-hover - Combobox border on hover and while open; hovered option outline. Falls back to `--minnow-color-action-bg`.
  * @cssprop --minnow-select-border-width - Combobox and list border width. Falls back to `--minnow-border-width`.
- * @cssprop --minnow-select-radius - Combobox and list corners. Falls back to `--minnow-radius-md`.
+ * @cssprop --minnow-select-radius - Combobox corners. Falls back to `--minnow-radius-control`.
  * @cssprop --minnow-select-padding-inline - Combobox and option inline padding. Falls back to `--minnow-space-3`.
  * @cssprop --minnow-select-padding-block - Combobox and option block padding. Falls back to `--minnow-space-2`.
  * @cssprop --minnow-select-gap - Space between label and combobox, and between value and icon. Falls back to `--minnow-space-2`.
@@ -90,12 +90,18 @@ function optionsOf(host: Element): MinnowOption[] {
  * @cssprop --minnow-select-icon-size - Icon size. Falls back to `--minnow-control-size`.
  * @cssprop --minnow-select-bg-disabled - Combobox background when disabled. Falls back to `--minnow-color-disabled-bg`.
  * @cssprop --minnow-select-fg-disabled - Combobox text, border, and icon, and the label, when disabled; disabled option text. Falls back to `--minnow-color-disabled-fg`.
- * @cssprop --minnow-select-listbox-bg - List background. Falls back to `--minnow-color-surface-raised`.
+ * @cssprop --minnow-select-listbox-bg - List background. Falls back to `--minnow-color-surface`.
+ * @cssprop --minnow-select-listbox-border-color - List border; CanvasText in forced colors. Falls back to `--minnow-color-border-subtle`.
+ * @cssprop --minnow-select-listbox-radius - List corners. Falls back to `--minnow-radius-popup`.
+ * @cssprop --minnow-select-listbox-padding - Space between the list edge and the options. Falls back to `--minnow-space-1`.
  * @cssprop --minnow-select-listbox-shadow - List elevation; none in forced colors. Falls back to `--minnow-shadow-raised`.
  * @cssprop --minnow-select-listbox-max-block-size - List height before it scrolls; never taller than the space available. Falls back to `--minnow-popup-max-block-size`.
  * @cssprop --minnow-select-listbox-offset - Gap between the combobox and the list, so the focus ring stays visible. Falls back to `--minnow-space-1`.
- * @cssprop --minnow-select-option-bg-active - Active option background. Falls back to `--minnow-color-action-bg`.
- * @cssprop --minnow-select-option-fg-active - Active option text. Falls back to `--minnow-color-action-fg`.
+ * @cssprop --minnow-select-option-bg-active - Active option background. Falls back to `--minnow-color-selected-bg`.
+ * @cssprop --minnow-select-option-fg-active - Active option text. Falls back to `--minnow-color-selected-fg`.
+ * @cssprop --minnow-select-option-indicator-color - Bar at the active option's inline-start edge. Falls back to `--minnow-color-action-bg`.
+ * @cssprop --minnow-select-option-indicator-width - Width of that bar. Falls back to `--minnow-indicator-width`.
+ * @cssprop --minnow-select-option-radius - Option corners. Falls back to `--minnow-radius-control`.
  * @cssprop --minnow-select-focus-ring-color - Focus outline color. Falls back to `--minnow-focus-ring-color`.
  * @cssprop --minnow-select-focus-ring-width - Focus outline width. Falls back to `--minnow-focus-ring-width`.
  * @cssprop --minnow-select-focus-ring-offset - Focus outline offset. Falls back to `--minnow-focus-ring-offset`.

@@ -1,104 +1,35 @@
 ---
-title: Minnow
-description: Accessible, platform-agnostic web components built with Lit. Install Minnow and use it in plain HTML.
+title: Find anything in Minnow
+description: Accessible web components that keep native semantics, follow the WAI-ARIA Authoring Practices, and work in plain HTML or any framework.
 template: splash
 hero:
-  tagline: Accessible web components that work in plain HTML and any framework, following the WAI-ARIA Authoring Practices.
+  title: Find anything in Minnow
+  tagline: Accessible web components that keep their native semantics. Search, or start from a task.
   actions:
-    - text: Install and use
-      link: '#install'
-      icon: right-arrow
-    - text: Browse components
-      link: /components/button/
-      variant: minimal
+    - text: Make a whole card clickable
+      link: /components/card/#whole-card-clickable
+    - text: Turn on the dark theme
+      link: /theming/guide/#dark-theme
+    - text: Every key, every component
+      link: /accessibility/keyboard/
+    - text: Use it in plain HTML
+      link: /get-started/#use-in-plain-html
 ---
 
-## What Minnow is
+import FastPath from '../../components/FastPath.astro';
+import ComponentIndex from '../../components/ComponentIndex.astro';
+import CodeBand from '../../components/CodeBand.astro';
 
-Minnow is a library of web components built with [Lit](https://lit.dev). Each component
-follows a [WAI-ARIA APG pattern](https://www.w3.org/WAI/ARIA/apg/patterns/), uses a native
-HTML element wherever one exists, and meets WCAG 2.2 AA. Components need no framework: they are
-standard custom elements, so they work in plain HTML and in any framework.
+## Fast path
 
-## Install
+Three ways in, each one page long.
 
-Minnow is not published to npm yet. Until it is, build it from the repository:
+<FastPath />
 
-```sh
-git clone <repository-url> minnow
-cd minnow
-npm install
-npm run build
-```
+## Components
 
-`npm run build` writes the components to `dist/`. Once Minnow is published, `npm install minnow`
-will replace these steps.
+Sixteen built, sixteen planned, grouped by what they do.
 
-## Use in plain HTML
+<ComponentIndex />
 
-Minnow's only runtime dependency is Lit. In plain HTML, an
-[import map](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/script/type/importmap)
-tells the browser where Lit is, and one module script registers every Minnow element. Load
-`tokens.css` for the default colors, spacing, and focus ring.
-
-Save this page in the repository root as `example.html`:
-
-```html
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <title>Minnow in plain HTML</title>
-    <link rel="stylesheet" href="/src/tokens/tokens.css" />
-    <script type="importmap">
-      {
-        "imports": {
-          "lit": "/node_modules/lit/index.js",
-          "lit/": "/node_modules/lit/",
-          "lit-html": "/node_modules/lit-html/lit-html.js",
-          "lit-html/": "/node_modules/lit-html/",
-          "lit-element/": "/node_modules/lit-element/",
-          "@lit/reactive-element": "/node_modules/@lit/reactive-element/reactive-element.js",
-          "@lit/reactive-element/": "/node_modules/@lit/reactive-element/"
-        }
-      }
-    </script>
-    <script type="module" src="/dist/index.js"></script>
-  </head>
-  <body>
-    <main>
-      <h1>Minnow in plain HTML</h1>
-      <minnow-button>Save</minnow-button>
-    </main>
-  </body>
-</html>
-```
-
-Then serve the repository root and open the page:
-
-```sh
-python3 -m http.server 8000
-# open http://localhost:8000/example.html
-```
-
-Any static server works; the page only needs the paths in the import map to resolve.
-
-## Use with a bundler
-
-With Vite, Rollup, webpack, or any bundler that resolves npm packages, import Minnow once. The
-bundler resolves Lit, so no import map is needed:
-
-```js
-import 'minnow';
-```
-
-Then use the elements in your HTML or templates. Include `src/tokens/tokens.css` (or your own
-values for the same tokens) in your stylesheet.
-
-## Next steps
-
-- [Components](/components/button/): usage, live examples, and the API of each component.
-- [Theming](/guides/theming/): change colors, spacing, and shapes with design tokens and
-  `::part`.
-- [Shadow DOM and accessibility](/guides/shadow-dom-a11y/): how Minnow keeps native semantics
-  inside shadow roots.
+<CodeBand />

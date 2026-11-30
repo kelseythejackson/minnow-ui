@@ -1,32 +1,91 @@
 /*
  * Minnow design tokens: global and semantic tiers.
  *
- * PLACEHOLDER VALUES
- * No token source has been chosen yet (docs/decisions.md, decision 6). Token names are
- * stable API; values will be replaced when a real source (e.g. Figma Variables or DTCG
- * JSON) is adopted.
+ * Palette: "Ink", black, white, and true greys. Token names are stable API. Values may still
+ * change when a real token source (e.g. Figma Variables) is adopted (docs/decisions.md,
+ * decision 6); re-run the contrast checks below whenever a value changes.
  *
  * Tiers (CLAUDE.md section 4, docs/theming.md):
  *   Global    raw palette and scales; no meaning. Components never read these.
  *   Semantic  UI roles; always reference a global token.
  *   Component not defined here; read in <name>.styles.ts with a semantic fallback.
  *
+ * Themes: light by default. `data-minnow-theme` on any element sets the color roles for that
+ * subtree: "light", "dark", or "system" (follows prefers-color-scheme). Dark is opt-in, so a
+ * page that never set up a dark background cannot get dark components on a light page.
+ *
  * Contrast (WCAG 2.x relative luminance), computed for the semantic pairs below:
- *   Pair                                   Colors              Ratio    Required
- *   text on surface                        #1b1b1f / #ffffff   17.17:1  4.5:1 (1.4.3)
- *   text on surface-raised                 #1b1b1f / #f7f7f8   16.04:1  4.5:1 (1.4.3)
- *   text-subtle on surface                 #55555e / #ffffff    7.38:1  4.5:1 (1.4.3)
- *   text-subtle on surface-raised          #55555e / #f7f7f8    6.89:1  4.5:1 (1.4.3)
- *   action-fg on action-bg                 #ffffff / #2453d6    6.40:1  4.5:1 (1.4.3)
- *   action-fg on action-bg-hover           #ffffff / #1c43b3    8.39:1  4.5:1 (1.4.3)
- *   action-fg on action-bg-pressed         #ffffff / #183891   10.43:1  4.5:1 (1.4.3)
- *   disabled-fg on disabled-bg             #6b6b75 / #f7f7f8    4.92:1  none (exempt), still passes 4.5:1
- *   focus-ring-color on surface            #2453d6 / #ffffff    6.40:1  3:1 (1.4.11, CLAUDE.md 3.5)
- *   focus-ring-color on surface-raised     #2453d6 / #f7f7f8    5.97:1  3:1 (1.4.11, CLAUDE.md 3.5)
- *   border on surface                      #6b6b75 / #ffffff    5.27:1  3:1 (1.4.11)
- *   action-bg on surface                   #2453d6 / #ffffff    6.40:1  3:1 (1.4.11)
+ *   Pair                                      Colors              Ratio    Required
+ * Light
+ *   text on surface                           #121212 / #ffffff   18.73:1  4.5:1
+ *   text on surface-raised                    #121212 / #f6f6f6   17.33:1  4.5:1
+ *   text on surface-hover                     #121212 / #ebebeb   15.71:1  4.5:1
+ *   text-subtle on surface                    #525252 / #ffffff    7.81:1  4.5:1
+ *   text-subtle on surface-raised             #525252 / #f6f6f6    7.23:1  4.5:1
+ *   action-fg on action-bg                    #ffffff / #121212   18.73:1  4.5:1
+ *   action-fg on action-bg-hover              #ffffff / #2a2a2a   14.35:1  4.5:1
+ *   action-fg on action-bg-pressed            #ffffff / #3d3d3d   10.86:1  4.5:1
+ *   selected-fg on selected-bg                #121212 / #ebebeb   15.71:1  4.5:1
+ *   action-bg on selected-bg (list stripe)    #121212 / #ebebeb   15.71:1  3:1
+ *   text-inverse on surface-inverse           #ffffff / #121212   18.73:1  4.5:1
+ *   surface-inverse on surface (tooltip edge) #121212 / #ffffff   18.73:1  3:1
+ *   disabled-fg on disabled-bg                #6f6f6f / #f6f6f6    4.65:1  exempt
+ *   focus-ring-color on surface               #121212 / #ffffff   18.73:1  3:1
+ *   focus-ring-color on surface-raised        #121212 / #f6f6f6   17.33:1  3:1
+ *   border on surface                         #6f6f6f / #ffffff    5.02:1  3:1
+ *   border on surface-raised                  #6f6f6f / #f6f6f6    4.65:1  3:1
+ *   action-bg on surface                      #121212 / #ffffff   18.73:1  3:1
+ *   info-fg on info-bg                        #121212 / #eff4ff   17.00:1  4.5:1
+ *   info-icon on info-bg                      #1c43b3 / #eff4ff    7.61:1  3:1
+ *   info-border on surface                    #2453d6 / #ffffff    6.40:1  3:1
+ *   success-fg on success-bg                  #121212 / #effaf2   17.51:1  4.5:1
+ *   success-icon on success-bg                #186433 / #effaf2    6.75:1  3:1
+ *   success-border on surface                 #1e7a3f / #ffffff    5.37:1  3:1
+ *   warning-fg on warning-bg                  #121212 / #fff8eb   17.73:1  4.5:1
+ *   warning-icon on warning-bg                #7c460a / #fff8eb    7.26:1  3:1
+ *   warning-border on surface                 #9a5a06 / #ffffff    5.47:1  3:1
+ *   danger-fg on danger-bg                    #121212 / #fef2f2   17.13:1  4.5:1
+ *   danger-icon on danger-bg                  #a51d22 / #fef2f2    6.86:1  3:1
+ *   danger-border on surface                  #c8262b / #ffffff    5.57:1  3:1
+ *   link on surface                           #1c43b3 / #ffffff    8.39:1  4.5:1
+ *   link-visited on surface                   #172f73 / #ffffff   12.42:1  4.5:1
+ * Dark
+ *   text on surface                           #f6f6f6 / #121212   17.33:1  4.5:1
+ *   text on surface-raised                    #f6f6f6 / #1c1c1c   15.77:1  4.5:1
+ *   text on surface-hover                     #f6f6f6 / #2a2a2a   13.28:1  4.5:1
+ *   text-subtle on surface                    #b4b4b4 / #121212    9.04:1  4.5:1
+ *   text-subtle on surface-raised             #b4b4b4 / #1c1c1c    8.22:1  4.5:1
+ *   action-fg on action-bg                    #121212 / #f6f6f6   17.33:1  4.5:1
+ *   action-fg on action-bg-hover              #121212 / #d6d6d6   12.89:1  4.5:1
+ *   action-fg on action-bg-pressed            #121212 / #b4b4b4    9.04:1  4.5:1
+ *   selected-fg on selected-bg                #f6f6f6 / #2a2a2a   13.28:1  4.5:1
+ *   action-bg on selected-bg (list stripe)    #f6f6f6 / #2a2a2a   13.28:1  3:1
+ *   text-inverse on surface-inverse           #121212 / #f6f6f6   17.33:1  4.5:1
+ *   surface-inverse on surface (tooltip edge) #f6f6f6 / #121212   17.33:1  3:1
+ *   disabled-fg on disabled-bg                #8d8d8d / #1c1c1c    5.13:1  exempt
+ *   focus-ring-color on surface               #f6f6f6 / #121212   17.33:1  3:1
+ *   focus-ring-color on surface-raised        #f6f6f6 / #1c1c1c   15.77:1  3:1
+ *   border on surface                         #8d8d8d / #121212    5.64:1  3:1
+ *   border on surface-raised                  #8d8d8d / #1c1c1c    5.13:1  3:1
+ *   action-bg on surface                      #f6f6f6 / #121212   17.33:1  3:1
+ *   link on surface                           #93b3f9 / #121212    8.97:1  4.5:1
+ *   link-visited on surface                   #608cf3 / #121212    5.84:1  4.5:1
+ *   info-fg on info-bg                        #f6f6f6 / #111d45   15.12:1  4.5:1
+ *   info-icon on info-bg                      #93b3f9 / #111d45    7.82:1  3:1
+ *   info-border on surface                    #93b3f9 / #121212    8.97:1  3:1
+ *   success-fg on success-bg                  #f6f6f6 / #0a2516   15.07:1  4.5:1
+ *   success-icon on success-bg                #84d29c / #0a2516    9.06:1  3:1
+ *   success-border on surface                 #84d29c / #121212   10.42:1  3:1
+ *   warning-fg on warning-bg                  #f6f6f6 / #331b04   14.96:1  4.5:1
+ *   warning-icon on warning-bg                #f8c65a / #331b04   10.17:1  3:1
+ *   warning-border on surface                 #f8c65a / #121212   11.79:1  3:1
+ *   danger-fg on danger-bg                    #f6f6f6 / #3a0b0d   15.75:1  4.5:1
+ *   danger-icon on danger-bg                  #f6a3a3 / #3a0b0d    8.66:1  3:1
+ *   danger-border on surface                  #f6a3a3 / #121212    9.53:1  3:1
  * The focus ring is drawn with a positive offset, so it sits on the surface color, not on
- * the action background. Re-run these checks whenever a value changes.
+ * the action background. The list indicator is a shape (an inline-start bar), so the active
+ * option is not shown by color alone. Status tones (alerts) are never shown by color alone
+ * either: each has a differently shaped icon.
  */
 
 :root {
@@ -34,21 +93,21 @@
   /* Global tier                                                         */
   /* ------------------------------------------------------------------ */
 
-  /* Neutral scale */
+  /* Neutral scale (true greys) */
   --minnow-color-gray-0: #ffffff;
-  --minnow-color-gray-50: #f7f7f8;
-  --minnow-color-gray-100: #ececee;
-  --minnow-color-gray-200: #d9d9de;
-  --minnow-color-gray-300: #bcbcc4;
-  --minnow-color-gray-400: #93939d;
-  --minnow-color-gray-500: #6b6b75;
-  --minnow-color-gray-600: #55555e;
-  --minnow-color-gray-700: #41414a;
-  --minnow-color-gray-800: #2d2d33;
-  --minnow-color-gray-900: #1b1b1f;
-  --minnow-color-gray-950: #111114;
+  --minnow-color-gray-50: #f6f6f6;
+  --minnow-color-gray-100: #ebebeb;
+  --minnow-color-gray-200: #d6d6d6;
+  --minnow-color-gray-300: #b4b4b4;
+  --minnow-color-gray-400: #8d8d8d;
+  --minnow-color-gray-500: #6f6f6f;
+  --minnow-color-gray-600: #525252;
+  --minnow-color-gray-700: #3d3d3d;
+  --minnow-color-gray-800: #2a2a2a;
+  --minnow-color-gray-900: #1c1c1c;
+  --minnow-color-gray-950: #121212;
 
-  /* Accent scale */
+  /* Accent scale. Ink uses it only for the info tone (alerts); kept for themers who read it. */
   --minnow-color-blue-50: #eff4ff;
   --minnow-color-blue-100: #dce6fd;
   --minnow-color-blue-200: #bfd2fc;
@@ -60,6 +119,33 @@
   --minnow-color-blue-800: #183891;
   --minnow-color-blue-900: #172f73;
   --minnow-color-blue-950: #111d45;
+
+  /* Status hues, for the success, warning, and danger tones only (alerts). Text on them is the
+     neutral text color; contrast is measured in alert.spec.md, Stage 6. */
+  --minnow-color-red-50: #fef2f2;
+  --minnow-color-red-100: #fde3e3;
+  --minnow-color-red-300: #f6a3a3;
+  --minnow-color-red-400: #ee6b6b;
+  --minnow-color-red-600: #c8262b;
+  --minnow-color-red-700: #a51d22;
+  --minnow-color-red-900: #6b1518;
+  --minnow-color-red-950: #3a0b0d;
+  --minnow-color-amber-50: #fff8eb;
+  --minnow-color-amber-100: #feedc7;
+  --minnow-color-amber-300: #f8c65a;
+  --minnow-color-amber-400: #f2a62b;
+  --minnow-color-amber-600: #9a5a06;
+  --minnow-color-amber-700: #7c460a;
+  --minnow-color-amber-900: #5a320c;
+  --minnow-color-amber-950: #331b04;
+  --minnow-color-green-50: #effaf2;
+  --minnow-color-green-100: #d7f2de;
+  --minnow-color-green-300: #84d29c;
+  --minnow-color-green-400: #4fb873;
+  --minnow-color-green-600: #1e7a3f;
+  --minnow-color-green-700: #186433;
+  --minnow-color-green-900: #12422a;
+  --minnow-color-green-950: #0a2516;
 
   /* Spacing scale (step name = size in px at a 16px root) */
   --minnow-scale-space-0: 0;
@@ -76,7 +162,9 @@
   --minnow-scale-radius-0: 0;
   --minnow-scale-radius-2: 0.125rem;
   --minnow-scale-radius-4: 0.25rem;
+  --minnow-scale-radius-6: 0.375rem;
   --minnow-scale-radius-8: 0.5rem;
+  --minnow-scale-radius-10: 0.625rem;
   --minnow-scale-radius-full: 9999px;
 
   /* Border width scale (px) */
@@ -84,39 +172,60 @@
   --minnow-scale-border-width-2: 2px;
 
   /* Size scale (step name = size in px at a 16px root) */
+  --minnow-scale-size-3: 0.1875rem;
   --minnow-scale-size-16: 1rem;
   --minnow-scale-size-24: 1.5rem;
+  --minnow-scale-size-160: 10rem;
+  --minnow-scale-size-256: 16rem;
   --minnow-scale-size-320: 20rem;
+  --minnow-scale-size-512: 32rem;
 
-  /* Shadow scale (step name = blur radius in px) */
+  /* Shadow scale (step name = largest blur radius in px) */
   --minnow-scale-shadow-8: 0 0.125rem 0.5rem rgb(17 17 20 / 0.2);
+  --minnow-scale-shadow-16: 0 1px 2px rgb(18 18 18 / 0.08), 0 0.375rem 1rem rgb(18 18 18 / 0.12);
+  --minnow-scale-shadow-16-dark: 0 1px 2px rgb(0 0 0 / 0.4), 0 0.5rem 1rem rgb(0 0 0 / 0.5);
+
+  /* Font weight scale */
+  --minnow-scale-font-weight-400: 400;
+  --minnow-scale-font-weight-600: 600;
+
+  /* Font size scale (step name = size in px at a 16px root) */
+  --minnow-scale-font-12: 0.75rem;
+  --minnow-scale-font-14: 0.875rem;
+  --minnow-scale-font-16: 1rem;
+  --minnow-scale-font-18: 1.125rem;
+  --minnow-scale-font-20: 1.25rem;
+  --minnow-scale-font-24: 1.5rem;
+  --minnow-scale-font-32: 2rem;
+
+  /* Line height scale (step name = ratio × 100) */
+  --minnow-scale-leading-120: 1.2;
+  --minnow-scale-leading-150: 1.5;
+  --minnow-scale-leading-175: 1.75;
+
+  /* Letter spacing scale (step name = em × 100) */
+  --minnow-scale-tracking-n1: -0.01em;
+  --minnow-scale-tracking-0: 0em;
+  --minnow-scale-tracking-4: 0.04em;
+
+  /* Line length scale (step name = characters) */
+  --minnow-scale-measure-65: 65ch;
+
+  /* Motion scale (step name = duration in ms) */
+  --minnow-scale-duration-0: 0s;
+  --minnow-scale-duration-120: 120ms;
+  --minnow-scale-duration-200: 200ms;
+  --minnow-scale-easing-out: cubic-bezier(0.2, 0.9, 0.1, 1);
 
   /* Focus ring primitives */
   --minnow-scale-outline-width-2: 2px;
   --minnow-scale-outline-width-3: 3px;
   --minnow-scale-outline-offset-2: 2px;
-  --minnow-scale-outline-color-accent: var(--minnow-color-blue-600);
+  --minnow-scale-outline-color-accent: var(--minnow-color-gray-950);
 
   /* ------------------------------------------------------------------ */
-  /* Semantic tier                                                       */
+  /* Semantic tier: the same in every theme                              */
   /* ------------------------------------------------------------------ */
-
-  /* Surfaces and text */
-  --minnow-color-surface: var(--minnow-color-gray-0);
-  --minnow-color-surface-raised: var(--minnow-color-gray-50);
-  --minnow-color-text: var(--minnow-color-gray-900);
-  --minnow-color-text-subtle: var(--minnow-color-gray-600);
-  --minnow-color-border: var(--minnow-color-gray-500);
-
-  /* Primary action */
-  --minnow-color-action-bg: var(--minnow-color-blue-600);
-  --minnow-color-action-bg-hover: var(--minnow-color-blue-700);
-  --minnow-color-action-bg-pressed: var(--minnow-color-blue-800);
-  --minnow-color-action-fg: var(--minnow-color-gray-0);
-
-  /* Disabled (exempt from 1.4.3, kept above 4.5:1 anyway) */
-  --minnow-color-disabled-bg: var(--minnow-color-gray-50);
-  --minnow-color-disabled-fg: var(--minnow-color-gray-500);
 
   /* Spacing */
   --minnow-space-0: var(--minnow-scale-space-0);
@@ -127,15 +236,43 @@
   --minnow-space-6: var(--minnow-scale-space-24);
   --minnow-space-8: var(--minnow-scale-space-32);
 
-  /* Radius */
+  /* Radius by size */
   --minnow-radius-none: var(--minnow-scale-radius-0);
   --minnow-radius-sm: var(--minnow-scale-radius-2);
   --minnow-radius-md: var(--minnow-scale-radius-4);
   --minnow-radius-lg: var(--minnow-scale-radius-8);
   --minnow-radius-full: var(--minnow-scale-radius-full);
 
+  /* Radius by role: small marks (checkbox, tooltip), controls (buttons, fields), popups */
+  --minnow-radius-box: var(--minnow-scale-radius-4);
+  --minnow-radius-control: var(--minnow-scale-radius-6);
+  --minnow-radius-popup: var(--minnow-scale-radius-10);
+
   /* Borders */
   --minnow-border-width: var(--minnow-scale-border-width-1);
+
+  /* Type: components inherit the page font; only the weight of control labels is set */
+  --minnow-font-weight-normal: var(--minnow-scale-font-weight-400);
+  --minnow-font-weight-strong: var(--minnow-scale-font-weight-600);
+
+  /* Type scale for utilities and prose (src/utilities); components inherit the page's size */
+  --minnow-font-size-xs: var(--minnow-scale-font-12);
+  --minnow-font-size-sm: var(--minnow-scale-font-14);
+  --minnow-font-size-md: var(--minnow-scale-font-16);
+  --minnow-font-size-lg: var(--minnow-scale-font-18);
+  --minnow-font-size-xl: var(--minnow-scale-font-20);
+  --minnow-font-size-2xl: var(--minnow-scale-font-24);
+  --minnow-font-size-3xl: var(--minnow-scale-font-32);
+  --minnow-line-height-tight: var(--minnow-scale-leading-120);
+  --minnow-line-height-normal: var(--minnow-scale-leading-150);
+  --minnow-line-height-loose: var(--minnow-scale-leading-175);
+  --minnow-letter-spacing-tight: var(--minnow-scale-tracking-n1);
+  --minnow-letter-spacing-normal: var(--minnow-scale-tracking-0);
+  --minnow-letter-spacing-wide: var(--minnow-scale-tracking-4);
+
+  /* Comfortable line length for long-form text (prose) */
+  --minnow-measure: var(--minnow-scale-measure-65);
+  --minnow-font-family-code: ui-monospace, monospace;
 
   /* Visual size of a small control's box, e.g. a checkbox (not its pointer target) */
   --minnow-control-size: var(--minnow-scale-size-16);
@@ -143,13 +280,235 @@
   /* Minimum pointer target size (WCAG 2.2 SC 2.5.8, CLAUDE.md 3.6: 24×24 CSS px) */
   --minnow-target-size-min: var(--minnow-scale-size-24);
 
+  /* Width of the inline-start bar that marks the active item in a list */
+  --minnow-indicator-width: var(--minnow-scale-size-3);
+
   /* Popups: tooltips, listboxes, menus (anchored to a trigger, in the top layer) */
-  --minnow-shadow-raised: var(--minnow-scale-shadow-8);
   --minnow-popup-max-inline-size: var(--minnow-scale-size-320);
   --minnow-popup-max-block-size: var(--minnow-scale-size-320);
+
+  /* Dialogs: the default width of a modal dialog (it never outgrows the viewport) */
+  --minnow-size-dialog: var(--minnow-scale-size-512);
+
+  /* Meters: the shortest a meter's bar gets when nothing gives it a width (a native <meter> has a
+     built-in width; a drawn bar doesn't) */
+  --minnow-size-meter: var(--minnow-scale-size-160);
+
+  /* Grids: the narrowest column an auto-fit / auto-fill grid makes before wrapping (utilities) */
+  --minnow-size-grid-min: var(--minnow-scale-size-256);
+
+  /* Motion: answers a user action; nothing moves on its own */
+  --minnow-motion-duration-short: var(--minnow-scale-duration-120);
+  --minnow-motion-duration-medium: var(--minnow-scale-duration-200);
+  --minnow-motion-easing: var(--minnow-scale-easing-out);
 
   /* Focus ring (CLAUDE.md 3.5: visible, at least 3:1 against adjacent colors) */
   --minnow-focus-ring-width: var(--minnow-scale-outline-width-2);
   --minnow-focus-ring-offset: var(--minnow-scale-outline-offset-2);
-  --minnow-focus-ring-color: var(--minnow-scale-outline-color-accent);
+}
+
+/* Reduced motion: no transitions at all. No component waits for transitionend. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --minnow-motion-duration-short: var(--minnow-scale-duration-0);
+    --minnow-motion-duration-medium: var(--minnow-scale-duration-0);
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Semantic tier: color roles, light theme (default)                   */
+/* ------------------------------------------------------------------ */
+
+:root,
+[data-minnow-theme='light'] {
+  /* Surfaces and text */
+  --minnow-color-surface: var(--minnow-color-gray-0);
+  --minnow-color-surface-raised: var(--minnow-color-gray-50);
+  --minnow-color-surface-hover: var(--minnow-color-gray-100);
+  --minnow-color-surface-inverse: var(--minnow-color-gray-950);
+  --minnow-color-text: var(--minnow-color-gray-950);
+  --minnow-color-text-subtle: var(--minnow-color-gray-600);
+  --minnow-color-text-inverse: var(--minnow-color-gray-0);
+  --minnow-color-border: var(--minnow-color-gray-500);
+  --minnow-color-border-subtle: var(--minnow-color-gray-200);
+
+  /* Primary action */
+  --minnow-color-action-bg: var(--minnow-color-gray-950);
+  --minnow-color-action-bg-hover: var(--minnow-color-gray-800);
+  --minnow-color-action-bg-pressed: var(--minnow-color-gray-700);
+  --minnow-color-action-fg: var(--minnow-color-gray-0);
+
+  /* Selected item in a list (with the inline-start indicator in action-bg) */
+  --minnow-color-selected-bg: var(--minnow-color-gray-100);
+  --minnow-color-selected-fg: var(--minnow-color-gray-950);
+
+  /* Disabled (exempt from 1.4.3, kept above 4.5:1 anyway) */
+  --minnow-color-disabled-bg: var(--minnow-color-gray-50);
+  --minnow-color-disabled-fg: var(--minnow-color-gray-500);
+
+  /* Popups */
+  --minnow-shadow-raised: var(--minnow-scale-shadow-16);
+
+  /* Status tones (alerts): a tinted background, the text color, a border and icon at 3:1 or more */
+  --minnow-color-info-bg: var(--minnow-color-blue-50);
+  --minnow-color-info-fg: var(--minnow-color-gray-950);
+  --minnow-color-info-border: var(--minnow-color-blue-600);
+  --minnow-color-info-icon: var(--minnow-color-blue-700);
+  --minnow-color-success-bg: var(--minnow-color-green-50);
+  --minnow-color-success-fg: var(--minnow-color-gray-950);
+  --minnow-color-success-border: var(--minnow-color-green-600);
+  --minnow-color-success-icon: var(--minnow-color-green-700);
+  --minnow-color-warning-bg: var(--minnow-color-amber-50);
+  --minnow-color-warning-fg: var(--minnow-color-gray-950);
+  --minnow-color-warning-border: var(--minnow-color-amber-600);
+  --minnow-color-warning-icon: var(--minnow-color-amber-700);
+  --minnow-color-danger-bg: var(--minnow-color-red-50);
+  --minnow-color-danger-fg: var(--minnow-color-gray-950);
+  --minnow-color-danger-border: var(--minnow-color-red-600);
+  --minnow-color-danger-icon: var(--minnow-color-red-700);
+
+  /* Behind a modal dialog: the page, dimmed */
+  --minnow-color-backdrop: color-mix(in srgb, var(--minnow-color-gray-950) 45%, transparent);
+
+  /* Links in prose (underlined, so not color alone) */
+  --minnow-color-link: var(--minnow-color-blue-700);
+  --minnow-color-link-visited: var(--minnow-color-blue-900);
+
+  /* Focus ring */
+  --minnow-focus-ring-color: var(--minnow-color-gray-950);
+}
+
+/* ------------------------------------------------------------------ */
+/* Semantic tier: color roles, dark theme (opt-in)                     */
+/* ------------------------------------------------------------------ */
+
+[data-minnow-theme='dark'] {
+  /* Surfaces and text */
+  --minnow-color-surface: var(--minnow-color-gray-950);
+  --minnow-color-surface-raised: var(--minnow-color-gray-900);
+  --minnow-color-surface-hover: var(--minnow-color-gray-800);
+  --minnow-color-surface-inverse: var(--minnow-color-gray-50);
+  --minnow-color-text: var(--minnow-color-gray-50);
+  --minnow-color-text-subtle: var(--minnow-color-gray-300);
+  --minnow-color-text-inverse: var(--minnow-color-gray-950);
+  --minnow-color-border: var(--minnow-color-gray-400);
+  --minnow-color-border-subtle: var(--minnow-color-gray-800);
+
+  /* Primary action */
+  --minnow-color-action-bg: var(--minnow-color-gray-50);
+  --minnow-color-action-bg-hover: var(--minnow-color-gray-200);
+  --minnow-color-action-bg-pressed: var(--minnow-color-gray-300);
+  --minnow-color-action-fg: var(--minnow-color-gray-950);
+
+  /* Selected item in a list (with the inline-start indicator in action-bg) */
+  --minnow-color-selected-bg: var(--minnow-color-gray-800);
+  --minnow-color-selected-fg: var(--minnow-color-gray-50);
+
+  /* Disabled (exempt from 1.4.3, kept above 4.5:1 anyway) */
+  --minnow-color-disabled-bg: var(--minnow-color-gray-900);
+  --minnow-color-disabled-fg: var(--minnow-color-gray-400);
+
+  /* Popups */
+  --minnow-shadow-raised: var(--minnow-scale-shadow-16-dark);
+
+  /* Status tones (alerts): a tinted background, the text color, a border and icon at 3:1 or more */
+  --minnow-color-info-bg: var(--minnow-color-blue-950);
+  --minnow-color-info-fg: var(--minnow-color-gray-50);
+  --minnow-color-info-border: var(--minnow-color-blue-300);
+  --minnow-color-info-icon: var(--minnow-color-blue-300);
+  --minnow-color-success-bg: var(--minnow-color-green-950);
+  --minnow-color-success-fg: var(--minnow-color-gray-50);
+  --minnow-color-success-border: var(--minnow-color-green-300);
+  --minnow-color-success-icon: var(--minnow-color-green-300);
+  --minnow-color-warning-bg: var(--minnow-color-amber-950);
+  --minnow-color-warning-fg: var(--minnow-color-gray-50);
+  --minnow-color-warning-border: var(--minnow-color-amber-300);
+  --minnow-color-warning-icon: var(--minnow-color-amber-300);
+  --minnow-color-danger-bg: var(--minnow-color-red-950);
+  --minnow-color-danger-fg: var(--minnow-color-gray-50);
+  --minnow-color-danger-border: var(--minnow-color-red-300);
+  --minnow-color-danger-icon: var(--minnow-color-red-300);
+
+  /* Behind a modal dialog: the page, dimmed further */
+  --minnow-color-backdrop: color-mix(in srgb, var(--minnow-color-gray-950) 75%, transparent);
+
+  /* Links in prose (underlined, so not color alone) */
+  --minnow-color-link: var(--minnow-color-blue-300);
+  --minnow-color-link-visited: var(--minnow-color-blue-400);
+
+  /* Focus ring */
+  --minnow-focus-ring-color: var(--minnow-color-gray-50);
+}
+
+@media (prefers-color-scheme: dark) {
+  [data-minnow-theme='system'] {
+    /* Surfaces and text */
+    --minnow-color-surface: var(--minnow-color-gray-950);
+    --minnow-color-surface-raised: var(--minnow-color-gray-900);
+    --minnow-color-surface-hover: var(--minnow-color-gray-800);
+    --minnow-color-surface-inverse: var(--minnow-color-gray-50);
+    --minnow-color-text: var(--minnow-color-gray-50);
+    --minnow-color-text-subtle: var(--minnow-color-gray-300);
+    --minnow-color-text-inverse: var(--minnow-color-gray-950);
+    --minnow-color-border: var(--minnow-color-gray-400);
+    --minnow-color-border-subtle: var(--minnow-color-gray-800);
+
+    /* Primary action */
+    --minnow-color-action-bg: var(--minnow-color-gray-50);
+    --minnow-color-action-bg-hover: var(--minnow-color-gray-200);
+    --minnow-color-action-bg-pressed: var(--minnow-color-gray-300);
+    --minnow-color-action-fg: var(--minnow-color-gray-950);
+
+    /* Selected item in a list (with the inline-start indicator in action-bg) */
+    --minnow-color-selected-bg: var(--minnow-color-gray-800);
+    --minnow-color-selected-fg: var(--minnow-color-gray-50);
+
+    /* Disabled (exempt from 1.4.3, kept above 4.5:1 anyway) */
+    --minnow-color-disabled-bg: var(--minnow-color-gray-900);
+    --minnow-color-disabled-fg: var(--minnow-color-gray-400);
+
+    /* Popups */
+    --minnow-shadow-raised: var(--minnow-scale-shadow-16-dark);
+
+    /* Status tones (alerts): a tinted background, the text color, a border and icon at 3:1 or more */
+    --minnow-color-info-bg: var(--minnow-color-blue-950);
+    --minnow-color-info-fg: var(--minnow-color-gray-50);
+    --minnow-color-info-border: var(--minnow-color-blue-300);
+    --minnow-color-info-icon: var(--minnow-color-blue-300);
+    --minnow-color-success-bg: var(--minnow-color-green-950);
+    --minnow-color-success-fg: var(--minnow-color-gray-50);
+    --minnow-color-success-border: var(--minnow-color-green-300);
+    --minnow-color-success-icon: var(--minnow-color-green-300);
+    --minnow-color-warning-bg: var(--minnow-color-amber-950);
+    --minnow-color-warning-fg: var(--minnow-color-gray-50);
+    --minnow-color-warning-border: var(--minnow-color-amber-300);
+    --minnow-color-warning-icon: var(--minnow-color-amber-300);
+    --minnow-color-danger-bg: var(--minnow-color-red-950);
+    --minnow-color-danger-fg: var(--minnow-color-gray-50);
+    --minnow-color-danger-border: var(--minnow-color-red-300);
+    --minnow-color-danger-icon: var(--minnow-color-red-300);
+
+    /* Behind a modal dialog: the page, dimmed further */
+    --minnow-color-backdrop: color-mix(in srgb, var(--minnow-color-gray-950) 75%, transparent);
+
+    /* Links in prose (underlined, so not color alone) */
+    --minnow-color-link: var(--minnow-color-blue-300);
+    --minnow-color-link-visited: var(--minnow-color-blue-400);
+
+    /* Focus ring */
+    --minnow-focus-ring-color: var(--minnow-color-gray-50);
+  }
+}
+
+/* Native controls and scrollbars inside a themed subtree follow its theme. */
+[data-minnow-theme='light'] {
+  color-scheme: light;
+}
+
+[data-minnow-theme='dark'] {
+  color-scheme: dark;
+}
+
+[data-minnow-theme='system'] {
+  color-scheme: light dark;
 }

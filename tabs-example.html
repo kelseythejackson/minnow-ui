@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tabs test page</title>
+    <link rel="stylesheet" href="/src/tokens/tokens.css" />
+    <style>
+      body {
+        font-family: system-ui, sans-serif;
+        line-height: 1.5;
+        margin: 0;
+        padding: 1rem;
+        color: var(--minnow-color-text);
+        background: var(--minnow-color-surface);
+      }
+      main {
+        max-inline-size: 48rem;
+        margin-inline: auto;
+      }
+      .stage9-example {
+        margin-block: 2rem;
+        padding-block-start: 1rem;
+        border-block-start: 1px solid var(--minnow-color-border-subtle);
+      }
+      .stage9-label {
+        font-size: 1rem;
+        margin: 0 0 0.75rem;
+      }
+    </style>
+    <script type="importmap">
+      {
+        "imports": {
+          "lit": "/node_modules/lit/index.js",
+          "lit/": "/node_modules/lit/",
+          "lit-html": "/node_modules/lit-html/lit-html.js",
+          "lit-html/": "/node_modules/lit-html/",
+          "lit-element/": "/node_modules/lit-element/",
+          "@lit/reactive-element": "/node_modules/@lit/reactive-element/reactive-element.js",
+          "@lit/reactive-element/": "/node_modules/@lit/reactive-element/"
+        }
+      }
+    </script>
+    <script type="module" src="/dist/index.js"></script>
+  </head>
+  <body>
+    <main>
+      <h1>Tabs test page</h1>
+      <p>
+        Stage 9 test page, generated from <code>src/components/tabs/tabs.docs.md</code>. Scenarios
+        and steps: <code>src/components/tabs/tabs.spec.md</code>, "Screen reader results".
+      </p>
+      <p><input aria-label="Start here" /></p>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: default</h2>
+        <minnow-tabs label="Product details" style="max-inline-size: 36rem">
+          <minnow-tab slot="tab">Overview</minnow-tab>
+          <minnow-tab slot="tab">Specs</minnow-tab>
+          <minnow-tab slot="tab">Reviews</minnow-tab>
+          <minnow-tab-panel>
+            <p>A lightweight jacket for wind and light rain.</p>
+          </minnow-tab-panel>
+          <minnow-tab-panel>
+            <p>Weight 280 g. Packs into its own pocket.</p>
+          </minnow-tab-panel>
+          <minnow-tab-panel>
+            <p>4.6 out of 5, from 212 reviews.</p>
+          </minnow-tab-panel>
+        </minnow-tabs>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: labelledby</h2>
+        <section style="max-inline-size: 36rem">
+          <h3 id="plan-title" style="margin-block: 0 0.5rem">Choose a plan</h3>
+          <minnow-tabs labelledby="plan-title">
+            <minnow-tab slot="tab">Monthly</minnow-tab>
+            <minnow-tab slot="tab" selected>Yearly</minnow-tab>
+            <minnow-tab-panel><p>€9 a month, cancel any time.</p></minnow-tab-panel>
+            <minnow-tab-panel><p>€90 a year: two months free.</p></minnow-tab-panel>
+          </minnow-tabs>
+        </section>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: manual</h2>
+        <minnow-tabs label="Reports" activation="manual" style="max-inline-size: 36rem">
+          <minnow-tab slot="tab">Daily</minnow-tab>
+          <minnow-tab slot="tab">Weekly</minnow-tab>
+          <minnow-tab slot="tab">Monthly</minnow-tab>
+          <minnow-tab-panel><p>Today's sales and visits.</p></minnow-tab-panel>
+          <minnow-tab-panel><p>This week compared with last week.</p></minnow-tab-panel>
+          <minnow-tab-panel><p>This month by day.</p></minnow-tab-panel>
+        </minnow-tabs>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: vertical</h2>
+        <minnow-tabs label="Settings" orientation="vertical" style="max-inline-size: 36rem">
+          <minnow-tab slot="tab">General</minnow-tab>
+          <minnow-tab slot="tab">Privacy</minnow-tab>
+          <minnow-tab slot="tab">Notifications</minnow-tab>
+          <minnow-tab-panel><p>Language, region, and time zone.</p></minnow-tab-panel>
+          <minnow-tab-panel><p>Who can see your profile.</p></minnow-tab-panel>
+          <minnow-tab-panel><p>Email and push messages.</p></minnow-tab-panel>
+        </minnow-tabs>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: disabled</h2>
+        <div style="max-inline-size: 36rem">
+          <minnow-tabs label="Order">
+            <minnow-tab slot="tab">Items</minnow-tab>
+            <minnow-tab slot="tab">Delivery</minnow-tab>
+            <minnow-tab slot="tab" disabled>Invoice</minnow-tab>
+            <minnow-tab-panel><p>Two items in your order.</p></minnow-tab-panel>
+            <minnow-tab-panel><p>Arrives Thursday.</p></minnow-tab-panel>
+            <minnow-tab-panel><p>Available once the order ships.</p></minnow-tab-panel>
+          </minnow-tabs>
+          <p style="font-size: 0.875em">The invoice is available once the order ships.</p>
+        </div>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: adornments</h2>
+        <minnow-tabs label="Mail" style="max-inline-size: 36rem">
+          <minnow-tab slot="tab">
+            <svg
+              slot="start"
+              aria-hidden="true"
+              width="16"
+              height="16"
+              viewBox="0 0 16 16"
+              fill="currentColor"
+            >
+              <path d="M2 3h12v10H2zM3 4v1l5 3 5-3V4z" />
+            </svg>
+            Inbox
+            <span slot="end">(3)</span>
+          </minnow-tab>
+          <minnow-tab slot="tab" label="Starred">
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+              <path d="M8 1.5l2 4.2 4.6.6-3.4 3.2.9 4.5L8 11.8 3.9 14l.9-4.5L1.4 6.3 6 5.7z" />
+            </svg>
+          </minnow-tab>
+          <minnow-tab-panel><p>Three unread messages.</p></minnow-tab-panel>
+          <minnow-tab-panel><p>No starred messages.</p></minnow-tab-panel>
+        </minnow-tabs>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: rtl</h2>
+        <div dir="rtl" lang="ar">
+          <minnow-tabs label="تفاصيل المنتج" style="max-inline-size: 36rem">
+            <minnow-tab slot="tab">نظرة عامة</minnow-tab>
+            <minnow-tab slot="tab">المواصفات</minnow-tab>
+            <minnow-tab-panel><p>سترة خفيفة للرياح والمطر الخفيف.</p></minnow-tab-panel>
+            <minnow-tab-panel><p>الوزن ٢٨٠ غراماً.</p></minnow-tab-panel>
+          </minnow-tabs>
+        </div>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: theming-tokens</h2>
+        <style>
+          .bold-tabs {
+            --minnow-tab-indicator-width: 4px;
+            --minnow-tab-padding-inline: 1rem;
+            --minnow-tabs-gap: 0.5rem;
+            --minnow-tab-panel-padding: 1.5rem 0.5rem;
+          }
+        </style>
+        <minnow-tabs class="bold-tabs" label="Plans" style="max-inline-size: 36rem">
+          <minnow-tab slot="tab">Starter</minnow-tab>
+          <minnow-tab slot="tab">Team</minnow-tab>
+          <minnow-tab-panel><p>One person, unlimited projects.</p></minnow-tab-panel>
+          <minnow-tab-panel><p>Up to ten people.</p></minnow-tab-panel>
+        </minnow-tabs>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: theming-parts</h2>
+        <style>
+          .boxed-tabs::part(panels) {
+            border: 1px solid var(--minnow-color-border-subtle);
+            border-block-start: none;
+          }
+          .boxed-tabs::part(tablist) {
+            border-block-end-color: var(--minnow-color-border);
+          }
+        </style>
+        <minnow-tabs class="boxed-tabs" label="Account" style="max-inline-size: 36rem">
+          <minnow-tab slot="tab">Profile</minnow-tab>
+          <minnow-tab slot="tab">Security</minnow-tab>
+          <minnow-tab-panel><p>Name and photo.</p></minnow-tab-panel>
+          <minnow-tab-panel><p>Password and two-step sign-in.</p></minnow-tab-panel>
+        </minnow-tabs>
+      </div>
+    </main>
+  </body>
+</html>

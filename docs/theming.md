@@ -3,7 +3,8 @@
 This guide expands CLAUDE.md section 4. It does not override it. If anything here seems to
 conflict with CLAUDE.md, CLAUDE.md wins: flag the conflict instead of picking a side.
 
-Token values below are placeholders (see `docs/decisions.md`, decision 6). The names and the
+Token values below are the "Ink" palette: black, white, and true greys. They may still change
+when a real token source is adopted (see `docs/decisions.md`, decision 6); the names and the
 structure are what matter. Browser support statements marked **verify** were not confirmed
 when this guide was written (2026-11-11).
 
@@ -27,22 +28,21 @@ names components read as fallbacks.
 :root {
   /* Global */
   --minnow-color-gray-0: #ffffff;
-  --minnow-color-gray-900: #1b1b1f;
-  --minnow-color-blue-600: #2453d6;
-  --minnow-color-blue-700: #1c43b3;
+  --minnow-color-gray-800: #2a2a2a;
+  --minnow-color-gray-950: #121212;
   --minnow-scale-space-8: 0.5rem;
-  --minnow-scale-radius-4: 0.25rem;
+  --minnow-scale-radius-6: 0.375rem;
   --minnow-scale-outline-width-2: 2px;
   --minnow-scale-border-width-1: 1px;
   --minnow-scale-size-24: 1.5rem;
 
   /* Semantic */
-  --minnow-color-action-bg: var(--minnow-color-blue-600);
-  --minnow-color-action-bg-hover: var(--minnow-color-blue-700);
+  --minnow-color-action-bg: var(--minnow-color-gray-950);
+  --minnow-color-action-bg-hover: var(--minnow-color-gray-800);
   --minnow-color-action-fg: var(--minnow-color-gray-0);
-  --minnow-color-text: var(--minnow-color-gray-900);
+  --minnow-color-text: var(--minnow-color-gray-950);
   --minnow-space-2: var(--minnow-scale-space-8);
-  --minnow-radius-md: var(--minnow-scale-radius-4);
+  --minnow-radius-control: var(--minnow-scale-radius-6);
   --minnow-focus-ring-width: var(--minnow-scale-outline-width-2);
   --minnow-border-width: var(--minnow-scale-border-width-1);
   --minnow-target-size-min: var(--minnow-scale-size-24);
@@ -51,18 +51,27 @@ names components read as fallbacks.
 
 ### Semantic tokens available today
 
-All values are placeholders (`docs/decisions.md`, decision 6); the names are stable.
+The names are stable. Color roles have a light and a dark value (section 2, "Dark theme").
 
-| Group          | Tokens                                                                                                                                                    |
-| -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Surfaces, text | `--minnow-color-surface`, `--minnow-color-surface-raised`, `--minnow-color-text`, `--minnow-color-text-subtle`, `--minnow-color-border`                   |
-| Primary action | `--minnow-color-action-bg`, `--minnow-color-action-bg-hover`, `--minnow-color-action-bg-pressed`, `--minnow-color-action-fg`                              |
-| Disabled       | `--minnow-color-disabled-bg`, `--minnow-color-disabled-fg`                                                                                                |
-| Spacing        | `--minnow-space-0`, `-1`, `-2`, `-3`, `-4`, `-6`, `-8`                                                                                                    |
-| Radius         | `--minnow-radius-none`, `-sm`, `-md`, `-lg`, `-full`                                                                                                      |
-| Borders        | `--minnow-border-width`: default width for control borders, including transparent borders that only become visible in forced colors (section 6)           |
-| Target size    | `--minnow-target-size-min`: minimum inline and block size of any pointer target, 24×24 CSS px (WCAG 2.2 SC 2.5.8, CLAUDE.md 3.6); see "Target size" below |
-| Focus ring     | `--minnow-focus-ring-width`, `--minnow-focus-ring-offset`, `--minnow-focus-ring-color`                                                                    |
+| Group          | Tokens                                                                                                                                                                                                                                                                                                                               |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Surfaces, text | `--minnow-color-surface`, `-surface-raised`, `-surface-hover`, `-surface-inverse`, `--minnow-color-text`, `-text-subtle`, `-text-inverse`                                                                                                                                                                                            |
+| Borders, color | `--minnow-color-border` (controls, 3:1), `--minnow-color-border-subtle` (popup edges and dividers)                                                                                                                                                                                                                                   |
+| Primary action | `--minnow-color-action-bg`, `--minnow-color-action-bg-hover`, `--minnow-color-action-bg-pressed`, `--minnow-color-action-fg`                                                                                                                                                                                                         |
+| Selected item  | `--minnow-color-selected-bg`, `--minnow-color-selected-fg`; `--minnow-indicator-width` for the bar at the item's inline-start edge                                                                                                                                                                                                   |
+| Disabled       | `--minnow-color-disabled-bg`, `--minnow-color-disabled-fg`                                                                                                                                                                                                                                                                           |
+| Status tones   | `--minnow-color-{info,success,warning,danger}-{bg,fg,border,icon}`: a tinted background, its text, a border (3:1 on the surface), and an icon (3:1 on the background), for alerts                                                                                                                                                    |
+| Backdrop       | `--minnow-color-backdrop`: the dimmed page behind a modal dialog                                                                                                                                                                                                                                                                     |
+| Sizes          | `--minnow-size-dialog`: the default width of a modal dialog; `--minnow-size-meter`: the shortest a meter's bar gets when nothing sizes it; `--minnow-size-grid-min`: the narrowest column `mn-grid--fit` / `--fill` make                                                                                                             |
+| Spacing        | `--minnow-space-0`, `-1`, `-2`, `-3`, `-4`, `-6`, `-8`                                                                                                                                                                                                                                                                               |
+| Radius         | By size: `--minnow-radius-none`, `-sm`, `-md`, `-lg`, `-full`. By role: `--minnow-radius-box` (checkbox, tooltip), `-control` (buttons, fields), `-popup`                                                                                                                                                                            |
+| Type           | `--minnow-font-weight-normal`, `--minnow-font-weight-strong` (control labels); components inherit the page font. For utilities and prose: `--minnow-font-size-{xs,sm,md,lg,xl,2xl,3xl}`, `--minnow-line-height-{tight,normal,loose}`, `--minnow-letter-spacing-{tight,normal,wide}`, `--minnow-measure`, `--minnow-font-family-code` |
+| Links          | `--minnow-color-link`, `--minnow-color-link-visited` (prose links, underlined)                                                                                                                                                                                                                                                       |
+| Motion         | `--minnow-motion-duration-short`, `--minnow-motion-duration-medium`, `--minnow-motion-easing` (section 5)                                                                                                                                                                                                                            |
+| Elevation      | `--minnow-shadow-raised`; `--minnow-popup-max-inline-size`, `--minnow-popup-max-block-size`                                                                                                                                                                                                                                          |
+| Borders        | `--minnow-border-width`: default width for control borders, including transparent borders that only become visible in forced colors (section 6)                                                                                                                                                                                      |
+| Target size    | `--minnow-target-size-min`: minimum inline and block size of any pointer target, 24×24 CSS px (WCAG 2.2 SC 2.5.8, CLAUDE.md 3.6); see "Target size" below                                                                                                                                                                            |
+| Focus ring     | `--minnow-focus-ring-width`, `--minnow-focus-ring-offset`, `--minnow-focus-ring-color`                                                                                                                                                                                                                                               |
 
 `src/tokens/tokens.css` is the source of truth; its header lists the computed contrast ratio of
 every text/background and non-text pair. Add a semantic token there (and a row here) when a
@@ -86,7 +95,7 @@ export const styles = css`
     background: var(--minnow-button-bg, var(--minnow-color-action-bg));
     color: var(--minnow-button-fg, var(--minnow-color-action-fg));
     padding-block: var(--minnow-button-padding-block, var(--minnow-space-2));
-    border-radius: var(--minnow-button-radius, var(--minnow-radius-md));
+    border-radius: var(--minnow-button-radius, var(--minnow-radius-control));
   }
 `;
 ```
@@ -139,8 +148,49 @@ minnow-button {
 }
 ```
 
+**Whole site in a different shape:** the radius role tokens change every component at once.
+
+```css
+:root {
+  --minnow-radius-control: 999px;
+  --minnow-radius-popup: 1rem;
+}
+```
+
 Themers own contrast for the values they choose. Minnow verifies contrast and 24×24 target
 size only for its own defaults (CLAUDE.md section 3.6).
+
+### Dark theme
+
+Minnow is light by default. Set `data-minnow-theme` on any element to choose the color roles
+for that subtree:
+
+| Value      | Effect                                                   |
+| ---------- | -------------------------------------------------------- |
+| `"light"`  | Light roles (useful to restore light inside a dark area) |
+| `"dark"`   | Dark roles                                               |
+| `"system"` | Light or dark from the user's `prefers-color-scheme`     |
+
+```html
+<html data-minnow-theme="system">
+  …
+</html>
+```
+
+Dark is opt-in so that a page which never set a dark background cannot end up with dark
+components on a light page. The attribute also sets `color-scheme`, so native controls and
+scrollbars inside the subtree match. Minnow does not paint the page: set your own background
+from `--minnow-color-surface` and text from `--minnow-color-text` on the themed element.
+
+A theme of your own is the same mechanism: redefine the color role tokens under a selector of
+your own, for light and for dark.
+
+```css
+[data-minnow-theme='dark'] .brand {
+  --minnow-color-action-bg: #c9a6f2;
+  --minnow-color-action-fg: #120f16;
+}
+```
 
 ## 3. Then `::part`
 
@@ -236,27 +286,32 @@ touch devices.
 
 CLAUDE.md section 3.6 requires `prefers-reduced-motion` support.
 
-- Put durations in tokens (`--minnow-motion-duration-short`, `-medium`) and set them in
-  `tokens.css`, so one media query covers every component. These tokens are **not in
-  `tokens.css` yet**: no component animates so far (Button has no motion). Add them, with the
-  reduced-motion override below, in the PR of the first component that animates.
+Motion in Minnow answers a user action (a toggle, a hover); nothing moves on its own.
+
+- Durations live in tokens set in `tokens.css`, so one media query covers every component.
+  Components read them directly (no component duration tokens) and list the animated
+  properties in `transition-property` with a single `transition-duration`.
 
 ```css
 /* src/tokens/tokens.css */
 :root {
-  --minnow-motion-duration-short: 120ms;
-  --minnow-motion-duration-medium: 240ms;
+  --minnow-motion-duration-short: var(--minnow-scale-duration-120); /* colors */
+  --minnow-motion-duration-medium: var(--minnow-scale-duration-200); /* movement, drawing */
+  --minnow-motion-easing: var(--minnow-scale-easing-out);
 }
 @media (prefers-reduced-motion: reduce) {
   :root {
-    --minnow-motion-duration-short: 0.01ms;
-    --minnow-motion-duration-medium: 0.01ms;
+    --minnow-motion-duration-short: var(--minnow-scale-duration-0);
+    --minnow-motion-duration-medium: var(--minnow-scale-duration-0);
   }
 }
 ```
 
-- Use a near-zero duration rather than `none` so `transitionend` and `animationend` still fire
-  and state logic that waits for them does not hang.
+- Reduced motion uses `0s`, so nothing transitions at all and tests can assert
+  `transitionDuration` is `0s`. No component waits for `transitionend`; one that ever does must
+  not depend on it firing.
+- Motion that would otherwise run on page load is gated to user interaction. Checkbox draws its
+  checkmark from `@starting-style` only while hovered or focused.
 - Reduce movement, not meaning: a fade or color change may stay; sliding, scaling, and
   parallax should go.
 - Components that animate in JavaScript also check

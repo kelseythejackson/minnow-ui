@@ -1107,6 +1107,12 @@ describe('minnow-checkbox', () => {
       const loaded = new Promise((resolve) => link.addEventListener('load', resolve));
       document.head.append(link);
       await loaded;
+      // Transitions would make color reads depend on timing; the reduced-motion tests check
+      // the real token values through prefers-reduced-motion.
+      const still = document.createElement('style');
+      still.textContent =
+        ':root { --minnow-motion-duration-short: 0s; --minnow-motion-duration-medium: 0s; }';
+      document.head.append(still);
     });
 
     afterEach(async () => {
@@ -1176,7 +1182,7 @@ describe('minnow-checkbox', () => {
       const el = await fixture<MinnowCheckbox>(html`<minnow-checkbox>Agree</minnow-checkbox>`);
       const s = styleOf(el, 'control');
       await expect(s.borderTopStyle).to.equal('solid');
-      await expect(s.borderTopColor).to.equal('rgb(107, 107, 117)');
+      await expect(s.borderTopColor).to.equal('rgb(111, 111, 111)');
       await expect(contrast(s.borderTopColor, surface()) >= 3).to.equal(true);
       await expect([shown(el, 'check'), shown(el, 'dash')]).to.deep.equal([false, false]);
       const label = styleOf(el, 'base');
@@ -1188,7 +1194,7 @@ describe('minnow-checkbox', () => {
         html`<minnow-checkbox checked>Agree</minnow-checkbox>`,
       );
       const box = styleOf(el, 'control');
-      await expect(box.backgroundColor).to.equal('rgb(36, 83, 214)');
+      await expect(box.backgroundColor).to.equal('rgb(18, 18, 18)');
       await expect(contrast(box.backgroundColor, surface()) >= 3).to.equal(true);
       await expect([shown(el, 'check'), shown(el, 'dash')]).to.deep.equal([true, false]);
       const mark = styleOf(el, 'indicator').color;
@@ -1200,7 +1206,7 @@ describe('minnow-checkbox', () => {
         html`<minnow-checkbox indeterminate checked>All</minnow-checkbox>`,
       );
       await expect([shown(el, 'check'), shown(el, 'dash')]).to.deep.equal([false, true]);
-      await expect(styleOf(el, 'control').backgroundColor).to.equal('rgb(36, 83, 214)');
+      await expect(styleOf(el, 'control').backgroundColor).to.equal('rgb(18, 18, 18)');
       el.checked = false;
       await el.updateComplete;
       await expect([shown(el, 'check'), shown(el, 'dash')]).to.deep.equal([false, true]);
@@ -1212,7 +1218,7 @@ describe('minnow-checkbox', () => {
       const rect = part(el, 'base').getBoundingClientRect();
       await sendMouse({ type: 'move', position: [Math.round(rect.x + 2), Math.round(rect.y + 2)] });
       const border = styleOf(el, 'control').borderTopColor;
-      await expect(border).to.equal('rgb(36, 83, 214)');
+      await expect(border).to.equal('rgb(18, 18, 18)');
       await expect(contrast(border, surface()) >= 3).to.equal(true);
     });
 
@@ -1223,7 +1229,7 @@ describe('minnow-checkbox', () => {
       if (!matchMedia('(hover: hover)').matches) return;
       const rect = part(el, 'base').getBoundingClientRect();
       await sendMouse({ type: 'move', position: [Math.round(rect.x + 2), Math.round(rect.y + 2)] });
-      await expect(styleOf(el, 'control').backgroundColor).to.equal('rgb(28, 67, 179)');
+      await expect(styleOf(el, 'control').backgroundColor).to.equal('rgb(42, 42, 42)');
     });
 
     it('disabled uses the disabled tokens, directly or via a fieldset, checked or not', async () => {
@@ -1238,12 +1244,12 @@ describe('minnow-checkbox', () => {
       await Promise.all(boxes.map((b) => b.updateComplete));
       for (const el of boxes) {
         const box = styleOf(el, 'control');
-        await expect(box.backgroundColor).to.equal('rgb(247, 247, 248)');
-        await expect(box.borderTopColor).to.equal('rgb(107, 107, 117)');
-        await expect(styleOf(el, 'base').color).to.equal('rgb(107, 107, 117)');
+        await expect(box.backgroundColor).to.equal('rgb(246, 246, 246)');
+        await expect(box.borderTopColor).to.equal('rgb(111, 111, 111)');
+        await expect(styleOf(el, 'base').color).to.equal('rgb(111, 111, 111)');
         await expect(styleOf(el, 'base').cursor).to.equal('not-allowed');
       }
-      await expect(styleOf(boxes[1], 'indicator').color).to.equal('rgb(107, 107, 117)');
+      await expect(styleOf(boxes[1], 'indicator').color).to.equal('rgb(111, 111, 111)');
       await expect(shown(boxes[1], 'check')).to.equal(true);
     });
 

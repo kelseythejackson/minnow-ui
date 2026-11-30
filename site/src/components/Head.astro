@@ -1,34 +1,60 @@
 ---
 // Starlight Head override: keep the default head, register every Minnow component from
 // source (live examples and site UI use the real components), and give each code block a
-// minnow-button "Copy code" control in place of Expressive Code's native copy button.
+// minnow-copy-button "Copy code" control, in the block's corner, in place of Expressive
+// Code's native copy button.
 import Default from '@astrojs/starlight/components/Head.astro';
 ---
 
 <Default />
 
+<script is:inline>
+  // Minnow's dark theme follows the site's light/dark toggle (docs/theming.md, "Dark theme").
+  // Inline, so components never render light on a dark page while the module loads.
+  (() => {
+    const root = document.documentElement;
+    const sync = () => {
+      root.dataset.minnowTheme = root.dataset.theme === 'dark' ? 'dark' : 'light';
+    };
+    sync();
+    new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+  })();
+</script>
+
 <script>
   import '../../../src/index.ts';
 
-  for (const block of document.querySelectorAll<HTMLElement>('.expressive-code')) {
-    const pre = block.querySelector('pre');
+  // The home page's large search button opens the same search dialog as the header.
+  for (const trigger of document.querySelectorAll<HTMLButtonElement>('[data-open-search]')) {
+    trigger.addEventListener('click', (event) => {
+      // Starlight closes its dialog on any click that reaches window from outside it, so stop
+      // this one there, as Starlight's own button does.
+      event.stopPropagation();
+      document.querySelector<HTMLButtonElement>('site-search button[data-open-modal]')?.click();
+    });
+  }
+
+  // Every code block gets an icon-only <minnow-copy-button> in its top inline-end corner,
+  // inside the frame and after the code in reading order. Expressive Code puts each line in its
+  // own element, so `from` (which copies textContent) would join the lines into one; innerText
+  // keeps the line breaks. It is read again just before each press, in case the block was
+  // hidden (no layout, so no line breaks) when the page loaded.
+  for (const frame of document.querySelectorAll<HTMLElement>('.expressive-code .frame')) {
+    const pre = frame.querySelector('pre');
     if (!pre) continue;
 
-    const wrapper = document.createElement('div');
-    wrapper.className = 'minnow-copy not-content';
-    const button = document.createElement('minnow-button');
-    button.textContent = 'Copy code';
-    const status = document.createElement('span');
-    status.setAttribute('role', 'status');
-    wrapper.append(button, status);
-    block.after(wrapper);
+    const button = document.createElement('minnow-copy-button');
+    button.className = 'docs-code-copy';
+    button.label = 'Copy code';
+    button.errorLabel = "Couldn't copy. Select the code and copy it.";
+    const refresh = () => (button.value = pre.innerText);
+    refresh();
+    button.addEventListener('pointerdown', refresh);
+    button.addEventListener('keydown', refresh);
+    pre.after(button);
 
-    button.addEventListener('click', () => {
-      status.textContent = '';
-      navigator.clipboard.writeText(pre.innerText).then(
-        () => (status.textContent = 'Copied.'),
-        () => (status.textContent = 'Copy failed. Select the code and copy it manually.'),
-      );
-    });
+    // Titled and terminal frames have a header bar; sit just below it.
+    const header = frame.querySelector<HTMLElement>(':scope > figcaption');
+    frame.style.setProperty('--docs-code-header', `${header?.offsetHeight ?? 0}px`);
   }
 </script>

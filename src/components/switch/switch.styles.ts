@@ -10,8 +10,10 @@ import { css } from 'lit';
  * colour: the thumb sits at inline-start when off and inline-end when on, so it moves to the
  * other side in RTL.
  *
- * Reduced motion: the switch has no transitions or animations, so there is nothing to reduce.
- * Any motion added later must use motion tokens and honor prefers-reduced-motion.
+ * Motion: the thumb slides between the ends over `--minnow-motion-duration-medium` (a
+ * logical margin, so it slides the right way in RTL), and the track's fill and border ease
+ * over `--minnow-motion-duration-short`. The motion tokens are 0s under
+ * prefers-reduced-motion (src/tokens/tokens.css).
  */
 export const styles = css`
   :host {
@@ -49,14 +51,21 @@ export const styles = css`
     border-color: var(--minnow-switch-border-color, var(--minnow-color-border));
     border-radius: var(--minnow-switch-radius, var(--minnow-radius-full));
     background-color: var(--minnow-switch-track-bg, var(--minnow-color-surface));
+    transition-property: background-color, border-color;
+    transition-duration: var(--minnow-motion-duration-short);
+    transition-timing-function: var(--minnow-motion-easing);
   }
 
   [part='thumb'] {
     flex: none;
     inline-size: var(--minnow-switch-thumb-size, var(--minnow-space-3));
     block-size: var(--minnow-switch-thumb-size, var(--minnow-space-3));
+    margin-inline-start: var(--minnow-space-0);
     border-radius: var(--minnow-switch-radius, var(--minnow-radius-full));
     background-color: var(--minnow-switch-thumb-bg, var(--minnow-color-border));
+    transition-property: margin-inline-start, background-color;
+    transition-duration: var(--minnow-motion-duration-medium);
+    transition-timing-function: var(--minnow-motion-easing);
   }
 
   [part='label'] {
@@ -65,12 +74,19 @@ export const styles = css`
 
   /* On: the thumb moves to inline-end (left in RTL) and the track fills. */
   :host(:state(checked)) [part='track'] {
-    justify-content: flex-end;
     border-color: var(--minnow-switch-track-bg-checked, var(--minnow-color-action-bg));
     background-color: var(--minnow-switch-track-bg-checked, var(--minnow-color-action-bg));
   }
 
+  /* Travel = track width minus the thumb, both borders, and both inline paddings. */
   :host(:state(checked)) [part='thumb'] {
+    margin-inline-start: calc(
+      var(--minnow-switch-track-inline-size, var(--minnow-space-8)) - var(
+          --minnow-switch-thumb-size,
+          var(--minnow-space-3)
+        ) -
+        4 * var(--minnow-switch-border-width, var(--minnow-border-width))
+    );
     background-color: var(--minnow-switch-thumb-bg-checked, var(--minnow-color-action-fg));
   }
 

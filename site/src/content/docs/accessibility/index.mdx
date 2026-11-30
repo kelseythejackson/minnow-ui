@@ -1,0 +1,45 @@
+---
+title: Our accessibility standard
+description: What every Minnow component promises to keyboard, screen reader, and low-vision users, and how it is checked.
+sidebar:
+  label: Our standard
+  order: 1
+---
+
+Every Minnow component meets the same bar before it ships. This page says what that bar is;
+each component page shows how that component meets it, in its **Contract** section.
+
+## What every component does
+
+- **Follows an APG pattern.** Each component implements a pattern from the
+  [WAI-ARIA Authoring Practices Guide](https://www.w3.org/WAI/ARIA/apg/patterns/) and links it at
+  the top of its page. Where it differs from the pattern, its spec says how and why.
+- **Uses native HTML first.** If a native element provides the role and behavior, Minnow renders
+  that element and builds on it, rather than recreating it with ARIA.
+- **Implements every key in the pattern.** Each key in the pattern's keyboard table works, and no
+  others are added without a documented reason. See the [keyboard map](/accessibility/keyboard/).
+- **Never loses focus.** Focus is always visible, with a ring that has at least 3:1 contrast.
+  When content that holds focus closes or disappears, focus moves to a documented place.
+- **Meets WCAG 2.2 AA.** Text and control contrast, 24×24 CSS px minimum targets, reflow at 400%
+  zoom, reduced motion, forced colors (Windows Contrast themes), and right-to-left layouts.
+
+## How it is checked
+
+- **Automated tests** run every component in Chromium, Firefox, and WebKit: one test per row of
+  the pattern's keyboard table, plus axe checks for every state.
+- **Screen reader testing** covers NVDA with Firefox, VoiceOver with Safari on macOS, and
+  VoiceOver on iOS. Results are recorded scenario by scenario in each component's spec; the
+  [support page](/accessibility/screen-readers/) shows where each pairing stands.
+
+Automated checks catch a lot, but not everything: the accessibility tree and real announcements
+need a person with a screen reader. Until a pairing is recorded, treat it as untested.
+
+## What is left to you
+
+- **Names and labels.** Give every control a visible label. Use the `label` property only when
+  there is no visible text.
+- **Groups.** Wrap related checkboxes or switches in `<fieldset>` with a `<legend>`.
+- **Focus after actions.** When a button opens or removes content, move focus somewhere sensible;
+  each component page explains its case.
+- **Your theme's contrast.** Minnow checks contrast for its own token values. If you change them,
+  check yours.

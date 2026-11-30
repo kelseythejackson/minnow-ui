@@ -32,7 +32,7 @@ The native `<details>` and `<summary>` elements need no JavaScript and are a goo
 
 - you only need to show and hide content, with the browser's default look;
 - you don't need events that tell you the user opened or closed it, or a way to cancel that;
-- you are not building an accordion with headings.
+- you don't need the button inside a heading.
 
 Use `<minnow-disclosure>` when you want:
 
@@ -40,50 +40,16 @@ Use `<minnow-disclosure>` when you want:
   "disclosure triangle" rather than a button);
 - `minnow-open` / `minnow-close` events for user actions only, and cancelable
   `minnow-before-open` / `minnow-before-close`;
-- Minnow's tokens, parts, focus ring, and forced-colors styling.
+- Minnow's tokens, parts, focus ring, and forced-colors styling;
+- the button inside a heading (`heading-level`), so the section appears in the page outline.
 
-### Plain HTML setup (no bundler)
+For several sections in a row, use [`<minnow-accordion>`](/components/accordion/), which gives
+every header the same heading level and can keep one open at a time.
 
-Every example on this page runs in plain HTML. To try one:
+### Plain HTML setup
 
-1. In the repository, run `npm install` and `npm run build`.
-2. Save the page below as `disclosure-example.html` in the repository root.
-3. Paste an example where the comment says, run `python3 -m http.server 8000` from the
-   repository root, and open `http://localhost:8000/disclosure-example.html`.
-
-```html
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <title>minnow-disclosure example</title>
-    <link rel="stylesheet" href="/src/tokens/tokens.css" />
-    <script type="importmap">
-      {
-        "imports": {
-          "lit": "/node_modules/lit/index.js",
-          "lit/": "/node_modules/lit/",
-          "lit-html": "/node_modules/lit-html/lit-html.js",
-          "lit-html/": "/node_modules/lit-html/",
-          "lit-element/": "/node_modules/lit-element/",
-          "@lit/reactive-element": "/node_modules/@lit/reactive-element/reactive-element.js",
-          "@lit/reactive-element/": "/node_modules/@lit/reactive-element/"
-        }
-      }
-    </script>
-    <script type="module" src="/dist/index.js"></script>
-  </head>
-  <body>
-    <main>
-      <h1>minnow-disclosure example</h1>
-      <!-- Paste an example here. -->
-    </main>
-  </body>
-</html>
-```
-
-The page loads `tokens.css`. Without it the disclosure still works, but has no default colors
-or spacing, because component tokens fall back to the semantic tokens defined there.
+Every example on this page runs in plain HTML. Set up a test page once, as described in
+[Get started](/get-started/#use-in-plain-html), then paste an example into it.
 
 ## Examples
 
@@ -205,6 +171,20 @@ The content slot takes any content. Keep the summary short; it becomes the butto
 </minnow-disclosure>
 ```
 
+### As a section heading
+
+`heading-level` puts the button inside a real heading of that level, so the section shows up in
+the page outline and in screen readers' heading lists. `region` makes the open content a landmark
+named by the button, which helps when it holds headings or a form.
+
+```html
+<!-- example: heading -->
+<minnow-disclosure heading-level="3" region>
+  <span slot="summary">Delivery options</span>
+  <p>Courier to your door, or pickup from a locker near you.</p>
+</minnow-disclosure>
+```
+
 ### Right-to-left
 
 The disclosure follows the page or ancestor `dir`. The closed marker points to the inline end
@@ -253,10 +233,9 @@ Use `::part` for properties no token covers.
 <style>
   minnow-disclosure.full::part(button) {
     inline-size: 100%;
-    font-weight: 600;
   }
   minnow-disclosure.full::part(content) {
-    border-inline-start: 2px solid #6b6b75;
+    border-inline-start: 2px solid #6f6f6f;
   }
 </style>
 <minnow-disclosure class="full">
@@ -272,10 +251,12 @@ complete reference. Summary:
 
 ### Properties and attributes
 
-| Property | Attribute | Type                  | Default     | Description                                                   |
-| -------- | --------- | --------------------- | ----------- | ------------------------------------------------------------- |
-| `open`   | `open`    | `boolean`             | `false`     | Whether the content is shown. Reflects.                       |
-| `label`  | `label`   | `string \| undefined` | `undefined` | Accessible name of the button when the summary is not enough. |
+| Property       | Attribute       | Type                   | Default     | Description                                                                                    |
+| -------------- | --------------- | ---------------------- | ----------- | ---------------------------------------------------------------------------------------------- |
+| `open`         | `open`          | `boolean`              | `false`     | Whether the content is shown. Reflects.                                                        |
+| `label`        | `label`         | `string \| undefined`  | `undefined` | Accessible name of the button when the summary is not enough.                                  |
+| `headingLevel` | `heading-level` | `1`–`6` \| `undefined` | `undefined` | Puts the button inside a heading of this level. No heading when unset or invalid.              |
+| `region`       | `region`        | `boolean`              | `false`     | While open, makes the content a region landmark (a `<section>`) named by the button. Reflects. |
 
 Methods: `show()`, `hide()`, and `toggle(force?)`, which returns the new state. None of them fire
 events.
@@ -302,31 +283,34 @@ find-in-page revealing a match), never when your code sets `open` or calls a met
 
 ### Parts
 
-| Part      | Description                                                                  |
-| --------- | ---------------------------------------------------------------------------- |
-| `base`    | Root; wraps the button and the content.                                      |
-| `button`  | The native disclosure button; carries the focus outline.                     |
-| `icon`    | The marker: points to inline-end when closed and down when open.             |
-| `summary` | Container for the `summary` slot.                                            |
-| `content` | The container that is shown and hidden; the button's `aria-controls` target. |
+| Part      | Description                                                                    |
+| --------- | ------------------------------------------------------------------------------ |
+| `base`    | Root; wraps the button and the content.                                        |
+| `heading` | The native heading (`h1`–`h6`) around the button, when `heading-level` is set. |
+| `button`  | The native disclosure button; carries the focus outline.                       |
+| `icon`    | The marker: points to inline-end when closed and down when open.               |
+| `summary` | Container for the `summary` slot.                                              |
+| `content` | The container that is shown and hidden; the button's `aria-controls` target.   |
 
 ### CSS custom properties
 
-| Token                                   | Falls back to                   |
-| --------------------------------------- | ------------------------------- |
-| `--minnow-disclosure-fg`                | `--minnow-color-text`           |
-| `--minnow-disclosure-bg`                | `transparent`                   |
-| `--minnow-disclosure-bg-hover`          | `--minnow-color-surface-raised` |
-| `--minnow-disclosure-radius`            | `--minnow-radius-md`            |
-| `--minnow-disclosure-padding-block`     | `--minnow-space-2`              |
-| `--minnow-disclosure-padding-inline`    | `--minnow-space-2`              |
-| `--minnow-disclosure-gap`               | `--minnow-space-2`              |
-| `--minnow-disclosure-icon-size`         | `--minnow-control-size`         |
-| `--minnow-disclosure-content-padding`   | `--minnow-space-2`              |
-| `--minnow-disclosure-min-size`          | `--minnow-target-size-min`      |
-| `--minnow-disclosure-focus-ring-color`  | `--minnow-focus-ring-color`     |
-| `--minnow-disclosure-focus-ring-width`  | `--minnow-focus-ring-width`     |
-| `--minnow-disclosure-focus-ring-offset` | `--minnow-focus-ring-offset`    |
+| Token                                    | Falls back to                     |
+| ---------------------------------------- | --------------------------------- |
+| `--minnow-disclosure-fg`                 | `--minnow-color-text`             |
+| `--minnow-disclosure-bg`                 | `transparent`                     |
+| `--minnow-disclosure-bg-hover`           | `--minnow-color-surface-hover`    |
+| `--minnow-disclosure-radius`             | `--minnow-radius-control`         |
+| `--minnow-disclosure-font-weight`        | `--minnow-font-weight-strong`     |
+| `--minnow-disclosure-padding-block`      | `--minnow-space-2`                |
+| `--minnow-disclosure-padding-inline`     | `--minnow-space-2`                |
+| `--minnow-disclosure-gap`                | `--minnow-space-2`                |
+| `--minnow-disclosure-icon-size`          | `--minnow-control-size`           |
+| `--minnow-disclosure-content-padding`    | `--minnow-space-2`                |
+| `--minnow-disclosure-button-inline-size` | `auto` (the width of its content) |
+| `--minnow-disclosure-min-size`           | `--minnow-target-size-min`        |
+| `--minnow-disclosure-focus-ring-color`   | `--minnow-focus-ring-color`       |
+| `--minnow-disclosure-focus-ring-width`   | `--minnow-focus-ring-width`       |
+| `--minnow-disclosure-focus-ring-offset`  | `--minnow-focus-ring-offset`      |
 
 ## Accessibility notes
 
@@ -341,8 +325,9 @@ find-in-page revealing a match), never when your code sets `open` or calls a met
   find-in-page, which opens the disclosure to show a match (support varies by browser).
 - **Focus:** if focus is inside the content when the disclosure closes, focus moves to its
   button, so keyboard users are not left on the page body.
-- **Headings:** for a list of disclosures with headings, wait for Minnow's Accordion, which
-  puts each button inside a heading. Don't put a heading in the `summary` slot.
+- **Headings:** to make the disclosure a section heading, set `heading-level`; the button then
+  sits alone inside a real `h1`–`h6`. For several sections, use
+  [`<minnow-accordion>`](/components/accordion/). Don't put a heading in the `summary` slot.
 - **Safari:** with default settings Safari leaves buttons out of the Tab order and doesn't
   focus them on click; the disclosure button behaves exactly like a native `<button>` there.
 - **Forced colors** (e.g. Windows Contrast themes): the button uses the system button colors,

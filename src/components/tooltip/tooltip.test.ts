@@ -959,6 +959,12 @@ describe('minnow-tooltip', () => {
       const loaded = new Promise((resolve) => link.addEventListener('load', resolve));
       document.head.append(link);
       await loaded;
+      // Transitions would make color reads depend on timing; the reduced-motion tests check
+      // the real token values through prefers-reduced-motion.
+      const still = document.createElement('style');
+      still.textContent =
+        ':root { --minnow-motion-duration-short: 0s; --minnow-motion-duration-medium: 0s; }';
+      document.head.append(still);
     });
 
     afterEach(async () => {
@@ -1017,11 +1023,11 @@ describe('minnow-tooltip', () => {
         cs.paddingLeft,
         cs.maxWidth,
       ]).to.deep.equal([
-        'rgb(247, 247, 248)',
-        'rgb(27, 27, 31)',
+        'rgb(18, 18, 18)',
+        'rgb(255, 255, 255)',
         '1px',
         'solid',
-        'rgb(107, 107, 117)',
+        'rgb(18, 18, 18)',
         '4px',
         '4px',
         '8px',

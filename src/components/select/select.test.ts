@@ -1314,6 +1314,12 @@ describe('minnow-select', () => {
       const loaded = new Promise((resolve) => link.addEventListener('load', resolve));
       document.head.append(link);
       await loaded;
+      // Transitions would make color reads depend on timing; the reduced-motion tests check
+      // the real token values through prefers-reduced-motion.
+      const still = document.createElement('style');
+      still.textContent =
+        ':root { --minnow-motion-duration-short: 0s; --minnow-motion-duration-medium: 0s; }';
+      document.head.append(still);
     });
 
     afterEach(async () => {
@@ -1380,22 +1386,25 @@ describe('minnow-select', () => {
         l.maxHeight,
       ]).to.deep.equal([
         'rgb(255, 255, 255)',
-        'rgb(27, 27, 31)',
-        'rgb(36, 83, 214)', // open: the hover / open border color
+        'rgb(18, 18, 18)',
+        'rgb(18, 18, 18)', // open: the hover / open border color
         '1px',
-        '4px',
+        '6px',
         '8px',
         '12px',
-        'rgb(247, 247, 248)',
+        'rgb(255, 255, 255)',
         '4px',
         'min(320px, 100%)',
       ]);
       await expect(l.boxShadow).to.not.equal('none');
       const active = getComputedStyle(part(el, 'option-active'));
       await expect([active.backgroundColor, active.color]).to.deep.equal([
-        'rgb(36, 83, 214)',
-        'rgb(255, 255, 255)',
+        'rgb(235, 235, 235)',
+        'rgb(18, 18, 18)',
       ]);
+      // The indicator bar: a shape at inline-start, so the active option is not color alone.
+      const bar = getComputedStyle(part(el, 'option-active'), '::before');
+      await expect([bar.width, bar.backgroundColor]).to.deep.equal(['3px', 'rgb(18, 18, 18)']);
     });
 
     it('component tokens override the defaults', async () => {
@@ -1493,7 +1502,7 @@ describe('minnow-select', () => {
       await expect([focusOf(el), t.outlineStyle, t.outlineColor, t.outlineWidth]).to.deep.equal([
         'trigger',
         'solid',
-        'rgb(36, 83, 214)',
+        'rgb(18, 18, 18)',
         '2px',
       ]);
       input.remove();
@@ -1510,10 +1519,10 @@ describe('minnow-select', () => {
         t.borderTopColor,
         styleOf(el, 'label').color,
       ]).to.deep.equal([
-        'rgb(247, 247, 248)',
-        'rgb(107, 107, 117)',
-        'rgb(107, 107, 117)',
-        'rgb(107, 107, 117)',
+        'rgb(246, 246, 246)',
+        'rgb(111, 111, 111)',
+        'rgb(111, 111, 111)',
+        'rgb(111, 111, 111)',
       ]);
     });
 
@@ -1590,5 +1599,39 @@ describe('minnow-select', () => {
         ...expected,
       ]);
     });
+  });
+});
+
+/**
+ * Runs `check` in the first animation frame after the caller inserted an element, which is
+ * before the first paint: slot content read from `slotchange` must be right by then (the
+ * slotchange audit, 2026-11-29; the dialog base's same-task bug).
+ */
+function beforeFirstPaint<T>(check: () => T): Promise<T> {
+  return new Promise((resolve) => requestAnimationFrame(() => resolve(check())));
+}
+
+describe('minnow-select inserted and painted (slotchange audit)', () => {
+  it('shows its label and value in the first paint', async () => {
+    const wrapper = await fixture<HTMLDivElement>(html`<div></div>`);
+    wrapper.innerHTML =
+      '<minnow-select><span slot="label">Fruit</span><minnow-option>Apple</minnow-option><minnow-option>Pear</minnow-option></minnow-select>';
+    const el = wrapper.querySelector('minnow-select')!;
+    const state = await beforeFirstPaint(() => {
+      const label = el.shadowRoot!.querySelector<HTMLElement>('[part="label"]')!;
+      const value = el.shadowRoot!.querySelector('[part="value"]')!.textContent.trim();
+      return `${String(label.hidden)},${el.value},${value}`;
+    });
+    await expect(state).to.equal('false,Apple,Apple');
+  });
+});
+
+describe('minnow-select read right after insertion (slotchange audit)', () => {
+  it('has its value and selected index synchronously after the markup is inserted', async () => {
+    const wrapper = await fixture<HTMLDivElement>(html`<div></div>`);
+    wrapper.innerHTML =
+      '<minnow-select><minnow-option>Apple</minnow-option><minnow-option selected>Pear</minnow-option></minnow-select>';
+    const el = wrapper.querySelector('minnow-select')!;
+    await expect(el.value).to.equal('Pear');
   });
 });

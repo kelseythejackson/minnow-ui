@@ -32,48 +32,10 @@ Both are two-state controls; choose by what the user is doing.
   several items from a list, or agrees to something. "I accept the terms", "Lettuce, Tomato".
   It can also show a mixed state for a partly selected group; a switch cannot.
 
-### Plain HTML setup (no bundler)
+### Plain HTML setup
 
-Every example on this page runs in plain HTML. To try one:
-
-1. In the repository, run `npm install` and `npm run build`.
-2. Save the page below as `switch-example.html` in the repository root.
-3. Paste an example where the comment says, run `python3 -m http.server 8000` from the
-   repository root, and open `http://localhost:8000/switch-example.html`.
-
-```html
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <title>minnow-switch example</title>
-    <link rel="stylesheet" href="/src/tokens/tokens.css" />
-    <script type="importmap">
-      {
-        "imports": {
-          "lit": "/node_modules/lit/index.js",
-          "lit/": "/node_modules/lit/",
-          "lit-html": "/node_modules/lit-html/lit-html.js",
-          "lit-html/": "/node_modules/lit-html/",
-          "lit-element/": "/node_modules/lit-element/",
-          "@lit/reactive-element": "/node_modules/@lit/reactive-element/reactive-element.js",
-          "@lit/reactive-element/": "/node_modules/@lit/reactive-element/"
-        }
-      }
-    </script>
-    <script type="module" src="/dist/index.js"></script>
-  </head>
-  <body>
-    <main>
-      <h1>minnow-switch example</h1>
-      <!-- Paste an example here. -->
-    </main>
-  </body>
-</html>
-```
-
-The page loads `tokens.css`. Without it the switch still works, but has no default colors or
-sizes, because component tokens fall back to the semantic tokens defined there.
+Every example on this page runs in plain HTML. Set up a test page once, as described in
+[Get started](/get-started/#use-in-plain-html), then paste an example into it.
 
 ## Examples
 
@@ -356,6 +318,7 @@ reach listeners while the switch is disabled.
   uses the button text color (highlight colors when on), and disabled switches use `GrayText`.
   The thumb's position still shows the state.
 - **Target size:** the clickable area (track plus label) is at least 24×24 CSS px.
+- **Reduced motion:** the thumb jumps to the other end instead of sliding.
 
 ## Form notes and known limits
 

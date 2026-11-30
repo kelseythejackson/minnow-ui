@@ -361,19 +361,20 @@ later as a part), custom positioning callbacks.
 
 | Component token                    | Semantic fallback                                               | Used for                        |
 | ---------------------------------- | --------------------------------------------------------------- | ------------------------------- |
-| `--minnow-tooltip-bg`              | `--minnow-color-surface-raised`                                 | Background                      |
-| `--minnow-tooltip-fg`              | `--minnow-color-text`                                           | Text                            |
+| `--minnow-tooltip-bg`              | `--minnow-color-surface-inverse`                                | Background                      |
+| `--minnow-tooltip-fg`              | `--minnow-color-text-inverse`                                   | Text                            |
 | `--minnow-tooltip-border-width`    | `--minnow-border-width`                                         | Border                          |
-| `--minnow-tooltip-border-color`    | `--minnow-color-border`                                         | Border (3:1 against the page)   |
-| `--minnow-tooltip-radius`          | `--minnow-radius-md`                                            | Corners                         |
+| `--minnow-tooltip-border-color`    | `--minnow-color-surface-inverse`                                | Border (3:1 against the page)   |
+| `--minnow-tooltip-radius`          | `--minnow-radius-box`                                           | Corners                         |
 | `--minnow-tooltip-padding-block`   | `--minnow-space-1`                                              | Block padding                   |
 | `--minnow-tooltip-padding-inline`  | `--minnow-space-2`                                              | Inline padding                  |
 | `--minnow-tooltip-offset`          | `--minnow-space-1`                                              | Gap between trigger and tooltip |
 | `--minnow-tooltip-max-inline-size` | `--minnow-popup-max-inline-size` (**new semantic, decision H**) | Line length before wrapping     |
 | `--minnow-tooltip-shadow`          | `--minnow-shadow-raised` (**approved in select.spec.md J**)     | Elevation                       |
 
-Contrast with the current placeholder tokens: text on surface-raised 16.04:1; border on surface
-5.27:1 (`tokens.css` header). Forced colors: `Canvas` background, `CanvasText` text and border,
+Contrast with the Ink tokens: text-inverse on surface-inverse 18.73:1 (light) and 17.33:1
+(dark); the border, in the inverse surface color, 18.73:1 against the light page (`tokens.css`
+header). The colors are inverted so the tooltip reads as a separate layer. Forced colors: `Canvas` background, `CanvasText` text and border,
 no shadow. RTL: logical placement and padding. Reduced motion: no animation in this version; any
 fade added later is removed under `prefers-reduced-motion: reduce`.
 

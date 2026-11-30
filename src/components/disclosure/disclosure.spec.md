@@ -262,6 +262,26 @@ breaking change:
 | Panel `region` labelled by the header                                         | Optional in the APG. A `region` role on the shadow content container with `aria-labelledby` to the button, both in one tree; added by Accordion if needed                                      | No                                  |
 | Header that cannot collapse its open panel (`aria-disabled`, still focusable) | A package-internal hook on Disclosure, not a public `disabled` (decision K)                                                                                                                    | No                                  |
 
+## Accordion additions (2026-11-29, accordion.spec.md)
+
+Built as decision J planned, all additive:
+
+- **`headingLevel`** (`heading-level`, 1–6, unset by default): wraps the button in a native
+  `<hN part="heading">`. A native heading measured the same as `role="heading"` in Chromium, so
+  CLAUDE.md 3.2 picks the native tag. An invalid level renders no heading.
+- **`region`** (reflects): while open, the content container is a native `<section>` named by
+  `aria-labelledby="button"`, a region landmark. Closed, it stays an unnamed `div`, because
+  Chromium exposes a named `hidden="until-found"` container as an empty region. The button now
+  has `id="button"`.
+- **The `heading` part** and the **`--minnow-disclosure-button-inline-size`** token (default
+  `auto`; an accordion sets `100%`).
+- **`dispatchOpenEvent`** in `src/internal/open-contract.ts` is now exported, package-internal,
+  for Accordion's exclusive close.
+- Decision K's `aria-disabled` hook is not built: Accordion has no "always one open" mode yet
+  (accordion.spec.md decision E).
+- Tests are in `accordion.test.ts`: headings, levels, regions, and a standalone disclosure.
+  Disclosure's own 50 tests pass unchanged.
+
 ## API
 
 ### Properties and attributes
@@ -306,28 +326,30 @@ No events for `open` set in code or for the methods (rule 3).
 
 ### Tokens
 
-| Component token                         | Semantic fallback               | Used for                                               |
-| --------------------------------------- | ------------------------------- | ------------------------------------------------------ |
-| `--minnow-disclosure-fg`                | `--minnow-color-text`           | Button text and icon                                   |
-| `--minnow-disclosure-bg`                | none (`transparent`)            | Button background                                      |
-| `--minnow-disclosure-bg-hover`          | `--minnow-color-surface-raised` | Button background on hover                             |
-| `--minnow-disclosure-radius`            | `--minnow-radius-md`            | Button corners                                         |
-| `--minnow-disclosure-padding-block`     | `--minnow-space-2`              | Button block padding                                   |
-| `--minnow-disclosure-padding-inline`    | `--minnow-space-2`              | Button inline padding                                  |
-| `--minnow-disclosure-gap`               | `--minnow-space-2`              | Space between icon and summary                         |
-| `--minnow-disclosure-icon-size`         | `--minnow-control-size`         | Icon size                                              |
-| `--minnow-disclosure-content-padding`   | `--minnow-space-2`              | Content padding (block and inline)                     |
-| `--minnow-disclosure-min-size`          | `--minnow-target-size-min`      | Minimum block size of the button (24×24 CSS px target) |
-| `--minnow-disclosure-focus-ring-color`  | `--minnow-focus-ring-color`     | Focus outline colour                                   |
-| `--minnow-disclosure-focus-ring-width`  | `--minnow-focus-ring-width`     | Focus outline width                                    |
-| `--minnow-disclosure-focus-ring-offset` | `--minnow-focus-ring-offset`    | Focus outline offset                                   |
+| Component token                         | Semantic fallback              | Used for                                               |
+| --------------------------------------- | ------------------------------ | ------------------------------------------------------ |
+| `--minnow-disclosure-fg`                | `--minnow-color-text`          | Button text and icon                                   |
+| `--minnow-disclosure-bg`                | none (`transparent`)           | Button background                                      |
+| `--minnow-disclosure-bg-hover`          | `--minnow-color-surface-hover` | Button background on hover                             |
+| `--minnow-disclosure-radius`            | `--minnow-radius-control`      | Button corners                                         |
+| `--minnow-disclosure-font-weight`       | `--minnow-font-weight-strong`  | Summary weight                                         |
+| `--minnow-disclosure-padding-block`     | `--minnow-space-2`             | Button block padding                                   |
+| `--minnow-disclosure-padding-inline`    | `--minnow-space-2`             | Button inline padding                                  |
+| `--minnow-disclosure-gap`               | `--minnow-space-2`             | Space between icon and summary                         |
+| `--minnow-disclosure-icon-size`         | `--minnow-control-size`        | Icon size                                              |
+| `--minnow-disclosure-content-padding`   | `--minnow-space-2`             | Content padding (block and inline)                     |
+| `--minnow-disclosure-min-size`          | `--minnow-target-size-min`     | Minimum block size of the button (24×24 CSS px target) |
+| `--minnow-disclosure-focus-ring-color`  | `--minnow-focus-ring-color`    | Focus outline colour                                   |
+| `--minnow-disclosure-focus-ring-width`  | `--minnow-focus-ring-width`    | Focus outline width                                    |
+| `--minnow-disclosure-focus-ring-offset` | `--minnow-focus-ring-offset`   | Focus outline offset                                   |
 
 No new semantic tokens. State styling: `:host([open])`. Forced colors: the native button
 gets `ButtonText` / `ButtonFace`; the icon uses `currentColor` with `forced-color-adjust: auto`
 (APG example note). The open state is shown by the icon's direction, not by colour. RTL: logical
-properties; the closed icon points to inline-end (left in RTL). Reduced motion: no transitions
-in this version; any added later are removed under `prefers-reduced-motion: reduce` and forced
-colors (card example).
+properties; the closed icon points to inline-end (left in RTL). Motion: only the button's hover
+background eases (0s under `prefers-reduced-motion: reduce`); opening and closing are not
+animated, and any animation added later is removed under reduced motion and forced colors (card
+example).
 
 ### Form behavior
 

@@ -19,9 +19,11 @@ function dropInternalModules() {
     name: 'minnow-drop-internal-modules',
     packageLinkPhase({ customElementsManifest }) {
       const isInternal = (ref) => (ref?.module ?? '').replace(/^\//, '').startsWith(INTERNAL);
-      customElementsManifest.modules = customElementsManifest.modules.filter(
-        (mod) => !mod.path.startsWith(INTERNAL),
-      );
+      customElementsManifest.modules = customElementsManifest.modules
+        .filter((mod) => !mod.path.startsWith(INTERNAL))
+        // The analyzer's module order varies between runs; sort by path so the same sources
+        // always give the same file, and a changed file means changed API (2026-11-29).
+        .sort((a, b) => a.path.localeCompare(b.path));
       for (const mod of customElementsManifest.modules) {
         for (const decl of mod.declarations ?? []) {
           if (decl.mixins) {

@@ -52,49 +52,10 @@ Use `<minnow-select>` when you want:
 - `minnow-open` / `minnow-close` events and cancelable `minnow-before-open` /
   `minnow-before-close`.
 
-### Plain HTML setup (no bundler)
+### Plain HTML setup
 
-Every example on this page runs in plain HTML. To try one:
-
-1. In the repository, run `npm install` and `npm run build`.
-2. Save the page below as `select-example.html` in the repository root.
-3. Paste an example where the comment says, run `python3 -m http.server 8000` from the
-   repository root, and open `http://localhost:8000/select-example.html`.
-
-```html
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <title>minnow-select example</title>
-    <link rel="stylesheet" href="/src/tokens/tokens.css" />
-    <script type="importmap">
-      {
-        "imports": {
-          "lit": "/node_modules/lit/index.js",
-          "lit/": "/node_modules/lit/",
-          "lit-html": "/node_modules/lit-html/lit-html.js",
-          "lit-html/": "/node_modules/lit-html/",
-          "lit-element/": "/node_modules/lit-element/",
-          "@lit/reactive-element": "/node_modules/@lit/reactive-element/reactive-element.js",
-          "@lit/reactive-element/": "/node_modules/@lit/reactive-element/"
-        }
-      }
-    </script>
-    <script type="module" src="/dist/index.js"></script>
-  </head>
-  <body>
-    <main>
-      <h1>minnow-select example</h1>
-      <!-- Paste an example here. -->
-    </main>
-  </body>
-</html>
-```
-
-The page loads `tokens.css`. Without it the select still works, but has no colors, border,
-spacing, or list height, because component tokens fall back to the semantic tokens defined
-there.
+Every example on this page runs in plain HTML. Set up a test page once, as described in
+[Get started](/get-started/#use-in-plain-html), then paste an example into it.
 
 ## Examples
 
@@ -387,7 +348,7 @@ selected. Native `click`, `focus`, `blur`, and `keydown` pass through from the c
 | `--minnow-select-border-color`           | `--minnow-color-border`         |
 | `--minnow-select-border-color-hover`     | `--minnow-color-action-bg`      |
 | `--minnow-select-border-width`           | `--minnow-border-width`         |
-| `--minnow-select-radius`                 | `--minnow-radius-md`            |
+| `--minnow-select-radius`                 | `--minnow-radius-control`       |
 | `--minnow-select-padding-inline`         | `--minnow-space-3`              |
 | `--minnow-select-padding-block`          | `--minnow-space-2`              |
 | `--minnow-select-gap`                    | `--minnow-space-2`              |
@@ -395,12 +356,18 @@ selected. Native `click`, `focus`, `blur`, and `keydown` pass through from the c
 | `--minnow-select-icon-size`              | `--minnow-control-size`         |
 | `--minnow-select-bg-disabled`            | `--minnow-color-disabled-bg`    |
 | `--minnow-select-fg-disabled`            | `--minnow-color-disabled-fg`    |
-| `--minnow-select-listbox-bg`             | `--minnow-color-surface-raised` |
+| `--minnow-select-listbox-bg`             | `--minnow-color-surface`        |
+| `--minnow-select-listbox-border-color`   | `--minnow-color-border-subtle`  |
+| `--minnow-select-listbox-radius`         | `--minnow-radius-popup`         |
+| `--minnow-select-listbox-padding`        | `--minnow-space-1`              |
 | `--minnow-select-listbox-shadow`         | `--minnow-shadow-raised`        |
 | `--minnow-select-listbox-max-block-size` | `--minnow-popup-max-block-size` |
 | `--minnow-select-listbox-offset`         | `--minnow-space-1`              |
-| `--minnow-select-option-bg-active`       | `--minnow-color-action-bg`      |
-| `--minnow-select-option-fg-active`       | `--minnow-color-action-fg`      |
+| `--minnow-select-option-bg-active`       | `--minnow-color-selected-bg`    |
+| `--minnow-select-option-fg-active`       | `--minnow-color-selected-fg`    |
+| `--minnow-select-option-indicator-color` | `--minnow-color-action-bg`      |
+| `--minnow-select-option-indicator-width` | `--minnow-indicator-width`      |
+| `--minnow-select-option-radius`          | `--minnow-radius-control`       |
 | `--minnow-select-focus-ring-color`       | `--minnow-focus-ring-color`     |
 | `--minnow-select-focus-ring-width`       | `--minnow-focus-ring-width`     |
 | `--minnow-select-focus-ring-offset`      | `--minnow-focus-ring-offset`    |
@@ -458,7 +425,10 @@ The generated API above covers `<minnow-select>`. Its methods and the `<minnow-o
   are at least 24×24 CSS px.
 - **Forced colors** (e.g. Windows Contrast themes): the active option uses the system highlight
   colors; the current value has a check mark in the text color; the list has a solid border.
-- **Reduced motion:** the select doesn't animate.
+- **Active option:** a tinted background and a bar at its inline-start edge (the right edge in
+  RTL), so it is not shown by color alone.
+- **Reduced motion:** the trigger's border color changes instantly instead of easing. Moving
+  through options is never animated.
 
 ## Known limits
 

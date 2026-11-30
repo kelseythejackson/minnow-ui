@@ -47,8 +47,10 @@ export declare class OpenContractInterface {
 /**
  * Dispatches an open-contract event. A module function, not a class method, so the manifest
  * analyzer does not record an unnamed event; each component documents its events with `@fires`.
+ * Exported for Accordion, whose items fire `minnow-close` when a sibling's open closes them
+ * (accordion.spec.md decision C).
  */
-function dispatchOpenEvent(
+export function dispatchOpenEvent(
   host: HTMLElement,
   type: 'minnow-before-open' | 'minnow-before-close' | 'minnow-open' | 'minnow-close',
   open: boolean,

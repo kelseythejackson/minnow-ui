@@ -1,0 +1,38 @@
+---
+/**
+ * Starlight Hero override, used only by the home page (the only page with `hero` front matter).
+ * A dot texture that clears around the middle, the page's h1 and tagline, a large button that
+ * opens Starlight's search dialog, and task links from the hero's `actions`.
+ *
+ * The search trigger is a button, not a text field: it opens the same search dialog as the
+ * header (and ⌘K / Ctrl+K), so there is one search, with one set of keyboard behavior.
+ */
+const { title, tagline, actions = [] } = Astro.locals.starlightRoute.entry.data.hero ?? {};
+---
+
+<section class="docs-hero not-content" aria-labelledby="_top">
+  <div class="docs-hero__dots" aria-hidden="true"></div>
+  <div class="docs-hero__content">
+    <h1 id="_top" set:html={title} />
+    {tagline && <p class="docs-hero__tagline" set:html={tagline} />}
+    <button type="button" class="docs-search-trigger" data-open-search>
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"></path>
+        <path d="M20 20l-4-4"></path>
+      </svg>
+      <span class="docs-search-trigger__label">Search components, tokens, and keys</span>
+      <kbd class="docs-search-trigger__keys" aria-hidden="true">⌘K</kbd>
+    </button>
+    {
+      actions.length > 0 && (
+        <ul class="docs-hero__tasks" aria-label="Common tasks">
+          {actions.map((a) => (
+            <li>
+              <a href={a.link}>{a.text}</a>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+  </div>
+</section>

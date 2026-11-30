@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Alert Dialog test page</title>
+    <link rel="stylesheet" href="/src/tokens/tokens.css" />
+    <style>
+      body {
+        font-family: system-ui, sans-serif;
+        line-height: 1.5;
+        margin: 0;
+        padding: 1rem;
+        color: var(--minnow-color-text);
+        background: var(--minnow-color-surface);
+      }
+      main {
+        max-inline-size: 48rem;
+        margin-inline: auto;
+      }
+      .stage9-example {
+        margin-block: 2rem;
+        padding-block-start: 1rem;
+        border-block-start: 1px solid var(--minnow-color-border-subtle);
+      }
+      .stage9-label {
+        font-size: 1rem;
+        margin: 0 0 0.75rem;
+      }
+    </style>
+    <script type="importmap">
+      {
+        "imports": {
+          "lit": "/node_modules/lit/index.js",
+          "lit/": "/node_modules/lit/",
+          "lit-html": "/node_modules/lit-html/lit-html.js",
+          "lit-html/": "/node_modules/lit-html/",
+          "lit-element/": "/node_modules/lit-element/",
+          "@lit/reactive-element": "/node_modules/@lit/reactive-element/reactive-element.js",
+          "@lit/reactive-element/": "/node_modules/@lit/reactive-element/"
+        }
+      }
+    </script>
+    <script type="module" src="/dist/index.js"></script>
+  </head>
+  <body>
+    <main>
+      <h1>Alert Dialog test page</h1>
+      <p>
+        Stage 9 test page, generated from
+        <code>src/components/alert-dialog/alert-dialog.docs.md</code>. Scenarios and steps:
+        <code>src/components/alert-dialog/alert-dialog.spec.md</code>, "Screen reader results".
+      </p>
+      <p><input aria-label="Start here" /></p>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: confirm</h2>
+        <minnow-button id="discard-open">Discard notes</minnow-button>
+        <p id="discard-result" role="status"></p>
+
+        <minnow-alert-dialog id="discard-dialog" no-close-button>
+          <h2 slot="heading">Discard notes?</h2>
+          <p>Your notes will be deleted. You can't undo this.</p>
+          <minnow-button slot="footer" data-value="cancel">Cancel</minnow-button>
+          <minnow-button slot="footer" data-value="discard">Discard</minnow-button>
+        </minnow-alert-dialog>
+
+        <script>
+          const discardDialog = document.querySelector('#discard-dialog');
+          document
+            .querySelector('#discard-open')
+            .addEventListener('click', () => discardDialog.show());
+          for (const button of discardDialog.querySelectorAll('[data-value]')) {
+            button.addEventListener('click', () =>
+              discardDialog.requestClose(button.dataset.value),
+            );
+          }
+          discardDialog.addEventListener('minnow-close', (event) => {
+            const value = event.detail.returnValue || 'cancel';
+            document.querySelector('#discard-result').textContent = `You chose: ${value}`;
+          });
+        </script>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: error</h2>
+        <minnow-button id="upload-open">Upload report</minnow-button>
+
+        <minnow-alert-dialog id="upload-dialog" no-close-button>
+          <h2 slot="heading">Couldn't upload</h2>
+          <p>“Report.pdf” is larger than 20 MB. Choose a smaller file and try again.</p>
+          <minnow-button slot="footer" id="upload-ok">OK</minnow-button>
+        </minnow-alert-dialog>
+
+        <script>
+          const uploadDialog = document.querySelector('#upload-dialog');
+          document
+            .querySelector('#upload-open')
+            .addEventListener('click', () => uploadDialog.show());
+          document
+            .querySelector('#upload-ok')
+            .addEventListener('click', () => uploadDialog.requestClose());
+        </script>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: form</h2>
+        <minnow-button id="project-open">Delete project</minnow-button>
+        <p id="project-result" role="status"></p>
+
+        <minnow-alert-dialog id="project-dialog" no-close-button>
+          <h2 slot="heading">Delete “Atlas”?</h2>
+          <form method="dialog" id="project-form">
+            <p>
+              This deletes the project and its 128 files. Type <strong>Atlas</strong> to confirm.
+            </p>
+            <label
+              >Project name <input name="name" required pattern="Atlas" autocomplete="off"
+            /></label>
+          </form>
+          <button slot="footer" form="project-form" value="cancel" formnovalidate>Cancel</button>
+          <button slot="footer" form="project-form" value="delete">Delete project</button>
+        </minnow-alert-dialog>
+
+        <script>
+          const projectDialog = document.querySelector('#project-dialog');
+          document.querySelector('#project-open').addEventListener('click', () => {
+            document.querySelector('#project-form').reset();
+            projectDialog.show();
+          });
+          projectDialog.addEventListener('minnow-close', (event) => {
+            document.querySelector('#project-result').textContent =
+              event.detail.returnValue === 'delete' ? 'Project deleted.' : 'Kept the project.';
+          });
+        </script>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: menu</h2>
+        <minnow-menu-button>
+          <span slot="button">File</span>
+          <minnow-menu-item>Rename…</minnow-menu-item>
+          <minnow-menu-item id="menu-delete">Delete…</minnow-menu-item>
+        </minnow-menu-button>
+
+        <minnow-alert-dialog id="menu-dialog" no-close-button>
+          <h2 slot="heading">Delete “Report.pdf”?</h2>
+          <p>It will be moved to the trash.</p>
+          <minnow-button slot="footer" id="menu-cancel">Cancel</minnow-button>
+          <minnow-button slot="footer" id="menu-confirm">Delete</minnow-button>
+        </minnow-alert-dialog>
+
+        <script>
+          const menuDialog = document.querySelector('#menu-dialog');
+          document.querySelector('#menu-delete').addEventListener('click', () => menuDialog.show());
+          document
+            .querySelector('#menu-cancel')
+            .addEventListener('click', () => menuDialog.requestClose('cancel'));
+          document
+            .querySelector('#menu-confirm')
+            .addEventListener('click', () => menuDialog.requestClose('delete'));
+        </script>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: label</h2>
+        <minnow-button id="leave-open">Leave page</minnow-button>
+
+        <minnow-alert-dialog id="leave-dialog" label="Leave page?" no-close-button>
+          <p>You have unsaved changes. Leave anyway?</p>
+          <minnow-button slot="footer" id="leave-stay">Stay</minnow-button>
+          <minnow-button slot="footer" id="leave-go">Leave</minnow-button>
+        </minnow-alert-dialog>
+
+        <script>
+          const leaveDialog = document.querySelector('#leave-dialog');
+          document.querySelector('#leave-open').addEventListener('click', () => leaveDialog.show());
+          document
+            .querySelector('#leave-stay')
+            .addEventListener('click', () => leaveDialog.requestClose('stay'));
+          document
+            .querySelector('#leave-go')
+            .addEventListener('click', () => leaveDialog.requestClose('leave'));
+        </script>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: rtl</h2>
+        <div dir="rtl" lang="ar">
+          <minnow-button id="rtl-open">حذف</minnow-button>
+          <minnow-alert-dialog id="rtl-dialog" close-label="إغلاق">
+            <h2 slot="heading">حذف الملف؟</h2>
+            <p>لا يمكن التراجع عن هذا الإجراء.</p>
+            <minnow-button slot="footer" id="rtl-cancel">إلغاء</minnow-button>
+          </minnow-alert-dialog>
+        </div>
+
+        <script>
+          const rtlDialog = document.querySelector('#rtl-dialog');
+          document.querySelector('#rtl-open').addEventListener('click', () => rtlDialog.show());
+          document
+            .querySelector('#rtl-cancel')
+            .addEventListener('click', () => rtlDialog.requestClose());
+        </script>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: theming</h2>
+        <style>
+          .narrow-alert {
+            --minnow-dialog-inline-size: 22rem;
+            --minnow-dialog-radius: 4px;
+          }
+        </style>
+        <minnow-button id="narrow-open">Sign out</minnow-button>
+        <minnow-alert-dialog id="narrow-dialog" class="narrow-alert" no-close-button>
+          <h2 slot="heading">Sign out?</h2>
+          <p>You'll need your password to sign in again.</p>
+          <minnow-button slot="footer" id="narrow-cancel">Cancel</minnow-button>
+          <minnow-button slot="footer" id="narrow-ok">Sign out</minnow-button>
+        </minnow-alert-dialog>
+        <script>
+          const narrowDialog = document.querySelector('#narrow-dialog');
+          document
+            .querySelector('#narrow-open')
+            .addEventListener('click', () => narrowDialog.show());
+          document
+            .querySelector('#narrow-cancel')
+            .addEventListener('click', () => narrowDialog.requestClose());
+          document
+            .querySelector('#narrow-ok')
+            .addEventListener('click', () => narrowDialog.requestClose('sign-out'));
+        </script>
+      </div>
+      <p><a href="#page-end" id="page-end">Page link after the examples</a></p>
+    </main>
+  </body>
+</html>

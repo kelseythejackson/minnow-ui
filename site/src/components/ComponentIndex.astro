@@ -1,0 +1,40 @@
+---
+/**
+ * The component index on the home page: every built component as an illustrated <minnow-card>,
+ * in sidebar order (grouped by job), then one card for the planned components. Cards are
+ * whole-card clickable with the Card docs' stretched-link recipe.
+ */
+import { components, groups, planned } from '../data/components.mjs';
+import Illustration from './Illustration.astro';
+
+const ordered = groups.flatMap((g) => components.filter((c) => c.group === g));
+---
+
+<ul class="docs-index not-content" role="list">
+  {
+    ordered.map((c) => (
+      <li>
+        <minnow-card class="docs-linked-card">
+          <h3 slot="heading">
+            <a href={`/components/${c.name}/`}>{c.title}</a>
+          </h3>
+          <div slot="media" class="docs-card-art">
+            <Illustration name={c.name} />
+          </div>
+          <p>{c.summary}</p>
+        </minnow-card>
+      </li>
+    ))
+  }
+  <li>
+    <minnow-card class="docs-linked-card docs-planned-card">
+      <h3 slot="heading">
+        <a href="/components/planned/">{planned.length} more planned</a>
+      </h3>
+      <div slot="media" class="docs-card-art">
+        <Illustration name="planned" />
+      </div>
+      <p>{planned.map((p) => p.title).join(', ')}.</p>
+    </minnow-card>
+  </li>
+</ul>

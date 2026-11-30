@@ -1,0 +1,41 @@
+---
+/**
+ * Screen reader status for every component and pairing, read from each spec's "Screen reader
+ * results" tables by site/scripts/sync-content.mjs.
+ */
+import { components, groups } from '../data/components.mjs';
+import results from '../data/generated/screen-readers.json';
+
+const ordered = groups.flatMap((g) => components.filter((c) => c.group === g));
+const pairings = [
+  ['nvda', 'NVDA + Firefox'],
+  ['voMac', 'VoiceOver + Safari (macOS)'],
+  ['voIos', 'VoiceOver + Safari (iOS)'],
+] as const;
+---
+
+<div class="minnow-table-scroll">
+  <table class="minnow-matrix">
+    <thead>
+      <tr>
+        <th scope="col">Component</th>
+        {pairings.map(([, label]) => <th scope="col">{label}</th>)}
+      </tr>
+    </thead>
+    <tbody>
+      {
+        ordered.map((c) => (
+          <tr>
+            <th scope="row">
+              <a href={`/components/${c.name}/#screen-readers`}>{c.title}</a>
+            </th>
+            {pairings.map(([key]) => {
+              const r = (results as Record<string, Record<string, { status: string; recorded?: number }>>)[c.name]?.[key];
+              return <td data-recorded={r?.recorded ? 'true' : 'false'}>{r?.status ?? 'No test plan yet'}</td>;
+            })}
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</div>

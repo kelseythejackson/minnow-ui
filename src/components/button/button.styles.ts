@@ -5,8 +5,8 @@ import { css } from 'lit';
  * src/tokens/tokens.css (CLAUDE.md section 4); system colors appear only as token values
  * inside the forced-colors block. Logical properties only.
  *
- * Reduced motion: the button has no transitions or animations, so there is nothing to reduce.
- * Any motion added later must use motion tokens and honor prefers-reduced-motion.
+ * Motion: background, border, and text colors ease over `--minnow-motion-duration-short`.
+ * The motion tokens are 0s under prefers-reduced-motion (src/tokens/tokens.css).
  */
 export const styles = css`
   :host {
@@ -31,13 +31,17 @@ export const styles = css`
     border-width: var(--minnow-button-border-width, var(--minnow-border-width));
     border-style: solid;
     border-color: var(--minnow-button-border-color, transparent);
-    border-radius: var(--minnow-button-radius, var(--minnow-radius-md));
+    border-radius: var(--minnow-button-radius, var(--minnow-radius-control));
     background-color: var(--minnow-button-bg, var(--minnow-color-action-bg));
     color: var(--minnow-button-fg, var(--minnow-color-action-fg));
     font: inherit;
+    font-weight: var(--minnow-button-font-weight, var(--minnow-font-weight-strong));
     letter-spacing: inherit;
     text-align: center;
     cursor: pointer;
+    transition-property: background-color, border-color, color, box-shadow;
+    transition-duration: var(--minnow-motion-duration-short);
+    transition-timing-function: var(--minnow-motion-easing);
   }
 
   [part='start'],
@@ -63,7 +67,7 @@ export const styles = css`
     background-color: var(--minnow-button-bg-active, var(--minnow-color-action-bg-pressed));
   }
 
-  /* Pressed toggle: darker background plus an inner ring, so state is not color alone. */
+  /* Pressed toggle: the pressed background plus an inner ring, so state is not color alone. */
   :host([toggle][pressed]) [part='base'] {
     background-color: var(--minnow-button-bg-pressed, var(--minnow-color-action-bg-pressed));
     box-shadow: inset 0 0 0 var(--minnow-button-border-width, var(--minnow-border-width))

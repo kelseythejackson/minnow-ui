@@ -33,7 +33,7 @@ import { styles } from './checkbox.styles.js';
  * @csspart label - Container for the default slot.
  *
  * @cssprop --minnow-checkbox-size - Box inline and block size. Falls back to `--minnow-control-size`.
- * @cssprop --minnow-checkbox-radius - Box corner radius. Falls back to `--minnow-radius-sm`.
+ * @cssprop --minnow-checkbox-radius - Box corner radius. Falls back to `--minnow-radius-box`.
  * @cssprop --minnow-checkbox-border-width - Box border width. Falls back to `--minnow-border-width`.
  * @cssprop --minnow-checkbox-border-color - Box border when unchecked. Falls back to `--minnow-color-border`.
  * @cssprop --minnow-checkbox-border-color-hover - Box border when unchecked, on hover. Falls back to `--minnow-color-action-bg`.

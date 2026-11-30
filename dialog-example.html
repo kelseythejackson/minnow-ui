@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Dialog test page</title>
+    <link rel="stylesheet" href="/src/tokens/tokens.css" />
+    <style>
+      body {
+        font-family: system-ui, sans-serif;
+        line-height: 1.5;
+        margin: 0;
+        padding: 1rem;
+        color: var(--minnow-color-text);
+        background: var(--minnow-color-surface);
+      }
+      main {
+        max-inline-size: 48rem;
+        margin-inline: auto;
+      }
+      .stage9-example {
+        margin-block: 2rem;
+        padding-block-start: 1rem;
+        border-block-start: 1px solid var(--minnow-color-border-subtle);
+      }
+      .stage9-label {
+        font-size: 1rem;
+        margin: 0 0 0.75rem;
+      }
+    </style>
+    <script type="importmap">
+      {
+        "imports": {
+          "lit": "/node_modules/lit/index.js",
+          "lit/": "/node_modules/lit/",
+          "lit-html": "/node_modules/lit-html/lit-html.js",
+          "lit-html/": "/node_modules/lit-html/",
+          "lit-element/": "/node_modules/lit-element/",
+          "@lit/reactive-element": "/node_modules/@lit/reactive-element/reactive-element.js",
+          "@lit/reactive-element/": "/node_modules/@lit/reactive-element/"
+        }
+      }
+    </script>
+    <script type="module" src="/dist/index.js"></script>
+  </head>
+  <body>
+    <main>
+      <h1>Dialog test page</h1>
+      <p>
+        Stage 9 test page, generated from <code>src/components/dialog/dialog.docs.md</code>.
+        Scenarios and steps: <code>src/components/dialog/dialog.spec.md</code>, "Screen reader
+        results".
+      </p>
+      <p><input aria-label="Start here" /></p>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: default</h2>
+        <minnow-button id="confirm-open">Delete file</minnow-button>
+        <p id="confirm-result" role="status"></p>
+
+        <minnow-dialog id="confirm-dialog">
+          <h2 slot="heading">Delete file?</h2>
+          <p>“Report.pdf” will be deleted. You can't undo this.</p>
+          <minnow-button slot="footer" data-value="cancel">Cancel</minnow-button>
+          <minnow-button slot="footer" data-value="delete">Delete</minnow-button>
+        </minnow-dialog>
+
+        <script>
+          const confirmDialog = document.querySelector('#confirm-dialog');
+          document
+            .querySelector('#confirm-open')
+            .addEventListener('click', () => confirmDialog.show());
+          for (const button of confirmDialog.querySelectorAll('[data-value]')) {
+            button.addEventListener('click', () =>
+              confirmDialog.requestClose(button.dataset.value),
+            );
+          }
+          confirmDialog.addEventListener('minnow-close', (event) => {
+            const value = event.detail.returnValue || 'dismissed';
+            document.querySelector('#confirm-result').textContent = `Closed: ${value}`;
+          });
+        </script>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: autofocus</h2>
+        <minnow-button id="discard-open">Discard draft</minnow-button>
+
+        <minnow-dialog id="discard-dialog">
+          <h2 slot="heading">Discard draft?</h2>
+          <p>Your changes since the last save will be lost.</p>
+          <minnow-button slot="footer" autofocus id="discard-keep">Keep editing</minnow-button>
+          <minnow-button slot="footer" id="discard-yes">Discard</minnow-button>
+        </minnow-dialog>
+
+        <script>
+          const discardDialog = document.querySelector('#discard-dialog');
+          document
+            .querySelector('#discard-open')
+            .addEventListener('click', () => discardDialog.show());
+          document
+            .querySelector('#discard-keep')
+            .addEventListener('click', () => discardDialog.requestClose('keep'));
+          document
+            .querySelector('#discard-yes')
+            .addEventListener('click', () => discardDialog.requestClose('discard'));
+        </script>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: form</h2>
+        <minnow-button id="rename-open">Rename</minnow-button>
+        <p id="rename-result" role="status"></p>
+
+        <minnow-dialog id="rename-dialog">
+          <h2 slot="heading">Rename project</h2>
+          <form method="dialog" id="rename-form">
+            <label>New name <input name="name" required autocomplete="off" /></label>
+          </form>
+          <button slot="footer" form="rename-form" value="cancel" formnovalidate>Cancel</button>
+          <button slot="footer" form="rename-form" value="save">Save</button>
+        </minnow-dialog>
+
+        <script>
+          const renameDialog = document.querySelector('#rename-dialog');
+          const renameForm = document.querySelector('#rename-form');
+          document.querySelector('#rename-open').addEventListener('click', () => {
+            renameForm.reset();
+            renameDialog.show();
+          });
+          renameDialog.addEventListener('minnow-close', (event) => {
+            if (event.detail.returnValue !== 'save') return;
+            const name = new FormData(renameForm).get('name');
+            document.querySelector('#rename-result').textContent = `Renamed to ${name}`;
+          });
+        </script>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: long</h2>
+        <minnow-button id="terms-open">Read the terms</minnow-button>
+
+        <minnow-dialog id="terms-dialog" style="--minnow-dialog-max-block-size: 24rem">
+          <h2 slot="heading" autofocus tabindex="-1">Terms of service</h2>
+          <p>1. You may use the service for personal and business projects.</p>
+          <p>2. You keep the rights to everything you upload.</p>
+          <p>3. We store your files in the region you choose when you sign up.</p>
+          <p>4. You can export or delete your data at any time from Settings.</p>
+          <p>5. We give 30 days' notice before changing these terms.</p>
+          <p>6. Paid plans renew monthly until you cancel them.</p>
+          <p>7. Refunds are available within 14 days of a payment.</p>
+          <p>8. We may suspend accounts that send spam or malware.</p>
+          <p>9. The service is provided as it is, without warranties.</p>
+          <p>10. These terms are governed by the law of the country where you live.</p>
+          <minnow-button slot="footer" id="terms-ok">I agree</minnow-button>
+        </minnow-dialog>
+
+        <script>
+          const termsDialog = document.querySelector('#terms-dialog');
+          document.querySelector('#terms-open').addEventListener('click', () => termsDialog.show());
+          document
+            .querySelector('#terms-ok')
+            .addEventListener('click', () => termsDialog.requestClose('agree'));
+        </script>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: light-dismiss</h2>
+        <minnow-button id="shortcuts-open">Keyboard shortcuts</minnow-button>
+
+        <minnow-dialog id="shortcuts-dialog" light-dismiss>
+          <h2 slot="heading">Keyboard shortcuts</h2>
+          <dl>
+            <dt>Ctrl+S</dt>
+            <dd>Save</dd>
+            <dt>Ctrl+Z</dt>
+            <dd>Undo</dd>
+          </dl>
+        </minnow-dialog>
+
+        <script>
+          document
+            .querySelector('#shortcuts-open')
+            .addEventListener('click', () => document.querySelector('#shortcuts-dialog').show());
+        </script>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: label</h2>
+        <minnow-button id="signout-open">Sign out</minnow-button>
+
+        <minnow-dialog id="signout-dialog" label="Sign out" no-close-button>
+          <p>Sign out of all devices?</p>
+          <minnow-button slot="footer" id="signout-cancel">Cancel</minnow-button>
+          <minnow-button slot="footer" id="signout-yes">Sign out</minnow-button>
+        </minnow-dialog>
+
+        <script>
+          const signoutDialog = document.querySelector('#signout-dialog');
+          document
+            .querySelector('#signout-open')
+            .addEventListener('click', () => signoutDialog.show());
+          document
+            .querySelector('#signout-cancel')
+            .addEventListener('click', () => signoutDialog.requestClose('cancel'));
+          document
+            .querySelector('#signout-yes')
+            .addEventListener('click', () => signoutDialog.requestClose('sign-out'));
+        </script>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: rtl</h2>
+        <div dir="rtl" lang="ar">
+          <minnow-button id="rtl-open">حذف الملف</minnow-button>
+          <minnow-dialog id="rtl-dialog" close-label="إغلاق">
+            <h2 slot="heading">حذف الملف؟</h2>
+            <p>لا يمكن التراجع عن هذا الإجراء.</p>
+            <minnow-button slot="footer" id="rtl-cancel">إلغاء</minnow-button>
+          </minnow-dialog>
+        </div>
+
+        <script>
+          const rtlDialog = document.querySelector('#rtl-dialog');
+          document.querySelector('#rtl-open').addEventListener('click', () => rtlDialog.show());
+          document
+            .querySelector('#rtl-cancel')
+            .addEventListener('click', () => rtlDialog.requestClose('cancel'));
+        </script>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: theming-tokens</h2>
+        <style>
+          .wide-dialog {
+            --minnow-dialog-inline-size: 40rem;
+            --minnow-dialog-radius: 4px;
+            --minnow-dialog-padding: 2rem;
+          }
+        </style>
+        <minnow-button id="wide-open">Open</minnow-button>
+        <minnow-dialog id="wide-dialog" class="wide-dialog">
+          <h2 slot="heading">Wider, squarer, roomier</h2>
+          <p>This dialog sets three component tokens.</p>
+        </minnow-dialog>
+        <script>
+          document
+            .querySelector('#wide-open')
+            .addEventListener('click', () => document.querySelector('#wide-dialog').show());
+        </script>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: theming-parts</h2>
+        <style>
+          .ruled-dialog::part(footer) {
+            border-block-start: 1px solid var(--minnow-color-border-subtle);
+            padding-block-start: 1rem;
+          }
+        </style>
+        <minnow-button id="ruled-open">Open</minnow-button>
+        <minnow-dialog id="ruled-dialog" class="ruled-dialog">
+          <h2 slot="heading">A ruled footer</h2>
+          <p>The footer has a line above it.</p>
+          <minnow-button slot="footer" id="ruled-ok">OK</minnow-button>
+        </minnow-dialog>
+        <script>
+          const ruledDialog = document.querySelector('#ruled-dialog');
+          document.querySelector('#ruled-open').addEventListener('click', () => ruledDialog.show());
+          document
+            .querySelector('#ruled-ok')
+            .addEventListener('click', () => ruledDialog.requestClose());
+        </script>
+      </div>
+      <p><a href="#page-end" id="page-end">Page link after the examples</a></p>
+    </main>
+  </body>
+</html>

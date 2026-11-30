@@ -19,48 +19,10 @@ import 'minnow'; // registers <minnow-button>
 <minnow-button>Save</minnow-button>
 ```
 
-### Plain HTML setup (no bundler)
+### Plain HTML setup
 
-Every example on this page runs in plain HTML. To try one:
-
-1. In the repository, run `npm install` and `npm run build`.
-2. Save the page below as `button-example.html` in the repository root.
-3. Paste an example where the comment says, run `python3 -m http.server 8000` from the
-   repository root, and open `http://localhost:8000/button-example.html`.
-
-```html
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <title>minnow-button example</title>
-    <link rel="stylesheet" href="/src/tokens/tokens.css" />
-    <script type="importmap">
-      {
-        "imports": {
-          "lit": "/node_modules/lit/index.js",
-          "lit/": "/node_modules/lit/",
-          "lit-html": "/node_modules/lit-html/lit-html.js",
-          "lit-html/": "/node_modules/lit-html/",
-          "lit-element/": "/node_modules/lit-element/",
-          "@lit/reactive-element": "/node_modules/@lit/reactive-element/reactive-element.js",
-          "@lit/reactive-element/": "/node_modules/@lit/reactive-element/"
-        }
-      }
-    </script>
-    <script type="module" src="/dist/index.js"></script>
-  </head>
-  <body>
-    <main>
-      <h1>minnow-button example</h1>
-      <!-- Paste an example here. -->
-    </main>
-  </body>
-</html>
-```
-
-The page loads `tokens.css`. Without it the button still works, but has no default colors or
-spacing, because component tokens fall back to the semantic tokens defined there.
+Every example on this page runs in plain HTML. Set up a test page once, as described in
+[Get started](/get-started/#use-in-plain-html), then paste an example into it.
 
 ## Examples
 
@@ -310,7 +272,8 @@ listeners while the button is disabled.
 | `--minnow-button-padding-block`        | `--minnow-space-2`                 |
 | `--minnow-button-padding-inline`       | `--minnow-space-4`                 |
 | `--minnow-button-gap`                  | `--minnow-space-2`                 |
-| `--minnow-button-radius`               | `--minnow-radius-md`               |
+| `--minnow-button-radius`               | `--minnow-radius-control`          |
+| `--minnow-button-font-weight`          | `--minnow-font-weight-strong`      |
 | `--minnow-button-border-width`         | `--minnow-border-width`            |
 | `--minnow-button-border-color`         | `transparent`                      |
 | `--minnow-button-border-color-pressed` | `--minnow-color-action-fg`         |
@@ -339,6 +302,7 @@ listeners while the button is disabled.
 - **Forced colors** (e.g. Windows Contrast themes): the button gets a visible border, pressed
   toggles use the system highlight color, and disabled text uses `GrayText`.
 - **Target size:** at least 24×24 CSS px, even with no padding.
+- **Reduced motion:** color changes are instant instead of easing.
 
 ## Form notes and known limits
 

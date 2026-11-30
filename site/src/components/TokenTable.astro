@@ -1,0 +1,74 @@
+---
+/**
+ * Semantic color tokens with their light and dark values, read from src/tokens/tokens.css so
+ * the table cannot drift from the source.
+ */
+import css from '../../../src/tokens/tokens.css?raw';
+
+/** Global color values: --minnow-color-gray-500 -> #6f6f6f. */
+const globals = new Map(
+  [...css.matchAll(/--(minnow-color-[a-z]+-\d+):\s*(#[0-9a-f]{6});/gi)].map((m) => [m[1], m[2]]),
+);
+
+/** The body of the first rule whose selector starts with `selector`. */
+function block(selector: string): string {
+  const start = css.indexOf(selector);
+  if (start < 0) throw new Error(`tokens.css: no ${selector} block`);
+  const open = css.indexOf('{', start);
+  return css.slice(open + 1, css.indexOf('}', open));
+}
+
+/** Semantic color tokens in a block, with the group comment above each. */
+function roles(body: string) {
+  const out: { group: string; name: string; value: string }[] = [];
+  let group = '';
+  for (const line of body.split('\n')) {
+    const comment = line.match(/\/\*\s*(.+?)\s*\*\//);
+    // The group name is the comment without its parenthetical note: "Disabled (exempt ...)".
+    if (comment) group = comment[1].replace(/\s*\(.*\)$/, '');
+    const decl = line.match(/--(minnow-color-[\w-]+):\s*var\(--([\w-]+)\)/);
+    if (decl) out.push({ group, name: decl[1], value: globals.get(decl[2]) ?? decl[2] });
+  }
+  return out;
+}
+
+const light = roles(block(":root,\n[data-minnow-theme='light']"));
+const dark = new Map(roles(block("[data-minnow-theme='dark'] {")).map((r) => [r.name, r.value]));
+const grouped = Object.entries(Object.groupBy(light, (r) => r.group));
+---
+
+{
+  grouped.map(([group, rows]) => (
+    <section class="minnow-tokens">
+      <h2>{group}</h2>
+      <div class="minnow-table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Token</th>
+              <th scope="col">Light</th>
+              <th scope="col">Dark</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows!.map((r) => (
+              <tr>
+                <td>
+                  <code>--{r.name}</code>
+                </td>
+                <td>
+                  <span class="minnow-swatch" style={`background:${r.value}`} aria-hidden="true" />
+                  <code>{r.value}</code>
+                </td>
+                <td>
+                  <span class="minnow-swatch" style={`background:${dark.get(r.name)}`} aria-hidden="true" />
+                  <code>{dark.get(r.name)}</code>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  ))
+}

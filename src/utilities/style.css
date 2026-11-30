@@ -1,0 +1,623 @@
+/*
+ * Minnow style utilities (src/utilities/utilities.spec.md; CLAUDE.md section 1, "Utility
+ * classes"). Plain CSS: `mn-<utility>[--<modifier>][@<breakpoint>]`, values from tokens only, one
+ * class of specificity (prose styles its descendants through :where(), so any class of yours
+ * wins). `!important` appears only in mn-visually-hidden, which must win over any display or size
+ * rule.
+ *
+ * Breakpoints, mobile first: sm 40em, md 48em, lg 64em, xl 80em. Responsive variants exist for
+ * text size, text alignment, and visually hidden.
+ */
+
+/* ---- Color: background first (it sets a readable text color too), then text ---- */
+
+.mn-bg--surface {
+  background-color: var(--minnow-color-surface);
+  color: var(--minnow-color-text);
+}
+
+.mn-bg--raised {
+  background-color: var(--minnow-color-surface-raised);
+  color: var(--minnow-color-text);
+}
+
+.mn-bg--inverse {
+  background-color: var(--minnow-color-surface-inverse);
+  color: var(--minnow-color-text-inverse);
+}
+
+.mn-bg--selected {
+  background-color: var(--minnow-color-selected-bg);
+  color: var(--minnow-color-selected-fg);
+}
+
+.mn-bg--info {
+  background-color: var(--minnow-color-info-bg);
+  color: var(--minnow-color-info-fg);
+}
+
+.mn-bg--success {
+  background-color: var(--minnow-color-success-bg);
+  color: var(--minnow-color-success-fg);
+}
+
+.mn-bg--warning {
+  background-color: var(--minnow-color-warning-bg);
+  color: var(--minnow-color-warning-fg);
+}
+
+.mn-bg--danger {
+  background-color: var(--minnow-color-danger-bg);
+  color: var(--minnow-color-danger-fg);
+}
+
+.mn-fg--default {
+  color: var(--minnow-color-text);
+}
+
+.mn-fg--subtle {
+  color: var(--minnow-color-text-subtle);
+}
+
+.mn-fg--inverse {
+  color: var(--minnow-color-text-inverse);
+}
+
+.mn-fg--link {
+  color: var(--minnow-color-link);
+}
+
+.mn-fg--info {
+  color: var(--minnow-color-info-icon);
+}
+
+.mn-fg--success {
+  color: var(--minnow-color-success-icon);
+}
+
+.mn-fg--warning {
+  color: var(--minnow-color-warning-icon);
+}
+
+.mn-fg--danger {
+  color: var(--minnow-color-danger-icon);
+}
+
+.mn-border {
+  border: var(--minnow-border-width) solid var(--minnow-color-border);
+}
+
+.mn-border--subtle {
+  border-color: var(--minnow-color-border-subtle);
+}
+
+.mn-border--strong {
+  border-color: var(--minnow-color-text);
+}
+
+.mn-border--info {
+  border-color: var(--minnow-color-info-border);
+}
+
+.mn-border--success {
+  border-color: var(--minnow-color-success-border);
+}
+
+.mn-border--warning {
+  border-color: var(--minnow-color-warning-border);
+}
+
+.mn-border--danger {
+  border-color: var(--minnow-color-danger-border);
+}
+
+/* ---- Native resets: remove the browser's chrome, never the semantics or the focus ring ---- */
+
+.mn-reset-button {
+  appearance: none;
+  margin: var(--minnow-space-0);
+  padding: var(--minnow-space-0);
+  border: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: inherit;
+  cursor: pointer;
+}
+
+.mn-reset-input {
+  appearance: none;
+  margin: var(--minnow-space-0);
+  padding: var(--minnow-space-0);
+  border: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+}
+
+:where(.mn-reset-button, .mn-reset-input):focus-visible {
+  outline: var(--minnow-focus-ring-width) solid var(--minnow-focus-ring-color);
+  outline-offset: var(--minnow-focus-ring-offset);
+}
+
+.mn-reset-list {
+  margin: var(--minnow-space-0);
+  padding-inline-start: var(--minnow-space-0);
+  list-style: none;
+}
+
+.mn-reset-fieldset {
+  margin: var(--minnow-space-0);
+  padding: var(--minnow-space-0);
+  min-inline-size: 0;
+  border: none;
+}
+
+:where(.mn-reset-fieldset > legend) {
+  padding: var(--minnow-space-0);
+}
+
+/* ---- Prose: long-form defaults for descendants, all at zero specificity (:where) ---- */
+
+.mn-prose {
+  max-inline-size: var(--minnow-measure);
+  line-height: var(--minnow-line-height-normal);
+}
+
+:where(.mn-prose > *) {
+  margin-block: var(--minnow-space-0);
+}
+
+:where(.mn-prose > * + *) {
+  margin-block-start: var(--minnow-space-4);
+}
+
+:where(.mn-prose > * + :is(h1, h2, h3)) {
+  margin-block-start: var(--minnow-space-8);
+}
+
+:where(.mn-prose :is(h1, h2, h3, h4, h5, h6)) {
+  font-weight: var(--minnow-font-weight-strong);
+  line-height: var(--minnow-line-height-tight);
+}
+
+:where(.mn-prose h1) {
+  font-size: var(--minnow-font-size-3xl);
+}
+
+:where(.mn-prose h2) {
+  font-size: var(--minnow-font-size-2xl);
+}
+
+:where(.mn-prose h3) {
+  font-size: var(--minnow-font-size-xl);
+}
+
+:where(.mn-prose h4) {
+  font-size: var(--minnow-font-size-lg);
+}
+
+:where(.mn-prose h5) {
+  font-size: var(--minnow-font-size-md);
+}
+
+:where(.mn-prose h6) {
+  font-size: var(--minnow-font-size-md);
+}
+
+:where(.mn-prose :is(ul, ol)) {
+  padding-inline-start: var(--minnow-space-6);
+}
+
+:where(.mn-prose li + li) {
+  margin-block-start: var(--minnow-space-1);
+}
+
+:where(.mn-prose a) {
+  color: var(--minnow-color-link);
+  text-decoration-line: underline;
+}
+
+:where(.mn-prose a:visited) {
+  color: var(--minnow-color-link-visited);
+}
+
+:where(.mn-prose a:focus-visible) {
+  outline: var(--minnow-focus-ring-width) solid var(--minnow-focus-ring-color);
+  outline-offset: var(--minnow-focus-ring-offset);
+}
+
+:where(.mn-prose :is(code, kbd, samp)) {
+  font-family: var(--minnow-font-family-code);
+  font-size: var(--minnow-font-size-sm);
+}
+
+:where(.mn-prose :not(pre) > code) {
+  padding-inline: var(--minnow-space-1);
+  border-radius: var(--minnow-radius-sm);
+  background-color: var(--minnow-color-surface-raised);
+}
+
+:where(.mn-prose pre) {
+  overflow-x: auto;
+  padding: var(--minnow-space-4);
+  border-radius: var(--minnow-radius-md);
+  background-color: var(--minnow-color-surface-raised);
+  line-height: var(--minnow-line-height-normal);
+}
+
+:where(.mn-prose blockquote) {
+  padding-inline-start: var(--minnow-space-4);
+  border-inline-start: var(--minnow-indicator-width) solid var(--minnow-color-border);
+  color: var(--minnow-color-text-subtle);
+}
+
+:where(.mn-prose table) {
+  border-collapse: collapse;
+}
+
+:where(.mn-prose :is(th, td)) {
+  padding-block: var(--minnow-space-2);
+  padding-inline: var(--minnow-space-3);
+  border-block-end: var(--minnow-border-width) solid var(--minnow-color-border-subtle);
+  text-align: start;
+}
+
+:where(.mn-prose :is(img, video)) {
+  max-inline-size: 100%;
+  block-size: auto;
+}
+
+:where(.mn-prose hr) {
+  border: none;
+  border-block-start: var(--minnow-border-width) solid var(--minnow-color-border-subtle);
+}
+
+/* ---- FOUC and FOUCE ----
+   mn-defined: undefined custom elements inside it are hidden (space kept) until registered.
+   mn-loading on <html>: component motion is off while the page loads; a short script removes the
+   class on load (see the docs). The durations are set on <body>, which the tokens' :root rule
+   doesn't touch, so this works at zero specificity whatever the stylesheet order. */
+
+:where(.mn-defined) :not(:defined) {
+  visibility: hidden;
+}
+
+:where(.mn-loading) body {
+  --minnow-motion-duration-short: var(--minnow-scale-duration-0);
+  --minnow-motion-duration-medium: var(--minnow-scale-duration-0);
+}
+
+/* ---- Rounding ---- */
+
+.mn-rounded--none {
+  border-radius: var(--minnow-radius-none);
+}
+
+.mn-rounded--sm {
+  border-radius: var(--minnow-radius-sm);
+}
+
+.mn-rounded--md {
+  border-radius: var(--minnow-radius-md);
+}
+
+.mn-rounded--lg {
+  border-radius: var(--minnow-radius-lg);
+}
+
+.mn-rounded--full {
+  border-radius: var(--minnow-radius-full);
+}
+
+.mn-rounded--box {
+  border-radius: var(--minnow-radius-box);
+}
+
+.mn-rounded--control {
+  border-radius: var(--minnow-radius-control);
+}
+
+.mn-rounded--popup {
+  border-radius: var(--minnow-radius-popup);
+}
+
+/* ---- Text ---- */
+
+.mn-text--xs {
+  font-size: var(--minnow-font-size-xs);
+}
+
+.mn-text--sm {
+  font-size: var(--minnow-font-size-sm);
+}
+
+.mn-text--md {
+  font-size: var(--minnow-font-size-md);
+}
+
+.mn-text--lg {
+  font-size: var(--minnow-font-size-lg);
+}
+
+.mn-text--xl {
+  font-size: var(--minnow-font-size-xl);
+}
+
+.mn-text--2xl {
+  font-size: var(--minnow-font-size-2xl);
+}
+
+.mn-text--3xl {
+  font-size: var(--minnow-font-size-3xl);
+}
+
+.mn-weight--normal {
+  font-weight: var(--minnow-font-weight-normal);
+}
+
+.mn-weight--strong {
+  font-weight: var(--minnow-font-weight-strong);
+}
+
+.mn-leading--tight {
+  line-height: var(--minnow-line-height-tight);
+}
+
+.mn-leading--normal {
+  line-height: var(--minnow-line-height-normal);
+}
+
+.mn-leading--loose {
+  line-height: var(--minnow-line-height-loose);
+}
+
+.mn-tracking--tight {
+  letter-spacing: var(--minnow-letter-spacing-tight);
+}
+
+.mn-tracking--normal {
+  letter-spacing: var(--minnow-letter-spacing-normal);
+}
+
+.mn-tracking--wide {
+  letter-spacing: var(--minnow-letter-spacing-wide);
+}
+
+.mn-truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mn-clamp--2 {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+
+.mn-clamp--3 {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+}
+
+.mn-clamp--4 {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  line-clamp: 4;
+}
+
+.mn-text-align--start {
+  text-align: start;
+}
+
+.mn-text-align--center {
+  text-align: center;
+}
+
+.mn-text-align--end {
+  text-align: end;
+}
+
+/* ---- Visually hidden: out of sight, still read by screen readers. --focusable shows while it or
+   something in it has focus (skip links). !important so no display or size rule undoes it. ---- */
+
+.mn-visually-hidden,
+.mn-visually-hidden--focusable:where(:not(:focus, :focus-within)) {
+  position: absolute !important;
+  inline-size: 1px !important;
+  block-size: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  clip-path: inset(50%) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+/* ---- Responsive variants: mobile first, each breakpoint and up ---- */
+
+@media (min-width: 40em) {
+  .mn-text--xs\@sm {
+    font-size: var(--minnow-font-size-xs);
+  }
+  .mn-text--sm\@sm {
+    font-size: var(--minnow-font-size-sm);
+  }
+  .mn-text--md\@sm {
+    font-size: var(--minnow-font-size-md);
+  }
+  .mn-text--lg\@sm {
+    font-size: var(--minnow-font-size-lg);
+  }
+  .mn-text--xl\@sm {
+    font-size: var(--minnow-font-size-xl);
+  }
+  .mn-text--2xl\@sm {
+    font-size: var(--minnow-font-size-2xl);
+  }
+  .mn-text--3xl\@sm {
+    font-size: var(--minnow-font-size-3xl);
+  }
+  .mn-text-align--start\@sm {
+    text-align: start;
+  }
+  .mn-text-align--center\@sm {
+    text-align: center;
+  }
+  .mn-text-align--end\@sm {
+    text-align: end;
+  }
+  .mn-visually-hidden\@sm {
+    position: absolute !important;
+    inline-size: 1px !important;
+    block-size: 1px !important;
+    margin: -1px !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    clip-path: inset(50%) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+  }
+}
+
+@media (min-width: 48em) {
+  .mn-text--xs\@md {
+    font-size: var(--minnow-font-size-xs);
+  }
+  .mn-text--sm\@md {
+    font-size: var(--minnow-font-size-sm);
+  }
+  .mn-text--md\@md {
+    font-size: var(--minnow-font-size-md);
+  }
+  .mn-text--lg\@md {
+    font-size: var(--minnow-font-size-lg);
+  }
+  .mn-text--xl\@md {
+    font-size: var(--minnow-font-size-xl);
+  }
+  .mn-text--2xl\@md {
+    font-size: var(--minnow-font-size-2xl);
+  }
+  .mn-text--3xl\@md {
+    font-size: var(--minnow-font-size-3xl);
+  }
+  .mn-text-align--start\@md {
+    text-align: start;
+  }
+  .mn-text-align--center\@md {
+    text-align: center;
+  }
+  .mn-text-align--end\@md {
+    text-align: end;
+  }
+  .mn-visually-hidden\@md {
+    position: absolute !important;
+    inline-size: 1px !important;
+    block-size: 1px !important;
+    margin: -1px !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    clip-path: inset(50%) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+  }
+}
+
+@media (min-width: 64em) {
+  .mn-text--xs\@lg {
+    font-size: var(--minnow-font-size-xs);
+  }
+  .mn-text--sm\@lg {
+    font-size: var(--minnow-font-size-sm);
+  }
+  .mn-text--md\@lg {
+    font-size: var(--minnow-font-size-md);
+  }
+  .mn-text--lg\@lg {
+    font-size: var(--minnow-font-size-lg);
+  }
+  .mn-text--xl\@lg {
+    font-size: var(--minnow-font-size-xl);
+  }
+  .mn-text--2xl\@lg {
+    font-size: var(--minnow-font-size-2xl);
+  }
+  .mn-text--3xl\@lg {
+    font-size: var(--minnow-font-size-3xl);
+  }
+  .mn-text-align--start\@lg {
+    text-align: start;
+  }
+  .mn-text-align--center\@lg {
+    text-align: center;
+  }
+  .mn-text-align--end\@lg {
+    text-align: end;
+  }
+  .mn-visually-hidden\@lg {
+    position: absolute !important;
+    inline-size: 1px !important;
+    block-size: 1px !important;
+    margin: -1px !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    clip-path: inset(50%) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+  }
+}
+
+@media (min-width: 80em) {
+  .mn-text--xs\@xl {
+    font-size: var(--minnow-font-size-xs);
+  }
+  .mn-text--sm\@xl {
+    font-size: var(--minnow-font-size-sm);
+  }
+  .mn-text--md\@xl {
+    font-size: var(--minnow-font-size-md);
+  }
+  .mn-text--lg\@xl {
+    font-size: var(--minnow-font-size-lg);
+  }
+  .mn-text--xl\@xl {
+    font-size: var(--minnow-font-size-xl);
+  }
+  .mn-text--2xl\@xl {
+    font-size: var(--minnow-font-size-2xl);
+  }
+  .mn-text--3xl\@xl {
+    font-size: var(--minnow-font-size-3xl);
+  }
+  .mn-text-align--start\@xl {
+    text-align: start;
+  }
+  .mn-text-align--center\@xl {
+    text-align: center;
+  }
+  .mn-text-align--end\@xl {
+    text-align: end;
+  }
+  .mn-visually-hidden\@xl {
+    position: absolute !important;
+    inline-size: 1px !important;
+    block-size: 1px !important;
+    margin: -1px !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    clip-path: inset(50%) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+  }
+}

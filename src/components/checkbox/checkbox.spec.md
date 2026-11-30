@@ -220,7 +220,7 @@ No event for programmatic changes to `checked` or `indeterminate` (CLAUDE.md 6; 
 | Component token                           | Semantic fallback                                            | Used for                                                                                                                            |
 | ----------------------------------------- | ------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------- |
 | `--minnow-checkbox-size`                  | `--minnow-control-size` (**new semantic token, decision F**) | Box inline and block size                                                                                                           |
-| `--minnow-checkbox-radius`                | `--minnow-radius-sm`                                         | Box corner radius                                                                                                                   |
+| `--minnow-checkbox-radius`                | `--minnow-radius-box`                                        | Box corner radius                                                                                                                   |
 | `--minnow-checkbox-border-width`          | `--minnow-border-width`                                      | Box border width                                                                                                                    |
 | `--minnow-checkbox-border-color`          | `--minnow-color-border`                                      | Box border, unchecked (non-text contrast 3:1, WCAG 1.4.11)                                                                          |
 | `--minnow-checkbox-border-color-hover`    | `--minnow-color-action-bg`                                   | Box border when unchecked, on hover (added 2026-11-12 on review; the APG example shows hover feedback). Forced colors: `ButtonText` |
@@ -249,12 +249,14 @@ Forced colors (`@media (forced-colors: active)`): box border `ButtonText` (also 
 `forced-color-adjust: auto`, so the check stays visible); disabled border, text, and indicator
 `GrayText`. Do not use `forced-color-adjust: none`. **Verify** in Windows contrast themes.
 
-Contrast with current placeholder tokens: indicator on checked background uses the Button
-fg/bg pair (6.40:1). Unchecked border `--minnow-color-border` (gray-500) on surface (gray-0):
-to measure in Stage 6, must be at least 3:1. Dark surfaces: same gap as Button audit M3.
+Contrast with the Ink tokens: indicator on checked background uses the Button fg/bg pair
+(18.73:1 light, 17.33:1 dark). Unchecked border `--minnow-color-border` on surface: 5.02:1
+light, 5.64:1 dark (`tokens.css` header).
 
 RTL: logical properties only; the box sits at inline-start, so it moves to the right in RTL.
-Reduced motion: no transitions are planned; if one is added, it is removed under
+Motion: the box's fill and border ease over `--minnow-motion-duration-short`, and the
+checkmark draws in over `--minnow-motion-duration-medium` while the checkbox is hovered or
+focused (so a checkbox rendered checked does not animate on load). Both are 0s under
 `prefers-reduced-motion: reduce`.
 
 ### Form behavior
@@ -466,7 +468,7 @@ Versions tested: iOS \_\_\_, device \_\_\_
 | Forced colors        | Windows: Settings, Accessibility, Contrast themes, pick one. Every box has a visible border; checked shows a check mark and mixed a dash in the text color; disabled is gray. Safari: record "n/a" if the platform has no forced-colors mode.                               |        |      |         |                |              |
 | RTL                  | The Arabic example: box on the right, text to its left; focus outline intact.                                                                                                                                                                                               |        |      |         |                |              |
 | 200% zoom / reflow   | Zoom to 200%, and separately narrow the window to 320 CSS px wide: no clipped text or overlapping box; long labels wrap beside the box; no horizontal scrolling caused by a checkbox.                                                                                       |        |      |         |                |              |
-| Reduced motion       | Turn on the OS "reduce motion" setting: nothing animates (the checkbox has no motion either way).                                                                                                                                                                           |        |      |         |                |              |
+| Reduced motion       | Turn on the OS "reduce motion" setting: the box fills and the checkmark appears instantly (they ease and draw in otherwise).                                                                                                                                                |        |      |         |                |              |
 | Touch                | On touch devices, tapping the box or label toggles once, and no hover color is left behind.                                                                                                                                                                                 |        |      |         |                |              |
 | Form behavior        | "Sign up" with terms unchecked shows the browser's validation message; after checking terms it shows `terms=on` (plus `news=weekly` if checked); "Reset" restores both to unchecked. The "Play sounds" checkbox belongs to the `preferences` form (DevTools: `$0.form.id`). |        |      |         |                |              |
 | Back/forward restore | Check "Email me about new features", follow any link away from the page, press Back: the checkbox is still checked (browser form restore). Record the behavior of a native checkbox on the same page for comparison.                                                        |        |      |         |                |              |

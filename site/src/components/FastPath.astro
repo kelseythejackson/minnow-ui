@@ -1,0 +1,46 @@
+---
+/**
+ * The home page's fast path: three ways in, as <minnow-card>s made whole-card clickable with the
+ * stretched-link recipe from the Card docs. Each card has one link (its heading), following the
+ * Card docs' own advice: no second button to the same place.
+ */
+import Illustration from './Illustration.astro';
+---
+
+<ul class="docs-fastpath not-content" role="list">
+  <li class="docs-fastpath__main">
+    <minnow-card class="docs-linked-card">
+      <h3 slot="heading"><a href="/get-started/">Get started</a></h3>
+      <div slot="media" class="docs-card-art docs-card-art--row">
+        <Illustration name="switch" />
+        <Illustration name="checkbox" />
+        <Illustration name="select" />
+      </div>
+      <p>Install, load the tokens, and put your first component on a plain HTML page.</p>
+      <div slot="actions" class="docs-copy">
+        <code>import 'minnow';</code>
+        <minnow-copy-button value="import 'minnow';" label="Copy import statement">
+          Copy
+        </minnow-copy-button>
+      </div>
+    </minnow-card>
+  </li>
+  <li>
+    <minnow-card class="docs-linked-card">
+      <h3 slot="heading"><a href="/theming/guide/">Theming</a></h3>
+      <div slot="media" class="docs-card-art"><Illustration name="theming" /></div>
+      <p>Tokens for color, corners, and motion; the dark theme with one attribute.</p>
+    </minnow-card>
+  </li>
+  <li>
+    <minnow-card class="docs-linked-card">
+      <h3 slot="heading"><a href="/accessibility/">Accessibility</a></h3>
+      <div slot="media" class="docs-card-art"><Illustration name="accessibility" /></div>
+      <p>
+        What every component promises. See every key in the{' '}
+        <a href="/accessibility/keyboard/">keyboard map</a>, and testing status in{' '}
+        <a href="/accessibility/screen-readers/">screen reader support</a>.
+      </p>
+    </minnow-card>
+  </li>
+</ul>

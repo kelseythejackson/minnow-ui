@@ -18,6 +18,8 @@ until both are reconciled.
 
 ## Follow-ups
 
-- Choose a real token source (e.g. Figma Variables or DTCG JSON) and replace the placeholders.
+- Choose a real token source (e.g. Figma Variables or DTCG JSON). The placeholder values were
+  replaced by the "Ink" palette (black, white, true greys) on 2026-11-28; the Minnow UI Figma
+  file is still empty, so `tokens.css` remains the source of truth until it holds Variables.
 - Since the docs host (Netlify) is separate from CI (GitHub Actions), set up the Netlify site and PR previews.
 - Add the `LICENSE` file (MIT) when the repo is scaffolded.

@@ -11,8 +11,11 @@ import { css } from 'lit';
  * The native input is the box (`appearance: none`); the checkmark or dash is an SVG layered
  * over it in the same grid area, drawn with `currentColor` so forced colors keep it visible.
  *
- * Reduced motion: the checkbox has no transitions or animations, so there is nothing to
- * reduce. Any motion added later must use motion tokens and honor prefers-reduced-motion.
+ * Motion: the box's fill and border ease over `--minnow-motion-duration-short`, and the
+ * checkmark draws in over `--minnow-motion-duration-medium` (a stroke-dashoffset transition
+ * started from `@starting-style`, since the mark goes from display: none; only while hovered
+ * or focused, so nothing animates on page load). The motion tokens
+ * are 0s under prefers-reduced-motion (src/tokens/tokens.css), so the mark simply appears.
  */
 export const styles = css`
   :host {
@@ -50,9 +53,12 @@ export const styles = css`
     border-width: var(--minnow-checkbox-border-width, var(--minnow-border-width));
     border-style: solid;
     border-color: var(--minnow-checkbox-border-color, var(--minnow-color-border));
-    border-radius: var(--minnow-checkbox-radius, var(--minnow-radius-sm));
+    border-radius: var(--minnow-checkbox-radius, var(--minnow-radius-box));
     background-color: var(--minnow-checkbox-bg, var(--minnow-color-surface));
     cursor: inherit;
+    transition-property: background-color, border-color;
+    transition-duration: var(--minnow-motion-duration-short);
+    transition-timing-function: var(--minnow-motion-easing);
   }
 
   /* Clicks pass through the indicator to the input. */
@@ -81,6 +87,25 @@ export const styles = css`
 
   :host(:state(checked)) .check {
     display: inline;
+  }
+
+  /* The checkmark's path is about 13.5 units long; a 14-unit dash hides it completely. */
+  .check {
+    stroke-dasharray: 14;
+    stroke-dashoffset: 0;
+    transition-property: stroke-dashoffset;
+    transition-duration: var(--minnow-motion-duration-medium);
+    transition-timing-function: var(--minnow-motion-easing);
+  }
+
+  /*
+   * Draw only while the user is acting on it (pointer over it or keyboard focus inside), so a
+   * checkbox that renders already checked does not animate on page load.
+   */
+  @starting-style {
+    :host(:state(checked)) [part='base']:is(:hover, :focus-within) .check {
+      stroke-dashoffset: 14;
+    }
   }
 
   :host(:state(indeterminate)) .check {

@@ -17,8 +17,25 @@ default, following the WAI-ARIA APG patterns (https://www.w3.org/WAI/ARIA/apg/pa
 **Non-goals**
 - Framework-specific wrappers (may come later as separate packages).
 - Legacy browser support or polyfills.
-- Layout primitives, page templates, or product-specific components.
+- Layout primitives as components (`<minnow-stack>`, `<minnow-grid>`), page templates, or
+  product-specific components. Layout and style helpers ship as CSS utility classes instead (see
+  "Utility classes" below).
+  Exception: Card, a plain content container whose value is consistent structure (heading
+  first in reading order), an optional `article` role, and theming, not page layout
+  (`card.spec.md`).
 - Re-implementing a native element that already behaves consistently and needs no extra features.
+  Exceptions (added 2026-11-29): Link, Landmarks, and Table. Each one's Stage 1 must name the
+  gap it fills over the native elements, or the component is dropped.
+
+**Utility classes** (added 2026-11-29)
+- Plain CSS in `src/utilities/` (`layout.css`, `style.css`, `utilities.docs.md`), exported as
+  `minnow/utilities/layout.css` and `minnow/utilities/style.css`. No JavaScript, no shadow DOM.
+- Class names: `mn-<utility>` with BEM-style modifiers (`mn-stack`, `mn-stack--gap-4`); responsive
+  variants add the breakpoint last (`mn-grid--cols-3@md`, the `@` escaped in CSS).
+- Values come from tokens only, with the same fallback rule as components. Specificity: one class;
+  `:where()` for element resets; `!important` only in `mn-visually-hidden`, which must win.
+- Each utility has a docs example and a test (computed style, and axe where it touches
+  semantics: visually hidden, native resets, prose).
 
 ## 2. Tech stack and conventions
 
@@ -33,6 +50,9 @@ default, following the WAI-ARIA APG patterns (https://www.w3.org/WAI/ARIA/apg/pa
 - Sub-elements: `minnow-<parent>-<child>` (e.g. `minnow-tab`, `minnow-tab-panel`).
   Exception: `minnow-option` (`src/components/select/option.ts`) is shared by Select and
   Combobox, so it has no parent name (select.spec.md decision C).
+  Exception: `minnow-menu-item` and `minnow-menu-group` (`src/components/menu-button/`) are
+  shared by Menu Button and Menubar, so they have no parent name (menu-button.spec.md
+  decision B).
 - Events: `minnow-<verb>` (see section 6). CSS custom properties: `--minnow-<component>-<property>`.
 
 **Structure**
@@ -45,6 +65,7 @@ src/
     <name>.spec.md       # stage 1–2 output: APG research + API contract
     <name>.docs.md       # usage, examples, a11y notes
   internal/              # shared controllers and mixins (not exported)
+  utilities/             # layout.css, style.css, utilities.docs.md, utilities.test.ts
   tokens/tokens.css      # global design tokens
 docs/                    # long-form guides linked from this file
 ```
@@ -66,7 +87,9 @@ docs/                    # long-form guides linked from this file
 ## 3. Accessibility requirements
 
 1. **APG first.** Each component names the APG pattern it implements and links it in
-   `<name>.spec.md`. Deviations must be listed there with a reason.
+   `<name>.spec.md`. Deviations must be listed there with a reason. A component with no APG
+   pattern (Card) links the patterns its parts follow (Link, Feed) and lists what it does not
+   do instead.
 2. **Native before ARIA.** Use a native element when one provides the semantics.
    Add ARIA only for states or roles HTML cannot express.
 3. **Semantics placement rule.**
@@ -114,7 +137,7 @@ docs/                    # long-form guides linked from this file
 |---|---|---|
 | All | IDREFs cannot cross shadow boundaries | Placement rule (section 3.3); set ARIA element-reflection properties (`ariaDescribedByElements`, ...) from a shared controller; fall back to string props (`label`) |
 | All form-associated | Lit renders before reflecting `disabled`, so a `formDisabledCallback` fired by that reflection is dropped and the inner control stays disabled | Do not store the callback argument; compute fieldset-disabled in `willUpdate` with `src/internal/fieldset-disabled.ts`; the callback only calls `requestUpdate()` |
-| All (testing) | The accessibility tree cannot be checked automatically: Playwright 1.65 removed `page.accessibility` (the test runner's `a11ySnapshot` fails), and `ariaSnapshot` is computed by Playwright, not the engine. `ariaSnapshot` does not see roles set through `ElementInternals`. axe-core 4.14's `getRole` does return them (measured 2026-11-12 in all three engines), yet axe still passes a nameless host-role switch (cause unverified). Keyboard modality in tests: Firefox and WebKit ignore a modifier-only key press, and Firefox decides `:focus-visible` for script focus from how the previous element was focused; `sendMouse` resolves before `pointerenter` is delivered | DOM-level tests plus axe; Chromium's real tree via CDP for name, role, and state; Firefox and WebKit trees checked in Stage 9; a test asserts axe's blind spot so a fix in axe is noticed. Simulate keyboard focus with a real `Tab` from a temporary element; wait two frames after `sendMouse` |
+| All (testing) | The accessibility tree cannot be checked automatically: Playwright 1.65 removed `page.accessibility` (the test runner's `a11ySnapshot` fails), and `ariaSnapshot` is computed by Playwright, not the engine. `ariaSnapshot` does not see roles set through `ElementInternals`. axe-core 4.14's `getRole` does return them (measured 2026-11-12 in all three engines), yet axe still passes a nameless host-role switch (cause unverified). Keyboard modality in tests: Firefox and WebKit ignore a modifier-only key press, and Firefox decides `:focus-visible` for script focus from how the previous element was focused; `sendMouse` resolves before `pointerenter` is delivered. WebKit: `internals.states.has()` read from a test returned `false` after an asynchronous update while `:state()` matched (found in Copy Button, cause unverified). Chromium's scroll anchoring moves the page when shown content changes size, so `scrollY` can change after a key whose default was cancelled (found in Tabs). CDP's `Accessibility.getFullAXTree` doesn't report `aria-current` or `aria-valuetext` at all, even on a plain `<a aria-current="page">` or `<div role="progressbar" aria-valuetext>` (measured 2026-11-29, Breadcrumb and Meter) | DOM-level tests plus axe; Chromium's real tree via CDP for name, role, and state (not `aria-current` or `aria-valuetext`: assert the attribute in the DOM and confirm the announcement in Stage 9); Firefox and WebKit trees checked in Stage 9; a test asserts axe's blind spot so a fix in axe is noticed. Simulate keyboard focus with a real `Tab` from a temporary element; wait two frames after `sendMouse`. Assert custom states with `el.matches(':state(x)')`. Compare strings, numbers, or booleans, never DOM nodes: a failed assertion that prints a node stalls the test file with no report. For "doesn't scroll" checks, assert the key event's `defaultPrevented`, not `scrollY` |
 | Button | Shadow `<button>` cannot submit the host's form; no implicit (Enter) submission | Form-associated host calls `form.requestSubmit()`; text-entry components handle Enter themselves |
 | Button | Native invoker and `form*` attributes (`popovertarget`, `commandfor`, `formaction`, ...) do nothing on a shadow `<button>`; `SubmitEvent.submitter` is `null` | Not supported; documented as a limit. `src/internal/form-actions.ts` sets the form value around `requestSubmit()` so `name=value` is still sent |
 | Button, button-based widgets | WebKit (Safari defaults) leaves buttons out of the Tab order and does not focus them on click or `<label>` activation | Match native `<button>`; tests compare with a native button in the same engine instead of asserting focus; docs and screen reader scripts note the Safari setting |
@@ -128,22 +151,33 @@ docs/                    # long-form guides linked from this file
 | Host-role controls (Switch) | WebKit keeps focus on a host whose `tabindex` is removed, unlike a native control being disabled | Blur the host when it becomes disabled while focused (match native) |
 | Host-role controls (Switch) | WebKit focuses a `tabindex` host on click and `<label for>`, and keeps it in the Tab order, where Safari's defaults neither focus nor tab to a native checkbox | Keep the host focusable and in the Tab order so keyboard users always have a route (WCAG 2.1.1); documented; tests assert native parity in Chromium and Firefox and the difference in WebKit |
 | Switch | Toggling happens in the host's own `click` listener, so page `click` listeners on the switch run after `input` and `change`, and cancelling `click` there does not revert the toggle | Documented as known differences from a native checkbox; tests assert the order and the cancellation rule |
-| Tabs, Accordion | `aria-controls` / `aria-labelledby` between tab and panel | Tab and panel are light-DOM siblings with host roles; parent links them with `internals.ariaControlsElements` / `ariaLabelledByElements` (no IDs). Accordion composes Disclosure: the header `<button>` and the panel container are both in the disclosure's shadow root (content slotted), so `aria-controls`, and an optional `region` labelled by the button, are same-tree IDs with no element reflection; panel `region` labelling is optional per APG |
+| Tabs, Accordion | `aria-controls` / `aria-labelledby` between tab and panel | Tab and panel are light-DOM siblings with host roles; parent links them with `internals.ariaControlsElements` / `ariaLabelledByElements` (no IDs; supported in Chromium, Firefox, and WebKit, measured 2026-11-29). Accordion composes Disclosure: the header `<button>` and the panel container are both in the disclosure's shadow root (content slotted), so `aria-controls`, and an optional `region` labelled by the button, are same-tree IDs with no element reflection; panel `region` labelling is optional per APG |
 | Disclosure | Native `<details>` / `<summary>`: `summary` has no ARIA role (VoiceOver: "disclosure triangle"), cannot sit inside a heading (Accordion needs a button in a heading), and `toggle` is asynchronous and fires for script changes | A shadow `<button aria-expanded aria-controls>`; Minnow's open contract (section 6) instead of `toggle`; docs recommend native `<details>` when none of this matters |
 | Disclosure | Find-in-page with `hidden="until-found"` through a shadow boundary. `window.find()` does not reveal even native closed content in Chromium or WebKit, so only Firefox can be tested automatically; Safari's support is partial (no scroll to the match) | The shadow content container uses `hidden="until-found"`; `beforematch` (verified in Firefox to fire on the shadow container) opens it through the open contract. Tests assert parity with native `<details>` per engine; Ctrl+F in Chrome and Safari is a Stage 9 manual check |
 | Open-state components | Lit renders asynchronously, so events "after render" would come a microtask later than the user action; closing hidden content with focus inside drops focus to `<body>` | `requestOpen()` flushes the render with `performUpdate()` before dispatching `minnow-open` / `minnow-close`; detect focus inside the content in `willUpdate` (before it is hidden) and focus the documented target in `updated` |
-| All (docs tooling) | The manifest analyzer records an unnamed event when `dispatchEvent` builds the name at run time, and a public `role` field for `x.role =` in a constructor | Dispatch through a module-level helper and document events with `@fires`; set `ElementInternals` roles in a module-level function |
+| All (docs tooling) | The manifest analyzer records an unnamed event when `dispatchEvent` builds the name at run time, and a public `role` field for `x.role =` in a constructor; its module order varies between runs, so an unchanged API could produce a different `custom-elements.json` (found 2026-11-29) | Dispatch through a module-level helper and document events with `@fires`; set `ElementInternals` roles in a module-level function; `custom-elements-manifest.config.js` sorts modules by path, so the same sources always give the same file |
+| All (event typing) | `HTMLElementEventMap` takes one entry per event name, but some names are shared with different details (`minnow-select`: Tabs and Menu Button; `minnow-close`: Disclosure and Dialog) | The first component declares the map entry; later ones export their detail type only, and tests cast through `unknown` |
+| All (slotted content) | `slotchange` fires after the first render, so state read from it is wrong during that render: a dialog inserted and opened in one task had a hidden footer and no name | Read slot content from the light-DOM children in `willUpdate`; `slotchange` only requests a render (dialog base). Audited 2026-11-29: Button, Card, Copy Button, Alert, and Select are right by the first paint, which runs after both microtasks |
+| All (child upgrade order) | Markup inserted in one go connects a parent before its children upgrade, so `instanceof` lookups in `connectedCallback` find none (Tabs' `selectedIndex` was -1; Accordion's `exclusive` and `heading-level` weren't applied) | Call `customElements.upgrade(this)` at the start of `connectedCallback` in parents that read their children there |
+| All (focusing slotted components) | A slotted Lit component inserted in the same task hasn't rendered its inner control, so focusing it fails (a footer `minnow-button` in a dialog) | The dialog base waits for unrendered candidates' `updateComplete` and tries once more, unless focus has moved on |
+| All (visually hidden native controls) | WebKit's native appearance keeps a form control such as `<meter>` larger than the 1px visually-hidden box (found in Meter) | Add `appearance: none` and zero margin, padding, and border to the visually-hidden rule for native controls; Copy Button's status region is text and doesn't need it |
 | Dialog | Focus trap, inertness, naming from slotted heading | Wrap native `<dialog>` + `showModal()`; name via `label` prop or element reflection; test initial focus with slotted content |
+| Alert Dialog | `role="alertdialog"` on a native `<dialog>`; sharing Dialog's behavior without `light-dismiss` | Allowed by ARIA in HTML; Chromium exposes a modal alertdialog with the slotted message as its description (CDP 2026-11-29). Dialog's behavior lives in `src/components/dialog/dialog-base.ts` (internal); both elements extend it through protected hooks |
+| Meter | A drawn bar has no intrinsic width (a native `<meter>` has one), so in a shrink-to-fit container (a flex row) the meter collapsed to its label; a long value text squeezed the bar | The track has a minimum width, `--minnow-meter-min-inline-size` → `--minnow-size-meter` (10rem); the value text's column is `fit-content(40%)` and wraps |
 | Tooltip | `aria-describedby` from trigger to tooltip; top-layer positioning; a description that resolves while closed | Host has role `tooltip` (ElementInternals) and is `display: none` while closed (a hidden element referenced directly still gives its text; hiding only the inner popover gave an empty description in Chromium). The description controller links it. Shadow `popover="manual"` placed by the anchored popup. Escape: a document capture `keydown` listener exists only while open, stops the event (a modal `<dialog>` stays open), and is not cancelable (section 6 exception). `:focus-visible` decides keyboard focus |
 | Description controller (all components) | Setting `ariaDescribedByElements` replaces existing descriptions and empties an author's `aria-describedby` string attribute; references may only point to the same tree or an ancestor tree; Chromium does not fall back to `ariaDescription` when a reference resolves to nothing | `src/internal/describedby-controller.ts`: read the current list, append, remove only its own entry. Set on the trigger's inner element (a `[descriptionTarget]()` hook in Button, Checkbox, and Select), pointing outward. The described element must be in the trigger host's tree or an ancestor. `ariaDescription` only where reflection is missing |
-| Anchored popups (Tooltip, Select; later Menu Button, Combobox) | `anchor-name` is tree-scoped; logical `position-area` keywords resolve against the top layer's containing block; Firefox mirrors a popover that is RTL in an LTR document; Firefox and Safari ignore `position-visibility: anchors-visible` for an anchor clipped by a scroll container; WebKit ignores `position-try-order`, so a capped list near the viewport bottom opens squeezed below | `src/internal/anchored-popup.ts`: implicit anchor (`showPopover({ source })`, `position-anchor: auto`), `self-*` keywords, opt-in list rules (`data-align`, `data-match-anchor-width`, `data-scroll`). The three engine defects are known (no JavaScript positioning, Select decision J); tests assert them so a fix is noticed |
-| Menu Button | Roving focus across slotted items; `activeElement` retargeting | Items are light-DOM hosts; controller resolves deep active element |
+| Anchored popups (Tooltip, Select, Menu Button; later Combobox) | `anchor-name` is tree-scoped; logical `position-area` keywords resolve against the top layer's containing block; Firefox mirrors a popover that is RTL in an LTR document; Firefox and Safari ignore `position-visibility: anchors-visible` for an anchor clipped by a scroll container; WebKit ignores `position-try-order`, so a capped list near the viewport bottom opens squeezed below; `position-try-order: most-block-size` opens a list on the side with more room even when it fits below (found in Menu Button) | `src/internal/anchored-popup.ts`: implicit anchor (`showPopover({ source })`, `position-anchor: auto`), `self-*` keywords, opt-in list rules (`data-align`, `data-match-anchor-width`, `data-scroll`). The three engine defects are known (no JavaScript positioning, Select decision J); tests assert them so a fix is noticed. Menu Button defaults its height to the space available (`100dvh` capped by the popup), not the 20rem popup token |
+| Menu Button | Roving focus across slotted items; `activeElement` retargeting; an item's action (opening a dialog) runs while focus is on an item about to be hidden, so the dialog would restore focus to it; a host bubble listener for `minnow-select` runs before page listeners on the same host; Tab from an item in a top-layer menu | Items are light-DOM hosts with `tabindex="-1"`, focused by script; `deepActiveElement()`. A capture `click` listener on the host closes the menu and focuses the button before the item's listeners run; `minnow-select` fires from a one-time `window` listener (a stopped click stops it; documented). Tab: focus the button, then let Tab's default run (measured in all three engines) |
 | Select | Naming and description through the shadow root: an external `<label for>` focuses but does not name; author `aria-label` / `aria-describedby` on the host are not forwarded | Shadow `<label>` around the `label` slot referenced by `aria-labelledby` (Chromium names it from the slotted text, measured via CDP); `label` prop → `aria-label`; `<minnow-tooltip>` describes it through the `[descriptionTarget]()` hook |
 | Select | No visible native control to supply validity and anchor the browser's message | Hidden native `<select>` as `validationTarget()`; `validationAnchor()` returns the combobox |
 | Select | APG commit rules: focus leaving commits the active option; the HTML pick algorithm would fire events when the current option is re-picked; the custom list replaces the platform picker on touch | Commit on focus loss (decision K; hover never moves the active option); `input` / `change` only when the value changes (G); custom list everywhere until Firefox ships customizable select (M); touch checked in Stage 9 |
 | Select | Escape inside a modal `<dialog>`; with a `<minnow-tooltip>` on the select both listen for Escape | Consume Escape only while the list is open (tested: the dialog stays open). With a tooltip, the first Escape closes the tooltip, the second the list (documented, tested) |
 | Open-state components (Select) | Cancelable `minnow-before-close` cannot be honoured when focus is already leaving; code could open a disabled control; `input` / `change` must come before `minnow-close` | `requestOpen(next, false, afterApply)`: not cancelable for Tab and focus loss; `afterApply` commits and fires `input` / `change` before the after-event. Opening while disabled keeps `open` false |
 | Combobox | `aria-activedescendant` from input to options; uneven screen reader support | Input and listbox render in the same shadow root; options mirrored from light-DOM data elements; extra screen reader matrix |
+| Copy Button | A status live region inside a shadow root may not be announced by every screen reader (Chromium exposes it as a polite, atomic status, measured via CDP 2026-11-29; announcements unverified), and the same message twice may be announced once; Playwright grants clipboard permission in Chromium only; `navigator.clipboard.writeText()` needs a secure context, a user activation, and `clipboard-write` in iframes | Render the `role="status"` region empty before any copy; clear it, then set it one frame later; stub `writeText` in unit tests and check real copying in Stage 9; any clipboard failure shows the error state and fires `minnow-copy-error`. Confirm the announcements in Stage 9 (copy-button.spec.md, Flagged risks) |
+| Alert | A live region must exist before its content changes: an alert inserted with its message already inside is generally not announced, and alerts present at page load aren't announced. A live role set through `ElementInternals` must still behave as a live region | Role on the host through `ElementInternals` (`alert`, or `status` with `polite`); Chromium exposes it like a native `role="alert"` (live, atomic; measured via CDP 2026-11-29). An alert connected after load hides its content and reveals it two frames later, so the insertion is announced; one connected while the document is loading is shown at once. `announce()` repeats a message. Tests stub `document.readyState` to cover the loading case. Announcements are confirmed in Stage 9 |
+| Card | A whole-card click area needs a pseudo-element on the card's link, but `::slotted()` cannot select descendants, so shadow styles cannot stretch an author's link inside a slotted heading; the stretched area would also cover body text and links | Card stays a plain container: the author's heading and link are light DOM, so the docs give a CSS recipe (stretched `::after` on the heading link, body and actions raised above it); `:host` is `position: relative` so the recipe's area covers the card. Card warns once per page when its content has no heading |
+| Forced colors (all components; found in Card) | CSS Color Adjustment computes `box-shadow` to `none`, and Chromium and Firefox do so, but WebKit under Playwright's forced-colors emulation keeps an author's shadow when it comes through a component token | Inside `@media (forced-colors: active)`, set `box-shadow: none` directly on the element, not through a token an author can override; verify on a real Windows Contrast theme in Stage 9 |
 
 New difficulties found during a build are added to this table in the same PR.
 
@@ -272,10 +306,31 @@ A component is done when all 10 stages meet their criteria and this checklist pa
 | 2 | Checkbox | First value-bearing form control; establishes the form mixin |
 | 3 | Switch | Reuses the checkbox form machinery; first host-role control |
 | 4 | Disclosure | Simplest show/hide; establishes the `open` API and events |
-| 5 | Accordion | Composes Disclosure; first parent/child coordination |
-| 6 | Tabs | First composite widget; establishes the roving tabindex controller |
-| 7 | Dialog | First overlay; establishes focus restoration and top-layer use |
-| 8 | Tooltip | First anchored popover; establishes the cross-root description controller |
-| 9 | Menu Button | Combines Button, popover, and roving focus |
-| 10 | Select | Select-only combobox: first listbox with `aria-activedescendant`, type-ahead, and `minnow-option`; after Tooltip (select.spec.md decision H) |
-| 11 | Combobox | Hardest pattern; depends on everything above |
+| 5 | Card | No APG pattern: a plain content container (heading, media, body, actions); depends only on tokens and Button, so it is next (card.spec.md) |
+| 6 | Copy Button | Button pattern plus a clipboard write and a status live region; depends only on Button and the description controller; the docs site's copy controls switch to it (copy-button.spec.md decision 6) |
+| 7 | Accordion | Composes Disclosure; first parent/child coordination |
+| 8 | Tabs | First composite widget; establishes the roving tabindex controller |
+| 9 | Dialog | First overlay; establishes focus restoration and top-layer use |
+| 10 | Tooltip | First anchored popover; establishes the cross-root description controller |
+| 11 | Menu Button | Combines Button, popover, and roving focus |
+| 12 | Select | Select-only combobox: first listbox with `aria-activedescendant`, type-ahead, and `minnow-option`; after Tooltip (select.spec.md decision H) |
+| 13 | Alert | Live-region announcements; Alert Dialog and Carousel reuse them |
+| 14 | Alert Dialog | Dialog plus Alert: the alertdialog role with its message as the description |
+| 15 | Link | Native-first link with consistent focus, visited, and current-page styles |
+| 16 | Landmarks | Labelled landmark regions; Breadcrumb's nav builds on it |
+| 17 | Breadcrumb | Links in a nav with aria-current; after Link and Landmarks |
+| 18 | Meter | Read-only range value; the first half of Slider's range model |
+| 19 | Slider | Establishes the range value model (min, max, step, keys) and pointer dragging |
+| 20 | Multi-Thumb Slider | Slider with two values in one form control |
+| 21 | Spinbutton | Slider's range model in a text field |
+| 22 | Window Splitter | Slider's range model on a focusable separator |
+| 23 | Radio Group | Checkbox's checked state plus Tabs' roving tabindex across shadow roots |
+| 24 | Toolbar | Roving tabindex over nested controls (Button, Radio Group, Menu Button) |
+| 25 | Menubar | Composes Menu Button; adds submenus |
+| 26 | Feed | Card articles in a feed, Page Up / Page Down |
+| 27 | Carousel | Button, Tabs (slide picker), and Alert (announcements) |
+| 28 | Listbox | Standalone listbox and multi-select from Select's minnow-option |
+| 29 | Combobox | Hardest pattern; depends on Select and Listbox |
+| 30 | Table | Native table semantics plus sortable headers (aria-sort); before Treegrid |
+| 31 | Treeview | Roving tabindex, type-ahead, and the open contract for branches |
+| 32 | Treegrid | Treeview plus grid navigation; last |

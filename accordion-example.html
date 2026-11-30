@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Accordion test page</title>
+    <link rel="stylesheet" href="/src/tokens/tokens.css" />
+    <style>
+      body {
+        font-family: system-ui, sans-serif;
+        line-height: 1.5;
+        margin: 0;
+        padding: 1rem;
+        color: var(--minnow-color-text);
+        background: var(--minnow-color-surface);
+      }
+      main {
+        max-inline-size: 48rem;
+        margin-inline: auto;
+      }
+      .stage9-example {
+        margin-block: 2rem;
+        padding-block-start: 1rem;
+        border-block-start: 1px solid var(--minnow-color-border-subtle);
+      }
+      .stage9-label {
+        font-size: 1rem;
+        margin: 0 0 0.75rem;
+      }
+    </style>
+    <script type="importmap">
+      {
+        "imports": {
+          "lit": "/node_modules/lit/index.js",
+          "lit/": "/node_modules/lit/",
+          "lit-html": "/node_modules/lit-html/lit-html.js",
+          "lit-html/": "/node_modules/lit-html/",
+          "lit-element/": "/node_modules/lit-element/",
+          "@lit/reactive-element": "/node_modules/@lit/reactive-element/reactive-element.js",
+          "@lit/reactive-element/": "/node_modules/@lit/reactive-element/"
+        }
+      }
+    </script>
+    <script type="module" src="/dist/index.js"></script>
+  </head>
+  <body>
+    <main>
+      <h1>Accordion test page</h1>
+      <p>
+        Stage 9 test page, generated from <code>src/components/accordion/accordion.docs.md</code>.
+        Scenarios and steps: <code>src/components/accordion/accordion.spec.md</code>, "Screen reader
+        results".
+      </p>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: default</h2>
+        <minnow-accordion style="max-inline-size: 32rem">
+          <minnow-accordion-item>
+            <span slot="summary">Shipping</span>
+            <p>Orders ship in 2–3 working days. Tracking arrives by email.</p>
+          </minnow-accordion-item>
+          <minnow-accordion-item>
+            <span slot="summary">Returns</span>
+            <p>Free returns within 30 days. <a href="#returns">Read the policy</a>.</p>
+          </minnow-accordion-item>
+          <minnow-accordion-item>
+            <span slot="summary">Warranty</span>
+            <p>Two years on every product.</p>
+          </minnow-accordion-item>
+        </minnow-accordion>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: open</h2>
+        <minnow-accordion style="max-inline-size: 32rem">
+          <minnow-accordion-item open>
+            <span slot="summary">What's new</span>
+            <p>A dark theme, and copy buttons on every code sample.</p>
+          </minnow-accordion-item>
+          <minnow-accordion-item>
+            <span slot="summary">Known issues</span>
+            <p>None this week.</p>
+          </minnow-accordion-item>
+        </minnow-accordion>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: exclusive</h2>
+        <minnow-accordion exclusive style="max-inline-size: 32rem">
+          <minnow-accordion-item open>
+            <span slot="summary">Pay by card</span>
+            <p>Visa, Mastercard, and American Express.</p>
+          </minnow-accordion-item>
+          <minnow-accordion-item>
+            <span slot="summary">Pay by bank transfer</span>
+            <p>We email the details after you order.</p>
+          </minnow-accordion-item>
+          <minnow-accordion-item>
+            <span slot="summary">Pay on delivery</span>
+            <p>Cash or card, to the courier.</p>
+          </minnow-accordion-item>
+        </minnow-accordion>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: heading-level</h2>
+        <section aria-labelledby="faq-title" style="max-inline-size: 32rem">
+          <h2 id="faq-title">Frequently asked questions</h2>
+          <minnow-accordion heading-level="3">
+            <minnow-accordion-item>
+              <span slot="summary">Can I change my order?</span>
+              <p>Yes, until it ships.</p>
+            </minnow-accordion-item>
+            <minnow-accordion-item>
+              <span slot="summary">Do you ship abroad?</span>
+              <p>To most of Europe.</p>
+            </minnow-accordion-item>
+          </minnow-accordion>
+        </section>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: regions</h2>
+        <minnow-accordion regions heading-level="3" style="max-inline-size: 32rem">
+          <minnow-accordion-item open>
+            <span slot="summary">Billing address</span>
+            <h4 style="margin-block: 0 0.5rem">Street</h4>
+            <p>12 Harbour Road</p>
+          </minnow-accordion-item>
+          <minnow-accordion-item>
+            <span slot="summary">Delivery address</span>
+            <p>Same as billing.</p>
+          </minnow-accordion-item>
+        </minnow-accordion>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: form</h2>
+        <form style="max-inline-size: 32rem" onsubmit="event.preventDefault()">
+          <minnow-accordion>
+            <minnow-accordion-item open>
+              <span slot="summary">Personal information</span>
+              <p>
+                <label>Name <input name="name" autocomplete="name" /></label>
+              </p>
+              <p>
+                <label>Email <input name="email" type="email" autocomplete="email" /></label>
+              </p>
+            </minnow-accordion-item>
+            <minnow-accordion-item>
+              <span slot="summary">Shipping address</span>
+              <p>
+                <label>Street <input name="street" autocomplete="street-address" /></label>
+              </p>
+              <p>
+                <label>City <input name="city" autocomplete="address-level2" /></label>
+              </p>
+            </minnow-accordion-item>
+          </minnow-accordion>
+          <p><minnow-button type="submit">Continue</minnow-button></p>
+        </form>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: nested</h2>
+        <minnow-accordion style="max-inline-size: 32rem">
+          <minnow-accordion-item open>
+            <span slot="summary">Account</span>
+            <minnow-accordion heading-level="4">
+              <minnow-accordion-item>
+                <span slot="summary">Password</span>
+                <p>Last changed in March.</p>
+              </minnow-accordion-item>
+              <minnow-accordion-item>
+                <span slot="summary">Two-step sign-in</span>
+                <p>On, with an authenticator app.</p>
+              </minnow-accordion-item>
+            </minnow-accordion>
+          </minnow-accordion-item>
+          <minnow-accordion-item>
+            <span slot="summary">Notifications</span>
+            <p>Email only.</p>
+          </minnow-accordion-item>
+        </minnow-accordion>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: rtl</h2>
+        <div dir="rtl" lang="ar">
+          <minnow-accordion style="max-inline-size: 32rem">
+            <minnow-accordion-item open>
+              <span slot="summary">الشحن</span>
+              <p>يُشحن الطلب خلال يومين إلى ثلاثة أيام عمل.</p>
+            </minnow-accordion-item>
+            <minnow-accordion-item>
+              <span slot="summary">الإرجاع</span>
+              <p>إرجاع مجاني خلال ثلاثين يوماً.</p>
+            </minnow-accordion-item>
+          </minnow-accordion>
+        </div>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: theming-tokens</h2>
+        <style>
+          .faq-accordion {
+            --minnow-accordion-radius: 0.75rem;
+            --minnow-accordion-bg: var(--minnow-color-surface-raised);
+            --minnow-disclosure-padding-block: 1rem;
+          }
+        </style>
+        <minnow-accordion class="faq-accordion" style="max-inline-size: 32rem">
+          <minnow-accordion-item>
+            <span slot="summary">Roomier headers</span>
+            <p>Rounder corners, a raised background, and taller headers.</p>
+          </minnow-accordion-item>
+          <minnow-accordion-item>
+            <span slot="summary">Same structure</span>
+            <p>Headings and buttons are unchanged.</p>
+          </minnow-accordion-item>
+        </minnow-accordion>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: theming-parts</h2>
+        <style>
+          .quiet-accordion::part(base) {
+            border-inline: none;
+            border-radius: 0;
+          }
+          .quiet-accordion minnow-accordion-item::part(summary) {
+            font-weight: 500;
+          }
+        </style>
+        <minnow-accordion class="quiet-accordion" style="max-inline-size: 32rem">
+          <minnow-accordion-item>
+            <span slot="summary">No side edges</span>
+            <p>Only the dividers and the top and bottom edges remain.</p>
+          </minnow-accordion-item>
+          <minnow-accordion-item>
+            <span slot="summary">Lighter titles</span>
+            <p>A medium weight for the summaries.</p>
+          </minnow-accordion-item>
+        </minnow-accordion>
+      </div>
+    </main>
+  </body>
+</html>

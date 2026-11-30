@@ -1,0 +1,18 @@
+---
+/** The planned components, in build order, with their APG patterns. */
+import { planned } from '../data/components.mjs';
+---
+
+<ol class="minnow-planned">
+  {
+    planned.map((p) => (
+      <li>
+        <strong>{p.title}</strong>
+        <span>{p.note}.</span>
+        <span>
+          Pattern: <a href={p.url}>{p.pattern}</a>
+        </span>
+      </li>
+    ))
+  }
+</ol>

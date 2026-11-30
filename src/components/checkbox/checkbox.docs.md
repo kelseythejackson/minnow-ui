@@ -24,48 +24,10 @@ import 'minnow/checkbox'; // registers <minnow-checkbox>
 Put the label text inside the element. It names the checkbox, and clicking it toggles the
 checkbox.
 
-### Plain HTML setup (no bundler)
+### Plain HTML setup
 
-Every example on this page runs in plain HTML. To try one:
-
-1. In the repository, run `npm install` and `npm run build`.
-2. Save the page below as `checkbox-example.html` in the repository root.
-3. Paste an example where the comment says, run `python3 -m http.server 8000` from the
-   repository root, and open `http://localhost:8000/checkbox-example.html`.
-
-```html
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <title>minnow-checkbox example</title>
-    <link rel="stylesheet" href="/src/tokens/tokens.css" />
-    <script type="importmap">
-      {
-        "imports": {
-          "lit": "/node_modules/lit/index.js",
-          "lit/": "/node_modules/lit/",
-          "lit-html": "/node_modules/lit-html/lit-html.js",
-          "lit-html/": "/node_modules/lit-html/",
-          "lit-element/": "/node_modules/lit-element/",
-          "@lit/reactive-element": "/node_modules/@lit/reactive-element/reactive-element.js",
-          "@lit/reactive-element/": "/node_modules/@lit/reactive-element/"
-        }
-      }
-    </script>
-    <script type="module" src="/dist/index.js"></script>
-  </head>
-  <body>
-    <main>
-      <h1>minnow-checkbox example</h1>
-      <!-- Paste an example here. -->
-    </main>
-  </body>
-</html>
-```
-
-The page loads `tokens.css`. Without it the checkbox still works, but has no default colors or
-sizes, because component tokens fall back to the semantic tokens defined there.
+Every example on this page runs in plain HTML. Set up a test page once, as described in
+[Get started](/get-started/#use-in-plain-html), then paste an example into it.
 
 ## Examples
 
@@ -340,7 +302,7 @@ None of them reach listeners while the checkbox is disabled.
 | Token                                     | Falls back to                    |
 | ----------------------------------------- | -------------------------------- |
 | `--minnow-checkbox-size`                  | `--minnow-control-size`          |
-| `--minnow-checkbox-radius`                | `--minnow-radius-sm`             |
+| `--minnow-checkbox-radius`                | `--minnow-radius-box`            |
 | `--minnow-checkbox-border-width`          | `--minnow-border-width`          |
 | `--minnow-checkbox-border-color`          | `--minnow-color-border`          |
 | `--minnow-checkbox-border-color-hover`    | `--minnow-color-action-bg`       |
@@ -380,6 +342,7 @@ None of them reach listeners while the checkbox is disabled.
   focus them on click. `<minnow-checkbox>` behaves exactly like a native checkbox here.
 - **Forced colors** (e.g. Windows Contrast themes): the box keeps a visible border, the
   checkmark uses the text color, and disabled checkboxes use `GrayText`.
+- **Reduced motion:** the box fills and the checkmark appears instantly instead of drawing in.
 - **Target size:** the box is 16 CSS px by default, but the clickable area (box plus label) is
   at least 24×24 CSS px.
 

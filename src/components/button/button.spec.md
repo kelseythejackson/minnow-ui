@@ -93,7 +93,7 @@ No other keys. Both rows come from the APG Keyboard Interaction section.
   has no documented target of its own.
 - Indicator: `:focus-visible` on `[part='base']`, drawn with `outline` using the focus ring tokens
   (`--minnow-focus-ring-width` / `-offset` / `-color`), at least 3:1 against the surface
-  (6.40:1 with the current placeholder tokens). `outline` survives forced-colors mode.
+  (18.73:1 with the Ink tokens). `outline` survives forced-colors mode.
 
 ## Flagged risks
 
@@ -195,7 +195,8 @@ Form `submit` and `reset` events are fired by the form itself, as with a native 
 | `--minnow-button-padding-block`        | `--minnow-space-2`                 | Block padding                                                                                                                                                           |
 | `--minnow-button-padding-inline`       | `--minnow-space-4`                 | Inline padding                                                                                                                                                          |
 | `--minnow-button-gap`                  | `--minnow-space-2`                 | Space between `start`, label, and `end`                                                                                                                                 |
-| `--minnow-button-radius`               | `--minnow-radius-md`               | Corner radius                                                                                                                                                           |
+| `--minnow-button-radius`               | `--minnow-radius-control`          | Corner radius                                                                                                                                                           |
+| `--minnow-button-font-weight`          | `--minnow-font-weight-strong`      | Label weight                                                                                                                                                            |
 | `--minnow-button-focus-ring-color`     | `--minnow-focus-ring-color`        | Focus outline color                                                                                                                                                     |
 | `--minnow-button-focus-ring-width`     | `--minnow-focus-ring-width`        | Focus outline width                                                                                                                                                     |
 | `--minnow-button-focus-ring-offset`    | `--minnow-focus-ring-offset`       | Focus outline offset                                                                                                                                                    |
@@ -210,10 +211,11 @@ text for a pressed toggle (state otherwise shown only by background), and
 `--minnow-button-fg-disabled: GrayText`, and `--minnow-button-border-color: ButtonBorder` so the
 button has a visible edge. Do not use `forced-color-adjust: none`.
 
-Contrast with the current placeholder tokens (from `src/tokens/tokens.css`): fg on bg 6.40:1,
-on hover 8.39:1, on active / pressed 10.43:1, disabled 4.92:1. A pressed toggle also shows an
-inner ring in `--minnow-button-border-color-pressed` (white on the pressed background, 10.43:1),
-so pressed differs by more than color alone.
+Contrast with the Ink tokens (from `src/tokens/tokens.css`, light theme): fg on bg 18.73:1,
+on hover 14.35:1, on active / pressed 10.86:1, disabled 4.65:1. A pressed toggle also shows an
+inner ring in `--minnow-button-border-color-pressed` (white on the pressed background, 10.86:1),
+so pressed differs by more than color alone. Background, border, and text colors ease over
+`--minnow-motion-duration-short`, which is 0s under `prefers-reduced-motion: reduce`.
 
 ### Form behavior
 
@@ -379,7 +381,7 @@ Versions tested: iOS \_\_\_, device \_\_\_
 | Forced colors        | Windows: Settings, Accessibility, Contrast themes, pick one. Buttons have a visible border; pressed toggle uses the highlight color; disabled text is gray. Safari: record "n/a" if the platform has no forced-colors mode. |        |      |         |                |              |
 | RTL                  | The Arabic example: "+" on the right; text right-aligned; focus outline intact.                                                                                                                                             |        |      |         |                |              |
 | 200% zoom / reflow   | Zoom to 200%, and separately narrow the window to 320 CSS px wide: no clipped text, no horizontal scrolling caused by a button; labels wrap instead of overflowing.                                                         |        |      |         |                |              |
-| Reduced motion       | Turn on the OS "reduce motion" setting: nothing animates (the button has no motion either way).                                                                                                                             |        |      |         |                |              |
+| Reduced motion       | Turn on the OS "reduce motion" setting: color changes are instant (they ease over 120ms otherwise).                                                                                                                         |        |      |         |                |              |
 | Touch                | On touch devices, tapping a button does not leave a hover color behind.                                                                                                                                                     |        |      |         |                |              |
 | Form behavior        | "Buy" shows `item=Coffee&action=buy`, "Save for later" shows `action=save`; "Reset" restores "Ada"; "Search" (form attribute) navigates to `/?q=…`.                                                                         |        |      |         |                |              |
 

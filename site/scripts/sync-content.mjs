@@ -1,16 +1,26 @@
 // Generates docs site pages from the repository's sources of truth:
 //   src/components/<name>/<name>.docs.md  -> site/src/content/docs/components/<name>.mdx
 //   custom-elements.json                  -> the "API" section of each component page
-//   docs/theming.md, docs/shadow-dom-a11y.md -> site/src/content/docs/guides/*.md
+//   site/src/data/components.mjs          -> each page's facts strip and Contract section
+//   src/components/<name>/<name>.spec.md  -> screen reader results (site/src/data/generated/)
+//   docs/theming.md                       -> site/src/content/docs/theming/guide.md
+//   docs/design-system-guide.md           -> site/src/content/docs/design-system/guide.md
+//   docs/shadow-dom-a11y.md               -> site/src/content/docs/contribute/shadow-dom-a11y.md
+//   src/utilities/utilities.docs.md       -> site/src/content/docs/utilities/index.mdx
 // Generated files are git-ignored; edit the sources instead. Run via `npm run docs:sync`.
-import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { components as componentMeta } from '../src/data/components.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const contentDir = join(root, 'site', 'src', 'content', 'docs');
 const componentsOut = join(contentDir, 'components');
-const guidesOut = join(contentDir, 'guides');
+const themingOut = join(contentDir, 'theming');
+const contributeOut = join(contentDir, 'contribute');
+const designSystemOut = join(contentDir, 'design-system');
+const utilitiesOut = join(contentDir, 'utilities');
+const dataOut = join(root, 'site', 'src', 'data', 'generated');
 const manifest = JSON.parse(readFileSync(join(root, 'custom-elements.json'), 'utf8'));
 
 const GENERATED =
@@ -50,8 +60,11 @@ function table(headers, rows) {
   ].join('\n');
 }
 
-/** Builds the API section for a tag from custom-elements.json. */
-function apiSection(tagName) {
+/**
+ * Builds the API section for a tag from custom-elements.json. `heading` lets a page document a
+ * sub-element too (`## API: minnow-accordion-item`).
+ */
+function apiSection(tagName, heading = 'API') {
   const decl = manifest.modules
     .flatMap((m) => m.declarations ?? [])
     .find((d) => d.tagName === tagName);
@@ -62,7 +75,7 @@ function apiSection(tagName) {
     (m) => m.kind === 'field' && !m.static && (m.privacy ?? 'public') === 'public',
   );
   const out = [
-    '## API',
+    `## ${heading}`,
     '',
     `Generated from \`custom-elements.json\` (\`npm run docs:manifest\`).`,
     '',
@@ -108,28 +121,191 @@ function apiSection(tagName) {
   return out.join('\n');
 }
 
+/** Escapes plain text for MDX, where `<` and `{` would start JSX. */
+const mdxText = (value) =>
+  String(value)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/\{/g, '&#123;')
+    .replace(/\}/g, '&#125;')
+    .replace(/\|/g, '\\|');
+
+const PAIRINGS = [
+  ['nvda', 'NVDA + Firefox'],
+  ['voMac', 'VoiceOver + Safari (macOS)'],
+  ['voIos', 'VoiceOver + Safari (iOS)'],
+];
+
+/**
+ * Reads the Stage 9 tables in a spec: for each screen reader pairing, how many scenarios have a
+ * recorded result, and how many of those mention a failure.
+ */
+function screenReaderResults(name) {
+  const spec = readFileSync(join(root, 'src', 'components', name, `${name}.spec.md`), 'utf8');
+  const section = spec.split(/^## Screen reader results\n/m)[1]?.split(/^## /m)[0] ?? '';
+  const results = {};
+  for (const chunk of section.split(/^### /m).slice(1)) {
+    const heading = chunk.slice(0, chunk.indexOf('\n'));
+    const pairing = PAIRINGS.find(([, label]) => heading.startsWith(label));
+    if (!pairing) continue;
+    const rows = chunk
+      .split('\n')
+      .filter((line) => line.startsWith('|'))
+      .map((line) =>
+        line
+          .split('|')
+          .slice(1, -1)
+          .map((c) => c.trim()),
+      );
+    const [header, , ...body] = rows;
+    const resultCol = header ? header.findIndex((c) => /^result$/i.test(c)) : -1;
+    const values = resultCol < 0 ? [] : body.map((r) => r[resultCol] ?? '');
+    results[pairing[0]] = {
+      total: values.length,
+      recorded: values.filter(Boolean).length,
+      failed: values.filter((v) => /fail/i.test(v)).length,
+    };
+  }
+  return results;
+}
+
+/** Plain-language status for one pairing. */
+function resultStatus(r) {
+  if (!r || !r.total) return 'No test plan yet';
+  if (!r.recorded) return 'Not tested yet';
+  const base = `${r.recorded} of ${r.total} scenarios recorded`;
+  return r.failed ? `${base}, ${r.failed} with failures` : base;
+}
+
+/** The facts panel shown under a component page's introduction, with the component's drawing. */
+function factsStrip(meta) {
+  const fact = (label, value) => `  <div>\n    <dt>${label}</dt>\n    <dd>${value}</dd>\n  </div>`;
+  return [
+    '<div class="minnow-facts-panel">',
+    '<dl class="minnow-facts">',
+    fact('APG pattern', `<a href="${meta.pattern.url}">${mdxText(meta.pattern.name)}</a>`),
+    fact('Native alternative', mdxText(meta.native)),
+    fact('Forms', mdxText(meta.forms)),
+    fact('Group', mdxText(meta.group)),
+    '</dl>',
+    `<Illustration name="${meta.name}" />`,
+    '</div>',
+  ].join('\n');
+}
+
+/** The Contract section: keyboard, semantics, and screen reader status. */
+function contractSection(meta, results) {
+  const kbd = (keys) => keys.map((k) => `<kbd>${mdxText(k)}</kbd>`).join(' ');
+  return [
+    '## Contract',
+    '',
+    `What \`<minnow-${meta.name}>\` promises to keyboard and assistive technology users. The full`,
+    `record, with test steps, is in \`src/components/${meta.name}/${meta.name}.spec.md\`.`,
+    '',
+    '### Keyboard',
+    '',
+    meta.keys.length
+      ? table(
+          ['Key', 'Action'],
+          meta.keys.map(([keys, action]) => [kbd(keys), mdxText(action)]),
+        )
+      : `${mdxText(meta.noKeys ?? 'No keys of its own.')}\n`,
+    '### Semantics',
+    '',
+    table(
+      ['Aspect', 'What it is'],
+      meta.semantics.map(([item, value]) => [mdxText(item), mdxText(value)]),
+    ),
+    '### Screen readers',
+    '',
+    table(
+      ['Pairing', 'Status'],
+      PAIRINGS.map(([key, label]) => [label, resultStatus(results[key])]),
+    ),
+    'See [Screen reader support](/accessibility/screen-readers/) for every component.',
+    '',
+  ].join('\n');
+}
+
 /** Turns a component's docs.md into MDX with live examples and a generated API section. */
-function componentPage(name, markdown, order) {
+function componentPage(name, markdown, order, meta, results) {
   const { title, body } = takeTitle(markdown);
   const tagName = `minnow-${name}`;
 
   // Replace the hand-written API section (up to the next ## heading) with the generated one.
   let mdx = body.replace(/^## API\n[\s\S]*?(?=^## )/m, `${apiSection(tagName)}\n`);
+  // A sub-element's hand-written API section, headed "## API: minnow-<tag>", is generated the
+  // same way from its own manifest entry.
+  mdx = mdx.replace(
+    /^## API: (minnow-[\w-]+)\n[\s\S]*?(?=^## )/gm,
+    (_, subTag) => `${apiSection(subTag, `API: ${subTag}`)}\n`,
+  );
+
+  // Site page order: introduction and facts strip, "X or Y?" guidance, Examples, Contract, API,
+  // then the rest. The Usage section stays in docs.md, but only its "which one to use"
+  // subsections (headings ending in "?") reach the site page, promoted to ## just before
+  // Examples.
+  const firstBreak = mdx.indexOf('\n\n');
+  mdx = `${mdx.slice(0, firstBreak)}\n\n${factsStrip(meta)}${mdx.slice(firstBreak)}`;
+  const usage = mdx.match(/^## Usage\n[\s\S]*?(?=^## )/m)?.[0] ?? '';
+  const choosing = [...usage.matchAll(/^### (.+\?)\n([\s\S]*?)(?=^### |(?![\s\S]))/gm)]
+    .map(([, heading, text]) => `## ${heading}\n${text.trimEnd()}\n\n`)
+    .join('');
+  mdx = mdx.replace(usage, '');
+  mdx = mdx.replace(/^## Examples$/m, `${choosing}## Examples`);
+  const examples = mdx.search(/^## Examples$/m);
+  const api = mdx.search(/^## API$/m);
+  if (examples < 0 || api < 0 || api < examples) {
+    throw new Error(`${name}.docs.md needs ## Examples followed by ## API`);
+  }
+  mdx = `${mdx.slice(0, api)}${contractSection(meta, results)}\n${mdx.slice(api)}`;
 
   // Links to files that are not site pages become repository paths.
   mdx = mdx.replace(/\[`?([\w.-]+\.md)`?\]\(\.\/([\w.-]+\.md)\)/g, `\`src/components/${name}/$2\``);
 
-  // Every ```html block marked <!-- example: id --> becomes a live example plus its source.
-  mdx = mdx.replace(/```html\n<!-- example: ([\w-]+) -->\n([\s\S]*?)```/g, (_, id, source) => {
-    return `<Example name=${yamlString(id)} code={${JSON.stringify(source)}} />\n\n\`\`\`html\n${source}\`\`\``;
-  });
+  mdx = liveExamples(mdx);
 
   return [
     '---',
     `title: ${yamlString(title)}`,
-    `description: ${yamlString(firstParagraph(body))}`,
+    `description: ${yamlString(meta.summary)}`,
     `sidebar:`,
     `  order: ${order}`,
+    '---',
+    '',
+    GENERATED,
+    '',
+    `import Example from '../../../components/Example.astro';`,
+    `import Illustration from '../../../components/Illustration.astro';`,
+    '',
+    mdx.trim(),
+    '',
+  ].join('\n');
+}
+
+/**
+ * Every ```html block marked <!-- example: id --> becomes a live example plus its source.
+ * `layout: 'block'` gives the canvas normal block flow instead of the centered flex row, for
+ * examples that are themselves layouts (the utilities page).
+ */
+function liveExamples(mdx, layout) {
+  const layoutProp = layout ? ` layout=${yamlString(layout)}` : '';
+  return mdx.replace(/```html\n<!-- example: ([\w-]+) -->\n([\s\S]*?)```/g, (_, id, source) => {
+    return `<Example name=${yamlString(id)}${layoutProp} code={${JSON.stringify(source)}} />\n\n\`\`\`html\n${source}\`\`\``;
+  });
+}
+
+/** The utility classes guide: src/utilities/utilities.docs.md with live examples. */
+function utilitiesPage(markdown) {
+  const { title, body } = takeTitle(markdown);
+  // The spec link becomes a repository path; it isn't a site page.
+  let mdx = body.replace(/\[`?([\w.-]+\.md)`?\]\(\.\/([\w.-]+\.md)\)/g, '`src/utilities/$2`');
+  mdx = liveExamples(mdx, 'block');
+  return [
+    '---',
+    `title: ${yamlString(title)}`,
+    `description: ${yamlString(firstParagraph(body))}`,
     '---',
     '',
     GENERATED,
@@ -164,26 +340,106 @@ function guidePage(markdown, order) {
   ].join('\n');
 }
 
-for (const dir of [componentsOut, guidesOut]) {
+for (const dir of [
+  componentsOut,
+  themingOut,
+  contributeOut,
+  designSystemOut,
+  utilitiesOut,
+  dataOut,
+]) {
   rmSync(dir, { recursive: true, force: true });
   mkdirSync(dir, { recursive: true });
 }
+// The old output folder, from before the guides were split by audience.
+rmSync(join(contentDir, 'guides'), { recursive: true, force: true });
 
-const componentNames = readdirSync(join(root, 'src', 'components'), { withFileTypes: true })
-  .filter((d) => d.isDirectory())
-  .map((d) => d.name)
-  .filter((name) => existsSync(join(root, 'src', 'components', name, `${name}.docs.md`)))
-  .sort();
-
-componentNames.forEach((name, i) => {
-  const source = readFileSync(join(root, 'src', 'components', name, `${name}.docs.md`), 'utf8');
-  writeFileSync(join(componentsOut, `${name}.mdx`), componentPage(name, source, i + 1));
+const allResults = {};
+componentMeta.forEach((meta, i) => {
+  const { name } = meta;
+  const docsPath = join(root, 'src', 'components', name, `${name}.docs.md`);
+  if (!existsSync(docsPath)) throw new Error(`${name} is in components.mjs but has no docs.md`);
+  allResults[name] = screenReaderResults(name);
+  const source = readFileSync(docsPath, 'utf8');
+  writeFileSync(
+    join(componentsOut, `${name}.mdx`),
+    componentPage(name, source, i + 1, meta, allResults[name]),
+  );
 });
+writeFileSync(
+  join(dataOut, 'screen-readers.json'),
+  JSON.stringify(
+    Object.fromEntries(
+      Object.entries(allResults).map(([name, r]) => [
+        name,
+        Object.fromEntries(
+          PAIRINGS.map(([key]) => [key, { ...r[key], status: resultStatus(r[key]) }]),
+        ),
+      ]),
+    ),
+    null,
+    2,
+  ),
+);
 
-const guides = ['theming', 'shadow-dom-a11y'];
-guides.forEach((slug, i) => {
+writeFileSync(
+  join(componentsOut, 'planned.mdx'),
+  [
+    '---',
+    'title: Planned components',
+    'description: The components Minnow will build next, in build order.',
+    'sidebar:',
+    `  order: ${componentMeta.length + 1}`,
+    '---',
+    '',
+    GENERATED,
+    '',
+    "import PlannedList from '../../../components/PlannedList.astro';",
+    '',
+    'These come next, in this order. Each follows a WAI-ARIA APG pattern and goes through the same',
+    'build stages as the components already here.',
+    '',
+    '<PlannedList />',
+    '',
+  ].join('\n'),
+);
+
+const guides = [
+  ['theming', themingOut, 'guide'],
+  ['shadow-dom-a11y', contributeOut, 'shadow-dom-a11y'],
+  ['design-system-guide', designSystemOut, 'guide'],
+];
+guides.forEach(([slug, dir, file]) => {
   const source = readFileSync(join(root, 'docs', `${slug}.md`), 'utf8');
-  writeFileSync(join(guidesOut, `${slug}.md`), guidePage(source, i + 1));
+  writeFileSync(join(dir, `${file}.md`), guidePage(source, 1));
 });
+writeFileSync(
+  join(utilitiesOut, 'index.mdx'),
+  utilitiesPage(readFileSync(join(root, 'src', 'utilities', 'utilities.docs.md'), 'utf8')),
+);
+writeFileSync(
+  join(themingOut, 'tokens.mdx'),
+  [
+    '---',
+    'title: Token reference',
+    'description: Every semantic color token, with its light and dark value.',
+    'sidebar:',
+    '  order: 2',
+    '---',
+    '',
+    GENERATED,
+    '',
+    "import TokenTable from '../../../components/TokenTable.astro';",
+    '',
+    'Read from `src/tokens/tokens.css`. Override these on `:root`, or on any element to theme part',
+    'of a page. Set `data-minnow-theme` to `"dark"`, `"light"`, or `"system"` to choose the column',
+    'that applies; see the [theming guide](/theming/guide/#dark-theme).',
+    '',
+    '<TokenTable />',
+    '',
+  ].join('\n'),
+);
 
-console.log(`docs:sync: ${componentNames.length} component page(s), ${guides.length} guide(s)`);
+console.log(
+  `docs:sync: ${componentMeta.length} component page(s), planned list, ${guides.length} guide(s), utilities, token reference`,
+);

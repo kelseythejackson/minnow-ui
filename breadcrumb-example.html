@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Breadcrumb test page</title>
+    <link rel="stylesheet" href="/src/tokens/tokens.css" />
+    <style>
+      body {
+        font-family: system-ui, sans-serif;
+        line-height: 1.5;
+        margin: 0;
+        padding: 1rem;
+        color: var(--minnow-color-text);
+        background: var(--minnow-color-surface);
+      }
+      main {
+        max-inline-size: 48rem;
+        margin-inline: auto;
+      }
+      .stage9-example {
+        margin-block: 2rem;
+        padding-block-start: 1rem;
+        border-block-start: 1px solid var(--minnow-color-border-subtle);
+      }
+      .stage9-label {
+        font-size: 1rem;
+        margin: 0 0 0.75rem;
+      }
+    </style>
+    <script type="importmap">
+      {
+        "imports": {
+          "lit": "/node_modules/lit/index.js",
+          "lit/": "/node_modules/lit/",
+          "lit-html": "/node_modules/lit-html/lit-html.js",
+          "lit-html/": "/node_modules/lit-html/",
+          "lit-element/": "/node_modules/lit-element/",
+          "@lit/reactive-element": "/node_modules/@lit/reactive-element/reactive-element.js",
+          "@lit/reactive-element/": "/node_modules/@lit/reactive-element/"
+        }
+      }
+    </script>
+    <script type="module" src="/dist/index.js"></script>
+  </head>
+  <body>
+    <main>
+      <h1>Breadcrumb test page</h1>
+      <p>
+        Stage 9 test page, generated from <code>src/components/breadcrumb/breadcrumb.docs.md</code>.
+        Scenarios and steps: <code>src/components/breadcrumb/breadcrumb.spec.md</code>, "Screen
+        reader results".
+      </p>
+      <p><input aria-label="Start here" /></p>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: default</h2>
+        <minnow-breadcrumb>
+          <minnow-breadcrumb-item href="/">Home</minnow-breadcrumb-item>
+          <minnow-breadcrumb-item href="/components/">Components</minnow-breadcrumb-item>
+          <minnow-breadcrumb-item href="/components/breadcrumb/">Breadcrumb</minnow-breadcrumb-item>
+        </minnow-breadcrumb>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: text</h2>
+        <minnow-breadcrumb>
+          <minnow-breadcrumb-item href="/">Home</minnow-breadcrumb-item>
+          <minnow-breadcrumb-item href="/shop/">Shop</minnow-breadcrumb-item>
+          <minnow-breadcrumb-item>Rain jackets</minnow-breadcrumb-item>
+        </minnow-breadcrumb>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: authored-current</h2>
+        <minnow-breadcrumb>
+          <minnow-breadcrumb-item href="/">Home</minnow-breadcrumb-item>
+          <minnow-breadcrumb-item href="/guides/" current>Guides</minnow-breadcrumb-item>
+          <minnow-breadcrumb-item href="/guides/theming/">Theming</minnow-breadcrumb-item>
+        </minnow-breadcrumb>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: label</h2>
+        <minnow-breadcrumb label="Fil d’Ariane">
+          <minnow-breadcrumb-item href="/fr/">Accueil</minnow-breadcrumb-item>
+          <minnow-breadcrumb-item href="/fr/docs/">Documentation</minnow-breadcrumb-item>
+          <minnow-breadcrumb-item href="/fr/docs/breadcrumb/">Fil d’Ariane</minnow-breadcrumb-item>
+        </minnow-breadcrumb>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: wrap</h2>
+        <div style="max-inline-size: 16rem">
+          <minnow-breadcrumb>
+            <minnow-breadcrumb-item href="/">Home</minnow-breadcrumb-item>
+            <minnow-breadcrumb-item href="/accessibility/">Accessibility</minnow-breadcrumb-item>
+            <minnow-breadcrumb-item href="/accessibility/keyboard/"
+              >Keyboard map</minnow-breadcrumb-item
+            >
+            <minnow-breadcrumb-item href="/accessibility/keyboard/exceptions/"
+              >Exceptions</minnow-breadcrumb-item
+            >
+          </minnow-breadcrumb>
+        </div>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: rtl</h2>
+        <div dir="rtl" lang="ar">
+          <minnow-breadcrumb label="مسار التنقل">
+            <minnow-breadcrumb-item href="/ar/">الرئيسية</minnow-breadcrumb-item>
+            <minnow-breadcrumb-item href="/ar/docs/">المستندات</minnow-breadcrumb-item>
+            <minnow-breadcrumb-item href="/ar/docs/breadcrumb/">مسار التنقل</minnow-breadcrumb-item>
+          </minnow-breadcrumb>
+        </div>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: theming</h2>
+        <style>
+          .roomy-breadcrumb {
+            --minnow-breadcrumb-gap: 0.75rem;
+            --minnow-breadcrumb-separator-color: var(--minnow-color-border);
+          }
+        </style>
+        <minnow-breadcrumb class="roomy-breadcrumb">
+          <minnow-breadcrumb-item href="/">Home</minnow-breadcrumb-item>
+          <minnow-breadcrumb-item href="/blog/">Blog</minnow-breadcrumb-item>
+          <minnow-breadcrumb-item>Release notes</minnow-breadcrumb-item>
+        </minnow-breadcrumb>
+      </div>
+    </main>
+  </body>
+</html>

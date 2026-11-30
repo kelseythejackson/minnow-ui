@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Menu Button test page</title>
+    <link rel="stylesheet" href="/src/tokens/tokens.css" />
+    <style>
+      body {
+        font-family: system-ui, sans-serif;
+        line-height: 1.5;
+        margin: 0;
+        padding: 1rem;
+        color: var(--minnow-color-text);
+        background: var(--minnow-color-surface);
+      }
+      main {
+        max-inline-size: 48rem;
+        margin-inline: auto;
+      }
+      .stage9-example {
+        margin-block: 2rem;
+        padding-block-start: 1rem;
+        border-block-start: 1px solid var(--minnow-color-border-subtle);
+      }
+      .stage9-label {
+        font-size: 1rem;
+        margin: 0 0 0.75rem;
+      }
+    </style>
+    <script type="importmap">
+      {
+        "imports": {
+          "lit": "/node_modules/lit/index.js",
+          "lit/": "/node_modules/lit/",
+          "lit-html": "/node_modules/lit-html/lit-html.js",
+          "lit-html/": "/node_modules/lit-html/",
+          "lit-element/": "/node_modules/lit-element/",
+          "@lit/reactive-element": "/node_modules/@lit/reactive-element/reactive-element.js",
+          "@lit/reactive-element/": "/node_modules/@lit/reactive-element/"
+        }
+      }
+    </script>
+    <script type="module" src="/dist/index.js"></script>
+  </head>
+  <body>
+    <main>
+      <h1>Menu Button test page</h1>
+      <p>
+        Stage 9 test page, generated from
+        <code>src/components/menu-button/menu-button.docs.md</code>. Scenarios and steps:
+        <code>src/components/menu-button/menu-button.spec.md</code>, "Screen reader results".
+      </p>
+      <p><input aria-label="Start here" /></p>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: default</h2>
+        <minnow-menu-button id="actions-menu">
+          <span slot="button">Actions</span>
+          <minnow-menu-item value="rename">Rename</minnow-menu-item>
+          <minnow-menu-item value="duplicate">Duplicate</minnow-menu-item>
+          <minnow-menu-item value="archive">Archive</minnow-menu-item>
+          <hr />
+          <minnow-menu-item value="delete">Delete</minnow-menu-item>
+        </minnow-menu-button>
+        <p id="actions-result" role="status"></p>
+
+        <script>
+          document.querySelector('#actions-menu').addEventListener('minnow-select', (event) => {
+            document.querySelector('#actions-result').textContent = `Chose: ${event.detail.value}`;
+          });
+        </script>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: checkable</h2>
+        <minnow-menu-button id="view-menu">
+          <span slot="button">View</span>
+          <minnow-menu-item type="checkbox" value="wrap" checked>Word wrap</minnow-menu-item>
+          <minnow-menu-item type="checkbox" value="numbers">Line numbers</minnow-menu-item>
+          <hr />
+          <minnow-menu-group label="Sort by">
+            <minnow-menu-item type="radio" value="name" checked>Name</minnow-menu-item>
+            <minnow-menu-item type="radio" value="date">Date modified</minnow-menu-item>
+            <minnow-menu-item type="radio" value="size">Size</minnow-menu-item>
+          </minnow-menu-group>
+        </minnow-menu-button>
+        <p id="view-result" role="status"></p>
+
+        <script>
+          document.querySelector('#view-menu').addEventListener('minnow-select', (event) => {
+            const { value, checked } = event.detail;
+            document.querySelector('#view-result').textContent =
+              `${value}: ${checked ? 'on' : 'off'}`;
+          });
+        </script>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: shortcuts</h2>
+        <minnow-menu-button>
+          <span slot="button">Edit</span>
+          <minnow-menu-item value="undo">Undo<span slot="end">Ctrl+Z</span></minnow-menu-item>
+          <minnow-menu-item value="redo" disabled
+            >Redo<span slot="end">Ctrl+Y</span></minnow-menu-item
+          >
+          <hr />
+          <minnow-menu-item value="cut">Cut<span slot="end">Ctrl+X</span></minnow-menu-item>
+          <minnow-menu-item value="copy">Copy<span slot="end">Ctrl+C</span></minnow-menu-item>
+          <minnow-menu-item value="paste">Paste<span slot="end">Ctrl+V</span></minnow-menu-item>
+        </minnow-menu-button>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: icons</h2>
+        <minnow-menu-button>
+          <span slot="button">Share</span>
+          <minnow-menu-item value="link">
+            <svg
+              slot="start"
+              aria-hidden="true"
+              width="16"
+              height="16"
+              viewBox="0 0 16 16"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+            >
+              <path
+                d="M7 9a3 3 0 0 0 4 0l2-2a3 3 0 0 0-4-4l-1 1M9 7a3 3 0 0 0-4 0l-2 2a3 3 0 0 0 4 4l1-1"
+              />
+            </svg>
+            Copy link
+          </minnow-menu-item>
+          <minnow-menu-item value="email">
+            <svg
+              slot="start"
+              aria-hidden="true"
+              width="16"
+              height="16"
+              viewBox="0 0 16 16"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+            >
+              <path d="M2 4h12v8H2zM2 4l6 5 6-5" />
+            </svg>
+            Email
+          </minnow-menu-item>
+        </minnow-menu-button>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: icon-only</h2>
+        <minnow-menu-button id="more-menu" label="More actions">
+          <svg
+            slot="button"
+            aria-hidden="true"
+            width="16"
+            height="16"
+            viewBox="0 0 16 16"
+            fill="currentColor"
+          >
+            <circle cx="3" cy="8" r="1.5" />
+            <circle cx="8" cy="8" r="1.5" />
+            <circle cx="13" cy="8" r="1.5" />
+          </svg>
+          <minnow-menu-item value="pin">Pin</minnow-menu-item>
+          <minnow-menu-item value="mute">Mute</minnow-menu-item>
+        </minnow-menu-button>
+        <minnow-tooltip for="more-menu">More actions</minnow-tooltip>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: disabled</h2>
+        <div>
+          <minnow-menu-button disabled>
+            <span slot="button">Export</span>
+            <minnow-menu-item value="pdf">PDF</minnow-menu-item>
+            <minnow-menu-item value="csv">CSV</minnow-menu-item>
+          </minnow-menu-button>
+          <p>Export is available once the report has finished loading.</p>
+        </div>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: dialog</h2>
+        <minnow-menu-button>
+          <span slot="button">File</span>
+          <minnow-menu-item id="file-rename">Rename…</minnow-menu-item>
+          <minnow-menu-item id="file-delete">Delete…</minnow-menu-item>
+        </minnow-menu-button>
+
+        <minnow-dialog id="file-dialog">
+          <h2 slot="heading">Delete file?</h2>
+          <p>“Report.pdf” will be deleted.</p>
+          <minnow-button slot="footer" id="file-cancel" autofocus>Cancel</minnow-button>
+          <minnow-button slot="footer" id="file-confirm">Delete</minnow-button>
+        </minnow-dialog>
+
+        <script>
+          const fileDialog = document.querySelector('#file-dialog');
+          document.querySelector('#file-delete').addEventListener('click', () => fileDialog.show());
+          document
+            .querySelector('#file-cancel')
+            .addEventListener('click', () => fileDialog.requestClose('cancel'));
+          document
+            .querySelector('#file-confirm')
+            .addEventListener('click', () => fileDialog.requestClose('delete'));
+        </script>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: rtl</h2>
+        <div dir="rtl" lang="ar">
+          <minnow-menu-button>
+            <span slot="button">إجراءات</span>
+            <minnow-menu-item value="rename">إعادة تسمية</minnow-menu-item>
+            <minnow-menu-item value="duplicate">تكرار</minnow-menu-item>
+            <minnow-menu-item value="delete">حذف</minnow-menu-item>
+          </minnow-menu-button>
+        </div>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: theming-tokens</h2>
+        <style>
+          .quiet-menu {
+            --minnow-button-bg: transparent;
+            --minnow-button-fg: var(--minnow-color-text);
+            --minnow-button-border-color: var(--minnow-color-border);
+            --minnow-menu-radius: 4px;
+            --minnow-menu-item-padding-block: 0.75rem;
+          }
+        </style>
+        <minnow-menu-button class="quiet-menu">
+          <span slot="button">Options</span>
+          <minnow-menu-item>Settings</minnow-menu-item>
+          <minnow-menu-item>Help</minnow-menu-item>
+        </minnow-menu-button>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: theming-parts</h2>
+        <style>
+          .wide-menu::part(menu) {
+            min-inline-size: 14rem;
+          }
+          .wide-menu::part(indicator) {
+            display: none;
+          }
+        </style>
+        <minnow-menu-button class="wide-menu">
+          <span slot="button">Account</span>
+          <minnow-menu-item>Profile</minnow-menu-item>
+          <minnow-menu-item>Sign out</minnow-menu-item>
+        </minnow-menu-button>
+      </div>
+      <p><input aria-label="After the examples" /></p>
+    </main>
+  </body>
+</html>

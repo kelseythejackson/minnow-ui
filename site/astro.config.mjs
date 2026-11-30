@@ -5,22 +5,69 @@
 // process from the project root, and a relative --root would then resolve to site/site.
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
+import { components, groups, planned } from './src/data/components.mjs';
+
+// Components grouped by job (site/src/data/components.mjs), then the planned list.
+const componentGroups = groups.map((label) => ({
+  label,
+  items: components.filter((c) => c.group === label).map((c) => `components/${c.name}`),
+}));
 
 export default defineConfig({
   integrations: [
     starlight({
       title: 'Minnow',
       description: 'Accessible, platform-agnostic web components built with Lit.',
+      // Atkinson Hyperlegible: designed for low-vision readers, which suits an
+      // accessibility-first library. The mono cut is used only for code.
+      head: [
+        { tag: 'link', attrs: { rel: 'preconnect', href: 'https://fonts.googleapis.com' } },
+        {
+          tag: 'link',
+          attrs: { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },
+        },
+        {
+          tag: 'link',
+          attrs: {
+            rel: 'stylesheet',
+            href: 'https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,700;1,400&display=swap',
+          },
+        },
+      ],
       // Minnow design tokens first, then site styles that read them.
-      customCss: ['../src/tokens/tokens.css', './src/styles/site.css'],
-      // Registers Minnow components on every page (see Head.astro).
-      components: { Head: './src/components/Head.astro' },
+      // The utilities load last so their classes win ties with the site's example canvas rules.
+      customCss: [
+        '../src/tokens/tokens.css',
+        './src/styles/site.css',
+        '../src/utilities/layout.css',
+        '../src/utilities/style.css',
+      ],
+      // Registers Minnow components on every page (see Head.astro); the home page's hero is ours.
+      components: { Head: './src/components/Head.astro', Hero: './src/components/Hero.astro' },
       // Code blocks get a minnow-button "Copy code" control instead (see Head.astro).
       expressiveCode: { frames: { showCopyToClipboardButton: false } },
+      // Sections by audience and task: use, theme, check accessibility, contribute.
       sidebar: [
-        { label: 'Install and use', link: '/' },
-        { label: 'Components', items: [{ autogenerate: { directory: 'components' } }] },
-        { label: 'Guides', items: [{ autogenerate: { directory: 'guides' } }] },
+        { label: 'Get started', link: '/get-started/' },
+        {
+          label: 'Components',
+          items: [
+            ...componentGroups,
+            {
+              label: 'Planned',
+              link: '/components/planned/',
+              badge: { text: String(planned.length), variant: 'default' },
+            },
+          ],
+        },
+        { label: 'Theming', items: ['theming/guide', 'theming/tokens'] },
+        { label: 'Utilities', link: '/utilities/' },
+        { label: 'Design systems', items: ['design-system/guide'] },
+        {
+          label: 'Accessibility',
+          items: ['accessibility', 'accessibility/keyboard', 'accessibility/screen-readers'],
+        },
+        { label: 'Contribute', items: ['contribute/shadow-dom-a11y'] },
       ],
     }),
   ],

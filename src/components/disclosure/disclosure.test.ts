@@ -791,6 +791,12 @@ describe('minnow-disclosure', () => {
       const loaded = new Promise((resolve) => link.addEventListener('load', resolve));
       document.head.append(link);
       await loaded;
+      // Transitions would make color reads depend on timing; the reduced-motion tests check
+      // the real token values through prefers-reduced-motion.
+      const still = document.createElement('style');
+      still.textContent =
+        ':root { --minnow-motion-duration-short: 0s; --minnow-motion-duration-medium: 0s; }';
+      document.head.append(still);
     });
 
     afterEach(async () => {
@@ -844,7 +850,7 @@ describe('minnow-disclosure', () => {
         html`<minnow-disclosure><span slot="summary">Details</span>Content</minnow-disclosure>`,
       );
       const s = styleOf(el, 'button');
-      await expect(s.color).to.equal('rgb(27, 27, 31)');
+      await expect(s.color).to.equal('rgb(18, 18, 18)');
       await expect(contrast(s.color, surface()) >= 4.5).to.equal(true);
       el.style.setProperty('--minnow-disclosure-fg', 'rgb(1, 2, 3)');
       await expect(styleOf(el, 'button').color).to.equal('rgb(1, 2, 3)');
@@ -898,7 +904,7 @@ describe('minnow-disclosure', () => {
       );
       const r = button(el).getBoundingClientRect();
       await sendMouse({ type: 'move', position: [Math.round(r.x + 2), Math.round(r.y + 2)] });
-      await expect(styleOf(el, 'button').backgroundColor).to.equal('rgb(247, 247, 248)');
+      await expect(styleOf(el, 'button').backgroundColor).to.equal('rgb(235, 235, 235)');
     });
 
     it('draws a focus-visible outline on the button with at least 3:1 against the page', async () => {

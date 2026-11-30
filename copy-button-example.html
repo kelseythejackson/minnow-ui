@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Copy button test page</title>
+    <link rel="stylesheet" href="/src/tokens/tokens.css" />
+    <style>
+      body {
+        font-family: system-ui, sans-serif;
+        line-height: 1.5;
+        margin: 0;
+        padding: 1rem;
+        color: var(--minnow-color-text);
+        background: var(--minnow-color-surface);
+      }
+      main {
+        max-inline-size: 48rem;
+        margin-inline: auto;
+      }
+      .stage9-example {
+        margin-block: 2rem;
+        padding-block-start: 1rem;
+        border-block-start: 1px solid var(--minnow-color-border-subtle);
+      }
+      .stage9-label {
+        font-size: 1rem;
+        margin: 0 0 0.75rem;
+      }
+    </style>
+    <script type="importmap">
+      {
+        "imports": {
+          "lit": "/node_modules/lit/index.js",
+          "lit/": "/node_modules/lit/",
+          "lit-html": "/node_modules/lit-html/lit-html.js",
+          "lit-html/": "/node_modules/lit-html/",
+          "lit-element/": "/node_modules/lit-element/",
+          "@lit/reactive-element": "/node_modules/@lit/reactive-element/reactive-element.js",
+          "@lit/reactive-element/": "/node_modules/@lit/reactive-element/"
+        }
+      }
+    </script>
+    <script type="module" src="/dist/index.js"></script>
+  </head>
+  <body>
+    <main>
+      <h1>Copy button test page</h1>
+      <p>
+        Stage 9 test page, generated from
+        <code>src/components/copy-button/copy-button.docs.md</code>. Scenarios and steps:
+        <code>src/components/copy-button/copy-button.spec.md</code>, "Screen reader results".
+      </p>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: default</h2>
+        <minnow-copy-button value="npm install minnow">Copy</minnow-copy-button>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: from</h2>
+        <pre id="cb-install"><code>npm install minnow</code></pre>
+        <minnow-copy-button from="cb-install">Copy code</minnow-copy-button>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: from-input</h2>
+        <p>
+          <label for="cb-link">Share link</label>
+          <input id="cb-link" value="https://example.com/invite/4c7f" readonly size="30" />
+          <minnow-copy-button from="cb-link">Copy link</minnow-copy-button>
+        </p>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: icon-only</h2>
+        <p>
+          <code>npm install minnow</code>
+          <minnow-copy-button
+            id="cb-icon"
+            value="npm install minnow"
+            label="Copy install command"
+          ></minnow-copy-button>
+          <minnow-tooltip for="cb-icon">Copies: npm install minnow</minnow-tooltip>
+        </p>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: visible-status</h2>
+        <style>
+          .cb-visible::part(status) {
+            position: static;
+            inline-size: auto;
+            block-size: auto;
+            clip-path: none;
+            margin-inline-start: 0.5rem;
+            font-size: 0.875em;
+          }
+        </style>
+        <minnow-copy-button class="cb-visible" value="MINNOW-2026">Copy code</minnow-copy-button>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: error</h2>
+        <minnow-copy-button from="cb-no-such-id">Copy</minnow-copy-button>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: disabled</h2>
+        <minnow-copy-button value="x" disabled>Copy</minnow-copy-button>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: labels</h2>
+        <minnow-copy-button
+          value="npm install minnow"
+          copied-label="Copié"
+          error-label="Échec de la copie. Sélectionnez le texte et copiez-le."
+          feedback-duration="3000"
+        >
+          Copier
+        </minnow-copy-button>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: icons</h2>
+        <minnow-copy-button value="#121212">
+          <svg slot="copy-icon" viewBox="0 0 16 16" fill="currentColor">
+            <circle cx="8" cy="8" r="6" />
+          </svg>
+          <svg
+            slot="success-icon"
+            viewBox="0 0 16 16"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path d="m3 8.5 3 3L13 5" />
+          </svg>
+          Copy color
+        </minnow-copy-button>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: rtl</h2>
+        <div dir="rtl" lang="ar">
+          <minnow-copy-button value="npm install minnow">انسخ الأمر</minnow-copy-button>
+        </div>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: theming-tokens</h2>
+        <style>
+          .cb-pill {
+            --minnow-copy-button-radius: 999px;
+            --minnow-copy-button-padding-inline: 1rem;
+            --minnow-copy-button-bg: var(--minnow-color-surface-raised);
+            --minnow-copy-button-icon-size: 1.125em;
+          }
+        </style>
+        <minnow-copy-button class="cb-pill" value="import 'minnow';"
+          >Copy import</minnow-copy-button
+        >
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: theming-parts</h2>
+        <style>
+          .cb-quiet::part(base) {
+            border-color: transparent;
+          }
+          .cb-quiet::part(label) {
+            font-weight: 600;
+          }
+        </style>
+        <minnow-copy-button class="cb-quiet" value="x">Copy</minnow-copy-button>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Check what was copied</h2>
+        <textarea aria-label="Paste here" rows="4" cols="40"></textarea>
+      </div>
+    </main>
+  </body>
+</html>

@@ -1,21 +1,681 @@
 /*
- * Docs site styles. Live examples sit on Minnow's own surface so components keep the contrast
- * verified in src/tokens/tokens.css, whatever the site theme.
+ * Docs site styles. The site wears Minnow's own Ink palette and type, so the docs show what the
+ * components look like. Starlight's color scale is mapped onto Minnow's global greys; live
+ * examples sit on Minnow's semantic surface tokens, which Head.astro switches to the dark theme
+ * with the site (`data-minnow-theme`).
+ *
+ * One signature detail, shared with <minnow-select>: the current item in a list (the sidebar's
+ * current page) has a tinted background and a bar at its inline-start edge.
  */
 
+/* ---------- Starlight theme: dark (Starlight's default) ---------- */
+:root {
+  --sl-font: 'Atkinson Hyperlegible Next', 'Atkinson Hyperlegible';
+  --sl-font-mono: 'Atkinson Hyperlegible Mono';
+  --sl-color-white: var(--minnow-color-gray-50);
+  --sl-color-gray-1: var(--minnow-color-gray-100);
+  --sl-color-gray-2: var(--minnow-color-gray-200);
+  --sl-color-gray-3: var(--minnow-color-gray-300);
+  --sl-color-gray-4: var(--minnow-color-gray-400);
+  --sl-color-gray-5: var(--minnow-color-gray-700);
+  --sl-color-gray-6: var(--minnow-color-gray-900);
+  --sl-color-black: var(--minnow-color-gray-950);
+  --sl-color-accent-low: var(--minnow-color-gray-800);
+  --sl-color-accent: var(--minnow-color-gray-50);
+  --sl-color-accent-high: var(--minnow-color-gray-0);
+  --sl-color-text-accent: var(--minnow-color-gray-0);
+  --sl-color-bg-nav: var(--minnow-color-gray-950);
+  --sl-color-bg-sidebar: var(--minnow-color-gray-950);
+  --sl-color-hairline: var(--minnow-color-gray-800);
+  --sl-color-hairline-light: var(--minnow-color-gray-800);
+  --sl-line-height: 1.65;
+  --sl-content-width: 48rem;
+}
+
+/* ---------- Starlight theme: light ---------- */
+:root[data-theme='light'] {
+  --sl-color-white: var(--minnow-color-gray-950);
+  --sl-color-gray-1: var(--minnow-color-gray-900);
+  --sl-color-gray-2: var(--minnow-color-gray-800);
+  --sl-color-gray-3: var(--minnow-color-gray-600);
+  --sl-color-gray-4: var(--minnow-color-gray-500);
+  --sl-color-gray-5: var(--minnow-color-gray-200);
+  --sl-color-gray-6: var(--minnow-color-gray-100);
+  --sl-color-gray-7: var(--minnow-color-gray-50);
+  --sl-color-black: var(--minnow-color-gray-0);
+  --sl-color-accent-low: var(--minnow-color-gray-100);
+  --sl-color-accent: var(--minnow-color-gray-950);
+  --sl-color-accent-high: var(--minnow-color-gray-950);
+  --sl-color-text-accent: var(--minnow-color-gray-950);
+  --sl-color-bg-nav: var(--minnow-color-gray-0);
+  --sl-color-bg-sidebar: var(--minnow-color-gray-0);
+  --sl-color-hairline: var(--minnow-color-gray-200);
+  --sl-color-hairline-light: var(--minnow-color-gray-200);
+}
+
+/* ---------- Type ---------- */
+.sl-markdown-content :is(h1, h2, h3, h4),
+h1#_top {
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+h1#_top {
+  letter-spacing: -0.03em;
+}
+
+/* Not inside examples or widgets (.not-content), where headings belong to a component. */
+.sl-markdown-content h2:not(:where(.not-content *)) {
+  margin-block-start: 2.75rem;
+}
+
+.sl-markdown-content a {
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+}
+
+.sl-markdown-content a:hover {
+  text-decoration-thickness: 2px;
+}
+
+.sl-markdown-content :not(pre) > code {
+  border-radius: var(--minnow-radius-box);
+  padding-inline: 0.3em;
+}
+
+kbd {
+  display: inline-block;
+  min-inline-size: 1.75em;
+  padding-block: 0.05em 0.15em;
+  padding-inline: 0.45em;
+  border: 1px solid var(--minnow-color-border);
+  border-block-end-width: 2px;
+  border-radius: var(--minnow-radius-box);
+  background-color: var(--minnow-color-surface);
+  color: var(--minnow-color-text);
+  font-family: var(--__sl-font-mono);
+  font-size: 0.85em;
+  line-height: 1.4;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* ---------- Sidebar: the current page carries the list indicator ---------- */
+/* Room for the indicator bar, so it never touches the link text. */
+#starlight__sidebar a {
+  padding-inline-start: 0.875rem;
+}
+
+#starlight__sidebar a[aria-current='page'],
+#starlight__sidebar a[aria-current='page']:hover,
+#starlight__sidebar a[aria-current='page']:focus {
+  position: relative;
+  border-radius: var(--minnow-radius-control);
+  background-color: var(--minnow-color-selected-bg);
+  color: var(--minnow-color-selected-fg);
+  font-weight: 600;
+}
+
+#starlight__sidebar a[aria-current='page']::before {
+  content: '';
+  position: absolute;
+  inset-block: 0.45rem;
+  inset-inline-start: 0;
+  inline-size: var(--minnow-indicator-width);
+  border-radius: var(--minnow-radius-full);
+  background-color: var(--minnow-color-action-bg);
+}
+
+#starlight__sidebar a:not([aria-current='page']):hover {
+  background-color: var(--minnow-color-surface-hover);
+  border-radius: var(--minnow-radius-control);
+}
+
+/* Starlight's link buttons take Minnow's control corners, so they match <minnow-button>. */
+.sl-link-button {
+  border-radius: var(--minnow-radius-control);
+}
+
+/* ---------- Illustrations (offset fill) ---------- */
+/* Site-level, not library tokens: they fall back to Minnow's greys and follow the site theme. */
+:root {
+  --docs-illustration-ink: var(--minnow-color-text);
+  --docs-illustration-fill: var(--minnow-color-gray-100);
+  --docs-illustration-fill-strong: var(--minnow-color-gray-300);
+  --docs-dot: var(--minnow-color-gray-200);
+}
+
+[data-minnow-theme='dark'] {
+  --docs-illustration-fill: var(--minnow-color-gray-800);
+  --docs-illustration-fill-strong: var(--minnow-color-gray-600);
+  --docs-dot: var(--minnow-color-gray-800);
+}
+
+.docs-illustration {
+  display: block;
+  inline-size: 100%;
+  max-inline-size: 10rem;
+  block-size: auto;
+  overflow: visible;
+}
+
+.docs-illustration__fill {
+  fill: var(--docs-illustration-fill);
+}
+
+.docs-illustration__fill-strong {
+  fill: var(--docs-illustration-fill-strong);
+}
+
+.docs-illustration__ink {
+  fill: none;
+  stroke: var(--docs-illustration-ink);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.docs-illustration__eye {
+  fill: var(--docs-illustration-ink);
+}
+
+/* The art area at the top of a card: a raised surface, drawings centered. */
+.docs-card-art {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1.5rem;
+  background-color: var(--minnow-color-surface-raised);
+}
+
+.docs-card-art .docs-illustration {
+  max-inline-size: 9rem;
+}
+
+.docs-card-art--row .docs-illustration {
+  max-inline-size: 10rem;
+  flex: 1 1 0;
+}
+
+/* ---------- Home: hero ---------- */
+.docs-hero {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding-block: 5rem 4.5rem;
+  padding-inline: 1rem;
+  text-align: center;
+  isolation: isolate;
+}
+
+/* Dot texture, cleared around the middle so it never sits behind text. */
+.docs-hero__dots {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: radial-gradient(circle, var(--docs-dot) 1.5px, transparent 1.7px);
+  background-size: 16px 16px;
+  mask-image: radial-gradient(ellipse 60% 62% at 50% 50%, transparent 55%, #000 80%);
+}
+
+.docs-hero__content {
+  display: grid;
+  justify-items: center;
+  gap: 1.25rem;
+  max-inline-size: 48rem;
+}
+
+.docs-hero h1 {
+  margin: 0;
+  font-size: clamp(2.5rem, 1.75rem + 3vw, 4rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+  color: var(--sl-color-white);
+}
+
+.docs-hero__tagline {
+  margin: 0;
+  max-inline-size: 38rem;
+  font-size: var(--sl-text-xl);
+  color: var(--sl-color-gray-3);
+  text-wrap: balance;
+}
+
+.docs-search-trigger {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  inline-size: min(100%, 44rem);
+  margin-block-start: 0.75rem;
+  padding-block: 1rem;
+  padding-inline: 1.5rem 1rem;
+  border: 1px solid var(--minnow-color-border-subtle);
+  border-radius: var(--minnow-radius-full);
+  background-color: var(--minnow-color-surface);
+  box-shadow:
+    0 0 0 6px var(--minnow-color-surface-hover),
+    0 8px 28px rgb(18 18 18 / 0.08);
+  color: var(--sl-color-gray-3);
+  font: inherit;
+  font-size: var(--sl-text-lg);
+  text-align: start;
+  cursor: pointer;
+}
+
+.docs-search-trigger:hover {
+  border-color: var(--minnow-color-border);
+}
+
+.docs-search-trigger:focus-visible {
+  outline: var(--minnow-focus-ring-width) solid var(--minnow-focus-ring-color);
+  outline-offset: var(--minnow-focus-ring-offset);
+}
+
+.docs-search-trigger svg {
+  flex: none;
+  inline-size: 1.375rem;
+  block-size: 1.375rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
+.docs-search-trigger__label {
+  flex: 1;
+}
+
+.docs-search-trigger__keys {
+  flex: none;
+  padding-inline: 0.5em;
+  border: 1px solid var(--minnow-color-border-subtle);
+  border-radius: var(--minnow-radius-box);
+  background-color: var(--minnow-color-surface-raised);
+  font-family: system-ui, sans-serif; /* the mono face has no ⌘ */
+  font-size: var(--sl-text-sm);
+}
+
+.docs-hero__tasks {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.625rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.docs-hero__tasks a {
+  display: inline-block;
+  padding-block: 0.375rem 0.45rem;
+  padding-inline: 0.875rem;
+  border: 1px solid var(--minnow-color-border-subtle);
+  border-radius: var(--minnow-radius-full);
+  background-color: var(--minnow-color-surface);
+  color: var(--sl-color-white);
+  font-size: var(--sl-text-sm);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.docs-hero__tasks a:hover {
+  border-color: var(--minnow-color-border);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* ---------- Home: cards (the Card docs' stretched-link recipe) ---------- */
+.docs-linked-card [slot='heading'] {
+  font-size: var(--sl-text-lg);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.docs-linked-card [slot='heading'] a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.docs-linked-card [slot='heading'] a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--minnow-card-radius, var(--minnow-radius-popup));
+}
+
+.docs-linked-card > :not([slot='heading'], [slot='media']) {
+  position: relative;
+  z-index: 1;
+}
+
+.docs-linked-card:has([slot='heading'] a:hover) {
+  --minnow-card-border-color: var(--minnow-card-border-color-hover, var(--minnow-color-border));
+}
+
+.docs-linked-card [slot='heading'] a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.docs-linked-card [slot='heading'] a:focus-visible {
+  outline: none;
+}
+
+.docs-linked-card [slot='heading'] a:focus-visible::after {
+  outline: var(--minnow-focus-ring-width) solid var(--minnow-focus-ring-color);
+  outline-offset: var(--minnow-focus-ring-offset);
+}
+
+.docs-linked-card p {
+  margin: 0;
+  color: var(--sl-color-gray-3);
+  font-size: var(--sl-text-sm);
+}
+
+.docs-linked-card p a {
+  color: var(--sl-color-white);
+}
+
+.docs-fastpath,
+.docs-index {
+  display: grid;
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.docs-fastpath {
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+}
+
+.docs-fastpath__main {
+  grid-row: span 2;
+}
+
+.docs-index {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+}
+
+.docs-fastpath > li,
+.docs-index > li {
+  display: grid;
+  margin: 0;
+}
+
+.docs-planned-card {
+  --minnow-card-bg: var(--minnow-color-surface-raised);
+}
+
+.docs-planned-card::part(base) {
+  border-style: dashed;
+}
+
+.docs-copy {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  padding-block: 0.375rem;
+  padding-inline: 1rem 0.375rem;
+  border: 1px solid var(--minnow-color-border-subtle);
+  border-radius: var(--minnow-radius-full);
+  background-color: var(--minnow-color-surface-raised);
+}
+
+.docs-copy code {
+  font-family: var(--__sl-font-mono);
+  font-size: var(--sl-text-sm);
+}
+
+.docs-copy minnow-copy-button {
+  --minnow-copy-button-radius: var(--minnow-radius-full);
+  --minnow-copy-button-padding-inline: var(--minnow-space-3);
+  font-size: var(--sl-text-sm);
+  font-weight: 500;
+}
+
+/* ---------- Home: code band ---------- */
+.docs-code-band {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: 2rem 3rem;
+  margin-block: 4rem 2rem;
+  padding: 2.5rem;
+  border-radius: 1.25rem;
+  background-color: var(--minnow-color-surface-inverse);
+  color: var(--minnow-color-text-inverse);
+}
+
+.docs-code-band h2 {
+  margin: 0 0 0.75rem;
+  font-size: var(--sl-text-3xl);
+  letter-spacing: -0.02em;
+  color: inherit;
+}
+
+.docs-code-band p {
+  margin: 0 0 1.25rem;
+  color: inherit;
+}
+
+.docs-code-band__link {
+  display: inline-block;
+  padding-block: 0.6rem;
+  padding-inline: 1.1rem;
+  border-radius: var(--minnow-radius-control);
+  background-color: var(--minnow-color-surface);
+  color: var(--minnow-color-text);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.docs-code-band__link:focus-visible {
+  outline: var(--minnow-focus-ring-width) solid var(--minnow-color-text-inverse);
+  outline-offset: var(--minnow-focus-ring-offset);
+}
+
+.docs-code-band__code {
+  margin: 0;
+  padding: 1.25rem 1.5rem;
+  overflow-x: auto;
+  border-radius: 0.875rem;
+  background-color: var(--minnow-color-surface);
+  color: var(--minnow-color-text);
+  font-family: var(--__sl-font-mono);
+  font-size: var(--sl-text-sm);
+  line-height: 1.7;
+}
+
+@media (max-width: 50rem) {
+  .docs-fastpath,
+  .docs-code-band {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .docs-fastpath__main {
+    grid-row: auto;
+  }
+
+  .docs-code-band {
+    padding: 1.5rem;
+  }
+}
+
+@media (forced-colors: active) {
+  .docs-hero__dots {
+    display: none;
+  }
+
+  .docs-illustration__fill,
+  .docs-illustration__fill-strong {
+    fill: none;
+  }
+
+  .docs-illustration__ink {
+    stroke: CanvasText;
+  }
+
+  .docs-illustration__eye {
+    fill: CanvasText;
+  }
+
+  .docs-search-trigger {
+    box-shadow: none;
+  }
+}
+
+/* ---------- Component pages: facts and drawing ---------- */
+.minnow-facts-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1rem 2rem;
+  margin-block: 1.5rem;
+  padding: 1.25rem 1.5rem;
+  border: 1px solid var(--minnow-color-border-subtle);
+  border-radius: var(--minnow-radius-popup);
+  background-color: var(--minnow-color-surface-raised);
+}
+
+.minnow-facts-panel .minnow-facts {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.minnow-facts-panel .docs-illustration {
+  inline-size: 9rem;
+}
+
+@media (max-width: 40rem) {
+  .minnow-facts-panel {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .minnow-facts-panel .docs-illustration {
+    display: none;
+  }
+}
+
+/* ---------- Component pages: facts strip ---------- */
+.minnow-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: 1rem 2rem;
+  margin-block: 1.5rem;
+  padding-block: 1rem;
+  border-block: 1px solid var(--minnow-color-border-subtle);
+}
+
+.minnow-facts div {
+  margin: 0;
+}
+
+.minnow-facts dt {
+  font-size: var(--sl-text-sm);
+  font-weight: 400;
+  color: var(--sl-color-gray-3);
+}
+
+.sl-markdown-content .minnow-facts dd {
+  margin: 0;
+  padding: 0;
+  font-weight: 600;
+  color: var(--sl-color-white);
+}
+
+/* ---------- Tables: quiet rules, no zebra ---------- */
+.sl-markdown-content table {
+  display: table;
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-size: var(--sl-text-sm);
+}
+
+.sl-markdown-content :is(th, td) {
+  padding-block: 0.6rem;
+  padding-inline: 0 1rem;
+  border: 0;
+  border-block-end: 1px solid var(--minnow-color-border-subtle);
+  background: none;
+  text-align: start;
+  vertical-align: top;
+}
+
+.sl-markdown-content thead th {
+  border-block-end-color: var(--minnow-color-border);
+  font-weight: 600;
+  color: var(--sl-color-gray-3);
+}
+
+.sl-markdown-content tbody th {
+  font-weight: 600;
+}
+
+/* Long token names and union types would push a table past a narrow screen; let them wrap
+   anywhere instead (WCAG 1.4.10 reflow), so no table needs a horizontal scroll. */
+.sl-markdown-content :is(th, td) code {
+  overflow-wrap: anywhere;
+}
+
+.minnow-table-scroll {
+  overflow-x: auto;
+}
+
+.minnow-matrix td[data-recorded='false'] {
+  color: var(--sl-color-gray-3);
+}
+
+.minnow-keymap h2 {
+  font-size: var(--sl-text-h4);
+}
+
+/* ---------- Token reference ---------- */
+.minnow-swatch {
+  display: inline-block;
+  inline-size: 1rem;
+  block-size: 1rem;
+  margin-inline-end: 0.5rem;
+  vertical-align: -0.15em;
+  border: 1px solid var(--minnow-color-border);
+  border-radius: var(--minnow-radius-box);
+}
+
+/* ---------- Planned list ---------- */
+.minnow-planned li {
+  display: grid;
+  gap: 0.1rem;
+  margin-block-end: 1rem;
+}
+
+.minnow-planned span {
+  color: var(--sl-color-gray-3);
+}
+
+/* ---------- Live examples: the canvas sits directly on its code block ---------- */
 .minnow-example {
-  margin-block: 1.5rem 0.5rem;
-  border: 1px solid var(--sl-color-gray-5);
-  border-radius: 0.5rem;
+  margin-block: 1.5rem 0;
+  border: 1px solid var(--minnow-color-border-subtle);
+  border-block-end: 0;
+  border-start-start-radius: var(--minnow-radius-popup);
+  border-start-end-radius: var(--minnow-radius-popup);
   overflow: hidden;
 }
 
-.minnow-example__caption {
-  padding-block: 0.25rem;
-  padding-inline: 1rem;
-  font-size: var(--sl-text-sm);
-  color: var(--sl-color-gray-2);
-  background-color: var(--sl-color-gray-6);
+.minnow-example + .expressive-code {
+  margin-block-start: 0;
+}
+
+.minnow-example + .expressive-code .frame pre {
+  border-start-start-radius: 0;
+  border-start-end-radius: 0;
 }
 
 .minnow-example__canvas {
@@ -23,56 +683,83 @@
   flex-wrap: wrap;
   align-items: center;
   gap: var(--minnow-space-4);
-  padding: var(--minnow-space-6);
+  padding: var(--minnow-space-8) var(--minnow-space-6);
   color: var(--minnow-color-text);
   background-color: var(--minnow-color-surface);
-  /* Example forms and fields keep a visible boundary (WCAG 1.4.11). */
-  & form,
-  & fieldset {
+  /* Example forms and fields keep a visible boundary (WCAG 1.4.11). Element rules sit in
+     :where() so a utility class on the same element (mn-reset-fieldset) wins. */
+  & :where(form, fieldset) {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: var(--minnow-space-4);
   }
-  & fieldset {
+  & :where(fieldset) {
     border: 1px solid var(--minnow-color-border);
+    border-radius: var(--minnow-radius-control);
     padding: var(--minnow-space-4);
   }
-  & input {
+  & :where(input) {
     border: 1px solid var(--minnow-color-border);
-    border-radius: var(--minnow-radius-sm);
+    border-radius: var(--minnow-radius-control);
     padding: var(--minnow-space-1) var(--minnow-space-2);
     color: var(--minnow-color-text);
     background-color: var(--minnow-color-surface);
     font: inherit;
   }
-  & label {
+  & :where(label) {
     display: inline-flex;
     gap: var(--minnow-space-2);
     align-items: center;
   }
-  & p,
-  & output {
+  & :where(p, output) {
     margin: 0;
   }
 }
 
-.minnow-copy {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  margin-block: 0.5rem 0;
+/* Utility examples are layouts themselves, so they get normal block flow. */
+.minnow-example__canvas--block {
+  display: block;
 }
 
-/*
- * Dark theme: Minnow's default focus ring is tuned for its light surface and is only 2.77:1
- * on Starlight's dark page background (WCAG 1.4.11 needs 3:1). Theme it with the semantic token
- * (docs/theming.md section 2), and restore the default inside light example canvases.
- */
-:root[data-theme='dark'] {
-  --minnow-focus-ring-color: var(--sl-color-text-accent);
+/* Code blocks: an icon-only copy button in the top inline-end corner of the frame, below a
+   title bar when there is one. Lines get room at their end, so any text under the button can be
+   scrolled clear of it. */
+.expressive-code .frame {
+  position: relative;
 }
 
-:root[data-theme='dark'] .minnow-example__canvas {
-  --minnow-focus-ring-color: var(--minnow-scale-outline-color-accent);
+.docs-code-copy {
+  position: absolute;
+  inset-block-start: calc(var(--docs-code-header, 0px) + 0.5rem);
+  inset-inline-end: 0.5rem;
+  z-index: 1;
+  --minnow-copy-button-bg: var(--minnow-color-surface);
+  --minnow-copy-button-icon-size: 1rem;
+  --minnow-copy-button-padding-block: var(--minnow-space-2);
+}
+
+.expressive-code .ec-line .code {
+  padding-inline-end: 3rem;
+}
+
+/* The tall fast-path card gives its extra height to the drawings, not to empty space. */
+.docs-fastpath__main minnow-card::part(media) {
+  display: grid;
+  flex: 1 1 auto;
+}
+
+.docs-fastpath__main .docs-card-art {
+  block-size: 100%;
+}
+
+/* Phones have no ⌘K; keep the pill to one line of hint text. */
+@media (max-width: 40rem) {
+  .docs-search-trigger__keys {
+    display: none;
+  }
+
+  .docs-search-trigger {
+    font-size: var(--sl-text-base);
+  }
 }

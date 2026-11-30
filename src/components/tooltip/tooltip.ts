@@ -58,11 +58,11 @@ function isDisabled(trigger: Element): boolean {
  *
  * @csspart base - The visible tooltip box, in the top layer.
  *
- * @cssprop --minnow-tooltip-bg - Background. Falls back to `--minnow-color-surface-raised`.
- * @cssprop --minnow-tooltip-fg - Text. Falls back to `--minnow-color-text`.
+ * @cssprop --minnow-tooltip-bg - Background. Falls back to `--minnow-color-surface-inverse`.
+ * @cssprop --minnow-tooltip-fg - Text. Falls back to `--minnow-color-text-inverse`.
  * @cssprop --minnow-tooltip-border-width - Border width. Falls back to `--minnow-border-width`.
- * @cssprop --minnow-tooltip-border-color - Border color (3:1 against the page). Falls back to `--minnow-color-border`.
- * @cssprop --minnow-tooltip-radius - Corners. Falls back to `--minnow-radius-md`.
+ * @cssprop --minnow-tooltip-border-color - Border color (3:1 against the page). Falls back to `--minnow-color-surface-inverse`.
+ * @cssprop --minnow-tooltip-radius - Corners. Falls back to `--minnow-radius-box`.
  * @cssprop --minnow-tooltip-padding-block - Block padding. Falls back to `--minnow-space-1`.
  * @cssprop --minnow-tooltip-padding-inline - Inline padding. Falls back to `--minnow-space-2`.
  * @cssprop --minnow-tooltip-offset - Gap between the trigger and the tooltip. Falls back to `--minnow-space-1`.

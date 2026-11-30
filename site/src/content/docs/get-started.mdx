@@ -1,0 +1,108 @@
+---
+title: Get started
+description: Install Minnow, load the tokens, and use the components in plain HTML or with a bundler.
+---
+
+Minnow is a library of web components built with [Lit](https://lit.dev). They are standard
+custom elements, so they work in plain HTML and in any framework, with no wrapper.
+
+## Install
+
+Minnow is not published to npm yet. Until it is, build it from the repository:
+
+```sh
+git clone <repository-url> minnow
+cd minnow
+npm install
+npm run build
+```
+
+`npm run build` writes the components to `dist/`. Once Minnow is published,
+`npm install minnow` will replace these steps.
+
+## Load the tokens
+
+Every component reads its colors, spacing, corners, focus ring, and motion from CSS custom
+properties defined in `src/tokens/tokens.css`. Load that file on every page, or define the same
+tokens yourself. Without it the components still work, but have no colors, borders, or spacing.
+
+Minnow is light by default. For the dark theme, set `data-minnow-theme="dark"` on `<html>` or on
+any element, or `"system"` to follow the visitor's setting. See the
+[theming guide](/theming/guide/#dark-theme).
+
+## Use in plain HTML
+
+Minnow's only runtime dependency is Lit. In plain HTML, an
+[import map](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/script/type/importmap)
+tells the browser where Lit is, and one module script registers every Minnow element.
+
+Save this page in the repository root as `example.html`. Every example in these docs can be
+pasted where the comment says.
+
+```html
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Minnow in plain HTML</title>
+    <link rel="stylesheet" href="/src/tokens/tokens.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "lit": "/node_modules/lit/index.js",
+          "lit/": "/node_modules/lit/",
+          "lit-html": "/node_modules/lit-html/lit-html.js",
+          "lit-html/": "/node_modules/lit-html/",
+          "lit-element/": "/node_modules/lit-element/",
+          "@lit/reactive-element": "/node_modules/@lit/reactive-element/reactive-element.js",
+          "@lit/reactive-element/": "/node_modules/@lit/reactive-element/"
+        }
+      }
+    </script>
+    <script type="module" src="/dist/index.js"></script>
+  </head>
+  <body>
+    <main>
+      <h1>Minnow in plain HTML</h1>
+      <!-- Paste an example here. -->
+      <minnow-button>Save</minnow-button>
+    </main>
+  </body>
+</html>
+```
+
+Then serve the repository root and open the page:
+
+```sh
+python3 -m http.server 8000
+# open http://localhost:8000/example.html
+```
+
+Any static server works; the page only needs the paths in the import map to resolve.
+
+## Use with a bundler
+
+With Vite, Rollup, webpack, or any bundler that resolves npm packages, import Minnow once. The
+bundler resolves Lit, so no import map is needed:
+
+```js
+import 'minnow'; // registers every element
+```
+
+Or import only what you use; each component has its own entry point:
+
+```js
+import 'minnow/select'; // registers <minnow-select> and <minnow-option>
+```
+
+Include `src/tokens/tokens.css` (or your own values for the same tokens) in your stylesheet.
+
+## Next steps
+
+- [Components](/components/button/): usage, the accessibility contract, live examples, and the
+  API of each component.
+- [Theming guide](/theming/guide/): change colors, corners, and spacing with tokens and
+  `::part`.
+- [Our accessibility standard](/accessibility/): what every component promises.
+- [Build a design system on Minnow](/design-system/guide/): use Minnow as the foundation of
+  your own design system, with brand tokens, patterns, docs, and governance.
