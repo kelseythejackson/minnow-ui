@@ -6,40 +6,40 @@ section 9 is unchanged and wins until the two are reconciled (see "Follow-ups").
 
 ## Status
 
-| Component          | Status                                                                                                         |
-| ------------------ | -------------------------------------------------------------------------------------------------------------- |
-| Button             | Built and merged                                                                                               |
-| Checkbox           | Built and merged; Stage 9 manual results and Stage 10 reviewer approval pending                                |
-| Select             | Stages 1–8 done 2026-11-12 (uncommitted); Stage 9 script written, manual results and Stage 10 approval pending |
-| Switch             | Stages 1–8 done and committed 2026-11-12; Stage 9 manual results and Stage 10 reviewer approval pending        |
-| Disclosure         | Stages 1–8 done and committed 2026-11-12; Stage 9 manual results and Stage 10 reviewer approval pending        |
-| Accordion          | Stages 1–8 done 2026-11-29 (uncommitted); Stage 9 next                                                         |
-| Tabs               | Stages 1–8 done 2026-11-29 (uncommitted); Stage 9 next                                                         |
-| Dialog             | Stages 1–8 done 2026-11-29 (uncommitted); Stage 9 plan written, manual pass next                               |
-| Tooltip            | Stages 1–8 done and committed 2026-11-12; Stage 9 manual results and Stage 10 reviewer approval pending        |
-| Menu Button        | Stages 1–8 done 2026-11-29 (uncommitted); Stage 9 plan written, manual pass next                               |
-| Combobox           | Stages 1–8 done 2026-11-30 (uncommitted); Stage 9 pending (manual); Stage 10 dry run done, CLAUDE.md applied   |
-| Table              | Stages 1–8 done 2026-11-30 (uncommitted); Stage 9 pending (manual); Stage 10 dry run done, CLAUDE.md applied   |
-| Alert              | Stages 1–8 done 2026-11-29 (uncommitted); Stage 9 plan written, manual pass next                               |
-| Alert Dialog       | Stages 1–8 done 2026-11-29 (uncommitted); Stage 9 plan written, manual pass next                               |
-| Input              | Stages 1–8 done 2026-11-29 (uncommitted); Stage 9 plan written, manual pass next                               |
-| Link               | Not started                                                                                                    |
-| Landmarks          | Not started                                                                                                    |
-| Breadcrumb         | Stages 1–8 done 2026-11-29 (uncommitted; revised for items); Stage 9 plan written, manual pass next            |
-| Meter              | Stages 1–8 done 2026-11-29 (uncommitted); Stage 9 plan written, manual pass next                               |
-| Utility classes    | Built 2026-11-29 (`src/utilities/`); Stage 9 checks for visually hidden and prose pending                      |
-| Slider             | Stages 1–8 done 2026-11-30 (uncommitted); Stage 9 plan written, manual pass next                               |
-| Multi-Thumb Slider | Stages 1–8 done 2026-11-30 (uncommitted); Stage 9 plan written, manual pass next                               |
-| Spinbutton         | Stages 1–8 done 2026-11-30 (uncommitted); Stage 9 plan written, manual pass next                               |
-| Window Splitter    | Stages 1–8 done 2026-11-30 (uncommitted); Stage 9 plan written, manual pass next                               |
-| Radio Group        | Stages 1–8 done 2026-11-30 (uncommitted); Stage 9 pending (manual); Stage 10 dry run done, section 5 applied   |
-| Toolbar            | Stages 1–8 done 2026-11-30 (uncommitted); Stage 9 pending (manual); Stage 10 dry run done, section 5 applied   |
-| Menubar            | Stages 1–8 done 2026-11-30 (uncommitted); Stage 9 pending (manual); Stage 10 dry run done, CLAUDE.md applied   |
-| Feed               | Stages 1–8 done 2026-11-30 (uncommitted); Stage 9 plan written, manual pass next                               |
-| Carousel           | Stages 1–8 done 2026-11-30 (uncommitted); Stage 9 pending (manual); Stage 10 dry run done, CLAUDE.md applied   |
-| Listbox            | Stages 1–8 done 2026-11-30 (uncommitted); Stage 9 pending (manual); Stage 10 dry run done, CLAUDE.md applied   |
-| Treeview           | Stages 1–8 done 2026-11-30 (uncommitted); Stage 9 pending (manual); Stage 10 dry run done, CLAUDE.md applied   |
-| Treegrid           | Stages 1–8 done 2026-12-01 (uncommitted); Stage 9 pending (manual); Stage 10 dry run done, CLAUDE.md applied   |
+| Component          | Status                                                                                                  |
+| ------------------ | ------------------------------------------------------------------------------------------------------- |
+| Button             | Built and merged                                                                                        |
+| Checkbox           | Built and merged; Stage 9 manual results and Stage 10 reviewer approval pending                         |
+| Select             | Stages 1–8 done 2026-11-12; Stage 9 script written, manual results and Stage 10 approval pending        |
+| Switch             | Stages 1–8 done and committed 2026-11-12; Stage 9 manual results and Stage 10 reviewer approval pending |
+| Disclosure         | Stages 1–8 done and committed 2026-11-12; Stage 9 manual results and Stage 10 reviewer approval pending |
+| Accordion          | Stages 1–8 done 2026-11-29; Stage 9 next                                                                |
+| Tabs               | Stages 1–8 done 2026-11-29; Stage 9 next                                                                |
+| Dialog             | Stages 1–8 done 2026-11-29; Stage 9 plan written, manual pass next                                      |
+| Tooltip            | Stages 1–8 done and committed 2026-11-12; Stage 9 manual results and Stage 10 reviewer approval pending |
+| Menu Button        | Stages 1–8 done 2026-11-29; Stage 9 plan written, manual pass next                                      |
+| Combobox           | Stages 1–8 done 2026-11-30; Stage 9 pending (manual); Stage 10 dry run done, CLAUDE.md applied          |
+| Table              | Stages 1–8 done 2026-11-30; Stage 9 pending (manual); Stage 10 dry run done, CLAUDE.md applied          |
+| Alert              | Stages 1–8 done 2026-11-29; Stage 9 plan written, manual pass next                                      |
+| Alert Dialog       | Stages 1–8 done 2026-11-29; Stage 9 plan written, manual pass next                                      |
+| Input              | Stages 1–8 done 2026-11-29; Stage 9 plan written, manual pass next                                      |
+| Link               | Not started                                                                                             |
+| Landmarks          | Not started                                                                                             |
+| Breadcrumb         | Stages 1–8 done 2026-11-29 (revised for items); Stage 9 plan written, manual pass next                  |
+| Meter              | Stages 1–8 done 2026-11-29; Stage 9 plan written, manual pass next                                      |
+| Utility classes    | Built 2026-11-29 (`src/utilities/`); Stage 9 checks for visually hidden and prose pending               |
+| Slider             | Stages 1–8 done 2026-11-30; Stage 9 plan written, manual pass next                                      |
+| Multi-Thumb Slider | Stages 1–8 done 2026-11-30; Stage 9 plan written, manual pass next                                      |
+| Spinbutton         | Stages 1–8 done 2026-11-30; Stage 9 plan written, manual pass next                                      |
+| Window Splitter    | Stages 1–8 done 2026-11-30; Stage 9 plan written, manual pass next                                      |
+| Radio Group        | Stages 1–8 done 2026-11-30; Stage 9 pending (manual); Stage 10 dry run done, section 5 applied          |
+| Toolbar            | Stages 1–8 done 2026-11-30; Stage 9 pending (manual); Stage 10 dry run done, section 5 applied          |
+| Menubar            | Stages 1–8 done 2026-11-30; Stage 9 pending (manual); Stage 10 dry run done, CLAUDE.md applied          |
+| Feed               | Stages 1–8 done 2026-11-30; Stage 9 plan written, manual pass next                                      |
+| Carousel           | Stages 1–8 done 2026-11-30; Stage 9 pending (manual); Stage 10 dry run done, CLAUDE.md applied          |
+| Listbox            | Stages 1–8 done 2026-11-30; Stage 9 pending (manual); Stage 10 dry run done, CLAUDE.md applied          |
+| Treeview           | Stages 1–8 done 2026-11-30; Stage 9 pending (manual); Stage 10 dry run done, CLAUDE.md applied          |
+| Treegrid           | Stages 1–8 done 2026-12-01; Stage 9 pending (manual); Stage 10 dry run done, CLAUDE.md applied          |
 
 ## What blocks what: shared foundations
 
