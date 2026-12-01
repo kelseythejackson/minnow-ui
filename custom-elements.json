@@ -963,11 +963,22 @@
               "kind": "field",
               "name": "closeLabel",
               "type": {
-                "text": "string"
+                "text": "string | undefined"
               },
-              "default": "'Close'",
-              "description": "Name of the built-in close button. For translation.",
+              "description": "Name of the built-in close button. Default: the locale's `close` term (\"Close\" in English).",
               "attribute": "close-label",
+              "inheritedFrom": {
+                "name": "MinnowDialogBase",
+                "module": "src/components/dialog/dialog-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "localize",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new LocalizeController(this)",
+              "description": "Built-in text in the element's language (docs/localization.spec.md).",
               "inheritedFrom": {
                 "name": "MinnowDialogBase",
                 "module": "src/components/dialog/dialog-base.ts"
@@ -1327,10 +1338,9 @@
             {
               "name": "close-label",
               "type": {
-                "text": "string"
+                "text": "string | undefined"
               },
-              "default": "'Close'",
-              "description": "Name of the built-in close button. For translation.",
+              "description": "Name of the built-in close button. Default: the locale's `close` term (\"Close\" in English).",
               "fieldName": "closeLabel",
               "inheritedFrom": {
                 "name": "MinnowDialogBase",
@@ -1813,11 +1823,18 @@
               "kind": "field",
               "name": "label",
               "type": {
-                "text": "string"
+                "text": "string | undefined"
               },
-              "default": "'Breadcrumb'",
-              "description": "The landmark's name. For translation, or to tell two breadcrumbs apart.",
+              "description": "The landmark's name, to tell two breadcrumbs apart or to translate it. Default: the locale's\n`breadcrumb` term (\"Breadcrumb\" in English).",
               "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "localize",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new LocalizeController(this)",
+              "description": "Built-in text in the element's language (docs/localization.spec.md)."
             },
             {
               "kind": "field",
@@ -1852,10 +1869,9 @@
             {
               "name": "label",
               "type": {
-                "text": "string"
+                "text": "string | undefined"
               },
-              "default": "'Breadcrumb'",
-              "description": "The landmark's name. For translation, or to tell two breadcrumbs apart.",
+              "description": "The landmark's name, to tell two breadcrumbs apart or to translate it. Default: the locale's\n`breadcrumb` term (\"Breadcrumb\" in English).",
               "fieldName": "label"
             }
           ],
@@ -2919,9 +2935,8 @@
               "kind": "field",
               "name": "roleDescription",
               "type": {
-                "text": "string"
+                "text": "string | undefined"
               },
-              "default": "'carousel'",
               "description": "The word for \"carousel\" in the page's language (decision J).",
               "attribute": "role-description"
             },
@@ -2929,9 +2944,8 @@
               "kind": "field",
               "name": "slideRoleDescription",
               "type": {
-                "text": "string"
+                "text": "string | undefined"
               },
-              "default": "'slide'",
               "description": "The word for \"slide\" in the page's language.",
               "attribute": "slide-role-description"
             },
@@ -2939,9 +2953,8 @@
               "kind": "field",
               "name": "previousLabel",
               "type": {
-                "text": "string"
+                "text": "string | undefined"
               },
-              "default": "'Previous slide'",
               "description": "The previous button's name.",
               "attribute": "previous-label"
             },
@@ -2949,9 +2962,8 @@
               "kind": "field",
               "name": "nextLabel",
               "type": {
-                "text": "string"
+                "text": "string | undefined"
               },
-              "default": "'Next slide'",
               "description": "The next button's name.",
               "attribute": "next-label"
             },
@@ -2959,9 +2971,8 @@
               "kind": "field",
               "name": "startLabel",
               "type": {
-                "text": "string"
+                "text": "string | undefined"
               },
-              "default": "'Start automatic slide show'",
               "description": "The rotation button's name while stopped (APG: named by what it will do).",
               "attribute": "start-label"
             },
@@ -2969,9 +2980,8 @@
               "kind": "field",
               "name": "stopLabel",
               "type": {
-                "text": "string"
+                "text": "string | undefined"
               },
-              "default": "'Stop automatic slide show'",
               "description": "The rotation button's name while rotating.",
               "attribute": "stop-label"
             },
@@ -2979,17 +2989,24 @@
               "kind": "field",
               "name": "pickerLabel",
               "type": {
-                "text": "string"
+                "text": "string | undefined"
               },
-              "default": "'Choose slide to display'",
               "description": "The tab picker's name.",
               "attribute": "picker-label"
             },
             {
               "kind": "field",
+              "name": "localize",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new LocalizeController(this)",
+              "description": "Built-in text in the element's language (docs/localization.spec.md)."
+            },
+            {
+              "kind": "field",
               "name": "slideLabelFormatter",
               "type": {
-                "text": "(n: number, total: number) => string"
+                "text": "(n: number, total: number) => string | undefined"
               },
               "description": "Names a slide that has no `label` (and its tab): \"3 of 5\" by default."
             },
@@ -3395,65 +3412,58 @@
             },
             {
               "type": {
-                "text": "string"
+                "text": "string | undefined"
               },
               "description": "The word for \"carousel\" in the page's language (decision J).",
               "name": "role-description",
-              "default": "'carousel'",
               "fieldName": "roleDescription"
             },
             {
               "type": {
-                "text": "string"
+                "text": "string | undefined"
               },
               "description": "The word for \"slide\" in the page's language.",
               "name": "slide-role-description",
-              "default": "'slide'",
               "fieldName": "slideRoleDescription"
             },
             {
               "type": {
-                "text": "string"
+                "text": "string | undefined"
               },
               "description": "The previous button's name.",
               "name": "previous-label",
-              "default": "'Previous slide'",
               "fieldName": "previousLabel"
             },
             {
               "type": {
-                "text": "string"
+                "text": "string | undefined"
               },
               "description": "The next button's name.",
               "name": "next-label",
-              "default": "'Next slide'",
               "fieldName": "nextLabel"
             },
             {
               "type": {
-                "text": "string"
+                "text": "string | undefined"
               },
               "description": "The rotation button's name while stopped (APG: named by what it will do).",
               "name": "start-label",
-              "default": "'Start automatic slide show'",
               "fieldName": "startLabel"
             },
             {
               "type": {
-                "text": "string"
+                "text": "string | undefined"
               },
               "description": "The rotation button's name while rotating.",
               "name": "stop-label",
-              "default": "'Stop automatic slide show'",
               "fieldName": "stopLabel"
             },
             {
               "type": {
-                "text": "string"
+                "text": "string | undefined"
               },
               "description": "The tab picker's name.",
               "name": "picker-label",
-              "default": "'Choose slide to display'",
               "fieldName": "pickerLabel"
             }
           ],
@@ -4506,9 +4516,8 @@
               "kind": "field",
               "name": "restrictMessage",
               "type": {
-                "text": "string"
+                "text": "string | undefined"
               },
-              "default": "'Choose an option from the list.'",
               "description": "The validation message for `restrict` (decision D).",
               "attribute": "restrict-message"
             },
@@ -4547,8 +4556,34 @@
               "type": {
                 "text": "(count: number) => string"
               },
-              "default": "defaultResultsFormatter",
-              "description": "The words of the results status (\"5 suggestions\")."
+              "description": "The words of the results status. Default: the locale's `suggestions` term (\"5 suggestions\" in English)."
+            },
+            {
+              "kind": "field",
+              "name": "localize",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new LocalizeController(this)",
+              "description": "Built-in text in the element's language (docs/localization.spec.md)."
+            },
+            {
+              "kind": "method",
+              "name": "resultsText",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "count",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ],
+              "description": "The results status: `resultsFormatter`, else the locale's `suggestions` term."
             },
             {
               "kind": "field",
@@ -5644,11 +5679,10 @@
             },
             {
               "type": {
-                "text": "string"
+                "text": "string | undefined"
               },
               "description": "The validation message for `restrict` (decision D).",
               "name": "restrict-message",
-              "default": "'Choose an option from the list.'",
               "fieldName": "restrictMessage"
             },
             {
@@ -6009,21 +6043,27 @@
               "kind": "field",
               "name": "copiedLabel",
               "type": {
-                "text": "string"
+                "text": "string | undefined"
               },
-              "default": "'Copied'",
-              "description": "Status text announced after a successful copy. For translation.",
+              "description": "Status text announced after a successful copy. Default: the locale's `copied` term.",
               "attribute": "copied-label"
             },
             {
               "kind": "field",
               "name": "errorLabel",
               "type": {
-                "text": "string"
+                "text": "string | undefined"
               },
-              "default": "\"Couldn't copy\"",
-              "description": "Status text announced after a failed copy. For translation.",
+              "description": "Status text announced after a failed copy. Default: the locale's `copyFailed` term.",
               "attribute": "error-label"
+            },
+            {
+              "kind": "field",
+              "name": "localize",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new LocalizeController(this)",
+              "description": "Built-in text in the element's language (docs/localization.spec.md)."
             },
             {
               "kind": "field",
@@ -6384,19 +6424,17 @@
             {
               "name": "copied-label",
               "type": {
-                "text": "string"
+                "text": "string | undefined"
               },
-              "default": "'Copied'",
-              "description": "Status text announced after a successful copy. For translation.",
+              "description": "Status text announced after a successful copy. Default: the locale's `copied` term.",
               "fieldName": "copiedLabel"
             },
             {
               "name": "error-label",
               "type": {
-                "text": "string"
+                "text": "string | undefined"
               },
-              "default": "\"Couldn't copy\"",
-              "description": "Status text announced after a failed copy. For translation.",
+              "description": "Status text announced after a failed copy. Default: the locale's `copyFailed` term.",
               "fieldName": "errorLabel"
             }
           ],
@@ -6735,11 +6773,22 @@
               "kind": "field",
               "name": "closeLabel",
               "type": {
-                "text": "string"
+                "text": "string | undefined"
               },
-              "default": "'Close'",
-              "description": "Name of the built-in close button. For translation.",
+              "description": "Name of the built-in close button. Default: the locale's `close` term (\"Close\" in English).",
               "attribute": "close-label",
+              "inheritedFrom": {
+                "name": "MinnowDialogBase",
+                "module": "src/components/dialog/dialog-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "localize",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new LocalizeController(this)",
+              "description": "Built-in text in the element's language (docs/localization.spec.md).",
               "inheritedFrom": {
                 "name": "MinnowDialogBase",
                 "module": "src/components/dialog/dialog-base.ts"
@@ -7112,10 +7161,9 @@
             {
               "name": "close-label",
               "type": {
-                "text": "string"
+                "text": "string | undefined"
               },
-              "default": "'Close'",
-              "description": "Name of the built-in close button. For translation.",
+              "description": "Name of the built-in close button. Default: the locale's `close` term (\"Close\" in English).",
               "fieldName": "closeLabel",
               "inheritedFrom": {
                 "name": "MinnowDialogBase",
@@ -8267,9 +8315,8 @@
               "kind": "field",
               "name": "revealLabel",
               "type": {
-                "text": "string"
+                "text": "string | undefined"
               },
-              "default": "'Show password'",
               "description": "Name of the show-password button (decision E).",
               "attribute": "reveal-label"
             },
@@ -8277,11 +8324,18 @@
               "kind": "field",
               "name": "clearLabel",
               "type": {
-                "text": "string"
+                "text": "string | undefined"
               },
-              "default": "'Clear'",
               "description": "`type=\"search\"` only: name of the clear button (decision F).",
               "attribute": "clear-label"
+            },
+            {
+              "kind": "field",
+              "name": "localize",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new LocalizeController(this)",
+              "description": "Built-in text in the element's language (docs/localization.spec.md)."
             },
             {
               "kind": "field",
@@ -9091,20 +9145,18 @@
             },
             {
               "type": {
-                "text": "string"
+                "text": "string | undefined"
               },
               "description": "Name of the show-password button (decision E).",
               "name": "reveal-label",
-              "default": "'Show password'",
               "fieldName": "revealLabel"
             },
             {
               "type": {
-                "text": "string"
+                "text": "string | undefined"
               },
               "description": "`type=\"search\"` only: name of the clear button (decision F).",
               "name": "clear-label",
-              "default": "'Clear'",
               "fieldName": "clearLabel"
             }
           ],
@@ -9132,6 +9184,357 @@
           "declaration": {
             "name": "MinnowInput",
             "module": "src/components/input/input.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/link/link.styles.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "styles",
+          "default": "css` :host { display: inline; --_color: var(--minnow-link-color, var(--minnow-color-link)); --_color-visited: var(--minnow-link-color-visited, var(--minnow-color-link-visited)); --_color-hover: var(--minnow-link-color-hover, var(--minnow-color-link)); --_color-current: var(--minnow-link-color-current, var(--minnow-color-text)); --_thickness: var(--minnow-link-underline-thickness, var(--minnow-border-width)); --_thickness-hover: var( --minnow-link-underline-thickness-hover, var(--minnow-focus-ring-width) ); --_offset: var(--minnow-link-underline-offset, var(--minnow-space-1)); --_ring-color: var(--minnow-link-focus-ring-color, var(--minnow-focus-ring-color)); --_ring-width: var(--minnow-link-focus-ring-width, var(--minnow-focus-ring-width)); --_ring-offset: var(--minnow-link-focus-ring-offset, var(--minnow-focus-ring-offset)); } :host([hidden]) { display: none; } [part='base'] { display: inline; } ::slotted(a) { color: var(--_color); text-decoration-line: underline; text-decoration-thickness: var(--_thickness); text-underline-offset: var(--_offset); border-radius: var(--minnow-radius-sm); } ::slotted(a:visited) { color: var(--_color-visited); } @media (hover: hover) { ::slotted(a:hover) { color: var(--_color-hover); text-decoration-thickness: var(--_thickness-hover); } } ::slotted(a[aria-current]) { color: var(--_color-current); font-weight: var(--minnow-font-weight-strong); } ::slotted(a:focus-visible) { outline-style: solid; outline-width: var(--_ring-width); outline-color: var(--_ring-color); outline-offset: var(--_ring-offset); } /* System colors are set only as token values (CLAUDE.md section 4). The current link keeps the link color here: weight and aria-current mark it, so it still reads as a link. */ @media (forced-colors: active) { :host { --minnow-link-color: LinkText; --minnow-link-color-visited: VisitedText; --minnow-link-color-hover: LinkText; --minnow-link-color-current: LinkText; --minnow-link-focus-ring-color: CanvasText; } } `",
+          "description": "Styles for minnow-link (link.spec.md decision E). The host is an inline wrapper, so the link sits\nin running text as a native one does. The author's `<a>` is styled through `::slotted(a)`, which\nloses to any rule in the page's own CSS, so an author's styles always win.\n\nEvery value is a component token with a semantic fallback; system colors appear only as token\nvalues in the forced-colors block. The link is always underlined (color is never the only cue,\nWCAG 1.4.1); hover thickens the underline. Visited links change color only (browsers allow\nnothing else). The current page's link takes the current color and strong weight, still\nunderlined. Keyboard focus draws the focus ring. The hint's icon follows the text color; its\nsize and gap come from tokens it reads inline (link.ts)."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "styles",
+          "declaration": {
+            "name": "styles",
+            "module": "src/components/link/link.styles.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/link/link.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A native link with what a plain `<a href>` lacks (link.spec.md decisions A–D): it tells people\nwhen the link opens a new tab, goes to another site, or downloads a file, and it marks the\ncurrent page. It wraps the author's own `<a href>`, which stays a real light-DOM link: in\n`document.links`, and working before (or without) JavaScript.",
+          "name": "MinnowLink",
+          "cssProperties": [
+            {
+              "description": "Link text and underline; LinkText in forced colors. Falls back to `--minnow-color-link`.",
+              "name": "--minnow-link-color"
+            },
+            {
+              "description": "Visited links (color only); VisitedText in forced colors. Falls back to `--minnow-color-link-visited`.",
+              "name": "--minnow-link-color-visited"
+            },
+            {
+              "description": "Hovered links. Falls back to `--minnow-color-link`.",
+              "name": "--minnow-link-color-hover"
+            },
+            {
+              "description": "The current page's link; LinkText in forced colors. Falls back to `--minnow-color-text`.",
+              "name": "--minnow-link-color-current"
+            },
+            {
+              "description": "The underline. Falls back to `--minnow-border-width`.",
+              "name": "--minnow-link-underline-thickness"
+            },
+            {
+              "description": "The underline on hover. Falls back to `--minnow-focus-ring-width`.",
+              "name": "--minnow-link-underline-thickness-hover"
+            },
+            {
+              "description": "The underline's distance from the text. Falls back to `--minnow-space-1`.",
+              "name": "--minnow-link-underline-offset"
+            },
+            {
+              "description": "The new-tab, external, and download icons. Falls back to `--minnow-size-icon-inline` (0.875em).",
+              "name": "--minnow-link-icon-size"
+            },
+            {
+              "description": "The space before the icon. Falls back to `--minnow-space-icon-inline` (0.25em).",
+              "name": "--minnow-link-icon-gap"
+            },
+            {
+              "description": "Keyboard focus; CanvasText in forced colors. Falls back to `--minnow-focus-ring-color`.",
+              "name": "--minnow-link-focus-ring-color"
+            },
+            {
+              "description": "Its width. Falls back to `--minnow-focus-ring-width`.",
+              "name": "--minnow-link-focus-ring-width"
+            },
+            {
+              "description": "Its offset. Falls back to `--minnow-focus-ring-offset`.",
+              "name": "--minnow-link-focus-ring-offset"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The inline wrapper around the link.",
+              "name": "base"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The author's `<a href>`, its one element child.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "current",
+              "type": {
+                "text": "MinnowLinkCurrent | undefined"
+              },
+              "description": "Sets `aria-current` on the link; `auto` sets `page` when the URL matches (decision C).",
+              "attribute": "current",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "external",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "The link goes to another site (decision C).",
+              "attribute": "external",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "fileInfo",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Download details added to the download hint, such as \"PDF, 2 MB\" (decision C).",
+              "attribute": "file-info"
+            },
+            {
+              "kind": "field",
+              "name": "newTabLabel",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "The hint for a link that opens a new tab (decision F).",
+              "attribute": "new-tab-label"
+            },
+            {
+              "kind": "field",
+              "name": "externalLabel",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "The hint for an external link (decision F).",
+              "attribute": "external-label"
+            },
+            {
+              "kind": "field",
+              "name": "downloadLabel",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "The hint for a download link, before `file-info` (decision F).",
+              "attribute": "download-label"
+            },
+            {
+              "kind": "field",
+              "name": "localize",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new LocalizeController(this)",
+              "description": "Built-in text in the element's language (docs/localization.spec.md)."
+            },
+            {
+              "kind": "field",
+              "name": "link",
+              "type": {
+                "text": "HTMLAnchorElement | null"
+              },
+              "description": "The wrapped `<a>`. Read-only.",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "checkCurrent",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Re-runs `current=\"auto\"`'s match, for apps that route with `pushState` (decision C)."
+            },
+            {
+              "kind": "field",
+              "name": "written",
+              "type": {
+                "text": "HTMLAnchorElement | null"
+              },
+              "privacy": "private",
+              "default": "null",
+              "description": "The `<a>` Minnow last wrote to, so its writes can be taken back when it changes."
+            },
+            {
+              "kind": "field",
+              "name": "wroteCurrent",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false",
+              "description": "Whether `aria-current` on `written` is Minnow's (an author's own value is left alone)."
+            },
+            {
+              "kind": "field",
+              "name": "observer",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new MutationObserver(() => this.sync())",
+              "description": "The link's children or the `<a>`'s attributes changed: sync again."
+            },
+            {
+              "kind": "field",
+              "name": "handleLocation",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "sync",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Writes what decisions C and D name onto the `<a>`, and nothing else: `aria-current` while\n`current` applies, and the hint span while a hint applies. Both are taken back when they stop\napplying, or when the `<a>` is replaced."
+            },
+            {
+              "kind": "method",
+              "name": "syncCurrent",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "a",
+                  "type": {
+                    "text": "HTMLAnchorElement"
+                  }
+                }
+              ],
+              "description": "`aria-current` from `current` (decision C); `auto` matches the page's URL."
+            },
+            {
+              "kind": "method",
+              "name": "syncHint",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "a",
+                  "type": {
+                    "text": "HTMLAnchorElement"
+                  }
+                }
+              ],
+              "description": "The hint span: an icon and hidden text, inside the `<a>` as its last child (decision D)."
+            },
+            {
+              "kind": "method",
+              "name": "release",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Takes back Minnow's writes from the `<a>` it last wrote to."
+            }
+          ],
+          "attributes": [
+            {
+              "type": {
+                "text": "MinnowLinkCurrent | undefined"
+              },
+              "description": "Sets `aria-current` on the link; `auto` sets `page` when the URL matches (decision C).",
+              "name": "current",
+              "fieldName": "current"
+            },
+            {
+              "type": {
+                "text": "boolean"
+              },
+              "description": "The link goes to another site (decision C).",
+              "name": "external",
+              "default": "false",
+              "fieldName": "external"
+            },
+            {
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Download details added to the download hint, such as \"PDF, 2 MB\" (decision C).",
+              "name": "file-info",
+              "fieldName": "fileInfo"
+            },
+            {
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "The hint for a link that opens a new tab (decision F).",
+              "name": "new-tab-label",
+              "fieldName": "newTabLabel"
+            },
+            {
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "The hint for an external link (decision F).",
+              "name": "external-label",
+              "fieldName": "externalLabel"
+            },
+            {
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "The hint for a download link, before `file-info` (decision F).",
+              "name": "download-label",
+              "fieldName": "downloadLabel"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "summary": "Link. Spec: src/components/link/link.spec.md",
+          "tagName": "minnow-link",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "MinnowLink",
+          "declaration": {
+            "name": "MinnowLink",
+            "module": "src/components/link/link.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "minnow-link",
+          "declaration": {
+            "name": "MinnowLink",
+            "module": "src/components/link/link.ts"
           }
         }
       ]
@@ -12695,9 +13098,8 @@
               "kind": "field",
               "name": "lowerLabel",
               "type": {
-                "text": "string"
+                "text": "string | undefined"
               },
-              "default": "'Minimum'",
               "description": "The low thumb's own word in its name (decision C).",
               "attribute": "lower-label"
             },
@@ -12705,11 +13107,18 @@
               "kind": "field",
               "name": "upperLabel",
               "type": {
-                "text": "string"
+                "text": "string | undefined"
               },
-              "default": "'Maximum'",
               "description": "The high thumb's own word in its name (decision C).",
               "attribute": "upper-label"
+            },
+            {
+              "kind": "field",
+              "name": "localize",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new LocalizeController(this)",
+              "description": "Built-in text in the element's language (docs/localization.spec.md)."
             },
             {
               "kind": "field",
@@ -13452,20 +13861,18 @@
             },
             {
               "type": {
-                "text": "string"
+                "text": "string | undefined"
               },
               "description": "The low thumb's own word in its name (decision C).",
               "name": "lower-label",
-              "default": "'Minimum'",
               "fieldName": "lowerLabel"
             },
             {
               "type": {
-                "text": "string"
+                "text": "string | undefined"
               },
               "description": "The high thumb's own word in its name (decision C).",
               "name": "upper-label",
-              "default": "'Maximum'",
               "fieldName": "upperLabel"
             },
             {
@@ -16929,9 +17336,8 @@
               "kind": "field",
               "name": "incrementLabel",
               "type": {
-                "text": "string"
+                "text": "string | undefined"
               },
-              "default": "'Increase'",
               "description": "The + button's name (decision E).",
               "attribute": "increment-label"
             },
@@ -16939,11 +17345,18 @@
               "kind": "field",
               "name": "decrementLabel",
               "type": {
-                "text": "string"
+                "text": "string | undefined"
               },
-              "default": "'Decrease'",
               "description": "The − button's name (decision E).",
               "attribute": "decrement-label"
+            },
+            {
+              "kind": "field",
+              "name": "localize",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new LocalizeController(this)",
+              "description": "Built-in text in the element's language (docs/localization.spec.md)."
             },
             {
               "kind": "field",
@@ -17800,20 +18213,18 @@
             },
             {
               "type": {
-                "text": "string"
+                "text": "string | undefined"
               },
               "description": "The + button's name (decision E).",
               "name": "increment-label",
-              "default": "'Increase'",
               "fieldName": "incrementLabel"
             },
             {
               "type": {
-                "text": "string"
+                "text": "string | undefined"
               },
               "description": "The − button's name (decision E).",
               "name": "decrement-label",
-              "default": "'Decrease'",
               "fieldName": "decrementLabel"
             },
             {
@@ -18795,8 +19206,15 @@
               "type": {
                 "text": "(header: string, direction: 'ascending' | 'descending') => string"
               },
-              "default": "defaultSortFormatter",
-              "description": "The words of the status after a user sort (\"Sorted by Age, ascending\")."
+              "description": "The words of the status after a user sort. Default: the locale's `sortedBy` term (\"Sorted by Age, ascending\" in English)."
+            },
+            {
+              "kind": "field",
+              "name": "localize",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new LocalizeController(this)",
+              "description": "Built-in text in the element's language (docs/localization.spec.md)."
             },
             {
               "kind": "field",
@@ -24265,6 +24683,77 @@
           "declaration": {
             "name": "MinnowTreegridActivateEventDetail",
             "module": "./components/treegrid/treegrid.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "MinnowLink",
+          "declaration": {
+            "name": "MinnowLink",
+            "module": "./components/link/link.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "MinnowLinkCurrent",
+          "declaration": {
+            "name": "MinnowLinkCurrent",
+            "module": "./components/link/link.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "registerTranslation",
+          "declaration": {
+            "name": "registerTranslation",
+            "module": "./localize.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "MinnowTranslation",
+          "declaration": {
+            "name": "MinnowTranslation",
+            "module": "./localize.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "MinnowTranslationTerms",
+          "declaration": {
+            "name": "MinnowTranslationTerms",
+            "module": "./localize.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/localize.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "registerTranslation",
+          "declaration": {
+            "name": "registerTranslation",
+            "module": "./internal/localize.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "MinnowTranslation",
+          "declaration": {
+            "name": "MinnowTranslation",
+            "module": "./internal/localize.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "MinnowTranslationTerms",
+          "declaration": {
+            "name": "MinnowTranslationTerms",
+            "module": "./internal/localize.js"
           }
         }
       ]

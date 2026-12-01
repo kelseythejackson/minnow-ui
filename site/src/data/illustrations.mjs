@@ -153,6 +153,12 @@ export const illustrations = {
       '<rect x="60" y="48" width="24" height="8" rx="3"/>',
     ],
   },
+  link: {
+    shapes: [],
+    key: ['<path d="M78 30h12v12"/>', '<path d="M90 30l-12 12"/>'],
+    lines: ['<path d="M14 48h56"/>', '<path d="M14 54h56"/>', '<path d="M14 62h40"/>'],
+    onKey: [],
+  },
   breadcrumb: {
     shapes: [],
     key: ['<rect x="82" y="30" width="28" height="20" rx="4"/>'],

@@ -22,10 +22,9 @@ Minnow's only runtime dependency is Lit, which npm installs with it.
 
 ## Use in plain HTML
 
-No build step is needed. An [import map](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/script/type/importmap)
-tells the browser where Lit and Minnow are. Serve your project folder (the one containing
-`node_modules`) with any static server, for example `npx http-server` or
-`python3 -m http.server`:
+No build step and no import map: `dist/cdn/` has the components bundled with Lit. Load the tokens
+and one script, and serve your project folder with any static server (`npx http-server`,
+`python3 -m http.server`):
 
 ```html
 <!doctype html>
@@ -33,28 +32,9 @@ tells the browser where Lit and Minnow are. Serve your project folder (the one c
   <head>
     <meta charset="utf-8" />
     <title>Minnow in plain HTML</title>
-    <link rel="stylesheet" href="/node_modules/minnow/src/tokens/tokens.css" />
-    <script type="importmap">
-      {
-        "imports": {
-          "lit": "/node_modules/lit/index.js",
-          "lit/": "/node_modules/lit/",
-          "lit-html": "/node_modules/lit-html/lit-html.js",
-          "lit-html/": "/node_modules/lit-html/",
-          "lit-element/": "/node_modules/lit-element/",
-          "@lit/reactive-element": "/node_modules/@lit/reactive-element/reactive-element.js",
-          "@lit/reactive-element/": "/node_modules/@lit/reactive-element/",
-          "minnow": "/node_modules/minnow/dist/index.js",
-          "minnow/button": "/node_modules/minnow/dist/components/button/button.js",
-          "minnow/checkbox": "/node_modules/minnow/dist/components/checkbox/checkbox.js",
-          "minnow/switch": "/node_modules/minnow/dist/components/switch/switch.js",
-          "minnow/disclosure": "/node_modules/minnow/dist/components/disclosure/disclosure.js"
-        }
-      }
-    </script>
-    <script type="module">
-      import 'minnow'; // registers every Minnow element
-    </script>
+    <link rel="stylesheet" href="/node_modules/minnow/dist/cdn/tokens.css" />
+    <!-- Every element, in one file: -->
+    <script type="module" src="/node_modules/minnow/dist/cdn/minnow.js"></script>
   </head>
   <body>
     <main>
@@ -68,8 +48,32 @@ tells the browser where Lit and Minnow are. Serve your project folder (the one c
 </html>
 ```
 
-`tokens.css` provides the default colors, spacing, and focus ring. Components still work
-without it, but have no default styling.
+Or load only what the page uses: `dist/cdn/autoloader.js` imports each element's module the
+first time its tag appears in the document, including elements added later:
+
+```html
+<script type="module" src="/node_modules/minnow/dist/cdn/autoloader.js"></script>
+```
+
+It exports `ready` (a promise for the elements on the page when it loaded) and `discover(root)`
+(for elements inside a shadow root you create). `tokens.css` provides the default colors,
+spacing, and focus ring; `layout.css` and `style.css` beside it are the utility classes.
+Components still work without the tokens, but have no default styling.
+
+## Use from a CDN
+
+Once Minnow is published to npm, the same files come from any npm CDN. Pin a version:
+
+```html
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/minnow@0.1.0/dist/cdn/tokens.css" />
+<script
+  type="module"
+  src="https://cdn.jsdelivr.net/npm/minnow@0.1.0/dist/cdn/autoloader.js"
+></script>
+```
+
+`https://cdn.jsdelivr.net/npm/minnow@0.1.0` on its own serves `dist/cdn/minnow.js` (the
+`jsdelivr` and `unpkg` fields in `package.json`).
 
 ## Use with a bundler
 
@@ -95,6 +99,8 @@ Importing a component module registers its element, so these modules are listed 
 ## Package contents
 
 - `dist/`: ES modules and TypeScript declarations.
+- `dist/cdn/`: the no-build files: `minnow.js` (everything, with Lit), `autoloader.js`, one module
+  per element in `components/` with shared `chunks/`, and copies of the tokens and utility CSS.
 - `src/tokens/tokens.css`: design tokens (`minnow/tokens.css`).
 - `custom-elements.json`: the [Custom Elements Manifest](https://github.com/webcomponents/custom-elements-manifest),
   referenced by the `customElements` field for editors and documentation tools.

@@ -1,5 +1,6 @@
 import { LitElement, html } from 'lit';
 import { customElement, property } from 'lit/decorators.js';
+import { LocalizeController } from '../../internal/localize.js';
 import { syncScrollStop } from '../../internal/scroll-region.js';
 import { cellStyles, styles } from './table.styles.js';
 
@@ -103,14 +104,6 @@ function deepActiveElement(): Element | null {
   return active;
 }
 
-/** The status words after a user sort (decision F). */
-function defaultSortFormatter(
-  header: string,
-  direction: Exclude<MinnowTableSortDirection, 'none'>,
-): string {
-  return `Sorted by ${header}, ${direction}`;
-}
-
 /**
  * A native data table with sortable columns and a scroll container every keyboard can use. The
  * author writes one `<table>` inside it, which stays in the light DOM with all its native
@@ -127,7 +120,7 @@ function defaultSortFormatter(
  * @attr {boolean} sticky-header - The header row stays in view; the container gets a maximum height.
  * @prop {number} sortColumn - The sorted column (its header's index in the header row), or -1. Read-only.
  * @prop {'ascending' | 'descending' | 'none'} sortDirection - The sort direction. Read-only.
- * @prop {(header: string, direction: 'ascending' | 'descending') => string} sortFormatter - The words of the status after a user sort ("Sorted by Age, ascending").
+ * @prop {(header: string, direction: 'ascending' | 'descending') => string} sortFormatter - The words of the status after a user sort. Default: the locale's `sortedBy` term ("Sorted by Age, ascending" in English).
  * @prop {HTMLTableElement | null} table - The slotted table. Read-only.
  *
  * @fires minnow-before-sort - The user asked to sort a column, before anything changes. Cancelable: cancel it to sort the data yourself, then call `sort()`. `detail: { column, header, direction }`.
@@ -167,10 +160,13 @@ export class MinnowTable extends LitElement {
   @property({ type: Boolean, reflect: true, attribute: 'sticky-header' }) stickyHeader = false;
 
   /** The status words after a user sort (decision F). */
-  @property({ attribute: false }) sortFormatter: (
+  @property({ attribute: false }) sortFormatter?: (
     header: string,
     direction: Exclude<MinnowTableSortDirection, 'none'>,
-  ) => string = defaultSortFormatter;
+  ) => string;
+
+  /** Built-in text in the element's language (docs/localization.spec.md). */
+  private readonly localize = new LocalizeController(this);
 
   /** The sorted column's index in the header row, or -1. Set by sorting (Stage 5). */
   private sortedColumn = -1;
@@ -310,7 +306,12 @@ export class MinnowTable extends LitElement {
     if (!dispatchSort(this, 'minnow-before-sort', detail)) return;
     this.sort(column, direction);
     dispatchSort(this, 'minnow-sort', detail);
-    this.announce(this.sortFormatter(th.textContent?.trim() ?? '', direction));
+    const header = th.textContent?.trim() ?? '';
+    this.announce(
+      this.sortFormatter
+        ? this.sortFormatter(header, direction)
+        : this.localize.term('sortedBy', header, direction),
+    );
   };
 
   /** The sortable header cells (`th[data-sort]`) of the header row. */

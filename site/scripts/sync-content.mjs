@@ -11,7 +11,7 @@
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { components as componentMeta } from '../src/data/components.mjs';
+import { components as componentMeta, planned } from '../src/data/components.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const contentDir = join(root, 'site', 'src', 'content', 'docs');
@@ -362,27 +362,30 @@ writeFileSync(
   ),
 );
 
-writeFileSync(
-  join(componentsOut, 'planned.mdx'),
-  [
-    '---',
-    'title: Planned components',
-    'description: The components Minnow will build next, in build order.',
-    'sidebar:',
-    `  order: ${componentMeta.length + 1}`,
-    '---',
-    '',
-    GENERATED,
-    '',
-    "import PlannedList from '../../../components/PlannedList.astro';",
-    '',
-    'These come next, in this order. Each follows a WAI-ARIA APG pattern and goes through the same',
-    'build stages as the components already here.',
-    '',
-    '<PlannedList />',
-    '',
-  ].join('\n'),
-);
+// The planned page, only while something is planned (landmarks.spec.md decision C).
+if (planned.length > 0) {
+  writeFileSync(
+    join(componentsOut, 'planned.mdx'),
+    [
+      '---',
+      'title: Planned components',
+      'description: The components Minnow will build next, in build order.',
+      'sidebar:',
+      `  order: ${componentMeta.length + 1}`,
+      '---',
+      '',
+      GENERATED,
+      '',
+      "import PlannedList from '../../../components/PlannedList.astro';",
+      '',
+      'These come next, in this order. Each follows a WAI-ARIA APG pattern and goes through the same',
+      'build stages as the components already here.',
+      '',
+      '<PlannedList />',
+      '',
+    ].join('\n'),
+  );
+}
 
 const guides = [
   ['theming', themingOut, 'guide'],
@@ -421,5 +424,5 @@ writeFileSync(
 );
 
 console.log(
-  `docs:sync: ${componentMeta.length} component page(s), planned list, ${guides.length} guide(s), utilities, token reference`,
+  `docs:sync: ${componentMeta.length} component page(s), ${planned.length > 0 ? 'planned list, ' : ''}${guides.length} guide(s), utilities, token reference`,
 );

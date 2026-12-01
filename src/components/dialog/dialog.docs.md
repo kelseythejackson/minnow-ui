@@ -238,7 +238,7 @@ button when your own Cancel button is enough; Escape still closes it.
 
 ### Translating the close button
 
-The close button is named "Close". Set `close-label` in other languages.
+The close button is named "Close" in English. To translate every Minnow component at once, register a translation (see [Translating Minnow](/localization/)); `close-label` changes one element.
 
 ```html
 <!-- example: rtl -->
@@ -341,14 +341,14 @@ When you change `--minnow-dialog-bg` or `--minnow-dialog-fg`, check that text st
 The Custom Elements Manifest (`custom-elements.json`, from `npm run docs:manifest`) is the
 complete reference. Summary:
 
-| Property        | Attribute         | Type      | Default   | Description                                                           |
-| --------------- | ----------------- | --------- | --------- | --------------------------------------------------------------------- |
-| `open`          | `open`            | `boolean` | `false`   | Whether it is open, always modally. Reflects.                         |
-| `label`         | `label`           | `string`  | none      | The name when there is no visible heading.                            |
-| `closeLabel`    | `close-label`     | `string`  | `'Close'` | The close button's name.                                              |
-| `noCloseButton` | `no-close-button` | `boolean` | `false`   | Removes the built-in close button. Reflects.                          |
-| `lightDismiss`  | `light-dismiss`   | `boolean` | `false`   | A click on the backdrop closes it. Reflects.                          |
-| `returnValue`   | none              | `string`  | `''`      | The value it last closed with: a submit button's or `requestClose`'s. |
+| Property        | Attribute         | Type      | Default         | Description                                                           |
+| --------------- | ----------------- | --------- | --------------- | --------------------------------------------------------------------- |
+| `open`          | `open`            | `boolean` | `false`         | Whether it is open, always modally. Reflects.                         |
+| `label`         | `label`           | `string`  | none            | The name when there is no visible heading.                            |
+| `closeLabel`    | `close-label`     | `string`  | locale: `close` | The close button's name.                                              |
+| `noCloseButton` | `no-close-button` | `boolean` | `false`         | Removes the built-in close button. Reflects.                          |
+| `lightDismiss`  | `light-dismiss`   | `boolean` | `false`         | A click on the backdrop closes it. Reflects.                          |
+| `returnValue`   | none              | `string`  | `''`            | The value it last closed with: a submit button's or `requestClose`'s. |
 
 | Method                       | Description                                                                 |
 | ---------------------------- | --------------------------------------------------------------------------- |

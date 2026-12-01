@@ -1,4 +1,5 @@
 import { html } from 'lit';
+import { lookup } from '../../internal/localize.js';
 import { expect, fixture } from '@open-wc/testing';
 import { emulateMedia, resetMouse, sendKeys, sendMouse } from '@web/test-runner-commands';
 import { MinnowTable } from './table.js';
@@ -50,9 +51,10 @@ describe('minnow-table', () => {
         el.stickyHeader,
         el.sortColumn,
         el.sortDirection,
-        el.sortFormatter('Age', 'descending'),
+        el.sortFormatter === undefined,
+        lookup('en', 'sortedBy')('Age', 'descending'),
       ].join('|'),
-    ).to.equal('false|false|false|-1|none|Sorted by Age, descending');
+    ).to.equal('false|false|false|-1|none|true|Sorted by Age, descending');
     el.sort(2, 'descending');
     await expect(`${el.sortColumn} ${el.sortDirection}`).to.equal('2 descending');
     el.clearSort();

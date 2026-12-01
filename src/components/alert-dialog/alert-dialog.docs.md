@@ -256,13 +256,13 @@ both. Set them on one alert dialog to style only that one.
 The Custom Elements Manifest (`custom-elements.json`, from `npm run docs:manifest`) is the
 complete reference. It has Dialog's API without `light-dismiss`:
 
-| Property        | Attribute         | Type      | Default   | Description                                   |
-| --------------- | ----------------- | --------- | --------- | --------------------------------------------- |
-| `open`          | `open`            | `boolean` | `false`   | Whether it is open, always modally. Reflects. |
-| `label`         | `label`           | `string`  | none      | The name when there is no visible heading.    |
-| `closeLabel`    | `close-label`     | `string`  | `'Close'` | The close button's name.                      |
-| `noCloseButton` | `no-close-button` | `boolean` | `false`   | Removes the built-in close button. Reflects.  |
-| `returnValue`   | none              | `string`  | `''`      | The value it last closed with.                |
+| Property        | Attribute         | Type      | Default         | Description                                   |
+| --------------- | ----------------- | --------- | --------------- | --------------------------------------------- |
+| `open`          | `open`            | `boolean` | `false`         | Whether it is open, always modally. Reflects. |
+| `label`         | `label`           | `string`  | none            | The name when there is no visible heading.    |
+| `closeLabel`    | `close-label`     | `string`  | locale: `close` | The close button's name.                      |
+| `noCloseButton` | `no-close-button` | `boolean` | `false`         | Removes the built-in close button. Reflects.  |
+| `returnValue`   | none              | `string`  | `''`            | The value it last closed with.                |
 
 Methods: `show()`, `hide()`, and `toggle(force?)` open and close it without events;
 `requestClose(returnValue?)` closes it as the user would.

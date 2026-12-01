@@ -1,0 +1,172 @@
+import type { ReactiveController, ReactiveControllerHost } from 'lit';
+
+/**
+ * The locale registry (docs/localization.spec.md): every string a component shows or announces on
+ * its own is a term here, translated by `registerTranslation()`. Each element picks its language
+ * from its own `lang`, the nearest ancestor's (across shadow roots), or `<html lang>`, falling back
+ * from a region (`fr-CA`) to its language (`fr`) to English, term by term (decision B). An
+ * element's own attribute or formatter wins over the registry (decision C); components read terms
+ * through `LocalizeController.term()`.
+ */
+
+/** Every built-in term, with its English text (decision D). */
+export interface MinnowTranslationTerms {
+  breadcrumb: string;
+  carousel: string;
+  slide: string;
+  previousSlide: string;
+  nextSlide: string;
+  startSlideShow: string;
+  stopSlideShow: string;
+  chooseSlide: string;
+  slideOf: (n: number, total: number) => string;
+  chooseFromList: string;
+  suggestions: (count: number) => string;
+  copy: string;
+  copied: string;
+  copyFailed: string;
+  close: string;
+  showPassword: string;
+  clear: string;
+  opensInNewTab: string;
+  externalSite: string;
+  download: string;
+  minimum: string;
+  maximum: string;
+  increase: string;
+  decrease: string;
+  sortedBy: (header: string, direction: 'ascending' | 'descending') => string;
+}
+
+/** A translation: its language tag and name, and any terms (the rest fall back). */
+export type MinnowTranslation = { $code: string; $name: string } & Partial<MinnowTranslationTerms>;
+
+/** The built-in English, the last fallback for every term. */
+const ENGLISH: MinnowTranslation & MinnowTranslationTerms = {
+  $code: 'en',
+  $name: 'English',
+  breadcrumb: 'Breadcrumb',
+  carousel: 'carousel',
+  slide: 'slide',
+  previousSlide: 'Previous slide',
+  nextSlide: 'Next slide',
+  startSlideShow: 'Start automatic slide show',
+  stopSlideShow: 'Stop automatic slide show',
+  chooseSlide: 'Choose slide to display',
+  slideOf: (n, total) => `${n} of ${total}`,
+  chooseFromList: 'Choose an option from the list.',
+  suggestions: (count) =>
+    count === 0 ? 'No suggestions' : count === 1 ? '1 suggestion' : `${count} suggestions`,
+  copy: 'Copy',
+  copied: 'Copied',
+  copyFailed: "Couldn't copy",
+  close: 'Close',
+  showPassword: 'Show password',
+  clear: 'Clear',
+  opensInNewTab: '(opens in a new tab)',
+  externalSite: '(external site)',
+  download: '(download)',
+  minimum: 'Minimum',
+  maximum: 'Maximum',
+  increase: 'Increase',
+  decrease: 'Decrease',
+  sortedBy: (header, direction) => `Sorted by ${header}, ${direction}`,
+};
+
+/** What a page shares, however many copies of Minnow it loads (decision E). */
+interface Registry {
+  translations: Map<string, MinnowTranslation>;
+  hosts: Set<ReactiveControllerHost & HTMLElement>;
+  observer?: MutationObserver;
+}
+
+const KEY = Symbol.for('minnow.translations');
+
+function registry(): Registry {
+  const g = globalThis as typeof globalThis & { [KEY]?: Registry };
+  g[KEY] ??= { translations: new Map([['en', ENGLISH]]), hosts: new Set() };
+  return g[KEY];
+}
+
+/** Re-renders every connected localized element (after a registration or a `<html lang>` change). */
+function updateAll(): void {
+  for (const host of registry().hosts) host.requestUpdate();
+}
+
+/**
+ * Adds or extends translations. A translation for a code already registered merges its terms over
+ * the existing ones. Every Minnow element on the page updates.
+ */
+export function registerTranslation(...translations: MinnowTranslation[]): void {
+  const { translations: map } = registry();
+  for (const t of translations) {
+    const code = t.$code.toLowerCase();
+    map.set(code, { ...map.get(code), ...t, $code: code });
+  }
+  updateAll();
+}
+
+/** The language an element uses: its own or an ancestor's `lang` (across shadow roots), else `<html lang>`. */
+export function languageOf(el: Element): string {
+  for (let node: Node | null = el; node;) {
+    if (node instanceof Element && node.hasAttribute('lang')) {
+      const lang = node.getAttribute('lang')!.trim();
+      if (lang) return lang.toLowerCase();
+    }
+    node = node.parentNode ?? (node instanceof ShadowRoot ? node.host : null);
+  }
+  return (document.documentElement.lang || 'en').toLowerCase();
+}
+
+/** A term for a language: the exact code, then the language without its region, then English. */
+export function lookup<K extends keyof MinnowTranslationTerms>(
+  lang: string,
+  key: K,
+): MinnowTranslationTerms[K] {
+  const { translations } = registry();
+  const exact = translations.get(lang)?.[key];
+  if (exact !== undefined) return exact as MinnowTranslationTerms[K];
+  const base = translations.get(lang.split('-')[0])?.[key];
+  if (base !== undefined) return base as MinnowTranslationTerms[K];
+  return (translations.get('en')?.[key] ?? ENGLISH[key]) as MinnowTranslationTerms[K];
+}
+
+type TermArgs<K extends keyof MinnowTranslationTerms> = MinnowTranslationTerms[K] extends (
+  ...args: infer A
+) => string
+  ? A
+  : [];
+
+/**
+ * Gives a component its terms in its language (decision E). It registers the host while
+ * connected, so registrations and `<html lang>` changes re-render it.
+ */
+export class LocalizeController implements ReactiveController {
+  constructor(private readonly host: ReactiveControllerHost & HTMLElement) {
+    host.addController(this);
+  }
+
+  hostConnected(): void {
+    const r = registry();
+    r.hosts.add(this.host);
+    if (!r.observer) {
+      r.observer = new MutationObserver(updateAll);
+      r.observer.observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+    }
+  }
+
+  hostDisconnected(): void {
+    registry().hosts.delete(this.host);
+  }
+
+  /** The language the host uses now. */
+  get lang(): string {
+    return languageOf(this.host);
+  }
+
+  /** A term's text in the host's language; functions are called with `args`. */
+  term<K extends keyof MinnowTranslationTerms>(key: K, ...args: TermArgs<K>): string {
+    const value = lookup(this.lang, key) as string | ((...a: unknown[]) => string);
+    return typeof value === 'function' ? value(...args) : value;
+  }
+}

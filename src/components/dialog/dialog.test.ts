@@ -21,7 +21,7 @@ describe('minnow-dialog (scaffold)', () => {
 
     await expect(el.open).to.equal(false);
     await expect(el.label === undefined).to.equal(true);
-    await expect(el.closeLabel).to.equal('Close');
+    await expect(el.closeLabel).to.equal(undefined); // the locale's `close` term
     await expect(el.noCloseButton).to.equal(false);
     await expect(el.lightDismiss).to.equal(false);
     await expect(el.returnValue).to.equal('');

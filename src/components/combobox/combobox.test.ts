@@ -1,4 +1,5 @@
 import { html } from 'lit';
+import { lookup } from '../../internal/localize.js';
 import { expect, fixture } from '@open-wc/testing';
 import { emulateMedia, resetMouse, sendKeys, sendMouse } from '@web/test-runner-commands';
 import {
@@ -78,17 +79,16 @@ describe('minnow-combobox', () => {
         el.completion,
         el.autoSelect,
         el.restrict,
-        el.restrictMessage,
+        el.restrictMessage ?? '-',
         el.open,
         el.value,
         el.selectedOption === null,
-        el.resultsFormatter(0),
-        el.resultsFormatter(1),
-        el.resultsFormatter(5),
+        el.resultsFormatter === undefined,
+        lookup('en', 'suggestions')(0),
+        lookup('en', 'suggestions')(1),
+        lookup('en', 'suggestions')(5),
       ].join('|'),
-    ).to.equal(
-      'list|false|false|Choose an option from the list.|false||true|No suggestions|1 suggestion|5 suggestions',
-    );
+    ).to.equal('list|false|false|-|false||true|true|No suggestions|1 suggestion|5 suggestions');
     el.completion = 'bogus' as never;
     await expect(el.completion).to.equal('list');
     el.value = 'Ala';
@@ -1117,7 +1117,7 @@ describe('minnow-combobox properties, variants, and edges (Stage 7)', () => {
       [
         el.completion,
         el.autoSelect,
-        el.restrictMessage,
+        el.restrictMessage ?? '-',
         el.buttonLabel,
         el.value,
         el.defaultValue,

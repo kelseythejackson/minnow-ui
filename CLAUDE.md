@@ -25,7 +25,11 @@ default, following the WAI-ARIA APG patterns (https://www.w3.org/WAI/ARIA/apg/pa
   (`card.spec.md`).
 - Re-implementing a native element that already behaves consistently and needs no extra features.
   Exceptions (added 2026-11-29): Link, Landmarks, Table, and Input. Each one's Stage 1 must name
-  the gap it fills over the native elements, or the component is dropped.
+  the gap it fills over the native elements, or the component is dropped. Landmarks was dropped at
+  Stage 1 (2026-12-01): the native elements cover every role, through shadow DOM too, and axe
+  checks the authoring rules, so a guide (`/accessibility/landmarks/`) replaces it
+  (`landmarks.spec.md`). Exceptions added 2026-12-01 from the competitive review: Textarea,
+  Progress, and File Upload, on the same condition.
 
 **Utility classes** (added 2026-11-29)
 - Plain CSS in `src/utilities/` (`layout.css`, `style.css`, `utilities.docs.md`), exported as
@@ -102,6 +106,10 @@ docs/                    # long-form guides linked from this file
    Add ARIA only for states or roles HTML cannot express.
 3. **Semantics placement rule.**
    - Native element exists: render it in the shadow root; forward the accessible name to it.
+     When the author's own element must stay in the light DOM, wrap it instead and write only what
+     the spec approves onto it: Table's `<table>` (the parser drops rows inside a custom element)
+     and Link's `<a>` (a shadow `<a>` isn't in `document.links` and isn't a link without
+     JavaScript; section 5, Table and Link rows).
    - No native element: set the role and states on the host with `ElementInternals`
      (`internals.role`, `internals.ariaChecked`, ...). Never sprout `role`/`aria-*` attributes on the host.
    - Composite widget whose ARIA relationships must stay in one tree (a combobox with
@@ -205,6 +213,7 @@ docs/                    # long-form guides linked from this file
 | Carousel | CSS carousels (`::scroll-marker`, `::scroll-button()`, `scroll-marker-group`, `interactivity: inert`) are Chromium-only, and a scroll-snap track keeps off-screen slides in the accessibility tree and Tab order; slides are light-DOM elements that need roles, role descriptions, and names; a tabpanel slide can't be labelled by a tab in the carousel's shadow root (a reference into a shadow tree); APG's two examples disagree on restarting rotation after focus leaves; two user changes in one update both reported the final slide when the event read the index after rendering (measured and found 2026-11-30) | Only the shown slide renders (`display: none` on the others through a custom state); `minnow-carousel-slide` takes its role, role description, and name through its own `ElementInternals` from a package-internal `slideState` hook; a tabpanel slide is named like its tab; the slides sit in an always-present shadow live region (`off` while rotating, `polite` otherwise); rotation stops on focus until the rotation button (the pattern's text); each `minnow-select` captures its slide when the change is made; a `rotationTick` test hook advances rotation without waiting |
 | Listbox | A native `<select multiple>` doesn't behave the same across engines: plain arrows replace the selection; moving without selecting is Meta + arrow in Chromium (macOS), Control + arrow in Firefox, and impossible in WebKit; toggling is Meta / Control + Space, and impossible in WebKit; select all is Meta + A in Chromium. Enter on a native listbox clicks the form's default button in Chromium and WebKit, not Firefox. Options inside a `minnow-option-group` notify their parent element, the group, not the listbox. A pointer press focuses the listbox before the click, so resetting the active option on focus scrolled the list away from the clicked option. On macOS, Control + click is a right click in Chromium (a context menu, no `click`). In forced colors, an inset outline at a selected option's edge meets the white Canvas and disappears (measured and found 2026-11-30) | APG's recommended multi-select keys in every engine; a plain click toggles, Shift + click selects a range, and Command (macOS) / Control + click toggles; Enter clicks the default button through `whenKeyUnhandled()` and `clickDefaultButton()`, as Radio Group; the group passes its options' notifications on; focus from a pointer press keeps the active option; tests use Meta + click on macOS; the forced-colors active outline is inset a further ring's width, inside the Highlight. Options mirrored as Select (decision A); validity from a hidden native `<select size="2">` (`multiple` when the listbox is), so nothing is selected by default and `required` means "something selected" |
 | Table | Rows written inside a custom element are dropped by the HTML parser (in all three engines), so an author's table must be a whole native `<table>` in the light DOM; shadow styles can't reach a slotted table's cells (`::slotted()` matches only the table itself); `aria-sort` belongs on the author's native `<th>`, which has no `ElementInternals`; reordering rows with `append()` drops focus inside them, and `moveBefore()` (which keeps it) exists in Chromium and Firefox but not WebKit (measured 2026-11-30) | `<minnow-table>` wraps the author's `<table>` (slotted through a shadow scroll container) and keeps its native semantics; one zero-specificity stylesheet (every selector in `:where()`) is adopted once into the table's root, the document or a shadow root, and reads private properties the host sets from the tokens; Minnow writes a sort `<button>` and `aria-sort` only into `th[data-sort]` (table.spec.md decision C, approved as an exception to keeping the author's markup untouched); rows move with `moveBefore()` where it exists, else focus lost from a moved row is put back; a cancelable `minnow-before-sort` lets a framework sort its own data |
+| Link | A link drawn in a shadow root (Breadcrumb's items) is missing from `document.links` before and after the element is defined, and isn't a link before its script runs (measured in Chromium, Firefox, and WebKit, 2026-12-01); a "new tab" description in the shadow root can't be referenced from the author's light-DOM `<a>`; hidden text written into the author's markup must win over the page's CSS; Lit doesn't re-render a reconnected element, so writes taken back on disconnect weren't written again (found 2026-12-01) | `<minnow-link>` wraps the author's `<a href>` (approved, link.spec.md decision B) and styles it with `::slotted(a)`, which loses to the page's own rules (`::slotted(a:focus-visible)` works in all three engines). The new-tab, external, and download hints are text appended inside the `<a>` (part of its name, in links lists, no ID reference) with an `aria-hidden` icon; they're styled through `element.style`, which beats author rules as `!important` does in the utilities and is allowed under a Content Security Policy that blocks `style` attributes, with sizes from tokens. `aria-current` is written only from `current` and removed only if Minnow wrote it. Arrows mirror from the `<a>`'s computed direction on each sync. Components that write into light DOM sync in `connectedCallback` as well as `updated()`. Whether Breadcrumb's items move to this model is a follow-up |
 | Tree view | A tree item's name from content includes its children's text, and children outside a `group` report level 1 (Chromium, measured 2026-11-30); an item's own label and its child items are both its light-DOM children; level, position, and set size computed through a shadow `group` and slot are measured only in Chromium | Each `minnow-tree-item` host has `treeitem` through its internals; its shadow root holds the row (chevron, label slot) and, for parents, a `role="group"` around the child slot, `hidden` while closed (Chromium: the item named by its own label, children at level 2). Manual slot assignment sends child items to the group and everything else to the label, with no `slot` attributes on the author's elements. The tree declares `ariaLevel`, `ariaPosInSet`, and `ariaSetSize` on every item through a package-internal hook (`treeItemState`), as APG's 1b example. The item hosts rove `tabindex` (the host is the treeitem, focused itself, no `delegatesFocus`); a branch closing with focus inside focuses its item (detected in `willUpdate`) |
 | Treegrid | ARIA allows no row inside a row, but nested markup puts child rows inside their parent row's host; columns must line up across rows that are in different shadow roots; rows and cells both take focus, and a cell's widgets are the author's elements in other rows' cells; with `min-inline-size: 0` on cells and `overflow-wrap: anywhere`, a narrow grid broke words letter by letter (measured and found 2026-12-01) | The row host has no role: its shadow root holds `<div role="row">` around the cells' slot, with the row's states as attributes there (section 3.3, composite branch), then the child rows in a sibling container, `hidden` while closed. The row host, its wrapper, and the child container are `display: contents`, so each shadow row is a grid item of the treegrid's base with `grid-template-columns: subgrid` (columns aligned in Chromium, Firefox, and WebKit; Chromium reports the rows flat under the treegrid). Level, position, and set size are declared from the nesting (`treegridRowState`), as Tree view. One roving stop over rows (the shadow row) and cells (the cell host, or its single widget); the stop row's widgets keep their own `tabindex` and the others get `-1`, given back later (approved, treegrid.spec.md decision D), Minnow controls through `toolbarItem`. Cells keep their minimum content width and use `overflow-wrap: break-word`, so a narrow grid scrolls sideways inside its base (WCAG 1.4.10's exception for data grids). Left and Right swap in right-to-left |
 | Forced colors (all components; found in Card) | CSS Color Adjustment computes `box-shadow` to `none`, and Chromium and Firefox do so, but WebKit under Playwright's forced-colors emulation keeps an author's shadow when it comes through a component token. Chromium paints its text backplate (Canvas) behind text on an author's Highlight background, so HighlightText on a selected row disappears (found 2026-11-30 in Tree view) | Inside `@media (forced-colors: active)`, set `box-shadow: none` directly on the element, not through a token an author can override; verify on a real Windows Contrast theme in Stage 9. A row drawn in Highlight / HighlightText (already system colors) sets `forced-color-adjust: none` on itself, tested where the property exists. Select's and Listbox's Highlight rows are worth checking for the same in Stage 9 |
@@ -253,6 +262,13 @@ New difficulties found during a build are added to this table in the same PR.
   Multi-Thumb Slider) takes it from a `hint` attribute (plain text) or, for markup, the `hint` slot,
   which wins when both are set. As with labels, the attribute's text is the slot's fallback content,
   so it is the same element and describes the control the same way.
+- **Built-in text** (added 2026-12-01). Every string a component shows or announces on its own
+  (a button's name, a status, a hint) is a term in the locale registry
+  (`src/internal/localize.ts`, read through `LocalizeController.term()`), with an attribute or a
+  formatter property on the component that overrides it for one element. That property reads
+  `undefined` until set; its JSDoc names the term and the English text. New terms are added to
+  `MinnowTranslationTerms`, the built-in English, and the docs' term table
+  (`docs/localization.spec.md`).
 - **Forms.** Any control with a value or submit behavior sets `static formAssociated = true`
   and uses `ElementInternals` for value, validity, `formDisabledCallback`,
   `formResetCallback`, and `formStateRestoreCallback`.
@@ -362,7 +378,7 @@ A component is done when all 10 stages meet their criteria and this checklist pa
 | 14 | Alert Dialog | Dialog plus Alert: the alertdialog role with its message as the description |
 | 15 | Input | Single-line text field (text, email, url, tel, password, search): native `<input>` with label, hint, and error wired up; Spinbutton and Combobox reuse its field |
 | 16 | Link | Native-first link with consistent focus, visited, and current-page styles |
-| 17 | Landmarks | Labelled landmark regions; Breadcrumb's nav builds on it |
+| 17 | Landmarks | Dropped 2026-12-01 for a guide (`landmarks.spec.md`); native elements cover it |
 | 18 | Breadcrumb | Links in a nav with aria-current; after Link and Landmarks |
 | 19 | Meter | Read-only range value; the first half of Slider's range model |
 | 20 | Slider | Establishes the range value model (min, max, step, keys) and pointer dragging |
@@ -378,4 +394,18 @@ A component is done when all 10 stages meet their criteria and this checklist pa
 | 30 | Combobox | Hardest pattern; depends on Select and Listbox |
 | 31 | Table | Native table semantics plus sortable headers (aria-sort); before Treegrid |
 | 32 | Treeview | Roving tabindex, type-ahead, and the open contract for branches |
-| 33 | Treegrid | Treeview plus grid navigation; last |
+| 33 | Treegrid | Treeview plus grid navigation |
+| 34 | Textarea | Input's text field, multi-line; a native-element exception (section 1) |
+| 35 | Progress | Progress bar and spinner (`progressbar`); after Meter; a native-element exception (section 1) |
+| 36 | Popover | Non-modal anchored panel: Disclosure's open contract on Tooltip's anchored popup |
+| 37 | Toast | Notifications in one region, from Alert's live regions; timing people can extend or stop |
+| 38 | Drawer | Dialog's base, anchored to an edge |
+| 39 | Badge | Short status or count label; Stage 1 decides component or utility class |
+| 40 | Tag | Removable tags; focus kept after removal |
+| 41 | Avatar | Image with an initials fallback; Stage 1 decides component or utility class |
+| 42 | Icon | One icon set, decorative or named; the drawn icons elsewhere can adopt it |
+| 43 | Pagination | Page links in a named nav with aria-current; after Link |
+| 44 | File Upload | File choice with drop, list, and validity; a native-element exception (section 1) |
+| 45 | Command Palette | Combobox in a modal Dialog; Stage 1 decides component or documented composition |
+| 46 | Date Picker | Calendar grid (APG Date Picker Dialog); uses Treegrid's grid navigation |
+| 47 | Data Grid | APG Grid: cells, selection, editing, virtualization; after Table and Treegrid; last |

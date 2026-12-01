@@ -1,0 +1,139 @@
+---
+title: Translating Minnow
+description: Translate the text Minnow's components show and announce on their own, for every component at once.
+---
+
+A few components show or announce text of their own: Dialog's close button is named "Close",
+Link adds "(opens in a new tab)", Combobox announces "5 suggestions". That text is English until
+you register a translation. Register it once, and every component on the page uses it, in the
+language of the page or of the part of the page it sits in.
+
+Text you write yourself (labels, hints, errors, headings) is yours to translate as usual, and the
+browser's own validation messages are already in the browser's language.
+
+## Register a translation
+
+```js
+import { registerTranslation } from 'minnow'; // or 'minnow/localize'
+
+registerTranslation({
+  $code: 'fr',
+  $name: 'Français',
+  breadcrumb: "Fil d'Ariane",
+  carousel: 'carrousel',
+  slide: 'diapositive',
+  previousSlide: 'Diapositive précédente',
+  nextSlide: 'Diapositive suivante',
+  startSlideShow: 'Lancer le diaporama',
+  stopSlideShow: 'Arrêter le diaporama',
+  chooseSlide: 'Choisir la diapositive',
+  slideOf: (n, total) => `${n} sur ${total}`,
+  chooseFromList: 'Choisissez une option dans la liste.',
+  suggestions: (count) =>
+    count === 0 ? 'Aucune suggestion' : count === 1 ? '1 suggestion' : `${count} suggestions`,
+  copy: 'Copier',
+  copied: 'Copié',
+  copyFailed: 'Copie impossible',
+  close: 'Fermer',
+  showPassword: 'Afficher le mot de passe',
+  clear: 'Effacer',
+  opensInNewTab: '(s’ouvre dans un nouvel onglet)',
+  externalSite: '(site externe)',
+  download: '(téléchargement)',
+  minimum: 'Minimum',
+  maximum: 'Maximum',
+  increase: 'Augmenter',
+  decrease: 'Diminuer',
+  sortedBy: (header, direction) =>
+    `Trié par ${header}, ${direction === 'ascending' ? 'croissant' : 'décroissant'}`,
+});
+```
+
+- `$code` is the language tag (`fr`, or `fr-CA` for a region) and `$name` its own name.
+- Any term you leave out falls back (below). Registering the same code again adds to it.
+- Terms that include a number or a word (`slideOf`, `suggestions`, `sortedBy`) are functions, so
+  a translation can handle plurals and word order. `Intl.PluralRules` helps with plurals.
+- Components already on the page update when you register.
+
+Minnow ships English only: a screen reader announcing a wrong or awkward phrase is worse than
+English the page can fix, so have someone fluent check a translation, and listen to it with a
+screen reader.
+
+### In plain HTML or from a CDN
+
+With the [no-build files](/get-started/#use-in-plain-html), import `localize.js` from the same
+folder as the autoloader:
+
+```html
+<script type="module">
+  import { registerTranslation } from '/dist/cdn/localize.js';
+  registerTranslation({ $code: 'fr', $name: 'Français', close: 'Fermer' /* … */ });
+</script>
+```
+
+Every copy of Minnow on a page (the full bundle, the autoloaded modules, a micro-frontend's own
+copy) shares one set of translations.
+
+## Which language a component uses
+
+1. The component's own `lang`.
+2. Else the nearest ancestor's `lang`, including through the shadow roots it sits in.
+3. Else `<html lang>`.
+4. Else English.
+
+Then, term by term: the translation for that exact code (`fr-CA`), else for the language
+without its region (`fr`), else English. Components update when `<html lang>` changes or a
+translation is registered. If you change `lang` on another ancestor after the page has loaded,
+a component picks it up the next time it updates.
+
+```html
+<html lang="fr">
+  …
+  <minnow-dialog label="Paramètres">…</minnow-dialog>
+  <!-- "Fermer" -->
+  <minnow-dialog label="Settings" lang="en">…</minnow-dialog>
+  <!-- "Close" -->
+</html>
+```
+
+## Changing one component
+
+Each piece of text also has an attribute (or a formatter property) on its component, which wins
+over the translation, for that one element:
+
+```html
+<minnow-dialog label="Paramètres" close-label="Quitter">…</minnow-dialog>
+<!-- "Quitter" -->
+```
+
+## Every term
+
+| Term             | English                                                                 | Component (attribute or property that overrides it) |
+| ---------------- | ----------------------------------------------------------------------- | --------------------------------------------------- |
+| `breadcrumb`     | Breadcrumb                                                              | Breadcrumb (`label`)                                |
+| `carousel`       | carousel                                                                | Carousel (`role-description`)                       |
+| `slide`          | slide                                                                   | Carousel (`slide-role-description`)                 |
+| `previousSlide`  | Previous slide                                                          | Carousel (`previous-label`)                         |
+| `nextSlide`      | Next slide                                                              | Carousel (`next-label`)                             |
+| `startSlideShow` | Start automatic slide show                                              | Carousel (`start-label`)                            |
+| `stopSlideShow`  | Stop automatic slide show                                               | Carousel (`stop-label`)                             |
+| `chooseSlide`    | Choose slide to display                                                 | Carousel (`picker-label`)                           |
+| `slideOf`        | "3 of 5" (`(n, total) => string`)                                       | Carousel (`slideLabelFormatter`)                    |
+| `chooseFromList` | Choose an option from the list.                                         | Combobox (`restrict-message`)                       |
+| `suggestions`    | "No suggestions", "1 suggestion", "5 suggestions" (`(count) => string`) | Combobox (`resultsFormatter`)                       |
+| `copy`           | Copy                                                                    | Copy Button (`label`)                               |
+| `copied`         | Copied                                                                  | Copy Button (`copied-label`)                        |
+| `copyFailed`     | Couldn't copy                                                           | Copy Button (`error-label`)                         |
+| `close`          | Close                                                                   | Dialog, Alert Dialog (`close-label`)                |
+| `showPassword`   | Show password                                                           | Input (`reveal-label`)                              |
+| `clear`          | Clear                                                                   | Input (`clear-label`)                               |
+| `opensInNewTab`  | (opens in a new tab)                                                    | Link (`new-tab-label`)                              |
+| `externalSite`   | (external site)                                                         | Link (`external-label`)                             |
+| `download`       | (download)                                                              | Link (`download-label`)                             |
+| `minimum`        | Minimum                                                                 | Multi-Thumb Slider (`lower-label`)                  |
+| `maximum`        | Maximum                                                                 | Multi-Thumb Slider (`upper-label`)                  |
+| `increase`       | Increase                                                                | Spinbutton (`increment-label`)                      |
+| `decrease`       | Decrease                                                                | Spinbutton (`decrement-label`)                      |
+| `sortedBy`       | "Sorted by Age, ascending" (`(header, direction) => string`)            | Table (`sortFormatter`)                             |
+
+In TypeScript, `MinnowTranslation` and `MinnowTranslationTerms` type a translation.

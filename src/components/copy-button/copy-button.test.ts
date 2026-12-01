@@ -105,8 +105,8 @@ describe('minnow-copy-button', () => {
       await expect(el.label).to.equal(undefined);
       await expect(el.disabled).to.equal(false);
       await expect(el.feedbackDuration).to.equal(2000);
-      await expect(el.copiedLabel).to.equal('Copied');
-      await expect(el.errorLabel).to.equal("Couldn't copy");
+      // Unset: the status uses the locale's `copied` and `copyFailed` terms.
+      await expect(`${el.copiedLabel}|${el.errorLabel}`).to.equal('undefined|undefined');
 
       // Form-associated only for fieldset-disabled parity (spec decision 3).
       await expect(

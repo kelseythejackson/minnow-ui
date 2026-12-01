@@ -1,5 +1,6 @@
 import { LitElement, html, nothing, svg } from 'lit';
 import { customElement, property } from 'lit/decorators.js';
+import { LocalizeController } from '../../internal/localize.js';
 import { live } from 'lit/directives/live.js';
 import { FormControlMixin } from '../../internal/form-control.js';
 import type { FormValue } from '../../internal/form-control.js';
@@ -56,8 +57,8 @@ function textFor(value: number | null): string {
  * @attr {number} max - The highest value; none by default. End goes to it.
  * @attr {number} step - Up and Down move by it, or `any`. Default 1.
  * @attr {number} page-step - How far Page Up and Page Down move. Default: a tenth of the range with both limits, else ten steps.
- * @attr {string} increment-label - Name of the + button. Default "Increase".
- * @attr {string} decrement-label - Name of the − button. Default "Decrease".
+ * @attr {string} increment-label - Name of the + button. Default: the locale's `increase` term ("Increase" in English).
+ * @attr {string} decrement-label - Name of the − button. Default: the locale's `decrease` term ("Decrease" in English).
  * @attr {boolean} no-buttons - Hides the + and − buttons; the keys still work.
  * @attr {string} name - Form field name. Nothing is submitted while it is empty.
  * @attr {boolean} disabled - Disables the field: out of the tab order, not editable, not submitted or validated.
@@ -158,10 +159,13 @@ export class MinnowSpinbutton extends TextFieldMixin(FormControlMixin(LitElement
   @property({ attribute: false }) valueFormatter?: (value: number) => string;
 
   /** The + button's name (decision E). */
-  @property({ attribute: 'increment-label' }) incrementLabel = 'Increase';
+  @property({ attribute: 'increment-label' }) incrementLabel?: string;
 
   /** The − button's name (decision E). */
-  @property({ attribute: 'decrement-label' }) decrementLabel = 'Decrease';
+  @property({ attribute: 'decrement-label' }) decrementLabel?: string;
+
+  /** Built-in text in the element's language (docs/localization.spec.md). */
+  private readonly localize = new LocalizeController(this);
 
   /** Hides the + and − buttons (decision E). */
   @property({ type: Boolean, reflect: true, attribute: 'no-buttons' }) noButtons = false;
@@ -492,7 +496,11 @@ export class MinnowSpinbutton extends TextFieldMixin(FormControlMixin(LitElement
         class="field-button"
         type="button"
         tabindex="-1"
-        aria-label=${increment ? this.incrementLabel : this.decrementLabel}
+        aria-label=${
+          increment
+            ? (this.incrementLabel ?? this.localize.term('increase'))
+            : (this.decrementLabel ?? this.localize.term('decrease'))
+        }
         aria-controls="input"
         aria-disabled=${unavailable(direction) ? 'true' : 'false'}
         ?disabled=${disabled}

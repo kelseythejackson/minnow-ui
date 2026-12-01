@@ -413,7 +413,9 @@ content while it, or something inside it, has focus: use it for skip links.
 <a href="#report">Download<span class="mn-visually-hidden"> the 2026 report (PDF)</span></a>
 ```
 
-Press Tab into the example to see the skip link. `mn-visually-hidden@md` hides from a breakpoint
+Press Tab into the example to see the skip link. Give its target `tabindex="-1"`
+(`<main id="main" tabindex="-1">`) so focus moves there in every browser; the
+[Landmarks guide](/accessibility/landmarks/) has the whole page. `mn-visually-hidden@md` hides from a breakpoint
 up, such as a label shown on small screens and replaced by an icon on wide ones.
 
 ## Accessibility notes

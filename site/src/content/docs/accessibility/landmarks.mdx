@@ -1,0 +1,167 @@
+---
+title: Landmarks
+description: Mark up a page's regions so screen reader users can jump between them, with plain HTML.
+sidebar:
+  order: 4
+---
+
+Landmarks are the regions of a page (its header, navigation, main content, sidebar, and footer) as
+assistive technology sees them. Screen reader users list them and jump between them, the way
+sighted users glance at a layout. Minnow has no landmark component: HTML's own elements already
+give every landmark role, in every browser, and they work inside and around Minnow's components.
+This page shows how to use them, following the
+[WAI-ARIA APG landmark regions practice](https://www.w3.org/WAI/ARIA/apg/practices/landmark-regions/).
+
+## Which element for which landmark
+
+| Landmark        | Element     | When it counts as a landmark                                                       | How many     | Name it?                          |
+| --------------- | ----------- | ---------------------------------------------------------------------------------- | ------------ | --------------------------------- |
+| `banner`        | `<header>`  | Only at the page level, not inside `article`, `aside`, `main`, `nav`, or `section` | One per page | Only if there is more than one    |
+| `navigation`    | `<nav>`     | Always                                                                             | Any          | Yes, when there is more than one  |
+| `search`        | `<search>`  | Always                                                                             | Any          | Yes, when there is more than one  |
+| `main`          | `<main>`    | Always                                                                             | One per page | Only if there is more than one    |
+| `complementary` | `<aside>`   | Content that still makes sense apart from the main content                         | Any          | Yes, when there is more than one  |
+| `region`        | `<section>` | Only when it has a name                                                            | Any          | Always (that's what makes it one) |
+| `form`          | `<form>`    | Only when it has a name; prefer `main` or `search` when one fits                   | Any          | Always, from a visible heading    |
+| `contentinfo`   | `<footer>`  | Only at the page level, as `<header>`                                              | One per page | Only if there is more than one    |
+
+Put all of a page's content inside a landmark, and keep `banner`, `main`, `complementary`, and
+`contentinfo` at the top level, not inside another landmark.
+
+## Naming landmarks
+
+- **Name a landmark from its visible heading** when it starts with one: give the heading an `id`
+  and the landmark `aria-labelledby`.
+- **Otherwise use `aria-label`.**
+- **Leave the role out of the name.** Screen readers say the role already: a `<nav>` named "Site"
+  is read as "Site navigation"; one named "Site navigation" is read as "Site navigation
+  navigation".
+- **Give two landmarks of the same kind different names** ("Site" and "Account"), unless they hold
+  exactly the same thing, such as the same pagination above and below a list of results.
+
+```html
+<!-- Right -->
+<nav aria-label="Site">…</nav>
+<nav aria-label="Account">…</nav>
+<section aria-labelledby="news-heading">
+  <h2 id="news-heading">News</h2>
+  …
+</section>
+
+<!-- Wrong -->
+<nav aria-label="Site navigation">…</nav>
+<!-- the role is read twice -->
+<nav>…</nav>
+<nav>…</nav>
+<!-- two unnamed navigations sound the same -->
+<section>…</section>
+<!-- an unnamed section isn't a landmark at all -->
+```
+
+## A page layout
+
+```html
+<body>
+  <a class="mn-visually-hidden--focusable" href="#main">Skip to content</a>
+
+  <header>
+    <a href="/">Acme</a>
+    <nav aria-label="Site">
+      <ul>
+        <li><a href="/products/">Products</a></li>
+        <li><a href="/pricing/">Pricing</a></li>
+      </ul>
+    </nav>
+    <search>
+      <form action="/search/">
+        <minnow-input label="Search the site" type="search" name="q" hide-label></minnow-input>
+      </form>
+    </search>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <minnow-breadcrumb>
+      <minnow-breadcrumb-item href="/">Home</minnow-breadcrumb-item>
+      <minnow-breadcrumb-item href="/products/">Products</minnow-breadcrumb-item>
+      <minnow-breadcrumb-item>Widgets</minnow-breadcrumb-item>
+    </minnow-breadcrumb>
+    <h1>Widgets</h1>
+    …
+  </main>
+
+  <aside aria-labelledby="related-heading">
+    <h2 id="related-heading">Related</h2>
+    …
+  </aside>
+
+  <footer>
+    <nav aria-label="Legal">…</nav>
+    <p>© 2026 Acme</p>
+  </footer>
+</body>
+```
+
+The navigation inside the footer is fine: navigations can sit inside other landmarks. The three
+navigations here are "Site", "Breadcrumb" (from the breadcrumb), and "Legal".
+
+## An app layout
+
+An app often has one landmark per pane, with the main pane as `main`:
+
+```html
+<body>
+  <header>
+    <nav aria-label="Workspace">…</nav>
+  </header>
+  <nav aria-labelledby="folders-heading">
+    <h2 id="folders-heading">Folders</h2>
+    <minnow-tree label="Folders">…</minnow-tree>
+  </nav>
+  <main>
+    <h1>Inbox</h1>
+    <minnow-treegrid label="Inbox">…</minnow-treegrid>
+  </main>
+  <aside aria-label="Message preview">…</aside>
+</body>
+```
+
+## Skip links
+
+A skip link lets keyboard users jump past the header to the main content. Make it the first thing
+in the page, visible when it has focus, with the `mn-visually-hidden--focusable`
+[utility](/utilities/), and point it at the main landmark:
+
+```html
+<a class="mn-visually-hidden--focusable" href="#main">Skip to content</a>
+…
+<main id="main" tabindex="-1">…</main>
+```
+
+`tabindex="-1"` lets the main landmark take focus, so the next Tab continues from the main content
+in every browser, not from the top of the page. It doesn't put `main` in the Tab order.
+
+## Minnow's components and landmarks
+
+- **Breadcrumb** draws its own `navigation` landmark, named "Breadcrumb" (change it with
+  `label`). Don't wrap it in another `<nav>`.
+- **Dialog and Alert Dialog** need no landmark: a modal dialog has its own name and edges, and the
+  rest of the page is out of reach while it's open.
+- **Card**, in a **Feed**, is an `article` inside your `main`.
+- **Components that draw landmarks in their shadow DOM** get the same roles and scoping as plain
+  HTML: a `<header>` drawn by a component at the page level is the `banner`, and one drawn inside
+  `<main>` isn't. (Measured in Chromium; Firefox and Safari are checked by hand.) If you build your
+  own, name a shadow landmark from a heading slotted into it with `ariaLabelledByElements`, since
+  `aria-labelledby` can't reach across the shadow boundary.
+
+## Checking your landmarks
+
+- **Automated:** [axe](https://github.com/dequelabs/axe-core) checks the rules on this page:
+  `landmark-one-main`, `landmark-no-duplicate-main`, `landmark-no-duplicate-banner`,
+  `landmark-no-duplicate-contentinfo`, `landmark-unique` (same kind, same name),
+  `landmark-banner-is-top-level` and the other top-level rules, `region` (content outside any
+  landmark), and `bypass` (a way past repeated content, such as a skip link).
+- **With a screen reader:** list the landmarks and check each name makes sense on its own:
+  - NVDA: `D` moves to the next landmark; `NVDA+F7` lists them.
+  - JAWS: `R` moves to the next landmark; `Insert+Ctrl+R` lists them.
+  - VoiceOver on macOS: the rotor (`VO+U`), Landmarks.
+  - VoiceOver on iOS: the rotor, Landmarks, then swipe down.

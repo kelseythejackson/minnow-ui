@@ -585,6 +585,25 @@ export const components = [
     preview: null,
   },
   {
+    name: 'link',
+    title: 'Link',
+    group: 'Navigation',
+    summary:
+      'Your own link, plus hints for new tabs, other sites, and downloads, and the current-page mark.',
+    pattern: { name: 'Link', url: 'https://www.w3.org/WAI/ARIA/apg/patterns/link/' },
+    native: 'Your own <a href>, kept as written; aria-current and a hidden hint added inside it',
+    forms: 'None',
+    keys: [],
+    noKeys: 'No keys of its own: the link is an ordinary link (Tab, Enter, the context menu).',
+    semantics: [
+      ['Role', 'Your native link, in the page’s own markup and its links list'],
+      ['Name', 'The link text, plus a hidden hint: “(opens in a new tab)”, “(download)”…'],
+      ['Current page', 'aria-current from current, or automatic with current="auto"'],
+      ['Icons', 'Drawn inside the link, never read'],
+    ],
+    preview: null,
+  },
+  {
     name: 'breadcrumb',
     title: 'Breadcrumb',
     group: 'Navigation',
@@ -779,16 +798,88 @@ export const components = [
 /** Planned components, in build order (docs/backlog.md, "Build order"). */
 export const planned = [
   {
-    title: 'Link',
-    pattern: 'Link',
-    url: 'https://www.w3.org/WAI/ARIA/apg/patterns/link/',
-    note: 'A link with consistent focus, visited, and current-page styles',
+    title: 'Textarea',
+    pattern: 'None (a native textarea, with label, hint, and error)',
+    url: 'https://developer.mozilla.org/en-US/docs/Web/HTML/Element/textarea',
+    note: 'A multi-line text field with the same label, hint, and error as Input',
   },
   {
-    title: 'Landmarks',
-    pattern: 'Landmarks',
-    url: 'https://www.w3.org/WAI/ARIA/apg/patterns/landmarks/',
-    note: 'Labelled page regions that screen reader users can jump between',
+    title: 'Progress',
+    pattern: 'None (the progressbar role)',
+    url: 'https://www.w3.org/TR/wai-aria-1.2/#progressbar',
+    note: 'Progress bars and spinners, for known and unknown durations',
+  },
+  {
+    title: 'Popover',
+    pattern: 'Disclosure (a non-modal panel)',
+    url: 'https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/',
+    note: 'A panel anchored to its trigger, closed by Escape or a click outside',
+  },
+  {
+    title: 'Toast',
+    pattern: 'Alert',
+    url: 'https://www.w3.org/WAI/ARIA/apg/patterns/alert/',
+    note: 'Short notifications in one region, with timing people can extend or stop',
+  },
+  {
+    title: 'Drawer',
+    pattern: 'Dialog (Modal)',
+    url: 'https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/',
+    note: 'A panel that slides in from an edge of the screen',
+  },
+  {
+    title: 'Badge',
+    pattern: 'None (status text)',
+    url: 'https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html',
+    note: 'A short status or count label that isn’t color alone',
+  },
+  {
+    title: 'Tag',
+    pattern: 'Button (remove control)',
+    url: 'https://www.w3.org/WAI/ARIA/apg/patterns/button/',
+    note: 'Tags people can remove, with focus kept in place',
+  },
+  {
+    title: 'Avatar',
+    pattern: 'None (an image with a text alternative)',
+    url: 'https://www.w3.org/WAI/tutorials/images/',
+    note: 'A person’s picture, or their initials when there isn’t one',
+  },
+  {
+    title: 'Icon',
+    pattern: 'None (decorative or named images)',
+    url: 'https://www.w3.org/WAI/tutorials/images/decorative/',
+    note: 'One set of icons, hidden from screen readers or named',
+  },
+  {
+    title: 'Pagination',
+    pattern: 'Link, in a navigation landmark',
+    url: 'https://www.w3.org/WAI/ARIA/apg/patterns/link/',
+    note: 'Page links with the current page marked',
+  },
+  {
+    title: 'File Upload',
+    pattern: 'None (a native file input)',
+    url: 'https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/file',
+    note: 'Choosing or dropping files, with a list and validity',
+  },
+  {
+    title: 'Command Palette',
+    pattern: 'Combobox, in a modal dialog',
+    url: 'https://www.w3.org/WAI/ARIA/apg/patterns/combobox/',
+    note: 'A searchable list of commands opened from the keyboard',
+  },
+  {
+    title: 'Date Picker',
+    pattern: 'Date Picker Dialog',
+    url: 'https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/examples/datepicker-dialog/',
+    note: 'A calendar for choosing a date, with a typed field',
+  },
+  {
+    title: 'Data Grid',
+    pattern: 'Grid (data grid)',
+    url: 'https://www.w3.org/WAI/ARIA/apg/patterns/grid/',
+    note: 'Rows and cells to move through, select, and edit, for large data',
   },
 ];
 

@@ -1,5 +1,6 @@
 import { LitElement, html, nothing, svg } from 'lit';
 import { customElement, property, state } from 'lit/decorators.js';
+import { LocalizeController } from '../../internal/localize.js';
 import type { PropertyValues } from 'lit';
 import { FormAssociatedMixin } from '../../internal/form-associated.js';
 import { descriptionTarget } from '../../internal/describedby-controller.js';
@@ -136,11 +137,14 @@ export class MinnowCopyButton extends FormAssociatedMixin(LitElement) {
   /** How long, in milliseconds, the success or error state and its status text stay. */
   @property({ type: Number, attribute: 'feedback-duration' }) feedbackDuration = 2000;
 
-  /** Status text announced after a successful copy. For translation. */
-  @property({ attribute: 'copied-label' }) copiedLabel = 'Copied';
+  /** Status text announced after a successful copy. Default: the locale's `copied` term. */
+  @property({ attribute: 'copied-label' }) copiedLabel?: string;
 
-  /** Status text announced after a failed copy. For translation. */
-  @property({ attribute: 'error-label' }) errorLabel = "Couldn't copy";
+  /** Status text announced after a failed copy. Default: the locale's `copyFailed` term. */
+  @property({ attribute: 'error-label' }) errorLabel?: string;
+
+  /** Built-in text in the element's language (docs/localization.spec.md). */
+  private readonly localize = new LocalizeController(this);
 
   /**
    * @internal Package-internal hook for the description controller
@@ -189,7 +193,7 @@ export class MinnowCopyButton extends FormAssociatedMixin(LitElement) {
 
   override render() {
     // With no visible text and no `label`, the name falls back to "Copy" (spec decision 5).
-    const name = this.label || (this.hasLabel ? undefined : 'Copy');
+    const name = this.label || (this.hasLabel ? undefined : this.localize.term('copy'));
     // The status region sits after the button, never inside it, so it is not part of the name.
     return html`
       <button
@@ -260,7 +264,7 @@ export class MinnowCopyButton extends FormAssociatedMixin(LitElement) {
 
   private succeed(attempt: number, value: string): void {
     if (attempt !== this.attempt) return;
-    this.showFeedback(attempt, 'copied', this.copiedLabel);
+    this.showFeedback(attempt, 'copied', this.copiedLabel ?? this.localize.term('copied'));
     this.dispatchEvent(
       new CustomEvent<MinnowCopyEventDetail>('minnow-copy', {
         detail: { value },
@@ -272,7 +276,7 @@ export class MinnowCopyButton extends FormAssociatedMixin(LitElement) {
 
   private fail(attempt: number, error: unknown): void {
     if (attempt !== this.attempt) return;
-    this.showFeedback(attempt, 'error', this.errorLabel);
+    this.showFeedback(attempt, 'error', this.errorLabel ?? this.localize.term('copyFailed'));
     this.dispatchEvent(
       new CustomEvent<MinnowCopyErrorEventDetail>('minnow-copy-error', {
         detail: { error },

@@ -253,26 +253,26 @@ The typed text never goes below 16px, so Safari on iPhone doesn't zoom in on foc
 The Custom Elements Manifest (`custom-elements.json`, from `npm run docs:manifest`) is the
 complete reference. Summary:
 
-| Property       | Attribute      | Type      | Default           | Description                                                                                            |
-| -------------- | -------------- | --------- | ----------------- | ------------------------------------------------------------------------------------------------------ |
-| `type`         | `type`         | `string`  | `'text'`          | `text`, `email`, `url`, `tel`, `password`, or `search`.                                                |
-| `value`        | none           | `string`  | `defaultValue`    | The live value. Setting it fires no events.                                                            |
-| `defaultValue` | `value`        | `string`  | `''`              | The starting value, restored on form reset.                                                            |
-| `name`         | `name`         | `string`  | `''`              | Form field name.                                                                                       |
-| `label`        | `label`        | `string`  | none              | Visible label as text; the `label` slot wins (markup). `hide-label` hides it and keeps it as the name. |
-| `hint`         | `hint`         | `string`  | none              | Hint as text; the `hint` slot wins (markup). Describes the control.                                    |
-| `error`        | `error`        | `string`  | `''`              | Your error message; blocks submission while set.                                                       |
-| `required`     | `required`     | `boolean` | `false`           | Must have a value to submit.                                                                           |
-| `readOnly`     | `readonly`     | `boolean` | `false`           | Focusable and submitted, not editable.                                                                 |
-| `disabled`     | `disabled`     | `boolean` | `false`           | Not focusable, not submitted.                                                                          |
-| `minLength`    | `minlength`    | `number`  | `-1`              | Minimum characters typed.                                                                              |
-| `maxLength`    | `maxlength`    | `number`  | `-1`              | Maximum characters.                                                                                    |
-| `pattern`      | `pattern`      | `string`  | `''`              | Regular expression the value must match.                                                               |
-| `placeholder`  | `placeholder`  | `string`  | `''`              | An example; never the label.                                                                           |
-| `autocomplete` | `autocomplete` | `string`  | `''`              | Autofill hint, such as `email` or `current-password`.                                                  |
-| `noReveal`     | `no-reveal`    | `boolean` | `false`           | Password: no show-password button.                                                                     |
-| `revealLabel`  | `reveal-label` | `string`  | `'Show password'` | Name of the show-password button.                                                                      |
-| `clearLabel`   | `clear-label`  | `string`  | `'Clear'`         | Search: name of the clear button.                                                                      |
+| Property       | Attribute      | Type      | Default                | Description                                                                                            |
+| -------------- | -------------- | --------- | ---------------------- | ------------------------------------------------------------------------------------------------------ |
+| `type`         | `type`         | `string`  | `'text'`               | `text`, `email`, `url`, `tel`, `password`, or `search`.                                                |
+| `value`        | none           | `string`  | `defaultValue`         | The live value. Setting it fires no events.                                                            |
+| `defaultValue` | `value`        | `string`  | `''`                   | The starting value, restored on form reset.                                                            |
+| `name`         | `name`         | `string`  | `''`                   | Form field name.                                                                                       |
+| `label`        | `label`        | `string`  | none                   | Visible label as text; the `label` slot wins (markup). `hide-label` hides it and keeps it as the name. |
+| `hint`         | `hint`         | `string`  | none                   | Hint as text; the `hint` slot wins (markup). Describes the control.                                    |
+| `error`        | `error`        | `string`  | `''`                   | Your error message; blocks submission while set.                                                       |
+| `required`     | `required`     | `boolean` | `false`                | Must have a value to submit.                                                                           |
+| `readOnly`     | `readonly`     | `boolean` | `false`                | Focusable and submitted, not editable.                                                                 |
+| `disabled`     | `disabled`     | `boolean` | `false`                | Not focusable, not submitted.                                                                          |
+| `minLength`    | `minlength`    | `number`  | `-1`                   | Minimum characters typed.                                                                              |
+| `maxLength`    | `maxlength`    | `number`  | `-1`                   | Maximum characters.                                                                                    |
+| `pattern`      | `pattern`      | `string`  | `''`                   | Regular expression the value must match.                                                               |
+| `placeholder`  | `placeholder`  | `string`  | `''`                   | An example; never the label.                                                                           |
+| `autocomplete` | `autocomplete` | `string`  | `''`                   | Autofill hint, such as `email` or `current-password`.                                                  |
+| `noReveal`     | `no-reveal`    | `boolean` | `false`                | Password: no show-password button.                                                                     |
+| `revealLabel`  | `reveal-label` | `string`  | locale: `showPassword` | Name of the show-password button.                                                                      |
+| `clearLabel`   | `clear-label`  | `string`  | locale: `clear`        | Search: name of the clear button.                                                                      |
 
 `inputmode`, `enterkeyhint`, `spellcheck`, `autocapitalize`, and `autocorrect` on the element
 are passed to the field. Methods: `select()`, `setSelectionRange()`, `setRangeText()`,

@@ -1,6 +1,7 @@
 import { LitElement, html, nothing } from 'lit';
 import type { PropertyValues } from 'lit';
 import { customElement, property } from 'lit/decorators.js';
+import { LocalizeController } from '../../internal/localize.js';
 import { live } from 'lit/directives/live.js';
 import { FormControlMixin } from '../../internal/form-control.js';
 import type { FormValue } from '../../internal/form-control.js';
@@ -41,8 +42,8 @@ export type MinnowMultiThumbSliderThumb = 'lower' | 'upper';
  * @attr {number} step - Values are `min` plus a whole number of steps. Default 1.
  * @attr {number} page-step - How far Page Up and Page Down move. Default: a tenth of the range, in whole steps.
  * @attr {number} min-gap - The smallest distance between the two values, in whole steps. Default 0 (the thumbs may meet).
- * @attr {string} lower-label - The low thumb's own word, after the label in its name. Default "Minimum".
- * @attr {string} upper-label - The high thumb's own word. Default "Maximum".
+ * @attr {string} lower-label - The low thumb's own word, after the label in its name. Default: the locale's `minimum` term ("Minimum" in English).
+ * @attr {string} upper-label - The high thumb's own word. Default: the locale's `maximum` term ("Maximum" in English).
  * @attr {boolean} hide-value - Hides the visible values.
  * @attr {string} label - The visible label as plain text; the `label` slot wins over it, for markup.
  * @attr {boolean} hide-label - Hides the label visually; it stays the group's name and starts each thumb's name.
@@ -122,10 +123,13 @@ export class MinnowMultiThumbSlider extends FormControlMixin(LitElement) {
   @property({ attribute: 'min-gap', converter: numberOr(0), reflect: true }) minGap = 0;
 
   /** The low thumb's own word in its name (decision C). */
-  @property({ attribute: 'lower-label' }) lowerLabel = 'Minimum';
+  @property({ attribute: 'lower-label' }) lowerLabel?: string;
 
   /** The high thumb's own word in its name (decision C). */
-  @property({ attribute: 'upper-label' }) upperLabel = 'Maximum';
+  @property({ attribute: 'upper-label' }) upperLabel?: string;
+
+  /** Built-in text in the element's language (docs/localization.spec.md). */
+  private readonly localize = new LocalizeController(this);
 
   /** Words for a value, spoken and shown (decision G). */
   @property({ attribute: false }) valueFormatter?: (
@@ -554,8 +558,8 @@ export class MinnowMultiThumbSlider extends FormControlMixin(LitElement) {
         >
         <output part="value" aria-hidden="true" ?hidden=${this.hideValue}>${shown}</output>
       </legend>
-      <span id="lower-word" hidden>${this.lowerLabel}</span>
-      <span id="upper-word" hidden>${this.upperLabel}</span>
+      <span id="lower-word" hidden>${this.lowerLabel ?? this.localize.term('minimum')}</span>
+      <span id="upper-word" hidden>${this.upperLabel ?? this.localize.term('maximum')}</span>
       <div part="track">
         <span part="start" ?hidden=${!this.hasStart}>
           <slot name="start" @slotchange=${this.handleSlotChange}></slot>

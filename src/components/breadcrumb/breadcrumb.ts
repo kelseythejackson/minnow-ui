@@ -1,5 +1,6 @@
 import { LitElement, html, nothing } from 'lit';
 import { customElement, property, state } from 'lit/decorators.js';
+import { LocalizeController } from '../../internal/localize.js';
 import { breadcrumbStyles } from './breadcrumb.styles.js';
 import { MinnowBreadcrumbItem, setImpliedCurrent } from './breadcrumb-item.js';
 
@@ -32,8 +33,14 @@ const crumbSlot = (index: number) => `crumb-${index}`;
 export class MinnowBreadcrumb extends LitElement {
   static override styles = breadcrumbStyles;
 
-  /** The landmark's name. For translation, or to tell two breadcrumbs apart. */
-  @property() label = 'Breadcrumb';
+  /**
+   * The landmark's name, to tell two breadcrumbs apart or to translate it. Default: the locale's
+   * `breadcrumb` term ("Breadcrumb" in English).
+   */
+  @property() label?: string;
+
+  /** Built-in text in the element's language (docs/localization.spec.md). */
+  private readonly localize = new LocalizeController(this);
 
   /** How many items there are, which decides how many list items render. */
   @state() private count = 0;
@@ -90,7 +97,7 @@ export class MinnowBreadcrumb extends LitElement {
     // list item and renders its own link, so the flat tree is navigation > list > listitem > link.
     const items = Array.from({ length: this.count }, (_, i) => i);
     return html`
-      <nav part="base" aria-label=${this.label || nothing}>
+      <nav part="base" aria-label=${(this.label ?? this.localize.term('breadcrumb')) || nothing}>
         <ol part="list">
           ${items.map(
             (i) =>

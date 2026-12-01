@@ -302,6 +302,11 @@
   /* Tables: the height of a table with a sticky header row before it scrolls */
   --minnow-size-table: var(--minnow-scale-size-384);
 
+  /* Icons in running text (Link's new-tab, external, and download icons): sized from the text
+     around them, so they scale with it, with a small gap before them */
+  --minnow-size-icon-inline: 0.875em;
+  --minnow-space-icon-inline: 0.25em;
+
   /* Spinbuttons: the default width of a number field with its buttons (a few digits; it doesn't
      stretch like a text field) */
   --minnow-size-spinbutton: var(--minnow-scale-size-160);

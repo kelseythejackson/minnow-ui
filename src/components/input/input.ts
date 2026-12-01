@@ -1,6 +1,7 @@
 import { LitElement, html, nothing, svg } from 'lit';
 import type { PropertyValues } from 'lit';
 import { customElement, property } from 'lit/decorators.js';
+import { LocalizeController } from '../../internal/localize.js';
 import { live } from 'lit/directives/live.js';
 import { FormControlMixin } from '../../internal/form-control.js';
 import type { FormValue } from '../../internal/form-control.js';
@@ -67,8 +68,8 @@ const eyeIcon = svg`<svg viewBox="0 0 16 16" width="16" height="16" fill="none" 
  * @attr {string} hint - The hint as plain text (instructions, what the ends mean); the `hint` slot wins over it, for markup. Describes the field.
  * @attr {string} error - Error message shown under the field and read with it; the form won't submit while it is set.
  * @attr {boolean} no-reveal - `type="password"` only: hides the show-password button.
- * @attr {string} reveal-label - Name of the show-password button.
- * @attr {string} clear-label - `type="search"` only: name of the clear button.
+ * @attr {string} reveal-label - Name of the show-password button. Default: the locale's `showPassword` term ("Show password" in English).
+ * @attr {string} clear-label - `type="search"` only: name of the clear button. Default: the locale's `clear` term ("Clear" in English).
  * @prop {HTMLFormElement | null} form - The owning form, or `null`.
  *
  * @fires change - The user committed a new value: left the field after an edit, pressed Enter, or cleared a search field. Native-shaped `Event` (bubbles, not composed).
@@ -164,10 +165,13 @@ export class MinnowInput extends TextFieldMixin(FormControlMixin(LitElement)) {
   @property({ type: Boolean, reflect: true, attribute: 'no-reveal' }) noReveal = false;
 
   /** Name of the show-password button (decision E). */
-  @property({ attribute: 'reveal-label' }) revealLabel = 'Show password';
+  @property({ attribute: 'reveal-label' }) revealLabel?: string;
 
   /** `type="search"` only: name of the clear button (decision F). */
-  @property({ attribute: 'clear-label' }) clearLabel = 'Clear';
+  @property({ attribute: 'clear-label' }) clearLabel?: string;
+
+  /** Built-in text in the element's language (docs/localization.spec.md). */
+  private readonly localize = new LocalizeController(this);
 
   /** `type="password"`: the show-password toggle is on (decision E). */
   private revealed = false;
@@ -405,7 +409,7 @@ export class MinnowInput extends TextFieldMixin(FormControlMixin(LitElement)) {
                 class="field-button"
                 type="button"
                 tabindex="-1"
-                aria-label=${this.clearLabel}
+                aria-label=${this.clearLabel ?? this.localize.term('clear')}
                 @pointerdown=${this.keepFocus}
                 @click=${this.clear}
               >
@@ -419,7 +423,7 @@ export class MinnowInput extends TextFieldMixin(FormControlMixin(LitElement)) {
                 part="reveal-button"
                 class="field-button"
                 type="button"
-                aria-label=${this.revealLabel}
+                aria-label=${this.revealLabel ?? this.localize.term('showPassword')}
                 aria-pressed=${String(this.revealed)}
                 ?disabled=${disabled}
                 @pointerdown=${this.keepFocus}

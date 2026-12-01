@@ -1,6 +1,7 @@
 import { LitElement, html, nothing, svg } from 'lit';
 import type { PropertyValues } from 'lit';
 import { customElement, property, state } from 'lit/decorators.js';
+import { LocalizeController } from '../../internal/localize.js';
 import { deepActiveElement } from '../../internal/roving-tabindex.js';
 import { MinnowCarouselSlide, SLIDE_CHANGE_EVENT, slideState } from './carousel-slide.js';
 import { styles } from './carousel.styles.js';
@@ -107,13 +108,13 @@ function setCarouselRole(internals: ElementInternals, group: boolean): void {
  * @attr {number} interval - Milliseconds per slide while rotating. Default 6000; at least 2000.
  * @attr {'none' | 'tabs'} picker - A tab picker for choosing a slide. Default `none`.
  * @attr {boolean} group - Uses the `group` role instead of a `region` landmark.
- * @attr {string} role-description - The word for "carousel" in the page's language. Default "carousel".
- * @attr {string} slide-role-description - The word for "slide" in the page's language. Default "slide".
- * @attr {string} previous-label - The previous button's name. Default "Previous slide".
- * @attr {string} next-label - The next button's name. Default "Next slide".
- * @attr {string} start-label - The rotation button's name while stopped. Default "Start automatic slide show".
- * @attr {string} stop-label - The rotation button's name while rotating. Default "Stop automatic slide show".
- * @attr {string} picker-label - The tab picker's name. Default "Choose slide to display".
+ * @attr {string} role-description - The word for "carousel" in the page's language. Default: the locale's `carousel` term ("carousel" in English).
+ * @attr {string} slide-role-description - The word for "slide" in the page's language. Default: the locale's `slide` term ("slide" in English).
+ * @attr {string} previous-label - The previous button's name. Default: the locale's `previousSlide` term ("Previous slide" in English).
+ * @attr {string} next-label - The next button's name. Default: the locale's `nextSlide` term ("Next slide" in English).
+ * @attr {string} start-label - The rotation button's name while stopped. Default: the locale's `startSlideShow` term ("Start automatic slide show" in English).
+ * @attr {string} stop-label - The rotation button's name while rotating. Default: the locale's `stopSlideShow` term ("Stop automatic slide show" in English).
+ * @attr {string} picker-label - The tab picker's name. Default: the locale's `chooseSlide` term ("Choose slide to display" in English).
  *
  * @fires minnow-select - A different slide is shown by the user or by automatic rotation. `detail: { slide, index, cause }`.
  * @fires minnow-toggle - The user started or stopped rotation with the rotation button. `detail: { pressed }`.
@@ -163,31 +164,31 @@ export class MinnowCarousel extends LitElement {
   @property({ type: Boolean, reflect: true }) group = false;
 
   /** The word for "carousel" in the page's language (decision J). */
-  @property({ attribute: 'role-description' }) roleDescription = 'carousel';
+  @property({ attribute: 'role-description' }) roleDescription?: string;
 
   /** The word for "slide" in the page's language. */
-  @property({ attribute: 'slide-role-description' }) slideRoleDescription = 'slide';
+  @property({ attribute: 'slide-role-description' }) slideRoleDescription?: string;
 
   /** The previous button's name. */
-  @property({ attribute: 'previous-label' }) previousLabel = 'Previous slide';
+  @property({ attribute: 'previous-label' }) previousLabel?: string;
 
   /** The next button's name. */
-  @property({ attribute: 'next-label' }) nextLabel = 'Next slide';
+  @property({ attribute: 'next-label' }) nextLabel?: string;
 
   /** The rotation button's name while stopped (APG: named by what it will do). */
-  @property({ attribute: 'start-label' }) startLabel = 'Start automatic slide show';
+  @property({ attribute: 'start-label' }) startLabel?: string;
 
   /** The rotation button's name while rotating. */
-  @property({ attribute: 'stop-label' }) stopLabel = 'Stop automatic slide show';
+  @property({ attribute: 'stop-label' }) stopLabel?: string;
 
   /** The tab picker's name. */
-  @property({ attribute: 'picker-label' }) pickerLabel = 'Choose slide to display';
+  @property({ attribute: 'picker-label' }) pickerLabel?: string;
+
+  /** Built-in text in the element's language (docs/localization.spec.md). */
+  private readonly localize = new LocalizeController(this);
 
   /** Names a slide that has no `label` (and its tab): "3 of 5" by default. */
-  @property({ attribute: false }) slideLabelFormatter: (n: number, total: number) => string = (
-    n,
-    total,
-  ) => `${n} of ${total}`;
+  @property({ attribute: false }) slideLabelFormatter?: (n: number, total: number) => string;
 
   constructor() {
     super();
@@ -322,7 +323,12 @@ export class MinnowCarousel extends LitElement {
 
   /** A slide's name: its `label`, else "3 of 5" (decision J). */
   private slideName(slide: MinnowCarouselSlide, i: number, total: number): string {
-    return slide.label || this.slideLabelFormatter(i + 1, total);
+    return (
+      slide.label ||
+      (this.slideLabelFormatter
+        ? this.slideLabelFormatter(i + 1, total)
+        : this.localize.term('slideOf', i + 1, total))
+    );
   }
 
   /** Set in `willUpdate` when the slide holding focus is about to be hidden. */
@@ -352,7 +358,8 @@ export class MinnowCarousel extends LitElement {
   protected override updated(changed: PropertyValues<this>): void {
     super.updated(changed);
     setCarouselRole(this.internals, this.group);
-    this.internals.ariaRoleDescription = this.roleDescription || null;
+    this.internals.ariaRoleDescription =
+      (this.roleDescription ?? this.localize.term('carousel')) || null;
     this.syncName();
     this.syncSlides();
     this.syncTimer();
@@ -378,7 +385,9 @@ export class MinnowCarousel extends LitElement {
     slides.forEach((slide, i) =>
       slide[slideState]({
         role: tabbed ? 'tabpanel' : 'group',
-        roleDescription: tabbed ? null : this.slideRoleDescription || null,
+        roleDescription: tabbed
+          ? null
+          : (this.slideRoleDescription ?? this.localize.term('slide')) || null,
         name: this.slideName(slide, i, slides.length),
         shown: i === this.index,
       }),
@@ -473,7 +482,11 @@ export class MinnowCarousel extends LitElement {
             ? html`<button
                 part="rotation"
                 type="button"
-                aria-label=${on ? this.stopLabel : this.startLabel}
+                aria-label=${
+                  on
+                    ? (this.stopLabel ?? this.localize.term('stopSlideShow'))
+                    : (this.startLabel ?? this.localize.term('startSlideShow'))
+                }
                 @click=${this.handleRotationClick}
               >
                 ${icon(on ? icons.pause : icons.play)}
@@ -483,7 +496,7 @@ export class MinnowCarousel extends LitElement {
         <button
           part="previous"
           type="button"
-          aria-label=${this.previousLabel}
+          aria-label=${this.previousLabel ?? this.localize.term('previousSlide')}
           @click=${() => this.userShow(this.index - 1)}
         >
           ${icon(icons.previous)}
@@ -491,7 +504,7 @@ export class MinnowCarousel extends LitElement {
         <button
           part="next"
           type="button"
-          aria-label=${this.nextLabel}
+          aria-label=${this.nextLabel ?? this.localize.term('nextSlide')}
           @click=${() => this.userShow(this.index + 1)}
         >
           ${icon(icons.next)}
@@ -501,7 +514,7 @@ export class MinnowCarousel extends LitElement {
             ? html`<div
                 part="picker"
                 role="tablist"
-                aria-label=${this.pickerLabel}
+                aria-label=${this.pickerLabel ?? this.localize.term('chooseSlide')}
                 @keydown=${this.handlePickerKeydown}
               >
                 ${slides.map(

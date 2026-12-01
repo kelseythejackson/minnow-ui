@@ -57,15 +57,21 @@ export default defineConfig({
       // Sections by audience and task: use, theme, check accessibility, contribute.
       sidebar: [
         { label: 'Get started', link: '/get-started/' },
+        { label: 'Translating Minnow', link: '/localization/' },
         {
           label: 'Components',
           items: [
             ...componentGroups,
-            {
-              label: 'Planned',
-              link: '/components/planned/',
-              badge: { text: String(planned.length), variant: 'default' },
-            },
+            // The planned list, only while something is planned (landmarks.spec.md decision C).
+            ...(planned.length > 0
+              ? [
+                  {
+                    label: 'Planned',
+                    link: '/components/planned/',
+                    badge: { text: String(planned.length), variant: 'default' },
+                  },
+                ]
+              : []),
           ],
         },
         { label: 'Theming', items: ['theming/guide', 'theming/tokens'] },
@@ -73,7 +79,12 @@ export default defineConfig({
         { label: 'Design systems', items: ['design-system/guide'] },
         {
           label: 'Accessibility',
-          items: ['accessibility', 'accessibility/keyboard', 'accessibility/screen-readers'],
+          items: [
+            'accessibility',
+            'accessibility/keyboard',
+            'accessibility/screen-readers',
+            'accessibility/landmarks',
+          ],
         },
         { label: 'Contribute', items: ['contribute/shadow-dom-a11y'] },
       ],

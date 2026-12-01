@@ -471,6 +471,7 @@ screen reader users "Sorted by Age, ascending". Change its words with `sortForma
 ### Another language, right-to-left
 
 Text sorts in the table's language (`lang`), and the layout follows `dir`. Translate the status
+for every table with the `sortedBy` term ([Translating Minnow](/localization/)), or for one
 with `sortFormatter`.
 
 ```html
@@ -581,15 +582,15 @@ reference. Summary:
 
 ### Properties and attributes
 
-| Property        | Attribute       | Type                                    | Default                    | Description                                                           |
-| --------------- | --------------- | --------------------------------------- | -------------------------- | --------------------------------------------------------------------- |
-| `striped`       | `striped`       | `boolean`                               | `false`                    | Zebra rows.                                                           |
-| `compact`       | `compact`       | `boolean`                               | `false`                    | Less cell padding.                                                    |
-| `stickyHeader`  | `sticky-header` | `boolean`                               | `false`                    | The header row stays in view; the table scrolls inside a box (24rem). |
-| `sortColumn`    | none            | `number`                                | `-1`                       | Read-only: the sorted column (its header's index in the header row).  |
-| `sortDirection` | none            | `'ascending' \| 'descending' \| 'none'` | `'none'`                   | Read-only.                                                            |
-| `sortFormatter` | none            | `(header, direction) => string`         | "Sorted by Age, ascending" | The status words after a sort.                                        |
-| `table`         | none            | `HTMLTableElement \| null`              | n/a                        | Read-only: your table.                                                |
+| Property        | Attribute       | Type                                    | Default            | Description                                                           |
+| --------------- | --------------- | --------------------------------------- | ------------------ | --------------------------------------------------------------------- |
+| `striped`       | `striped`       | `boolean`                               | `false`            | Zebra rows.                                                           |
+| `compact`       | `compact`       | `boolean`                               | `false`            | Less cell padding.                                                    |
+| `stickyHeader`  | `sticky-header` | `boolean`                               | `false`            | The header row stays in view; the table scrolls inside a box (24rem). |
+| `sortColumn`    | none            | `number`                                | `-1`               | Read-only: the sorted column (its header's index in the header row).  |
+| `sortDirection` | none            | `'ascending' \| 'descending' \| 'none'` | `'none'`           | Read-only.                                                            |
+| `sortFormatter` | none            | `(header, direction) => string`         | locale: `sortedBy` | The status words after a sort.                                        |
+| `table`         | none            | `HTMLTableElement \| null`              | n/a                | Read-only: your table.                                                |
 
 On your markup: `data-sort` (or `data-sort="number"`) on a header cell, `data-sort-value` on a data
 cell.

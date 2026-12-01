@@ -273,20 +273,20 @@ complete reference. Summary:
 
 ### `<minnow-carousel>`
 
-| Property                                                               | Attribute                                    | Type                    | Default                  | Description                                            |
-| ---------------------------------------------------------------------- | -------------------------------------------- | ----------------------- | ------------------------ | ------------------------------------------------------ |
-| `label`                                                                | `label`                                      | `string`                | none                     | The carousel's name, without the word "carousel".      |
-| `labelledby`                                                           | `labelledby`                                 | `string`                | none                     | The ID of a visible label; wins over `label`.          |
-| `index`                                                                | `index`                                      | `number`                | `0`                      | The shown slide (0-based); setting it fires no events. |
-| `autoplay`                                                             | `autoplay`                                   | `boolean`               | `false`                  | Rotates automatically, with a stop / start button.     |
-| `interval`                                                             | `interval`                                   | `number`                | `6000`                   | Milliseconds per slide while rotating (at least 2000). |
-| `picker`                                                               | `picker`                                     | `'none' \| 'tabs'`      | `'none'`                 | Dots for choosing a slide.                             |
-| `group`                                                                | `group`                                      | `boolean`               | `false`                  | Not a landmark: the `group` role instead of `region`.  |
-| `playing`                                                              | none                                         | `boolean`               | n/a                      | Read-only: rotating right now.                         |
-| `slides`                                                               | none                                         | `MinnowCarouselSlide[]` | n/a                      | Read-only: the slides.                                 |
-| `roleDescription`, `slideRoleDescription`                              | `role-description`, `slide-role-description` | `string`                | `'carousel'`, `'slide'`  | The words for "carousel" and "slide".                  |
-| `previousLabel`, `nextLabel`, `startLabel`, `stopLabel`, `pickerLabel` | `previous-label`, …                          | `string`                | English                  | The controls' names.                                   |
-| `slideLabelFormatter`                                                  | none                                         | `(n, total) => string`  | `` `${n} of ${total}` `` | Names slides that have no `label`.                     |
+| Property                                                               | Attribute                                    | Type                    | Default                     | Description                                            |
+| ---------------------------------------------------------------------- | -------------------------------------------- | ----------------------- | --------------------------- | ------------------------------------------------------ |
+| `label`                                                                | `label`                                      | `string`                | none                        | The carousel's name, without the word "carousel".      |
+| `labelledby`                                                           | `labelledby`                                 | `string`                | none                        | The ID of a visible label; wins over `label`.          |
+| `index`                                                                | `index`                                      | `number`                | `0`                         | The shown slide (0-based); setting it fires no events. |
+| `autoplay`                                                             | `autoplay`                                   | `boolean`               | `false`                     | Rotates automatically, with a stop / start button.     |
+| `interval`                                                             | `interval`                                   | `number`                | `6000`                      | Milliseconds per slide while rotating (at least 2000). |
+| `picker`                                                               | `picker`                                     | `'none' \| 'tabs'`      | `'none'`                    | Dots for choosing a slide.                             |
+| `group`                                                                | `group`                                      | `boolean`               | `false`                     | Not a landmark: the `group` role instead of `region`.  |
+| `playing`                                                              | none                                         | `boolean`               | n/a                         | Read-only: rotating right now.                         |
+| `slides`                                                               | none                                         | `MinnowCarouselSlide[]` | n/a                         | Read-only: the slides.                                 |
+| `roleDescription`, `slideRoleDescription`                              | `role-description`, `slide-role-description` | `string`                | locale: `carousel`, `slide` | The words for "carousel" and "slide".                  |
+| `previousLabel`, `nextLabel`, `startLabel`, `stopLabel`, `pickerLabel` | `previous-label`, …                          | `string`                | locale terms                | The controls' names.                                   |
+| `slideLabelFormatter`                                                  | none                                         | `(n, total) => string`  | locale: `slideOf`           | Names slides that have no `label`.                     |
 
 Methods: `next()`, `previous()`, `goTo(index)` (wrapping, no events), `play()`, `pause()` (as the
 rotation button, no events).

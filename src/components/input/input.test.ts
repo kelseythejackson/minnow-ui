@@ -17,7 +17,8 @@ describe('minnow-input (scaffold)', () => {
       'false,false,false,false',
     );
     await expect([el.minLength, el.maxLength].join()).to.equal('-1,-1');
-    await expect([el.revealLabel, el.clearLabel].join()).to.equal('Show password,Clear');
+    // Unset: the buttons use the locale's `showPassword` and `clear` terms.
+    await expect(`${el.revealLabel}|${el.clearLabel}`).to.equal('undefined|undefined');
     await expect(el.label === undefined).to.equal(true);
     const attrs = el.getAttributeNames().filter((n) => n === 'role' || n.startsWith('aria-'));
     await expect(attrs.join()).to.equal('');

@@ -338,9 +338,8 @@ minnow-button.acme-secondary::part(label) {
 | Patterns (docs and code)    | Named for the user's task, not the parts        | "Settings form", not "Select-and-switch group"   |
 | Events from your components | `acme-<verb>`, `CustomEvent`, state in `detail` | `acme-dismiss`                                   |
 
-Never put new elements or tokens under the `minnow-` prefix. Minnow will add components (Tabs,
-Dialog, Menu Button, and Combobox are planned), and a name you invented today could collide
-with one it ships tomorrow. Overriding an _existing_ `--minnow-` token is fine: that is what
+Never put new elements or tokens under the `minnow-` prefix. Minnow will add components, and a
+name you invented today could collide with one it ships tomorrow. Overriding an _existing_ `--minnow-` token is fine: that is what
 they are for.
 
 ### 3.4 Compose or create?
@@ -363,7 +362,7 @@ Some quick calls:
 | A labelled text field with help text           | `<minnow-input>` with a `label` slot and a `hint` attribute. For sign-in forms, a native `<input>` until autofill into Input is confirmed |
 | A settings section with a heading and switches | Pattern (section 4.1)                                                                                                                     |
 | An empty state with an illustration and action | Pattern, or a Card. Arrangement only                                                                                                      |
-| Tabs, a modal dialog, a menu button            | Wait for Minnow if you can (planned); otherwise a new component following the APG pattern                                                 |
+| Tabs, a modal dialog, a menu button            | Minnow's Tabs, Dialog, and Menu Button                                                                                                    |
 | A date picker                                  | New component; it has keyboard behavior no composition provides                                                                           |
 
 ### 3.5 Packaging compositions: markup, not wrappers

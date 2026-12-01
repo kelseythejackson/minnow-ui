@@ -1,6 +1,7 @@
 import { LitElement, html, nothing } from 'lit';
 import type { PropertyValues, TemplateResult } from 'lit';
 import { customElement, property } from 'lit/decorators.js';
+import { LocalizeController } from '../../internal/localize.js';
 import { live } from 'lit/directives/live.js';
 import { FormControlMixin } from '../../internal/form-control.js';
 import type { FormValue } from '../../internal/form-control.js';
@@ -25,12 +26,6 @@ export type MinnowComboboxFilter = (optionText: string, typedText: string) => bo
 /** Detail of the combobox's `minnow-select` event: the option the user accepted (decision M). */
 export interface MinnowComboboxSelectEventDetail {
   option: MinnowOption;
-}
-
-/** The status words for `count` matching options (decision J). */
-function defaultResultsFormatter(count: number): string {
-  if (count === 0) return 'No suggestions';
-  return count === 1 ? '1 suggestion' : `${count} suggestions`;
 }
 
 /**
@@ -128,7 +123,7 @@ function optionsOf(host: Element): MinnowOption[] {
  * @attr {'list' | 'both' | 'none'} completion - `list` filters the options as the user types; `both` also completes the first match inline; `none` never filters.
  * @attr {boolean} auto-select - With `completion="list"`: highlights the first match, accepted on Enter or when focus leaves.
  * @attr {boolean} restrict - Only an option's text is a valid value.
- * @attr {string} restrict-message - The validation message for `restrict`.
+ * @attr {string} restrict-message - The validation message for `restrict`. Default: the locale's `chooseFromList` term ("Choose an option from the list." in English).
  * @attr {string} button-label - The Open button's name, when it should differ from the label.
  * @attr {string} value - The initial text (`defaultValue`), restored on form reset.
  * @attr {string} name - Form field name. Nothing is submitted while it is empty.
@@ -144,7 +139,7 @@ function optionsOf(host: Element): MinnowOption[] {
  * @attr {boolean} open - Whether the list is shown. Reflects.
  * @prop {string} value - The field's text. Setting it fires no events.
  * @prop {MinnowComboboxFilter | null} filter - Replaces the built-in filter; `null` shows the options as given.
- * @prop {(count: number) => string} resultsFormatter - The words of the results status ("5 suggestions").
+ * @prop {(count: number) => string} resultsFormatter - The words of the results status. Default: the locale's `suggestions` term ("5 suggestions" in English).
  * @prop {MinnowOption[]} options - The options, in tree order (grouped ones included). Read-only.
  * @prop {MinnowOption | null} selectedOption - The option whose text is exactly the field's text (the one the user accepted first), or `null`. The form gets its `value`. Read-only.
  * @prop {MinnowOption[]} matchingOptions - The options that match the field's text now (all of them with `completion="none"`, `filter = null`, or an empty field). Read-only.
@@ -242,7 +237,7 @@ export class MinnowCombobox extends OpenContractMixin(
   @property({ type: Boolean, reflect: true }) restrict = false;
 
   /** The validation message for `restrict` (decision D). */
-  @property({ attribute: 'restrict-message' }) restrictMessage = 'Choose an option from the list.';
+  @property({ attribute: 'restrict-message' }) restrictMessage?: string;
 
   /** The Open button's name, when it should differ from the label (decision I). */
   @property({ attribute: 'button-label' }) buttonLabel?: string;
@@ -254,8 +249,17 @@ export class MinnowCombobox extends OpenContractMixin(
   @property({ attribute: false }) filter: MinnowComboboxFilter | null | undefined = undefined;
 
   /** The words of the results status (decision J). */
-  @property({ attribute: false }) resultsFormatter: (count: number) => string =
-    defaultResultsFormatter;
+  @property({ attribute: false }) resultsFormatter?: (count: number) => string;
+
+  /** Built-in text in the element's language (docs/localization.spec.md). */
+  private readonly localize = new LocalizeController(this);
+
+  /** The results status: `resultsFormatter`, else the locale's `suggestions` term. */
+  private resultsText(count: number): string {
+    return this.resultsFormatter
+      ? this.resultsFormatter(count)
+      : this.localize.term('suggestions', count);
+  }
 
   /**
    * The active option (`aria-activedescendant`), kept as an element so it survives the list being
@@ -386,7 +390,12 @@ export class MinnowCombobox extends OpenContractMixin(
     const known = this.options.some(
       (o) => !optionDisabled(o) && collator.compare(optionText(o), text) === 0,
     );
-    if (!known) this.internals.setValidity({ badInput: true }, this.restrictMessage, input);
+    if (!known)
+      this.internals.setValidity(
+        { badInput: true },
+        this.restrictMessage ?? this.localize.term('chooseFromList'),
+        input,
+      );
   }
 
   /** @internal Form reset: the default text, nothing accepted, the list closed. */
@@ -494,7 +503,7 @@ export class MinnowCombobox extends OpenContractMixin(
     this.statusTimer = setTimeout(() => {
       if (!this.matches(':focus-within') || this.completion === 'none') return;
       if (!this.open && (this.value === '' || this.matchingOptions.length > 0)) return;
-      this.setStatus(this.resultsFormatter(this.navigable.length));
+      this.setStatus(this.resultsText(this.navigable.length));
     }, STATUS_DELAY);
   }
 
@@ -502,7 +511,7 @@ export class MinnowCombobox extends OpenContractMixin(
   [statusTick](): void {
     clearTimeout(this.statusTimer);
     if (this.open || (this.value !== '' && this.matchingOptions.length === 0)) {
-      this.statusText = this.resultsFormatter(this.navigable.length);
+      this.statusText = this.resultsText(this.navigable.length);
       this.requestUpdate();
     }
   }

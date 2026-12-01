@@ -26,15 +26,19 @@ const ordered = groups.flatMap((g) => components.filter((c) => c.group === g));
       </li>
     ))
   }
-  <li>
-    <minnow-card class="docs-linked-card docs-planned-card">
-      <h3 slot="heading">
-        <a href="/components/planned/">{planned.length} more planned</a>
-      </h3>
-      <div slot="media" class="docs-card-art">
-        <Illustration name="planned" />
-      </div>
-      <p>{planned.map((p) => p.title).join(', ')}.</p>
-    </minnow-card>
-  </li>
+  {
+    planned.length > 0 && (
+      <li>
+        <minnow-card class="docs-linked-card docs-planned-card">
+          <h3 slot="heading">
+            <a href="/components/planned/">{planned.length} more planned</a>
+          </h3>
+          <div slot="media" class="docs-card-art">
+            <Illustration name="planned" />
+          </div>
+          <p>{planned.map((p) => p.title).join(', ')}.</p>
+        </minnow-card>
+      </li>
+    )
+  }
 </ul>

@@ -83,8 +83,8 @@ search result is in, add `current` to it. Then the last item isn't marked.
 
 ### Translating the name
 
-The landmark is named "Breadcrumb". Set `label` in other languages, or to tell two breadcrumbs
-apart on one page.
+The landmark is named "Breadcrumb" in English. Set `label` to tell two breadcrumbs apart on one
+page, or to translate one. To translate every Minnow component at once, register a translation (see [Translating Minnow](/localization/)); `label` changes one element.
 
 ```html
 <!-- example: label -->
@@ -155,9 +155,9 @@ links and the current page at 4.5:1 against the background.
 The Custom Elements Manifest (`custom-elements.json`, from `npm run docs:manifest`) is the
 complete reference. Summary:
 
-| Property | Attribute | Type     | Default        | Description                                                             |
-| -------- | --------- | -------- | -------------- | ----------------------------------------------------------------------- |
-| `label`  | `label`   | `string` | `'Breadcrumb'` | The landmark's name. For translation, or to tell two breadcrumbs apart. |
+| Property | Attribute | Type     | Default              | Description                                                         |
+| -------- | --------- | -------- | -------------------- | ------------------------------------------------------------------- |
+| `label`  | `label`   | `string` | locale: `breadcrumb` | The landmark's name, to translate it or tell two breadcrumbs apart. |
 
 No methods and no events. Children: `<minnow-breadcrumb-item>` elements, in order; other
 children aren't shown. The component sets `slot="crumb-<n>"` on each item to place it in its list

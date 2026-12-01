@@ -1,4 +1,5 @@
 import { html } from 'lit';
+import { lookup } from '../../internal/localize.js';
 import { expect, fixture } from '@open-wc/testing';
 import { emulateMedia, resetMouse, sendKeys, sendMouse } from '@web/test-runner-commands';
 import { MinnowCarousel, MinnowCarouselSlide } from './carousel.js';
@@ -48,7 +49,10 @@ describe('minnow-carousel', () => {
     el.next();
     el.next();
     await expect(el.index).to.equal(1);
-    await expect(el.slideLabelFormatter(3, 5)).to.equal('3 of 5');
+    // No formatter by default: unnamed slides use the locale's `slideOf` term.
+    await expect(
+      `${el.slideLabelFormatter === undefined} ${lookup('en', 'slideOf')(3, 5)}`,
+    ).to.equal('true 3 of 5');
   });
 });
 

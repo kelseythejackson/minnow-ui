@@ -268,24 +268,24 @@ meet, the direction you drag picks the thumb.
 The Custom Elements Manifest (`custom-elements.json`, from `npm run docs:manifest`) is the
 complete reference. Summary:
 
-| Property                 | Attribute                  | Type       | Default     | Description                                                                                            |
-| ------------------------ | -------------------------- | ---------- | ----------- | ------------------------------------------------------------------------------------------------------ |
-| `lowerValue`             | none                       | `number`   | the start   | The live low value, never above the high value minus the gap.                                          |
-| `upperValue`             | none                       | `number`   | the start   | The live high value.                                                                                   |
-| `defaultLowerValue`      | `lower-value`              | `number`   | `min`       | The starting low value, restored on form reset.                                                        |
-| `defaultUpperValue`      | `upper-value`              | `number`   | `max`       | The starting high value, restored on form reset.                                                       |
-| `min`, `max`, `step`     | same                       | `number`   | 0, 100, 1   | The range, and its steps.                                                                              |
-| `pageStep`               | `page-step`                | `number`   | a tenth     | How far Page Up and Page Down move.                                                                    |
-| `minGap`                 | `min-gap`                  | `number`   | `0`         | Smallest distance between the values, in whole steps.                                                  |
-| `lowerLabel`             | `lower-label`              | `string`   | `'Minimum'` | The low thumb's word in its name.                                                                      |
-| `upperLabel`             | `upper-label`              | `string`   | `'Maximum'` | The high thumb's word in its name.                                                                     |
-| `valueFormatter`         | none                       | `function` | none        | `(value, thumb) => words`, read and shown.                                                             |
-| `hideValue`              | `hide-value`               | `boolean`  | `false`     | Hides the visible values.                                                                              |
-| `label`                  | `label`                    | `string`   | none        | Visible label as text; the `label` slot wins (markup). `hide-label` hides it and keeps it as the name. |
-| `hint`                   | `hint`                     | `string`   | none        | Hint as text; the `hint` slot wins (markup). Describes the control.                                    |
-| `name`                   | `name`                     | `string`   | `''`        | Submits both values under this name.                                                                   |
-| `lowerName`, `upperName` | `lower-name`, `upper-name` | `string`   | none        | Submit each value under its own name instead.                                                          |
-| `disabled`               | `disabled`                 | `boolean`  | `false`     | Can't be focused or changed; not submitted.                                                            |
+| Property                 | Attribute                  | Type       | Default           | Description                                                                                            |
+| ------------------------ | -------------------------- | ---------- | ----------------- | ------------------------------------------------------------------------------------------------------ |
+| `lowerValue`             | none                       | `number`   | the start         | The live low value, never above the high value minus the gap.                                          |
+| `upperValue`             | none                       | `number`   | the start         | The live high value.                                                                                   |
+| `defaultLowerValue`      | `lower-value`              | `number`   | `min`             | The starting low value, restored on form reset.                                                        |
+| `defaultUpperValue`      | `upper-value`              | `number`   | `max`             | The starting high value, restored on form reset.                                                       |
+| `min`, `max`, `step`     | same                       | `number`   | 0, 100, 1         | The range, and its steps.                                                                              |
+| `pageStep`               | `page-step`                | `number`   | a tenth           | How far Page Up and Page Down move.                                                                    |
+| `minGap`                 | `min-gap`                  | `number`   | `0`               | Smallest distance between the values, in whole steps.                                                  |
+| `lowerLabel`             | `lower-label`              | `string`   | locale: `minimum` | The low thumb's word in its name.                                                                      |
+| `upperLabel`             | `upper-label`              | `string`   | locale: `maximum` | The high thumb's word in its name.                                                                     |
+| `valueFormatter`         | none                       | `function` | none              | `(value, thumb) => words`, read and shown.                                                             |
+| `hideValue`              | `hide-value`               | `boolean`  | `false`           | Hides the visible values.                                                                              |
+| `label`                  | `label`                    | `string`   | none              | Visible label as text; the `label` slot wins (markup). `hide-label` hides it and keeps it as the name. |
+| `hint`                   | `hint`                     | `string`   | none              | Hint as text; the `hint` slot wins (markup). Describes the control.                                    |
+| `name`                   | `name`                     | `string`   | `''`              | Submits both values under this name.                                                                   |
+| `lowerName`, `upperName` | `lower-name`, `upper-name` | `string`   | none              | Submit each value under its own name instead.                                                          |
+| `disabled`               | `disabled`                 | `boolean`  | `false`           | Can't be focused or changed; not submitted.                                                            |
 
 Methods: `setValues(lower, upper)` (both at once, so a new pair isn't stopped by the old one),
 `stepUp(thumb, n)`, `stepDown(thumb, n)` (`thumb` is `'lower'` or `'upper'`), `valueTextFor(thumb)`,

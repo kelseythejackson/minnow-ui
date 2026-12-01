@@ -63,7 +63,8 @@ describe('minnow-breadcrumb (scaffold)', () => {
     await expect(customElements.get('minnow-breadcrumb-item') === MinnowBreadcrumbItem).to.equal(
       true,
     );
-    await expect(el.label).to.equal('Breadcrumb');
+    // No label: the name comes from the locale's `breadcrumb` term ("Breadcrumb" in English).
+    await expect(el.label).to.equal(undefined);
     await expect([item.href, String(item.current)].join()).to.equal('/,false');
     for (const host of [el, item]) await expect(hostAria(host)).to.equal('');
   });

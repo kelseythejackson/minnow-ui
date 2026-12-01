@@ -101,3 +101,9 @@ export {
   type MinnowTreegridSelectEventDetail,
   type MinnowTreegridActivateEventDetail,
 } from './components/treegrid/treegrid.js';
+export { MinnowLink, type MinnowLinkCurrent } from './components/link/link.js';
+export {
+  registerTranslation,
+  type MinnowTranslation,
+  type MinnowTranslationTerms,
+} from './localize.js';

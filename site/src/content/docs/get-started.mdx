@@ -14,11 +14,11 @@ Minnow is not published to npm yet. Until it is, build it from the repository:
 git clone <repository-url> minnow
 cd minnow
 npm install
-npm run build
+npm run build:cdn
 ```
 
-`npm run build` writes the components to `dist/`. Once Minnow is published,
-`npm install minnow` will replace these steps.
+`npm run build:cdn` writes the components to `dist/`, and the no-build files to `dist/cdn/`.
+Once Minnow is published, `npm install minnow` will replace these steps.
 
 ## Load the tokens
 
@@ -32,9 +32,8 @@ any element, or `"system"` to follow the visitor's setting. See the
 
 ## Use in plain HTML
 
-Minnow's only runtime dependency is Lit. In plain HTML, an
-[import map](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/script/type/importmap)
-tells the browser where Lit is, and one module script registers every Minnow element.
+`dist/cdn/` has the components bundled with Lit, so a page needs no import map and no build
+step. Load the tokens and one script.
 
 Save this page in the repository root as `example.html`. Every example in these docs can be
 pasted where the comment says.
@@ -45,21 +44,11 @@ pasted where the comment says.
   <head>
     <meta charset="utf-8" />
     <title>Minnow in plain HTML</title>
-    <link rel="stylesheet" href="/src/tokens/tokens.css" />
-    <script type="importmap">
-      {
-        "imports": {
-          "lit": "/node_modules/lit/index.js",
-          "lit/": "/node_modules/lit/",
-          "lit-html": "/node_modules/lit-html/lit-html.js",
-          "lit-html/": "/node_modules/lit-html/",
-          "lit-element/": "/node_modules/lit-element/",
-          "@lit/reactive-element": "/node_modules/@lit/reactive-element/reactive-element.js",
-          "@lit/reactive-element/": "/node_modules/@lit/reactive-element/"
-        }
-      }
-    </script>
-    <script type="module" src="/dist/index.js"></script>
+    <link rel="stylesheet" href="/dist/cdn/tokens.css" />
+    <link rel="stylesheet" href="/dist/cdn/layout.css" />
+    <link rel="stylesheet" href="/dist/cdn/style.css" />
+    <!-- Loads each element the first time it appears on the page: -->
+    <script type="module" src="/dist/cdn/autoloader.js"></script>
   </head>
   <body>
     <main>
@@ -78,7 +67,25 @@ python3 -m http.server 8000
 # open http://localhost:8000/example.html
 ```
 
-Any static server works; the page only needs the paths in the import map to resolve.
+- **`autoloader.js`** loads only the elements the page uses, including ones added later. It
+  exports `ready`, a promise for the elements on the page when it loaded, and `discover(root)`,
+  for elements in a shadow root you create.
+- **`minnow.js`** registers every element in one file (about 83 KB gzipped), when you'd rather
+  load everything at once.
+- `layout.css` and `style.css` are the [utility classes](/utilities/); the examples use them.
+
+## Use from a CDN
+
+Once Minnow is published to npm, the same files come from any npm CDN, with no download or
+server. Pin the version:
+
+```html
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/minnow@0.1.0/dist/cdn/tokens.css" />
+<script
+  type="module"
+  src="https://cdn.jsdelivr.net/npm/minnow@0.1.0/dist/cdn/autoloader.js"
+></script>
+```
 
 ## Use with a bundler
 

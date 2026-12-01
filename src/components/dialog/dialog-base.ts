@@ -1,6 +1,7 @@
 import { LitElement, html, nothing } from 'lit';
 import type { PropertyValues } from 'lit';
 import { property, state } from 'lit/decorators.js';
+import { LocalizeController } from '../../internal/localize.js';
 import { OpenContractMixin, type MinnowOpenEventDetail } from '../../internal/open-contract.js';
 import { styles } from './dialog.styles.js';
 
@@ -84,8 +85,11 @@ export class MinnowDialogBase extends OpenContractMixin(LitElement) {
   /** The dialog's name when it has no visible heading. */
   @property() label?: string;
 
-  /** Name of the built-in close button. For translation. */
-  @property({ attribute: 'close-label' }) closeLabel = 'Close';
+  /** Name of the built-in close button. Default: the locale's `close` term ("Close" in English). */
+  @property({ attribute: 'close-label' }) closeLabel?: string;
+
+  /** Built-in text in the element's language (docs/localization.spec.md). */
+  private readonly localize = new LocalizeController(this);
 
   /** Hides the built-in close button, for dialogs whose own Cancel button is enough. Reflects. */
   @property({ type: Boolean, reflect: true, attribute: 'no-close-button' }) noCloseButton = false;
@@ -357,7 +361,7 @@ export class MinnowDialogBase extends OpenContractMixin(LitElement) {
               : html`<button
                   part="close-button"
                   type="button"
-                  aria-label=${this.closeLabel}
+                  aria-label=${this.closeLabel ?? this.localize.term('close')}
                   @click=${() => this.userClose('', true)}
                 >
                   <svg

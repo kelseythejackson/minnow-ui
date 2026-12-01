@@ -23,8 +23,8 @@ section 9 is unchanged and wins until the two are reconciled (see "Follow-ups").
 | Alert              | Stages 1–8 done 2026-11-29; Stage 9 plan written, manual pass next                                      |
 | Alert Dialog       | Stages 1–8 done 2026-11-29; Stage 9 plan written, manual pass next                                      |
 | Input              | Stages 1–8 done 2026-11-29; Stage 9 plan written, manual pass next                                      |
-| Link               | Not started                                                                                             |
-| Landmarks          | Not started                                                                                             |
+| Link               | Stages 1–8 done 2026-12-01; Stage 9 pending (manual); Stage 10 dry run done, CLAUDE.md applied          |
+| Landmarks          | Dropped 2026-12-01 (landmarks.spec.md); guide written; CLAUDE.md applied                                |
 | Breadcrumb         | Stages 1–8 done 2026-11-29 (revised for items); Stage 9 plan written, manual pass next                  |
 | Meter              | Stages 1–8 done 2026-11-29; Stage 9 plan written, manual pass next                                      |
 | Utility classes    | Built 2026-11-29 (`src/utilities/`); Stage 9 checks for visually hidden and prose pending               |
@@ -40,6 +40,20 @@ section 9 is unchanged and wins until the two are reconciled (see "Follow-ups").
 | Listbox            | Stages 1–8 done 2026-11-30; Stage 9 pending (manual); Stage 10 dry run done, CLAUDE.md applied          |
 | Treeview           | Stages 1–8 done 2026-11-30; Stage 9 pending (manual); Stage 10 dry run done, CLAUDE.md applied          |
 | Treegrid           | Stages 1–8 done 2026-12-01; Stage 9 pending (manual); Stage 10 dry run done, CLAUDE.md applied          |
+| Textarea           | Not started (added 2026-12-01 from the competitive review)                                              |
+| Progress           | Not started (added 2026-12-01 from the competitive review)                                              |
+| Popover            | Not started (added 2026-12-01 from the competitive review)                                              |
+| Toast              | Not started (added 2026-12-01 from the competitive review)                                              |
+| Drawer             | Not started (added 2026-12-01 from the competitive review)                                              |
+| Badge              | Not started (added 2026-12-01 from the competitive review)                                              |
+| Tag                | Not started (added 2026-12-01 from the competitive review)                                              |
+| Avatar             | Not started (added 2026-12-01 from the competitive review)                                              |
+| Icon               | Not started (added 2026-12-01 from the competitive review)                                              |
+| Pagination         | Not started (added 2026-12-01 from the competitive review)                                              |
+| File Upload        | Not started (added 2026-12-01 from the competitive review)                                              |
+| Command Palette    | Not started (added 2026-12-01 from the competitive review)                                              |
+| Date Picker        | Not started (added 2026-12-01 from the competitive review)                                              |
+| Data Grid          | Not started (added 2026-12-01 from the competitive review)                                              |
 
 ## What blocks what: shared foundations
 
@@ -61,7 +75,10 @@ the first component to need them establishes. These are the real bottlenecks.
 | Live-region announcements (`role="alert"` / `status` inserted so every screen reader speaks them)                                                               | Alert (Copy Button's status region is the first instance)    | Alert Dialog, Carousel (slide changes), Feed (loading)                                                       | Not started. Generalize from Copy Button's clear-then-set technique (CLAUDE.md section 5, Copy Button row)                                                                                |
 | Range value model: `min` / `max` / `step`, `aria-valuenow` / `aria-valuetext`, arrow, Page Up / Down, Home / End keys                                           | Slider (Meter shares the read-only half)                     | Multi-Thumb Slider, Spinbutton, Window Splitter                                                              | Not started                                                                                                                                                                               |
 | Tree model: levels, expand and collapse, `aria-level` / `aria-setsize` / `aria-posinset`                                                                        | Treeview                                                     | Treegrid                                                                                                     | Not started                                                                                                                                                                               |
-| Grid navigation: two-dimensional arrow keys over cells                                                                                                          | Treegrid (no Grid component is planned; see Follow-ups)      | Nothing else in this backlog                                                                                 | Not started                                                                                                                                                                               |
+| Grid navigation: two-dimensional arrow keys over cells                                                                                                          | Treegrid (no Grid component is planned; see Follow-ups)      | Date Picker (calendar), Data Grid                                                                            | Not started                                                                                                                                                                               |
+| Notification queue: a toast region, ordering, and timing people can extend or stop                                                                              | Toast                                                        | Nothing else in this backlog                                                                                 | Not started (added 2026-12-01)                                                                                                                                                            |
+| Icons: decorative versus named, one drawing set                                                                                                                 | Icon                                                         | Link, Treeview, Treegrid, Carousel (they draw their own today)                                               | Not started (added 2026-12-01)                                                                                                                                                            |
+| Large grids: `aria-rowcount` / `aria-rowindex`, virtualized rows, cell editing                                                                                  | Data Grid                                                    | Nothing else in this backlog                                                                                 | Not started (added 2026-12-01)                                                                                                                                                            |
 
 ## Dependency graph
 
@@ -103,6 +120,24 @@ graph LR
   Link -.-> Breadcrumb
   Landmarks -.-> Breadcrumb
   Table -.-> Treegrid
+  Input --> Textarea
+  Meter -.-> Progress
+  Tooltip --> Popover
+  Disclosure --> Popover
+  Alert --> Toast
+  Dialog --> Drawer
+  Button --> Tag
+  Link -.-> Pagination
+  Breadcrumb -.-> Pagination
+  Input --> FileUpload[File Upload]
+  Dialog --> CommandPalette[Command Palette]
+  Combobox --> CommandPalette
+  Popover -.-> DatePicker[Date Picker]
+  Dialog --> DatePicker
+  Treegrid --> DatePicker
+  Table --> DataGrid[Data Grid]
+  Treegrid --> DataGrid
+  Pagination -.-> DataGrid
 ```
 
 Dotted arrows are soft: the later component reuses something but could be built first.
@@ -115,38 +150,52 @@ them, so they can be built whenever there is capacity.
 
 ## Build order
 
-| #   | Component          | Needs first                                                           | Establishes                                                                            | Unblocks                                                                   |
-| --- | ------------------ | --------------------------------------------------------------------- | -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
-| 1   | Button (done)      | Nothing                                                               | Form association, tokens, test setup                                                   | Menu Button                                                                |
-| 2   | Checkbox (done)    | Button's form association                                             | Form value and validation mixin                                                        | Switch, Select, Combobox                                                   |
-| 3   | Switch             | Checkbox                                                              | First host-role control (`ElementInternals` role and states)                           | Nothing (leaf)                                                             |
-| 4   | Disclosure         | Nothing                                                               | Open contract                                                                          | Accordion, Dialog, Tooltip, and everything with a popup                    |
-| 5   | Tooltip            | Disclosure                                                            | Anchored popup, description controller                                                 | Select, Menu Button, Combobox; description support for Button and Checkbox |
-| 6   | Select             | Checkbox, Disclosure, Tooltip                                         | Type-ahead, listbox with active descendant, `minnow-option`                            | Menu Button, Combobox                                                      |
-| 7   | Accordion          | Disclosure                                                            | Parent/child coordination, heading-wrapped header (adds `heading-level` to Disclosure) | Nothing (leaf)                                                             |
-| 8   | Tabs               | Nothing (reuses Accordion's links if built after it)                  | Roving tabindex controller                                                             | Menu Button                                                                |
-| 9   | Dialog             | Disclosure                                                            | Modal top layer, focus restoration                                                     | Nothing (leaf)                                                             |
-| 10  | Menu Button        | Button, Tooltip, Tabs, Select                                         | Menu with roving focus in a popup                                                      | Menubar, Toolbar                                                           |
-| 11  | Alert              | Nothing                                                               | Live-region announcements                                                              | Alert Dialog, Carousel                                                     |
-| 12  | Alert Dialog       | Dialog, Alert                                                         | `alertdialog` role, message as the description                                         | Nothing (leaf)                                                             |
-| 13  | Link               | Nothing                                                               | Link semantics with a consistent visited, focus, and current-page style                | Breadcrumb (soft)                                                          |
-| 14  | Landmarks          | Nothing                                                               | Labelled landmark regions                                                              | Breadcrumb (soft)                                                          |
-| 15  | Breadcrumb         | Link, Landmarks (soft)                                                | `nav` landmark with `aria-current="page"`; separators hidden from screen readers       | Nothing (leaf)                                                             |
-| 16  | Meter              | Nothing                                                               | Read-only range value (`aria-valuenow`, `aria-valuetext`)                              | Slider (soft)                                                              |
-| 17  | Slider             | Checkbox's form control                                               | Range value model and keys; pointer dragging                                           | Multi-Thumb Slider, Spinbutton, Window Splitter                            |
-| 18  | Multi-Thumb Slider | Slider                                                                | Two values in one form control                                                         | Nothing (leaf)                                                             |
-| 19  | Spinbutton         | Slider's range model, Checkbox's form control                         | Text entry with stepping                                                               | Toolbar (soft)                                                             |
-| 20  | Window Splitter    | Slider's range model                                                  | Focusable `separator` that resizes a pane                                              | Nothing (leaf)                                                             |
-| 21  | Radio Group        | Checkbox's checked state, Tabs' roving tabindex                       | Group-level form value across shadow roots                                             | Toolbar                                                                    |
-| 22  | Toolbar            | Tabs' roving tabindex; Button, Radio Group, Menu Button (as contents) | Nested composites inside one roving set                                                | Nothing (leaf)                                                             |
-| 23  | Menubar            | Menu Button                                                           | Submenus, menus side by side                                                           | Nothing (leaf)                                                             |
-| 24  | Feed               | Card                                                                  | `feed` of `article`s, Page Up / Page Down, `aria-busy` while loading                   | Nothing (leaf)                                                             |
-| 25  | Carousel           | Button, Tabs, Alert                                                   | Rotation that pauses on focus and hover, and for reduced motion                        | Nothing (leaf)                                                             |
-| 26  | Listbox            | Select                                                                | Standalone listbox, multi-select                                                       | Combobox                                                                   |
-| 27  | Combobox           | Select, Listbox                                                       | Editable combobox with filtering                                                       | Nothing (leaf)                                                             |
-| 28  | Table              | Nothing                                                               | Table semantics (rows, cells, headers); `aria-sort`                                    | Treegrid (soft)                                                            |
-| 29  | Treeview           | Tabs, Select, Disclosure                                              | Tree model                                                                             | Treegrid                                                                   |
-| 30  | Treegrid           | Treeview, Table (soft)                                                | Grid navigation                                                                        | Nothing (last)                                                             |
+| #   | Component          | Needs first                                                           | Establishes                                                                                                     | Unblocks                                                                   |
+| --- | ------------------ | --------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| 1   | Button (done)      | Nothing                                                               | Form association, tokens, test setup                                                                            | Menu Button                                                                |
+| 2   | Checkbox (done)    | Button's form association                                             | Form value and validation mixin                                                                                 | Switch, Select, Combobox                                                   |
+| 3   | Switch             | Checkbox                                                              | First host-role control (`ElementInternals` role and states)                                                    | Nothing (leaf)                                                             |
+| 4   | Disclosure         | Nothing                                                               | Open contract                                                                                                   | Accordion, Dialog, Tooltip, and everything with a popup                    |
+| 5   | Tooltip            | Disclosure                                                            | Anchored popup, description controller                                                                          | Select, Menu Button, Combobox; description support for Button and Checkbox |
+| 6   | Select             | Checkbox, Disclosure, Tooltip                                         | Type-ahead, listbox with active descendant, `minnow-option`                                                     | Menu Button, Combobox                                                      |
+| 7   | Accordion          | Disclosure                                                            | Parent/child coordination, heading-wrapped header (adds `heading-level` to Disclosure)                          | Nothing (leaf)                                                             |
+| 8   | Tabs               | Nothing (reuses Accordion's links if built after it)                  | Roving tabindex controller                                                                                      | Menu Button                                                                |
+| 9   | Dialog             | Disclosure                                                            | Modal top layer, focus restoration                                                                              | Nothing (leaf)                                                             |
+| 10  | Menu Button        | Button, Tooltip, Tabs, Select                                         | Menu with roving focus in a popup                                                                               | Menubar, Toolbar                                                           |
+| 11  | Alert              | Nothing                                                               | Live-region announcements                                                                                       | Alert Dialog, Carousel                                                     |
+| 12  | Alert Dialog       | Dialog, Alert                                                         | `alertdialog` role, message as the description                                                                  | Nothing (leaf)                                                             |
+| 13  | Link               | Nothing                                                               | Link semantics with a consistent visited, focus, and current-page style                                         | Breadcrumb (soft)                                                          |
+| 14  | Landmarks          | Nothing                                                               | Labelled landmark regions                                                                                       | Breadcrumb (soft)                                                          |
+| 15  | Breadcrumb         | Link, Landmarks (soft)                                                | `nav` landmark with `aria-current="page"`; separators hidden from screen readers                                | Nothing (leaf)                                                             |
+| 16  | Meter              | Nothing                                                               | Read-only range value (`aria-valuenow`, `aria-valuetext`)                                                       | Slider (soft)                                                              |
+| 17  | Slider             | Checkbox's form control                                               | Range value model and keys; pointer dragging                                                                    | Multi-Thumb Slider, Spinbutton, Window Splitter                            |
+| 18  | Multi-Thumb Slider | Slider                                                                | Two values in one form control                                                                                  | Nothing (leaf)                                                             |
+| 19  | Spinbutton         | Slider's range model, Checkbox's form control                         | Text entry with stepping                                                                                        | Toolbar (soft)                                                             |
+| 20  | Window Splitter    | Slider's range model                                                  | Focusable `separator` that resizes a pane                                                                       | Nothing (leaf)                                                             |
+| 21  | Radio Group        | Checkbox's checked state, Tabs' roving tabindex                       | Group-level form value across shadow roots                                                                      | Toolbar                                                                    |
+| 22  | Toolbar            | Tabs' roving tabindex; Button, Radio Group, Menu Button (as contents) | Nested composites inside one roving set                                                                         | Nothing (leaf)                                                             |
+| 23  | Menubar            | Menu Button                                                           | Submenus, menus side by side                                                                                    | Nothing (leaf)                                                             |
+| 24  | Feed               | Card                                                                  | `feed` of `article`s, Page Up / Page Down, `aria-busy` while loading                                            | Nothing (leaf)                                                             |
+| 25  | Carousel           | Button, Tabs, Alert                                                   | Rotation that pauses on focus and hover, and for reduced motion                                                 | Nothing (leaf)                                                             |
+| 26  | Listbox            | Select                                                                | Standalone listbox, multi-select                                                                                | Combobox                                                                   |
+| 27  | Combobox           | Select, Listbox                                                       | Editable combobox with filtering                                                                                | Nothing (leaf)                                                             |
+| 28  | Table              | Nothing                                                               | Table semantics (rows, cells, headers); `aria-sort`                                                             | Treegrid (soft)                                                            |
+| 29  | Treeview           | Tabs, Select, Disclosure                                              | Tree model                                                                                                      | Treegrid                                                                   |
+| 30  | Treegrid           | Treeview, Table (soft)                                                | Grid navigation                                                                                                 | Data Grid (soft, grid navigation)                                          |
+| 31  | Textarea           | Input's text field                                                    | Multi-line text field (label, hint, error, character count); a native-element exception (Stage 1 names the gap) | Nothing (leaf)                                                             |
+| 32  | Progress           | Meter (soft)                                                          | `progressbar`, determinate and indeterminate, and a spinner; a native-element exception (`<progress>`)          | Button loading state, File Upload, Toast (soft)                            |
+| 33  | Popover            | Disclosure's open contract, Tooltip's anchored popup                  | Non-modal anchored panel with light dismiss and focus return                                                    | Date Picker (soft), Command Palette (soft)                                 |
+| 34  | Toast              | Alert's live regions, Button                                          | A notification region and queue; timing users can extend or stop (WCAG 2.2.1)                                   | Nothing (leaf)                                                             |
+| 35  | Drawer             | Dialog's base                                                         | Edge-anchored panel, modal or not                                                                               | Nothing (leaf)                                                             |
+| 36  | Badge              | Nothing                                                               | Short status or count label; may be a utility class instead (Stage 1 decides)                                   | Nothing (leaf)                                                             |
+| 37  | Tag                | Button (remove control)                                               | Removable tags with focus moved after removal                                                                   | Combobox multi-select (soft)                                               |
+| 38  | Avatar             | Nothing                                                               | Image with an initials fallback; may be a utility class instead (Stage 1 decides)                               | Nothing (leaf)                                                             |
+| 39  | Icon               | Nothing                                                               | Decorative versus named icons, an icon set or registry                                                          | Link, Treeview, Treegrid, Carousel (soft: their drawn icons)               |
+| 40  | Pagination         | Link (soft), Breadcrumb's `nav` pattern                               | Page links in a named `nav` with `aria-current="page"`                                                          | Data Grid (soft)                                                           |
+| 41  | File Upload        | Button, Input's field, Checkbox's form control                        | File choice with drop, list, and validity; a native-element exception (`<input type="file">`)                   | Nothing (leaf)                                                             |
+| 42  | Command Palette    | Dialog, Combobox                                                      | Combobox in a modal dialog with grouped commands; may be a documented pattern instead (Stage 1 decides)         | Nothing (leaf)                                                             |
+| 43  | Date Picker        | Dialog or Popover, Spinbutton (soft), Treegrid's grid navigation      | Calendar grid (APG Date Picker Dialog and Combobox date picker examples)                                        | Nothing (leaf)                                                             |
+| 44  | Data Grid          | Table, Treegrid's grid navigation, Pagination (soft)                  | APG Grid: cell navigation, selection, editing, virtualization (`aria-rowcount` / `aria-rowindex`)               | Nothing (last)                                                             |
 
 Changes from CLAUDE.md section 9:
 
@@ -163,17 +212,19 @@ Changes from CLAUDE.md section 9:
 If more than one person or session is building, these groups have no unmet dependencies inside
 them and can run at the same time:
 
-| Wave | Can start once                         | Components                                                     |
-| ---- | -------------------------------------- | -------------------------------------------------------------- |
-| 1    | Now                                    | Switch, Disclosure, Tabs                                       |
-| 2    | Disclosure is merged                   | Tooltip, Accordion, Dialog                                     |
-| 3    | Tooltip is merged                      | Select, then Menu Button (also needs Tabs)                     |
-| 4    | Select is merged                       | Listbox, then Combobox; Treeview                               |
-| 5    | Now (nothing unmet)                    | Alert, Link, Landmarks, Table, Breadcrumb, Meter, Slider, Feed |
-| 6    | Slider is merged                       | Multi-Thumb Slider, Spinbutton, Window Splitter                |
-| 7    | Alert is merged                        | Alert Dialog, Carousel                                         |
-| 8    | Menu Button and Radio Group are merged | Toolbar, Menubar                                               |
-| 9    | Treeview is merged                     | Treegrid                                                       |
+| Wave | Can start once                         | Components                                                                                                                |
+| ---- | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| 1    | Now                                    | Switch, Disclosure, Tabs                                                                                                  |
+| 2    | Disclosure is merged                   | Tooltip, Accordion, Dialog                                                                                                |
+| 3    | Tooltip is merged                      | Select, then Menu Button (also needs Tabs)                                                                                |
+| 4    | Select is merged                       | Listbox, then Combobox; Treeview                                                                                          |
+| 5    | Now (nothing unmet)                    | Alert, Link, Landmarks, Table, Breadcrumb, Meter, Slider, Feed                                                            |
+| 6    | Slider is merged                       | Multi-Thumb Slider, Spinbutton, Window Splitter                                                                           |
+| 7    | Alert is merged                        | Alert Dialog, Carousel                                                                                                    |
+| 8    | Menu Button and Radio Group are merged | Toolbar, Menubar                                                                                                          |
+| 9    | Treeview is merged                     | Treegrid                                                                                                                  |
+| 10   | Now (added 2026-12-01; nothing unmet)  | Textarea, Progress, Popover, Toast, Drawer, Badge, Tag, Avatar, Icon, Pagination, File Upload, Command Palette, Data Grid |
+| 11   | Popover is merged                      | Date Picker (it can use Dialog instead, and start now)                                                                    |
 
 Every component PR touches the same shared files: `CLAUDE.md` section 5, `src/tokens/tokens.css`,
 `src/index.ts`, and the `exports` map in `package.json`. Merge one component at a time and
@@ -210,5 +261,20 @@ Each change to CLAUDE.md is shown as a diff for approval before editing.
   and each one's Stage 1 must name the gap it fills over the native elements. Treegrid needs
   two-dimensional grid navigation, and the APG Grid pattern is not on the list; Treegrid
   establishes it for now.
+- 2026-12-01: Textarea through Data Grid (rows 31–44) added from the competitive review (the
+  components Shoelace / Web Awesome, Spectrum, Fluent, Ionic, or Material Web have and Minnow
+  doesn't), in the order of its roadmap: the common gaps first, the date picker and data grid
+  last. Textarea, Progress, and File Upload re-implement native elements, so each Stage 1 must name
+  the gap it fills, as Link's did (CLAUDE.md section 1). Badge and Avatar may be utility classes
+  and Command Palette a documented composition; their Stage 1 decides.
+- 2026-12-01: the no-build CDN files (competitive review recommendation 3) are built:
+  `scripts/build-cdn.mjs` writes `dist/cdn/` (`minnow.js`, per-element modules with shared chunks,
+  `autoloader.js`, and the CSS), and `scripts/check-cdn.mjs` loads them from a pretend CDN origin
+  in Chromium, Firefox, and WebKit. They go live with the first npm release.
+- 2026-12-01: the locale registry (competitive review recommendation 6) is built:
+  `registerTranslation()` and 25 terms for the 12 components with built-in text
+  (`docs/localization.spec.md`, `/localization/` on the docs site). Follow-up: the docs site's code
+  highlighter (Expressive Code) makes wide code blocks unnamed regions, which fails axe's
+  `landmark-unique` on pages with two or more.
 - Not blocking any build: replace placeholder token values. (The `LICENSE` file, MIT, was added
   2026-12-01; see `docs/decisions.md`.)

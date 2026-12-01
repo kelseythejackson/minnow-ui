@@ -33,9 +33,9 @@ export default tseslint.config(
     languageOptions: { globals: { process: 'readonly' } },
   },
 
-  // Docs site Node scripts (content generator).
+  // Node scripts: the docs site's content generator and the build scripts (CDN bundle).
   {
-    files: ['site/scripts/**/*.mjs'],
+    files: ['site/scripts/**/*.mjs', 'scripts/**/*.mjs'],
     languageOptions: { globals: { console: 'readonly', process: 'readonly' } },
   },
 

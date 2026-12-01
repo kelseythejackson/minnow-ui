@@ -146,7 +146,8 @@ A disabled `<fieldset>` disables it too, like a native button.
 
 ### Translated messages
 
-`copied-label` and `error-label` change the announced text. Set `label` in the same language
+`copied-label` and `error-label` change the announced text for one button; to translate every
+component at once, see [Translating Minnow](/localization/). Set `label` in the same language
 when the button shows only an icon.
 
 ```html
@@ -245,18 +246,18 @@ complete reference. Summary:
 
 ### Properties and attributes
 
-| Property           | Attribute           | Type                      | Default           | Description                                                                                      |
-| ------------------ | ------------------- | ------------------------- | ----------------- | ------------------------------------------------------------------------------------------------ |
-| `value`            | `value`             | `string`                  | `''`              | Text to copy. Wins over `from` and `fromElement`. Never sent with a form.                        |
-| `from`             | `from`              | `string`                  | `''`              | ID of the element to copy from, in the button's own document or shadow root.                     |
-| `fromElement`      | none                | `Element \| null`         | `null`            | The element to copy from, anywhere. Wins over `from`.                                            |
-| `label`            | `label`             | `string \| undefined`     | `undefined`       | Accessible name for an icon-only button.                                                         |
-| `disabled`         | `disabled`          | `boolean`                 | `false`           | Disables the button. Reflects.                                                                   |
-| `feedbackDuration` | `feedback-duration` | `number`                  | `2000`            | Milliseconds the result icon and message stay.                                                   |
-| `copiedLabel`      | `copied-label`      | `string`                  | `'Copied'`        | Message announced after a copy.                                                                  |
-| `errorLabel`       | `error-label`       | `string`                  | `"Couldn't copy"` | Message announced after a failure.                                                               |
-| `form`             | none (read-only)    | `HTMLFormElement \| null` | n/a               | The form the button belongs to.                                                                  |
-| `name`             | `name`              | `string`                  | `''`              | Has no effect: the button joins its form only so a disabled fieldset disables it. Sends nothing. |
+| Property           | Attribute           | Type                      | Default              | Description                                                                                      |
+| ------------------ | ------------------- | ------------------------- | -------------------- | ------------------------------------------------------------------------------------------------ |
+| `value`            | `value`             | `string`                  | `''`                 | Text to copy. Wins over `from` and `fromElement`. Never sent with a form.                        |
+| `from`             | `from`              | `string`                  | `''`                 | ID of the element to copy from, in the button's own document or shadow root.                     |
+| `fromElement`      | none                | `Element \| null`         | `null`               | The element to copy from, anywhere. Wins over `from`.                                            |
+| `label`            | `label`             | `string \| undefined`     | `undefined`          | Accessible name for an icon-only button.                                                         |
+| `disabled`         | `disabled`          | `boolean`                 | `false`              | Disables the button. Reflects.                                                                   |
+| `feedbackDuration` | `feedback-duration` | `number`                  | `2000`               | Milliseconds the result icon and message stay.                                                   |
+| `copiedLabel`      | `copied-label`      | `string`                  | locale: `copied`     | Message announced after a copy.                                                                  |
+| `errorLabel`       | `error-label`       | `string`                  | locale: `copyFailed` | Message announced after a failure.                                                               |
+| `form`             | none (read-only)    | `HTMLFormElement \| null` | n/a                  | The form the button belongs to.                                                                  |
+| `name`             | `name`              | `string`                  | `''`                 | Has no effect: the button joins its form only so a disabled fieldset disables it. Sends nothing. |
 
 ### Events
 

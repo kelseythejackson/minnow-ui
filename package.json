@@ -5,11 +5,17 @@
   "license": "MIT",
   "type": "module",
   "main": "./dist/index.js",
+  "unpkg": "./dist/cdn/minnow.js",
+  "jsdelivr": "./dist/cdn/minnow.js",
   "types": "./dist/index.d.ts",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
+    },
+    "./localize": {
+      "types": "./dist/localize.d.ts",
+      "default": "./dist/localize.js"
     },
     "./button": {
       "types": "./dist/components/button/button.d.ts",
@@ -135,6 +141,10 @@
       "types": "./dist/components/treegrid/treegrid.d.ts",
       "default": "./dist/components/treegrid/treegrid.js"
     },
+    "./link": {
+      "types": "./dist/components/link/link.d.ts",
+      "default": "./dist/components/link/link.js"
+    },
     "./tokens.css": "./src/tokens/tokens.css",
     "./utilities/layout.css": "./src/utilities/layout.css",
     "./utilities/style.css": "./src/utilities/style.css",
@@ -158,6 +168,8 @@
   ],
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
+    "build:cdn": "npm run build && node scripts/build-cdn.mjs",
+    "check:cdn": "node scripts/check-cdn.mjs",
     "typecheck": "tsc -p tsconfig.json",
     "lint": "eslint . && prettier --check .",
     "format": "prettier --write .",
@@ -167,7 +179,7 @@
     "docs:sync": "node site/scripts/sync-content.mjs",
     "docs:dev": "npm run docs:manifest && npm run docs:sync && cd site && astro dev",
     "docs:build": "npm run docs:manifest && npm run docs:sync && cd site && astro build",
-    "prepack": "npm run build",
+    "prepack": "npm run docs:manifest && npm run build:cdn",
     "changeset": "changeset"
   },
   "dependencies": {
@@ -186,6 +198,7 @@
     "@web/test-runner-commands": "^1.0.1",
     "@web/test-runner-playwright": "^1.0.0",
     "astro": "^7.4.1",
+    "esbuild": "^0.28.2",
     "eslint": "^10.14.0",
     "eslint-config-prettier": "^10.1.8",
     "eslint-plugin-lit": "^2.3.1",
