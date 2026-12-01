@@ -28,10 +28,10 @@ const HEADING_TAGS = new Map(
  * @slot summary - The button's label. Phrasing content only.
  * @slot - The content that is shown and hidden.
  *
- * @fires minnow-before-open - The user is about to open it. Cancelable. `detail: { open: true }`.
- * @fires minnow-before-close - The user is about to close it. Cancelable. `detail: { open: false }`.
- * @fires minnow-open - The user opened it; the content is rendered. `detail: { open: true }`.
- * @fires minnow-close - The user closed it. `detail: { open: false }`.
+ * @fires {CustomEvent<MinnowOpenEventDetail>} minnow-before-open - The user is about to open it. Cancelable. `detail: { open: true }`.
+ * @fires {CustomEvent<MinnowOpenEventDetail>} minnow-before-close - The user is about to close it. Cancelable. `detail: { open: false }`.
+ * @fires {CustomEvent<MinnowOpenEventDetail>} minnow-open - The user opened it; the content is rendered. `detail: { open: true }`.
+ * @fires {CustomEvent<MinnowOpenEventDetail>} minnow-close - The user closed it. `detail: { open: false }`.
  *
  * @csspart base - Root; wraps the button and the content.
  * @csspart heading - The native heading (`h1`–`h6`) around the button, when `heading-level` is set.

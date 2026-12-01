@@ -95,6 +95,11 @@ docs/                    # long-form guides linked from this file
 - `npm run docs:dev`: regenerate the manifest and the generated site pages (`docs:sync`), then
   serve the Astro Starlight docs site in `site/` with live reload.
 - `npm run docs:build`: same generation steps, then build the static docs site to `site/dist/`.
+- `npm run build:cdn`: build, then write the no-build files to `dist/cdn/` (`scripts/build-cdn.mjs`);
+  `npm run check:cdn` loads them in Chromium, Firefox, and WebKit.
+- `npm run build:types`: generate the framework typings (`dist/types/`) and editor data from
+  `custom-elements.json` (`scripts/build-types.mjs`); `npm run check:types` compiles
+  `type-tests/` against React, Preact, Solid, Vue, and Svelte's own types.
 
 ## 3. Accessibility requirements
 
@@ -146,7 +151,12 @@ docs/                    # long-form guides linked from this file
 - Theming order of preference: tokens, then `::part`, never selectors that pierce internals.
 - State styling uses host attributes (`:host([disabled])`) or `internals.states` (`:state(...)`).
 - Use logical properties only (`inline-size`, `padding-inline`). No physical left/right.
-- `:host` sets `display` and honors `[hidden]`. Inherit font from the page.
+- `:host` sets `display` and honors `[hidden]`. Control text inherits the page's font (amended
+  2026-12-01): secondary text parts (hints, errors, character counts, tooltip text) read type
+  role tokens through component tokens, `--minnow-<component>-<part>-font-size` falling back to
+  `--minnow-type-<role>-font-size` (and the same for line height, weight, and letter spacing).
+  Field text never goes below 1rem (iOS zoom). Roles and their tokens:
+  `docs/text-field-type-variant.plan.md`, section 2.
 - Details: `docs/theming.md`.
 
 ## 5. Known shadow DOM and cross-browser difficulties
@@ -248,6 +258,18 @@ New difficulties found during a build are added to this table in the same PR.
   `detail: { open }`; changes made in code fire nothing. If focus is inside the content when
   it closes, it moves to the documented target. Shared code: `src/internal/open-contract.ts`;
   rules and per-component misfits: `disclosure.spec.md`.
+- **Variants** (added 2026-12-01). `variant` is appearance only: the same behavior, semantics,
+  and API in another treatment; anything else is its own attribute. One attribute per axis, never
+  combined values (`filled-small`). Values are lowercase words from the shared vocabulary
+  (container: `outlined | filled | underlined`; emphasis: `primary | secondary | tertiary`; tone:
+  `info | success | warning | danger`). The property reflects, the default is the unattributed
+  base style, and each other value is a `:host([variant='…'])` block that sets tokens only, so
+  states are written once and forced colors come after the variant blocks. An unknown value reads
+  as the default and warns once per page (`src/internal/variant.ts`, built in the plan's phase 1; Alert moves onto it). Types: a `const` array and
+  a union derived from it, exported (`MinnowFieldVariant`). Adding a value is minor; changing the
+  default, renaming, or removing a value is major, after a minor release that accepts both names.
+  No `size` attribute (Input decision H). Details: `docs/text-field-type-variant.plan.md`,
+  section 3.
 - **Slots.** Default slot for primary content; named slots `start` / `end` for adornments.
   Do not use props for content that could be markup (exceptions: labels and hints, below).
 - **Labels** (added 2026-11-30). A labelled control (Input, Spinbutton, Combobox, Select, Listbox,
@@ -274,6 +296,9 @@ New difficulties found during a build are added to this table in the same PR.
   `formResetCallback`, and `formStateRestoreCallback`.
 - **Docs.** Every public property, attribute, event, slot, part, and custom property has
   JSDoc (`@attr`, `@fires`, `@slot`, `@csspart`, `@cssprop`). Undocumented API is private.
+  `@fires` names the event's type (`@fires {CustomEvent<MinnowOpenEventDetail>} minnow-open - …`,
+  `{Event}` for native-shaped `input` and `change`): the framework typings and editor data are
+  generated from it (`docs/framework-types.spec.md`).
 
 ## 7. Component build specification
 

@@ -324,6 +324,99 @@
   border-radius: var(--minnow-radius-popup);
 }
 
+/* ---- Type roles: size, line height, weight, and letter spacing together ---- */
+
+.mn-type--display-lg {
+  font-size: var(--minnow-type-display-lg-font-size);
+  line-height: var(--minnow-type-display-lg-line-height);
+  font-weight: var(--minnow-type-display-lg-font-weight);
+  letter-spacing: var(--minnow-type-display-lg-letter-spacing);
+}
+
+.mn-type--display-md {
+  font-size: var(--minnow-type-display-md-font-size);
+  line-height: var(--minnow-type-display-md-line-height);
+  font-weight: var(--minnow-type-display-md-font-weight);
+  letter-spacing: var(--minnow-type-display-md-letter-spacing);
+}
+
+.mn-type--headline-lg {
+  font-size: var(--minnow-type-headline-lg-font-size);
+  line-height: var(--minnow-type-headline-lg-line-height);
+  font-weight: var(--minnow-type-headline-lg-font-weight);
+  letter-spacing: var(--minnow-type-headline-lg-letter-spacing);
+}
+
+.mn-type--headline-md {
+  font-size: var(--minnow-type-headline-md-font-size);
+  line-height: var(--minnow-type-headline-md-line-height);
+  font-weight: var(--minnow-type-headline-md-font-weight);
+  letter-spacing: var(--minnow-type-headline-md-letter-spacing);
+}
+
+.mn-type--headline-sm {
+  font-size: var(--minnow-type-headline-sm-font-size);
+  line-height: var(--minnow-type-headline-sm-line-height);
+  font-weight: var(--minnow-type-headline-sm-font-weight);
+  letter-spacing: var(--minnow-type-headline-sm-letter-spacing);
+}
+
+.mn-type--title-md {
+  font-size: var(--minnow-type-title-md-font-size);
+  line-height: var(--minnow-type-title-md-line-height);
+  font-weight: var(--minnow-type-title-md-font-weight);
+  letter-spacing: var(--minnow-type-title-md-letter-spacing);
+}
+
+.mn-type--title-sm {
+  font-size: var(--minnow-type-title-sm-font-size);
+  line-height: var(--minnow-type-title-sm-line-height);
+  font-weight: var(--minnow-type-title-sm-font-weight);
+  letter-spacing: var(--minnow-type-title-sm-letter-spacing);
+}
+
+.mn-type--body-lg {
+  font-size: var(--minnow-type-body-lg-font-size);
+  line-height: var(--minnow-type-body-lg-line-height);
+  font-weight: var(--minnow-type-body-lg-font-weight);
+  letter-spacing: var(--minnow-type-body-lg-letter-spacing);
+}
+
+.mn-type--body-md {
+  font-size: var(--minnow-type-body-md-font-size);
+  line-height: var(--minnow-type-body-md-line-height);
+  font-weight: var(--minnow-type-body-md-font-weight);
+  letter-spacing: var(--minnow-type-body-md-letter-spacing);
+}
+
+.mn-type--body-sm {
+  font-size: var(--minnow-type-body-sm-font-size);
+  line-height: var(--minnow-type-body-sm-line-height);
+  font-weight: var(--minnow-type-body-sm-font-weight);
+  letter-spacing: var(--minnow-type-body-sm-letter-spacing);
+}
+
+.mn-type--label-md {
+  font-size: var(--minnow-type-label-md-font-size);
+  line-height: var(--minnow-type-label-md-line-height);
+  font-weight: var(--minnow-type-label-md-font-weight);
+  letter-spacing: var(--minnow-type-label-md-letter-spacing);
+}
+
+.mn-type--label-sm {
+  font-size: var(--minnow-type-label-sm-font-size);
+  line-height: var(--minnow-type-label-sm-line-height);
+  font-weight: var(--minnow-type-label-sm-font-weight);
+  letter-spacing: var(--minnow-type-label-sm-letter-spacing);
+}
+
+.mn-type--caption {
+  font-size: var(--minnow-type-caption-font-size);
+  line-height: var(--minnow-type-caption-line-height);
+  font-weight: var(--minnow-type-caption-font-weight);
+  letter-spacing: var(--minnow-type-caption-letter-spacing);
+}
+
 /* ---- Text ---- */
 
 .mn-text--xs {
@@ -447,6 +540,84 @@
 /* ---- Responsive variants: mobile first, each breakpoint and up ---- */
 
 @media (min-width: 40em) {
+  .mn-type--display-lg\@sm {
+    font-size: var(--minnow-type-display-lg-font-size);
+    line-height: var(--minnow-type-display-lg-line-height);
+    font-weight: var(--minnow-type-display-lg-font-weight);
+    letter-spacing: var(--minnow-type-display-lg-letter-spacing);
+  }
+  .mn-type--display-md\@sm {
+    font-size: var(--minnow-type-display-md-font-size);
+    line-height: var(--minnow-type-display-md-line-height);
+    font-weight: var(--minnow-type-display-md-font-weight);
+    letter-spacing: var(--minnow-type-display-md-letter-spacing);
+  }
+  .mn-type--headline-lg\@sm {
+    font-size: var(--minnow-type-headline-lg-font-size);
+    line-height: var(--minnow-type-headline-lg-line-height);
+    font-weight: var(--minnow-type-headline-lg-font-weight);
+    letter-spacing: var(--minnow-type-headline-lg-letter-spacing);
+  }
+  .mn-type--headline-md\@sm {
+    font-size: var(--minnow-type-headline-md-font-size);
+    line-height: var(--minnow-type-headline-md-line-height);
+    font-weight: var(--minnow-type-headline-md-font-weight);
+    letter-spacing: var(--minnow-type-headline-md-letter-spacing);
+  }
+  .mn-type--headline-sm\@sm {
+    font-size: var(--minnow-type-headline-sm-font-size);
+    line-height: var(--minnow-type-headline-sm-line-height);
+    font-weight: var(--minnow-type-headline-sm-font-weight);
+    letter-spacing: var(--minnow-type-headline-sm-letter-spacing);
+  }
+  .mn-type--title-md\@sm {
+    font-size: var(--minnow-type-title-md-font-size);
+    line-height: var(--minnow-type-title-md-line-height);
+    font-weight: var(--minnow-type-title-md-font-weight);
+    letter-spacing: var(--minnow-type-title-md-letter-spacing);
+  }
+  .mn-type--title-sm\@sm {
+    font-size: var(--minnow-type-title-sm-font-size);
+    line-height: var(--minnow-type-title-sm-line-height);
+    font-weight: var(--minnow-type-title-sm-font-weight);
+    letter-spacing: var(--minnow-type-title-sm-letter-spacing);
+  }
+  .mn-type--body-lg\@sm {
+    font-size: var(--minnow-type-body-lg-font-size);
+    line-height: var(--minnow-type-body-lg-line-height);
+    font-weight: var(--minnow-type-body-lg-font-weight);
+    letter-spacing: var(--minnow-type-body-lg-letter-spacing);
+  }
+  .mn-type--body-md\@sm {
+    font-size: var(--minnow-type-body-md-font-size);
+    line-height: var(--minnow-type-body-md-line-height);
+    font-weight: var(--minnow-type-body-md-font-weight);
+    letter-spacing: var(--minnow-type-body-md-letter-spacing);
+  }
+  .mn-type--body-sm\@sm {
+    font-size: var(--minnow-type-body-sm-font-size);
+    line-height: var(--minnow-type-body-sm-line-height);
+    font-weight: var(--minnow-type-body-sm-font-weight);
+    letter-spacing: var(--minnow-type-body-sm-letter-spacing);
+  }
+  .mn-type--label-md\@sm {
+    font-size: var(--minnow-type-label-md-font-size);
+    line-height: var(--minnow-type-label-md-line-height);
+    font-weight: var(--minnow-type-label-md-font-weight);
+    letter-spacing: var(--minnow-type-label-md-letter-spacing);
+  }
+  .mn-type--label-sm\@sm {
+    font-size: var(--minnow-type-label-sm-font-size);
+    line-height: var(--minnow-type-label-sm-line-height);
+    font-weight: var(--minnow-type-label-sm-font-weight);
+    letter-spacing: var(--minnow-type-label-sm-letter-spacing);
+  }
+  .mn-type--caption\@sm {
+    font-size: var(--minnow-type-caption-font-size);
+    line-height: var(--minnow-type-caption-line-height);
+    font-weight: var(--minnow-type-caption-font-weight);
+    letter-spacing: var(--minnow-type-caption-letter-spacing);
+  }
   .mn-text--xs\@sm {
     font-size: var(--minnow-font-size-xs);
   }
@@ -491,6 +662,84 @@
 }
 
 @media (min-width: 48em) {
+  .mn-type--display-lg\@md {
+    font-size: var(--minnow-type-display-lg-font-size);
+    line-height: var(--minnow-type-display-lg-line-height);
+    font-weight: var(--minnow-type-display-lg-font-weight);
+    letter-spacing: var(--minnow-type-display-lg-letter-spacing);
+  }
+  .mn-type--display-md\@md {
+    font-size: var(--minnow-type-display-md-font-size);
+    line-height: var(--minnow-type-display-md-line-height);
+    font-weight: var(--minnow-type-display-md-font-weight);
+    letter-spacing: var(--minnow-type-display-md-letter-spacing);
+  }
+  .mn-type--headline-lg\@md {
+    font-size: var(--minnow-type-headline-lg-font-size);
+    line-height: var(--minnow-type-headline-lg-line-height);
+    font-weight: var(--minnow-type-headline-lg-font-weight);
+    letter-spacing: var(--minnow-type-headline-lg-letter-spacing);
+  }
+  .mn-type--headline-md\@md {
+    font-size: var(--minnow-type-headline-md-font-size);
+    line-height: var(--minnow-type-headline-md-line-height);
+    font-weight: var(--minnow-type-headline-md-font-weight);
+    letter-spacing: var(--minnow-type-headline-md-letter-spacing);
+  }
+  .mn-type--headline-sm\@md {
+    font-size: var(--minnow-type-headline-sm-font-size);
+    line-height: var(--minnow-type-headline-sm-line-height);
+    font-weight: var(--minnow-type-headline-sm-font-weight);
+    letter-spacing: var(--minnow-type-headline-sm-letter-spacing);
+  }
+  .mn-type--title-md\@md {
+    font-size: var(--minnow-type-title-md-font-size);
+    line-height: var(--minnow-type-title-md-line-height);
+    font-weight: var(--minnow-type-title-md-font-weight);
+    letter-spacing: var(--minnow-type-title-md-letter-spacing);
+  }
+  .mn-type--title-sm\@md {
+    font-size: var(--minnow-type-title-sm-font-size);
+    line-height: var(--minnow-type-title-sm-line-height);
+    font-weight: var(--minnow-type-title-sm-font-weight);
+    letter-spacing: var(--minnow-type-title-sm-letter-spacing);
+  }
+  .mn-type--body-lg\@md {
+    font-size: var(--minnow-type-body-lg-font-size);
+    line-height: var(--minnow-type-body-lg-line-height);
+    font-weight: var(--minnow-type-body-lg-font-weight);
+    letter-spacing: var(--minnow-type-body-lg-letter-spacing);
+  }
+  .mn-type--body-md\@md {
+    font-size: var(--minnow-type-body-md-font-size);
+    line-height: var(--minnow-type-body-md-line-height);
+    font-weight: var(--minnow-type-body-md-font-weight);
+    letter-spacing: var(--minnow-type-body-md-letter-spacing);
+  }
+  .mn-type--body-sm\@md {
+    font-size: var(--minnow-type-body-sm-font-size);
+    line-height: var(--minnow-type-body-sm-line-height);
+    font-weight: var(--minnow-type-body-sm-font-weight);
+    letter-spacing: var(--minnow-type-body-sm-letter-spacing);
+  }
+  .mn-type--label-md\@md {
+    font-size: var(--minnow-type-label-md-font-size);
+    line-height: var(--minnow-type-label-md-line-height);
+    font-weight: var(--minnow-type-label-md-font-weight);
+    letter-spacing: var(--minnow-type-label-md-letter-spacing);
+  }
+  .mn-type--label-sm\@md {
+    font-size: var(--minnow-type-label-sm-font-size);
+    line-height: var(--minnow-type-label-sm-line-height);
+    font-weight: var(--minnow-type-label-sm-font-weight);
+    letter-spacing: var(--minnow-type-label-sm-letter-spacing);
+  }
+  .mn-type--caption\@md {
+    font-size: var(--minnow-type-caption-font-size);
+    line-height: var(--minnow-type-caption-line-height);
+    font-weight: var(--minnow-type-caption-font-weight);
+    letter-spacing: var(--minnow-type-caption-letter-spacing);
+  }
   .mn-text--xs\@md {
     font-size: var(--minnow-font-size-xs);
   }
@@ -535,6 +784,84 @@
 }
 
 @media (min-width: 64em) {
+  .mn-type--display-lg\@lg {
+    font-size: var(--minnow-type-display-lg-font-size);
+    line-height: var(--minnow-type-display-lg-line-height);
+    font-weight: var(--minnow-type-display-lg-font-weight);
+    letter-spacing: var(--minnow-type-display-lg-letter-spacing);
+  }
+  .mn-type--display-md\@lg {
+    font-size: var(--minnow-type-display-md-font-size);
+    line-height: var(--minnow-type-display-md-line-height);
+    font-weight: var(--minnow-type-display-md-font-weight);
+    letter-spacing: var(--minnow-type-display-md-letter-spacing);
+  }
+  .mn-type--headline-lg\@lg {
+    font-size: var(--minnow-type-headline-lg-font-size);
+    line-height: var(--minnow-type-headline-lg-line-height);
+    font-weight: var(--minnow-type-headline-lg-font-weight);
+    letter-spacing: var(--minnow-type-headline-lg-letter-spacing);
+  }
+  .mn-type--headline-md\@lg {
+    font-size: var(--minnow-type-headline-md-font-size);
+    line-height: var(--minnow-type-headline-md-line-height);
+    font-weight: var(--minnow-type-headline-md-font-weight);
+    letter-spacing: var(--minnow-type-headline-md-letter-spacing);
+  }
+  .mn-type--headline-sm\@lg {
+    font-size: var(--minnow-type-headline-sm-font-size);
+    line-height: var(--minnow-type-headline-sm-line-height);
+    font-weight: var(--minnow-type-headline-sm-font-weight);
+    letter-spacing: var(--minnow-type-headline-sm-letter-spacing);
+  }
+  .mn-type--title-md\@lg {
+    font-size: var(--minnow-type-title-md-font-size);
+    line-height: var(--minnow-type-title-md-line-height);
+    font-weight: var(--minnow-type-title-md-font-weight);
+    letter-spacing: var(--minnow-type-title-md-letter-spacing);
+  }
+  .mn-type--title-sm\@lg {
+    font-size: var(--minnow-type-title-sm-font-size);
+    line-height: var(--minnow-type-title-sm-line-height);
+    font-weight: var(--minnow-type-title-sm-font-weight);
+    letter-spacing: var(--minnow-type-title-sm-letter-spacing);
+  }
+  .mn-type--body-lg\@lg {
+    font-size: var(--minnow-type-body-lg-font-size);
+    line-height: var(--minnow-type-body-lg-line-height);
+    font-weight: var(--minnow-type-body-lg-font-weight);
+    letter-spacing: var(--minnow-type-body-lg-letter-spacing);
+  }
+  .mn-type--body-md\@lg {
+    font-size: var(--minnow-type-body-md-font-size);
+    line-height: var(--minnow-type-body-md-line-height);
+    font-weight: var(--minnow-type-body-md-font-weight);
+    letter-spacing: var(--minnow-type-body-md-letter-spacing);
+  }
+  .mn-type--body-sm\@lg {
+    font-size: var(--minnow-type-body-sm-font-size);
+    line-height: var(--minnow-type-body-sm-line-height);
+    font-weight: var(--minnow-type-body-sm-font-weight);
+    letter-spacing: var(--minnow-type-body-sm-letter-spacing);
+  }
+  .mn-type--label-md\@lg {
+    font-size: var(--minnow-type-label-md-font-size);
+    line-height: var(--minnow-type-label-md-line-height);
+    font-weight: var(--minnow-type-label-md-font-weight);
+    letter-spacing: var(--minnow-type-label-md-letter-spacing);
+  }
+  .mn-type--label-sm\@lg {
+    font-size: var(--minnow-type-label-sm-font-size);
+    line-height: var(--minnow-type-label-sm-line-height);
+    font-weight: var(--minnow-type-label-sm-font-weight);
+    letter-spacing: var(--minnow-type-label-sm-letter-spacing);
+  }
+  .mn-type--caption\@lg {
+    font-size: var(--minnow-type-caption-font-size);
+    line-height: var(--minnow-type-caption-line-height);
+    font-weight: var(--minnow-type-caption-font-weight);
+    letter-spacing: var(--minnow-type-caption-letter-spacing);
+  }
   .mn-text--xs\@lg {
     font-size: var(--minnow-font-size-xs);
   }
@@ -579,6 +906,84 @@
 }
 
 @media (min-width: 80em) {
+  .mn-type--display-lg\@xl {
+    font-size: var(--minnow-type-display-lg-font-size);
+    line-height: var(--minnow-type-display-lg-line-height);
+    font-weight: var(--minnow-type-display-lg-font-weight);
+    letter-spacing: var(--minnow-type-display-lg-letter-spacing);
+  }
+  .mn-type--display-md\@xl {
+    font-size: var(--minnow-type-display-md-font-size);
+    line-height: var(--minnow-type-display-md-line-height);
+    font-weight: var(--minnow-type-display-md-font-weight);
+    letter-spacing: var(--minnow-type-display-md-letter-spacing);
+  }
+  .mn-type--headline-lg\@xl {
+    font-size: var(--minnow-type-headline-lg-font-size);
+    line-height: var(--minnow-type-headline-lg-line-height);
+    font-weight: var(--minnow-type-headline-lg-font-weight);
+    letter-spacing: var(--minnow-type-headline-lg-letter-spacing);
+  }
+  .mn-type--headline-md\@xl {
+    font-size: var(--minnow-type-headline-md-font-size);
+    line-height: var(--minnow-type-headline-md-line-height);
+    font-weight: var(--minnow-type-headline-md-font-weight);
+    letter-spacing: var(--minnow-type-headline-md-letter-spacing);
+  }
+  .mn-type--headline-sm\@xl {
+    font-size: var(--minnow-type-headline-sm-font-size);
+    line-height: var(--minnow-type-headline-sm-line-height);
+    font-weight: var(--minnow-type-headline-sm-font-weight);
+    letter-spacing: var(--minnow-type-headline-sm-letter-spacing);
+  }
+  .mn-type--title-md\@xl {
+    font-size: var(--minnow-type-title-md-font-size);
+    line-height: var(--minnow-type-title-md-line-height);
+    font-weight: var(--minnow-type-title-md-font-weight);
+    letter-spacing: var(--minnow-type-title-md-letter-spacing);
+  }
+  .mn-type--title-sm\@xl {
+    font-size: var(--minnow-type-title-sm-font-size);
+    line-height: var(--minnow-type-title-sm-line-height);
+    font-weight: var(--minnow-type-title-sm-font-weight);
+    letter-spacing: var(--minnow-type-title-sm-letter-spacing);
+  }
+  .mn-type--body-lg\@xl {
+    font-size: var(--minnow-type-body-lg-font-size);
+    line-height: var(--minnow-type-body-lg-line-height);
+    font-weight: var(--minnow-type-body-lg-font-weight);
+    letter-spacing: var(--minnow-type-body-lg-letter-spacing);
+  }
+  .mn-type--body-md\@xl {
+    font-size: var(--minnow-type-body-md-font-size);
+    line-height: var(--minnow-type-body-md-line-height);
+    font-weight: var(--minnow-type-body-md-font-weight);
+    letter-spacing: var(--minnow-type-body-md-letter-spacing);
+  }
+  .mn-type--body-sm\@xl {
+    font-size: var(--minnow-type-body-sm-font-size);
+    line-height: var(--minnow-type-body-sm-line-height);
+    font-weight: var(--minnow-type-body-sm-font-weight);
+    letter-spacing: var(--minnow-type-body-sm-letter-spacing);
+  }
+  .mn-type--label-md\@xl {
+    font-size: var(--minnow-type-label-md-font-size);
+    line-height: var(--minnow-type-label-md-line-height);
+    font-weight: var(--minnow-type-label-md-font-weight);
+    letter-spacing: var(--minnow-type-label-md-letter-spacing);
+  }
+  .mn-type--label-sm\@xl {
+    font-size: var(--minnow-type-label-sm-font-size);
+    line-height: var(--minnow-type-label-sm-line-height);
+    font-weight: var(--minnow-type-label-sm-font-weight);
+    letter-spacing: var(--minnow-type-label-sm-letter-spacing);
+  }
+  .mn-type--caption\@xl {
+    font-size: var(--minnow-type-caption-font-size);
+    line-height: var(--minnow-type-caption-line-height);
+    font-weight: var(--minnow-type-caption-font-weight);
+    letter-spacing: var(--minnow-type-caption-letter-spacing);
+  }
   .mn-text--xs\@xl {
     font-size: var(--minnow-font-size-xs);
   }

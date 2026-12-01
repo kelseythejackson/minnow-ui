@@ -5,7 +5,17 @@ import lit from 'eslint-plugin-lit';
 import prettier from 'eslint-config-prettier';
 
 export default tseslint.config(
-  { ignores: ['dist/', 'node_modules/', 'site/dist/', 'site/.astro/', 'site/node_modules/'] },
+  {
+    // type-tests/ is checked by each framework's own compiler (npm run check:types).
+    ignores: [
+      'dist/',
+      'node_modules/',
+      'site/dist/',
+      'site/.astro/',
+      'site/node_modules/',
+      'type-tests/',
+    ],
+  },
 
   js.configs.recommended,
 

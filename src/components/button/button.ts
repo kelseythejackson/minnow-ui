@@ -29,7 +29,7 @@ export interface MinnowToggleEventDetail {
  * @prop {string} name - Name sent with the form data when this button submits the form.
  * @prop {HTMLFormElement | null} form - The form this button belongs to, or `null`.
  *
- * @fires minnow-toggle - The user toggled a `toggle` button. `detail: { pressed: boolean }`.
+ * @fires {CustomEvent<MinnowToggleEventDetail>} minnow-toggle - The user toggled a `toggle` button. `detail: { pressed: boolean }`.
  *
  * @csspart base - The native `<button>`.
  * @csspart start - Container for the `start` slot.

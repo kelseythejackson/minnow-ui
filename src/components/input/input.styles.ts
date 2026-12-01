@@ -1,5 +1,5 @@
 import { css } from 'lit';
-import { textFieldStyles } from '../../internal/text-field.styles.js';
+import { textFieldStyles, textFieldVariantStyles } from '../../internal/text-field.styles.js';
 
 /**
  * Styles for minnow-input. The field's layout, states, focus, forced colors, and motion are the
@@ -36,6 +36,8 @@ const tokens = css`
     --_ring-color: var(--minnow-input-focus-ring-color, var(--minnow-focus-ring-color));
     --_ring-width: var(--minnow-input-focus-ring-width, var(--minnow-focus-ring-width));
     --_ring-offset: var(--minnow-input-focus-ring-offset, var(--minnow-focus-ring-offset));
+    --_filled-bg: var(--minnow-input-filled-bg, var(--minnow-color-surface-raised));
+    --_underline-width: var(--minnow-input-underline-width, var(--minnow-border-width-strong));
   }
 `;
 
@@ -62,4 +64,4 @@ const own = css`
   }
 `;
 
-export const styles = [tokens, textFieldStyles, own];
+export const styles = [tokens, textFieldStyles, textFieldVariantStyles, own];

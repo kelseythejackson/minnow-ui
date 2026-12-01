@@ -144,13 +144,13 @@ function optionsOf(host: Element): MinnowOption[] {
  * @prop {MinnowOption | null} selectedOption - The option whose text is exactly the field's text (the one the user accepted first), or `null`. The form gets its `value`. Read-only.
  * @prop {MinnowOption[]} matchingOptions - The options that match the field's text now (all of them with `completion="none"`, `filter = null`, or an empty field). Read-only.
  *
- * @fires input - The text changed as the user typed (from the inner input), or an option was accepted. Native-shaped `Event`.
- * @fires change - An option was accepted, or focus left after an edit. Native-shaped `Event` (bubbles, not composed).
- * @fires minnow-select - The user accepted an option (key, click, or leaving the field), after `input` and `change`. `detail: { option }`.
- * @fires minnow-before-open - The user is about to open the list. Cancelable. `detail: { open: true }`.
- * @fires minnow-before-close - The user is about to close the list. Cancelable, except when focus is leaving. `detail: { open: false }`.
- * @fires minnow-open - The user opened the list. `detail: { open: true }`.
- * @fires minnow-close - The user closed the list. `detail: { open: false }`.
+ * @fires {Event} input - The text changed as the user typed (from the inner input), or an option was accepted. Native-shaped `Event`.
+ * @fires {Event} change - An option was accepted, or focus left after an edit. Native-shaped `Event` (bubbles, not composed).
+ * @fires {CustomEvent<MinnowComboboxSelectEventDetail>} minnow-select - The user accepted an option (key, click, or leaving the field), after `input` and `change`. `detail: { option }`.
+ * @fires {CustomEvent<MinnowOpenEventDetail>} minnow-before-open - The user is about to open the list. Cancelable. `detail: { open: true }`.
+ * @fires {CustomEvent<MinnowOpenEventDetail>} minnow-before-close - The user is about to close the list. Cancelable, except when focus is leaving. `detail: { open: false }`.
+ * @fires {CustomEvent<MinnowOpenEventDetail>} minnow-open - The user opened the list. `detail: { open: true }`.
+ * @fires {CustomEvent<MinnowOpenEventDetail>} minnow-close - The user closed the list. `detail: { open: false }`.
  *
  * @csspart base - Root: label, field, hint, error, and the list.
  * @csspart label - The `<label>` around the `label` slot.

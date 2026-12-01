@@ -9,6 +9,10 @@ import { descriptionTarget } from '../../internal/describedby-controller.js';
 import { optionalString, TextFieldMixin } from '../../internal/text-field.js';
 import { caretAtEdge, toolbarItem, type ToolbarItemHandle } from '../../internal/toolbar-item.js';
 import { styles } from './input.styles.js';
+import { FIELD_VARIANTS, variantConverter } from '../../internal/variant.js';
+import type { MinnowFieldVariant } from '../../internal/variant.js';
+
+export type { MinnowFieldVariant } from '../../internal/variant.js';
 
 /** The text types `minnow-input` supports (spec, Scope). */
 export type MinnowInputType = 'text' | 'email' | 'url' | 'tel' | 'password' | 'search';
@@ -69,11 +73,12 @@ const eyeIcon = svg`<svg viewBox="0 0 16 16" width="16" height="16" fill="none" 
  * @attr {string} error - Error message shown under the field and read with it; the form won't submit while it is set.
  * @attr {boolean} no-reveal - `type="password"` only: hides the show-password button.
  * @attr {string} reveal-label - Name of the show-password button. Default: the locale's `showPassword` term ("Show password" in English).
+ * @attr {'outlined' | 'filled' | 'underlined'} variant - The field's look: `outlined` (default, a full border), `filled` (a raised background with a bottom edge), or `underlined` (a bottom edge only). Appearance only. Other values read as `outlined`.
  * @attr {string} clear-label - `type="search"` only: name of the clear button. Default: the locale's `clear` term ("Clear" in English).
  * @prop {HTMLFormElement | null} form - The owning form, or `null`.
  *
- * @fires change - The user committed a new value: left the field after an edit, pressed Enter, or cleared a search field. Native-shaped `Event` (bubbles, not composed).
- * @fires input - The value changed as the user typed (passes through from the inner input), or a search field was cleared.
+ * @fires {Event} change - The user committed a new value: left the field after an edit, pressed Enter, or cleared a search field. Native-shaped `Event` (bubbles, not composed).
+ * @fires {Event} input - The value changed as the user typed (passes through from the inner input), or a search field was cleared.
  *
  * @csspart base - Root: label, field, hint, and error.
  * @csspart label - The `<label>` around the `label` slot.
@@ -107,6 +112,8 @@ const eyeIcon = svg`<svg viewBox="0 0 16 16" width="16" height="16" fill="none" 
  * @cssprop --minnow-input-fg-disabled - Disabled text and edge. Falls back to `--minnow-color-disabled-fg`.
  * @cssprop --minnow-input-bg-readonly - Read-only field background. Falls back to `--minnow-color-surface-raised`.
  * @cssprop --minnow-input-button-bg-hover - Clear and show-password buttons on hover. Falls back to `--minnow-color-surface-hover`.
+ * @cssprop --minnow-input-filled-bg - `variant="filled"`: field background. Falls back to `--minnow-color-surface-raised`.
+ * @cssprop --minnow-input-underline-width - `variant="filled"` and `"underlined"`: width of the bottom edge, which carries the 3:1 boundary. Falls back to `--minnow-border-width-strong`.
  * @cssprop --minnow-input-focus-ring-color - Focus ring color. Falls back to `--minnow-focus-ring-color`.
  * @cssprop --minnow-input-focus-ring-width - Focus ring width. Falls back to `--minnow-focus-ring-width`.
  * @cssprop --minnow-input-focus-ring-offset - Focus ring offset. Falls back to `--minnow-focus-ring-offset`.
@@ -160,6 +167,17 @@ export class MinnowInput extends TextFieldMixin(FormControlMixin(LitElement)) {
 
   /** Regular expression the value must match. */
   @property({ converter: optionalString, reflect: true }) pattern = '';
+
+  /**
+   * The field's look: `outlined` (default), `filled`, or `underlined`. Appearance only; every
+   * state looks the same in each. Reflects. Other values read as `outlined` and log one warning
+   * per page (CLAUDE.md section 6, Variants).
+   */
+  @property({
+    reflect: true,
+    converter: variantConverter('minnow-input', FIELD_VARIANTS, 'outlined'),
+  })
+  variant: MinnowFieldVariant = 'outlined';
 
   /** `type="password"` only: hides the show-password button (decision E). */
   @property({ type: Boolean, reflect: true, attribute: 'no-reveal' }) noReveal = false;

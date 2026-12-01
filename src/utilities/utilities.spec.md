@@ -397,3 +397,13 @@ Approved as drafted on 2026-11-29: each decision below is the recommended option
 - **L. Build order.**
   - **Recommended:** tokens first (decision B), then `style.css` (visually hidden, text, color,
     rounding, resets, prose, FOUC), then `layout.css`, then docs, each with its tests.
+
+## Later changes (2026-12-01): type roles
+
+From `docs/text-field-type-variant.plan.md` (approved 2026-12-01), phase 1: `mn-type--<role>`
+for 13 roles, each setting `font-size`, `line-height`, `font-weight`, and `letter-spacing` from
+`--minnow-type-<role>-*`, with `@sm`, `@md`, `@lg`, and `@xl` variants. Tests: every role's four
+values, fluid sizes at 320, 640, 960, 1280, and 1920px, a breakpoint variant, and theme overrides
+(found: role tokens follow semantic steps overridden on `:root` only, since `var()` resolves where
+the role is declared; a nested override must set the role token itself). `mn-prose` headings
+move to roles in phase 4.

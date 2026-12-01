@@ -686,3 +686,30 @@ Approved as drafted on 2026-11-29: each decision below is the recommended option
 - **M. Global attributes.** **Forward `inputmode`, `enterkeyhint`, `spellcheck`,
   `autocapitalize`, and `autocorrect` from the host to the input.** These are global, so they
   also apply to the host itself, where they do nothing. Alternative: properties with new names.
+
+## Later changes (2026-12-01): `variant`
+
+From `docs/text-field-type-variant.plan.md` (approved 2026-12-01), phase 1.
+
+- **API:** `variant` attribute and property, `'outlined' | 'filled' | 'underlined'` (type
+  `MinnowFieldVariant`, exported), default `outlined`, reflects. An unknown value reads as
+  `outlined`, matches no variant rule, and logs one warning per page
+  (`src/internal/variant.ts`). Appearance only: no change to roles, names, descriptions, keys,
+  or events.
+- **Tokens:** `--minnow-input-filled-bg` (→ `--minnow-color-surface-raised`) and
+  `--minnow-input-underline-width` (→ new semantic `--minnow-border-width-strong`, 2px). The
+  plan's `--minnow-input-underline-color` wasn't added: the bottom edge is the field's border, so
+  the existing border color tokens (rest, hover, invalid, disabled) already color it.
+- **Styles:** the shared field (`src/internal/text-field.styles.ts`) now draws its edges,
+  background, corners, and inline padding through `--_field-*` properties;
+  `textFieldVariantStyles` sets them per variant. Spinbutton and Combobox use the same field but
+  don't include the variant styles yet (plan phase 2), so their look is unchanged.
+- **Tests (Chromium, Firefox, WebKit):** default and reflection; unknown value (reads, looks like
+  outlined, warns once); each variant's edges, background, corners, and padding; component tokens;
+  every state (invalid, read-only, disabled) identical across variants; the same focus ring;
+  bottom edge 3:1 against the page and text and placeholder 4.5:1 on the field, light and dark;
+  forced colors keeps a solid bottom edge in every variant (Field background for `filled`); axe
+  for each variant at rest, with an error, read-only, disabled, dark, and right-to-left.
+- **Stage 9 additions:** a real Windows Contrast theme for `filled` and `underlined`; read-only
+  in `underlined` shows the raised background with no inline padding, so check it reads as
+  intended.

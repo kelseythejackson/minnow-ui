@@ -117,8 +117,8 @@ function rowsUnder(root: Element, visible: boolean): MinnowTreegridRow[] {
  * @prop {MinnowTreegridRow[]} visibleRows - The body rows not inside a closed branch, in tree order. Read-only.
  * @prop {MinnowTreegridRow[]} selectedRows - The selected rows, in tree order. Read-only.
  *
- * @fires minnow-select - The user changed the selection. `detail: { row }`, the row acted on.
- * @fires minnow-activate - The user pressed Enter on a leaf row, or on a cell without a widget in one. `detail: { row, cell }`.
+ * @fires {CustomEvent<MinnowTreegridSelectEventDetail>} minnow-select - The user changed the selection. `detail: { row }`, the row acted on.
+ * @fires {CustomEvent<MinnowTreegridActivateEventDetail>} minnow-activate - The user pressed Enter on a leaf row, or on a cell without a widget in one. `detail: { row, cell }`.
  *
  * @csspart base - The grid and its scroll container.
  *

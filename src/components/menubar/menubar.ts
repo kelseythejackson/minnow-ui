@@ -40,7 +40,7 @@ function setMenubarRole(internals: ElementInternals): void {
  * @attr {string} labelledby - ID of a visible label in the menubar's tree; wins over `label`.
  * @attr {'horizontal' | 'vertical'} orientation - A row (menus open below) or a column (menus open to the side). Default `horizontal`.
  *
- * @fires minnow-select - An item that isn't a parent was activated, once its `checked` has changed. `detail: { item, value, checked }`.
+ * @fires {CustomEvent<MinnowMenuSelectEventDetail>} minnow-select - An item that isn't a parent was activated, once its `checked` has changed. `detail: { item, value, checked }`.
  *
  * @csspart base - The row (or column) of items.
  *

@@ -17,6 +17,21 @@
       "types": "./dist/localize.d.ts",
       "default": "./dist/localize.js"
     },
+    "./react": {
+      "types": "./dist/types/react.d.ts"
+    },
+    "./preact": {
+      "types": "./dist/types/preact.d.ts"
+    },
+    "./solid": {
+      "types": "./dist/types/solid.d.ts"
+    },
+    "./vue": {
+      "types": "./dist/types/vue.d.ts"
+    },
+    "./svelte": {
+      "types": "./dist/types/svelte.d.ts"
+    },
     "./button": {
       "types": "./dist/components/button/button.d.ts",
       "default": "./dist/components/button/button.js"
@@ -152,6 +167,7 @@
     "./package.json": "./package.json"
   },
   "customElements": "custom-elements.json",
+  "web-types": "./dist/web-types.json",
   "sideEffects": [
     "./dist/index.js",
     "./dist/components/*/*.js",
@@ -170,6 +186,8 @@
     "build": "tsc -p tsconfig.build.json",
     "build:cdn": "npm run build && node scripts/build-cdn.mjs",
     "check:cdn": "node scripts/check-cdn.mjs",
+    "build:types": "node scripts/build-types.mjs",
+    "check:types": "node scripts/check-types.mjs",
     "typecheck": "tsc -p tsconfig.json",
     "lint": "eslint . && prettier --check .",
     "format": "prettier --write .",
@@ -179,7 +197,7 @@
     "docs:sync": "node site/scripts/sync-content.mjs",
     "docs:dev": "npm run docs:manifest && npm run docs:sync && cd site && astro dev",
     "docs:build": "npm run docs:manifest && npm run docs:sync && cd site && astro build",
-    "prepack": "npm run docs:manifest && npm run build:cdn",
+    "prepack": "npm run docs:manifest && npm run build:cdn && npm run build:types",
     "changeset": "changeset"
   },
   "dependencies": {
@@ -192,7 +210,10 @@
     "@custom-elements-manifest/analyzer": "^0.11.0",
     "@eslint/js": "^10.0.1",
     "@open-wc/testing": "^5.0.0",
+    "@solidjs/web": "^2.0.4",
     "@types/mocha": "^10.0.10",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
     "@web/dev-server-esbuild": "^2.0.0",
     "@web/test-runner": "^1.0.0",
     "@web/test-runner-commands": "^1.0.1",
@@ -202,9 +223,15 @@
     "eslint": "^10.14.0",
     "eslint-config-prettier": "^10.1.8",
     "eslint-plugin-lit": "^2.3.1",
+    "preact": "^11.2.0",
     "prettier": "^3.9.10",
+    "solid-js": "^2.0.4",
+    "svelte": "^5.59.2",
+    "svelte-check": "^4.7.9",
     "typescript": "~6.0",
-    "typescript-eslint": "^8.72.2"
+    "typescript-eslint": "^8.72.2",
+    "vue": "^3.5.46",
+    "vue-tsc": "^3.3.14"
   },
   "keywords": [
     "web-components",

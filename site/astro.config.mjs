@@ -58,6 +58,7 @@ export default defineConfig({
       sidebar: [
         { label: 'Get started', link: '/get-started/' },
         { label: 'Translating Minnow', link: '/localization/' },
+        { label: 'Use with a framework', link: '/frameworks/' },
         {
           label: 'Components',
           items: [

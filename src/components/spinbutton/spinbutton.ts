@@ -72,8 +72,8 @@ function textFor(value: number | null): string {
  * @attr {string} error - Error message shown under the field and read with it; the form won't submit while it is set.
  * @prop {HTMLFormElement | null} form - The owning form, or `null`.
  *
- * @fires input - The value changed: typing, Up and Down, Home, End, the Page keys, or a button. Passes through from the native field, or is dispatched like it.
- * @fires change - The user committed a value: after each key or button press, or on leaving the field after typing. Native-shaped `Event` (bubbles, not composed).
+ * @fires {Event} input - The value changed: typing, Up and Down, Home, End, the Page keys, or a button. Passes through from the native field, or is dispatched like it.
+ * @fires {Event} change - The user committed a value: after each key or button press, or on leaving the field after typing. Native-shaped `Event` (bubbles, not composed).
  *
  * @csspart base - Root: label, field, hint, and error.
  * @csspart label - The `<label>` around the `label` slot.

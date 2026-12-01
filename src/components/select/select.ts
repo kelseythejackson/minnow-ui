@@ -71,12 +71,12 @@ function optionsOf(host: Element): MinnowOption[] {
  * @prop {string} validationMessage - The browser's validation message, or `''` when valid.
  * @prop {boolean} willValidate - Whether the select takes part in constraint validation (`false` while disabled).
  *
- * @fires input - The user committed a different option. Native-shaped `Event` (bubbles, composed).
- * @fires change - The user committed a different option, after `input`. Native-shaped `Event` (bubbles, not composed).
- * @fires minnow-before-open - The user is about to open the list. Cancelable. `detail: { open: true }`.
- * @fires minnow-before-close - The user is about to close the list. Cancelable, except when focus is leaving (Tab or focus loss). `detail: { open: false }`.
- * @fires minnow-open - The user opened the list; it is shown with the active option in view. `detail: { open: true }`.
- * @fires minnow-close - The user closed the list; after `input` and `change` when a commit changed the value. `detail: { open: false }`.
+ * @fires {Event} input - The user committed a different option. Native-shaped `Event` (bubbles, composed).
+ * @fires {Event} change - The user committed a different option, after `input`. Native-shaped `Event` (bubbles, not composed).
+ * @fires {CustomEvent<MinnowOpenEventDetail>} minnow-before-open - The user is about to open the list. Cancelable. `detail: { open: true }`.
+ * @fires {CustomEvent<MinnowOpenEventDetail>} minnow-before-close - The user is about to close the list. Cancelable, except when focus is leaving (Tab or focus loss). `detail: { open: false }`.
+ * @fires {CustomEvent<MinnowOpenEventDetail>} minnow-open - The user opened the list; it is shown with the active option in view. `detail: { open: true }`.
+ * @fires {CustomEvent<MinnowOpenEventDetail>} minnow-close - The user closed the list; after `input` and `change` when a commit changed the value. `detail: { open: false }`.
  *
  * @csspart base - Root; wraps the label, the combobox, and the list.
  * @csspart label - The visible label (`<label>` around the `label` slot). Hidden when the slot is empty.

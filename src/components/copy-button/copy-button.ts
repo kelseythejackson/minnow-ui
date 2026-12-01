@@ -82,8 +82,8 @@ function hasValue(el: Element): el is Element & { value: string } {
  * @prop {string} name - Has no effect. The button joins its form only so a disabled `<fieldset>` can disable it, and it never sends a value.
  * @prop {HTMLFormElement | null} form - The form this button belongs to, or `null`. Nothing is submitted.
  *
- * @fires minnow-copy - The user copied text. `detail: { value: string }`.
- * @fires minnow-copy-error - The user's copy failed. `detail: { error: unknown }`.
+ * @fires {CustomEvent<MinnowCopyEventDetail>} minnow-copy - The user copied text. `detail: { value: string }`.
+ * @fires {CustomEvent<MinnowCopyErrorEventDetail>} minnow-copy-error - The user's copy failed. `detail: { error: unknown }`.
  *
  * @csspart base - The native `<button>`.
  * @csspart icon - Container for whichever icon is showing.

@@ -204,6 +204,32 @@ is read with the field, and keeps the form from submitting until you clear it.
 </script>
 ```
 
+### Variants
+
+`variant` changes only the field's look: `outlined` (the default, a full border), `filled` (a
+raised background with a bottom edge), or `underlined` (a bottom edge only). Every state, the
+focus ring, and the error look the same in each.
+
+```html
+<!-- example: variants -->
+<div class="mn-stack mn-width--md">
+  <minnow-input name="v-outlined" label="Outlined" hint="The default"> </minnow-input>
+  <minnow-input name="v-filled" variant="filled" label="Filled"> </minnow-input>
+  <minnow-input name="v-underlined" variant="underlined" label="Underlined"> </minnow-input>
+  <minnow-input
+    name="v-error"
+    variant="underlined"
+    label="Underlined, with an error"
+    error="Enter a city."
+  >
+  </minnow-input>
+</div>
+```
+
+Use one variant per form. `underlined` is the hardest to recognize as a field, so keep it for
+dense forms people already know. An unknown value looks like `outlined`, and the console warns
+once.
+
 ### Read-only and disabled
 
 Read-only text can be focused, selected, and copied, and it's submitted. Disabled fields can't be
@@ -245,7 +271,11 @@ The `start` slot sits on the right, and the text flows from the right.
 </div>
 ```
 
-Keep the field's edge at 3:1 against the page and the placeholder at 4.5:1 against the field.
+`--minnow-input-filled-bg` sets the `filled` background, and `--minnow-input-underline-width` the
+bottom edge of `filled` and `underlined`.
+
+Keep the field's edge at 3:1 against the page and the placeholder at 4.5:1 against the field. In
+`filled` and `underlined` the bottom edge is the whole boundary, so it must reach 3:1 on its own.
 The typed text never goes below 16px, so Safari on iPhone doesn't zoom in on focus.
 
 ## API
@@ -299,6 +329,8 @@ Events: `input` and `change`, shaped like a native input's. Slots: `label`, `hin
   them in (WCAG 1.3.5).
 - **Windows Contrast themes**: the field, its edge, the focus ring, and the error icon use system
   colors.
+- **Variants** change appearance only: the name, role, and announcements are the same in each.
+  In `filled` and `underlined`, the bottom edge alone marks the field, at 3:1 against the page.
 
 ## Known limits
 
@@ -320,3 +352,4 @@ Events: `input` and `change`, shaped like a native input's. Slots: `label`, `hin
 - **Don't** use a placeholder as the label, or put important instructions only in it.
 - **Don't** set `error` on page load for a field the user hasn't touched.
 - **Don't** disable a field to show a value people may need to copy; make it read-only.
+- **Don't** mix field variants in one form.

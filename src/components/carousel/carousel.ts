@@ -116,8 +116,8 @@ function setCarouselRole(internals: ElementInternals, group: boolean): void {
  * @attr {string} stop-label - The rotation button's name while rotating. Default: the locale's `stopSlideShow` term ("Stop automatic slide show" in English).
  * @attr {string} picker-label - The tab picker's name. Default: the locale's `chooseSlide` term ("Choose slide to display" in English).
  *
- * @fires minnow-select - A different slide is shown by the user or by automatic rotation. `detail: { slide, index, cause }`.
- * @fires minnow-toggle - The user started or stopped rotation with the rotation button. `detail: { pressed }`.
+ * @fires {CustomEvent<MinnowCarouselSelectEventDetail>} minnow-select - A different slide is shown by the user or by automatic rotation. `detail: { slide, index, cause }`.
+ * @fires {CustomEvent<MinnowToggleEventDetail>} minnow-toggle - The user started or stopped rotation with the rotation button. `detail: { pressed }`.
  *
  * @csspart base - The carousel.
  * @csspart controls - The row of buttons (and the picker).

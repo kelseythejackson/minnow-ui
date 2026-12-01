@@ -2,6 +2,7 @@ import { LitElement, html, svg } from 'lit';
 import type { PropertyValues, SVGTemplateResult } from 'lit';
 import { customElement, property, state } from 'lit/decorators.js';
 import { styles } from './alert.styles.js';
+import { resolveVariant, variantConverter } from '../../internal/variant.js';
 
 /** The alert's tone: color, border, and icon. Visual only (alert.spec.md decision F). */
 export type MinnowAlertVariant = 'info' | 'success' | 'warning' | 'danger';
@@ -62,15 +63,10 @@ export class MinnowAlert extends LitElement {
 
   /**
    * The tone: `info`, `success`, `warning`, or `danger`. Visual only. Reflects. A missing or
-   * unknown attribute value reads as `info`, as native enumerated attributes read their default.
+   * unknown attribute value reads as `info`, as native enumerated attributes read their default;
+   * an unknown value also logs one console warning per page.
    */
-  @property({
-    reflect: true,
-    converter: {
-      fromAttribute: (value: string | null): MinnowAlertVariant =>
-        VARIANTS.includes(value as MinnowAlertVariant) ? (value as MinnowAlertVariant) : 'info',
-    },
-  })
+  @property({ reflect: true, converter: variantConverter('minnow-alert', VARIANTS, 'info') })
   variant: MinnowAlertVariant = 'info';
 
   /** Uses `role="status"`, which waits for the screen reader to finish, instead of `alert`. Reflects. */
@@ -142,7 +138,7 @@ export class MinnowAlert extends LitElement {
   };
 
   protected override render() {
-    const variant = VARIANTS.includes(this.variant) ? this.variant : 'info';
+    const variant = resolveVariant(VARIANTS, this.variant, 'info');
     return html`
       <div part="base">
         <span part="icon" aria-hidden="true">

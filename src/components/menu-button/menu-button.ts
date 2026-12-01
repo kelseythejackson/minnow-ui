@@ -37,11 +37,11 @@ export interface MinnowMenuSelectEventDetail {
  * @slot button - The button's text, and an optional icon.
  * @slot - The menu: `<minnow-menu-item>`, `<minnow-menu-group>`, and `<hr>` separators.
  *
- * @fires minnow-before-open - The user is about to open the menu. Cancelable. `detail: { open: true }`.
- * @fires minnow-open - The user opened the menu. `detail: { open: true }`.
- * @fires minnow-before-close - The user is about to close the menu. Cancelable, except when focus is leaving or an item was activated. `detail: { open: false }`.
- * @fires minnow-close - The user closed the menu. `detail: { open: false }`.
- * @fires minnow-select - The user activated an item. `detail: { item, value, checked }`.
+ * @fires {CustomEvent<MinnowOpenEventDetail>} minnow-before-open - The user is about to open the menu. Cancelable. `detail: { open: true }`.
+ * @fires {CustomEvent<MinnowOpenEventDetail>} minnow-open - The user opened the menu. `detail: { open: true }`.
+ * @fires {CustomEvent<MinnowOpenEventDetail>} minnow-before-close - The user is about to close the menu. Cancelable, except when focus is leaving or an item was activated. `detail: { open: false }`.
+ * @fires {CustomEvent<MinnowOpenEventDetail>} minnow-close - The user closed the menu. `detail: { open: false }`.
+ * @fires {CustomEvent<MinnowMenuSelectEventDetail>} minnow-select - The user activated an item. `detail: { item, value, checked }`.
  *
  * @csspart base - The `<button>`.
  * @csspart indicator - The down chevron in the button.

@@ -75,10 +75,10 @@ function notifySelected(row: HTMLElement): void {
  * @prop {MinnowTreegridRow[]} rows - Its child rows. Read-only.
  * @prop {MinnowTreegridCell[]} cells - Its cells. Read-only.
  *
- * @fires minnow-before-open - The user is about to open its branch. Cancelable. `detail: { open: true }`.
- * @fires minnow-before-close - The user is about to close its branch. Cancelable. `detail: { open: false }`.
- * @fires minnow-open - The user opened its branch. `detail: { open: true }`.
- * @fires minnow-close - The user closed its branch. `detail: { open: false }`.
+ * @fires {CustomEvent<MinnowOpenEventDetail>} minnow-before-open - The user is about to open its branch. Cancelable. `detail: { open: true }`.
+ * @fires {CustomEvent<MinnowOpenEventDetail>} minnow-before-close - The user is about to close its branch. Cancelable. `detail: { open: false }`.
+ * @fires {CustomEvent<MinnowOpenEventDetail>} minnow-open - The user opened its branch. `detail: { open: true }`.
+ * @fires {CustomEvent<MinnowOpenEventDetail>} minnow-close - The user closed its branch. `detail: { open: false }`.
  *
  * @csspart base - The row's wrapper (`display: contents`).
  * @csspart row - The row itself: its cells, focus, and selection styling.

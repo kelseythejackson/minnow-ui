@@ -40,7 +40,11 @@ export { MinnowAlertDialog } from './components/alert-dialog/alert-dialog.js';
 export { MinnowBreadcrumb } from './components/breadcrumb/breadcrumb.js';
 export { MinnowBreadcrumbItem } from './components/breadcrumb/breadcrumb-item.js';
 export { MinnowMeter, type MinnowMeterRegion } from './components/meter/meter.js';
-export { MinnowInput, type MinnowInputType } from './components/input/input.js';
+export {
+  MinnowInput,
+  type MinnowInputType,
+  type MinnowFieldVariant,
+} from './components/input/input.js';
 export { MinnowSlider, type MinnowSliderOrientation } from './components/slider/slider.js';
 export {
   MinnowMultiThumbSlider,

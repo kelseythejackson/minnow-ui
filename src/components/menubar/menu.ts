@@ -44,10 +44,10 @@ function composedContains(container: Node, node: Node | null): boolean {
  * @attr {boolean} open - Whether the menu shows. Opening it also opens the menus it sits in; closing it closes its submenus.
  * @attr {string} label - The menu's name when its parent item's text isn't enough (it is named by that item otherwise).
  *
- * @fires minnow-before-open - The user is opening the menu. Cancelable. `detail: { open: true }`.
- * @fires minnow-open - The user opened the menu. `detail: { open: true }`.
- * @fires minnow-before-close - The user is closing the menu. Cancelable, except when focus is leaving or an item was activated. `detail: { open: false }`.
- * @fires minnow-close - The user closed the menu. `detail: { open: false }`.
+ * @fires {CustomEvent<MinnowOpenEventDetail>} minnow-before-open - The user is opening the menu. Cancelable. `detail: { open: true }`.
+ * @fires {CustomEvent<MinnowOpenEventDetail>} minnow-open - The user opened the menu. `detail: { open: true }`.
+ * @fires {CustomEvent<MinnowOpenEventDetail>} minnow-before-close - The user is closing the menu. Cancelable, except when focus is leaving or an item was activated. `detail: { open: false }`.
+ * @fires {CustomEvent<MinnowOpenEventDetail>} minnow-close - The user closed the menu. `detail: { open: false }`.
  *
  * @csspart base - The menu panel.
  *
