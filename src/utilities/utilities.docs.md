@@ -370,6 +370,31 @@ popup}` from the semantic radius tokens, so they match the components.
 </div>
 ```
 
+### Type roles
+
+`mn-type--<role>` sets size, line height, weight, and letter spacing together, from the
+`--minnow-type-<role>-*` tokens. Roles, largest first: `display-lg`, `display-md`, `headline-lg`,
+`headline-md`, `headline-sm`, `title-md`, `title-sm`, `body-lg`, `body-md`, `body-sm`, `label-md`,
+`label-sm`, and `caption`. Display and headline sizes grow smoothly with the window between 40em
+and 80em, and still grow with browser zoom; the others are fixed. Each role has breakpoint
+variants (`mn-type--headline-md@lg`).
+
+```html
+<!-- example: type-roles -->
+<div class="mn-stack mn-gap--2">
+  <p class="mn-type--display-md">Display</p>
+  <p class="mn-type--headline-lg">Headline</p>
+  <p class="mn-type--title-md">Title</p>
+  <p class="mn-type--body-md">Body text for reading.</p>
+  <p class="mn-type--label-md">Label</p>
+  <p class="mn-type--caption mn-fg--subtle">Caption: updated 2 minutes ago</p>
+</div>
+```
+
+A role is a look, not a heading level: pick the element for the page outline (`h2`) and the role
+for its size. A page rule with more than one class or element (a docs site's `.content h2`) wins
+over the utility, as with every utility. Keep `caption` for text nobody needs to finish a task, never for errors or prices.
+
 ### Text
 
 Size `mn-text--{xs, sm, md, lg, xl, 2xl, 3xl}`, weight `mn-weight--{normal, strong}`, line

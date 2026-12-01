@@ -158,3 +158,12 @@ boolean }>} minnow-open - …`), and the shared detail types that are missing ge
 - **Changeset:** `.changeset/framework-types.md` (minor).
 - **CLAUDE.md:** drafted as a diff for approval (`types-claude.diff` in the session scratchpad);
   applied 2026-12-01.
+
+## Later changes (2026-12-01): aliased unions in editor data
+
+The manifest records an attribute's type by its alias name (`MinnowAlertVariant`,
+`MinnowInputType`), so the VS Code data listed no values and the web-types file named a type
+JetBrains can't read. `scripts/build-types.mjs` now reads the exported type aliases from
+`src/index.ts` with the TypeScript checker and, for each union of string literals (including
+derived ones such as `MinnowFieldVariant`), writes the values into the VS Code data and the union
+into web-types. Found while building field variants (docs/text-field-type-variant.plan.md).

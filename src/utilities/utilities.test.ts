@@ -470,6 +470,106 @@ describe('utilities: style', () => {
     );
   });
 
+  // Role: [line height, weight, letter spacing in em]. Sizes are checked against the tokens.
+  const ROLES: Record<string, [number, number, number]> = {
+    'display-lg': [1.1, 600, -0.01],
+    'display-md': [1.1, 600, -0.01],
+    'headline-lg': [1.2, 600, -0.01],
+    'headline-md': [1.2, 600, 0],
+    'headline-sm': [1.3, 600, 0],
+    'title-md': [1.4, 600, 0],
+    'title-sm': [1.4, 600, 0],
+    'body-lg': [1.5, 400, 0],
+    'body-md': [1.5, 400, 0],
+    'body-sm': [1.5, 400, 0],
+    'label-md': [1.25, 600, 0],
+    'label-sm': [1.25, 600, 0],
+    caption: [1.4, 400, 0.04],
+  };
+
+  it('mn-type--<role> sets size, line height, weight, and letter spacing from the role tokens', async () => {
+    const el = await render(
+      Object.keys(ROLES)
+        .map((r) => `<p class="mn-type--${r}">x</p>`)
+        .join(''),
+    );
+    const got: string[] = [];
+    const want: string[] = [];
+    Array.from(el.parentElement!.children).forEach((p, i) => {
+      const role = Object.keys(ROLES)[i];
+      const [lh, weight, tracking] = ROLES[role];
+      const px = parseFloat(cs(p).fontSize);
+      got.push(
+        [
+          role,
+          cs(p).fontSize,
+          (parseFloat(cs(p).lineHeight) / px).toFixed(2),
+          cs(p).fontWeight,
+          ((parseFloat(cs(p).letterSpacing) || 0) / px).toFixed(2),
+        ].join(' '),
+      );
+      want.push(
+        [
+          role,
+          token(`--minnow-type-${role}-font-size`, 'font-size'),
+          lh.toFixed(2),
+          String(weight),
+          tracking.toFixed(2),
+        ].join(' '),
+      );
+    });
+    await expect(got.join(' | ')).to.equal(want.join(' | '));
+  });
+
+  it('display and headline sizes are fluid between 40em and 80em; body sizes are fixed', async () => {
+    const el = await render(
+      `<div><p class="mn-type--display-lg">x</p><p class="mn-type--headline-md">x</p><p class="mn-type--body-md">x</p></div>`,
+    );
+    const [display, headline, body] = Array.from(el.children);
+    const sizes = () => [display, headline, body].map((p) => cs(p).fontSize).join();
+    const seen: string[] = [];
+    for (const width of [320, 640, 960, 1280, 1920]) {
+      await setViewport({ width, height: 600 });
+      seen.push(`${width}:${sizes()}`);
+    }
+    await expect(seen.join(' ')).to.equal(
+      '320:36px,22px,16px 640:36px,22px,16px 960:42px,23px,16px 1280:48px,24px,16px 1920:48px,24px,16px',
+    );
+  });
+
+  it('type roles have responsive variants', async () => {
+    const el = await render(`<h1 class="mn-type--body-md mn-type--headline-sm@md">x</h1>`);
+    await setViewport({ width: 500, height: 600 });
+    await expect([cs(el).fontSize, cs(el).fontWeight].join()).to.equal('16px,400');
+    await setViewport({ width: 1024, height: 600 });
+    await expect([cs(el).fontSize, cs(el).fontWeight].join()).to.equal('20px,600');
+  });
+
+  it('a theme that changes the semantic steps on :root changes the roles; a nested override does not', async () => {
+    // Custom properties resolve var() where they are declared, so roles (declared on :root)
+    // follow only overrides made on :root. To restyle a role in one area, set the role token.
+    const root = document.documentElement.style;
+    root.setProperty('--minnow-font-weight-strong', '700');
+    root.setProperty('--minnow-font-size-lg', '1.25rem');
+    try {
+      const el = await render(
+        `<div><p class="mn-type--title-md">x</p><p class="mn-type--title-md" style="--minnow-font-weight-strong: 300">x</p><p class="mn-type--title-md" style="--minnow-type-title-md-font-weight: 300">x</p></div>`,
+      );
+      const [themed, nested, role] = Array.from(el.children);
+      await expect(
+        [
+          cs(themed).fontWeight,
+          cs(themed).fontSize,
+          cs(nested).fontWeight,
+          cs(role).fontWeight,
+        ].join(),
+      ).to.equal('700,20px,700,300');
+    } finally {
+      root.removeProperty('--minnow-font-weight-strong');
+      root.removeProperty('--minnow-font-size-lg');
+    }
+  });
+
   it('mn-truncate and mn-clamp cut text visually only', async () => {
     const long = 'word '.repeat(200);
     const el = await render(

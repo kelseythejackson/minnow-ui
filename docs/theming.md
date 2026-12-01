@@ -66,10 +66,11 @@ The names are stable. Color roles have a light and a dark value (section 2, "Dar
 | Spacing        | `--minnow-space-0`, `-1`, `-2`, `-3`, `-4`, `-6`, `-8`                                                                                                                                                                                                                                                                                                                                                       |
 | Radius         | By size: `--minnow-radius-none`, `-sm`, `-md`, `-lg`, `-full`. By role: `--minnow-radius-box` (checkbox, tooltip), `-control` (buttons, fields), `-popup`                                                                                                                                                                                                                                                    |
 | Type           | `--minnow-font-weight-normal`, `--minnow-font-weight-strong` (control labels); components inherit the page font. For utilities and prose: `--minnow-font-size-{xs,sm,md,lg,xl,2xl,3xl}`, `--minnow-line-height-{tight,normal,loose}`, `--minnow-letter-spacing-{tight,normal,wide}`, `--minnow-measure`, `--minnow-font-family-code`                                                                         |
+| Type roles     | `--minnow-type-<role>-{font-size,line-height,font-weight,letter-spacing}` for `display-{lg,md}`, `headline-{lg,md,sm}`, `title-{md,sm}`, `body-{lg,md,sm}`, `label-{md,sm}`, `caption` (section 8). Display and headline sizes are fluid                                                                                                                                                                     |
 | Links          | `--minnow-color-link`, `--minnow-color-link-visited` (prose links, underlined)                                                                                                                                                                                                                                                                                                                               |
 | Motion         | `--minnow-motion-duration-short`, `--minnow-motion-duration-medium`, `--minnow-motion-easing` (section 5)                                                                                                                                                                                                                                                                                                    |
 | Elevation      | `--minnow-shadow-raised`; `--minnow-popup-max-inline-size`, `--minnow-popup-max-block-size`                                                                                                                                                                                                                                                                                                                  |
-| Borders        | `--minnow-border-width`: default width for control borders, including transparent borders that only become visible in forced colors (section 6)                                                                                                                                                                                                                                                              |
+| Borders        | `--minnow-border-width`: default width for control borders, including transparent borders that only become visible in forced colors (section 6); `--minnow-border-width-strong` (2px) for a boundary drawn on one side only (an underlined field)                                                                                                                                                            |
 | Target size    | `--minnow-target-size-min`: minimum inline and block size of any pointer target, 24×24 CSS px (WCAG 2.2 SC 2.5.8, CLAUDE.md 3.6); see "Target size" below                                                                                                                                                                                                                                                    |
 | Focus ring     | `--minnow-focus-ring-width`, `--minnow-focus-ring-offset`, `--minnow-focus-ring-color`                                                                                                                                                                                                                                                                                                                       |
 
@@ -408,7 +409,41 @@ is not supported in every engine (**verify**), so do not rely on it.
 - Test every component with `dir="rtl"` in all three engines and include an RTL example in the
   docs page.
 
-## 8. Styling checklist (Stage 6)
+## 8. Type roles and variants
+
+### Type roles
+
+A role bundles size, line height, weight, and letter spacing (`--minnow-type-body-md-font-size`,
+`-line-height`, `-font-weight`, `-letter-spacing`). Page text uses them through the
+`mn-type--<role>` utilities. Components keep inheriting the page's font for control text and use
+roles only for secondary text (hints, errors, counts, tooltips), through component tokens
+(CLAUDE.md section 4). Full scale and rules: `docs/text-field-type-variant.plan.md`, section 2.
+
+Roles point at the semantic steps (`--minnow-font-size-lg`, `--minnow-font-weight-strong`), and
+`var()` resolves where a property is declared. So a theme that sets a step **on `:root`** changes
+every role that uses it, but setting a step on a nested element doesn't reach the roles. To
+restyle a role in one area, set the role token there:
+
+```css
+:root {
+  --minnow-font-weight-strong: 700; /* every strong role */
+}
+.marketing {
+  --minnow-type-display-lg-font-size: 4rem; /* one role, one area */
+}
+```
+
+The same holds for every semantic token that points at a global one: override the semantic token
+where you want the change, not the global step under it.
+
+### Variants
+
+A `variant` attribute changes appearance only (CLAUDE.md section 6). Each non-default value is a
+`:host([variant='…'])` block that sets tokens, so state rules are written once. Themers restyle a
+variant with its component tokens (`--minnow-input-filled-bg`, `--minnow-input-underline-width`),
+never by restating states under `::part()`.
+
+## 9. Styling checklist (Stage 6)
 
 - [ ] Only tokens in styles; system colors appear only as token values inside
       `@media (forced-colors: active)`

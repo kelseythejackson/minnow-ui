@@ -13,6 +13,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import ts from 'typescript';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = join(root, 'dist');
@@ -298,12 +299,61 @@ mkdirSync(out, { recursive: true });
 for (const [file, text] of Object.entries(files)) writeFileSync(join(out, file), text);
 
 // Editor data (decision E).
+
+/**
+ * Exported type aliases that are unions of string literals, by name, read from the sources with
+ * the TypeScript checker: `MinnowAlertVariant` → `['info', …]`, and derived ones such as
+ * `MinnowFieldVariant` (`(typeof FIELD_VARIANTS)[number]`). The manifest records an attribute's
+ * type by its alias name, which editors can't complete; this expands it (CLAUDE.md section 6,
+ * Variants).
+ */
+const aliasValues = (() => {
+  const program = ts.createProgram([join(root, 'src', 'index.ts')], {
+    target: ts.ScriptTarget.ESNext,
+    module: ts.ModuleKind.ESNext,
+    moduleResolution: ts.ModuleResolutionKind.Bundler,
+    experimentalDecorators: true,
+    useDefineForClassFields: false,
+    strict: true,
+    noEmit: true,
+    skipLibCheck: true,
+  });
+  const checker = program.getTypeChecker();
+  const entry = program.getSourceFile(join(root, 'src', 'index.ts'));
+  const moduleSymbol = entry && checker.getSymbolAtLocation(entry);
+  const map = new Map();
+  for (const exported of moduleSymbol ? checker.getExportsOfModule(moduleSymbol) : []) {
+    const symbol =
+      exported.flags & ts.SymbolFlags.Alias ? checker.getAliasedSymbol(exported) : exported;
+    if (!(symbol.flags & ts.SymbolFlags.TypeAlias)) continue;
+    const type = checker.getDeclaredTypeOfSymbol(symbol);
+    const members = type.isUnion() ? type.types : [type];
+    if (members.every((m) => m.isStringLiteral())) {
+      map.set(
+        exported.name,
+        members.map((m) => m.value),
+      );
+    }
+  }
+  return map;
+})();
+
 const literalValues = (type) => {
+  if (aliasValues.has(type)) return aliasValues.get(type).map((name) => ({ name }));
   const parts = type.split('|').map((p) => p.trim());
   return parts.every((p) => /^'[^']*'$/.test(p))
     ? parts.map((p) => ({ name: p.slice(1, -1) }))
     : undefined;
 };
+
+/** A type editors can read: an alias of string literals is written out as its union. */
+const editorType = (type) =>
+  aliasValues.has(type)
+    ? aliasValues
+        .get(type)
+        .map((v) => `'${v}'`)
+        .join(' | ')
+    : type;
 const md = (value) => ({ kind: 'markdown', value });
 
 const htmlData = {
@@ -355,7 +405,7 @@ const webTypes = {
         attributes: e.allAttrs.map((a) => ({
           name: a.name,
           description: a.description,
-          value: { type: a.type, required: false },
+          value: { type: editorType(a.type), required: false },
         })),
         slots: e.slots.map((s) => ({
           name: s.name || 'default',

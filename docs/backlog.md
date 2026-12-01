@@ -6,54 +6,57 @@ section 9 is unchanged and wins until the two are reconciled (see "Follow-ups").
 
 ## Status
 
-| Component          | Status                                                                                                  |
-| ------------------ | ------------------------------------------------------------------------------------------------------- |
-| Button             | Built and merged                                                                                        |
-| Checkbox           | Built and merged; Stage 9 manual results and Stage 10 reviewer approval pending                         |
-| Select             | Stages 1–8 done 2026-11-12; Stage 9 script written, manual results and Stage 10 approval pending        |
-| Switch             | Stages 1–8 done and committed 2026-11-12; Stage 9 manual results and Stage 10 reviewer approval pending |
-| Disclosure         | Stages 1–8 done and committed 2026-11-12; Stage 9 manual results and Stage 10 reviewer approval pending |
-| Accordion          | Stages 1–8 done 2026-11-29; Stage 9 next                                                                |
-| Tabs               | Stages 1–8 done 2026-11-29; Stage 9 next                                                                |
-| Dialog             | Stages 1–8 done 2026-11-29; Stage 9 plan written, manual pass next                                      |
-| Tooltip            | Stages 1–8 done and committed 2026-11-12; Stage 9 manual results and Stage 10 reviewer approval pending |
-| Menu Button        | Stages 1–8 done 2026-11-29; Stage 9 plan written, manual pass next                                      |
-| Combobox           | Stages 1–8 done 2026-11-30; Stage 9 pending (manual); Stage 10 dry run done, CLAUDE.md applied          |
-| Table              | Stages 1–8 done 2026-11-30; Stage 9 pending (manual); Stage 10 dry run done, CLAUDE.md applied          |
-| Alert              | Stages 1–8 done 2026-11-29; Stage 9 plan written, manual pass next                                      |
-| Alert Dialog       | Stages 1–8 done 2026-11-29; Stage 9 plan written, manual pass next                                      |
-| Input              | Stages 1–8 done 2026-11-29; Stage 9 plan written, manual pass next                                      |
-| Link               | Stages 1–8 done 2026-12-01; Stage 9 pending (manual); Stage 10 dry run done, CLAUDE.md applied          |
-| Landmarks          | Dropped 2026-12-01 (landmarks.spec.md); guide written; CLAUDE.md applied                                |
-| Breadcrumb         | Stages 1–8 done 2026-11-29 (revised for items); Stage 9 plan written, manual pass next                  |
-| Meter              | Stages 1–8 done 2026-11-29; Stage 9 plan written, manual pass next                                      |
-| Utility classes    | Built 2026-11-29 (`src/utilities/`); Stage 9 checks for visually hidden and prose pending               |
-| Slider             | Stages 1–8 done 2026-11-30; Stage 9 plan written, manual pass next                                      |
-| Multi-Thumb Slider | Stages 1–8 done 2026-11-30; Stage 9 plan written, manual pass next                                      |
-| Spinbutton         | Stages 1–8 done 2026-11-30; Stage 9 plan written, manual pass next                                      |
-| Window Splitter    | Stages 1–8 done 2026-11-30; Stage 9 plan written, manual pass next                                      |
-| Radio Group        | Stages 1–8 done 2026-11-30; Stage 9 pending (manual); Stage 10 dry run done, section 5 applied          |
-| Toolbar            | Stages 1–8 done 2026-11-30; Stage 9 pending (manual); Stage 10 dry run done, section 5 applied          |
-| Menubar            | Stages 1–8 done 2026-11-30; Stage 9 pending (manual); Stage 10 dry run done, CLAUDE.md applied          |
-| Feed               | Stages 1–8 done 2026-11-30; Stage 9 plan written, manual pass next                                      |
-| Carousel           | Stages 1–8 done 2026-11-30; Stage 9 pending (manual); Stage 10 dry run done, CLAUDE.md applied          |
-| Listbox            | Stages 1–8 done 2026-11-30; Stage 9 pending (manual); Stage 10 dry run done, CLAUDE.md applied          |
-| Treeview           | Stages 1–8 done 2026-11-30; Stage 9 pending (manual); Stage 10 dry run done, CLAUDE.md applied          |
-| Treegrid           | Stages 1–8 done 2026-12-01; Stage 9 pending (manual); Stage 10 dry run done, CLAUDE.md applied          |
-| Textarea           | Not started (added 2026-12-01 from the competitive review)                                              |
-| Progress           | Not started (added 2026-12-01 from the competitive review)                                              |
-| Popover            | Not started (added 2026-12-01 from the competitive review)                                              |
-| Toast              | Not started (added 2026-12-01 from the competitive review)                                              |
-| Drawer             | Not started (added 2026-12-01 from the competitive review)                                              |
-| Badge              | Not started (added 2026-12-01 from the competitive review)                                              |
-| Tag                | Not started (added 2026-12-01 from the competitive review)                                              |
-| Avatar             | Not started (added 2026-12-01 from the competitive review)                                              |
-| Icon               | Not started (added 2026-12-01 from the competitive review)                                              |
-| Pagination         | Not started (added 2026-12-01 from the competitive review)                                              |
-| File Upload        | Not started (added 2026-12-01 from the competitive review)                                              |
-| Command Palette    | Not started (added 2026-12-01 from the competitive review)                                              |
-| Date Picker        | Not started (added 2026-12-01 from the competitive review)                                              |
-| Data Grid          | Not started (added 2026-12-01 from the competitive review)                                              |
+| Component          | Status                                                                                                           |
+| ------------------ | ---------------------------------------------------------------------------------------------------------------- |
+| Button             | Built and merged                                                                                                 |
+| Checkbox           | Built and merged; Stage 9 manual results and Stage 10 reviewer approval pending                                  |
+| Select             | Stages 1–8 done 2026-11-12; Stage 9 script written, manual results and Stage 10 approval pending                 |
+| Switch             | Stages 1–8 done and committed 2026-11-12; Stage 9 manual results and Stage 10 reviewer approval pending          |
+| Disclosure         | Stages 1–8 done and committed 2026-11-12; Stage 9 manual results and Stage 10 reviewer approval pending          |
+| Accordion          | Stages 1–8 done 2026-11-29; Stage 9 next                                                                         |
+| Tabs               | Stages 1–8 done 2026-11-29; Stage 9 next                                                                         |
+| Dialog             | Stages 1–8 done 2026-11-29; Stage 9 plan written, manual pass next                                               |
+| Tooltip            | Stages 1–8 done and committed 2026-11-12; Stage 9 manual results and Stage 10 reviewer approval pending          |
+| Menu Button        | Stages 1–8 done 2026-11-29; Stage 9 plan written, manual pass next                                               |
+| Combobox           | Stages 1–8 done 2026-11-30; Stage 9 pending (manual); Stage 10 dry run done, CLAUDE.md applied                   |
+| Table              | Stages 1–8 done 2026-11-30; Stage 9 pending (manual); Stage 10 dry run done, CLAUDE.md applied                   |
+| Alert              | Stages 1–8 done 2026-11-29; Stage 9 plan written, manual pass next                                               |
+| Alert Dialog       | Stages 1–8 done 2026-11-29; Stage 9 plan written, manual pass next                                               |
+| Input              | Stages 1–8 done 2026-11-29; Stage 9 plan written, manual pass next                                               |
+| Link               | Stages 1–8 done 2026-12-01; Stage 9 pending (manual); Stage 10 dry run done, CLAUDE.md applied                   |
+| Landmarks          | Dropped 2026-12-01 (landmarks.spec.md); guide written; CLAUDE.md applied                                         |
+| Breadcrumb         | Stages 1–8 done 2026-11-29 (revised for items); Stage 9 plan written, manual pass next                           |
+| Meter              | Stages 1–8 done 2026-11-29; Stage 9 plan written, manual pass next                                               |
+| Utility classes    | Built 2026-11-29 (`src/utilities/`); Stage 9 checks for visually hidden and prose pending                        |
+| Slider             | Stages 1–8 done 2026-11-30; Stage 9 plan written, manual pass next                                               |
+| Multi-Thumb Slider | Stages 1–8 done 2026-11-30; Stage 9 plan written, manual pass next                                               |
+| Spinbutton         | Stages 1–8 done 2026-11-30; Stage 9 plan written, manual pass next                                               |
+| Window Splitter    | Stages 1–8 done 2026-11-30; Stage 9 plan written, manual pass next                                               |
+| Radio Group        | Stages 1–8 done 2026-11-30; Stage 9 pending (manual); Stage 10 dry run done, section 5 applied                   |
+| Toolbar            | Stages 1–8 done 2026-11-30; Stage 9 pending (manual); Stage 10 dry run done, section 5 applied                   |
+| Menubar            | Stages 1–8 done 2026-11-30; Stage 9 pending (manual); Stage 10 dry run done, CLAUDE.md applied                   |
+| Feed               | Stages 1–8 done 2026-11-30; Stage 9 plan written, manual pass next                                               |
+| Carousel           | Stages 1–8 done 2026-11-30; Stage 9 pending (manual); Stage 10 dry run done, CLAUDE.md applied                   |
+| Listbox            | Stages 1–8 done 2026-11-30; Stage 9 pending (manual); Stage 10 dry run done, CLAUDE.md applied                   |
+| Treeview           | Stages 1–8 done 2026-11-30; Stage 9 pending (manual); Stage 10 dry run done, CLAUDE.md applied                   |
+| Treegrid           | Stages 1–8 done 2026-12-01; Stage 9 pending (manual); Stage 10 dry run done, CLAUDE.md applied                   |
+| Textarea           | Not started; scope set by `docs/text-field-type-variant.plan.md` (approved 2026-12-01), phase 3                  |
+| Variant mechanism  | Phase 1 built 2026-12-01: `variant.ts`, Alert on it, Input's field variants; phase 2 (Spinbutton, Combobox) next |
+| Type roles         | Phase 1 built 2026-12-01: role tokens and `mn-type--<role>` utilities; components adopt them in phase 2          |
+| Character count    | Approved 2026-12-01 (same plan, Input decision G); phase 2, shared by Input and Textarea                         |
+| Progress           | Not started (added 2026-12-01 from the competitive review)                                                       |
+| Popover            | Not started (added 2026-12-01 from the competitive review)                                                       |
+| Toast              | Not started (added 2026-12-01 from the competitive review)                                                       |
+| Drawer             | Not started (added 2026-12-01 from the competitive review)                                                       |
+| Badge              | Not started (added 2026-12-01 from the competitive review)                                                       |
+| Tag                | Not started (added 2026-12-01 from the competitive review)                                                       |
+| Avatar             | Not started (added 2026-12-01 from the competitive review)                                                       |
+| Icon               | Not started (added 2026-12-01 from the competitive review)                                                       |
+| Pagination         | Not started (added 2026-12-01 from the competitive review)                                                       |
+| File Upload        | Not started (added 2026-12-01 from the competitive review)                                                       |
+| Command Palette    | Not started (added 2026-12-01 from the competitive review)                                                       |
+| Date Picker        | Not started (added 2026-12-01 from the competitive review)                                                       |
+| Data Grid          | Not started (added 2026-12-01 from the competitive review)                                                       |
 
 ## What blocks what: shared foundations
 
@@ -79,6 +82,8 @@ the first component to need them establishes. These are the real bottlenecks.
 | Notification queue: a toast region, ordering, and timing people can extend or stop                                                                              | Toast                                                        | Nothing else in this backlog                                                                                 | Not started (added 2026-12-01)                                                                                                                                                            |
 | Icons: decorative versus named, one drawing set                                                                                                                 | Icon                                                         | Link, Treeview, Treegrid, Carousel (they draw their own today)                                               | Not started (added 2026-12-01)                                                                                                                                                            |
 | Large grids: `aria-rowcount` / `aria-rowindex`, virtualized rows, cell editing                                                                                  | Data Grid                                                    | Nothing else in this backlog                                                                                 | Not started (added 2026-12-01)                                                                                                                                                            |
+| Variants: `variantConverter()`, the shared vocabulary, token-only variant blocks (`src/internal/variant.ts`)                                                    | Input (field variants), with Alert moved onto it             | Spinbutton, Combobox, Textarea, Button (emphasis), Copy Button, Menu Button, Toast, Badge, Tag               | Approved 2026-12-01 (`docs/text-field-type-variant.plan.md`, section 3); not started                                                                                                      |
+| Type roles: `--minnow-type-<role>-*` tokens, `mn-type--<role>` utilities, `typeRole()` CSS helper (`src/internal/type-role.ts`)                                 | Utilities, then Input's hint and error                       | Every component with hint, error, count, or tooltip text                                                     | Approved 2026-12-01 (same plan, section 2); not started                                                                                                                                   |
 
 ## Dependency graph
 
@@ -278,3 +283,10 @@ Each change to CLAUDE.md is shown as a diff for approval before editing.
   `landmark-unique` on pages with two or more.
 - Not blocking any build: replace placeholder token values. (The `LICENSE` file, MIT, was added
   2026-12-01; see `docs/decisions.md`.)
+- 2026-12-01: `docs/text-field-type-variant.plan.md` approved as drafted. Phases: 1, the variant
+  mechanism (with Input's field variants) and the type roles, in parallel; 2, Spinbutton and
+  Combobox variants and the character count; 3, Textarea; 4, roles in other components,
+  `mn-prose` on roles, and Button / Copy Button / Menu Button emphasis variants. Still open: the
+  visual regression tool (the plan's question 8). `docs/design-system-guide.md` section 3.2 says
+  Minnow components have no `variant` attribute; it is already out of date (Alert) and changes
+  again in phase 1.

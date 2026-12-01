@@ -3,6 +3,7 @@ import { expect, fixture } from '@open-wc/testing';
 import { emulateMedia, sendKeys, sendMouse, resetMouse } from '@web/test-runner-commands';
 import { MinnowInput } from './input.js';
 import '../button/button.js';
+import { resetVariantWarnings } from '../../internal/variant.js';
 
 describe('minnow-input (scaffold)', () => {
   it('registers, renders, and has the native defaults', async () => {
@@ -999,5 +1000,246 @@ describe('minnow-input hint attribute', () => {
     await expect([added, part(el, 'hint')!.hidden, describedBy(el)].join('|')).to.equal(
       'false|hint|true|',
     );
+  });
+});
+
+describe('minnow-input variants', () => {
+  const original = console.warn;
+  let warnings: string[] = [];
+
+  before(async () => {
+    const link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = '/src/tokens/tokens.css';
+    const loaded = new Promise((resolve) => link.addEventListener('load', resolve));
+    document.head.append(link);
+    await loaded;
+  });
+
+  beforeEach(() => {
+    warnings = [];
+    console.warn = (...args: unknown[]) => warnings.push(args.join(' '));
+    resetVariantWarnings();
+  });
+
+  afterEach(async () => {
+    console.warn = original;
+    document.documentElement.removeAttribute('data-minnow-theme');
+    await emulateMedia({ forcedColors: 'none' }).catch(() => undefined);
+  });
+
+  const VARIANTS = ['outlined', 'filled', 'underlined'] as const;
+  const cs = (el: Element) => getComputedStyle(el);
+
+  /** A CSS color or variable, resolved to rgb() through a probe. */
+  function resolve(value: string, property = 'color'): string {
+    const probe = document.createElement('div');
+    probe.style.setProperty(property, value);
+    probe.style.borderStyle = 'solid';
+    document.body.append(probe);
+    const computed = getComputedStyle(probe).getPropertyValue(property);
+    probe.remove();
+    return computed;
+  }
+
+  function contrast(a: string, b: string): number {
+    const lum = (c: string) => {
+      const [r, g, bl] = (c.match(/[\d.]+/g) ?? []).map(Number).map((v) => {
+        const x = v / 255;
+        return x <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4;
+      });
+      return 0.2126 * r + 0.7152 * g + 0.0722 * bl;
+    };
+    const [hi, lo] = [lum(a), lum(b)].sort((x, y) => y - x);
+    return (hi + 0.05) / (lo + 0.05);
+  }
+
+  /** The field's four edge widths (top, right, bottom, left), its background, and corners. */
+  function look(el: MinnowInput): string {
+    const f = cs(part(el, 'field')!);
+    return [
+      f.borderTopWidth,
+      f.borderRightWidth,
+      f.borderBottomWidth,
+      f.borderLeftWidth,
+      f.backgroundColor,
+      f.borderTopLeftRadius,
+      f.borderBottomLeftRadius,
+      f.paddingLeft,
+    ].join(' ');
+  }
+
+  it('defaults to outlined and reflects; reads filled and underlined', async () => {
+    const el = await field(`<minnow-input label="Name"></minnow-input>`);
+    await expect([el.variant, el.getAttribute('variant')].join()).to.equal('outlined,outlined');
+    el.variant = 'filled';
+    await el.updateComplete;
+    await expect(el.getAttribute('variant')).to.equal('filled');
+    el.setAttribute('variant', 'underlined');
+    await expect(el.variant).to.equal('underlined');
+    await expect(warnings.length).to.equal(0);
+  });
+
+  it('an unknown value reads and looks like outlined, and warns once per page', async () => {
+    const outlined = await field(`<minnow-input label="A"></minnow-input>`);
+    const odd = await field(`<minnow-input label="B" variant="boxed"></minnow-input>`);
+    await field(`<minnow-input label="C" variant="dotted"></minnow-input>`);
+    await expect(odd.variant).to.equal('outlined');
+    await expect(look(odd)).to.equal(look(outlined));
+    await expect(warnings.length).to.equal(1);
+    await expect(warnings[0].startsWith('<minnow-input>: unknown variant "boxed"')).to.equal(true);
+  });
+
+  it('outlined: a full border on every side, the control radius, inline padding', async () => {
+    const el = await field(`<minnow-input label="Name"></minnow-input>`);
+    const w = resolve('var(--minnow-border-width)', 'border-top-width');
+    const f = cs(part(el, 'field')!);
+    await expect(
+      [f.borderTopWidth, f.borderRightWidth, f.borderBottomWidth, f.borderLeftWidth].join(),
+    ).to.equal([w, w, w, w].join());
+    await expect(f.backgroundColor).to.equal(resolve('var(--minnow-color-surface)'));
+    await expect(f.borderBottomLeftRadius).to.equal(
+      resolve('var(--minnow-radius-control)', 'border-top-left-radius'),
+    );
+  });
+
+  it('filled: raised background, a strong bottom edge only, square bottom corners', async () => {
+    const el = await field(`<minnow-input label="Name" variant="filled"></minnow-input>`);
+    const f = cs(part(el, 'field')!);
+    const strong = resolve('var(--minnow-border-width-strong)', 'border-top-width');
+    await expect(
+      [f.borderTopWidth, f.borderRightWidth, f.borderBottomWidth, f.borderLeftWidth].join(),
+    ).to.equal(['0px', '0px', strong, '0px'].join());
+    await expect(f.backgroundColor).to.equal(resolve('var(--minnow-color-surface-raised)'));
+    await expect([f.borderTopLeftRadius === '0px', f.borderBottomLeftRadius].join()).to.equal(
+      'false,0px',
+    );
+  });
+
+  it('underlined: no background, corners, or inline padding; a strong bottom edge only', async () => {
+    const el = await field(`<minnow-input label="Name" variant="underlined"></minnow-input>`);
+    const f = cs(part(el, 'field')!);
+    const strong = resolve('var(--minnow-border-width-strong)', 'border-top-width');
+    await expect(
+      [f.borderTopWidth, f.borderRightWidth, f.borderBottomWidth, f.borderLeftWidth].join(),
+    ).to.equal(['0px', '0px', strong, '0px'].join());
+    await expect(
+      [f.backgroundColor, f.borderTopLeftRadius, f.paddingLeft, f.paddingRight].join(),
+    ).to.equal('rgba(0, 0, 0, 0),0px,0px,0px');
+  });
+
+  it('component tokens restyle a variant', async () => {
+    const el = await field(
+      `<minnow-input label="Name" variant="filled" style="--minnow-input-filled-bg: rgb(1, 2, 3); --minnow-input-underline-width: 3px"></minnow-input>`,
+    );
+    const f = cs(part(el, 'field')!);
+    await expect([f.backgroundColor, f.borderBottomWidth].join()).to.equal('rgb(1, 2, 3),3px');
+  });
+
+  it('every state looks the same in each variant: hover-free colors, invalid, read-only, disabled', async () => {
+    const seen: Record<string, string[]> = {};
+    for (const variant of VARIANTS) {
+      const el = await field(
+        `<minnow-input label="Name" variant="${variant}" style="--minnow-motion-duration-short: 0s"></minnow-input>`,
+      );
+      const f = part(el, 'field')!;
+      const states: string[] = [];
+      states.push(cs(f).borderBottomColor);
+      el.error = 'Wrong';
+      await el.updateComplete;
+      states.push(`${cs(f).borderBottomColor} ${part(el, 'error')!.hidden ? 'no-error' : 'error'}`);
+      el.error = '';
+      el.readOnly = true;
+      await el.updateComplete;
+      states.push(cs(f).backgroundColor);
+      el.readOnly = false;
+      el.disabled = true;
+      await el.updateComplete;
+      states.push(`${cs(f).borderBottomColor} ${cs(f).backgroundColor}`);
+      seen[variant] = states;
+    }
+    // Background at rest differs by variant; every state rule after it is shared.
+    await expect(seen.filled.join('|')).to.equal(seen.outlined.join('|'));
+    await expect(seen.underlined.join('|')).to.equal(seen.outlined.join('|'));
+    await expect(seen.outlined[1]).to.equal(
+      `${resolve('var(--minnow-color-danger-border)')} error`,
+    );
+  });
+
+  it('the focus ring is the same in every variant', async () => {
+    const rings: string[] = [];
+    for (const variant of VARIANTS) {
+      const el = await field(`<minnow-input label="Name" variant="${variant}"></minnow-input>`);
+      el.focus();
+      const f = cs(part(el, 'field')!);
+      rings.push([f.outlineStyle, f.outlineWidth, f.outlineColor].join(' '));
+    }
+    await expect(new Set(rings).size).to.equal(1);
+    await expect(rings[0].startsWith('solid')).to.equal(true);
+  });
+
+  it('the bottom edge meets 3:1 against the page, and text 4.5:1 on the field, light and dark', async () => {
+    const results: string[] = [];
+    for (const theme of ['light', 'dark']) {
+      document.documentElement.setAttribute('data-minnow-theme', theme);
+      const page = resolve('var(--minnow-color-surface)');
+      for (const variant of VARIANTS) {
+        const el = await field(
+          `<minnow-input label="Name" variant="${variant}" placeholder="e.g. Ada" style="--minnow-motion-duration-short: 0s"></minnow-input>`,
+        );
+        const f = cs(part(el, 'field')!);
+        const bg = variant === 'underlined' ? page : f.backgroundColor;
+        results.push(
+          `${theme} ${variant} edge ${contrast(f.borderBottomColor, page).toFixed(2)} 3`,
+        );
+        results.push(
+          `${theme} ${variant} text ${contrast(cs(inner(el)).color, bg).toFixed(2)} 4.5`,
+        );
+        results.push(
+          `${theme} ${variant} placeholder ${contrast(getComputedStyle(inner(el), '::placeholder').color, bg).toFixed(2)} 4.5`,
+        );
+      }
+    }
+    const low = results.filter((r) => {
+      const [ratio, min] = r.split(' ').slice(-2).map(Number);
+      return ratio < min;
+    });
+    await expect(low.join(' | ')).to.equal('');
+  });
+
+  it('forced colors: every variant keeps a visible bottom edge; filled uses Field', async () => {
+    const supported = await emulateMedia({ forcedColors: 'active' }).then(
+      () => true,
+      () => false,
+    );
+    if (!supported || !matchMedia('(forced-colors: active)').matches) return;
+    for (const variant of VARIANTS) {
+      const el = await field(`<minnow-input label="Name" variant="${variant}"></minnow-input>`);
+      const f = cs(part(el, 'field')!);
+      await expect(
+        `${variant} ${f.borderBottomStyle} ${parseFloat(f.borderBottomWidth) > 0}`,
+      ).to.equal(`${variant} solid true`);
+    }
+    const filled = await field(`<minnow-input label="Name" variant="filled"></minnow-input>`);
+    await expect(cs(part(filled, 'field')!).backgroundColor).to.equal(resolve('Field'));
+  });
+
+  it('passes axe in every variant: rest, error, read-only, disabled; light, dark, and RTL', async () => {
+    for (const theme of ['light', 'dark']) {
+      document.documentElement.setAttribute('data-minnow-theme', theme);
+      const wrapper = await fixture<HTMLDivElement>(
+        html`<div style="background: var(--minnow-color-surface); padding: 1rem"></div>`,
+      );
+      wrapper.innerHTML = VARIANTS.map(
+        (v) => `
+          <minnow-input variant="${v}" label="${v}" hint="A hint"></minnow-input>
+          <minnow-input variant="${v}" label="${v} error" error="Required"></minnow-input>
+          <minnow-input variant="${v}" label="${v} read-only" readonly value="x"></minnow-input>
+          <minnow-input variant="${v}" label="${v} disabled" disabled value="x"></minnow-input>
+          <div dir="rtl"><minnow-input variant="${v}" label="${v} rtl" value="٤٢"></minnow-input></div>`,
+      ).join('');
+      await Promise.all([...wrapper.querySelectorAll('minnow-input')].map((e) => e.updateComplete));
+      await expect(wrapper).to.be.accessible();
+    }
   });
 });

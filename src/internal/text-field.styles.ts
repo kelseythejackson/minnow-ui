@@ -27,10 +27,21 @@ import { css } from 'lit';
  * shadows are used.
  *
  * Motion: only the edge color eases, over the short duration (0s under reduced motion).
+ *
+ * The field's edges, background, corners, and inline padding go through `--_field-*` private
+ * properties that default to the values above, so `textFieldVariantStyles` (below) can change
+ * them per variant without touching any state rule.
  */
 export const textFieldStyles = css`
   :host {
     display: block;
+    --_field-edge-block-start: var(--_border-width);
+    --_field-edge-inline: var(--_border-width);
+    --_field-edge-block-end: var(--_border-width);
+    --_field-bg: var(--_bg);
+    --_field-radius-start: var(--_radius);
+    --_field-radius-end: var(--_radius);
+    --_field-padding-inline: var(--_padding-inline);
   }
 
   :host([hidden]) {
@@ -72,12 +83,17 @@ export const textFieldStyles = css`
     box-sizing: border-box;
     min-block-size: var(--_min-size);
     padding-block: var(--_padding-block);
-    padding-inline: var(--_padding-inline);
+    padding-inline: var(--_field-padding-inline);
     border-style: solid;
-    border-width: var(--_border-width);
+    border-block-start-width: var(--_field-edge-block-start);
+    border-inline-width: var(--_field-edge-inline);
+    border-block-end-width: var(--_field-edge-block-end);
     border-color: var(--_border-color);
-    border-radius: var(--_radius);
-    background-color: var(--_bg);
+    border-start-start-radius: var(--_field-radius-start);
+    border-start-end-radius: var(--_field-radius-start);
+    border-end-start-radius: var(--_field-radius-end);
+    border-end-end-radius: var(--_field-radius-end);
+    background-color: var(--_field-bg);
     cursor: text;
     transition-property: border-color;
     transition-duration: var(--minnow-motion-duration-short);
@@ -238,6 +254,42 @@ export const textFieldStyles = css`
 
     [part='field'] {
       box-shadow: none;
+    }
+  }
+`;
+
+/**
+ * Field variants (CLAUDE.md section 6, Variants; docs/text-field-type-variant.plan.md, section 3).
+ * `outlined` is the base style above. Each other variant sets only the `--_field-*` properties,
+ * so hover, focus, read-only, disabled, and invalid look the same in every variant, and forced
+ * colors (last) win. The component maps `--_filled-bg` and `--_underline-width` from its tokens.
+ *
+ * - `filled`: a raised background, square bottom corners, and only a bottom edge. The fill is
+ *   far under 3:1 against the page, so the bottom edge (`--_border-color`, 3:1) is the boundary.
+ * - `underlined`: no background, corners, or inline padding; only a bottom edge.
+ */
+export const textFieldVariantStyles = css`
+  :host([variant='filled']) {
+    --_field-edge-block-start: var(--minnow-space-0);
+    --_field-edge-inline: var(--minnow-space-0);
+    --_field-edge-block-end: var(--_underline-width);
+    --_field-bg: var(--_filled-bg);
+    --_field-radius-end: var(--minnow-radius-none);
+  }
+
+  :host([variant='underlined']) {
+    --_field-edge-block-start: var(--minnow-space-0);
+    --_field-edge-inline: var(--minnow-space-0);
+    --_field-edge-block-end: var(--_underline-width);
+    --_field-bg: transparent;
+    --_field-radius-start: var(--minnow-radius-none);
+    --_field-radius-end: var(--minnow-radius-none);
+    --_field-padding-inline: var(--minnow-space-0);
+  }
+
+  @media (forced-colors: active) {
+    :host([variant='filled']) {
+      --_field-bg: Field;
     }
   }
 `;
