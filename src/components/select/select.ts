@@ -8,12 +8,23 @@ import { hideAnchored, showAnchored, anchoredPopupStyles } from '../../internal/
 import { descriptionTarget } from '../../internal/describedby-controller.js';
 import { TypeAhead } from '../../internal/type-ahead.js';
 import {
+  edgeEnabledIndex,
+  nextEnabledIndex,
+  pageIndex,
+  scrollOptionIntoView,
+} from '../../internal/listbox-model.js';
+import {
   MinnowOption,
   OPTION_CHANGE_EVENT,
   optionInternals,
   optionText,
   type OptionChangeDetail,
 } from './option.js';
+import {
+  toolbarItem,
+  type ToolbarContext,
+  type ToolbarItemHandle,
+} from '../../internal/toolbar-item.js';
 import { styles } from './select.styles.js';
 
 export { MinnowOption };
@@ -26,9 +37,6 @@ function dispatchValueEvents(host: HTMLElement): void {
   host.dispatchEvent(new Event('input', { bubbles: true, composed: true }));
   host.dispatchEvent(new Event('change', { bubbles: true }));
 }
-
-/** Options moved by PageUp / PageDown (spec, Keyboard). */
-const PAGE_SIZE = 10;
 
 /** The options of a select: its `minnow-option` children, in tree order. */
 function optionsOf(host: Element): MinnowOption[] {
@@ -44,13 +52,14 @@ function optionsOf(host: Element): MinnowOption[] {
  * @summary Select. Spec: src/components/select/select.spec.md
  *
  * @slot - `minnow-option` elements. Data only: hidden and mirrored into the list. Other content is ignored.
- * @slot label - Visible label text. Names the select and its list; clicking it focuses the select without opening it.
+ * @slot label - Visible label, for markup; wins over the `label` attribute. Names the select and its list; clicking it focuses the select without opening it.
  *
  * @attr {boolean} open - Whether the list is shown. Reflects. Stays `false` while disabled.
  * @attr {boolean} disabled - Disables the select: removes it from the tab order, blocks opening, and leaves it out of the form data and validation.
  * @attr {boolean} required - An option other than the placeholder (a first option with an empty value) must be selected for the form to submit.
  * @attr {string} name - Form field name. Nothing is submitted while it is empty.
- * @attr {string} label - Accessible name when there is no visible label.
+ * @attr {string} label - The visible label as plain text; the `label` slot wins over it, for markup.
+ * @attr {boolean} hide-label - Hides the label visually; it stays the select's accessible name.
  * @prop {string} value - The value of the selected option, or `''`. Setting it selects the first option with that value; a value no option has selects nothing.
  * @prop {boolean} open - Whether the list is shown. Reflects. Stays `false` while disabled.
  * @prop {boolean} disabled - Disables the select: removes it from the tab order, blocks opening, and leaves it out of the form data and validation.
@@ -119,8 +128,14 @@ export class MinnowSelect extends OpenContractMixin(FormControlMixin(LitElement)
   /** An option other than the placeholder must be selected for the form to submit. */
   @property({ type: Boolean, reflect: true }) required = false;
 
-  /** Accessible name when there is no visible label. */
+  /**
+   * The visible label as plain text; the `label` slot, for markup, wins over it (CLAUDE.md section 6,
+   * Labels). It is the slot's fallback content.
+   */
   @property() label?: string;
+
+  /** Hides the label visually; it stays the accessible name. */
+  @property({ type: Boolean, reflect: true, attribute: 'hide-label' }) hideLabel = false;
 
   /**
    * The option shown as active while the list is open (`aria-activedescendant`), or -1. Moving
@@ -209,9 +224,7 @@ export class MinnowSelect extends OpenContractMixin(FormControlMixin(LitElement)
   /** Index of the first or last enabled option, or -1. */
   protected edgeEnabledIndex(edge: 'first' | 'last'): number {
     const options = this.options;
-    const order = options.map((_, i) => i);
-    if (edge === 'last') order.reverse();
-    return order.find((i) => !options[i].disabled) ?? -1;
+    return edgeEnabledIndex(options.length, (i) => options[i].disabled, edge);
   }
 
   /** The active option when the list opens: the selected option, else the first enabled. */
@@ -348,18 +361,13 @@ export class MinnowSelect extends OpenContractMixin(FormControlMixin(LitElement)
   /** The next enabled option from `from` in direction `step`, or `from` if there is none. */
   private nextEnabled(from: number, step: 1 | -1): number {
     const options = this.options;
-    for (let i = from + step; i >= 0 && i < options.length; i += step) {
-      if (!options[i].disabled) return i;
-    }
-    return from;
+    return nextEnabledIndex(options.length, (i) => options[i].disabled, from, step);
   }
 
   /** PageUp / PageDown: up to 10 options away, or the first / last enabled option. */
   private pageFrom(from: number, step: 1 | -1): number {
     const options = this.options;
-    let i = Math.min(Math.max(from + step * PAGE_SIZE, 0), options.length - 1);
-    while (i !== from && options[i]?.disabled) i -= step;
-    return i;
+    return pageIndex(options.length, (i) => options[i].disabled, from, step);
   }
 
   /** Opens with `index` active, as a user action. Returns false if cancelled or disabled. */
@@ -404,10 +412,30 @@ export class MinnowSelect extends OpenContractMixin(FormControlMixin(LitElement)
     );
   }
 
+  /** Set while in a `<minnow-toolbar>` (toolbar.spec.md, decision I). */
+  private toolbarOrientation: ToolbarContext['orientation'] | undefined = undefined;
+
+  /**
+   * @internal Toolbar hook: the open list keeps every key; closed, the select keeps Home and End
+   * (they open the list on the first or last option) and the toolbar's arrows move on.
+   */
+  [toolbarItem](context: ToolbarContext): ToolbarItemHandle {
+    this.toolbarOrientation = context.orientation;
+    return {
+      keeps: ({ step }) => this.open || step === 0,
+      leave: () => {
+        this.toolbarOrientation = undefined;
+      },
+    };
+  }
+
   /** Every key in the spec's Closed and Open keyboard tables. DOM focus stays on the trigger. */
   private readonly handleKeydown = (event: KeyboardEvent): void => {
     if (this.isDisabled || event.ctrlKey || event.metaKey) return;
     const { key, altKey } = event;
+    // In a vertical toolbar, Up and Down move between the controls (toolbar.spec.md, decision E).
+    const vertical = this.toolbarOrientation === 'vertical';
+    if (!this.open && vertical && (key === 'ArrowUp' || key === 'ArrowDown')) return;
     if (!this.open) {
       if (key === 'ArrowDown' || key === 'Enter' || key === ' ') {
         event.preventDefault();
@@ -509,19 +537,20 @@ export class MinnowSelect extends OpenContractMixin(FormControlMixin(LitElement)
     const selectedIndex = this.selectedIndex;
     const active = this.open ? this.activeIndex : -1;
     const disabled = this.isDisabled;
-    const named = Boolean(this.label);
+    const labelled = this.hasLabel || Boolean(this.label);
     return html`
       <div part="base">
-        <label part="label" id="label" ?hidden=${!this.hasLabel} @click=${this.handleLabelClick}
-          ><slot name="label" @slotchange=${this.handleLabelSlotChange}></slot
-        ></label>
+        <label part="label" id="label" ?hidden=${!labelled} @click=${this.handleLabelClick}
+          ><slot name="label" @slotchange=${this.handleLabelSlotChange}
+            >${this.label ?? ''}</slot
+          ></label
+        >
         <div
           part="trigger"
           id="trigger"
           role="combobox"
           tabindex=${disabled ? nothing : '0'}
-          aria-labelledby=${named ? nothing : 'label'}
-          aria-label=${named ? this.label! : nothing}
+          aria-labelledby=${labelled ? 'label' : nothing}
           aria-controls="listbox"
           aria-expanded=${this.open ? 'true' : 'false'}
           aria-haspopup="listbox"
@@ -549,8 +578,7 @@ export class MinnowSelect extends OpenContractMixin(FormControlMixin(LitElement)
           data-match-anchor-width
           data-scroll
           @mousedown=${this.handleListboxMousedown}
-          aria-labelledby=${named ? nothing : 'label'}
-          aria-label=${named ? this.label! : nothing}
+          aria-labelledby=${labelled ? 'label' : nothing}
         >
           ${options.map((option, i) => {
             const parts = [
@@ -592,9 +620,7 @@ export class MinnowSelect extends OpenContractMixin(FormControlMixin(LitElement)
     }
     if (this.activeIndex === this.scrolledIndex) return;
     this.scrolledIndex = this.activeIndex;
-    this.renderRoot
-      .querySelector(`#option-${this.activeIndex}`)
-      ?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    scrollOptionIntoView(this.renderRoot.querySelector(`#option-${this.activeIndex}`));
   }
 
   /** Shows or hides the popover to match `open`; the trigger is its anchor (spec, J and P). */

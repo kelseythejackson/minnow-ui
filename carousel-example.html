@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Carousel test page</title>
+    <link rel="stylesheet" href="/src/tokens/tokens.css" />
+    <link rel="stylesheet" href="/src/utilities/layout.css" />
+    <link rel="stylesheet" href="/src/utilities/style.css" />
+    <style>
+      body {
+        font-family: system-ui, sans-serif;
+        line-height: 1.5;
+        margin: 0;
+        padding: 1rem;
+        color: var(--minnow-color-text);
+        background: var(--minnow-color-surface);
+      }
+      main {
+        max-inline-size: 48rem;
+        margin-inline: auto;
+      }
+      .stage9-example {
+        margin-block: 2rem;
+        padding-block-start: 1rem;
+        border-block-start: 1px solid var(--minnow-color-border-subtle);
+      }
+      .stage9-label {
+        font-size: 1.25rem;
+        margin: 0 0 0.75rem;
+      }
+    </style>
+    <script type="importmap">
+      {
+        "imports": {
+          "lit": "/node_modules/lit/index.js",
+          "lit/": "/node_modules/lit/",
+          "lit-html": "/node_modules/lit-html/lit-html.js",
+          "lit-html/": "/node_modules/lit-html/",
+          "lit-element/": "/node_modules/lit-element/",
+          "@lit/reactive-element": "/node_modules/@lit/reactive-element/reactive-element.js",
+          "@lit/reactive-element/": "/node_modules/@lit/reactive-element/"
+        }
+      }
+    </script>
+    <script type="module" src="/dist/index.js"></script>
+  </head>
+  <body>
+    <main>
+      <h1>Carousel test page</h1>
+      <p>
+        Stage 9 test page, generated from
+        <code>src/components/carousel/carousel.docs.md</code>. Scenarios and steps:
+        <code>src/components/carousel/carousel.spec.md</code>, "Screen reader results".
+      </p>
+      <p><input aria-label="Start here" /></p>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: default</h2>
+        <minnow-carousel label="Getting started" class="mn-width--full">
+          <minnow-carousel-slide labelledby="step-1">
+            <div class="mn-stack mn-border mn-rounded--md" style="padding: 1.5rem">
+              <h3 id="step-1">Create an account</h3>
+              <p>It takes a minute, and you only need an email address.</p>
+            </div>
+          </minnow-carousel-slide>
+          <minnow-carousel-slide labelledby="step-2">
+            <div class="mn-stack mn-border mn-rounded--md" style="padding: 1.5rem">
+              <h3 id="step-2">Invite your team</h3>
+              <p>Send invitations from the settings page.</p>
+            </div>
+          </minnow-carousel-slide>
+          <minnow-carousel-slide labelledby="step-3">
+            <div class="mn-stack mn-border mn-rounded--md" style="padding: 1.5rem">
+              <h3 id="step-3">Start your first project</h3>
+              <p>Pick a template, or start from a blank page.</p>
+            </div>
+          </minnow-carousel-slide>
+        </minnow-carousel>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: tabs</h2>
+        <minnow-carousel label="Gallery" picker="tabs" class="mn-width--full">
+          <minnow-carousel-slide label="Harbour at dawn">
+            <div class="mn-border mn-rounded--md" style="padding: 3rem 1.5rem; text-align: center">
+              Harbour at dawn
+            </div>
+          </minnow-carousel-slide>
+          <minnow-carousel-slide label="Market street">
+            <div class="mn-border mn-rounded--md" style="padding: 3rem 1.5rem; text-align: center">
+              Market street
+            </div>
+          </minnow-carousel-slide>
+          <minnow-carousel-slide label="Lighthouse">
+            <div class="mn-border mn-rounded--md" style="padding: 3rem 1.5rem; text-align: center">
+              Lighthouse
+            </div>
+          </minnow-carousel-slide>
+        </minnow-carousel>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: autoplay</h2>
+        <minnow-carousel label="This week" autoplay picker="tabs" class="mn-width--full">
+          <minnow-carousel-slide label="Spring sale">
+            <div class="mn-border mn-rounded--md" style="padding: 2rem 1.5rem">
+              <strong>Spring sale.</strong> 20% off garden tools until Sunday.
+            </div>
+          </minnow-carousel-slide>
+          <minnow-carousel-slide label="New in store">
+            <div class="mn-border mn-rounded--md" style="padding: 2rem 1.5rem">
+              <strong>New in store.</strong> Hand-thrown mugs from local makers.
+            </div>
+          </minnow-carousel-slide>
+          <minnow-carousel-slide label="Free returns">
+            <div class="mn-border mn-rounded--md" style="padding: 2rem 1.5rem">
+              <strong>Free returns.</strong> Thirty days, no questions asked.
+            </div>
+          </minnow-carousel-slide>
+        </minnow-carousel>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: events</h2>
+        <minnow-carousel id="tour" label="Tour" class="mn-width--full">
+          <minnow-carousel-slide label="Welcome">
+            <p class="mn-border mn-rounded--md" style="padding: 1.5rem; margin: 0">Welcome.</p>
+          </minnow-carousel-slide>
+          <minnow-carousel-slide label="Your dashboard">
+            <p class="mn-border mn-rounded--md" style="padding: 1.5rem; margin: 0">
+              Your dashboard.
+            </p>
+          </minnow-carousel-slide>
+        </minnow-carousel>
+        <p id="tour-status">Showing: Welcome</p>
+        <script>
+          {
+            const tour = document.querySelector('#tour');
+            tour.addEventListener('minnow-select', (event) => {
+              document.querySelector('#tour-status').textContent =
+                `Showing: ${event.detail.slide.label} (${event.detail.cause})`;
+            });
+          }
+        </script>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: group</h2>
+        <minnow-carousel label="Related products" group class="mn-width--full">
+          <minnow-carousel-slide label="Watering can">
+            <p class="mn-border mn-rounded--md" style="padding: 1.5rem; margin: 0">Watering can</p>
+          </minnow-carousel-slide>
+          <minnow-carousel-slide label="Trowel">
+            <p class="mn-border mn-rounded--md" style="padding: 1.5rem; margin: 0">Trowel</p>
+          </minnow-carousel-slide>
+        </minnow-carousel>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: localized</h2>
+        <minnow-carousel
+          id="es"
+          lang="es"
+          label="Destacados"
+          role-description="carrusel"
+          slide-role-description="diapositiva"
+          previous-label="Diapositiva anterior"
+          next-label="Diapositiva siguiente"
+          start-label="Iniciar presentación automática"
+          stop-label="Detener presentación automática"
+          picker-label="Elegir diapositiva"
+          picker="tabs"
+          class="mn-width--full"
+        >
+          <minnow-carousel-slide>
+            <p class="mn-border mn-rounded--md" style="padding: 1.5rem; margin: 0">Uno</p>
+          </minnow-carousel-slide>
+          <minnow-carousel-slide>
+            <p class="mn-border mn-rounded--md" style="padding: 1.5rem; margin: 0">Dos</p>
+          </minnow-carousel-slide>
+        </minnow-carousel>
+        <script>
+          customElements.whenDefined('minnow-carousel').then(() => {
+            document.querySelector('#es').slideLabelFormatter = (n, total) => `${n} de ${total}`;
+          });
+        </script>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: rtl</h2>
+        <div dir="rtl" lang="ar" class="mn-width--full">
+          <minnow-carousel
+            label="معرض"
+            picker="tabs"
+            role-description="عرض شرائح"
+            slide-role-description="شريحة"
+          >
+            <minnow-carousel-slide label="الميناء">
+              <p class="mn-border mn-rounded--md" style="padding: 1.5rem; margin: 0">الميناء</p>
+            </minnow-carousel-slide>
+            <minnow-carousel-slide label="السوق">
+              <p class="mn-border mn-rounded--md" style="padding: 1.5rem; margin: 0">السوق</p>
+            </minnow-carousel-slide>
+          </minnow-carousel>
+        </div>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: theming-tokens</h2>
+        <style>
+          .quiet-carousel {
+            --minnow-button-bg: var(--minnow-color-surface);
+            --minnow-button-fg: var(--minnow-color-text);
+            --minnow-button-border-color: var(--minnow-color-border);
+            --minnow-carousel-tab-color-selected: var(--minnow-color-text);
+            --minnow-carousel-transition: 0s;
+          }
+        </style>
+        <minnow-carousel class="quiet-carousel mn-width--full" label="Quotes" picker="tabs">
+          <minnow-carousel-slide label="First quote">
+            <blockquote style="margin: 0">“Small and sturdy.”</blockquote>
+          </minnow-carousel-slide>
+          <minnow-carousel-slide label="Second quote">
+            <blockquote style="margin: 0">“Exactly what we needed.”</blockquote>
+          </minnow-carousel-slide>
+        </minnow-carousel>
+      </div>
+      <p><input aria-label="End here" /></p>
+    </main>
+  </body>
+</html>

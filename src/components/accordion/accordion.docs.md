@@ -58,7 +58,7 @@ to use: they can compare sections without losing their place.
 
 ```html
 <!-- example: default -->
-<minnow-accordion style="max-inline-size: 32rem">
+<minnow-accordion class="mn-max-width--lg">
   <minnow-accordion-item>
     <span slot="summary">Shipping</span>
     <p>Orders ship in 2–3 working days. Tracking arrives by email.</p>
@@ -80,7 +80,7 @@ Add `open` to an item to show it when the page loads.
 
 ```html
 <!-- example: open -->
-<minnow-accordion style="max-inline-size: 32rem">
+<minnow-accordion class="mn-max-width--lg">
   <minnow-accordion-item open>
     <span slot="summary">What's new</span>
     <p>A dark theme, and copy buttons on every code sample.</p>
@@ -100,7 +100,7 @@ when people may want to compare them.
 
 ```html
 <!-- example: exclusive -->
-<minnow-accordion exclusive style="max-inline-size: 32rem">
+<minnow-accordion class="mn-max-width--lg" exclusive>
   <minnow-accordion-item open>
     <span slot="summary">Pay by card</span>
     <p>Visa, Mastercard, and American Express.</p>
@@ -123,7 +123,7 @@ under an `h2`, so its headers are level 3, the default. An item's own `heading-l
 
 ```html
 <!-- example: heading-level -->
-<section aria-labelledby="faq-title" style="max-inline-size: 32rem">
+<section class="mn-max-width--lg" aria-labelledby="faq-title">
   <h2 id="faq-title">Frequently asked questions</h2>
   <minnow-accordion heading-level="3">
     <minnow-accordion-item>
@@ -146,7 +146,7 @@ more than about six panels open at once, the landmarks become noise, so leave it
 
 ```html
 <!-- example: regions -->
-<minnow-accordion regions heading-level="3" style="max-inline-size: 32rem">
+<minnow-accordion class="mn-max-width--lg" regions heading-level="3">
   <minnow-accordion-item open>
     <span slot="summary">Billing address</span>
     <h4 style="margin-block: 0 0.5rem">Street</h4>
@@ -166,25 +166,21 @@ belong to the form and are submitted with it.
 
 ```html
 <!-- example: form -->
-<form style="max-inline-size: 32rem" onsubmit="event.preventDefault()">
+<form class="mn-max-width--lg" onsubmit="event.preventDefault()">
   <minnow-accordion>
     <minnow-accordion-item open>
       <span slot="summary">Personal information</span>
-      <p>
-        <label>Name <input name="name" autocomplete="name" /></label>
-      </p>
-      <p>
-        <label>Email <input name="email" type="email" autocomplete="email" /></label>
-      </p>
+      <div class="mn-stack">
+        <minnow-input name="name" autocomplete="name" label="Name"></minnow-input>
+        <minnow-input name="email" type="email" autocomplete="email" label="Email"></minnow-input>
+      </div>
     </minnow-accordion-item>
     <minnow-accordion-item>
       <span slot="summary">Shipping address</span>
-      <p>
-        <label>Street <input name="street" autocomplete="street-address" /></label>
-      </p>
-      <p>
-        <label>City <input name="city" autocomplete="address-level2" /></label>
-      </p>
+      <div class="mn-stack">
+        <minnow-input name="street" autocomplete="street-address" label="Street"></minnow-input>
+        <minnow-input name="city" autocomplete="address-level2" label="City"></minnow-input>
+      </div>
     </minnow-accordion-item>
   </minnow-accordion>
   <p><minnow-button type="submit">Continue</minnow-button></p>
@@ -200,7 +196,7 @@ An accordion inside a panel coordinates only its own items. Give it the next hea
 
 ```html
 <!-- example: nested -->
-<minnow-accordion style="max-inline-size: 32rem">
+<minnow-accordion class="mn-max-width--lg">
   <minnow-accordion-item open>
     <span slot="summary">Account</span>
     <minnow-accordion heading-level="4">
@@ -228,7 +224,7 @@ The accordion mirrors with the page: the icons move to the right and point left 
 ```html
 <!-- example: rtl -->
 <div dir="rtl" lang="ar">
-  <minnow-accordion style="max-inline-size: 32rem">
+  <minnow-accordion class="mn-max-width--lg">
     <minnow-accordion-item open>
       <span slot="summary">الشحن</span>
       <p>يُشحن الطلب خلال يومين إلى ثلاثة أيام عمل.</p>
@@ -256,7 +252,7 @@ accordion's defaults.
     --minnow-disclosure-padding-block: 1rem;
   }
 </style>
-<minnow-accordion class="faq-accordion" style="max-inline-size: 32rem">
+<minnow-accordion class="faq-accordion mn-max-width--lg">
   <minnow-accordion-item>
     <span slot="summary">Roomier headers</span>
     <p>Rounder corners, a raised background, and taller headers.</p>
@@ -286,7 +282,7 @@ parts (`heading`, `button`, `icon`, `summary`, `content`).
     font-weight: 500;
   }
 </style>
-<minnow-accordion class="quiet-accordion" style="max-inline-size: 32rem">
+<minnow-accordion class="quiet-accordion mn-max-width--lg">
   <minnow-accordion-item>
     <span slot="summary">No side edges</span>
     <p>Only the dividers and the top and bottom edges remain.</p>

@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Input test page</title>
+    <link rel="stylesheet" href="/src/tokens/tokens.css" />
+    <link rel="stylesheet" href="/src/utilities/layout.css" />
+    <link rel="stylesheet" href="/src/utilities/style.css" />
+    <style>
+      body {
+        font-family: system-ui, sans-serif;
+        line-height: 1.5;
+        margin: 0;
+        padding: 1rem;
+        color: var(--minnow-color-text);
+        background: var(--minnow-color-surface);
+      }
+      main {
+        max-inline-size: 48rem;
+        margin-inline: auto;
+      }
+      .stage9-example {
+        margin-block: 2rem;
+        padding-block-start: 1rem;
+        border-block-start: 1px solid var(--minnow-color-border-subtle);
+      }
+      .stage9-label {
+        font-size: 1rem;
+        margin: 0 0 0.75rem;
+      }
+    </style>
+    <script type="importmap">
+      {
+        "imports": {
+          "lit": "/node_modules/lit/index.js",
+          "lit/": "/node_modules/lit/",
+          "lit-html": "/node_modules/lit-html/lit-html.js",
+          "lit-html/": "/node_modules/lit-html/",
+          "lit-element/": "/node_modules/lit-element/",
+          "@lit/reactive-element": "/node_modules/@lit/reactive-element/reactive-element.js",
+          "@lit/reactive-element/": "/node_modules/@lit/reactive-element/"
+        }
+      }
+    </script>
+    <script type="module" src="/dist/index.js"></script>
+  </head>
+  <body>
+    <main>
+      <h1>Input test page</h1>
+      <p>
+        Stage 9 test page, generated from <code>src/components/input/input.docs.md</code>. Scenarios
+        and steps: <code>src/components/input/input.spec.md</code>, "Screen reader results".
+      </p>
+      <p><input aria-label="Start here" /></p>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: default</h2>
+        <div class="mn-stack mn-width--md">
+          <minnow-input
+            name="email"
+            type="email"
+            autocomplete="email"
+            hint="We'll send your receipt here."
+            label="Email"
+          >
+          </minnow-input>
+        </div>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: types</h2>
+        <div class="mn-stack mn-width--md">
+          <minnow-input type="url" name="site" placeholder="https://example.com" label="Website">
+          </minnow-input>
+          <minnow-input type="tel" name="phone" autocomplete="tel" label="Phone number">
+          </minnow-input>
+        </div>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: password</h2>
+        <div class="mn-stack mn-width--md">
+          <minnow-input
+            type="password"
+            name="password"
+            autocomplete="new-password"
+            minlength="12"
+            hint="At least 12 characters."
+            label="New password"
+          >
+          </minnow-input>
+        </div>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: search</h2>
+        <div class="mn-stack mn-width--md">
+          <minnow-input type="search" label="Search the docs" hide-label value="tabs">
+            <svg
+              slot="start"
+              aria-hidden="true"
+              width="16"
+              height="16"
+              viewBox="0 0 16 16"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+            >
+              <circle cx="7" cy="7" r="4.5" />
+              <path d="M10.5 10.5 14 14" />
+            </svg>
+          </minnow-input>
+        </div>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: adornments</h2>
+        <div class="mn-stack mn-width--md">
+          <minnow-input name="price" value="42.50" inputmode="decimal" label="Price (US dollars)">
+            <span slot="start" aria-hidden="true">$</span>
+            <span slot="end" aria-hidden="true">USD</span>
+          </minnow-input>
+        </div>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: validation</h2>
+        <form class="mn-stack mn-width--md" id="signup-form">
+          <minnow-input name="name" required autocomplete="name" label="Full name"> </minnow-input>
+          <minnow-input
+            name="postcode"
+            required
+            pattern="[0-9]{5}"
+            inputmode="numeric"
+            hint="Five digits."
+            label="ZIP code"
+          >
+          </minnow-input>
+          <minnow-button type="submit">Submit</minnow-button>
+          <p id="signup-status" role="status"></p>
+        </form>
+
+        <script>
+          document.querySelector('#signup-form').addEventListener('submit', (event) => {
+            event.preventDefault();
+            document.querySelector('#signup-status').textContent = 'Submitted.';
+          });
+        </script>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: error</h2>
+        <div class="mn-stack mn-width--md">
+          <minnow-input
+            id="username-input"
+            name="username"
+            value="kelly"
+            autocomplete="username"
+            hint="Letters and numbers only."
+            label="Username"
+          >
+          </minnow-input>
+          <minnow-button id="username-check">Check availability</minnow-button>
+        </div>
+
+        <script>
+          const usernameInput = document.querySelector('#username-input');
+          document.querySelector('#username-check').addEventListener('click', () => {
+            usernameInput.error =
+              usernameInput.value === 'kelly' ? 'That username is taken. Try another.' : '';
+          });
+          usernameInput.addEventListener('input', () => {
+            usernameInput.error = '';
+          });
+        </script>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: states</h2>
+        <div class="mn-stack mn-width--md">
+          <minnow-input name="account" value="ACC-2041" readonly label="Account number">
+          </minnow-input>
+          <minnow-input
+            name="plan"
+            value="Team"
+            disabled
+            hint="Change your plan in Billing."
+            label="Plan"
+          >
+          </minnow-input>
+        </div>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: rtl</h2>
+        <div class="mn-stack mn-width--md" dir="rtl" lang="ar">
+          <minnow-input name="city" hint="المدينة التي تعيش فيها" label="المدينة"> </minnow-input>
+        </div>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: theming</h2>
+        <style>
+          .rounded-input {
+            --minnow-input-radius: var(--minnow-radius-full);
+            --minnow-input-padding-inline: var(--minnow-space-4);
+            --minnow-input-border-color-hover: var(--minnow-color-blue-600);
+          }
+        </style>
+        <div class="mn-stack mn-width--md">
+          <minnow-input class="rounded-input" name="coupon" label="Coupon code"> </minnow-input>
+        </div>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Autofill: sign-in form (Input)</h2>
+        <form class="mn-stack mn-max-width--md" id="signin-minnow" action="#">
+          <minnow-input name="username" autocomplete="username" label="Email or username">
+          </minnow-input>
+          <minnow-input
+            type="password"
+            name="password"
+            autocomplete="current-password"
+            label="Password"
+          >
+          </minnow-input>
+          <button>Sign in</button>
+        </form>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Autofill: sign-in form (native, for comparison)</h2>
+        <form class="mn-stack mn-max-width--md" id="signin-native" action="#">
+          <label>Email or username <input name="username" autocomplete="username" /></label>
+          <label
+            >Password <input type="password" name="password" autocomplete="current-password"
+          /></label>
+          <button>Sign in</button>
+        </form>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Autofill: contact details (Input)</h2>
+        <form class="mn-stack mn-max-width--md" action="#">
+          <minnow-input name="name" autocomplete="name" label="Full name"></minnow-input>
+          <minnow-input type="email" name="email" autocomplete="email" label="Email"></minnow-input>
+          <minnow-input type="tel" name="tel" autocomplete="tel" label="Phone"></minnow-input>
+          <minnow-input
+            name="street"
+            autocomplete="street-address"
+            label="Street address"
+          ></minnow-input>
+          <button>Save</button>
+        </form>
+      </div>
+      <script>
+        for (const form of document.querySelectorAll('form[action="#"]')) {
+          form.addEventListener('submit', (event) => {
+            event.preventDefault();
+            form.insertAdjacentHTML('beforeend', '<p role="status">Submitted.</p>');
+          });
+        }
+      </script>
+    </main>
+  </body>
+</html>

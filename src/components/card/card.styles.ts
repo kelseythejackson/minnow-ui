@@ -107,9 +107,27 @@ export const styles = css`
     margin-block-start: auto;
   }
 
+  /*
+   * Focus ring (feed.spec.md, decision H): a card is focusable in a <minnow-feed> (or when an
+   * author adds tabindex), and a focused article must show where the reader is (CLAUDE.md 3.5).
+   * Drawn on the base so it follows the card's corners. Only on :focus-visible, so a click that
+   * focuses a card shows no ring.
+   */
+  :host(:focus-visible) {
+    outline: none;
+  }
+
+  :host(:focus-visible) [part='base'] {
+    outline-style: solid;
+    outline-width: var(--minnow-card-focus-ring-width, var(--minnow-focus-ring-width));
+    outline-color: var(--minnow-card-focus-ring-color, var(--minnow-focus-ring-color));
+    outline-offset: var(--minnow-card-focus-ring-offset, var(--minnow-focus-ring-offset));
+  }
+
   @media (forced-colors: active) {
     :host {
       --minnow-card-border-color: CanvasText;
+      --minnow-card-focus-ring-color: Highlight;
     }
 
     /*

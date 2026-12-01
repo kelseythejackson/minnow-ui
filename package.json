@@ -75,6 +75,66 @@
       "types": "./dist/components/meter/meter.d.ts",
       "default": "./dist/components/meter/meter.js"
     },
+    "./input": {
+      "types": "./dist/components/input/input.d.ts",
+      "default": "./dist/components/input/input.js"
+    },
+    "./slider": {
+      "types": "./dist/components/slider/slider.d.ts",
+      "default": "./dist/components/slider/slider.js"
+    },
+    "./multi-thumb-slider": {
+      "types": "./dist/components/multi-thumb-slider/multi-thumb-slider.d.ts",
+      "default": "./dist/components/multi-thumb-slider/multi-thumb-slider.js"
+    },
+    "./spinbutton": {
+      "types": "./dist/components/spinbutton/spinbutton.d.ts",
+      "default": "./dist/components/spinbutton/spinbutton.js"
+    },
+    "./window-splitter": {
+      "types": "./dist/components/window-splitter/window-splitter.d.ts",
+      "default": "./dist/components/window-splitter/window-splitter.js"
+    },
+    "./feed": {
+      "types": "./dist/components/feed/feed.d.ts",
+      "default": "./dist/components/feed/feed.js"
+    },
+    "./radio-group": {
+      "types": "./dist/components/radio-group/radio-group.d.ts",
+      "default": "./dist/components/radio-group/radio-group.js"
+    },
+    "./toolbar": {
+      "types": "./dist/components/toolbar/toolbar.d.ts",
+      "default": "./dist/components/toolbar/toolbar.js"
+    },
+    "./menubar": {
+      "types": "./dist/components/menubar/menubar.d.ts",
+      "default": "./dist/components/menubar/menubar.js"
+    },
+    "./carousel": {
+      "types": "./dist/components/carousel/carousel.d.ts",
+      "default": "./dist/components/carousel/carousel.js"
+    },
+    "./listbox": {
+      "types": "./dist/components/listbox/listbox.d.ts",
+      "default": "./dist/components/listbox/listbox.js"
+    },
+    "./combobox": {
+      "types": "./dist/components/combobox/combobox.d.ts",
+      "default": "./dist/components/combobox/combobox.js"
+    },
+    "./table": {
+      "types": "./dist/components/table/table.d.ts",
+      "default": "./dist/components/table/table.js"
+    },
+    "./treeview": {
+      "types": "./dist/components/treeview/treeview.d.ts",
+      "default": "./dist/components/treeview/treeview.js"
+    },
+    "./treegrid": {
+      "types": "./dist/components/treegrid/treegrid.d.ts",
+      "default": "./dist/components/treegrid/treegrid.js"
+    },
     "./tokens.css": "./src/tokens/tokens.css",
     "./utilities/layout.css": "./src/utilities/layout.css",
     "./utilities/style.css": "./src/utilities/style.css",

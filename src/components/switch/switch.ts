@@ -2,6 +2,7 @@ import { LitElement, html } from 'lit';
 import { customElement, property } from 'lit/decorators.js';
 import type { PropertyValues } from 'lit';
 import { CheckedStateMixin } from '../../internal/checked-state.js';
+import { toolbarItem, type ToolbarItemHandle } from '../../internal/toolbar-item.js';
 import { styles } from './switch.styles.js';
 
 /**
@@ -18,14 +19,15 @@ function setSwitchRole(internals: ElementInternals): void {
  *
  * @summary Switch. Spec: src/components/switch/switch.spec.md
  *
- * @slot - Label text. Names the switch; clicking it toggles the switch.
+ * @slot - Label, for markup; wins over the `label` attribute. Names the switch; clicking it toggles the switch.
  *
  * @attr {boolean} checked - Initial on/off state (`defaultChecked`), restored on form reset. The live state is the `checked` property.
  * @attr {string} value - Value submitted with `name` when on. Defaults to `on`.
  * @attr {boolean} disabled - Disables the switch: removes it from the tab order, blocks toggling, and leaves it out of the form data and validation.
  * @attr {boolean} required - The switch must be on for its form to submit.
  * @attr {string} name - Form field name. Nothing is submitted while it is empty.
- * @attr {string} label - Accessible name when there is no visible label text.
+ * @attr {string} label - The visible label as plain text; the default slot wins over it, for markup.
+ * @attr {boolean} hide-label - Hides the label visually; it stays the switch's accessible name.
  * @prop {boolean} checked - Live on/off state. Starts from `defaultChecked`; has no attribute (the `checked` attribute sets `defaultChecked`).
  * @prop {boolean} defaultChecked - Initial on/off state, restored on form reset. Set by the `checked` attribute. Until the state is dirty, `checked` follows it at once.
  * @prop {boolean} disabled - Disables the switch: removes it from the tab order, blocks toggling, and leaves it out of the form data and validation.
@@ -67,8 +69,14 @@ function setSwitchRole(internals: ElementInternals): void {
 export class MinnowSwitch extends CheckedStateMixin(LitElement) {
   static override styles = styles;
 
-  /** Accessible name when there is no visible label text. */
+  /**
+   * The visible label as plain text; the default slot, for markup, wins over it (CLAUDE.md section 6,
+   * Labels). It is the slot's fallback content.
+   */
   @property() label?: string;
+
+  /** Hides the label visually; it stays the accessible name. */
+  @property({ type: Boolean, reflect: true, attribute: 'hide-label' }) hideLabel = false;
 
   /**
    * Set when the user toggles the switch or a form submission finds it invalid, and cleared by
@@ -102,7 +110,6 @@ export class MinnowSwitch extends CheckedStateMixin(LitElement) {
     internals.ariaChecked = String(this.checked);
     internals.ariaDisabled = this.isDisabled ? 'true' : null;
     internals.ariaRequired = this.required ? 'true' : null;
-    internals.ariaLabel = this.label || null;
     // Explicit 'false' until user-invalid: Chromium otherwise exposes the host's validity as
     // invalid from the start, which HTML-AAM forbids for native controls (measured in Stage 4).
     internals.ariaInvalid = String(this.userValidity && !internals.validity.valid);
@@ -113,9 +120,30 @@ export class MinnowSwitch extends CheckedStateMixin(LitElement) {
       // Decision G (match native): a native checkbox loses focus when disabled. Chromium and
       // Firefox do that when tabindex goes; WebKit keeps focus on the host, so blur it.
       if (this.matches(':focus')) this.blur();
-    } else {
+    } else if (!this.inToolbar) {
       this.setAttribute('tabindex', '0');
     }
+  }
+
+  /** Set while a `<minnow-toolbar>` manages this switch's `tabindex` (toolbar.spec.md, decision I). */
+  private inToolbar = false;
+
+  /**
+   * @internal Toolbar hook: the toolbar sets the roving `tabindex` (`0` or `-1`) instead of the
+   * switch's own `0`; a disabled switch still has none.
+   */
+  [toolbarItem](): ToolbarItemHandle {
+    this.inToolbar = true;
+    return {
+      setStop: (isStop) => {
+        if (this.isDisabled) this.removeAttribute('tabindex');
+        else this.setAttribute('tabindex', isStop ? '0' : '-1');
+      },
+      leave: () => {
+        this.inToolbar = false;
+        this.requestUpdate();
+      },
+    };
   }
 
   /** @internal Form reset also clears user validity (native). */
@@ -201,7 +229,7 @@ export class MinnowSwitch extends CheckedStateMixin(LitElement) {
     return html`
       <span part="base">
         <span part="track" aria-hidden="true"><span part="thumb"></span></span>
-        <span part="label"><slot></slot></span>
+        <span part="label"><slot>${this.label ?? ''}</slot></span>
         <input type="checkbox" hidden tabindex="-1" aria-hidden="true" />
       </span>
     `;

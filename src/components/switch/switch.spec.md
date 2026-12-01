@@ -345,6 +345,16 @@ Read 2026-11-12: `src/internal/form-associated.ts` and `src/internal/form-contro
 - **Not reused:** Checkbox's click forwarding, label-click suppression, and live reading of an
   inner input (none exists here).
 
+## Later changes (2026-11-30): a visible `label`
+
+The `label` attribute is now the visible label, as plain text, instead of an invisible name
+(CLAUDE.md section 6, Labels, approved 2026-11-30). It is the label slot's fallback content, so
+the slot, for markup, wins when both are set, and either way the same element names the
+control: the host's content (the switch role takes its name from it; `internals.ariaLabel` is no longer set). `aria-label` is no longer set. The new `hide-label` attribute hides the label
+visually and keeps it as the name. Tests changed and added for both; docs examples that meant an
+invisible name now add `hide-label`. Chromium's tree (CDP) names the control from the fallback
+text, and with `hide-label`.
+
 ## Reviewer decisions
 
 Recorded 2026-11-12, one decision at a time. Kelsey Jackson approved the proposed default (in

@@ -29,6 +29,26 @@ export const illustrations = {
     lines: [],
     onKey: ['<path d="M57 47l7 7 15-16"/>'],
   },
+  menubar: {
+    shapes: [
+      '<rect x="8" y="8" width="104" height="22" rx="5"/>',
+      '<rect x="14" y="34" width="52" height="40" rx="6"/>',
+    ],
+    key: ['<rect x="14" y="12" width="30" height="14" rx="4"/>'],
+    lines: [
+      '<path d="M54 19h18"/>',
+      '<path d="M82 19h18"/>',
+      '<path d="M22 46h32"/>',
+      '<path d="M22 60h24"/>',
+    ],
+    onKey: ['<path d="M21 19h16"/>'],
+  },
+  toolbar: {
+    shapes: ['<rect x="8" y="24" width="104" height="32" rx="6"/>'],
+    key: ['<rect x="38" y="30" width="24" height="20" rx="4"/>'],
+    lines: ['<path d="M18 40h12"/>', '<path d="M72 30v20"/>', '<path d="M82 40h20"/>'],
+    onKey: ['<path d="M44 40h12"/>'],
+  },
   checkbox: {
     shapes: [],
     key: ['<rect x="20" y="24" width="32" height="32" rx="6"/>'],
@@ -41,6 +61,12 @@ export const illustrations = {
     lines: [],
     onKey: [],
   },
+  'radio-group': {
+    shapes: ['<circle cx="30" cy="22" r="10"/>', '<circle cx="30" cy="58" r="10"/>'],
+    key: ['<circle cx="30" cy="40" r="10"/>'],
+    lines: ['<path d="M50 22h44"/>', '<path d="M50 40h36"/>', '<path d="M50 58h40"/>'],
+    onKey: ['<circle cx="30" cy="40" r="3"/>'],
+  },
   select: {
     shapes: [
       '<rect x="14" y="8" width="92" height="22" rx="6"/>',
@@ -49,6 +75,21 @@ export const illustrations = {
     key: ['<rect x="20" y="42" width="80" height="13" rx="4"/>'],
     lines: ['<path d="M88 16l4 4 4-4"/>', '<path d="M28 64h36"/>'],
     onKey: ['<path d="M28 48.5h34"/>'],
+  },
+  combobox: {
+    shapes: [
+      '<rect x="14" y="8" width="92" height="20" rx="6"/>',
+      '<rect x="14" y="34" width="92" height="40" rx="9"/>',
+    ],
+    key: ['<rect x="20" y="40" width="80" height="13" rx="4"/>'],
+    lines: ['<path d="M22 13v10"/>', '<path d="M88 16l4 4 4-4"/>', '<path d="M28 64h30"/>'],
+    onKey: ['<path d="M28 46.5h40"/>'],
+  },
+  listbox: {
+    shapes: ['<rect x="14" y="8" width="92" height="64" rx="6"/>'],
+    key: ['<rect x="20" y="30" width="80" height="14" rx="4"/>'],
+    lines: ['<path d="M40 20h40"/>', '<path d="M40 58h32"/>', '<path d="M26 19l3 3 5-6"/>'],
+    onKey: ['<path d="M26 37l3 3 5-6"/>', '<path d="M40 37h44"/>'],
   },
   tabs: {
     shapes: ['<rect x="14" y="26" width="92" height="46" rx="6"/>'],
@@ -122,6 +163,100 @@ export const illustrations = {
       '<path d="M70 36l4 4-4 4"/>',
     ],
     onKey: ['<path d="M88 40h16"/>'],
+  },
+  input: {
+    shapes: [],
+    key: ['<rect x="12" y="32" width="96" height="28" rx="6"/>'],
+    lines: ['<path d="M12 20h32"/>'],
+    onKey: ['<path d="M22 46h36"/>', '<path d="M64 40v12"/>'],
+  },
+  slider: {
+    shapes: ['<rect x="12" y="36" width="96" height="8" rx="4"/>'],
+    key: ['<circle cx="72" cy="40" r="12"/>'],
+    lines: ['<path d="M12 20h30"/>'],
+    onKey: [],
+  },
+  spinbutton: {
+    shapes: ['<rect x="12" y="26" width="96" height="28" rx="6"/>'],
+    key: ['<path d="M22 40h10"/>', '<path d="M88 40h10M93 35v10"/>'],
+    lines: ['<path d="M12 14h30"/>'],
+    onKey: ['<path d="M60 33v14"/>'],
+  },
+  'multi-thumb-slider': {
+    shapes: ['<rect x="12" y="36" width="96" height="8" rx="4"/>'],
+    key: ['<circle cx="40" cy="40" r="12"/>', '<circle cx="84" cy="40" r="12"/>'],
+    lines: ['<path d="M12 20h30"/>', '<path d="M78 20h30"/>'],
+    onKey: [],
+  },
+  'window-splitter': {
+    shapes: ['<rect x="12" y="10" width="96" height="60" rx="6"/>'],
+    key: ['<path d="M46 10v60"/>', '<path d="M42 36l-4 4 4 4M50 36l4 4-4 4"/>'],
+    lines: [
+      '<path d="M20 24h18"/>',
+      '<path d="M20 34h14"/>',
+      '<path d="M56 24h42"/>',
+      '<path d="M56 34h36"/>',
+    ],
+    onKey: [],
+  },
+  table: {
+    shapes: ['<rect x="14" y="12" width="92" height="56" rx="6"/>'],
+    key: ['<rect x="14" y="12" width="92" height="14" rx="6"/>'],
+    lines: [
+      '<path d="M14 40h92"/>',
+      '<path d="M14 54h92"/>',
+      '<path d="M44 26v42"/>',
+      '<path d="M76 26v42"/>',
+    ],
+    onKey: ['<path d="M64 16l3 3 3-3"/>'],
+  },
+  carousel: {
+    shapes: ['<rect x="22" y="14" width="76" height="44" rx="6"/>'],
+    key: ['<circle cx="54" cy="70" r="4"/>'],
+    lines: [
+      '<path d="M16 30l-6 6 6 6"/>',
+      '<path d="M104 30l6 6-6 6"/>',
+      '<path d="M34 30h40"/>',
+      '<path d="M34 42h28"/>',
+      '<circle cx="66" cy="70" r="3"/>',
+    ],
+    onKey: [],
+  },
+  treeview: {
+    shapes: [],
+    key: ['<rect x="34" y="34" width="72" height="14" rx="4"/>'],
+    lines: [
+      '<path d="M16 16l4 4-4 4"/>',
+      '<path d="M28 20h44"/>',
+      '<path d="M28 28v34"/>',
+      '<path d="M28 41h4"/>',
+      '<path d="M28 62h4"/>',
+      '<path d="M40 62h34"/>',
+    ],
+    onKey: ['<path d="M40 41h40"/>'],
+  },
+  treegrid: {
+    shapes: ['<rect x="10" y="12" width="100" height="56" rx="5"/>'],
+    key: ['<rect x="10" y="38" width="100" height="14" rx="2"/>'],
+    lines: [
+      '<path d="M10 24h100"/>',
+      '<path d="M70 12v56"/>',
+      '<path d="M18 30l3-3 3 3"/>',
+      '<path d="M30 31h30"/>',
+      '<path d="M78 31h22"/>',
+      '<path d="M78 60h22"/>',
+      '<path d="M30 60h26"/>',
+    ],
+    onKey: ['<path d="M40 45h22"/>', '<path d="M78 45h22"/>'],
+  },
+  feed: {
+    shapes: [
+      '<rect x="22" y="4" width="76" height="30" rx="5"/>',
+      '<rect x="22" y="46" width="76" height="30" rx="5"/>',
+    ],
+    key: ['<rect x="22" y="4" width="76" height="30" rx="5"/>'],
+    lines: ['<path d="M32 60h40"/>', '<path d="M60 36v8M56 40l4 4 4-4"/>'],
+    onKey: ['<path d="M32 18h40"/>'],
   },
   meter: {
     shapes: ['<rect x="12" y="34" width="96" height="12" rx="6"/>'],

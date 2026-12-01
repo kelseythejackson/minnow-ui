@@ -115,18 +115,30 @@ describe('minnow-switch', () => {
       await expect(internalsOf(el).role).to.equal('switch');
     });
 
-    it('Accessible name: slotted text is the content; label sets internals.ariaLabel', async () => {
+    it('Accessible name: the content, from the default slot or the label attribute as its fallback', async () => {
       const el = await fixture<MinnowSwitch>(html`<minnow-switch>Notifications</minnow-switch>`);
       const slot = part(el, 'label').querySelector('slot')!;
-      await expect(slot.assignedNodes().map((n) => n.textContent)).to.deep.equal(['Notifications']);
-      await expect(internalsOf(el).ariaLabel).to.equal(null);
-
+      const text = () =>
+        slot
+          .assignedNodes({ flatten: true })
+          .map((n) => n.textContent)
+          .join('')
+          .trim();
+      await expect(text()).to.equal('Notifications');
       el.label = 'Push notifications';
       await el.updateComplete;
-      await expect(internalsOf(el).ariaLabel).to.equal('Push notifications');
-      el.label = '';
+      await expect(text()).to.equal('Notifications'); // the slot wins
+      el.textContent = '';
       await el.updateComplete;
-      await expect(internalsOf(el).ariaLabel).to.equal(null);
+      await expect([text(), internalsOf(el).ariaLabel].join()).to.equal('Push notifications,');
+    });
+
+    it('hide-label hides the label visually', async () => {
+      const el = await fixture<MinnowSwitch>(
+        html`<minnow-switch label="Wi-Fi" hide-label></minnow-switch>`,
+      );
+      const r = part(el, 'label').getBoundingClientRect();
+      await expect(r.width <= 1 && r.height <= 1).to.equal(true);
     });
 
     it('axe cannot see ElementInternals roles: a nameless switch passes (testing limit)', async () => {

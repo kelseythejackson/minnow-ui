@@ -178,29 +178,13 @@ function resultStatus(r) {
   return r.failed ? `${base}, ${r.failed} with failures` : base;
 }
 
-/** The facts panel shown under a component page's introduction, with the component's drawing. */
-function factsStrip(meta) {
-  const fact = (label, value) => `  <div>\n    <dt>${label}</dt>\n    <dd>${value}</dd>\n  </div>`;
-  return [
-    '<div class="minnow-facts-panel">',
-    '<dl class="minnow-facts">',
-    fact('APG pattern', `<a href="${meta.pattern.url}">${mdxText(meta.pattern.name)}</a>`),
-    fact('Native alternative', mdxText(meta.native)),
-    fact('Forms', mdxText(meta.forms)),
-    fact('Group', mdxText(meta.group)),
-    '</dl>',
-    `<Illustration name="${meta.name}" />`,
-    '</div>',
-  ].join('\n');
-}
-
 /** The Contract section: keyboard, semantics, and screen reader status. */
 function contractSection(meta, results) {
   const kbd = (keys) => keys.map((k) => `<kbd>${mdxText(k)}</kbd>`).join(' ');
   return [
     '## Contract',
     '',
-    `What \`<minnow-${meta.name}>\` promises to keyboard and assistive technology users. The full`,
+    `What \`<${meta.tag ?? `minnow-${meta.name}`}>\` promises to keyboard and assistive technology users. The full`,
     `record, with test steps, is in \`src/components/${meta.name}/${meta.name}.spec.md\`.`,
     '',
     '### Keyboard',
@@ -231,7 +215,8 @@ function contractSection(meta, results) {
 /** Turns a component's docs.md into MDX with live examples and a generated API section. */
 function componentPage(name, markdown, order, meta, results) {
   const { title, body } = takeTitle(markdown);
-  const tagName = `minnow-${name}`;
+  // An entry whose element isn't minnow-<name> (Tree view: minnow-tree) names it with `tag`.
+  const tagName = meta?.tag ?? `minnow-${name}`;
 
   // Replace the hand-written API section (up to the next ## heading) with the generated one.
   let mdx = body.replace(/^## API\n[\s\S]*?(?=^## )/m, `${apiSection(tagName)}\n`);
@@ -242,18 +227,13 @@ function componentPage(name, markdown, order, meta, results) {
     (_, subTag) => `${apiSection(subTag, `API: ${subTag}`)}\n`,
   );
 
-  // Site page order: introduction and facts strip, "X or Y?" guidance, Examples, Contract, API,
-  // then the rest. The Usage section stays in docs.md, but only its "which one to use"
-  // subsections (headings ending in "?") reach the site page, promoted to ## just before
-  // Examples.
-  const firstBreak = mdx.indexOf('\n\n');
-  mdx = `${mdx.slice(0, firstBreak)}\n\n${factsStrip(meta)}${mdx.slice(firstBreak)}`;
+  // Site page order: the header (PageTitle.astro: title, summary, drawing), then Examples,
+  // Contract, API, and the rest. The docs.md introduction (with its spec link) and
+  // Usage section stay in the repository; the site page starts at the first section after them.
   const usage = mdx.match(/^## Usage\n[\s\S]*?(?=^## )/m)?.[0] ?? '';
-  const choosing = [...usage.matchAll(/^### (.+\?)\n([\s\S]*?)(?=^### |(?![\s\S]))/gm)]
-    .map(([, heading, text]) => `## ${heading}\n${text.trimEnd()}\n\n`)
-    .join('');
   mdx = mdx.replace(usage, '');
-  mdx = mdx.replace(/^## Examples$/m, `${choosing}## Examples`);
+  const firstSection = mdx.search(/^## /m);
+  mdx = firstSection < 0 ? mdx : mdx.slice(firstSection);
   const examples = mdx.search(/^## Examples$/m);
   const api = mdx.search(/^## API$/m);
   if (examples < 0 || api < 0 || api < examples) {

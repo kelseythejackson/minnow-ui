@@ -55,7 +55,7 @@ The smallest card: a heading and a description.
 
 ```html
 <!-- example: default -->
-<minnow-card style="max-inline-size: 20rem">
+<minnow-card class="mn-max-width--sm">
   <h3 slot="heading">Theming guide</h3>
   <p>Change colors, corners, and spacing for every component at once.</p>
 </minnow-card>
@@ -68,7 +68,7 @@ The image sits at the top, edge to edge, but screen readers reach the heading fi
 
 ```html
 <!-- example: media -->
-<minnow-card style="max-inline-size: 20rem">
+<minnow-card class="mn-max-width--sm">
   <h3 slot="heading">Token reference</h3>
   <img
     slot="media"
@@ -87,7 +87,7 @@ Actions sit at the bottom, so cards of different lengths line up in a row.
 
 ```html
 <!-- example: actions -->
-<minnow-card style="max-inline-size: 20rem">
+<minnow-card class="mn-max-width--sm">
   <h3 slot="heading">Weekly summary</h3>
   <p>A digest of what changed in your projects, every Monday.</p>
   <minnow-button slot="actions">Subscribe</minnow-button>
@@ -132,7 +132,7 @@ work. The focus ring goes around the whole card.
     outline-offset: var(--minnow-focus-ring-offset);
   }
 </style>
-<minnow-card class="linked-card" style="max-inline-size: 20rem">
+<minnow-card class="linked-card mn-max-width--sm">
   <h3 slot="heading"><a href="#theming">Theming guide</a></h3>
   <p>Change colors, corners, and spacing for every component at once.</p>
   <minnow-button slot="actions">Save for later</minnow-button>
@@ -183,11 +183,12 @@ CSS; the cards fill their cells and line up their actions.
 
 Set `article` for self-contained items, such as a post or a product, that make sense on their
 own. The card gets the `article` role, named by its heading. Leave it off for cards that are
-just links to other pages.
+just links to other pages. Cards inside a [Feed](/components/feed/) become articles on their own,
+with their position, and take focus with a ring (`--minnow-card-focus-ring-*` tokens).
 
 ```html
 <!-- example: article -->
-<minnow-card article style="max-inline-size: 20rem">
+<minnow-card class="mn-max-width--sm" article>
   <h3 slot="heading">Release notes: Ink</h3>
   <p>A black, white, and grey palette for every component, with a dark theme.</p>
   <p><time datetime="2026-11-28">28 November 2026</time></p>
@@ -201,7 +202,7 @@ The card mirrors with the page: the image bleeds to both edges and actions start
 ```html
 <!-- example: rtl -->
 <div dir="rtl" lang="ar">
-  <minnow-card style="max-inline-size: 20rem">
+  <minnow-card class="mn-max-width--sm">
     <h3 slot="heading">دليل السمات</h3>
     <p>غيّر الألوان والزوايا والمسافات لكل المكونات مرة واحدة.</p>
     <minnow-button slot="actions">احفظ</minnow-button>
@@ -223,7 +224,7 @@ Component tokens change one card or all of them; the fallbacks are Minnow's sema
     --minnow-card-padding: 1.5rem 1.75rem;
   }
 </style>
-<minnow-card class="raised-card" style="max-inline-size: 20rem">
+<minnow-card class="raised-card mn-max-width--sm">
   <h3 slot="heading">Raised card</h3>
   <p>A shadow instead of an edge. In forced colors the shadow is removed and the edge returns.</p>
 </minnow-card>
@@ -246,7 +247,7 @@ Parts style what tokens don't cover.
     justify-content: flex-end;
   }
 </style>
-<minnow-card class="compact-card" style="max-inline-size: 20rem">
+<minnow-card class="compact-card mn-max-width--sm">
   <h3 slot="heading">Compact</h3>
   <img
     slot="media"

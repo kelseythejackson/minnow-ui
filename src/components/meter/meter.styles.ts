@@ -99,6 +99,17 @@ export const styles = css`
     white-space: nowrap;
   }
 
+  /* hide-label: the label stays the accessible name but isn't shown (CLAUDE.md section 6, Labels).
+     1px is part of the visually-hidden technique, not a theme value (as Copy Button's status). */
+  :host([hide-label]) [part='label'] {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
   @media (forced-colors: active) {
     :host {
       --minnow-meter-track-border: CanvasText;

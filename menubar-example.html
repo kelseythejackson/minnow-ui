@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Menubar test page</title>
+    <link rel="stylesheet" href="/src/tokens/tokens.css" />
+    <link rel="stylesheet" href="/src/utilities/layout.css" />
+    <link rel="stylesheet" href="/src/utilities/style.css" />
+    <style>
+      body {
+        font-family: system-ui, sans-serif;
+        line-height: 1.5;
+        margin: 0;
+        padding: 1rem;
+        color: var(--minnow-color-text);
+        background: var(--minnow-color-surface);
+      }
+      main {
+        max-inline-size: 48rem;
+        margin-inline: auto;
+      }
+      .stage9-example {
+        margin-block: 2rem;
+        padding-block-start: 1rem;
+        border-block-start: 1px solid var(--minnow-color-border-subtle);
+      }
+      .stage9-label {
+        font-size: 1.25rem;
+        margin: 0 0 0.75rem;
+      }
+    </style>
+    <script type="importmap">
+      {
+        "imports": {
+          "lit": "/node_modules/lit/index.js",
+          "lit/": "/node_modules/lit/",
+          "lit-html": "/node_modules/lit-html/lit-html.js",
+          "lit-html/": "/node_modules/lit-html/",
+          "lit-element/": "/node_modules/lit-element/",
+          "@lit/reactive-element": "/node_modules/@lit/reactive-element/reactive-element.js",
+          "@lit/reactive-element/": "/node_modules/@lit/reactive-element/"
+        }
+      }
+    </script>
+    <script type="module" src="/dist/index.js"></script>
+  </head>
+  <body>
+    <main>
+      <h1>Menubar test page</h1>
+      <p>
+        Stage 9 test page, generated from
+        <code>src/components/menubar/menubar.docs.md</code>. Scenarios and steps:
+        <code>src/components/menubar/menubar.spec.md</code>, "Screen reader results".
+      </p>
+      <p><input aria-label="Start here" /></p>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: default</h2>
+        <minnow-menubar label="Editor">
+          <minnow-menu-item>File</minnow-menu-item>
+          <minnow-menu>
+            <minnow-menu-item keyshortcuts="Control+N"
+              >New<span slot="end">Ctrl+N</span></minnow-menu-item
+            >
+            <minnow-menu-item keyshortcuts="Control+O"
+              >Open…<span slot="end">Ctrl+O</span></minnow-menu-item
+            >
+            <hr />
+            <minnow-menu-item>Export as PDF…</minnow-menu-item>
+          </minnow-menu>
+          <minnow-menu-item>Edit</minnow-menu-item>
+          <minnow-menu>
+            <minnow-menu-item>Undo</minnow-menu-item>
+            <minnow-menu-item>Redo</minnow-menu-item>
+            <hr />
+            <minnow-menu-item>Cut</minnow-menu-item>
+            <minnow-menu-item>Copy</minnow-menu-item>
+            <minnow-menu-item>Paste</minnow-menu-item>
+          </minnow-menu>
+          <minnow-menu-item>Help</minnow-menu-item>
+        </minnow-menubar>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: submenus</h2>
+        <minnow-menubar label="Document">
+          <minnow-menu-item>File</minnow-menu-item>
+          <minnow-menu>
+            <minnow-menu-item>New</minnow-menu-item>
+            <minnow-menu-item>Open recent</minnow-menu-item>
+            <minnow-menu>
+              <minnow-menu-item>Quarterly report.pdf</minnow-menu-item>
+              <minnow-menu-item>Budget.xlsx</minnow-menu-item>
+              <minnow-menu-item>Team photo.jpg</minnow-menu-item>
+            </minnow-menu>
+            <minnow-menu-item>Share</minnow-menu-item>
+            <minnow-menu>
+              <minnow-menu-item>Copy link</minnow-menu-item>
+              <minnow-menu-item>Email…</minnow-menu-item>
+            </minnow-menu>
+          </minnow-menu>
+          <minnow-menu-item>Help</minnow-menu-item>
+        </minnow-menubar>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: checkable</h2>
+        <minnow-menubar label="Viewer">
+          <minnow-menu-item>View</minnow-menu-item>
+          <minnow-menu>
+            <minnow-menu-item type="checkbox" checked>Ruler</minnow-menu-item>
+            <minnow-menu-item type="checkbox">Grid</minnow-menu-item>
+            <minnow-menu-group label="Zoom">
+              <minnow-menu-item type="radio">50%</minnow-menu-item>
+              <minnow-menu-item type="radio" checked>100%</minnow-menu-item>
+              <minnow-menu-item type="radio">200%</minnow-menu-item>
+            </minnow-menu-group>
+          </minnow-menu>
+        </minnow-menubar>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: events</h2>
+        <minnow-menubar id="app-menu" label="App">
+          <minnow-menu-item>Theme</minnow-menu-item>
+          <minnow-menu>
+            <minnow-menu-item type="radio" value="light" checked>Light</minnow-menu-item>
+            <minnow-menu-item type="radio" value="dark">Dark</minnow-menu-item>
+          </minnow-menu>
+          <minnow-menu-item value="about">About</minnow-menu-item>
+        </minnow-menubar>
+        <p id="app-menu-status">Choose something.</p>
+        <script>
+          {
+            const bar = document.querySelector('#app-menu');
+            bar.addEventListener('minnow-select', (event) => {
+              document.querySelector('#app-menu-status').textContent =
+                `Chose: ${event.detail.value}`;
+            });
+          }
+        </script>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: disabled</h2>
+        <minnow-menubar label="Editor">
+          <minnow-menu-item>Edit</minnow-menu-item>
+          <minnow-menu>
+            <minnow-menu-item disabled>Undo</minnow-menu-item>
+            <minnow-menu-item>Redo</minnow-menu-item>
+          </minnow-menu>
+          <minnow-menu-item disabled>Table</minnow-menu-item>
+          <minnow-menu>
+            <minnow-menu-item>Insert row</minnow-menu-item>
+          </minnow-menu>
+        </minnow-menubar>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: vertical</h2>
+        <minnow-menubar label="Tools" orientation="vertical" class="mn-max-width--xs">
+          <minnow-menu-item>Shapes</minnow-menu-item>
+          <minnow-menu>
+            <minnow-menu-item>Rectangle</minnow-menu-item>
+            <minnow-menu-item>Ellipse</minnow-menu-item>
+          </minnow-menu>
+          <minnow-menu-item>Text</minnow-menu-item>
+          <minnow-menu>
+            <minnow-menu-item>Heading</minnow-menu-item>
+            <minnow-menu-item>Paragraph</minnow-menu-item>
+          </minnow-menu>
+        </minnow-menubar>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: rtl</h2>
+        <div dir="rtl" lang="ar">
+          <minnow-menubar label="المحرر">
+            <minnow-menu-item>ملف</minnow-menu-item>
+            <minnow-menu>
+              <minnow-menu-item>جديد</minnow-menu-item>
+              <minnow-menu-item>فتح…</minnow-menu-item>
+            </minnow-menu>
+            <minnow-menu-item>تحرير</minnow-menu-item>
+            <minnow-menu>
+              <minnow-menu-item>تراجع</minnow-menu-item>
+            </minnow-menu>
+          </minnow-menubar>
+        </div>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: theming-tokens</h2>
+        <style>
+          .quiet-bar {
+            --minnow-menubar-border-width: 0px;
+            --minnow-menubar-bg: transparent;
+            --minnow-menu-radius: 0.25rem;
+          }
+        </style>
+        <minnow-menubar class="quiet-bar" label="Editor">
+          <minnow-menu-item>File</minnow-menu-item>
+          <minnow-menu>
+            <minnow-menu-item>New</minnow-menu-item>
+          </minnow-menu>
+          <minnow-menu-item>Help</minnow-menu-item>
+        </minnow-menubar>
+      </div>
+      <p><input aria-label="End here" /></p>
+    </main>
+  </body>
+</html>

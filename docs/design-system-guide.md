@@ -357,14 +357,14 @@ Default to composition. Create a new component only when all of these are true:
 
 Some quick calls:
 
-| Need                                           | Answer                                                                                          |
-| ---------------------------------------------- | ----------------------------------------------------------------------------------------------- |
-| A "danger" button                              | Variant (tokens), section 3.2                                                                   |
-| A labelled text field with help text           | Native `<input>` + `<label>` + your CSS. Minnow has no text field; native is accessible already |
-| A settings section with a heading and switches | Pattern (section 4.1)                                                                           |
-| An empty state with an illustration and action | Pattern, or a Card. Arrangement only                                                            |
-| Tabs, a modal dialog, a menu button            | Wait for Minnow if you can (planned); otherwise a new component following the APG pattern       |
-| A date picker                                  | New component; it has keyboard behavior no composition provides                                 |
+| Need                                           | Answer                                                                                                                                    |
+| ---------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| A "danger" button                              | Variant (tokens), section 3.2                                                                                                             |
+| A labelled text field with help text           | `<minnow-input>` with a `label` slot and a `hint` attribute. For sign-in forms, a native `<input>` until autofill into Input is confirmed |
+| A settings section with a heading and switches | Pattern (section 4.1)                                                                                                                     |
+| An empty state with an illustration and action | Pattern, or a Card. Arrangement only                                                                                                      |
+| Tabs, a modal dialog, a menu button            | Wait for Minnow if you can (planned); otherwise a new component following the APG pattern                                                 |
+| A date picker                                  | New component; it has keyboard behavior no composition provides                                                                           |
 
 ### 3.5 Packaging compositions: markup, not wrappers
 
@@ -396,29 +396,25 @@ design). All use Minnow's spacing tokens so a density change applies to patterns
 
 ### 4.1 Form pattern: settings form
 
-Task: let a user change account preferences and save them. It combines native text inputs
-(Minnow has no text field, and native ones are already accessible), `<minnow-select>`,
-`<minnow-switch>`, `<minnow-checkbox>`, and `<minnow-button>` inside native `<fieldset>`s.
+Task: let a user change account preferences and save them. It combines `<minnow-input>`,
+`<minnow-select>`, `<minnow-switch>`, `<minnow-checkbox>`, and `<minnow-button>` inside native
+`<fieldset>`s.
 
 ```html
 <form class="acme-form" id="settings">
   <fieldset class="acme-form__group">
     <legend>Profile</legend>
 
-    <div class="acme-field">
-      <label for="display-name">Display name</label>
-      <input
-        id="display-name"
-        name="displayName"
-        autocomplete="nickname"
-        required
-        aria-describedby="display-name-help"
-      />
-      <p id="display-name-help" class="acme-field__help">Shown on your public posts.</p>
-    </div>
+    <minnow-input
+      name="displayName"
+      autocomplete="nickname"
+      required
+      hint="Shown on your public posts."
+      label="Display name"
+    >
+    </minnow-input>
 
-    <minnow-select name="language">
-      <span slot="label">Language</span>
+    <minnow-select name="language" label="Language">
       <minnow-option value="en" selected>English</minnow-option>
       <minnow-option value="fr">Français</minnow-option>
       <minnow-option value="de">Deutsch</minnow-option>
@@ -427,11 +423,11 @@ Task: let a user change account preferences and save them. It combines native te
 
   <fieldset class="acme-form__group">
     <legend>Notifications</legend>
-    <minnow-switch name="emailDigest" checked>Weekly email digest</minnow-switch>
-    <minnow-switch name="mentions">Notify me when I am mentioned</minnow-switch>
+    <minnow-switch name="emailDigest" checked label="Weekly email digest"></minnow-switch>
+    <minnow-switch name="mentions" label="Notify me when I am mentioned"></minnow-switch>
   </fieldset>
 
-  <minnow-checkbox name="terms" required>I accept the updated terms</minnow-checkbox>
+  <minnow-checkbox name="terms" required label="I accept the updated terms"></minnow-checkbox>
 
   <div class="acme-form__actions">
     <minnow-button type="submit">Save changes</minnow-button>
@@ -457,27 +453,6 @@ Task: let a user change account preferences and save them. It combines native te
   font-weight: var(--minnow-font-weight-strong);
   padding-inline: var(--minnow-space-1);
 }
-.acme-field {
-  display: grid;
-  gap: var(--minnow-space-1);
-}
-.acme-field input {
-  font: inherit;
-  min-block-size: var(--minnow-target-size-min);
-  padding: var(--minnow-space-2) var(--minnow-space-3);
-  border: var(--minnow-border-width) solid var(--minnow-color-border);
-  border-radius: var(--minnow-radius-control);
-  background: var(--minnow-color-surface);
-  color: var(--minnow-color-text);
-}
-.acme-field input:focus-visible {
-  outline: var(--minnow-focus-ring-width) solid var(--minnow-focus-ring-color);
-  outline-offset: var(--minnow-focus-ring-offset);
-}
-.acme-field__help {
-  margin: 0;
-  color: var(--minnow-color-text-subtle);
-}
 .acme-form__actions {
   display: flex;
   flex-wrap: wrap;
@@ -498,15 +473,16 @@ form.addEventListener('submit', async (event) => {
 What the pattern gets for free from Minnow, and what it documents for consumers:
 
 - `<minnow-button type="submit">` submits the form; `type="reset"` restores every Minnow
-  control to its initial state. A Minnow button is not the form's default button (its native
-  `<button>` is in a shadow root), so Enter in a text field follows HTML's rule for forms with
-  no submit button: it submits only when the form has exactly one text field. If your product
-  relies on Enter-to-submit in longer forms, handle it in the pattern and document it.
+  control to its initial state. Enter in a `<minnow-input>` clicks the form's first submit
+  button, a Minnow button included, so Enter-to-submit works in longer forms. A native
+  `<input>` in the same form doesn't count a Minnow button as its default button (its native
+  `<button>` is in a shadow root): there, Enter submits only when the form has one text field.
 - `required` on the checkbox blocks submission and shows the browser's message, like a native
   checkbox. Switches submit their `value` (default `on`) only when checked.
 - Wrapping the form in `<fieldset disabled>` disables every Minnow control in it.
-- Native inputs are styled from the same tokens, so they match Minnow controls in every theme.
-  Notice the input reuses `--minnow-radius-control`: your custom pill radius applies to it too.
+- `<minnow-input>` wires up its label and hint, and shows the browser's message once the user
+  has left a changed field or tried to submit. It reads `--minnow-radius-control` like the other
+  controls, so your custom pill radius applies to it too.
 
 ### 4.2 Navigation pattern: disclosure navigation
 
@@ -801,10 +777,10 @@ Forms stop submitting and `for` references stop resolving (section 3.5). _Avoid 
 patterns as markup, framework components, or light-DOM elements.
 
 **Rebuilding what native HTML already does.**
-A custom text field, link, or table rarely beats the native element, and every rebuild is
-accessibility work you now own. Minnow only builds components that native HTML cannot make
-consistent or accessible. _Avoid it:_ style native elements with the same tokens (the form
-pattern's `<input>` does).
+A custom link or table rarely beats the native element, and every rebuild is accessibility
+work you now own. Minnow wraps a native element only where it names a gap (Input wires up the
+label, hint, and errors around a native `<input>`). _Avoid it:_ use Minnow's component where one
+exists, and otherwise style native elements with the same tokens.
 
 **Using the `minnow-` prefix for your own work.**
 A future Minnow release can collide with it. _Avoid it:_ your prefix for everything you create.

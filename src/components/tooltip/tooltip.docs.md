@@ -114,7 +114,7 @@ screen readers would read it twice ("Delete, button, Delete").
 
 ```html
 <!-- example: placement -->
-<p style="display: flex; gap: 1rem; flex-wrap: wrap; padding-block: 3rem">
+<p class="mn-cluster mn-gap--4" style="padding-block: 3rem">
   <button type="button" id="tt-above">Above</button>
   <minnow-tooltip for="tt-above">block-start (default)</minnow-tooltip>
 

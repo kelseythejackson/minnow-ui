@@ -14,6 +14,22 @@ function setCardRole(internals: ElementInternals, role: 'article' | null): void 
   internals.role = role;
 }
 
+/** A card's place in a `<minnow-feed>` (feed.spec.md, decision H). */
+export interface FeedArticleState {
+  /** Position in the feed, from 1. */
+  posinset: number;
+  /** Number of articles in the feed, or -1 when unknown. */
+  setsize: number;
+}
+
+/**
+ * Package-internal hook (not public API): `<minnow-feed>` calls `card[feedArticle](state)` to
+ * make the card an article in the feed, with its position, the set size, its body as the
+ * description, and `tabindex="0"`; `card[feedArticle](null)` gives the card back its own state
+ * when it leaves the feed. Breadcrumb's `setImpliedCurrent` is the model.
+ */
+export const feedArticle = Symbol('minnow.feedArticle');
+
 /** The missing-heading warning is logged once per page, not once per card. */
 const warned = { heading: false };
 
@@ -47,6 +63,9 @@ const warned = { heading: false };
  * @cssprop --minnow-card-padding - Inner spacing. Falls back to `--minnow-space-6`.
  * @cssprop --minnow-card-gap - Space between sections. Falls back to `--minnow-space-3`.
  * @cssprop --minnow-card-shadow - Optional elevation. None by default.
+ * @cssprop --minnow-card-focus-ring-color - Focus ring, when the card is focusable (in a `<minnow-feed>`). Falls back to `--minnow-focus-ring-color`.
+ * @cssprop --minnow-card-focus-ring-width - Focus ring width. Falls back to `--minnow-focus-ring-width`.
+ * @cssprop --minnow-card-focus-ring-offset - Focus ring offset. Falls back to `--minnow-focus-ring-offset`.
  */
 @customElement('minnow-card')
 export class MinnowCard extends LitElement {
@@ -59,6 +78,25 @@ export class MinnowCard extends LitElement {
 
   /** Gives the card the `article` role, named by its first heading. */
   @property({ type: Boolean, reflect: true }) article = false;
+
+  /** Set while the card is an article in a `<minnow-feed>`. */
+  private feedState: FeedArticleState | null = null;
+
+  /** Whether the feed added `tabindex` (so it removes only its own). */
+  private feedSetTabindex = false;
+
+  /** @internal Feed hook (see `feedArticle`). */
+  [feedArticle](state: FeedArticleState | null): void {
+    this.feedState = state;
+    if (state && !this.hasAttribute('tabindex')) {
+      this.tabIndex = 0;
+      this.feedSetTabindex = true;
+    } else if (!state && this.feedSetTabindex) {
+      this.removeAttribute('tabindex');
+      this.feedSetTabindex = false;
+    }
+    this.syncArticle();
+  }
 
   /** Which slots have content; empty sections are hidden and take no space. */
   @state() private filled = { heading: false, media: false, body: false, actions: false };
@@ -117,12 +155,25 @@ export class MinnowCard extends LitElement {
     this.scheduleHeadingCheck();
   }
 
-  /** Role `article`, named by the first heading, only when `article` is set (card.spec.md). */
+  /**
+   * Role `article`, named by the first heading, when `article` is set (card.spec.md) or the
+   * card is in a feed; in a feed also its position, the set size, and its body as the
+   * description (feed.spec.md).
+   */
   private syncArticle(): void {
-    const heading = this.article ? this.heading : null;
-    setCardRole(this.internals, this.article ? 'article' : null);
-    // The heading is light DOM, the same tree as the host, so element reflection is allowed.
+    const isArticle = this.article || this.feedState !== null;
+    const heading = isArticle ? this.heading : null;
+    setCardRole(this.internals, isArticle ? 'article' : null);
+    // The heading and body are light DOM, the same tree as the host, so element reflection is
+    // allowed.
     this.internals.ariaLabelledByElements = heading ? [heading] : null;
+    const feed = this.feedState;
+    this.internals.ariaPosInSet = feed ? String(feed.posinset) : null;
+    this.internals.ariaSetSize = feed ? String(feed.setsize) : null;
+    const body = feed
+      ? [...this.children].filter((c) => !c.hasAttribute('slot') || c.getAttribute('slot') === '')
+      : [];
+    this.internals.ariaDescribedByElements = body.length ? body : null;
   }
 
   /**

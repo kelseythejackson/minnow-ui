@@ -2,9 +2,11 @@ import { html } from 'lit';
 import { expect, fixture } from '@open-wc/testing';
 import {
   addDescription,
+  addDescriptionToAll,
   descriptionTarget,
   removeDescription,
   resolveDescriptionTarget,
+  resolveDescriptionTargets,
 } from './describedby-controller.js';
 
 /** The ids of the elements a target is described by. */
@@ -30,6 +32,19 @@ class DescribedByEmptyHost extends HTMLElement {
 }
 customElements.define('describedby-empty-host', DescribedByEmptyHost);
 
+/** A host with two targets (Multi-Thumb Slider's thumbs). */
+class DescribedByPairHost extends HTMLElement {
+  constructor() {
+    super();
+    this.attachShadow({ mode: 'open' }).innerHTML =
+      '<input id="one" type="range"><input id="two" type="range">';
+  }
+  [descriptionTarget](): Element[] {
+    return [...this.shadowRoot!.querySelectorAll('input')];
+  }
+}
+customElements.define('describedby-pair-host', DescribedByPairHost);
+
 describe('describedby-controller', () => {
   describe('resolveDescriptionTarget', () => {
     it('returns a plain element itself', async () => {
@@ -44,6 +59,34 @@ describe('describedby-controller', () => {
       await expect(resolveDescriptionTarget(host)?.id).to.equal('inner');
       const empty = await fixture(html`<describedby-empty-host></describedby-empty-host>`);
       await expect(resolveDescriptionTarget(empty)).to.equal(null);
+    });
+  });
+
+  describe('several targets', () => {
+    it('resolves every target; the first is the single target', async () => {
+      const host = await fixture<DescribedByPairHost>(
+        html`<describedby-pair-host></describedby-pair-host>`,
+      );
+      await expect(
+        resolveDescriptionTargets(host)
+          .map((e) => e.id)
+          .join(),
+      ).to.equal('one,two');
+      await expect(resolveDescriptionTarget(host)?.id).to.equal('one');
+      const empty = await fixture(html`<describedby-empty-host></describedby-empty-host>`);
+      await expect(resolveDescriptionTargets(empty).length).to.equal(0);
+    });
+
+    it('adds a description to each target, and removes it from each', async () => {
+      const wrapper = await fixture<HTMLDivElement>(
+        html`<div><describedby-pair-host></describedby-pair-host><span id="d">Tip</span></div>`,
+      );
+      const host = wrapper.querySelector<DescribedByPairHost>('describedby-pair-host')!;
+      const desc = wrapper.querySelector('#d')!;
+      const targets = addDescriptionToAll(host, desc);
+      await expect(targets.map((t) => describedBy(t).join()).join('|')).to.equal('d|d');
+      for (const t of targets) removeDescription(t, desc);
+      await expect(targets.map((t) => describedBy(t).join()).join('|')).to.equal('|');
     });
   });
 

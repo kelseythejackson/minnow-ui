@@ -18,11 +18,11 @@ import 'minnow/checkbox'; // registers <minnow-checkbox>
 ```
 
 ```html
-<minnow-checkbox name="terms">I accept the terms</minnow-checkbox>
+<minnow-checkbox name="terms" label="I accept the terms"></minnow-checkbox>
 ```
 
-Put the label text inside the element. It names the checkbox, and clicking it toggles the
-checkbox.
+Give the checkbox its label with `label`, or as text inside the element when it needs markup
+(the text wins). It names the checkbox, and clicking it toggles the checkbox.
 
 ### Plain HTML setup
 
@@ -35,7 +35,7 @@ Every example on this page runs in plain HTML. Set up a test page once, as descr
 
 ```html
 <!-- example: default -->
-<minnow-checkbox>Email me about new features</minnow-checkbox>
+<minnow-checkbox label="Email me about new features"></minnow-checkbox>
 ```
 
 ### Checked by default
@@ -46,7 +46,7 @@ goes back to it.
 
 ```html
 <!-- example: checked -->
-<minnow-checkbox checked>Remember me</minnow-checkbox>
+<minnow-checkbox checked label="Remember me"></minnow-checkbox>
 ```
 
 ### Mixed (indeterminate)
@@ -60,12 +60,12 @@ updates the options when the user toggles it. Toggling an indeterminate checkbox
 <!-- example: indeterminate -->
 <fieldset id="condiments">
   <legend>Sandwich condiments</legend>
-  <minnow-checkbox id="all-condiments" indeterminate>All condiments</minnow-checkbox>
+  <minnow-checkbox id="all-condiments" indeterminate label="All condiments"></minnow-checkbox>
   <ul>
-    <li><minnow-checkbox class="condiment" checked>Lettuce</minnow-checkbox></li>
-    <li><minnow-checkbox class="condiment">Tomato</minnow-checkbox></li>
-    <li><minnow-checkbox class="condiment">Mustard</minnow-checkbox></li>
-    <li><minnow-checkbox class="condiment">Sprouts</minnow-checkbox></li>
+    <li><minnow-checkbox class="condiment" checked label="Lettuce"></minnow-checkbox></li>
+    <li><minnow-checkbox class="condiment" label="Tomato"></minnow-checkbox></li>
+    <li><minnow-checkbox class="condiment" label="Mustard"></minnow-checkbox></li>
+    <li><minnow-checkbox class="condiment" label="Sprouts"></minnow-checkbox></li>
   </ul>
 </fieldset>
 <script>
@@ -94,8 +94,8 @@ form data.
 
 ```html
 <!-- example: disabled -->
-<minnow-checkbox disabled>Unavailable option</minnow-checkbox>
-<minnow-checkbox disabled checked>Included in every plan</minnow-checkbox>
+<minnow-checkbox disabled label="Unavailable option"></minnow-checkbox>
+<minnow-checkbox disabled checked label="Included in every plan"></minnow-checkbox>
 ```
 
 ### A group, and disabled by a fieldset
@@ -109,7 +109,7 @@ changing their `disabled` property, as with native checkboxes.
 <form>
   <fieldset disabled>
     <legend>Delivery options</legend>
-    <minnow-checkbox name="delivery" value="gift">Gift wrap</minnow-checkbox>
+    <minnow-checkbox name="delivery" value="gift" label="Gift wrap"></minnow-checkbox>
     <minnow-checkbox name="delivery" value="signature" checked
       >Signature on delivery</minnow-checkbox
     >
@@ -126,8 +126,12 @@ its usual message.
 ```html
 <!-- example: form -->
 <form id="signup">
-  <minnow-checkbox name="terms" required>I accept the terms</minnow-checkbox>
-  <minnow-checkbox name="news" value="weekly">Send me the weekly newsletter</minnow-checkbox>
+  <minnow-checkbox name="terms" required label="I accept the terms"></minnow-checkbox>
+  <minnow-checkbox
+    name="news"
+    value="weekly"
+    label="Send me the weekly newsletter"
+  ></minnow-checkbox>
   <minnow-button type="submit">Sign up</minnow-button>
   <minnow-button type="reset">Reset</minnow-button>
 </form>
@@ -152,7 +156,7 @@ your code sets `checked` or `indeterminate`.
 
 ```html
 <!-- example: change-event -->
-<minnow-checkbox id="dark-mode">Dark mode</minnow-checkbox>
+<minnow-checkbox id="dark-mode" label="Dark mode"></minnow-checkbox>
 <p id="dark-mode-status">Dark mode is off.</p>
 <script>
   {
@@ -167,8 +171,8 @@ your code sets `checked` or `indeterminate`.
 
 ### No visible label
 
-When the meaning is clear from the layout, for example a row in a table, give the checkbox an
-accessible name with `label`.
+When the meaning is clear from the layout, for example a row in a table, give the checkbox a
+`label` and hide it with `hide-label`: it stays the checkbox's accessible name.
 
 ```html
 <!-- example: label-prop -->
@@ -181,11 +185,11 @@ accessible name with `label`.
   </thead>
   <tbody>
     <tr>
-      <td><minnow-checkbox label="Select report.pdf"></minnow-checkbox></td>
+      <td><minnow-checkbox label="Select report.pdf" hide-label></minnow-checkbox></td>
       <td>report.pdf</td>
     </tr>
     <tr>
-      <td><minnow-checkbox label="Select photo.jpg" checked></minnow-checkbox></td>
+      <td><minnow-checkbox label="Select photo.jpg" hide-label checked></minnow-checkbox></td>
       <td>photo.jpg</td>
     </tr>
   </tbody>
@@ -199,7 +203,7 @@ The `form` attribute links the checkbox to a form by ID, as with native controls
 ```html
 <!-- example: form-attribute -->
 <form id="preferences"></form>
-<minnow-checkbox form="preferences" name="sounds" checked>Play sounds</minnow-checkbox>
+<minnow-checkbox form="preferences" name="sounds" checked label="Play sounds"></minnow-checkbox>
 ```
 
 ### Right-to-left
@@ -209,7 +213,7 @@ The checkbox follows the page or ancestor `dir`; the box is on the right in RTL.
 ```html
 <!-- example: rtl -->
 <div dir="rtl" lang="ar">
-  <minnow-checkbox>أوافق على الشروط</minnow-checkbox>
+  <minnow-checkbox label="أوافق على الشروط"></minnow-checkbox>
 </div>
 ```
 
@@ -227,7 +231,7 @@ Set component tokens on the element or any ancestor. See `docs/theming.md`.
     --minnow-checkbox-radius: 50%;
   }
 </style>
-<minnow-checkbox class="success" checked>Task complete</minnow-checkbox>
+<minnow-checkbox class="success" checked label="Task complete"></minnow-checkbox>
 ```
 
 When you change colors, check that the checkmark has at least 3:1 against the checked
@@ -244,7 +248,7 @@ Use `::part` for properties no token covers.
     font-size: 0.875rem;
   }
 </style>
-<minnow-checkbox class="fine-print">Share anonymous usage data</minnow-checkbox>
+<minnow-checkbox class="fine-print" label="Share anonymous usage data"></minnow-checkbox>
 ```
 
 ## API
@@ -254,21 +258,21 @@ complete reference. Summary:
 
 ### Properties and attributes
 
-| Property            | Attribute       | Type                      | Default     | Description                                                              |
-| ------------------- | --------------- | ------------------------- | ----------- | ------------------------------------------------------------------------ |
-| `checked`           | none            | `boolean`                 | `false`     | Live checked state.                                                      |
-| `defaultChecked`    | `checked`       | `boolean`                 | `false`     | Starting state, restored on form reset.                                  |
-| `indeterminate`     | `indeterminate` | `boolean`                 | `false`     | Mixed state. Cleared when the user toggles. Not reflected.               |
-| `disabled`          | `disabled`      | `boolean`                 | `false`     | Blocks toggling; leaves the tab order, the form data, and validation.    |
-| `required`          | `required`      | `boolean`                 | `false`     | Must be checked for the form to submit.                                  |
-| `name`              | `name`          | `string`                  | `''`        | Form field name.                                                         |
-| `value`             | `value`         | `string`                  | `'on'`      | Value submitted with `name` when checked.                                |
-| `label`             | `label`         | `string \| undefined`     | `undefined` | Accessible name when there is no visible label text. Not reflected.      |
-| `form`              | none            | `HTMLFormElement \| null` | n/a         | Read-only. The owning form. Use the `form` attribute to associate by ID. |
-| `labels`            | none            | `NodeList`                | n/a         | Read-only. Associated `<label>` elements.                                |
-| `validity`          | none            | `ValidityState`           | n/a         | Read-only. Current validity.                                             |
-| `validationMessage` | none            | `string`                  | n/a         | Read-only. The browser's validation message.                             |
-| `willValidate`      | none            | `boolean`                 | n/a         | Read-only. `false` while disabled.                                       |
+| Property            | Attribute       | Type                      | Default     | Description                                                                                                   |
+| ------------------- | --------------- | ------------------------- | ----------- | ------------------------------------------------------------------------------------------------------------- |
+| `checked`           | none            | `boolean`                 | `false`     | Live checked state.                                                                                           |
+| `defaultChecked`    | `checked`       | `boolean`                 | `false`     | Starting state, restored on form reset.                                                                       |
+| `indeterminate`     | `indeterminate` | `boolean`                 | `false`     | Mixed state. Cleared when the user toggles. Not reflected.                                                    |
+| `disabled`          | `disabled`      | `boolean`                 | `false`     | Blocks toggling; leaves the tab order, the form data, and validation.                                         |
+| `required`          | `required`      | `boolean`                 | `false`     | Must be checked for the form to submit.                                                                       |
+| `name`              | `name`          | `string`                  | `''`        | Form field name.                                                                                              |
+| `value`             | `value`         | `string`                  | `'on'`      | Value submitted with `name` when checked.                                                                     |
+| `label`             | `label`         | `string \| undefined`     | `undefined` | Visible label as text; the text in the element wins (markup). `hide-label` hides it and keeps it as the name. |
+| `form`              | none            | `HTMLFormElement \| null` | n/a         | Read-only. The owning form. Use the `form` attribute to associate by ID.                                      |
+| `labels`            | none            | `NodeList`                | n/a         | Read-only. Associated `<label>` elements.                                                                     |
+| `validity`          | none            | `ValidityState`           | n/a         | Read-only. Current validity.                                                                                  |
+| `validationMessage` | none            | `string`                  | n/a         | Read-only. The browser's validation message.                                                                  |
+| `willValidate`      | none            | `boolean`                 | n/a         | Read-only. `false` while disabled.                                                                            |
 
 Methods: `checkValidity()`, `reportValidity()`, and `setCustomValidity(message)`, as on a
 native checkbox.
@@ -324,12 +328,12 @@ None of them reach listeners while the checkbox is disabled.
 
 - **Role, states, and keyboard come from a native checkbox.** Space toggles it; no other keys
   are added (Enter does nothing, as in the APG pattern).
-- **Accessible name:** the text in the element, or `label` when set. `label` replaces the text
-  as the name, so use it when there is no visible text, not to add extra words. An
+- **Accessible name:** the visible label: the text in the element, or `label` when there is no
+  text (the text wins). `hide-label` hides it and keeps it as the name. An
   `aria-label` or `aria-labelledby` attribute on `<minnow-checkbox>` itself is not used.
 - **External `<label for>`:** a `<label for="id">` that points at the checkbox focuses and
   toggles it, but browsers do not use the label's text as the checkbox's name yet (a platform
-  limit of shadow DOM). Put the label text inside the element instead.
+  limit of shadow DOM). Use `label` (or text inside the element) instead.
 - **Groups:** use `<fieldset>` and `<legend>`, so the group has a name.
 - **Mixed state:** screen readers announce it as "mixed" or "partially checked" (wording
   varies). Pressing Space goes to checked or unchecked; it does not cycle back to mixed. If your
@@ -370,7 +374,7 @@ fn, true)`) see two `click` events when the checkbox is toggled by an external
 
 | Do                                                             | Don't                                                           |
 | -------------------------------------------------------------- | --------------------------------------------------------------- |
-| Put the label text inside `<minnow-checkbox>`.                 | Rely on `<label for>` alone to name it.                         |
+| Give every checkbox a `label` (or text inside it).             | Rely on `<label for>` alone to name it.                         |
 | Use `label` when there is no visible text.                     | Put `aria-label` on `<minnow-checkbox>`; it is not forwarded.   |
 | Group related checkboxes in `<fieldset>` with a `<legend>`.    | Use a heading alone as the group's name.                        |
 | Use `checked` (attribute) for the starting state.              | Expect the `checked` attribute to change when the user toggles. |

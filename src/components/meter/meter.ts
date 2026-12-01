@@ -12,7 +12,9 @@ export type MinnowMeterRegion = 'none' | 'good' | 'fair' | 'poor';
  *
  * @summary Meter. Spec: src/components/meter/meter.spec.md
  *
- * @slot label - The visible label above the bar. Names the meter.
+ * @attr {string} label - The visible label as plain text; the `label` slot wins over it, for markup.
+ * @attr {boolean} hide-label - Hides the label visually; it stays the meter's accessible name.
+ * @slot label - The visible label above the bar, for markup; wins over the `label` attribute. Names the meter.
  *
  * @csspart base - Wraps the label, the bar, and the value text.
  * @csspart native - The native `<meter>`, visually hidden; it carries the role, value, and name.
@@ -57,8 +59,14 @@ export class MinnowMeter extends LitElement {
   /** The best value; with `low` and `high`, decides which region is good. */
   @property({ type: Number }) optimum?: number;
 
-  /** The meter's name when it has no visible label. */
+  /**
+   * The visible label as plain text; the `label` slot, for markup, wins over it (CLAUDE.md section 6,
+   * Labels). It is the slot's fallback content.
+   */
   @property() label?: string;
+
+  /** Hides the label visually; it stays the accessible name. */
+  @property({ type: Boolean, reflect: true, attribute: 'hide-label' }) hideLabel = false;
 
   /** Words for the value, read instead of a percentage and shown next to the bar. */
   @property({ attribute: 'value-text' }) valueText?: string;
@@ -117,12 +125,12 @@ export class MinnowMeter extends LitElement {
     // visible value text are aria-hidden: screen readers get the value from the <meter>.
     // Name: aria-labelledby the label slot's wrapper (same tree), like Select; a <label> around
     // the <meter> would add the meter's own value to its name (an embedded range control).
-    const labelled = this.hasLabel && !this.label;
+    const labelled = this.hasLabel || Boolean(this.label);
     return html`
       <div part="base">
-        <span part="label" id="label" ?hidden=${!this.hasLabel}
-          ><slot name="label" @slotchange=${this.handleLabelChange}></slot
-        ></span>
+        <span part="label" id="label" ?hidden=${!labelled}
+          ><slot name="label" @slotchange=${this.handleLabelChange}>${this.label ?? ''}</slot></span
+        >
         <meter
           part="native"
           .value=${value}
@@ -132,7 +140,6 @@ export class MinnowMeter extends LitElement {
           high=${this.high ?? nothing}
           optimum=${this.optimum ?? nothing}
           aria-labelledby=${labelled ? 'label' : nothing}
-          aria-label=${this.label || nothing}
           aria-valuetext=${this.valueText || nothing}
         ></meter>
         <div part="track" aria-hidden="true">

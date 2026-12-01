@@ -30,7 +30,7 @@ export default defineConfig({
           tag: 'link',
           attrs: {
             rel: 'stylesheet',
-            href: 'https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,700;1,400&display=swap',
+            href: 'https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap',
           },
         },
       ],
@@ -43,7 +43,15 @@ export default defineConfig({
         '../src/utilities/style.css',
       ],
       // Registers Minnow components on every page (see Head.astro); the home page's hero is ours.
-      components: { Head: './src/components/Head.astro', Hero: './src/components/Hero.astro' },
+      // The header, sidebar, and component page titles follow Figma ("Chosen: Search first, offset
+      // fill"): Header.astro, Sidebar.astro, PageTitle.astro.
+      components: {
+        Head: './src/components/Head.astro',
+        Hero: './src/components/Hero.astro',
+        Header: './src/components/Header.astro',
+        Sidebar: './src/components/Sidebar.astro',
+        PageTitle: './src/components/PageTitle.astro',
+      },
       // Code blocks get a minnow-button "Copy code" control instead (see Head.astro).
       expressiveCode: { frames: { showCopyToClipboardButton: false } },
       // Sections by audience and task: use, theme, check accessibility, contribute.

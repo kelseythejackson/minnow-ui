@@ -1,4 +1,4 @@
-import { LitElement, html, nothing } from 'lit';
+import { LitElement, html } from 'lit';
 import { customElement, property } from 'lit/decorators.js';
 import { live } from 'lit/directives/live.js';
 import type { PropertyValues } from 'lit';
@@ -13,13 +13,14 @@ import { styles } from './checkbox.styles.js';
  *
  * @summary Checkbox. Spec: src/components/checkbox/checkbox.spec.md
  *
- * @slot - Label text. Names the checkbox; clicking it toggles the checkbox.
+ * @slot - Label, for markup; wins over the `label` attribute. Names the checkbox; clicking it toggles the checkbox.
  *
  * @attr {boolean} indeterminate - Shows the mixed state. Not reflected: the property changes without changing the attribute.
  * @attr {boolean} disabled - Disables the checkbox: removes it from the tab order, blocks activation, and leaves it out of the form data and validation.
  * @attr {boolean} required - The checkbox must be checked for its form to submit.
  * @attr {string} name - Form field name. Nothing is submitted while it is empty.
- * @attr {string} label - Accessible name when there is no visible label text.
+ * @attr {string} label - The visible label as plain text; the default slot wins over it, for markup.
+ * @attr {boolean} hide-label - Hides the label visually; it stays the checkbox's accessible name.
  * @prop {boolean} required - The checkbox must be checked for its form to submit.
  * @prop {boolean} disabled - Disables the checkbox: removes it from the tab order, blocks activation, and leaves it out of the form data and validation.
  * @prop {string} name - Form field name. Nothing is submitted while it is empty.
@@ -84,8 +85,14 @@ export class MinnowCheckbox extends CheckedStateMixin(LitElement) {
     this.requestUpdate();
   }
 
-  /** Accessible name when there is no visible label text. */
+  /**
+   * The visible label as plain text; the default slot, for markup, wins over it (CLAUDE.md section 6,
+   * Labels). It is the slot's fallback content.
+   */
   @property() label?: string;
+
+  /** Hides the label visually; it stays the accessible name. */
+  @property({ type: Boolean, reflect: true, attribute: 'hide-label' }) hideLabel = false;
 
   /** The inner native checkbox, once rendered. */
   private get input(): HTMLInputElement | null {
@@ -181,7 +188,6 @@ export class MinnowCheckbox extends CheckedStateMixin(LitElement) {
           .indeterminate=${live(this.indeterminate)}
           ?disabled=${this.isDisabled}
           ?required=${this.required}
-          aria-label=${this.label || nothing}
           @input=${this.handleInput}
           @change=${this.handleChange}
         />
@@ -199,7 +205,7 @@ export class MinnowCheckbox extends CheckedStateMixin(LitElement) {
             <line class="dash" x1="4" y1="8" x2="12" y2="8"></line>
           </svg>
         </span>
-        <span part="label"><slot></slot></span>
+        <span part="label"><slot>${this.label ?? ''}</slot></span>
       </label>
     `;
   }

@@ -6,6 +6,12 @@ import { anchoredPopupStyles, hideAnchored, showAnchored } from '../../internal/
 import { descriptionTarget } from '../../internal/describedby-controller.js';
 import { deepActiveElement, nextRovingIndex } from '../../internal/roving-tabindex.js';
 import { TypeAhead } from '../../internal/type-ahead.js';
+import { itemLabel, selectAfterClick, toggleItem } from '../../internal/menu-activation.js';
+import {
+  toolbarItem,
+  type ToolbarContext,
+  type ToolbarItemHandle,
+} from '../../internal/toolbar-item.js';
 import { styles as buttonStyles } from '../button/button.styles.js';
 import { menuButtonStyles } from './menu-button.styles.js';
 import type { MinnowMenuItem } from './menu-item.js';
@@ -18,29 +24,6 @@ export interface MinnowMenuSelectEventDetail {
   item: MinnowMenuItem;
   value: string;
   checked: boolean;
-}
-
-/**
- * Dispatches `minnow-select`. A module function, so the manifest analyzer doesn't record an
- * unnamed event (CLAUDE.md section 5, docs tooling); the event is documented with `@fires`.
- */
-function dispatchSelect(host: HTMLElement, item: MinnowMenuItem): void {
-  host.dispatchEvent(
-    new CustomEvent<MinnowMenuSelectEventDetail>('minnow-select', {
-      detail: { item, value: item.value, checked: item.checked },
-      bubbles: true,
-      composed: true,
-    }),
-  );
-}
-
-/** An item's label for type-ahead: its text without the `start` / `end` slotted adornments. */
-function itemLabel(item: Element): string {
-  return [...item.childNodes]
-    .filter((n) => !(n instanceof Element && n.hasAttribute('slot')))
-    .map((n) => n.textContent ?? '')
-    .join('')
-    .trim();
 }
 
 /**
@@ -107,9 +90,6 @@ export class MinnowMenuButton extends OpenContractMixin(LitElement) {
 
   /** Set while Space activates a checkbox or radio item, which keeps the menu open (APG). */
   private keepOpen = false;
-
-  /** The item a click is activating, and that click, until `minnow-select` fires. */
-  private activating: { item: MinnowMenuItem; event: Event } | null = null;
 
   constructor() {
     super();
@@ -269,6 +249,9 @@ export class MinnowMenuButton extends OpenContractMixin(LitElement) {
 
   private readonly handleButtonKeydown = (event: KeyboardEvent): void => {
     if (this.disabled) return;
+    // In a vertical toolbar, Up and Down move between the controls (toolbar.spec.md, decision E).
+    const vertical = this.toolbarOrientation === 'vertical';
+    if (vertical && (event.key === 'ArrowUp' || event.key === 'ArrowDown')) return;
     switch (event.key) {
       case 'ArrowDown':
         event.preventDefault();
@@ -287,6 +270,20 @@ export class MinnowMenuButton extends OpenContractMixin(LitElement) {
         return;
     }
   };
+
+  /** Set while in a `<minnow-toolbar>` (toolbar.spec.md, decision I). */
+  private toolbarOrientation: ToolbarContext['orientation'] | undefined = undefined;
+
+  /** @internal Toolbar hook: the open menu keeps every key; closed, the toolbar's keys move on. */
+  [toolbarItem](context: ToolbarContext): ToolbarItemHandle {
+    this.toolbarOrientation = context.orientation;
+    return {
+      keeps: () => this.open,
+      leave: () => {
+        this.toolbarOrientation = undefined;
+      },
+    };
+  }
 
   // ---- Menu keys ----
 
@@ -368,33 +365,10 @@ export class MinnowMenuButton extends OpenContractMixin(LitElement) {
       event.preventDefault();
       return;
     }
-    if (item.type === 'checkbox') item.checked = !item.checked;
-    else if (item.type === 'radio') this.checkRadio(item);
-    this.activating = { item, event };
-    window.addEventListener('click', this.handleClickEnd, { once: true });
+    toggleItem(item, this.items, this);
+    selectAfterClick(this, item, event);
     if (!this.keepOpen) this.close(false);
   };
-
-  /**
-   * The activating click reached the window: fire `minnow-select`. A page listener that stopped
-   * the click's propagation also stops `minnow-select` (documented); the leftover one-time
-   * listener then sees a different click and does nothing.
-   */
-  private readonly handleClickEnd = (event: Event): void => {
-    const pending = this.activating;
-    this.activating = null;
-    if (pending?.event === event) dispatchSelect(this, pending.item);
-  };
-
-  /** Checks `item` and unchecks the other radio items in its group (or, with none, the menu). */
-  private checkRadio(item: MinnowMenuItem): void {
-    const scope = item.closest('minnow-menu-group') ?? this;
-    for (const other of this.items) {
-      if (other.type !== 'radio') continue;
-      if ((other.closest('minnow-menu-group') ?? this) !== scope) continue;
-      other.checked = other === item;
-    }
-  }
 
   /** Shows or hides the menu to match `open`; the button is its anchor (anchored popup). */
   private syncPopover(): void {

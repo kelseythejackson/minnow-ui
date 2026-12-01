@@ -1,6 +1,6 @@
 # Minnow utility classes: specification
 
-**Status:** built 2026-11-29 (tokens, `style.css`, `layout.css`, tests, docs); screen reader checks for visually hidden and prose pending
+**Status:** built 2026-11-29 (tokens, `style.css`, `layout.css`, tests, docs); Stage 9 plan and test page ready (`utilities-example.html`); results pending
 **Approval:** Kelsey Jackson, 2026-11-29, in chat ("Approve as drafted"): the class list and all twelve
 Reviewer decisions, A–L, as recommended.
 
@@ -85,18 +85,19 @@ for the utilities marked "@" below (decision E), which keeps the files small.
 
 ## Layout utilities (`layout.css`)
 
-| Utility       | Classes                                                                                                        | Behavior                                                                                                                                                                      | @          |
-| ------------- | -------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
-| Alignment     | `mn-align--{start,center,end,stretch,baseline}`; `mn-align-self--{start,center,end,stretch}`                   | `align-items` on a flex or grid container; `align-self` on a child                                                                                                            | ✓          |
-| Cluster       | `mn-cluster`; with `mn-justify--*`, `mn-gap--*`                                                                | A wrapping row of items with a gap (`--minnow-space-2`), centered on the cross axis: tags, buttons, links                                                                     |            |
-| Flank         | `mn-flank`, `mn-flank--end`; `--mn-flank-size`, `--mn-flank-min`                                               | Two children: one fixed (`--mn-flank-size`), one fluid; they stack when the fluid side would drop below `--mn-flank-min` (50%). `--end` puts the fixed side at the inline end |            |
-| Flex wrapping | `mn-flex`, `mn-inline-flex`; `mn-wrap`, `mn-nowrap`, `mn-wrap-reverse`; `mn-flex--column`, `--row`             | `display: flex` and `flex-wrap` / `flex-direction`                                                                                                                            | ✓          |
-| Frame         | `mn-frame`, `mn-frame--{1x1,4x3,3x2,16x9,21x9}`; `--mn-frame-ratio`                                            | An aspect-ratio box; a single image, video, or iframe child fills it (`object-fit: cover`)                                                                                    |            |
-| Gaps          | `mn-gap--{0,1,2,3,4,6,8}`, `mn-row-gap--*`, `mn-column-gap--*`                                                 | `gap`, `row-gap`, `column-gap` from the spacing tokens                                                                                                                        | ✓          |
-| Grid          | `mn-grid`, `mn-grid--cols-{1..6,12}`, `mn-grid--rows-{1..6}`, `mn-grid--fit`, `mn-grid--fill`; `--mn-grid-min` | Explicit columns and rows; `--fit` / `--fill` make `repeat(auto-fit / auto-fill, minmax(min(var(--mn-grid-min), 100%), 1fr))`, default min 16rem                              | cols, rows |
-| Justify       | `mn-justify--{start,center,end,between,around,evenly}`                                                         | `justify-content`                                                                                                                                                             | ✓          |
-| Split         | `mn-split`                                                                                                     | Two groups pushed to opposite ends of a row (`space-between`), wrapping when there isn't room                                                                                 |            |
-| Stack         | `mn-stack`; with `mn-gap--*`; `mn-stack--split-after-{1,2,3}`                                                  | A column with a gap (`--minnow-space-4`); `--split-after-n` pushes the rest to the end (a footer at the bottom of a card)                                                     |            |
+| Utility       | Classes                                                                                                        | Behavior                                                                                                                                                                         | @          |
+| ------------- | -------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
+| Alignment     | `mn-align--{start,center,end,stretch,baseline}`; `mn-align-self--{start,center,end,stretch}`                   | `align-items` on a flex or grid container; `align-self` on a child                                                                                                               | ✓          |
+| Cluster       | `mn-cluster`; with `mn-justify--*`, `mn-gap--*`                                                                | A wrapping row of items with a gap (`--minnow-space-2`), centered on the cross axis: tags, buttons, links                                                                        |            |
+| Flank         | `mn-flank`, `mn-flank--end`; `--mn-flank-size`, `--mn-flank-min`                                               | Two children: one fixed (`--mn-flank-size`), one fluid; they stack when the fluid side would drop below `--mn-flank-min` (50%). `--end` puts the fixed side at the inline end    |            |
+| Flex wrapping | `mn-flex`, `mn-inline-flex`; `mn-wrap`, `mn-nowrap`, `mn-wrap-reverse`; `mn-flex--column`, `--row`             | `display: flex` and `flex-wrap` / `flex-direction`                                                                                                                               | ✓          |
+| Frame         | `mn-frame`, `mn-frame--{1x1,4x3,3x2,16x9,21x9}`; `--mn-frame-ratio`                                            | An aspect-ratio box; a single image, video, or iframe child fills it (`object-fit: cover`)                                                                                       |            |
+| Gaps          | `mn-gap--{0,1,2,3,4,6,8}`, `mn-row-gap--*`, `mn-column-gap--*`                                                 | `gap`, `row-gap`, `column-gap` from the spacing tokens                                                                                                                           | ✓          |
+| Grid          | `mn-grid`, `mn-grid--cols-{1..6,12}`, `mn-grid--rows-{1..6}`, `mn-grid--fit`, `mn-grid--fill`; `--mn-grid-min` | Explicit columns and rows; `--fit` / `--fill` make `repeat(auto-fit / auto-fill, minmax(min(var(--mn-grid-min), 100%), 1fr))`, default min 16rem                                 | cols, rows |
+| Justify       | `mn-justify--{start,center,end,between,around,evenly}`                                                         | `justify-content`                                                                                                                                                                | ✓          |
+| Split         | `mn-split`                                                                                                     | Two groups pushed to opposite ends of a row (`space-between`), wrapping when there isn't room                                                                                    |            |
+| Stack         | `mn-stack`; with `mn-gap--*`; `mn-stack--split-after-{1,2,3}`                                                  | A column with a gap (`--minnow-space-4`); `--split-after-n` pushes the rest to the end (a footer at the bottom of a card)                                                        |            |
+| Widths        | `mn-width--{xs,sm,md,lg,xl,full}`, `mn-max-width--{xs,sm,md,lg,xl,measure}`                                    | `inline-size: min(100%, size)` (a width that never overflows), `max-inline-size: size`; sizes from `--minnow-width-*` (16, 20, 24, 32, 36rem); `--measure` is `--minnow-measure` |            |
 
 Every layout utility uses logical properties and `gap`, never margins on children, so they work in
 RTL and with any child, including Minnow components.
@@ -162,17 +163,163 @@ Recorded 2026-11-29.
 - **Found:** in WebKit (Playwright), a custom element inside `mn-defined` that was inserted
   through the test fixture's wrapper stayed `visibility: hidden` after it was defined. The same
   markup in `<body>`, a template clone, a Lit render, and an `innerHTML` insertion all updated.
-  Cause unverified; the test inserts into `<body>`. Check Safari by hand in Stage 9.
+  Cause unverified; the test inserts into `<body>`. Safari is checked by hand in Stage 9 (Cross-browser results, `mn-defined`).
 
-### Stage 9 (pending, run by a person)
+## Stage 10 checklist, dry run (2026-11-29)
 
-| Check                                                     | NVDA + Firefox | VoiceOver + Safari | VoiceOver iOS |
-| --------------------------------------------------------- | -------------- | ------------------ | ------------- |
-| Visually hidden text read in a link and an icon button    | pending        | pending            | pending       |
-| Skip link shown on focus and read                         | pending        | pending            | pending       |
-| Prose: headings, lists, quote, and links read as such     | pending        | pending            | pending       |
-| Reset list with `role="list"` read as a list with a count | pending        | pending            | pending       |
-| `mn-defined` content appears once registered (Safari)     | n/a            | pending            | pending       |
+This is not the Stage 10 review: Stage 9 is not done, so Stage 10 cannot start (CLAUDE.md
+section 7). It runs the section 8 checklist early, adapted to plain CSS (CLAUDE.md section 1,
+"Utility classes"), to find gaps before the review.
+
+| Checklist item (CLAUDE.md section 8)                                                | Status   | Evidence or gap                                                                                                                                                                                                                                                                                                                                                                              |
+| ----------------------------------------------------------------------------------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Spec links the APG pattern; deviations listed with reasons                          | n/a      | No APG pattern: utilities aren't widgets. The spec's Accessibility rules section lists what they must not break (reading and focus order, focus rings, list semantics, contrast)                                                                                                                                                                                                             |
+| Semantics follow the placement rule; no unnecessary ARIA                            | Met      | No ARIA and no roles; resets keep the element's own semantics. Chromium's tree (CDP, 2026-11-29): the footer `navigation` with a 3-item `list` and a `button`; prose `heading` level 2, `list`, `blockquote`, `code`; the undefined element absent                                                                                                                                           |
+| Every APG key is implemented and tested                                             | n/a      | No keys. Tab order checked instead: in all three engines (WebKit with Option-Tab), Tab follows the visual order across every example                                                                                                                                                                                                                                                         |
+| Focus is visible, never lost, and restored where required                           | Met      | Every Tab stop on the examples has a visible outline in all three engines, including the reset button; the skip link is shown while focused and back to 1px after; tested in `utilities.test.ts`                                                                                                                                                                                             |
+| axe passes for every state and variant in Chromium, Firefox, WebKit                 | Met      | axe tests for resets, prose (light and dark), and visually hidden in all three engines; axe on all 18 docs-site examples in light and dark: no violations                                                                                                                                                                                                                                    |
+| Screen reader results recorded for the full matrix                                  | **Open** | Stage 9: the plan and `utilities-example.html` are ready; every result cell is empty                                                                                                                                                                                                                                                                                                         |
+| Only tokens in styles; parts documented; forced colors, RTL, reduced motion checked | Met      | Tokens throughout, except structural values recorded as such: the visually-hidden 1px box, ratios, `1fr` / `minmax(0, 1fr)`, the flank's 999 grow and 50% default, `100%` caps. No parts (no shadow DOM). Forced colors (`mn-border` stays solid, prose links underlined; WebKit's emulation keeps author colors, as in the Card row), RTL, and `mn-loading` tested; utilities add no motion |
+| Works in plain HTML with no framework; form behavior tested                         | Partly   | Plain CSS with no script; the plain-HTML test page is run in Stage 9. Not form controls; `mn-reset-input` and `mn-reset-fieldset` keep native behavior                                                                                                                                                                                                                                       |
+| JSDoc complete; manifest regenerated; docs page has examples for all states         | Met      | No JSDoc or manifest entry for CSS (the analyzer reads only the TypeScript sources). `utilities.docs.md` documents every class; the site page builds (`npm run docs:build`, 2026-11-29) with 18 live examples                                                                                                                                                                                |
+| No breaking change without a changelog entry                                        | Met      | `.changeset/utilities.md` (minor) lists both files and every new token; `docs/theming.md` lists the tokens. The site's example canvas rules now sit in `:where()` (docs site only, not public API)                                                                                                                                                                                           |
+| Section 5 updated with any new difficulty                                           | Met      | Applied 2026-11-29 after the diff was approved: the Utilities (`mn-defined`) row                                                                                                                                                                                                                                                                                                             |
+
+**Automated pre-check of the Stage 9 rows** (2026-11-29, Playwright on the docs-site examples, not
+a substitute for the manual pass):
+
+- Breakpoints in all three engines: at 1100, 900, 700, and 500 px, "grid-responsive" has 4, 2,
+  2, and 1 columns, "flex" switches to a column below 768 px, and the "text" heading is 32px from
+  1024 px up and 24px below; the flank stacks at 400 px and 320 px; no sideways overflow at 320 px.
+- Truncate and clamp: an ellipsis, and two lines; the frame and its image are 256 × 192 (4:3).
+- `mn-defined` on a real page (not the test fixture): the undefined element goes from hidden to
+  visible two frames after it's defined, in Chromium, Firefox, and **WebKit**. This supports the
+  section 5 row's reading that the WebKit failure is specific to the test fixture; Safari is still
+  checked by hand.
+- The Astro dev toolbar adds Tab stops at the end of the docs-site pages; it isn't on the test page.
+
+**Also open for the reviewer to accept:** the changes from the draft recorded under Build results
+(`mn-loading` on `<body>`, `mn-bg--*` setting the text color, tone `fg` from the icon tokens), and
+the two added tokens (`--minnow-font-family-code`, `--minnow-size-grid-min`).
+
+## Screen reader results
+
+<!-- Stage 9, CLAUDE.md 3.7 and section 1 ("Utility classes"): screen reader checks only for
+visually hidden and prose, plus the resets and the FOUCE rule, which change what is exposed. Steps
+and expected results written 2026-11-29 by the build agent, which cannot run screen readers. Every
+"Actual" and "Result" cell is for the human tester. -->
+
+### Test page
+
+1. `npm install && npm run build` (the examples use `minnow-button`).
+2. `utilities-example.html` in the repository root was generated on 2026-11-29 from all 18
+   examples in `utilities.docs.md`, in order, with the token and both utility stylesheets. Each
+   example has an `<h2>` label under the page's `<h1>`, and a "Start here" field at the top gives
+   Tab a fixed starting point. Two examples have their own headings ("stack" an `<h3>`, "prose" an
+   `<h2>`), so the heading list is a little uneven; that's expected. If the docs examples change,
+   regenerate it the same way. The build agent couldn't serve this page (local servers are
+   blocked for it), so open it once and check that the examples render; the same examples were
+   checked on the docs site.
+3. `python3 -m http.server 8000` from the repository root; open
+   `http://localhost:8000/utilities-example.html`.
+4. Reload the page before each pairing.
+
+### How to read "Expected"
+
+"Must convey" lists what the screen reader has to communicate. A row passes when that is conveyed
+and nothing extra or wrong is. Extra or wrong includes:
+
+- visually hidden text skipped, or read as a separate item from the link it belongs to
+- a skip link that is read but never shown when focused
+- the hidden custom element ("Never defined: hidden") read at all
+- truncated or clamped text read only up to the cut
+- reading order that differs from the order on screen
+
+### Scenarios (same for every pairing)
+
+| #   | Element (example)                                          | Must convey                                                                                                                             |
+| --- | ---------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| S1  | "visually-hidden": the "Download" link, reading cursor     | One link named "Download the 2026 report (PDF)"; the hidden words are part of the link, not a separate line                             |
+| S2  | "visually-hidden": Tab from "stack-split"'s Upgrade button | Focus lands on "Skip to content, link", which appears on screen while focused and disappears when focus moves on                        |
+| S3  | "prose": reading cursor and heading/list navigation        | Heading level 2 "Release notes"; a link "utility classes"; `code` text read as text; a list of 2 items; a block quote (where announced) |
+| S4  | "resets": reading cursor                                   | A navigation landmark "Footer"; a list of 3 items; links "About" and "Help"; a button "Cookie settings"                                 |
+| S5  | "defined": reading cursor                                  | The button "Defined: shown"; "Never defined: hidden" is not read (it stays hidden, as an undefined element would until registered)      |
+| S6  | "truncate": reading cursor                                 | The whole file name, ending ".pdf", and the whole summary, though each is cut on screen                                                 |
+| S7  | "flank", "split", and "flex": reading cursor               | Content read in the order shown on screen (sections before main content; "3 items selected" before Move and Delete)                     |
+| S8  | Tab from "Start here" through the page                     | Focus follows the visual order; every focused control has a visible focus ring, including the reset button "Cookie settings"            |
+
+### NVDA + Firefox (Windows)
+
+Steps: start NVDA; open the test page in Firefox. Browse mode: `H` to each example's heading,
+then `Down Arrow`. `L` moves to the next list, `D` to the next landmark.
+
+| #   | Steps                                                                    | Actual announcement | Result |
+| --- | ------------------------------------------------------------------------ | ------------------- | ------ |
+| S1  | `H` to "Example: visually-hidden"; `Down Arrow` through it               |                     |        |
+| S2  | Click "Upgrade" in "Example: stack-split"; `Tab` until the skip link     |                     |        |
+| S3  | `H` to "Example: prose"; `Down Arrow` through it; `L` for the list       |                     |        |
+| S4  | `H` to "Example: resets"; `Down Arrow` through it; `D` for the landmark  |                     |        |
+| S5  | `H` to "Example: defined"; `Down Arrow` through it                       |                     |        |
+| S6  | `H` to "Example: truncate"; `Down Arrow` through it                      |                     |        |
+| S7  | `H` to "Example: flank", "Example: split", "Example: flex"; `Down Arrow` |                     |        |
+| S8  | Click "Start here"; `Tab` repeatedly to the end                          |                     |        |
+
+Versions tested: NVDA \_\_\_, Firefox \_\_\_, Windows \_\_\_
+
+### VoiceOver + Safari (macOS)
+
+Steps: turn on VoiceOver (`Cmd+F5`); open the test page in Safari. `VO` = `Control+Option`.
+`VO+Command+H` moves to the next heading. For S2 and S8, turn on Safari's "Press Tab to highlight
+each item on a webpage" (CLAUDE.md section 5, Button row).
+
+| #   | Steps                                                                     | Actual announcement | Result |
+| --- | ------------------------------------------------------------------------- | ------------------- | ------ |
+| S1  | `VO+Command+H` to "Example: visually-hidden"; `VO+Right Arrow` through it |                     |        |
+| S2  | Click "Upgrade" in "Example: stack-split"; `Tab` until the skip link      |                     |        |
+| S3  | Heading "Example: prose"; `VO+Right Arrow` through it                     |                     |        |
+| S4  | Heading "Example: resets"; `VO+Right Arrow` through it (list count read?) |                     |        |
+| S5  | Heading "Example: defined"; `VO+Right Arrow` through it                   |                     |        |
+| S6  | Heading "Example: truncate"; `VO+Right Arrow` through it                  |                     |        |
+| S7  | Headings "flank", "split", "flex"; `VO+Right Arrow` through each          |                     |        |
+| S8  | Click "Start here"; `Tab` repeatedly to the end                           |                     |        |
+
+Versions tested: macOS \_\_\_, Safari \_\_\_
+
+### VoiceOver + Safari (iOS)
+
+Steps: turn on VoiceOver (Settings, Accessibility, VoiceOver); open the test page in Safari (use
+the computer's LAN address instead of `localhost`). Swipe right through each example. There is no
+Tab: S2 and S8 are "n/a".
+
+| #   | Steps                                      | Actual announcement | Result |
+| --- | ------------------------------------------ | ------------------- | ------ |
+| S1  | Swipe through "Example: visually-hidden"   |                     |        |
+| S2  | n/a on touch (record "n/a")                |                     |        |
+| S3  | Swipe through "Example: prose"             |                     |        |
+| S4  | Swipe through "Example: resets"            |                     |        |
+| S5  | Swipe through "Example: defined"           |                     |        |
+| S6  | Swipe through "Example: truncate"          |                     |        |
+| S7  | Swipe through "flank", "split", and "flex" |                     |        |
+| S8  | n/a on touch (record "n/a")                |                     |        |
+
+Versions tested: iOS \_\_\_, device \_\_\_
+
+## Cross-browser results
+
+<!-- Stage 9 manual pass. Pass / fail / defect link, with notes. Same test page as above. -->
+
+| Check              | How to check                                                                                                                                                                                                                                    | Chrome | Edge | Firefox | Safari (macOS) | Safari (iOS) |
+| ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------ | ---- | ------- | -------------- | ------------ |
+| Rendering          | Every example looks like its docs-site version: stacks in a column, clusters in a wrapping row, the split at both ends, the 4:3 frame filled by its image, colored boxes with borders; light and dark                                           |        |      |         |                |              |
+| Breakpoints        | Narrow the window past 1024, 768, and 640 px: "grid-responsive" goes 4, 2, 1 columns; "flex" turns from a row to a column below 768; the "text" heading gets smaller below 1024                                                                 |        |      |         |                |              |
+| Flank and grid fit | Narrow the window: in "flank" the sections move above the main content; "grid-fit" drops to fewer columns, never overflowing sideways                                                                                                           |        |      |         |                |              |
+| `mn-defined`       | "Defined: shown" is visible; the gap where "Never defined: hidden" sits is blank. In the console, `customElements.define('minnow-not-yet-defined', class extends HTMLElement {})`: the text appears (the WebKit finding in CLAUDE.md section 5) |        |      |         |                |              |
+| Skip link          | Tab to "Skip to content": it appears while focused, disappears on the next Tab                                                                                                                                                                  |        |      |         |                |              |
+| Truncate and clamp | One line with an ellipsis; two lines with an ellipsis at the end of the second                                                                                                                                                                  |        |      |         |                |              |
+| Forced colors      | Windows: Settings, Accessibility, Contrast themes, pick one. "color" boxes keep visible borders; prose link is underlined; focus rings show. Others: record "n/a"                                                                               |        |      |         |                |              |
+| 200% zoom / reflow | Zoom to 200%, and separately narrow the window to 320 CSS px: layouts switch to their narrow form (em breakpoints), nothing overflows sideways, prose lines stay readable                                                                       |        |      |         |                |              |
+
+Defects and workarounds: <list, or "none">
 
 ## Delivery
 
@@ -181,6 +328,26 @@ Recorded 2026-11-29.
 - `package.json` exports `minnow/utilities/layout.css` and `minnow/utilities/style.css` (served from `src/utilities/`, like `tokens.css`; listed in `files`).
 - A docs site guide, "Utilities", generated from `utilities.docs.md`, with live examples (decision
   K), and a changeset.
+
+## Later changes (2026-11-30): width utilities
+
+Requested 2026-11-30 ("add width utilities"); the design was chosen in chat ("Two families,
+xs–xl"):
+
+- **Tokens:** semantic `--minnow-width-{xs,sm,md,lg,xl}` (16, 20, 24, 32, 36rem), on new global
+  `--minnow-scale-size-384` and `-576` and the existing 256, 320, and 512; listed in
+  `docs/theming.md`.
+- **Classes** (`layout.css`): `mn-width--{xs..xl}` sets `inline-size: min(100%, size)`, so it never
+  overflows a narrow container; `mn-width--full` is `100%`; `mn-max-width--{xs..xl}` sets
+  `max-inline-size`; `mn-max-width--measure` uses `--minnow-measure`. No breakpoint variants
+  (`min(100%, …)` already adapts). One class each, logical properties only.
+- **Tests:** three in `utilities.test.ts` (each width, a narrow container, `full` in a flex row;
+  each maximum, and the measure on long text; a theme changing a width token); 47 tests in three
+  engines.
+- **Docs:** a Widths example in `utilities.docs.md`. The component docs examples switched 76 width
+  styles to these classes (one-off widths such as 12rem or 40rem stay inline), checked on the docs
+  site: every converted element has the expected width or maximum. The Stage 9 test pages match
+  and load the utility stylesheets.
 
 ## Reviewer decisions
 

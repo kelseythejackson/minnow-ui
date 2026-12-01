@@ -178,7 +178,9 @@
   --minnow-scale-size-160: 10rem;
   --minnow-scale-size-256: 16rem;
   --minnow-scale-size-320: 20rem;
+  --minnow-scale-size-384: 24rem;
   --minnow-scale-size-512: 32rem;
+  --minnow-scale-size-576: 36rem;
 
   /* Shadow scale (step name = largest blur radius in px) */
   --minnow-scale-shadow-8: 0 0.125rem 0.5rem rgb(17 17 20 / 0.2);
@@ -294,8 +296,26 @@
      built-in width; a drawn bar doesn't) */
   --minnow-size-meter: var(--minnow-scale-size-160);
 
+  /* Listboxes: the height of a listbox before it scrolls (about eight options) */
+  --minnow-size-listbox: var(--minnow-scale-size-256);
+
+  /* Tables: the height of a table with a sticky header row before it scrolls */
+  --minnow-size-table: var(--minnow-scale-size-384);
+
+  /* Spinbuttons: the default width of a number field with its buttons (a few digits; it doesn't
+     stretch like a text field) */
+  --minnow-size-spinbutton: var(--minnow-scale-size-160);
+
   /* Grids: the narrowest column an auto-fit / auto-fill grid makes before wrapping (utilities) */
   --minnow-size-grid-min: var(--minnow-scale-size-256);
+
+  /* Widths: a scale for content blocks (forms, panels, notices), used by the mn-width and
+     mn-max-width utilities */
+  --minnow-width-xs: var(--minnow-scale-size-256);
+  --minnow-width-sm: var(--minnow-scale-size-320);
+  --minnow-width-md: var(--minnow-scale-size-384);
+  --minnow-width-lg: var(--minnow-scale-size-512);
+  --minnow-width-xl: var(--minnow-scale-size-576);
 
   /* Motion: answers a user action; nothing moves on its own */
   --minnow-motion-duration-short: var(--minnow-scale-duration-120);

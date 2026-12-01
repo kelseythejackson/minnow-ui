@@ -513,6 +513,16 @@ are not reopened; this records what the built code settles, and the new decision
     Safari Tab order parity (Stage 5), touch (Stage 9).
 - **CLAUDE.md section 5:** applicable rows added since approval are in Flagged risks.
 
+## Later changes (2026-11-30): a visible `label`
+
+The `label` attribute is now the visible label, as plain text, instead of an invisible name
+(CLAUDE.md section 6, Labels, approved 2026-11-30). It is the label slot's fallback content, so
+the slot, for markup, wins when both are set, and either way the same element names the
+control: the shadow `<label>` the combobox and listbox reference with `aria-labelledby`. `aria-label` is no longer set. The new `hide-label` attribute hides the label
+visually and keeps it as the name. Tests changed and added for both; docs examples that meant an
+invisible name now add `hide-label`. Chromium's tree (CDP) names the control from the fallback
+text, and with `hide-label`.
+
 ## Reviewer decisions
 
 Recorded 2026-11-12. Kelsey Jackson approved the proposed default (in bold) for every decision,

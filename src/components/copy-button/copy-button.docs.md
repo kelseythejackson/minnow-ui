@@ -56,7 +56,7 @@ screen readers hear "Copied".
 ### Copy from an element
 
 `from` takes the ID of an element on the page. The button copies its text, or the value of an
-`input`, `textarea`, or `select`.
+`input`, `textarea`, `select`, or [`minnow-input`](/components/input/).
 
 ```html
 <!-- example: from -->
@@ -66,11 +66,17 @@ screen readers hear "Copied".
 
 ```html
 <!-- example: from-input -->
-<p>
-  <label for="cb-link">Share link</label>
-  <input id="cb-link" value="https://example.com/invite/4c7f" readonly size="30" />
+<div class="mn-cluster mn-gap--3 mn-align--end mn-width--lg">
+  <minnow-input
+    id="cb-link"
+    value="https://example.com/invite/4c7f"
+    readonly
+    style="flex: 1"
+    label="Share link"
+  >
+  </minnow-input>
   <minnow-copy-button from="cb-link">Copy link</minnow-copy-button>
-</p>
+</div>
 ```
 
 The element must be in the same document or shadow root as the button. For an element anywhere

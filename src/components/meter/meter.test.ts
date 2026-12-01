@@ -82,7 +82,7 @@ describe('minnow-meter semantics', () => {
     ).to.equal('4,4,4');
   });
 
-  it('is named by its label slot (aria-labelledby, same tree), or by label', async () => {
+  it('is named by its label (aria-labelledby, same tree): the label slot, or the label attribute', async () => {
     const slotted = await meter(
       '<minnow-meter value="0.5"><span slot="label">Battery</span></minnow-meter>',
     );
@@ -90,9 +90,22 @@ describe('minnow-meter semantics', () => {
     await expect(part(slotted, 'label')!.id).to.equal('label');
     await expect(part(slotted, 'label')!.hidden).to.equal(false);
     const labelled = await meter('<minnow-meter value="0.5" label="Battery"></minnow-meter>');
-    await expect(native(labelled).getAttribute('aria-label')).to.equal('Battery');
-    await expect(native(labelled).hasAttribute('aria-labelledby')).to.equal(false);
-    await expect(part(labelled, 'label')!.hidden).to.equal(true);
+    await expect(
+      [
+        native(labelled).getAttribute('aria-labelledby'),
+        native(labelled).hasAttribute('aria-label'),
+        part(labelled, 'label')!.hidden,
+        part(labelled, 'label')!.textContent?.trim(),
+      ].join(),
+    ).to.equal('label,false,false,Battery');
+  });
+
+  it('hide-label hides the label visually; it still names the meter', async () => {
+    const el = await meter('<minnow-meter value="0.5" label="Battery" hide-label></minnow-meter>');
+    const r = part(el, 'label')!.getBoundingClientRect();
+    await expect(
+      [r.width <= 1 && r.height <= 1, native(el).getAttribute('aria-labelledby')].join(),
+    ).to.equal('true,label');
   });
 
   it('value-text sets aria-valuetext and is shown, hidden from screen readers', async () => {
@@ -138,7 +151,7 @@ describe('minnow-meter semantics', () => {
     await expect(
       [
         native(el).value,
-        native(el).getAttribute('aria-label'),
+        part(el, 'label')!.textContent?.trim(),
         native(el).getAttribute('aria-valuetext'),
         part(el, 'fill')!.style.inlineSize,
       ].join(),
@@ -419,21 +432,28 @@ describe('minnow-meter properties and edge cases', () => {
     await expect(el.region).to.equal('good');
   });
 
-  it('a label added later names the meter; removed, the name falls back to label', async () => {
+  it('a label slot added later wins over the label attribute; removed, the attribute shows again', async () => {
     const el = await meter('<minnow-meter value="0.5" label="Fallback"></minnow-meter>');
+    const shown = () =>
+      part(el, 'label')!
+        .querySelector('slot')!
+        .assignedNodes({ flatten: true })
+        .map((n) => n.textContent)
+        .join('')
+        .trim();
     el.insertAdjacentHTML('afterbegin', '<span slot="label">Battery</span>');
     await new Promise((r) => setTimeout(r));
     await el.updateComplete;
-    await expect(part(el, 'label')!.hidden).to.equal(false);
-    // label wins for the name when set (aria-label), as documented.
-    await expect(native(el).getAttribute('aria-label')).to.equal('Fallback');
-    el.label = undefined;
-    await el.updateComplete;
-    await expect(native(el).getAttribute('aria-labelledby')).to.equal('label');
+    await expect([part(el, 'label')!.hidden, shown()].join()).to.equal('false,Battery');
     el.querySelector('[slot="label"]')!.remove();
     await new Promise((r) => setTimeout(r));
     await el.updateComplete;
-    await expect(part(el, 'label')!.hidden).to.equal(true);
+    await expect([part(el, 'label')!.hidden, shown()].join()).to.equal('false,Fallback');
+    el.label = undefined;
+    await el.updateComplete;
+    await expect(
+      [part(el, 'label')!.hidden, native(el).hasAttribute('aria-labelledby')].join(),
+    ).to.equal('true,false');
   });
 
   it('the region and fill follow value changes', async () => {

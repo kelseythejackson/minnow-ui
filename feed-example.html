@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Feed test page</title>
+    <link rel="stylesheet" href="/src/tokens/tokens.css" />
+    <link rel="stylesheet" href="/src/utilities/layout.css" />
+    <link rel="stylesheet" href="/src/utilities/style.css" />
+    <style>
+      body {
+        font-family: system-ui, sans-serif;
+        line-height: 1.5;
+        margin: 0;
+        padding: 1rem;
+        color: var(--minnow-color-text);
+        background: var(--minnow-color-surface);
+      }
+      main {
+        max-inline-size: 48rem;
+        margin-inline: auto;
+      }
+      .stage9-example {
+        margin-block: 2rem;
+        padding-block-start: 1rem;
+        border-block-start: 1px solid var(--minnow-color-border-subtle);
+      }
+      .stage9-label {
+        font-size: 1.25rem;
+        margin: 0 0 0.75rem;
+      }
+    </style>
+    <script type="importmap">
+      {
+        "imports": {
+          "lit": "/node_modules/lit/index.js",
+          "lit/": "/node_modules/lit/",
+          "lit-html": "/node_modules/lit-html/lit-html.js",
+          "lit-html/": "/node_modules/lit-html/",
+          "lit-element/": "/node_modules/lit-element/",
+          "@lit/reactive-element": "/node_modules/@lit/reactive-element/reactive-element.js",
+          "@lit/reactive-element/": "/node_modules/@lit/reactive-element/"
+        }
+      }
+    </script>
+    <script type="module" src="/dist/index.js"></script>
+  </head>
+  <body>
+    <main>
+      <h1>Feed test page</h1>
+      <p>
+        Stage 9 test page, generated from <code>src/components/feed/feed.docs.md</code>. Scenarios
+        and steps: <code>src/components/feed/feed.spec.md</code>, "Screen reader results".
+      </p>
+      <p><input aria-label="Start here" /></p>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: default</h2>
+        <div class="mn-width--lg">
+          <h3 id="feed-default-title" style="margin: 0 0 1rem">Restaurant reviews</h3>
+          <minnow-feed labelledby="feed-default-title" complete>
+            <minnow-card>
+              <h4 slot="heading">Trattoria Nonna</h4>
+              <p>Crisp crust, slow service, worth the wait.</p>
+              <minnow-button slot="actions">Save</minnow-button>
+            </minnow-card>
+            <minnow-card>
+              <h4 slot="heading">Pho Saigon</h4>
+              <p>Bright broth and a short queue at lunch.</p>
+              <minnow-button slot="actions">Save</minnow-button>
+            </minnow-card>
+            <minnow-card>
+              <h4 slot="heading">The Green Fork</h4>
+              <p>Seasonal plates; book ahead on weekends.</p>
+              <minnow-button slot="actions">Save</minnow-button>
+            </minnow-card>
+          </minnow-feed>
+        </div>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: loading</h2>
+        <div class="mn-stack mn-width--lg">
+          <h3 id="feed-loading-title" style="margin: 0">Latest posts</h3>
+          <minnow-feed id="post-feed" labelledby="feed-loading-title" load-threshold="1">
+            <minnow-card
+              ><h4 slot="heading">Post 1</h4>
+              <p>The first post.</p></minnow-card
+            >
+            <minnow-card
+              ><h4 slot="heading">Post 2</h4>
+              <p>The second post.</p></minnow-card
+            >
+          </minnow-feed>
+          <p id="post-status" role="status" style="margin: 0"></p>
+          <minnow-button id="post-more">Load more</minnow-button>
+        </div>
+
+        <script>
+          const postFeed = document.querySelector('#post-feed');
+          const postStatus = document.querySelector('#post-status');
+          const postMore = document.querySelector('#post-more');
+          const lastPost = 8;
+
+          async function loadPosts() {
+            if (postFeed.busy || postFeed.complete) return;
+            postStatus.textContent = 'Loading more posts…';
+            await postFeed.updateArticles(async () => {
+              await new Promise((resolve) => setTimeout(resolve, 600)); // a stand-in for fetch()
+              const from = postFeed.articles.length + 1;
+              for (let n = from; n < from + 2 && n <= lastPost; n++) {
+                const card = document.createElement('minnow-card');
+                card.innerHTML = `<h4 slot="heading">Post ${n}</h4><p>Post number ${n}.</p>`;
+                postFeed.append(card);
+              }
+            });
+            postFeed.complete = postFeed.articles.length >= lastPost;
+            postStatus.textContent = postFeed.complete ? 'All posts loaded.' : '';
+            if (postFeed.complete && document.activeElement === postMore) {
+              postFeed.articles.at(-1).focus(); // don't lose focus when the button goes away
+            }
+            postMore.hidden = postFeed.complete;
+          }
+
+          postFeed.addEventListener('minnow-load', loadPosts);
+          postMore.addEventListener('click', loadPosts);
+        </script>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: total</h2>
+        <div class="mn-width--lg">
+          <minnow-feed label="Search results" total="120">
+            <minnow-card
+              ><h3 slot="heading">Result 1</h3>
+              <p>The best match.</p></minnow-card
+            >
+            <minnow-card
+              ><h3 slot="heading">Result 2</h3>
+              <p>Also relevant.</p></minnow-card
+            >
+          </minnow-feed>
+        </div>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: rtl</h2>
+        <div class="mn-width--lg" dir="rtl" lang="ar">
+          <h3 id="feed-rtl-title" style="margin: 0 0 1rem">مراجعات المطاعم</h3>
+          <minnow-feed labelledby="feed-rtl-title" complete>
+            <minnow-card
+              ><h4 slot="heading">مطعم البحر</h4>
+              <p>سمك طازج وخدمة سريعة.</p></minnow-card
+            >
+            <minnow-card
+              ><h4 slot="heading">بيت الشاي</h4>
+              <p>مكان هادئ للقراءة.</p></minnow-card
+            >
+          </minnow-feed>
+        </div>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: theming</h2>
+        <style>
+          .compact-feed {
+            --minnow-feed-gap: var(--minnow-space-2);
+            --minnow-card-padding: var(--minnow-space-4);
+            --minnow-card-focus-ring-color: var(--minnow-color-blue-600);
+          }
+        </style>
+        <div class="mn-width--lg">
+          <minnow-feed class="compact-feed" label="Notifications" complete>
+            <minnow-card
+              ><h3 slot="heading">Build passed</h3>
+              <p>main, 2 minutes ago.</p></minnow-card
+            >
+            <minnow-card
+              ><h3 slot="heading">New comment</h3>
+              <p>On "Feed docs", 5 minutes ago.</p></minnow-card
+            >
+          </minnow-feed>
+        </div>
+      </div>
+      <p><input aria-label="End here" /></p>
+    </main>
+  </body>
+</html>

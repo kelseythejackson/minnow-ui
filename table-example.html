@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Table test page</title>
+    <link rel="stylesheet" href="/src/tokens/tokens.css" />
+    <link rel="stylesheet" href="/src/utilities/layout.css" />
+    <link rel="stylesheet" href="/src/utilities/style.css" />
+    <style>
+      body {
+        font-family: system-ui, sans-serif;
+        line-height: 1.5;
+        margin: 0;
+        padding: 1rem;
+        color: var(--minnow-color-text);
+        background: var(--minnow-color-surface);
+      }
+      main {
+        max-inline-size: 48rem;
+        margin-inline: auto;
+      }
+      .stage9-example {
+        margin-block: 2rem;
+        padding-block-start: 1rem;
+        border-block-start: 1px solid var(--minnow-color-border-subtle);
+      }
+      .stage9-label {
+        font-size: 1.25rem;
+        margin: 0 0 0.75rem;
+      }
+    </style>
+    <script type="importmap">
+      {
+        "imports": {
+          "lit": "/node_modules/lit/index.js",
+          "lit/": "/node_modules/lit/",
+          "lit-html": "/node_modules/lit-html/lit-html.js",
+          "lit-html/": "/node_modules/lit-html/",
+          "lit-element/": "/node_modules/lit-element/",
+          "@lit/reactive-element": "/node_modules/@lit/reactive-element/reactive-element.js",
+          "@lit/reactive-element/": "/node_modules/@lit/reactive-element/"
+        }
+      }
+    </script>
+    <script type="module" src="/dist/index.js"></script>
+  </head>
+  <body>
+    <main>
+      <h1>Table test page</h1>
+      <p>
+        Stage 9 test page, generated from
+        <code>src/components/table/table.docs.md</code>. Scenarios and steps:
+        <code>src/components/table/table.spec.md</code>, "Screen reader results".
+      </p>
+      <p><input aria-label="Start here" /></p>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: default</h2>
+        <minnow-table>
+          <table>
+            <caption>
+              Opening hours
+            </caption>
+            <thead>
+              <tr>
+                <th>Day</th>
+                <th>Opens</th>
+                <th>Closes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Monday to Friday</th>
+                <td>9:00</td>
+                <td>17:30</td>
+              </tr>
+              <tr>
+                <th scope="row">Saturday</th>
+                <td>10:00</td>
+                <td>16:00</td>
+              </tr>
+              <tr>
+                <th scope="row">Sunday</th>
+                <td colspan="2">Closed</td>
+              </tr>
+            </tbody>
+          </table>
+        </minnow-table>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: sortable</h2>
+        <minnow-table>
+          <table>
+            <caption>
+              Team
+              <span class="mn-visually-hidden">, column headers with buttons are sortable</span>
+            </caption>
+            <thead>
+              <tr>
+                <th data-sort>Name</th>
+                <th>Role</th>
+                <th data-sort="number">Age</th>
+                <th data-sort="number">Salary</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Ada Lovelace</th>
+                <td>Engineer</td>
+                <td>36</td>
+                <td data-sort-value="125000">$125k</td>
+              </tr>
+              <tr>
+                <th scope="row">Grace Hopper</th>
+                <td>Admiral</td>
+                <td>85</td>
+                <td data-sort-value="98000">$98k</td>
+              </tr>
+              <tr>
+                <th scope="row">Katherine Johnson</th>
+                <td>Mathematician</td>
+                <td>101</td>
+                <td data-sort-value="132000">$132k</td>
+              </tr>
+              <tr>
+                <th scope="row">Alan Turing</th>
+                <td>Researcher</td>
+                <td>41</td>
+                <td></td>
+              </tr>
+            </tbody>
+          </table>
+        </minnow-table>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: striped-compact</h2>
+        <minnow-table striped compact>
+          <table>
+            <caption>
+              Release history
+            </caption>
+            <thead>
+              <tr>
+                <th data-sort>Version</th>
+                <th data-sort>Date</th>
+                <th>Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">2.1.0</th>
+                <td>2026-11-02</td>
+                <td>Combobox and Table</td>
+              </tr>
+              <tr>
+                <th scope="row">2.0.0</th>
+                <td>2026-09-14</td>
+                <td>Tokens renamed</td>
+              </tr>
+              <tr>
+                <th scope="row">1.9.3</th>
+                <td>2026-08-01</td>
+                <td>Fixes</td>
+              </tr>
+              <tr>
+                <th scope="row">1.9.0</th>
+                <td>2026-07-20</td>
+                <td>Menubar</td>
+              </tr>
+            </tbody>
+          </table>
+        </minnow-table>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: wide</h2>
+        <div style="max-inline-size: 22rem">
+          <minnow-table>
+            <table>
+              <caption>
+                Monthly visitors
+              </caption>
+              <thead>
+                <tr>
+                  <th>Site</th>
+                  <th>Jan</th>
+                  <th>Feb</th>
+                  <th>Mar</th>
+                  <th>Apr</th>
+                  <th>May</th>
+                  <th>Jun</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Docs</th>
+                  <td>12,400</td>
+                  <td>13,100</td>
+                  <td>15,800</td>
+                  <td>14,200</td>
+                  <td>16,900</td>
+                  <td>18,300</td>
+                </tr>
+                <tr>
+                  <th scope="row">Blog</th>
+                  <td>3,100</td>
+                  <td>2,900</td>
+                  <td>3,600</td>
+                  <td>4,000</td>
+                  <td>3,800</td>
+                  <td>4,400</td>
+                </tr>
+              </tbody>
+            </table>
+          </minnow-table>
+        </div>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: sticky</h2>
+        <minnow-table sticky-header striped>
+          <table>
+            <caption>
+              Elements
+            </caption>
+            <thead>
+              <tr>
+                <th data-sort="number">No.</th>
+                <th data-sort>Name</th>
+                <th>Symbol</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1</td>
+                <th scope="row">Hydrogen</th>
+                <td>H</td>
+              </tr>
+              <tr>
+                <td>2</td>
+                <th scope="row">Helium</th>
+                <td>He</td>
+              </tr>
+              <tr>
+                <td>3</td>
+                <th scope="row">Lithium</th>
+                <td>Li</td>
+              </tr>
+              <tr>
+                <td>4</td>
+                <th scope="row">Beryllium</th>
+                <td>Be</td>
+              </tr>
+              <tr>
+                <td>5</td>
+                <th scope="row">Boron</th>
+                <td>B</td>
+              </tr>
+              <tr>
+                <td>6</td>
+                <th scope="row">Carbon</th>
+                <td>C</td>
+              </tr>
+              <tr>
+                <td>7</td>
+                <th scope="row">Nitrogen</th>
+                <td>N</td>
+              </tr>
+              <tr>
+                <td>8</td>
+                <th scope="row">Oxygen</th>
+                <td>O</td>
+              </tr>
+              <tr>
+                <td>9</td>
+                <th scope="row">Fluorine</th>
+                <td>F</td>
+              </tr>
+              <tr>
+                <td>10</td>
+                <th scope="row">Neon</th>
+                <td>Ne</td>
+              </tr>
+              <tr>
+                <td>11</td>
+                <th scope="row">Sodium</th>
+                <td>Na</td>
+              </tr>
+              <tr>
+                <td>12</td>
+                <th scope="row">Magnesium</th>
+                <td>Mg</td>
+              </tr>
+              <tr>
+                <td>13</td>
+                <th scope="row">Aluminium</th>
+                <td>Al</td>
+              </tr>
+              <tr>
+                <td>14</td>
+                <th scope="row">Silicon</th>
+                <td>Si</td>
+              </tr>
+              <tr>
+                <td>15</td>
+                <th scope="row">Phosphorus</th>
+                <td>P</td>
+              </tr>
+              <tr>
+                <td>16</td>
+                <th scope="row">Sulfur</th>
+                <td>S</td>
+              </tr>
+            </tbody>
+          </table>
+        </minnow-table>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: own-data</h2>
+        <minnow-table id="tb-own">
+          <table>
+            <caption>
+              Orders
+            </caption>
+            <thead>
+              <tr>
+                <th data-sort>Customer</th>
+                <th data-sort="number">Total</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </minnow-table>
+        <script>
+          {
+            const el = document.querySelector('#tb-own');
+            const orders = [
+              { customer: 'Mona', total: 42 },
+              { customer: 'Ade', total: 310 },
+              { customer: 'Lin', total: 17 },
+            ];
+            const keys = ['customer', 'total'];
+            const render = () => {
+              // querySelector, not el.table: this may run before <minnow-table> is defined.
+              el.querySelector('table').tBodies[0].replaceChildren(
+                ...orders.map((o) => {
+                  const row = document.createElement('tr');
+                  row.innerHTML = `<th scope="row"></th><td></td>`;
+                  row.cells[0].textContent = o.customer;
+                  row.cells[1].textContent = `$${o.total}`;
+                  row.cells[1].dataset.sortValue = String(o.total);
+                  return row;
+                }),
+              );
+            };
+            render();
+            el.addEventListener('minnow-before-sort', (event) => {
+              event.preventDefault(); // we sort the data ourselves
+              const { column, direction } = event.detail;
+              const key = keys[column];
+              const sign = direction === 'ascending' ? 1 : -1;
+              orders.sort((a, b) => (a[key] > b[key] ? 1 : a[key] < b[key] ? -1 : 0) * sign);
+              render();
+              el.sort(column, direction);
+            });
+          }
+        </script>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: events</h2>
+        <minnow-table id="tb-events">
+          <table>
+            <caption>
+              Cities
+            </caption>
+            <thead>
+              <tr>
+                <th data-sort>City</th>
+                <th data-sort="number">Population</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Lagos</th>
+                <td>15,388,000</td>
+              </tr>
+              <tr>
+                <th scope="row">Lima</th>
+                <td>10,883,000</td>
+              </tr>
+              <tr>
+                <th scope="row">Lyon</th>
+                <td>522,000</td>
+              </tr>
+            </tbody>
+          </table>
+        </minnow-table>
+        <p id="tb-events-out">Not sorted yet.</p>
+        <script>
+          document.querySelector('#tb-events').addEventListener('minnow-sort', (event) => {
+            const { header, direction } = event.detail;
+            document.querySelector('#tb-events-out').textContent =
+              `Sorted by ${header.textContent.trim()}, ${direction}.`;
+          });
+        </script>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: localized</h2>
+        <div dir="rtl" lang="ar">
+          <minnow-table id="tb-ar">
+            <table>
+              <caption>
+                المدن
+              </caption>
+              <thead>
+                <tr>
+                  <th data-sort>المدينة</th>
+                  <th data-sort="number">السكان</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">القاهرة</th>
+                  <td>21,750,000</td>
+                </tr>
+                <tr>
+                  <th scope="row">عمّان</th>
+                  <td>4,061,000</td>
+                </tr>
+                <tr>
+                  <th scope="row">بيروت</th>
+                  <td>2,433,000</td>
+                </tr>
+              </tbody>
+            </table>
+          </minnow-table>
+        </div>
+        <script>
+          document.querySelector('#tb-ar').sortFormatter = (header, direction) =>
+            `مرتبة حسب ${header}، ${direction === 'ascending' ? 'تصاعديًا' : 'تنازليًا'}`;
+        </script>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: themed</h2>
+        <style>
+          .tb-themed {
+            --minnow-table-header-bg: #111d45;
+            --minnow-table-header-fg: #ffffff;
+            --minnow-table-stripe-bg: #eef2fd;
+            --minnow-table-border-color: #c7d2fe;
+          }
+          .tb-themed td:last-child {
+            text-align: end;
+            font-variant-numeric: tabular-nums;
+          }
+        </style>
+        <div class="tb-themed">
+          <minnow-table striped>
+            <table>
+              <caption>
+                Budget
+              </caption>
+              <thead>
+                <tr>
+                  <th data-sort>Item</th>
+                  <th data-sort="number">Cost</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Hosting</th>
+                  <td>1,200</td>
+                </tr>
+                <tr>
+                  <th scope="row">Design</th>
+                  <td>4,500</td>
+                </tr>
+                <tr>
+                  <th scope="row">Support</th>
+                  <td>800</td>
+                </tr>
+              </tbody>
+            </table>
+          </minnow-table>
+        </div>
+      </div>
+      <p><input aria-label="End here" /></p>
+    </main>
+  </body>
+</html>

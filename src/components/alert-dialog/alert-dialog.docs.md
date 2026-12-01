@@ -113,7 +113,13 @@ value; see Dialog's known limits).
   <h2 slot="heading">Delete “Atlas”?</h2>
   <form method="dialog" id="project-form">
     <p>This deletes the project and its 128 files. Type <strong>Atlas</strong> to confirm.</p>
-    <label>Project name <input name="name" required pattern="Atlas" autocomplete="off" /></label>
+    <minnow-input
+      name="name"
+      required
+      pattern="Atlas"
+      autocomplete="off"
+      label="Project name"
+    ></minnow-input>
   </form>
   <button slot="footer" form="project-form" value="cancel" formnovalidate>Cancel</button>
   <button slot="footer" form="project-form" value="delete">Delete project</button>

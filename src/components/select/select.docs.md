@@ -21,15 +21,14 @@ import 'minnow/select'; // registers <minnow-select> and <minnow-option>
 ```
 
 ```html
-<minnow-select name="fruit">
-  <span slot="label">Favourite fruit</span>
+<minnow-select name="fruit" label="Favourite fruit">
   <minnow-option value="apple">Apple</minnow-option>
   <minnow-option value="banana" selected>Banana</minnow-option>
   <minnow-option value="cherry">Cherry</minnow-option>
 </minnow-select>
 ```
 
-Put the visible label in the `label` slot and the options in the default slot. Each option's
+Give the select a visible label with `label` (or the `label` slot, for markup) and put the options in the default slot. Each option's
 text is its label; its `value` attribute is what the form submits (without one, the text is
 the value). The `selected` attribute marks the default option, as on a native `<option>`.
 
@@ -43,7 +42,8 @@ A native `<select>` needs no JavaScript and is often the better choice. Use it w
 - you want the platform's own picker on phones and tablets, which is easier to use on touch
   screens for long lists;
 - you need several selected values (`multiple`), option groups (`<optgroup>`), or a list box
-  shown open (`size`), which `<minnow-select>` does not support.
+  shown open (`size`), which `<minnow-select>` does not support (for those, see
+  [Listbox](/components/listbox/)).
 
 Use `<minnow-select>` when you want:
 
@@ -65,8 +65,7 @@ With no `selected` option, the first option that is not disabled is selected.
 
 ```html
 <!-- example: default -->
-<minnow-select name="size">
-  <span slot="label">Size</span>
+<minnow-select name="size" label="Size">
   <minnow-option>Small</minnow-option>
   <minnow-option>Medium</minnow-option>
   <minnow-option>Large</minnow-option>
@@ -82,8 +81,7 @@ message next to the select.
 ```html
 <!-- example: placeholder-required -->
 <form id="sel-required-form">
-  <minnow-select name="country" required>
-    <span slot="label">Country</span>
+  <minnow-select name="country" required label="Country">
     <minnow-option value="">Choose a country</minnow-option>
     <minnow-option value="ca">Canada</minnow-option>
     <minnow-option value="mx">Mexico</minnow-option>
@@ -105,8 +103,7 @@ wins, as natively.
 
 ```html
 <!-- example: preselected -->
-<minnow-select name="shipping">
-  <span slot="label">Shipping</span>
+<minnow-select name="shipping" label="Shipping">
   <minnow-option value="standard">Standard (5–7 days)</minnow-option>
   <minnow-option value="express" selected>Express (2 days)</minnow-option>
   <minnow-option value="overnight">Overnight</minnow-option>
@@ -120,8 +117,7 @@ A disabled select cannot be focused or opened, and it is not submitted. A disabl
 
 ```html
 <!-- example: disabled -->
-<minnow-select name="plan" disabled>
-  <span slot="label">Plan</span>
+<minnow-select name="plan" disabled label="Plan">
   <minnow-option selected>Team</minnow-option>
   <minnow-option>Enterprise</minnow-option>
 </minnow-select>
@@ -134,8 +130,7 @@ clicking it does nothing.
 
 ```html
 <!-- example: disabled-option -->
-<minnow-select name="time">
-  <span slot="label">Delivery time</span>
+<minnow-select name="time" label="Delivery time">
   <minnow-option>Morning</minnow-option>
   <minnow-option disabled>Afternoon (full)</minnow-option>
   <minnow-option>Evening</minnow-option>
@@ -150,8 +145,7 @@ option.
 ```html
 <!-- example: form -->
 <form id="sel-form">
-  <minnow-select name="drink">
-    <span slot="label">Drink</span>
+  <minnow-select name="drink" label="Drink">
     <minnow-option value="coffee">Coffee</minnow-option>
     <minnow-option value="tea" selected>Tea</minnow-option>
     <minnow-option value="water">Water</minnow-option>
@@ -171,10 +165,10 @@ option.
 </script>
 ```
 
-### Label property only
+### Hidden label
 
-When the purpose is clear from what is around the select (a table column, a toolbar), use the
-`label` property for the accessible name instead of visible text.
+When the purpose is clear from what is around the select (a table column, a toolbar), give it a
+`label` and hide it with `hide-label`: it stays the select's accessible name.
 
 ```html
 <!-- example: label-property -->
@@ -192,7 +186,7 @@ When the purpose is clear from what is around the select (a table column, a tool
     <tr>
       <td>Ada</td>
       <td>
-        <minnow-select name="role-ada" label="Role for Ada">
+        <minnow-select name="role-ada" label="Role for Ada" hide-label>
           <minnow-option selected>Editor</minnow-option>
           <minnow-option>Viewer</minnow-option>
         </minnow-select>
@@ -210,8 +204,7 @@ Set `value` to change the selection, and listen for `change` to react to the use
 
 ```html
 <!-- example: controlled -->
-<minnow-select id="sel-theme" name="theme">
-  <span slot="label">Theme</span>
+<minnow-select id="sel-theme" name="theme" label="Theme">
   <minnow-option value="light">Light</minnow-option>
   <minnow-option value="dark">Dark</minnow-option>
   <minnow-option value="system" selected>Match the system</minnow-option>
@@ -241,8 +234,7 @@ up with the select's right edge.
 ```html
 <!-- example: rtl -->
 <div dir="rtl" lang="ar">
-  <minnow-select name="city">
-    <span slot="label">المدينة</span>
+  <minnow-select name="city" label="المدينة">
     <minnow-option selected>القاهرة</minnow-option>
     <minnow-option>عمّان</minnow-option>
     <minnow-option>بيروت</minnow-option>
@@ -274,8 +266,7 @@ token covers. See `docs/theming.md`.
   }
 </style>
 <div class="sel-rounded">
-  <minnow-select name="flavour">
-    <span slot="label">Flavour</span>
+  <minnow-select name="flavour" label="Flavour">
     <minnow-option>Vanilla</minnow-option>
     <minnow-option selected>Chocolate</minnow-option>
     <minnow-option>Strawberry</minnow-option>
@@ -303,7 +294,7 @@ complete reference. Summary:
 | `disabled`                                                        | `disabled` | `boolean`             | `false`                    | Removes it from the Tab order, blocks opening, and leaves it out of form data and validation.                        |
 | `required`                                                        | `required` | `boolean`             | `false`                    | An option other than the placeholder (a first option with an empty value) must be selected.                          |
 | `name`                                                            | `name`     | `string`              | `''`                       | Form field name. Nothing is submitted while it is empty.                                                             |
-| `label`                                                           | `label`    | `string \| undefined` | `undefined`                | Accessible name when there is no visible label. Replaces the `label` slot as the name.                               |
+| `label`                                                           | `label`    | `string \| undefined` | `undefined`                | Visible label as text; the `label` slot wins (markup). `hide-label` hides it and keeps it as the name.               |
 | `form`, `labels`, `validity`, `validationMessage`, `willValidate` | none       | as native             | n/a                        | Read-only, as on a native `<select>`.                                                                                |
 
 ### Events
@@ -322,17 +313,17 @@ selected. Native `click`, `focus`, `blur`, and `keydown` pass through from the c
 
 ### Slots
 
-| Slot      | Description                                                                |
-| --------- | -------------------------------------------------------------------------- |
-| (default) | `<minnow-option>` elements. Other content is ignored.                      |
-| `label`   | Visible label text. Names the select; clicking it focuses without opening. |
+| Slot      | Description                                                                                                        |
+| --------- | ------------------------------------------------------------------------------------------------------------------ |
+| (default) | `<minnow-option>` elements. Other content is ignored.                                                              |
+| `label`   | Visible label, for markup; wins over the `label` attribute. Names the select; clicking it focuses without opening. |
 
 ### Parts
 
 | Part      | Description                                                                                                                        |
 | --------- | ---------------------------------------------------------------------------------------------------------------------------------- |
 | `base`    | Root; wraps the label, the combobox, and the list.                                                                                 |
-| `label`   | The visible label. Hidden when the `label` slot is empty.                                                                          |
+| `label`   | The visible label. Hidden when there's no label at all.                                                                            |
 | `trigger` | The combobox; shows the value and the icon; carries the focus outline.                                                             |
 | `value`   | Text of the selected option.                                                                                                       |
 | `icon`    | The open indicator.                                                                                                                |
@@ -411,7 +402,8 @@ The generated API above covers `<minnow-select>`. Its methods and the `<minnow-o
 - **Moving through the list never changes the value.** It changes only when the user chooses
   an option. Leaving the select while the list is open (Tab, or clicking elsewhere) chooses the
   active option, as in the APG example; Escape and clicking the select again do not.
-- **Name:** use the `label` slot, or the `label` property when there is no visible text. An
+- **Name:** the visible label, from `label` or the `label` slot (the slot wins); `hide-label`
+  hides it and keeps it as the name. An
   `aria-label` or `aria-labelledby` on `<minnow-select>` itself is not used, and an external
   `<label for>` focuses the select but does not name it.
 - **Descriptions:** a `<minnow-tooltip for>` describes the select. An `aria-describedby` on
@@ -440,17 +432,17 @@ The generated API above covers `<minnow-select>`. Its methods and the `<minnow-o
   scrolling inside a short box, instead of opening upward where there is more room.
 - **Click listeners:** when the user clicks an option, `input` and `change` fire before your
   `click` listeners on `<minnow-select>` see the click.
-- Not supported: `multiple`, option groups, `size`, rich content in options, and searching
-  (that will be the Combobox).
+- Not supported: `multiple`, option groups, `size`, rich content in options, and searching (use
+  [Combobox](/components/combobox/)).
 
 ## Do and don't
 
-| Do                                                                                             | Don't                                                                                          |
-| ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| Give every select a visible label in the `label` slot, or a `label` property.                  | Rely on the placeholder option as the label; it disappears once something is chosen.           |
-| Use a first option with `value=""` as the placeholder, and `required` when a choice is needed. | Add a placeholder to a select that already has a sensible default.                             |
-| Keep option text short and distinct at the start, so typing a letter finds it.                 | Start many options with the same words ("Option A", "Option B").                               |
-| Use a native `<select>` when its look is fine or you need `multiple` or option groups.         | Use a select for two or three choices that fit on screen; radio buttons show them all at once. |
-| Use a select for a list people can scan; for very long lists, consider a searchable combobox.  | Put links, icons, or other markup in options; only the text is shown.                          |
-| Listen for `change` for user choices, and update your own state when you set `value`.          | Expect `change` when your code sets `value`.                                                   |
-| Theme with tokens, then `::part()`, and check contrast afterwards.                             | Style internals with selectors that pierce the shadow root.                                    |
+| Do                                                                                                     | Don't                                                                                          |
+| ------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------- |
+| Give every select a visible label in the `label` slot, or a `label` property.                          | Rely on the placeholder option as the label; it disappears once something is chosen.           |
+| Use a first option with `value=""` as the placeholder, and `required` when a choice is needed.         | Add a placeholder to a select that already has a sensible default.                             |
+| Keep option text short and distinct at the start, so typing a letter finds it.                         | Start many options with the same words ("Option A", "Option B").                               |
+| Use a native `<select>` when its look is fine or you need `multiple` or option groups.                 | Use a select for two or three choices that fit on screen; radio buttons show them all at once. |
+| Use a select for a list people can scan; for very long lists, use a [Combobox](/components/combobox/). | Put links, icons, or other markup in options; only the text is shown.                          |
+| Listen for `change` for user choices, and update your own state when you set `value`.                  | Expect `change` when your code sets `value`.                                                   |
+| Theme with tokens, then `::part()`, and check contrast afterwards.                                     | Style internals with selectors that pierce the shadow root.                                    |

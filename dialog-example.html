@@ -112,10 +112,10 @@
         <minnow-dialog id="rename-dialog">
           <h2 slot="heading">Rename project</h2>
           <form method="dialog" id="rename-form">
-            <label>New name <input name="name" required autocomplete="off" /></label>
+            <minnow-input name="name" required autocomplete="off" label="New name"></minnow-input>
           </form>
-          <button slot="footer" form="rename-form" value="cancel" formnovalidate>Cancel</button>
           <button slot="footer" form="rename-form" value="save">Save</button>
+          <button slot="footer" form="rename-form" value="cancel" formnovalidate>Cancel</button>
         </minnow-dialog>
 
         <script>

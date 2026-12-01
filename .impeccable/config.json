@@ -74,6 +74,33 @@
         ],
         "createdAt": "2026-11-30T03:32:06.000Z",
         "reason": "Claude: generated Stage 9 screen-reader test fixture using browser default type; not a designed page"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "utilities-example.html"
+        ],
+        "createdAt": "2026-11-30T04:10:00.000Z",
+        "reason": "Claude: generated Stage 9 screen-reader test fixture using browser default type; not a designed page"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "input-example.html"
+        ],
+        "createdAt": "2026-11-30T05:40:00.000Z",
+        "reason": "Claude: generated Stage 9 screen-reader test fixture using browser default type; not a designed page"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "slider-example.html"
+        ],
+        "createdAt": "2026-11-30T06:20:00.000Z",
+        "reason": "Claude: generated Stage 9 screen-reader test fixture using browser default type; not a designed page"
       }
     ]
   }

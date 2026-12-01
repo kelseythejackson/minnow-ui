@@ -1,0 +1,33 @@
+---
+/**
+ * Starlight Header override (Figma: "Chosen: Search first, offset fill", Top bar): the site
+ * title with a "Docs" badge, then the section links and GitHub at the inline end. Search moves to
+ * the top of the sidebar (Sidebar.astro). The theme picker isn't in the Figma frame; it stays at
+ * the end so the light and dark themes can still be chosen. Below 50rem the links move into the
+ * sidebar's menu, as Starlight does with its own header items.
+ */
+import ThemeSelect from 'virtual:starlight/components/ThemeSelect';
+import { currentSection, repository, sections } from '../data/nav.mjs';
+
+const current = currentSection(Astro.url.pathname);
+---
+
+<div class="docs-header">
+  <a class="docs-header__title" href="/">Minnow</a>
+  <span class="docs-header__badge">Docs</span>
+  <nav class="docs-header__nav" aria-label="Sections">
+    <ul>
+      {
+        sections.map((s) => (
+          <li>
+            <a href={s.href} aria-current={s === current ? 'true' : undefined}>
+              {s.label}
+            </a>
+          </li>
+        ))
+      }
+      <li><a href={repository}>GitHub</a></li>
+    </ul>
+  </nav>
+  <div class="docs-header__theme"><ThemeSelect /></div>
+</div>

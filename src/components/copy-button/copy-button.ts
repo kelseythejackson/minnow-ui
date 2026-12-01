@@ -44,12 +44,17 @@ const ERROR_ICON = icon(
   svg`<circle cx="8" cy="8" r="5.75" /><path d="M8 5v3.5" /><circle cx="8" cy="11" r=".25" />`,
 );
 
-/** True for elements whose text is their `value`. */
-function hasValue(el: Element): el is HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement {
+/**
+ * True for elements whose text is their `value`: native form controls and `<minnow-input>`,
+ * whose text lives in its shadow root (its light-DOM text is the label and hint).
+ */
+function hasValue(el: Element): el is Element & { value: string } {
   return (
     el instanceof HTMLInputElement ||
     el instanceof HTMLTextAreaElement ||
-    el instanceof HTMLSelectElement
+    el instanceof HTMLSelectElement ||
+    (el.localName === 'minnow-input' &&
+      typeof (el as Element & { value?: unknown }).value === 'string')
   );
 }
 
@@ -118,7 +123,7 @@ export class MinnowCopyButton extends FormAssociatedMixin(LitElement) {
 
   /**
    * ID of the element to copy from, in the button's own tree. Copies the `value` of an
-   * `input`, `textarea`, or `select`, and the `textContent` of anything else.
+   * `input`, `textarea`, `select`, or `minnow-input`, and the `textContent` of anything else.
    */
   @property() from = '';
 

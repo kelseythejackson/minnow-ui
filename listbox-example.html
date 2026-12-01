@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Listbox test page</title>
+    <link rel="stylesheet" href="/src/tokens/tokens.css" />
+    <link rel="stylesheet" href="/src/utilities/layout.css" />
+    <link rel="stylesheet" href="/src/utilities/style.css" />
+    <style>
+      body {
+        font-family: system-ui, sans-serif;
+        line-height: 1.5;
+        margin: 0;
+        padding: 1rem;
+        color: var(--minnow-color-text);
+        background: var(--minnow-color-surface);
+      }
+      main {
+        max-inline-size: 48rem;
+        margin-inline: auto;
+      }
+      .stage9-example {
+        margin-block: 2rem;
+        padding-block-start: 1rem;
+        border-block-start: 1px solid var(--minnow-color-border-subtle);
+      }
+      .stage9-label {
+        font-size: 1.25rem;
+        margin: 0 0 0.75rem;
+      }
+    </style>
+    <script type="importmap">
+      {
+        "imports": {
+          "lit": "/node_modules/lit/index.js",
+          "lit/": "/node_modules/lit/",
+          "lit-html": "/node_modules/lit-html/lit-html.js",
+          "lit-html/": "/node_modules/lit-html/",
+          "lit-element/": "/node_modules/lit-element/",
+          "@lit/reactive-element": "/node_modules/@lit/reactive-element/reactive-element.js",
+          "@lit/reactive-element/": "/node_modules/@lit/reactive-element/"
+        }
+      }
+    </script>
+    <script type="module" src="/dist/index.js"></script>
+  </head>
+  <body>
+    <main>
+      <h1>Listbox test page</h1>
+      <p>
+        Stage 9 test page, generated from
+        <code>src/components/listbox/listbox.docs.md</code>. Scenarios and steps:
+        <code>src/components/listbox/listbox.spec.md</code>, "Screen reader results".
+      </p>
+      <p><input aria-label="Start here" /></p>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: default</h2>
+        <minnow-listbox name="size" label="Size">
+          <minnow-option>Small</minnow-option>
+          <minnow-option>Medium</minnow-option>
+          <minnow-option>Large</minnow-option>
+          <minnow-option>Extra large</minnow-option>
+        </minnow-listbox>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: multiple</h2>
+        <minnow-listbox name="days" label="Delivery days" multiple>
+          <minnow-option value="mon" selected>Monday</minnow-option>
+          <minnow-option value="tue">Tuesday</minnow-option>
+          <minnow-option value="wed" selected>Wednesday</minnow-option>
+          <minnow-option value="thu">Thursday</minnow-option>
+          <minnow-option value="fri">Friday</minnow-option>
+        </minnow-listbox>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: groups</h2>
+        <minnow-listbox name="toppings" label="Toppings" multiple>
+          <minnow-option-group label="Vegetables">
+            <minnow-option selected>Peppers</minnow-option>
+            <minnow-option>Onions</minnow-option>
+            <minnow-option>Olives</minnow-option>
+          </minnow-option-group>
+          <minnow-option-group label="Meat">
+            <minnow-option>Ham</minnow-option>
+            <minnow-option>Chicken</minnow-option>
+          </minnow-option-group>
+          <minnow-option-group label="Sold out" disabled>
+            <minnow-option>Anchovies</minnow-option>
+          </minnow-option-group>
+        </minnow-listbox>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: manual</h2>
+        <minnow-listbox id="lb-manual" label="Preview a theme" activation="manual">
+          <minnow-option value="paper">Paper</minnow-option>
+          <minnow-option value="ink">Ink</minnow-option>
+          <minnow-option value="sea">Sea</minnow-option>
+        </minnow-listbox>
+        <p id="lb-manual-status">Previewing: nothing yet</p>
+        <script>
+          {
+            const listbox = document.querySelector('#lb-manual');
+            listbox.addEventListener('change', () => {
+              document.querySelector('#lb-manual-status').textContent =
+                `Previewing: ${listbox.value}`;
+            });
+          }
+        </script>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: disabled</h2>
+        <div class="mn-stack mn-stack--gap-4">
+          <minnow-listbox label="Seat" name="seat">
+            <minnow-option>Window</minnow-option>
+            <minnow-option disabled>Middle (taken)</minnow-option>
+            <minnow-option>Aisle</minnow-option>
+          </minnow-listbox>
+          <minnow-listbox label="Meal" disabled>
+            <minnow-option selected>Standard</minnow-option>
+            <minnow-option>Vegetarian</minnow-option>
+          </minnow-listbox>
+        </div>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: form</h2>
+        <form id="lb-form" class="mn-stack mn-stack--gap-4">
+          <minnow-listbox name="topics" label="Topics to follow" multiple required>
+            <minnow-option value="design">Design</minnow-option>
+            <minnow-option value="code">Code</minnow-option>
+            <minnow-option value="research">Research</minnow-option>
+          </minnow-listbox>
+          <div>
+            <minnow-button type="submit">Save</minnow-button>
+            <minnow-button type="reset">Reset</minnow-button>
+          </div>
+          <output id="lb-form-out"></output>
+        </form>
+        <script>
+          {
+            const form = document.querySelector('#lb-form');
+            form.addEventListener('submit', (event) => {
+              event.preventDefault();
+              const topics = new FormData(form).getAll('topics');
+              document.querySelector('#lb-form-out').textContent = `Saved: ${topics.join(', ')}`;
+            });
+          }
+        </script>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: hidden-label</h2>
+        <section>
+          <h3>Sort by</h3>
+          <minnow-listbox label="Sort by" hide-label name="sort">
+            <minnow-option selected>Newest</minnow-option>
+            <minnow-option>Oldest</minnow-option>
+            <minnow-option>Most popular</minnow-option>
+          </minnow-listbox>
+        </section>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: controlled</h2>
+        <minnow-listbox id="lb-ctl" label="Columns" multiple>
+          <minnow-option value="name" selected>Name</minnow-option>
+          <minnow-option value="email">Email</minnow-option>
+          <minnow-option value="phone">Phone</minnow-option>
+          <minnow-option value="city">City</minnow-option>
+        </minnow-listbox>
+        <p>
+          <minnow-button id="lb-ctl-all">Show all</minnow-button>
+          <minnow-button id="lb-ctl-none">Show none</minnow-button>
+          <span id="lb-ctl-status">Showing: name</span>
+        </p>
+        <script>
+          {
+            const listbox = document.querySelector('#lb-ctl');
+            const status = document.querySelector('#lb-ctl-status');
+            const show = () =>
+              (status.textContent = `Showing: ${
+                listbox.selectedOptions.map((o) => o.value).join(', ') || 'nothing'
+              }`);
+            listbox.addEventListener('change', show);
+            document.querySelector('#lb-ctl-all').addEventListener('click', () => {
+              listbox.selectAll(); // no change event: update the status yourself
+              show();
+            });
+            document.querySelector('#lb-ctl-none').addEventListener('click', () => {
+              listbox.deselectAll();
+              show();
+            });
+          }
+        </script>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: long</h2>
+        <minnow-listbox name="country" label="Country">
+          <minnow-option>Argentina</minnow-option>
+          <minnow-option>Australia</minnow-option>
+          <minnow-option>Brazil</minnow-option>
+          <minnow-option>Canada</minnow-option>
+          <minnow-option>Denmark</minnow-option>
+          <minnow-option>Egypt</minnow-option>
+          <minnow-option>France</minnow-option>
+          <minnow-option>Germany</minnow-option>
+          <minnow-option>India</minnow-option>
+          <minnow-option>Japan</minnow-option>
+          <minnow-option>Kenya</minnow-option>
+          <minnow-option>Mexico</minnow-option>
+          <minnow-option>New Zealand</minnow-option>
+          <minnow-option>Norway</minnow-option>
+          <minnow-option>Portugal</minnow-option>
+          <minnow-option>Spain</minnow-option>
+        </minnow-listbox>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: rtl</h2>
+        <div dir="rtl" lang="ar">
+          <minnow-listbox name="city" label="المدينة">
+            <minnow-option selected>القاهرة</minnow-option>
+            <minnow-option>عمّان</minnow-option>
+            <minnow-option>بيروت</minnow-option>
+          </minnow-listbox>
+        </div>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: themed</h2>
+        <style>
+          .lb-themed {
+            --minnow-listbox-radius: 0.75rem;
+            --minnow-listbox-border-color: #1c43b3;
+            --minnow-listbox-option-bg-selected: #dce6fd;
+            --minnow-listbox-option-fg-selected: #111d45;
+            --minnow-listbox-max-block-size: 10rem;
+          }
+          .lb-themed minnow-listbox::part(group-label) {
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+          }
+        </style>
+        <div class="lb-themed">
+          <minnow-listbox name="flavour" label="Flavours" multiple>
+            <minnow-option-group label="Classic">
+              <minnow-option selected>Vanilla</minnow-option>
+              <minnow-option>Chocolate</minnow-option>
+              <minnow-option>Strawberry</minnow-option>
+            </minnow-option-group>
+            <minnow-option-group label="Seasonal">
+              <minnow-option>Pistachio</minnow-option>
+              <minnow-option>Mango</minnow-option>
+            </minnow-option-group>
+          </minnow-listbox>
+        </div>
+      </div>
+      <p><input aria-label="End here" /></p>
+    </main>
+  </body>
+</html>

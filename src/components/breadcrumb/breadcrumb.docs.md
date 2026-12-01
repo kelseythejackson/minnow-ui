@@ -102,7 +102,7 @@ it.
 
 ```html
 <!-- example: wrap -->
-<div style="max-inline-size: 16rem">
+<div class="mn-max-width--xs">
   <minnow-breadcrumb>
     <minnow-breadcrumb-item href="/">Home</minnow-breadcrumb-item>
     <minnow-breadcrumb-item href="/accessibility/">Accessibility</minnow-breadcrumb-item>

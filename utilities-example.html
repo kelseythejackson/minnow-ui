@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Utilities test page</title>
+    <link rel="stylesheet" href="/src/tokens/tokens.css" />
+    <link rel="stylesheet" href="/src/utilities/layout.css" />
+    <link rel="stylesheet" href="/src/utilities/style.css" />
+    <style>
+      body {
+        font-family: system-ui, sans-serif;
+        line-height: 1.5;
+        margin: 0;
+        padding: 1rem;
+        color: var(--minnow-color-text);
+        background: var(--minnow-color-surface);
+      }
+      main {
+        max-inline-size: 48rem;
+        margin-inline: auto;
+      }
+      .stage9-example {
+        margin-block: 2rem;
+        padding-block-start: 1rem;
+        border-block-start: 1px solid var(--minnow-color-border-subtle);
+      }
+      .stage9-label {
+        font-size: 1rem;
+        margin: 0 0 0.75rem;
+      }
+    </style>
+    <script type="importmap">
+      {
+        "imports": {
+          "lit": "/node_modules/lit/index.js",
+          "lit/": "/node_modules/lit/",
+          "lit-html": "/node_modules/lit-html/lit-html.js",
+          "lit-html/": "/node_modules/lit-html/",
+          "lit-element/": "/node_modules/lit-element/",
+          "@lit/reactive-element": "/node_modules/@lit/reactive-element/reactive-element.js",
+          "@lit/reactive-element/": "/node_modules/@lit/reactive-element/"
+        }
+      }
+    </script>
+    <script type="module" src="/dist/index.js"></script>
+  </head>
+  <body>
+    <main>
+      <h1>Utilities test page</h1>
+      <p>
+        Stage 9 test page, generated from <code>src/utilities/utilities.docs.md</code>. Scenarios
+        and steps: <code>src/utilities/utilities.spec.md</code>, "Screen reader results".
+      </p>
+      <p><input aria-label="Start here" /></p>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: stack</h2>
+        <div class="mn-stack mn-gap--3 mn-max-width--sm">
+          <h3 class="mn-text--lg">Plan</h3>
+          <p>Unlimited projects, five members.</p>
+          <minnow-button>Choose plan</minnow-button>
+        </div>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: stack-split</h2>
+        <div
+          class="mn-stack mn-stack--split-after-2 mn-border mn-rounded--box mn-max-width--xs"
+          style="block-size: 14rem; padding: var(--minnow-space-4)"
+        >
+          <h3 class="mn-text--lg">Team</h3>
+          <p>Shared billing and roles.</p>
+          <minnow-button>Upgrade</minnow-button>
+        </div>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: cluster</h2>
+        <div class="mn-cluster">
+          <minnow-button>Save</minnow-button>
+          <minnow-button>Save as draft</minnow-button>
+          <minnow-button>Cancel</minnow-button>
+        </div>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: split</h2>
+        <div class="mn-split mn-width--full">
+          <strong>3 items selected</strong>
+          <div class="mn-cluster">
+            <minnow-button>Move</minnow-button>
+            <minnow-button>Delete</minnow-button>
+          </div>
+        </div>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: flank</h2>
+        <div class="mn-flank mn-width--full" style="--mn-flank-size: 12rem">
+          <nav
+            aria-label="Sections"
+            class="mn-bg--raised mn-rounded--box"
+            style="padding: var(--minnow-space-3)"
+          >
+            Sections
+          </nav>
+          <div class="mn-border mn-rounded--box" style="padding: var(--minnow-space-3)">
+            Main content. Narrow the window and the sections move above it.
+          </div>
+        </div>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: frame</h2>
+        <div class="mn-frame mn-frame--4x3 mn-rounded--box" style="inline-size: 16rem">
+          <img
+            alt="A gradient from blue to green"
+            src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 3'%3E%3ClinearGradient id='g'%3E%3Cstop stop-color='%231c43b3'/%3E%3Cstop offset='1' stop-color='%23186433'/%3E%3C/linearGradient%3E%3Crect width='4' height='3' fill='url(%23g)'/%3E%3C/svg%3E"
+          />
+        </div>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: grid-responsive</h2>
+        <ul
+          class="mn-reset-list mn-grid mn-grid--cols-1 mn-grid--cols-2@sm mn-grid--cols-4@lg mn-width--full"
+          role="list"
+        >
+          <li class="mn-bg--raised mn-rounded--box" style="padding: var(--minnow-space-3)">One</li>
+          <li class="mn-bg--raised mn-rounded--box" style="padding: var(--minnow-space-3)">Two</li>
+          <li class="mn-bg--raised mn-rounded--box" style="padding: var(--minnow-space-3)">
+            Three
+          </li>
+          <li class="mn-bg--raised mn-rounded--box" style="padding: var(--minnow-space-3)">Four</li>
+        </ul>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: grid-fit</h2>
+        <div class="mn-grid mn-grid--fit mn-gap--3 mn-width--full" style="--mn-grid-min: 10rem">
+          <div class="mn-border mn-rounded--box" style="padding: var(--minnow-space-3)">Fits</div>
+          <div class="mn-border mn-rounded--box" style="padding: var(--minnow-space-3)">
+            as many
+          </div>
+          <div class="mn-border mn-rounded--box" style="padding: var(--minnow-space-3)">
+            columns
+          </div>
+          <div class="mn-border mn-rounded--box" style="padding: var(--minnow-space-3)">
+            as there's room for
+          </div>
+        </div>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: flex</h2>
+        <div
+          class="mn-flex mn-flex--column mn-flex--row@md mn-align--center mn-justify--between mn-gap--4 mn-width--full"
+        >
+          <span class="mn-text--xl mn-weight--strong">Minnow</span>
+          <span class="mn-fg--subtle">A column on narrow screens, a row from md up.</span>
+        </div>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: gaps</h2>
+        <div class="mn-cluster mn-gap--8"><span>Wide</span><span>gaps</span><span>here</span></div>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: color</h2>
+        <div class="mn-stack mn-gap--2 mn-width--full">
+          <p
+            class="mn-bg--info mn-border mn-border--info mn-rounded--box"
+            style="padding: var(--minnow-space-3)"
+          >
+            Your trial ends in 3 days.
+          </p>
+          <p
+            class="mn-bg--danger mn-border mn-border--danger mn-rounded--box"
+            style="padding: var(--minnow-space-3)"
+          >
+            Payment failed.
+          </p>
+          <p>
+            <span class="mn-fg--subtle">Last saved</span>
+            <span class="mn-fg--success">2 minutes ago</span>
+          </p>
+        </div>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: resets</h2>
+        <nav aria-label="Footer">
+          <ul class="mn-reset-list mn-cluster mn-gap--4" role="list">
+            <li><a href="#about">About</a></li>
+            <li><a href="#help">Help</a></li>
+            <li>
+              <button class="mn-reset-button mn-fg--link" type="button">Cookie settings</button>
+            </li>
+          </ul>
+        </nav>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: prose</h2>
+        <article class="mn-prose">
+          <h2>Release notes</h2>
+          <p>
+            This release adds <a href="#utilities">utility classes</a> for layout and style, and a
+            <code>--minnow-measure</code> token.
+          </p>
+          <ul>
+            <li>Stacks, clusters, and grids</li>
+            <li>Text sizes from the type tokens</li>
+          </ul>
+          <blockquote>Layouts space their children with gap, not margins.</blockquote>
+        </article>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: defined</h2>
+        <div class="mn-defined mn-cluster">
+          <minnow-button>Defined: shown</minnow-button>
+          <minnow-not-yet-defined>Never defined: hidden</minnow-not-yet-defined>
+        </div>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: rounding</h2>
+        <div class="mn-cluster mn-gap--4">
+          <span
+            class="mn-bg--raised mn-border mn-rounded--control"
+            style="padding: var(--minnow-space-2)"
+            >control</span
+          >
+          <span
+            class="mn-bg--raised mn-border mn-rounded--box"
+            style="padding: var(--minnow-space-2)"
+            >box</span
+          >
+          <span
+            class="mn-bg--raised mn-border mn-rounded--full"
+            style="padding: var(--minnow-space-2)"
+            >full</span
+          >
+        </div>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: text</h2>
+        <div class="mn-stack mn-gap--1">
+          <p class="mn-text--sm mn-tracking--wide mn-fg--subtle">CHANGELOG</p>
+          <p class="mn-text--2xl mn-text--3xl@md mn-weight--strong mn-leading--tight">
+            Version 1.0
+          </p>
+          <p class="mn-leading--loose">Bigger headings from md up.</p>
+        </div>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: truncate</h2>
+        <div class="mn-stack mn-gap--2 mn-max-width--xs">
+          <p class="mn-truncate">A long file name that doesn't fit on one line.pdf</p>
+          <p class="mn-clamp--2">
+            A summary that runs to several lines is cut after the second one, with an ellipsis at
+            the end of what's shown.
+          </p>
+        </div>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: visually-hidden</h2>
+        <a class="mn-visually-hidden--focusable" href="#main">Skip to content</a>
+        <a href="#report">Download<span class="mn-visually-hidden"> the 2026 report (PDF)</span></a>
+      </div>
+    </main>
+  </body>
+</html>

@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Meter test page</title>
     <link rel="stylesheet" href="/src/tokens/tokens.css" />
+    <link rel="stylesheet" href="/src/utilities/layout.css" />
+    <link rel="stylesheet" href="/src/utilities/style.css" />
     <style>
       body {
         font-family: system-ui, sans-serif;
@@ -53,24 +55,22 @@
       <p><input aria-label="Start here" /></p>
       <div class="stage9-example">
         <h2 class="stage9-label">Example: default</h2>
-        <minnow-meter value="0.6" style="max-inline-size: 24rem">
-          <span slot="label">Battery</span>
-        </minnow-meter>
+        <minnow-meter class="mn-max-width--md" value="0.6" label="Battery"> </minnow-meter>
       </div>
       <div class="stage9-example">
         <h2 class="stage9-label">Example: value-text</h2>
         <minnow-meter
+          class="mn-max-width--md"
           value="72"
           max="100"
           value-text="72 GB of 100 GB used"
-          style="max-inline-size: 24rem"
+          label="Storage"
         >
-          <span slot="label">Storage</span>
         </minnow-meter>
       </div>
       <div class="stage9-example">
         <h2 class="stage9-label">Example: regions</h2>
-        <div style="display: grid; gap: 1rem; max-inline-size: 24rem">
+        <div class="mn-stack mn-max-width--md">
           <minnow-meter
             value="35"
             max="100"
@@ -78,8 +78,8 @@
             high="85"
             optimum="20"
             value-text="35 GB used"
+            label="Storage (plenty left)"
           >
-            <span slot="label">Storage (plenty left)</span>
           </minnow-meter>
           <minnow-meter
             value="72"
@@ -88,8 +88,8 @@
             high="85"
             optimum="20"
             value-text="72 GB used, filling up"
+            label="Storage (filling up)"
           >
-            <span slot="label">Storage (filling up)</span>
           </minnow-meter>
           <minnow-meter
             value="92"
@@ -98,14 +98,14 @@
             high="85"
             optimum="20"
             value-text="92 GB used, almost full"
+            label="Storage (almost full)"
           >
-            <span slot="label">Storage (almost full)</span>
           </minnow-meter>
         </div>
       </div>
       <div class="stage9-example">
         <h2 class="stage9-label">Example: label</h2>
-        <p style="max-inline-size: 24rem">
+        <p class="mn-max-width--md">
           Password strength
           <minnow-meter
             value="2"
@@ -121,13 +121,13 @@
       <div class="stage9-example">
         <h2 class="stage9-label">Example: update</h2>
         <minnow-meter
+          class="mn-max-width--md"
           id="signal-meter"
           value="3"
           max="5"
           value-text="3 of 5 bars"
-          style="max-inline-size: 24rem"
+          label="Signal"
         >
-          <span slot="label">Signal</span>
         </minnow-meter>
         <minnow-button id="signal-button">Move closer</minnow-button>
 
@@ -141,10 +141,8 @@
       </div>
       <div class="stage9-example">
         <h2 class="stage9-label">Example: rtl</h2>
-        <div dir="rtl" lang="ar" style="max-inline-size: 24rem">
-          <minnow-meter value="0.4" value-text="٤٠٪">
-            <span slot="label">البطارية</span>
-          </minnow-meter>
+        <div class="mn-max-width--md" dir="rtl" lang="ar">
+          <minnow-meter value="0.4" value-text="٤٠٪" label="البطارية"> </minnow-meter>
         </div>
       </div>
       <div class="stage9-example">
@@ -157,12 +155,11 @@
           }
         </style>
         <minnow-meter
-          class="thick-meter"
+          class="thick-meter mn-max-width--md"
           value="0.45"
           value-text="45%"
-          style="max-inline-size: 24rem"
+          label="Upload quota"
         >
-          <span slot="label">Upload quota</span>
         </minnow-meter>
       </div>
     </main>

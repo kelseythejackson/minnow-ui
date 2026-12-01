@@ -139,21 +139,38 @@ describe('minnow-checkbox', () => {
       await expect(input.form).to.equal(null);
     });
 
-    it('Accessible name: default-slot text is inside the shadow label; label sets aria-label', async () => {
+    it('Accessible name: default-slot text, or the label attribute as its fallback, inside the shadow label', async () => {
       const el = await fixture<MinnowCheckbox>(html`<minnow-checkbox>Agree</minnow-checkbox>`);
       const input = control(el);
       const slot = input.closest('label')!.querySelector('slot:not([name])') as HTMLSlotElement;
-      await expect(slot.assignedNodes().map((n) => n.textContent)).to.deep.equal(['Agree']);
+      const text = () =>
+        slot
+          .assignedNodes({ flatten: true })
+          .map((n) => n.textContent)
+          .join('')
+          .trim();
+      await expect(text()).to.equal('Agree');
       await expect(input.labels?.length).to.equal(1);
-      await expect(input.hasAttribute('aria-label')).to.equal(false);
-
+      // The slot wins over the attribute (CLAUDE.md section 6, Labels).
       el.label = 'Accept terms';
       await el.updateComplete;
-      await expect(input.getAttribute('aria-label')).to.equal('Accept terms');
-
-      el.label = '';
+      await expect(text()).to.equal('Agree');
+      el.textContent = '';
       await el.updateComplete;
-      await expect(input.hasAttribute('aria-label')).to.equal(false);
+      await expect([text(), input.hasAttribute('aria-label')].join()).to.equal(
+        'Accept terms,false',
+      );
+    });
+
+    it('hide-label: the label is visually hidden and still names the checkbox', async () => {
+      const el = await fixture<MinnowCheckbox>(
+        html`<minnow-checkbox label="Agree" hide-label></minnow-checkbox>`,
+      );
+      const label = el.shadowRoot!.querySelector<HTMLElement>('[part="label"]')!;
+      const r = label.getBoundingClientRect();
+      await expect([r.width <= 1, r.height <= 1, control(el).labels?.length].join()).to.equal(
+        'true,true,1',
+      );
     });
 
     it('Accessible name: an external <label for> does not name it (section 5), so axe fails', async () => {

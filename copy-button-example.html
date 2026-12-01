@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Copy button test page</title>
     <link rel="stylesheet" href="/src/tokens/tokens.css" />
+    <link rel="stylesheet" href="/src/utilities/layout.css" />
+    <link rel="stylesheet" href="/src/utilities/style.css" />
     <style>
       body {
         font-family: system-ui, sans-serif;
@@ -62,11 +64,16 @@
       </div>
       <div class="stage9-example">
         <h2 class="stage9-label">Example: from-input</h2>
-        <p>
-          <label for="cb-link">Share link</label>
-          <input id="cb-link" value="https://example.com/invite/4c7f" readonly size="30" />
-          <minnow-copy-button from="cb-link">Copy link</minnow-copy-button>
-        </p>
+        <div class="mn-cluster mn-gap--3 mn-align--end mn-width--lg">
+          <minnow-input
+            id="cb-link"
+            value="https://example.com/invite/4c7f"
+            readonly
+            style="flex: 1"
+            label="Share link"
+          ></minnow-input
+          ><minnow-copy-button from="cb-link">Copy link</minnow-copy-button>
+        </div>
       </div>
       <div class="stage9-example">
         <h2 class="stage9-label">Example: icon-only</h2>

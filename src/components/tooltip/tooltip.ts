@@ -2,7 +2,7 @@ import { LitElement, html } from 'lit';
 import { customElement, property } from 'lit/decorators.js';
 import type { PropertyValues } from 'lit';
 import { OpenContractMixin } from '../../internal/open-contract.js';
-import { addDescription, removeDescription } from '../../internal/describedby-controller.js';
+import { addDescriptionToAll, removeDescription } from '../../internal/describedby-controller.js';
 import { anchoredPopupStyles, hideAnchored, showAnchored } from '../../internal/anchored-popup.js';
 import { styles } from './tooltip.styles.js';
 
@@ -80,7 +80,7 @@ export class MinnowTooltip extends OpenContractMixin(LitElement) {
 
   /** The trigger currently linked, and the element that carries the description. */
   private linkedTrigger: Element | null = null;
-  private linkedTarget: Element | null = null;
+  private linkedTargets: Element[] = [];
 
   /** Where the user's pointer and keyboard focus are (spec, behaviour rules B1–B4). */
   private pointerOnTrigger = false;
@@ -171,7 +171,7 @@ export class MinnowTooltip extends OpenContractMixin(LitElement) {
 
   protected override updated(changed: PropertyValues<this>): void {
     super.updated(changed);
-    if (this.trigger !== this.linkedTrigger || !this.linkedTarget) this.linkTrigger();
+    if (this.trigger !== this.linkedTrigger || !this.linkedTargets.length) this.linkTrigger();
     if (changed.has('open')) {
       const popover = this.renderRoot.querySelector<HTMLElement>('[part="base"]')!;
       if (this.open && this.trigger instanceof HTMLElement) {
@@ -320,12 +320,12 @@ export class MinnowTooltip extends OpenContractMixin(LitElement) {
     trigger.addEventListener('pointerleave', this.handleTriggerPointerLeave as EventListener);
     trigger.addEventListener('focusin', this.handleTriggerFocusIn);
     trigger.addEventListener('focusout', this.handleTriggerFocusOut);
-    this.linkedTarget = addDescription(trigger, this);
+    this.linkedTargets = addDescriptionToAll(trigger, this);
     const pending = (trigger as Partial<{ updateComplete: Promise<unknown> }>).updateComplete;
-    if (!this.linkedTarget && pending) {
+    if (!this.linkedTargets.length && pending) {
       void pending.then(() => {
-        if (this.linkedTrigger === trigger && !this.linkedTarget && this.isConnected) {
-          this.linkedTarget = addDescription(trigger, this);
+        if (this.linkedTrigger === trigger && !this.linkedTargets.length && this.isConnected) {
+          this.linkedTargets = addDescriptionToAll(trigger, this);
         }
       });
     }
@@ -341,9 +341,9 @@ export class MinnowTooltip extends OpenContractMixin(LitElement) {
     }
     this.pointerOnTrigger = false;
     this.keyboardFocused = false;
-    if (this.linkedTarget) removeDescription(this.linkedTarget, this);
+    for (const target of this.linkedTargets) removeDescription(target, this);
     this.linkedTrigger = null;
-    this.linkedTarget = null;
+    this.linkedTargets = [];
   }
 
   override render() {

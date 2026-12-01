@@ -120,10 +120,10 @@ A `<form method="dialog">` inside closes the dialog when submitted, as it does i
 <minnow-dialog id="rename-dialog">
   <h2 slot="heading">Rename project</h2>
   <form method="dialog" id="rename-form">
-    <label>New name <input name="name" required autocomplete="off" /></label>
+    <minnow-input name="name" required autocomplete="off" label="New name"></minnow-input>
   </form>
-  <button slot="footer" form="rename-form" value="cancel" formnovalidate>Cancel</button>
   <button slot="footer" form="rename-form" value="save">Save</button>
+  <button slot="footer" form="rename-form" value="cancel" formnovalidate>Cancel</button>
 </minnow-dialog>
 
 <script>
@@ -141,7 +141,9 @@ A `<form method="dialog">` inside closes the dialog when submitted, as it does i
 </script>
 ```
 
-Use native `<button>` elements to submit a `method="dialog"` form. A
+Save comes first: a form's first submit button is its default button, so Enter in the field
+saves (it would cancel if Cancel came first). Use native `<button>` elements to submit a
+`method="dialog"` form. A
 `<minnow-button type="submit">` submits it too, but the browser doesn't pass its value on, so
 `returnValue` is empty; call `requestClose(value)` from a Minnow button instead.
 

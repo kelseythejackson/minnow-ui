@@ -45,10 +45,12 @@ are sent with the form data only when this button submits the form.
 
 ```html
 <!-- example: submit -->
-<form id="order">
-  <label>Item <input name="item" value="Coffee" /></label>
-  <minnow-button type="submit" name="action" value="buy">Buy</minnow-button>
-  <minnow-button type="submit" name="action" value="save">Save for later</minnow-button>
+<form class="mn-stack mn-width--md" id="order">
+  <minnow-input name="item" value="Coffee" label="Item"></minnow-input>
+  <div class="mn-cluster mn-gap--3">
+    <minnow-button type="submit" name="action" value="buy">Buy</minnow-button>
+    <minnow-button type="submit" name="action" value="save">Save for later</minnow-button>
+  </div>
 </form>
 <output id="result"></output>
 <script>
@@ -65,8 +67,8 @@ are sent with the form data only when this button submits the form.
 
 ```html
 <!-- example: reset -->
-<form>
-  <label>Name <input name="name" value="Ada" /></label>
+<form class="mn-stack mn-width--md">
+  <minnow-input name="name" value="Ada" label="Name"></minnow-input>
   <minnow-button type="reset">Reset</minnow-button>
 </form>
 ```
@@ -90,7 +92,7 @@ native buttons. Buttons inside the fieldset's first `<legend>` stay enabled.
 <form>
   <fieldset disabled>
     <legend>Shipping</legend>
-    <label>Address <input name="address" /></label>
+    <minnow-input name="address" autocomplete="street-address" label="Address"></minnow-input>
     <minnow-button type="submit">Ship</minnow-button>
   </fieldset>
 </form>
@@ -161,7 +163,7 @@ The `form` attribute links the button to a form by ID, as with native controls.
 ```html
 <!-- example: form-attribute -->
 <form id="search" action="/" method="get">
-  <label>Search <input name="q" /></label>
+  <minnow-input type="search" name="q" label="Search" hide-label></minnow-input>
 </form>
 <minnow-button type="submit" form="search">Search</minnow-button>
 ```

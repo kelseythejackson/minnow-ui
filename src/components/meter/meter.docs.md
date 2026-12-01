@@ -17,13 +17,12 @@ import 'minnow/meter'; // registers <minnow-meter>
 ```
 
 ```html
-<minnow-meter value="0.6">
-  <span slot="label">Battery</span>
-</minnow-meter>
+<minnow-meter value="0.6" label="Battery"> </minnow-meter>
 ```
 
 Like the native `<meter>`, the range is 0 to 1 unless you set `min` and `max`; use `max="100"`
-for percentages. Give it a visible label in the `label` slot, or a `label` attribute.
+for percentages. Give it a visible label with the `label` attribute, or the `label` slot for
+markup (the slot wins); `hide-label` hides it and keeps it as the name.
 
 ### Meter or something else?
 
@@ -43,9 +42,7 @@ Every example on this page runs in plain HTML. Set up a test page once, as descr
 
 ```html
 <!-- example: default -->
-<minnow-meter value="0.6" style="max-inline-size: 24rem">
-  <span slot="label">Battery</span>
-</minnow-meter>
+<minnow-meter class="mn-max-width--md" value="0.6" label="Battery"> </minnow-meter>
 ```
 
 ### Words for the value
@@ -55,8 +52,13 @@ Screen readers usually read a meter's value as a percentage. When words say more
 
 ```html
 <!-- example: value-text -->
-<minnow-meter value="72" max="100" value-text="72 GB of 100 GB used" style="max-inline-size: 24rem">
-  <span slot="label">Storage</span>
+<minnow-meter
+  class="mn-max-width--md"
+  value="72"
+  max="100"
+  value-text="72 GB of 100 GB used"
+  label="Storage"
+>
 </minnow-meter>
 ```
 
@@ -67,9 +69,16 @@ fill's color says how good the value is. Color alone isn't enough, so say it in 
 
 ```html
 <!-- example: regions -->
-<div style="display: grid; gap: 1rem; max-inline-size: 24rem">
-  <minnow-meter value="35" max="100" low="60" high="85" optimum="20" value-text="35 GB used">
-    <span slot="label">Storage (plenty left)</span>
+<div class="mn-stack mn-max-width--md">
+  <minnow-meter
+    value="35"
+    max="100"
+    low="60"
+    high="85"
+    optimum="20"
+    value-text="35 GB used"
+    label="Storage (plenty left)"
+  >
   </minnow-meter>
   <minnow-meter
     value="72"
@@ -78,8 +87,8 @@ fill's color says how good the value is. Color alone isn't enough, so say it in 
     high="85"
     optimum="20"
     value-text="72 GB used, filling up"
+    label="Storage (filling up)"
   >
-    <span slot="label">Storage (filling up)</span>
   </minnow-meter>
   <minnow-meter
     value="92"
@@ -88,8 +97,8 @@ fill's color says how good the value is. Color alone isn't enough, so say it in 
     high="85"
     optimum="20"
     value-text="92 GB used, almost full"
+    label="Storage (almost full)"
   >
-    <span slot="label">Storage (almost full)</span>
   </minnow-meter>
 </div>
 ```
@@ -104,7 +113,7 @@ Give the meter a `label` when the text around it already says what it measures.
 
 ```html
 <!-- example: label -->
-<p style="max-inline-size: 24rem">
+<p class="mn-max-width--md">
   Password strength
   <minnow-meter
     value="2"
@@ -127,13 +136,13 @@ matters, use an [Alert](/components/alert/).
 ```html
 <!-- example: update -->
 <minnow-meter
+  class="mn-max-width--md"
   id="signal-meter"
   value="3"
   max="5"
   value-text="3 of 5 bars"
-  style="max-inline-size: 24rem"
+  label="Signal"
 >
-  <span slot="label">Signal</span>
 </minnow-meter>
 <minnow-button id="signal-button">Move closer</minnow-button>
 
@@ -152,10 +161,8 @@ The bar fills from the right.
 
 ```html
 <!-- example: rtl -->
-<div dir="rtl" lang="ar" style="max-inline-size: 24rem">
-  <minnow-meter value="0.4" value-text="٤٠٪">
-    <span slot="label">البطارية</span>
-  </minnow-meter>
+<div class="mn-max-width--md" dir="rtl" lang="ar">
+  <minnow-meter value="0.4" value-text="٤٠٪" label="البطارية"> </minnow-meter>
 </div>
 ```
 
@@ -170,8 +177,12 @@ The bar fills from the right.
     --minnow-meter-fill: var(--minnow-color-blue-600);
   }
 </style>
-<minnow-meter class="thick-meter" value="0.45" value-text="45%" style="max-inline-size: 24rem">
-  <span slot="label">Upload quota</span>
+<minnow-meter
+  class="thick-meter mn-max-width--md"
+  value="0.45"
+  value-text="45%"
+  label="Upload quota"
+>
 </minnow-meter>
 ```
 
@@ -183,25 +194,25 @@ Keep each fill at 3:1 against the track, and the track's edge at 3:1 against the
 The Custom Elements Manifest (`custom-elements.json`, from `npm run docs:manifest`) is the
 complete reference. Summary:
 
-| Property    | Attribute    | Type     | Default | Description                                   |
-| ----------- | ------------ | -------- | ------- | --------------------------------------------- |
-| `value`     | `value`      | `number` | `0`     | The value, clamped to `min`–`max`.            |
-| `min`       | `min`        | `number` | `0`     | The lower bound.                              |
-| `max`       | `max`        | `number` | `1`     | The upper bound. Set `100` for percentages.   |
-| `low`       | `low`        | `number` | none    | The top of the low region.                    |
-| `high`      | `high`       | `number` | none    | The bottom of the high region.                |
-| `optimum`   | `optimum`    | `number` | none    | The best value; decides which region is good. |
-| `label`     | `label`      | `string` | none    | The name when there's no visible label.       |
-| `valueText` | `value-text` | `string` | none    | Words for the value, read and shown.          |
-| `region`    | none         | `string` | `none`  | Read-only: `none`, `good`, `fair`, or `poor`. |
+| Property    | Attribute    | Type     | Default | Description                                                                                            |
+| ----------- | ------------ | -------- | ------- | ------------------------------------------------------------------------------------------------------ |
+| `value`     | `value`      | `number` | `0`     | The value, clamped to `min`–`max`.                                                                     |
+| `min`       | `min`        | `number` | `0`     | The lower bound.                                                                                       |
+| `max`       | `max`        | `number` | `1`     | The upper bound. Set `100` for percentages.                                                            |
+| `low`       | `low`        | `number` | none    | The top of the low region.                                                                             |
+| `high`      | `high`       | `number` | none    | The bottom of the high region.                                                                         |
+| `optimum`   | `optimum`    | `number` | none    | The best value; decides which region is good.                                                          |
+| `label`     | `label`      | `string` | none    | Visible label as text; the `label` slot wins (markup). `hide-label` hides it and keeps it as the name. |
+| `valueText` | `value-text` | `string` | none    | Words for the value, read and shown.                                                                   |
+| `region`    | none         | `string` | `none`  | Read-only: `none`, `good`, `fair`, or `poor`.                                                          |
 
-No methods and no events. The `label` slot holds the visible label.
+No methods and no events. The `label` slot holds a visible label that needs markup; it wins over `label`.
 
 ## Accessibility notes
 
 - **A native `<meter>`** carries the role, name, and value, so screen readers that support meters
   read it; the drawn bar is hidden from them.
-- **Name it** with the `label` slot or `label`. Screen readers say "Battery, meter, 60%" or
+- **Name it** with `label` (or the `label` slot). Screen readers say "Battery, meter, 60%" or
   similar.
 - **`value-text`** replaces the percentage with your words. Use it whenever the number alone
   isn't clear, and to say whether the value is good or bad.

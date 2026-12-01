@@ -190,7 +190,7 @@ describe('minnow-select', () => {
       ]).to.deep.equal(['div', 'combobox', 0]);
     });
 
-    it('Accessible name: aria-labelledby to the shadow label; the label property sets aria-label instead', async () => {
+    it('Accessible name: aria-labelledby to the shadow label, from the slot or the label attribute', async () => {
       const el = await fruits();
       const trigger = part(el, 'trigger');
       const label = el.shadowRoot!.getElementById(trigger.getAttribute('aria-labelledby')!)!;
@@ -200,12 +200,16 @@ describe('minnow-select', () => {
         'Favourite fruit',
       ]);
       await expect(trigger.hasAttribute('aria-label')).to.equal(false);
-      el.label = 'Fruit';
-      await el.updateComplete;
+      const byAttribute = await fixture<MinnowSelect>(html`
+        <minnow-select label="Fruit"><minnow-option>Apple</minnow-option></minnow-select>
+      `);
+      const t = part(byAttribute, 'trigger');
       await expect([
-        trigger.getAttribute('aria-label'),
-        trigger.hasAttribute('aria-labelledby'),
-      ]).to.deep.equal(['Fruit', false]);
+        t.getAttribute('aria-labelledby'),
+        t.hasAttribute('aria-label'),
+        part(byAttribute, 'label').textContent?.trim(),
+        part(byAttribute, 'listbox').getAttribute('aria-labelledby'),
+      ]).to.deep.equal(['label', false, 'Fruit', 'label']);
     });
 
     it('Value: the trigger shows the text of the selected option', async () => {
@@ -1533,9 +1537,9 @@ describe('minnow-select', () => {
       await expect(after.includes('/')).to.equal(true);
     });
 
-    it('an empty label slot takes no space', async () => {
+    it('with no label at all, the label takes no space', async () => {
       const el = await fixture<MinnowSelect>(html`
-        <minnow-select label="Size"><minnow-option>S</minnow-option></minnow-select>
+        <minnow-select aria-label="Size"><minnow-option>S</minnow-option></minnow-select>
       `);
       await expect(styleOf(el, 'label').display).to.equal('none');
     });

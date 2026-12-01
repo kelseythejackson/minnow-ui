@@ -1,0 +1,165 @@
+---
+/**
+ * Starlight Sidebar override (Figma: "Chosen: Search first, offset fill", Component page: Card,
+ * Sidebar; icons: "Sidebar group icons").
+ *
+ * - Search sits at the top, as a pill with its shortcut.
+ * - Get started, then the component groups: each group label has its 16px line icon (src/assets/nav/groups/);
+ *   items are text rows, and the current page gets a filled background.
+ * - Below a hairline, the rest of the site in the same style: Theming, Utilities, Design
+ *   systems, Accessibility, Contribute.
+ * - Below 50rem the header's section links come first, since the header hides them there.
+ *
+ * The same list shows on every page, so the sidebar doesn't change shape as you move around.
+ */
+import Search from 'virtual:starlight/components/Search';
+import MobileMenuFooter from 'virtual:starlight/components/MobileMenuFooter';
+import { Badge } from '@astrojs/starlight/components';
+import { currentSection, repository, sections } from '../data/nav.mjs';
+
+const { sidebar } = Astro.locals.starlightRoute;
+const current = currentSection(Astro.url.pathname);
+
+type Entry = (typeof sidebar)[number];
+type LinkEntry = Extract<Entry, { type: 'link' }>;
+type GroupEntry = Extract<Entry, { type: 'group' }>;
+
+const isGroup = (e: Entry): e is GroupEntry => e.type === 'group';
+const isLink = (e: Entry): e is LinkEntry => e.type === 'link';
+const componentsGroup = sidebar.filter(isGroup).find((e) => e.label === 'Components');
+// Component groups, then any links in the Components section (Planned).
+const componentGroups = componentsGroup?.entries.filter(isGroup) ?? [];
+const componentLinks = componentsGroup?.entries.filter(isLink) ?? [];
+const getStarted = sidebar.filter(isLink).find((e) => e.label === 'Get started');
+const rest = sidebar.filter((e) => e !== componentsGroup && e !== getStarted);
+
+const groupIcons = import.meta.glob<string>('../assets/nav/groups/*.svg', {
+  query: '?raw',
+  import: 'default',
+  eager: true,
+});
+const iconFor = (label: string) =>
+  groupIcons[`../assets/nav/groups/${label.toLowerCase().replace(/\s+/g, '-')}.svg`];
+---
+
+<div class="docs-sidebar">
+  <Search />
+
+  <nav class="docs-sidebar__sections md:sl-hidden" aria-label="Sections">
+    <ul>
+      {
+        sections.map((s) => (
+          <li>
+            <a href={s.href} aria-current={s === current ? 'true' : undefined}>
+              {s.label}
+            </a>
+          </li>
+        ))
+      }
+      <li><a href={repository}>GitHub</a></li>
+    </ul>
+  </nav>
+
+  <div class="docs-sidebar__list">
+    {
+      getStarted && (
+        <ul>
+          <li>
+            <a
+              class="docs-sidebar__item"
+              href={getStarted.href}
+              aria-current={getStarted.isCurrent ? 'page' : undefined}
+            >
+              {getStarted.label}
+            </a>
+          </li>
+        </ul>
+      )
+    }
+    {
+      componentGroups.map((group, i) => {
+        const icon = iconFor(group.label);
+        return (
+          <div class="docs-sidebar__group">
+            <p class="docs-sidebar__label" id={`docs-sidebar-c${i}`}>
+              {icon && <span class="docs-sidebar__icon" aria-hidden="true" set:html={icon} />}
+              {group.label}
+            </p>
+            <ul aria-labelledby={`docs-sidebar-c${i}`}>
+              {group.entries.filter(isLink).map((link) => (
+                <li>
+                  <a
+                    class="docs-sidebar__item"
+                    href={link.href}
+                    aria-current={link.isCurrent ? 'page' : undefined}
+                  >
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        );
+      })
+    }
+    {
+      componentLinks.length > 0 && (
+        <ul>
+          {componentLinks.map((link) => (
+            <li>
+              <a
+                class="docs-sidebar__item"
+                href={link.href}
+                aria-current={link.isCurrent ? 'page' : undefined}
+              >
+                {link.label}
+                {link.badge && <Badge variant={link.badge.variant} text={link.badge.text} />}
+              </a>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+
+    <hr class="docs-sidebar__rule" />
+
+    {
+      rest.map((entry, i) =>
+        isGroup(entry) ? (
+          <div class="docs-sidebar__group">
+            <p class="docs-sidebar__label" id={`docs-sidebar-s${i}`}>
+              {entry.label}
+            </p>
+            <ul aria-labelledby={`docs-sidebar-s${i}`}>
+              {entry.entries.filter(isLink).map((link) => (
+                <li>
+                  <a
+                    class="docs-sidebar__item"
+                    href={link.href}
+                    aria-current={link.isCurrent ? 'page' : undefined}
+                  >
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ) : (
+          <ul>
+            <li>
+              <a
+                class="docs-sidebar__item"
+                href={entry.href}
+                aria-current={entry.isCurrent ? 'page' : undefined}
+              >
+                {entry.label}
+              </a>
+            </li>
+          </ul>
+        ),
+      )
+    }
+  </div>
+
+  <div class="md:sl-hidden"><MobileMenuFooter /></div>
+</div>

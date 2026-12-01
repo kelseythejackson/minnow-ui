@@ -23,7 +23,39 @@ function applyItemSemantics(item: MinnowMenuItem, internals: ElementInternals): 
   internals.ariaChecked = type === 'normal' ? null : String(item.checked);
   internals.ariaDisabled = item.disabled ? 'true' : null;
   internals.ariaKeyShortcuts = item.keyshortcuts || null;
+  // A parent item (menubar.spec.md): it opens the submenu that follows it.
+  const submenu = item[submenuState];
+  internals.ariaHasPopup = submenu ? 'menu' : null;
+  internals.ariaExpanded = submenu ? String(submenu.open) : null;
+  internals.ariaControlsElements = submenu ? [submenu.menu] : null;
+  if (submenu?.open) internals.states.add('expanded');
+  else internals.states.delete('expanded');
 }
+
+/**
+ * @internal
+ * Package-internal hook (not public API) for `<minnow-menubar>`: marks an item as one of the
+ * menubar's own items, in a row (`'row'`) or a column (`'column'`), or neither (`null`), for its
+ * look (`:state(in-bar)`, `:state(in-row)`): its focus bar under it, its chevron pointing down.
+ */
+export const barPlacement = Symbol('minnow.barPlacement');
+
+/**
+ * @internal
+ * Package-internal hook (not public API) for `<minnow-menu>` (menubar.spec.md, decision A): a
+ * menu tells the item just before it that it is its parent item, and whether the menu is open, or
+ * `null` when it leaves. The item then has `aria-haspopup`, `aria-expanded`, and `aria-controls`,
+ * and shows a chevron. As Card's `feedArticle`.
+ */
+export const submenuLink = Symbol('minnow.submenuLink');
+
+/** The submenu an item opens, and whether it's open. */
+export interface SubmenuState {
+  menu: HTMLElement;
+  open: boolean;
+}
+
+const submenuState = Symbol('minnow.submenuState');
 
 /**
  * One item in a `<minnow-menu-button>` menu. Shared with Menubar later, so it has no parent
@@ -39,6 +71,7 @@ function applyItemSemantics(item: MinnowMenuItem, internals: ElementInternals): 
  * @csspart base - The row.
  * @csspart check - The check mark of a checkbox or radio item.
  * @csspart end - Wraps the `end` slot; hidden from screen readers.
+ * @csspart submenu-indicator - The chevron of an item that opens a submenu (in a `<minnow-menubar>`'s menus); hidden from screen readers.
  */
 @customElement('minnow-menu-item')
 export class MinnowMenuItem extends LitElement {
@@ -64,6 +97,27 @@ export class MinnowMenuItem extends LitElement {
    * Leave it empty when the `end` hint is only a reminder (spec, decision L).
    */
   @property() keyshortcuts = '';
+
+  /** @internal The submenu this item opens (see `submenuLink`), or `null`. */
+  [submenuState]: SubmenuState | null = null;
+
+  /** @internal Menubar hook (see `barPlacement`). */
+  [barPlacement](placement: 'row' | 'column' | null): void {
+    const states = this.internals.states;
+    if (placement) states.add('in-bar');
+    else states.delete('in-bar');
+    if (placement === 'row') states.add('in-row');
+    else states.delete('in-row');
+  }
+
+  /** @internal Menu hook (see `submenuLink`). */
+  [submenuLink](state: SubmenuState | null): void {
+    const current = this[submenuState];
+    if (current?.menu === state?.menu && current?.open === state?.open) return;
+    this[submenuState] = state;
+    applyItemSemantics(this, this.internals);
+    this.requestUpdate();
+  }
 
   constructor() {
     super();
@@ -109,6 +163,21 @@ export class MinnowMenuItem extends LitElement {
         }
         <slot></slot>
         <span part="end" aria-hidden="true"><slot name="end"></slot></span>
+        ${
+          this[submenuState]
+            ? html`<span part="submenu-indicator" aria-hidden="true"
+                ><svg
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M6 3.5l4.5 4.5L6 12.5" /></svg
+              ></span>`
+            : nothing
+        }
       </div>
     `;
   }

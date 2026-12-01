@@ -150,6 +150,48 @@ export const menuItemStyles = css`
     background-color: var(--minnow-menu-item-indicator-color, var(--minnow-color-action-bg));
   }
 
+  /*
+   * In a menubar (menubar.spec.md, Stage 6): an item whose menu is open keeps a background while
+   * focus is in its menu; a menubar item in a row has its focus bar along its block end, not its
+   * inline start. The submenu chevron points to the inline end (mirrored in right-to-left), and
+   * down on a menubar item in a row, where its menu opens below.
+   */
+  :host(:state(expanded):not(:focus)) {
+    background-color: var(--minnow-menubar-item-bg-open, var(--minnow-color-surface-hover));
+  }
+
+  :host(:state(in-row):focus)::before {
+    inset-block: auto var(--minnow-space-0);
+    inset-inline: var(--minnow-space-2);
+    inline-size: auto;
+    block-size: var(--minnow-menu-item-indicator-width, var(--minnow-indicator-width));
+  }
+
+  [part='submenu-indicator'] {
+    display: inline-flex;
+    flex: none;
+    margin-inline-start: auto;
+    inline-size: var(--minnow-control-size);
+    block-size: var(--minnow-control-size);
+  }
+
+  :host(:state(in-bar)) [part='submenu-indicator'] {
+    margin-inline-start: var(--minnow-space-0);
+  }
+
+  [part='submenu-indicator'] svg {
+    inline-size: 100%;
+    block-size: 100%;
+  }
+
+  :host(:dir(rtl)) [part='submenu-indicator'] svg {
+    transform: scaleX(-1);
+  }
+
+  :host(:state(in-row)) [part='submenu-indicator'] svg {
+    transform: rotate(90deg);
+  }
+
   :host([disabled]) {
     color: var(--minnow-menu-item-fg-disabled, var(--minnow-color-disabled-fg));
     cursor: default;
@@ -167,6 +209,12 @@ export const menuItemStyles = css`
       --minnow-menu-item-indicator-color: HighlightText;
       --minnow-menu-item-fg-disabled: GrayText;
       --minnow-menu-item-hint-fg: CanvasText;
+    }
+
+    /* An open parent item is outlined, since backgrounds are forced. */
+    :host(:state(expanded):not(:focus)) {
+      outline: var(--minnow-border-width) solid CanvasText;
+      outline-offset: calc(-1 * var(--minnow-border-width));
     }
   }
 `;

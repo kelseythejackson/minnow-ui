@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Spinbutton test page</title>
+    <link rel="stylesheet" href="/src/tokens/tokens.css" />
+    <link rel="stylesheet" href="/src/utilities/layout.css" />
+    <link rel="stylesheet" href="/src/utilities/style.css" />
+    <style>
+      body {
+        font-family: system-ui, sans-serif;
+        line-height: 1.5;
+        margin: 0;
+        padding: 1rem;
+        color: var(--minnow-color-text);
+        background: var(--minnow-color-surface);
+      }
+      main {
+        max-inline-size: 48rem;
+        margin-inline: auto;
+      }
+      .stage9-example {
+        margin-block: 2rem;
+        padding-block-start: 1rem;
+        border-block-start: 1px solid var(--minnow-color-border-subtle);
+      }
+      .stage9-label {
+        font-size: 1.25rem;
+        margin: 0 0 0.75rem;
+      }
+    </style>
+    <script type="importmap">
+      {
+        "imports": {
+          "lit": "/node_modules/lit/index.js",
+          "lit/": "/node_modules/lit/",
+          "lit-html": "/node_modules/lit-html/lit-html.js",
+          "lit-html/": "/node_modules/lit-html/",
+          "lit-element/": "/node_modules/lit-element/",
+          "@lit/reactive-element": "/node_modules/@lit/reactive-element/reactive-element.js",
+          "@lit/reactive-element/": "/node_modules/@lit/reactive-element/"
+        }
+      }
+    </script>
+    <script type="module" src="/dist/index.js"></script>
+  </head>
+  <body>
+    <main>
+      <h1>Spinbutton test page</h1>
+      <p>
+        Stage 9 test page, generated from
+        <code>src/components/spinbutton/spinbutton.docs.md</code>. Scenarios and steps:
+        <code>src/components/spinbutton/spinbutton.spec.md</code>, "Screen reader results".
+      </p>
+      <p><input aria-label="Start here" /></p>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: default</h2>
+        <fieldset class="mn-reset-fieldset mn-stack">
+          <legend class="mn-weight--strong" style="margin-block-end: 0.5rem">Guests</legend>
+          <minnow-spinbutton
+            name="adults"
+            min="1"
+            max="8"
+            value="1"
+            decrement-label="Remove adult"
+            increment-label="Add adult"
+            hint="1 to 8"
+            label="Adults"
+          >
+          </minnow-spinbutton>
+          <minnow-spinbutton
+            name="kids"
+            min="0"
+            max="8"
+            value="0"
+            decrement-label="Remove kid"
+            increment-label="Add kid"
+            hint="0 to 8"
+            label="Kids"
+          >
+          </minnow-spinbutton>
+        </fieldset>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: words</h2>
+        <minnow-spinbutton id="stay-length" min="1" max="30" value="3" label="Length of stay">
+          <span slot="end">nights</span>
+        </minnow-spinbutton>
+
+        <script>
+          document.querySelector('#stay-length').valueFormatter = (value) =>
+            value === 1 ? '1 night' : `${value} nights`;
+        </script>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: decimals</h2>
+        <minnow-spinbutton
+          name="weight"
+          min="0"
+          max="50"
+          step="0.5"
+          value="2.5"
+          page-step="5"
+          hint="Up to 50 kg, in half kilograms."
+          label="Parcel weight"
+        >
+          <span slot="end">kg</span>
+        </minnow-spinbutton>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: events</h2>
+        <div class="mn-stack">
+          <minnow-spinbutton id="ticket-count" min="1" max="10" value="2" label="Tickets">
+          </minnow-spinbutton>
+          <p id="ticket-total" style="margin: 0">Total: $50</p>
+        </div>
+
+        <script>
+          const tickets = document.querySelector('#ticket-count');
+          tickets.addEventListener('input', () => {
+            const count = tickets.value ?? 0;
+            document.querySelector('#ticket-total').textContent = `Total: $${count * 25}`;
+          });
+        </script>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: form</h2>
+        <form class="mn-stack mn-align--start" id="rooms-form">
+          <minnow-spinbutton
+            name="rooms"
+            min="1"
+            max="4"
+            required
+            hint="1 to 4 rooms per booking."
+            label="Rooms"
+          >
+          </minnow-spinbutton>
+          <minnow-button type="submit">Check availability</minnow-button>
+          <output id="rooms-output"></output>
+        </form>
+
+        <script>
+          document.querySelector('#rooms-form').addEventListener('submit', (event) => {
+            event.preventDefault();
+            const data = new URLSearchParams(new FormData(event.target));
+            document.querySelector('#rooms-output').textContent = `Submitted: ${data}`;
+          });
+        </script>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: no-buttons</h2>
+        <minnow-spinbutton name="year" min="1900" max="2100" value="2026" no-buttons label="Year">
+        </minnow-spinbutton>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: states</h2>
+        <div class="mn-stack">
+          <minnow-spinbutton value="2" readonly hint="Part of your fare." label="Included bags">
+          </minnow-spinbutton>
+          <minnow-spinbutton value="0" disabled hint="Choose a seat first." label="Extra bags">
+          </minnow-spinbutton>
+        </div>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: rtl</h2>
+        <div dir="rtl" lang="ar">
+          <minnow-spinbutton
+            min="1"
+            max="8"
+            value="2"
+            decrement-label="إنقاص"
+            increment-label="زيادة"
+            label="عدد الضيوف"
+          >
+          </minnow-spinbutton>
+        </div>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: theming</h2>
+        <style>
+          .roomy-spinbutton {
+            --minnow-spinbutton-inline-size: 12rem;
+            --minnow-spinbutton-radius: var(--minnow-radius-full);
+            --minnow-spinbutton-button-fg: var(--minnow-color-blue-600);
+          }
+        </style>
+        <minnow-spinbutton class="roomy-spinbutton" min="0" max="99" value="12" label="Quantity">
+        </minnow-spinbutton>
+      </div>
+      <p><input aria-label="End here" /></p>
+    </main>
+  </body>
+</html>

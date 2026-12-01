@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Accordion test page</title>
     <link rel="stylesheet" href="/src/tokens/tokens.css" />
+    <link rel="stylesheet" href="/src/utilities/layout.css" />
+    <link rel="stylesheet" href="/src/utilities/style.css" />
     <style>
       body {
         font-family: system-ui, sans-serif;
@@ -53,7 +55,7 @@
       </p>
       <div class="stage9-example">
         <h2 class="stage9-label">Example: default</h2>
-        <minnow-accordion style="max-inline-size: 32rem">
+        <minnow-accordion class="mn-max-width--lg">
           <minnow-accordion-item>
             <span slot="summary">Shipping</span>
             <p>Orders ship in 2–3 working days. Tracking arrives by email.</p>
@@ -70,7 +72,7 @@
       </div>
       <div class="stage9-example">
         <h2 class="stage9-label">Example: open</h2>
-        <minnow-accordion style="max-inline-size: 32rem">
+        <minnow-accordion class="mn-max-width--lg">
           <minnow-accordion-item open>
             <span slot="summary">What's new</span>
             <p>A dark theme, and copy buttons on every code sample.</p>
@@ -83,7 +85,7 @@
       </div>
       <div class="stage9-example">
         <h2 class="stage9-label">Example: exclusive</h2>
-        <minnow-accordion exclusive style="max-inline-size: 32rem">
+        <minnow-accordion class="mn-max-width--lg" exclusive>
           <minnow-accordion-item open>
             <span slot="summary">Pay by card</span>
             <p>Visa, Mastercard, and American Express.</p>
@@ -100,7 +102,7 @@
       </div>
       <div class="stage9-example">
         <h2 class="stage9-label">Example: heading-level</h2>
-        <section aria-labelledby="faq-title" style="max-inline-size: 32rem">
+        <section class="mn-max-width--lg" aria-labelledby="faq-title">
           <h2 id="faq-title">Frequently asked questions</h2>
           <minnow-accordion heading-level="3">
             <minnow-accordion-item>
@@ -116,7 +118,7 @@
       </div>
       <div class="stage9-example">
         <h2 class="stage9-label">Example: regions</h2>
-        <minnow-accordion regions heading-level="3" style="max-inline-size: 32rem">
+        <minnow-accordion class="mn-max-width--lg" regions heading-level="3">
           <minnow-accordion-item open>
             <span slot="summary">Billing address</span>
             <h4 style="margin-block: 0 0.5rem">Street</h4>
@@ -130,24 +132,33 @@
       </div>
       <div class="stage9-example">
         <h2 class="stage9-label">Example: form</h2>
-        <form style="max-inline-size: 32rem" onsubmit="event.preventDefault()">
+        <form class="mn-max-width--lg" onsubmit="event.preventDefault()">
           <minnow-accordion>
             <minnow-accordion-item open>
               <span slot="summary">Personal information</span>
               <p>
-                <label>Name <input name="name" autocomplete="name" /></label>
+                <minnow-input name="name" autocomplete="name" label="Name"></minnow-input>
               </p>
               <p>
-                <label>Email <input name="email" type="email" autocomplete="email" /></label>
+                <minnow-input
+                  name="email"
+                  type="email"
+                  autocomplete="email"
+                  label="Email"
+                ></minnow-input>
               </p>
             </minnow-accordion-item>
             <minnow-accordion-item>
               <span slot="summary">Shipping address</span>
               <p>
-                <label>Street <input name="street" autocomplete="street-address" /></label>
+                <minnow-input
+                  name="street"
+                  autocomplete="street-address"
+                  label="Street"
+                ></minnow-input>
               </p>
               <p>
-                <label>City <input name="city" autocomplete="address-level2" /></label>
+                <minnow-input name="city" autocomplete="address-level2" label="City"></minnow-input>
               </p>
             </minnow-accordion-item>
           </minnow-accordion>
@@ -156,7 +167,7 @@
       </div>
       <div class="stage9-example">
         <h2 class="stage9-label">Example: nested</h2>
-        <minnow-accordion style="max-inline-size: 32rem">
+        <minnow-accordion class="mn-max-width--lg">
           <minnow-accordion-item open>
             <span slot="summary">Account</span>
             <minnow-accordion heading-level="4">
@@ -179,7 +190,7 @@
       <div class="stage9-example">
         <h2 class="stage9-label">Example: rtl</h2>
         <div dir="rtl" lang="ar">
-          <minnow-accordion style="max-inline-size: 32rem">
+          <minnow-accordion class="mn-max-width--lg">
             <minnow-accordion-item open>
               <span slot="summary">الشحن</span>
               <p>يُشحن الطلب خلال يومين إلى ثلاثة أيام عمل.</p>
@@ -200,7 +211,7 @@
             --minnow-disclosure-padding-block: 1rem;
           }
         </style>
-        <minnow-accordion class="faq-accordion" style="max-inline-size: 32rem">
+        <minnow-accordion class="faq-accordion mn-max-width--lg">
           <minnow-accordion-item>
             <span slot="summary">Roomier headers</span>
             <p>Rounder corners, a raised background, and taller headers.</p>
@@ -222,7 +233,7 @@
             font-weight: 500;
           }
         </style>
-        <minnow-accordion class="quiet-accordion" style="max-inline-size: 32rem">
+        <minnow-accordion class="quiet-accordion mn-max-width--lg">
           <minnow-accordion-item>
             <span slot="summary">No side edges</span>
             <p>Only the dividers and the top and bottom edges remain.</p>

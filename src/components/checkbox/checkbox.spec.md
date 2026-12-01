@@ -280,6 +280,16 @@ focused (so a checkbox rendered checked does not animate on load). Both are 0s u
 - Implementation note (not API): this is where the shared `FormAssociated` mixin is created
   in `src/internal/` (audit section 7), and Button is moved onto it in a separate change.
 
+## Later changes (2026-11-30): a visible `label`
+
+The `label` attribute is now the visible label, as plain text, instead of an invisible name
+(CLAUDE.md section 6, Labels, approved 2026-11-30). It is the label slot's fallback content, so
+the slot, for markup, wins when both are set, and either way the same element names the
+control: the shadow `<label>` around the input. `aria-label` is no longer set. The new `hide-label` attribute hides the label
+visually and keeps it as the name. Tests changed and added for both; docs examples that meant an
+invisible name now add `hide-label`. Chromium's tree (CDP) names the control from the fallback
+text, and with `hide-label`.
+
 ## Reviewer decisions
 
 Approved 2026-11-12 with the defaults in bold.

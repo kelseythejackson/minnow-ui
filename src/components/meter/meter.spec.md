@@ -457,6 +457,16 @@ Versions tested: iOS \_\_\_, device \_\_\_
 
 Defects and workarounds: <list, or "none">
 
+## Later changes (2026-11-30): a visible `label`
+
+The `label` attribute is now the visible label, as plain text, instead of an invisible name
+(CLAUDE.md section 6, Labels, approved 2026-11-30). It is the label slot's fallback content, so
+the slot, for markup, wins when both are set, and either way the same element names the
+control: the label span the native `<meter>` references with `aria-labelledby`. `aria-label` is no longer set. The new `hide-label` attribute hides the label
+visually and keeps it as the name. Tests changed and added for both; docs examples that meant an
+invisible name now add `hide-label`. Chromium's tree (CDP) names the control from the fallback
+text, and with `hide-label`.
+
 ## Reviewer decisions
 
 Approved as drafted on 2026-11-29: each decision below is the recommended option (bold).

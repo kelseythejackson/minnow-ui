@@ -60,7 +60,7 @@ tells the browser where Lit and Minnow are. Serve your project folder (the one c
     <main>
       <h1>Minnow in plain HTML</h1>
       <form>
-        <label>Name <input name="name" /></label>
+        <minnow-input name="name" label="Name"></minnow-input>
         <minnow-button type="submit">Save</minnow-button>
       </form>
     </main>

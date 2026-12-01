@@ -372,6 +372,57 @@
   justify-content: space-evenly;
 }
 
+/* ---- Widths: a fixed width that never overflows its container, or a maximum width ---- */
+
+.mn-width--xs {
+  inline-size: min(100%, var(--minnow-width-xs));
+}
+
+.mn-width--sm {
+  inline-size: min(100%, var(--minnow-width-sm));
+}
+
+.mn-width--md {
+  inline-size: min(100%, var(--minnow-width-md));
+}
+
+.mn-width--lg {
+  inline-size: min(100%, var(--minnow-width-lg));
+}
+
+.mn-width--xl {
+  inline-size: min(100%, var(--minnow-width-xl));
+}
+
+.mn-width--full {
+  inline-size: 100%;
+}
+
+.mn-max-width--xs {
+  max-inline-size: var(--minnow-width-xs);
+}
+
+.mn-max-width--sm {
+  max-inline-size: var(--minnow-width-sm);
+}
+
+.mn-max-width--md {
+  max-inline-size: var(--minnow-width-md);
+}
+
+.mn-max-width--lg {
+  max-inline-size: var(--minnow-width-lg);
+}
+
+.mn-max-width--xl {
+  max-inline-size: var(--minnow-width-xl);
+}
+
+/* The prose line length (--minnow-measure, 65ch) */
+.mn-max-width--measure {
+  max-inline-size: var(--minnow-measure);
+}
+
 /* ---- Responsive variants: mobile first, each breakpoint and up ---- */
 
 @media (min-width: 40em) {

@@ -274,6 +274,48 @@ describe('utilities: layout', () => {
     );
   });
 
+  it('mn-width--* is a width from the width tokens that never overflows its container', async () => {
+    const sizes = ['xs', 'sm', 'md', 'lg', 'xl'];
+    const got: string[] = [];
+    for (const size of sizes) {
+      const el = await render(`<div class="mn-width--${size}"></div>`);
+      got.push(String(Math.round(el.getBoundingClientRect().width)));
+    }
+    await expect(got.join()).to.equal('256,320,384,512,576');
+    const narrow = await render(
+      `<div style="inline-size: 200px"><div class="mn-width--xl"></div></div>`,
+    );
+    await expect(Math.round(narrow.firstElementChild!.getBoundingClientRect().width)).to.equal(200);
+    const full = await render(
+      `<div style="display: flex"><div class="mn-width--full"></div></div>`,
+    );
+    await expect(Math.round(full.firstElementChild!.getBoundingClientRect().width)).to.equal(800);
+  });
+
+  it('mn-max-width--* caps the width; --measure uses the prose measure', async () => {
+    const sizes = ['xs', 'sm', 'md', 'lg', 'xl'];
+    const got: string[] = [];
+    for (const size of sizes) {
+      const el = await render(`<div class="mn-max-width--${size}"></div>`);
+      got.push(String(Math.round(el.getBoundingClientRect().width)));
+    }
+    await expect(got.join()).to.equal('256,320,384,512,576');
+    const shrinks = await render(
+      `<div class="mn-max-width--xl" style="display: inline-block">ab</div>`,
+    );
+    // 65ch of long text: capped well below the 800px container.
+    const measure = await render(`<p class="mn-max-width--measure">${'word '.repeat(200)}</p>`);
+    const measureWidth = measure.getBoundingClientRect().width;
+    await expect(
+      [shrinks.getBoundingClientRect().width < 100, measureWidth < 800, measureWidth > 300].join(),
+    ).to.equal('true,true,true');
+  });
+
+  it('a theme can change the widths through the tokens', async () => {
+    const el = await render(`<div class="mn-width--md" style="--minnow-width-md: 300px"></div>`);
+    await expect(Math.round(el.getBoundingClientRect().width)).to.equal(300);
+  });
+
   it('responsive variants apply from their breakpoint up', async () => {
     const el = await render(
       `<div class="mn-grid mn-grid--cols-1 mn-grid--cols-2@sm mn-grid--cols-3@md mn-grid--cols-4@lg mn-grid--cols-6@xl mn-gap--2@md mn-flex--column mn-justify--center@lg"></div>`,

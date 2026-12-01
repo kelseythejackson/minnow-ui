@@ -52,7 +52,7 @@ read the variant, so say what kind of message it is in the words.
 
 ```html
 <!-- example: variants -->
-<div style="display: grid; gap: 0.75rem; max-inline-size: 36rem">
+<div class="mn-stack mn-gap--3 mn-max-width--xl">
   <minnow-alert>
     <span slot="heading">Update available</span>
     Version 2.4 is ready to install.
@@ -76,7 +76,7 @@ Insert the whole alert, with its message, when the event happens. Screen readers
 ```html
 <!-- example: insert -->
 <minnow-button id="save-button">Save</minnow-button>
-<div id="save-messages" style="margin-block-start: 0.75rem; max-inline-size: 36rem"></div>
+<div class="mn-max-width--xl" id="save-messages" style="margin-block-start: 0.75rem"></div>
 
 <script>
   document.querySelector('#save-button').addEventListener('click', () => {
@@ -97,10 +97,11 @@ interrupting. Changing the text of an alert that is already on the page announce
 <!-- example: polite -->
 <minnow-button id="sync-button">Sync now</minnow-button>
 <minnow-alert
+  class="mn-max-width--xl"
   id="sync-status"
   variant="success"
   polite
-  style="margin-block-start: 0.75rem; max-inline-size: 36rem"
+  style="margin-block-start: 0.75rem"
 >
   Last synced at 09:41.
 </minnow-alert>
@@ -122,9 +123,10 @@ read the current message again, for example when the same error happens twice.
 <!-- example: announce -->
 <minnow-button id="retry-button">Try again</minnow-button>
 <minnow-alert
+  class="mn-max-width--xl"
   id="retry-alert"
   variant="danger"
-  style="margin-block-start: 0.75rem; max-inline-size: 36rem"
+  style="margin-block-start: 0.75rem"
 >
   Still offline. Check your connection.
 </minnow-alert>
@@ -144,7 +146,7 @@ sensible before removing both, because a removed button can't keep focus.
 
 ```html
 <!-- example: dismiss -->
-<div id="notice" style="display: flex; gap: 0.75rem; align-items: start; max-inline-size: 36rem">
+<div class="mn-cluster mn-gap--3 mn-align--start mn-max-width--xl" id="notice">
   <minnow-alert polite style="flex: 1"
     >Maintenance is planned for Sunday, 02:00–04:00.</minnow-alert
   >
@@ -167,7 +169,7 @@ with `::part(icon) { display: none; }`.
 
 ```html
 <!-- example: icon -->
-<minnow-alert style="max-inline-size: 36rem">
+<minnow-alert class="mn-max-width--xl">
   <svg
     slot="icon"
     aria-hidden="true"
@@ -192,7 +194,7 @@ The icon sits at the start of the line, on the right in right-to-left text.
 
 ```html
 <!-- example: rtl -->
-<div dir="rtl" lang="ar" style="max-inline-size: 36rem">
+<div class="mn-max-width--xl" dir="rtl" lang="ar">
   <minnow-alert variant="success" polite>تم حفظ التغييرات.</minnow-alert>
 </div>
 ```

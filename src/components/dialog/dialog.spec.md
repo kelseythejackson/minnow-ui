@@ -557,7 +557,7 @@ screen readers and versions, so record what is actually spoken. A row passes whe
 | S5  | Open again; activate "Delete"                                         | Closes; focus on "Delete file"; status "Closed: delete" (announced as a status if the screen reader speaks status changes; record whether it did)                                                                                  |
 | S6  | "Discard draft" (autofocus)                                           | Dialog "Discard draft?"; focus on "Keep editing", not "Discard"                                                                                                                                                                    |
 | S7  | "Rename" (form): open, then Save with the field empty                 | Dialog "Rename project"; focus on the edit field "New name", required if reported. Save with it empty: stays open, the browser's required message, focus on the field                                                              |
-| S8  | Type a name; Save                                                     | Closes; focus on "Rename"; status "Renamed to …". Cancel (another time) closes with no message and no required error                                                                                                               |
+| S8  | Type a name; Save                                                     | Closes; focus on "Rename"; status "Renamed to …" (Enter in the field saves: Save is first, so it is the form's default button). Cancel (another time) closes with no message and no required error                                 |
 | S9  | "Read the terms" (long)                                               | Dialog "Terms of service"; focus on the heading "Terms of service" (heading, level 2). Tab: "Close", then the scrolling body (read as a group or nothing; record it), then "I agree". With the body focused, Down Arrow scrolls it |
 | S10 | "Keyboard shortcuts" (light-dismiss)                                  | Dialog "Keyboard shortcuts"; focus on "Close" (nothing else is focusable). The list reads as a description list. A click outside closes it                                                                                         |
 | S11 | "Sign out" (label, no close button)                                   | Dialog named "Sign out" (no heading); focus on "Cancel"; no "Close" button anywhere in the dialog                                                                                                                                  |
@@ -569,21 +569,21 @@ screen readers and versions, so record what is actually spoken. A row passes whe
 Steps: start NVDA; open the test page in Firefox. Click "Start here", then Tab to the example's
 button and press `Enter`.
 
-| #   | Steps                                                                          | Actual announcement | Result |
-| --- | ------------------------------------------------------------------------------ | ------------------- | ------ |
-| S1  | `Tab` to "Delete file"; `Enter`                                                |                     |        |
-| S2  | `Tab` repeatedly until focus is back on Cancel                                 |                     |        |
-| S3  | `NVDA+Space` to browse mode; `Ctrl+Home`; `Down Arrow` through to the end      |                     |        |
-| S4  | `NVDA+Space` back to focus mode; `Escape`                                      |                     |        |
-| S5  | `Enter` to reopen; `Tab` to Delete; `Enter`                                    |                     |        |
-| S6  | `Tab` to "Discard draft"; `Enter`; then `Escape`                               |                     |        |
-| S7  | `Tab` to "Rename"; `Enter`; `Tab` to Save; `Enter`                             |                     |        |
-| S8  | Type "Atlas"; `Tab` to Save; `Enter`. Then reopen; `Tab` to Cancel; `Enter`    |                     |        |
-| S9  | `Tab` to "Read the terms"; `Enter`; `Tab`; `Tab`; `Down Arrow`; `Tab`          |                     |        |
-| S10 | `Tab` to "Keyboard shortcuts"; `Enter`; browse the list; click outside the box |                     |        |
-| S11 | `Tab` to "Sign out"; `Enter`; `Tab` through; `Escape`                          |                     |        |
-| S12 | `Tab` to "حذف الملف"; `Enter`; `Tab` through; `Escape`                         |                     |        |
-| S13 | With "Delete file?" open: `Insert+F7`, each list type                          |                     |        |
+| #   | Steps                                                                                                      | Actual announcement | Result |
+| --- | ---------------------------------------------------------------------------------------------------------- | ------------------- | ------ |
+| S1  | `Tab` to "Delete file"; `Enter`                                                                            |                     |        |
+| S2  | `Tab` repeatedly until focus is back on Cancel                                                             |                     |        |
+| S3  | `NVDA+Space` to browse mode; `Ctrl+Home`; `Down Arrow` through to the end                                  |                     |        |
+| S4  | `NVDA+Space` back to focus mode; `Escape`                                                                  |                     |        |
+| S5  | `Enter` to reopen; `Tab` to Delete; `Enter`                                                                |                     |        |
+| S6  | `Tab` to "Discard draft"; `Enter`; then `Escape`                                                           |                     |        |
+| S7  | `Tab` to "Rename"; `Enter`; `Tab` to Save; `Enter`                                                         |                     |        |
+| S8  | Type "Atlas"; `Enter` (saves: Save is the default button). Then reopen; `Tab` past Save to Cancel; `Enter` |                     |        |
+| S9  | `Tab` to "Read the terms"; `Enter`; `Tab`; `Tab`; `Down Arrow`; `Tab`                                      |                     |        |
+| S10 | `Tab` to "Keyboard shortcuts"; `Enter`; browse the list; click outside the box                             |                     |        |
+| S11 | `Tab` to "Sign out"; `Enter`; `Tab` through; `Escape`                                                      |                     |        |
+| S12 | `Tab` to "حذف الملف"; `Enter`; `Tab` through; `Escape`                                                     |                     |        |
+| S13 | With "Delete file?" open: `Insert+F7`, each list type                                                      |                     |        |
 
 Versions tested: NVDA \_\_\_, Firefox \_\_\_, Windows \_\_\_
 
@@ -593,21 +593,21 @@ Steps: turn on VoiceOver (`Cmd+F5`); open the test page in Safari. In Safari set
 turn on "Press Tab to highlight each item on a webpage", or Tab skips every button (CLAUDE.md
 section 5, Button row). `VO` = `Control+Option`.
 
-| #   | Steps                                                                            | Actual announcement | Result |
-| --- | -------------------------------------------------------------------------------- | ------------------- | ------ |
-| S1  | `Tab` to "Delete file"; `Return`                                                 |                     |        |
-| S2  | `Tab` repeatedly until focus is back on Cancel                                   |                     |        |
-| S3  | `VO+A` (read all) from the dialog, or `VO+Right Arrow` through it                |                     |        |
-| S4  | `Escape`                                                                         |                     |        |
-| S5  | `Return` to reopen; `Tab` to Delete; `Return`                                    |                     |        |
-| S6  | `Tab` to "Discard draft"; `Return`; then `Escape`                                |                     |        |
-| S7  | `Tab` to "Rename"; `Return`; `Tab` to Save; `Return`                             |                     |        |
-| S8  | Type "Atlas"; `Tab` to Save; `Return`. Then reopen; `Tab` to Cancel; `Return`    |                     |        |
-| S9  | `Tab` to "Read the terms"; `Return`; `Tab`; `Tab`; `Down Arrow`; `Tab`           |                     |        |
-| S10 | `Tab` to "Keyboard shortcuts"; `Return`; `VO+Right Arrow` through; click outside |                     |        |
-| S11 | `Tab` to "Sign out"; `Return`; `Tab` through; `Escape`                           |                     |        |
-| S12 | `Tab` to "حذف الملف"; `Return`; `Tab` through; `Escape`                          |                     |        |
-| S13 | With "Delete file?" open: `VO+U` (rotor), each list                              |                     |        |
+| #   | Steps                                                                                                        | Actual announcement | Result |
+| --- | ------------------------------------------------------------------------------------------------------------ | ------------------- | ------ |
+| S1  | `Tab` to "Delete file"; `Return`                                                                             |                     |        |
+| S2  | `Tab` repeatedly until focus is back on Cancel                                                               |                     |        |
+| S3  | `VO+A` (read all) from the dialog, or `VO+Right Arrow` through it                                            |                     |        |
+| S4  | `Escape`                                                                                                     |                     |        |
+| S5  | `Return` to reopen; `Tab` to Delete; `Return`                                                                |                     |        |
+| S6  | `Tab` to "Discard draft"; `Return`; then `Escape`                                                            |                     |        |
+| S7  | `Tab` to "Rename"; `Return`; `Tab` to Save; `Return`                                                         |                     |        |
+| S8  | Type "Atlas"; `Return` (saves: Save is the default button). Then reopen; `Tab` past Save to Cancel; `Return` |                     |        |
+| S9  | `Tab` to "Read the terms"; `Return`; `Tab`; `Tab`; `Down Arrow`; `Tab`                                       |                     |        |
+| S10 | `Tab` to "Keyboard shortcuts"; `Return`; `VO+Right Arrow` through; click outside                             |                     |        |
+| S11 | `Tab` to "Sign out"; `Return`; `Tab` through; `Escape`                                                       |                     |        |
+| S12 | `Tab` to "حذف الملف"; `Return`; `Tab` through; `Escape`                                                      |                     |        |
+| S13 | With "Delete file?" open: `VO+U` (rotor), each list                                                          |                     |        |
 
 Versions tested: macOS \_\_\_, Safari \_\_\_
 

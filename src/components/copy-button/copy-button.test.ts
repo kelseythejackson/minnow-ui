@@ -2,6 +2,7 @@ import { html } from 'lit';
 import { expect, fixture } from '@open-wc/testing';
 import { emulateMedia, sendKeys, sendMouse } from '@web/test-runner-commands';
 import { MinnowCopyButton } from './copy-button.js';
+import '../input/input.js';
 import { addDescription, removeDescription } from '../../internal/describedby-controller.js';
 
 /** The host's ElementInternals, where the custom states live (protected in the class). */
@@ -282,16 +283,26 @@ describe('minnow-copy-button', () => {
         <div>
           <pre id="cb-snippet">import 'minnow';</pre>
           <input id="cb-input" value="typed text" />
+          <minnow-input id="cb-minnow-input" value="field value"
+            ><span slot="label">Label text</span></minnow-input
+          >
           <minnow-copy-button from="cb-snippet">Copy code</minnow-copy-button>
           <minnow-copy-button from="cb-input">Copy field</minnow-copy-button>
+          <minnow-copy-button from="cb-minnow-input">Copy Minnow field</minnow-copy-button>
         </div>
       `);
-      const [fromText, fromInput] = wrapper.querySelectorAll('minnow-copy-button');
+      const [fromText, fromInput, fromMinnowInput] = wrapper.querySelectorAll('minnow-copy-button');
 
       base(fromText).click();
       base(fromInput).click();
-      await waitFor(() => clipboard.calls.length === 2);
-      await expect(clipboard.calls).to.deep.equal(["import 'minnow';", 'typed text']);
+      base(fromMinnowInput).click();
+      await waitFor(() => clipboard.calls.length === 3);
+      // A minnow-input gives its value, not its label text.
+      await expect(clipboard.calls).to.deep.equal([
+        "import 'minnow';",
+        'typed text',
+        'field value',
+      ]);
     });
 
     it('resolves from inside a shadow root', async () => {

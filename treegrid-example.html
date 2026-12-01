@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Treegrid test page</title>
+    <link rel="stylesheet" href="/src/tokens/tokens.css" />
+    <link rel="stylesheet" href="/src/utilities/layout.css" />
+    <link rel="stylesheet" href="/src/utilities/style.css" />
+    <style>
+      body {
+        font-family: system-ui, sans-serif;
+        line-height: 1.5;
+        margin: 0;
+        padding: 1rem;
+        color: var(--minnow-color-text);
+        background: var(--minnow-color-surface);
+      }
+      main {
+        max-inline-size: 48rem;
+        margin-inline: auto;
+      }
+      .stage9-example {
+        margin-block: 2rem;
+        padding-block-start: 1rem;
+        border-block-start: 1px solid var(--minnow-color-border-subtle);
+      }
+      .stage9-label {
+        font-size: 1.25rem;
+        margin: 0 0 0.75rem;
+      }
+    </style>
+    <script type="importmap">
+      {
+        "imports": {
+          "lit": "/node_modules/lit/index.js",
+          "lit/": "/node_modules/lit/",
+          "lit-html": "/node_modules/lit-html/lit-html.js",
+          "lit-html/": "/node_modules/lit-html/",
+          "lit-element/": "/node_modules/lit-element/",
+          "@lit/reactive-element": "/node_modules/@lit/reactive-element/reactive-element.js",
+          "@lit/reactive-element/": "/node_modules/@lit/reactive-element/"
+        }
+      }
+    </script>
+    <script type="module" src="/dist/index.js"></script>
+  </head>
+  <body>
+    <main>
+      <h1>Treegrid test page</h1>
+      <p>
+        Stage 9 test page, generated from
+        <code>src/components/treegrid/treegrid.docs.md</code>. Scenarios and steps:
+        <code>src/components/treegrid/treegrid.spec.md</code>, "Screen reader results".
+      </p>
+      <p><input aria-label="Start here" /></p>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: default</h2>
+        <minnow-treegrid id="tg-default" label="Inbox">
+          <minnow-treegrid-row header>
+            <minnow-treegrid-cell>Subject</minnow-treegrid-cell>
+            <minnow-treegrid-cell>From</minnow-treegrid-cell>
+            <minnow-treegrid-cell>Received</minnow-treegrid-cell>
+          </minnow-treegrid-row>
+          <minnow-treegrid-row open>
+            <minnow-treegrid-cell row-header>Launch plan</minnow-treegrid-cell>
+            <minnow-treegrid-cell><a href="mailto:ana@example.com">Ana</a></minnow-treegrid-cell>
+            <minnow-treegrid-cell>Monday</minnow-treegrid-cell>
+            <minnow-treegrid-row>
+              <minnow-treegrid-cell row-header>Re: Launch plan</minnow-treegrid-cell>
+              <minnow-treegrid-cell><a href="mailto:ben@example.com">Ben</a></minnow-treegrid-cell>
+              <minnow-treegrid-cell>Tuesday</minnow-treegrid-cell>
+            </minnow-treegrid-row>
+            <minnow-treegrid-row>
+              <minnow-treegrid-cell row-header>Re: Launch plan</minnow-treegrid-cell>
+              <minnow-treegrid-cell><a href="mailto:cy@example.com">Cy</a></minnow-treegrid-cell>
+              <minnow-treegrid-cell>Wednesday</minnow-treegrid-cell>
+            </minnow-treegrid-row>
+          </minnow-treegrid-row>
+          <minnow-treegrid-row>
+            <minnow-treegrid-cell row-header>Team lunch</minnow-treegrid-cell>
+            <minnow-treegrid-cell><a href="mailto:di@example.com">Di</a></minnow-treegrid-cell>
+            <minnow-treegrid-cell>Thursday</minnow-treegrid-cell>
+            <minnow-treegrid-row>
+              <minnow-treegrid-cell row-header>Re: Team lunch</minnow-treegrid-cell>
+              <minnow-treegrid-cell><a href="mailto:ed@example.com">Ed</a></minnow-treegrid-cell>
+              <minnow-treegrid-cell>Friday</minnow-treegrid-cell>
+            </minnow-treegrid-row>
+          </minnow-treegrid-row>
+        </minnow-treegrid>
+        <p id="tg-default-out">Press Enter on a reply.</p>
+        <script>
+          document.querySelector('#tg-default').addEventListener('minnow-activate', (event) => {
+            const [subject, from] = event.detail.row.cells;
+            document.querySelector('#tg-default-out').textContent =
+              `Opened "${subject.textContent.trim()}" from ${from.textContent.trim()}.`;
+          });
+        </script>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: single</h2>
+        <minnow-treegrid id="tg-single" label="Tasks" selection="single">
+          <minnow-treegrid-row header>
+            <minnow-treegrid-cell>Task</minnow-treegrid-cell>
+            <minnow-treegrid-cell>Owner</minnow-treegrid-cell>
+            <minnow-treegrid-cell>Due</minnow-treegrid-cell>
+          </minnow-treegrid-row>
+          <minnow-treegrid-row open>
+            <minnow-treegrid-cell row-header>Website refresh</minnow-treegrid-cell>
+            <minnow-treegrid-cell>Ana</minnow-treegrid-cell>
+            <minnow-treegrid-cell>March</minnow-treegrid-cell>
+            <minnow-treegrid-row selected>
+              <minnow-treegrid-cell row-header>New home page</minnow-treegrid-cell>
+              <minnow-treegrid-cell>Ben</minnow-treegrid-cell>
+              <minnow-treegrid-cell>February</minnow-treegrid-cell>
+            </minnow-treegrid-row>
+            <minnow-treegrid-row>
+              <minnow-treegrid-cell row-header>Accessibility review</minnow-treegrid-cell>
+              <minnow-treegrid-cell>Cy</minnow-treegrid-cell>
+              <minnow-treegrid-cell>March</minnow-treegrid-cell>
+            </minnow-treegrid-row>
+          </minnow-treegrid-row>
+          <minnow-treegrid-row>
+            <minnow-treegrid-cell row-header>Hiring</minnow-treegrid-cell>
+            <minnow-treegrid-cell>Di</minnow-treegrid-cell>
+            <minnow-treegrid-cell>April</minnow-treegrid-cell>
+          </minnow-treegrid-row>
+        </minnow-treegrid>
+        <p id="tg-single-out">Selected: New home page</p>
+        <script>
+          {
+            const grid = document.querySelector('#tg-single');
+            grid.addEventListener('minnow-select', () => {
+              document.querySelector('#tg-single-out').textContent =
+                `Selected: ${grid.selectedRows.map((row) => row.cells[0].textContent.trim()).join(', ')}`;
+            });
+          }
+        </script>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: multiple</h2>
+        <minnow-treegrid label="Files to share" selection="multiple">
+          <minnow-treegrid-row header>
+            <minnow-treegrid-cell>Name</minnow-treegrid-cell>
+            <minnow-treegrid-cell>Size</minnow-treegrid-cell>
+          </minnow-treegrid-row>
+          <minnow-treegrid-row open>
+            <minnow-treegrid-cell row-header>Reports</minnow-treegrid-cell>
+            <minnow-treegrid-cell>3 files</minnow-treegrid-cell>
+            <minnow-treegrid-row selected>
+              <minnow-treegrid-cell row-header>Q1.pdf</minnow-treegrid-cell>
+              <minnow-treegrid-cell>2 MB</minnow-treegrid-cell>
+            </minnow-treegrid-row>
+            <minnow-treegrid-row>
+              <minnow-treegrid-cell row-header>Q2.pdf</minnow-treegrid-cell>
+              <minnow-treegrid-cell>3 MB</minnow-treegrid-cell>
+            </minnow-treegrid-row>
+            <minnow-treegrid-row disabled>
+              <minnow-treegrid-cell row-header>Salaries.pdf (restricted)</minnow-treegrid-cell>
+              <minnow-treegrid-cell>1 MB</minnow-treegrid-cell>
+            </minnow-treegrid-row>
+          </minnow-treegrid-row>
+          <minnow-treegrid-row>
+            <minnow-treegrid-cell row-header>Notes.txt</minnow-treegrid-cell>
+            <minnow-treegrid-cell>4 KB</minnow-treegrid-cell>
+          </minnow-treegrid-row>
+        </minnow-treegrid>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: widgets</h2>
+        <minnow-treegrid id="tg-widgets" label="Projects">
+          <minnow-treegrid-row header>
+            <minnow-treegrid-cell>Project</minnow-treegrid-cell>
+            <minnow-treegrid-cell>Notify</minnow-treegrid-cell>
+            <minnow-treegrid-cell>Actions</minnow-treegrid-cell>
+          </minnow-treegrid-row>
+          <minnow-treegrid-row open>
+            <minnow-treegrid-cell row-header>Design system</minnow-treegrid-cell>
+            <minnow-treegrid-cell
+              ><minnow-switch label="Notify about Design system"></minnow-switch
+            ></minnow-treegrid-cell>
+            <minnow-treegrid-cell>
+              <minnow-button>Open</minnow-button>
+              <minnow-button>Archive</minnow-button>
+            </minnow-treegrid-cell>
+            <minnow-treegrid-row>
+              <minnow-treegrid-cell row-header>Tokens</minnow-treegrid-cell>
+              <minnow-treegrid-cell
+                ><minnow-switch label="Notify about Tokens" checked></minnow-switch
+              ></minnow-treegrid-cell>
+              <minnow-treegrid-cell><minnow-button>Open</minnow-button></minnow-treegrid-cell>
+            </minnow-treegrid-row>
+          </minnow-treegrid-row>
+          <minnow-treegrid-row>
+            <minnow-treegrid-cell row-header>Docs site</minnow-treegrid-cell>
+            <minnow-treegrid-cell
+              ><minnow-switch label="Notify about Docs site"></minnow-switch
+            ></minnow-treegrid-cell>
+            <minnow-treegrid-cell><minnow-button>Open</minnow-button></minnow-treegrid-cell>
+          </minnow-treegrid-row>
+        </minnow-treegrid>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: lazy</h2>
+        <minnow-treegrid id="tg-lazy" label="Orders">
+          <minnow-treegrid-row header>
+            <minnow-treegrid-cell>Order</minnow-treegrid-cell>
+            <minnow-treegrid-cell>Total</minnow-treegrid-cell>
+          </minnow-treegrid-row>
+          <minnow-treegrid-row branch>
+            <minnow-treegrid-cell row-header>Order 1001</minnow-treegrid-cell>
+            <minnow-treegrid-cell>€84</minnow-treegrid-cell>
+          </minnow-treegrid-row>
+          <minnow-treegrid-row branch>
+            <minnow-treegrid-cell row-header>Order 1002</minnow-treegrid-cell>
+            <minnow-treegrid-cell>€19</minnow-treegrid-cell>
+          </minnow-treegrid-row>
+        </minnow-treegrid>
+        <script>
+          document.querySelector('#tg-lazy').addEventListener('minnow-open', (event) => {
+            const row = event.target;
+            if (row.rows.length > 0) return; // already loaded
+            row.busy = true;
+            setTimeout(() => {
+              for (const [item, price] of [
+                ['Notebook', '€12'],
+                ['Pens', '€7'],
+              ]) {
+                const child = document.createElement('minnow-treegrid-row');
+                child.innerHTML = `<minnow-treegrid-cell row-header>${item}</minnow-treegrid-cell><minnow-treegrid-cell>${price}</minnow-treegrid-cell>`;
+                row.append(child);
+              }
+              row.busy = false;
+            }, 600);
+          });
+        </script>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: controlled</h2>
+        <style>
+          #tg-outline {
+            --minnow-treegrid-columns: minmax(12rem, 2fr) 1fr 6rem;
+            --minnow-treegrid-max-block-size: 16rem;
+          }
+        </style>
+        <p>
+          <minnow-button id="tg-open-all">Open all</minnow-button>
+          <minnow-button id="tg-close-all">Close all</minnow-button>
+        </p>
+        <h3 id="tg-outline-heading">Budget</h3>
+        <minnow-treegrid id="tg-outline" class="mn-width--full" labelledby="tg-outline-heading">
+          <minnow-treegrid-row header>
+            <minnow-treegrid-cell>Line</minnow-treegrid-cell>
+            <minnow-treegrid-cell>Team</minnow-treegrid-cell>
+            <minnow-treegrid-cell>Amount</minnow-treegrid-cell>
+          </minnow-treegrid-row>
+          <minnow-treegrid-row>
+            <minnow-treegrid-cell row-header>People</minnow-treegrid-cell>
+            <minnow-treegrid-cell>All</minnow-treegrid-cell>
+            <minnow-treegrid-cell>€640k</minnow-treegrid-cell>
+            <minnow-treegrid-row>
+              <minnow-treegrid-cell row-header>Salaries</minnow-treegrid-cell>
+              <minnow-treegrid-cell>All</minnow-treegrid-cell>
+              <minnow-treegrid-cell>€580k</minnow-treegrid-cell>
+            </minnow-treegrid-row>
+            <minnow-treegrid-row>
+              <minnow-treegrid-cell row-header>Training</minnow-treegrid-cell>
+              <minnow-treegrid-cell>All</minnow-treegrid-cell>
+              <minnow-treegrid-cell>€60k</minnow-treegrid-cell>
+            </minnow-treegrid-row>
+          </minnow-treegrid-row>
+          <minnow-treegrid-row>
+            <minnow-treegrid-cell row-header>Tools</minnow-treegrid-cell>
+            <minnow-treegrid-cell>Engineering</minnow-treegrid-cell>
+            <minnow-treegrid-cell>€90k</minnow-treegrid-cell>
+            <minnow-treegrid-row>
+              <minnow-treegrid-cell row-header>Hosting</minnow-treegrid-cell>
+              <minnow-treegrid-cell>Engineering</minnow-treegrid-cell>
+              <minnow-treegrid-cell>€55k</minnow-treegrid-cell>
+            </minnow-treegrid-row>
+            <minnow-treegrid-row>
+              <minnow-treegrid-cell row-header>Licences</minnow-treegrid-cell>
+              <minnow-treegrid-cell>Engineering</minnow-treegrid-cell>
+              <minnow-treegrid-cell>€35k</minnow-treegrid-cell>
+            </minnow-treegrid-row>
+          </minnow-treegrid-row>
+          <minnow-treegrid-row>
+            <minnow-treegrid-cell row-header>Travel</minnow-treegrid-cell>
+            <minnow-treegrid-cell>Sales</minnow-treegrid-cell>
+            <minnow-treegrid-cell>€40k</minnow-treegrid-cell>
+          </minnow-treegrid-row>
+        </minnow-treegrid>
+        <script>
+          {
+            const grid = document.querySelector('#tg-outline');
+            document
+              .querySelector('#tg-open-all')
+              .addEventListener('click', () => grid.expandAll());
+            document
+              .querySelector('#tg-close-all')
+              .addEventListener('click', () => grid.collapseAll());
+          }
+        </script>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: rtl</h2>
+        <div dir="rtl" lang="ar">
+          <minnow-treegrid label="الرسائل" selection="single">
+            <minnow-treegrid-row header>
+              <minnow-treegrid-cell>الموضوع</minnow-treegrid-cell>
+              <minnow-treegrid-cell>المرسل</minnow-treegrid-cell>
+            </minnow-treegrid-row>
+            <minnow-treegrid-row open>
+              <minnow-treegrid-cell row-header>خطة الإطلاق</minnow-treegrid-cell>
+              <minnow-treegrid-cell>آنا</minnow-treegrid-cell>
+              <minnow-treegrid-row>
+                <minnow-treegrid-cell row-header>رد: خطة الإطلاق</minnow-treegrid-cell>
+                <minnow-treegrid-cell>بن</minnow-treegrid-cell>
+              </minnow-treegrid-row>
+            </minnow-treegrid-row>
+          </minnow-treegrid>
+        </div>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: themed</h2>
+        <style>
+          .tg-themed {
+            --minnow-treegrid-header-bg: #111d45;
+            --minnow-treegrid-header-fg: #ffffff;
+            --minnow-treegrid-bg-selected: #dce6fd;
+            --minnow-treegrid-fg-selected: #111d45;
+            --minnow-treegrid-indicator-color: #1c43b3;
+            --minnow-treegrid-cell-padding-block: 0.25rem;
+            --minnow-treegrid-radius: 0;
+          }
+        </style>
+        <div class="tg-themed">
+          <minnow-treegrid label="Departments" selection="single">
+            <minnow-treegrid-row header>
+              <minnow-treegrid-cell>Department</minnow-treegrid-cell>
+              <minnow-treegrid-cell>People</minnow-treegrid-cell>
+            </minnow-treegrid-row>
+            <minnow-treegrid-row open>
+              <minnow-treegrid-cell row-header>Engineering</minnow-treegrid-cell>
+              <minnow-treegrid-cell>42</minnow-treegrid-cell>
+              <minnow-treegrid-row selected>
+                <minnow-treegrid-cell row-header>Platform</minnow-treegrid-cell>
+                <minnow-treegrid-cell>12</minnow-treegrid-cell>
+              </minnow-treegrid-row>
+            </minnow-treegrid-row>
+            <minnow-treegrid-row>
+              <minnow-treegrid-cell row-header>Marketing</minnow-treegrid-cell>
+              <minnow-treegrid-cell>9</minnow-treegrid-cell>
+            </minnow-treegrid-row>
+          </minnow-treegrid>
+        </div>
+      </div>
+      <p><input aria-label="End here" /></p>
+    </main>
+  </body>
+</html>

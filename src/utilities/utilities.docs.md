@@ -222,6 +222,27 @@ is the space token of the same number. A gap class overrides a layout's default 
 <div class="mn-cluster mn-gap--8"><span>Wide</span><span>gaps</span><span>here</span></div>
 ```
 
+### Widths
+
+`mn-width--{xs, sm, md, lg, xl}` sets a width that never overflows its container
+(`min(100%, …)`), for a form or a panel. `mn-max-width--{xs, sm, md, lg, xl}` caps the width
+instead, for text or a notice that can be narrower. The sizes are the width tokens: 16, 20, 24, 32,
+and 36rem. `mn-width--full` fills the container; `mn-max-width--measure` keeps text at a comfortable
+line length (65ch).
+
+```html
+<!-- example: widths -->
+<div class="mn-stack mn-gap--2">
+  <div class="mn-width--xs mn-bg--raised mn-border mn-rounded--sm">xs: 16rem</div>
+  <div class="mn-width--md mn-bg--raised mn-border mn-rounded--sm">md: 24rem</div>
+  <div class="mn-width--xl mn-bg--raised mn-border mn-rounded--sm">xl: 36rem</div>
+  <p class="mn-max-width--measure" style="margin: 0">
+    A paragraph capped at the measure keeps its lines short enough to read comfortably, however wide
+    its container is.
+  </p>
+</div>
+```
+
 ## Style examples
 
 ### Color
