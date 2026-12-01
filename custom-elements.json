@@ -5336,13 +5336,34 @@
             },
             {
               "kind": "field",
+              "name": "nativeField",
+              "type": {
+                "text": "HTMLInputElement | HTMLTextAreaElement | null"
+              },
+              "privacy": "protected",
+              "description": "The native field (an `<input>` or a `<textarea>`), once rendered.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
               "name": "fieldInput",
               "type": {
                 "text": "HTMLInputElement | null"
               },
               "privacy": "protected",
-              "description": "The native field, once rendered.",
+              "description": "The single-line components' native `<input>` (Input, Spinbutton, Combobox), once rendered.",
               "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "extraDescription",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "Array<[HTMLElement | null, boolean]>"
+                }
+              },
+              "description": "Description elements read between the hint and the error, each with whether it is shown\nnow (Textarea's count). Every listed element is the component's own, so it is removed when\nnot shown; others (a tooltip's) are kept."
             },
             {
               "kind": "method",
@@ -5385,7 +5406,7 @@
                 {
                   "name": "input",
                   "type": {
-                    "text": "HTMLInputElement"
+                    "text": "HTMLInputElement | HTMLTextAreaElement"
                   }
                 },
                 {
@@ -5395,7 +5416,7 @@
                   }
                 }
               ],
-              "description": "The field's description: the hint, then the error, then anything else (a tooltip added\nthrough the description controller), by element reflection."
+              "description": "The field's description: the hint, then any extra description (Textarea's count), then\nthe error, then anything else (a tooltip added through the description controller), by\nelement reflection."
             },
             {
               "kind": "field",
@@ -8763,13 +8784,34 @@
             },
             {
               "kind": "field",
+              "name": "nativeField",
+              "type": {
+                "text": "HTMLInputElement | HTMLTextAreaElement | null"
+              },
+              "privacy": "protected",
+              "description": "The native field (an `<input>` or a `<textarea>`), once rendered.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
               "name": "fieldInput",
               "type": {
                 "text": "HTMLInputElement | null"
               },
               "privacy": "protected",
-              "description": "The native field, once rendered.",
+              "description": "The single-line components' native `<input>` (Input, Spinbutton, Combobox), once rendered.",
               "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "extraDescription",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "Array<[HTMLElement | null, boolean]>"
+                }
+              },
+              "description": "Description elements read between the hint and the error, each with whether it is shown\nnow (Textarea's count). Every listed element is the component's own, so it is removed when\nnot shown; others (a tooltip's) are kept."
             },
             {
               "kind": "method",
@@ -8812,7 +8854,7 @@
                 {
                   "name": "input",
                   "type": {
-                    "text": "HTMLInputElement"
+                    "text": "HTMLInputElement | HTMLTextAreaElement"
                   }
                 },
                 {
@@ -8822,7 +8864,7 @@
                   }
                 }
               ],
-              "description": "The field's description: the hint, then the error, then anything else (a tooltip added\nthrough the description controller), by element reflection."
+              "description": "The field's description: the hint, then any extra description (Textarea's count), then\nthe error, then anything else (a tooltip added through the description controller), by\nelement reflection."
             },
             {
               "kind": "field",
@@ -18023,13 +18065,34 @@
             },
             {
               "kind": "field",
+              "name": "nativeField",
+              "type": {
+                "text": "HTMLInputElement | HTMLTextAreaElement | null"
+              },
+              "privacy": "protected",
+              "description": "The native field (an `<input>` or a `<textarea>`), once rendered.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
               "name": "fieldInput",
               "type": {
                 "text": "HTMLInputElement | null"
               },
               "privacy": "protected",
-              "description": "The native field, once rendered.",
+              "description": "The single-line components' native `<input>` (Input, Spinbutton, Combobox), once rendered.",
               "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "extraDescription",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "Array<[HTMLElement | null, boolean]>"
+                }
+              },
+              "description": "Description elements read between the hint and the error, each with whether it is shown\nnow (Textarea's count). Every listed element is the component's own, so it is removed when\nnot shown; others (a tooltip's) are kept."
             },
             {
               "kind": "method",
@@ -18072,7 +18135,7 @@
                 {
                   "name": "input",
                   "type": {
-                    "text": "HTMLInputElement"
+                    "text": "HTMLInputElement | HTMLTextAreaElement"
                   }
                 },
                 {
@@ -18082,7 +18145,7 @@
                   }
                 }
               ],
-              "description": "The field's description: the hint, then the error, then anything else (a tooltip added\nthrough the description controller), by element reflection."
+              "description": "The field's description: the hint, then any extra description (Textarea's count), then\nthe error, then anything else (a tooltip added through the description controller), by\nelement reflection."
             },
             {
               "kind": "field",
@@ -20411,6 +20474,1342 @@
           "declaration": {
             "name": "MinnowTabs",
             "module": "src/components/tabs/tabs.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/textarea/textarea.styles.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "styles",
+          "type": {
+            "text": "array"
+          },
+          "default": "[tokens, textFieldStyles, textFieldVariantStyles, own]"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "styles",
+          "declaration": {
+            "name": "styles",
+            "module": "src/components/textarea/textarea.styles.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/textarea/textarea.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "statusTick",
+          "description": "Package-internal test hook: speaks the pending count announcement at once (as Combobox's\n`statusTick`), so tests don't wait for the pause."
+        },
+        {
+          "kind": "variable",
+          "name": "STATUS_DELAY",
+          "type": {
+            "text": "number"
+          },
+          "default": "1000",
+          "description": "How long typing must pause before the count is announced (decision B; Combobox's delay)."
+        },
+        {
+          "kind": "class",
+          "description": "A multi-line text field that takes part in forms, with its label, hint, error message, and an\noptional character count wired up, growing with its content. A native `<textarea>` in its shadow\nroot carries the role, name, description, and states. There is no WAI-ARIA APG pattern for a\ntext field; the spec lists the guidance it follows.",
+          "name": "MinnowTextarea",
+          "cssProperties": [
+            {
+              "description": "Field background. Falls back to `--minnow-color-surface`.",
+              "name": "--minnow-textarea-bg"
+            },
+            {
+              "description": "Typed text and label. Falls back to `--minnow-color-text`.",
+              "name": "--minnow-textarea-fg"
+            },
+            {
+              "description": "Placeholder text. Falls back to `--minnow-color-text-subtle`.",
+              "name": "--minnow-textarea-placeholder-fg"
+            },
+            {
+              "description": "Field edge (3:1 against the page). Falls back to `--minnow-color-border`.",
+              "name": "--minnow-textarea-border-color"
+            },
+            {
+              "description": "Field edge on hover. Falls back to `--minnow-color-action-bg`.",
+              "name": "--minnow-textarea-border-color-hover"
+            },
+            {
+              "description": "Field edge while an error is shown. Falls back to `--minnow-color-danger-border`.",
+              "name": "--minnow-textarea-border-color-invalid"
+            },
+            {
+              "description": "Field edge width. Falls back to `--minnow-border-width`.",
+              "name": "--minnow-textarea-border-width"
+            },
+            {
+              "description": "Field corners. Falls back to `--minnow-radius-control`.",
+              "name": "--minnow-textarea-radius"
+            },
+            {
+              "description": "Field inline padding. Falls back to `--minnow-space-3`.",
+              "name": "--minnow-textarea-padding-inline"
+            },
+            {
+              "description": "Field block padding. Falls back to `--minnow-space-2`.",
+              "name": "--minnow-textarea-padding-block"
+            },
+            {
+              "description": "Space between label, field, hint, count, and error. Falls back to `--minnow-space-2`.",
+              "name": "--minnow-textarea-gap"
+            },
+            {
+              "description": "Minimum field height (24 × 24). Falls back to `--minnow-target-size-min`.",
+              "name": "--minnow-textarea-min-size"
+            },
+            {
+              "description": "Typed text; never below 16px. Falls back to `--minnow-font-size-md`.",
+              "name": "--minnow-textarea-font-size"
+            },
+            {
+              "description": "Error icon. Falls back to `--minnow-control-size`.",
+              "name": "--minnow-textarea-icon-size"
+            },
+            {
+              "description": "Hint text and adornments. Falls back to `--minnow-color-text-subtle`.",
+              "name": "--minnow-textarea-hint-fg"
+            },
+            {
+              "description": "Error text and icon. Falls back to `--minnow-color-danger-icon`.",
+              "name": "--minnow-textarea-error-fg"
+            },
+            {
+              "description": "Disabled field background. Falls back to `--minnow-color-disabled-bg`.",
+              "name": "--minnow-textarea-bg-disabled"
+            },
+            {
+              "description": "Disabled text and edge. Falls back to `--minnow-color-disabled-fg`.",
+              "name": "--minnow-textarea-fg-disabled"
+            },
+            {
+              "description": "Read-only field background. Falls back to `--minnow-color-surface-raised`.",
+              "name": "--minnow-textarea-bg-readonly"
+            },
+            {
+              "description": "`variant=\"filled\"`: field background. Falls back to `--minnow-color-surface-raised`.",
+              "name": "--minnow-textarea-filled-bg"
+            },
+            {
+              "description": "`variant=\"filled\"` and `\"underlined\"`: width of the bottom edge. Falls back to `--minnow-border-width-strong`.",
+              "name": "--minnow-textarea-underline-width"
+            },
+            {
+              "description": "The count. Falls back to `--minnow-color-text-subtle`.",
+              "name": "--minnow-textarea-count-fg"
+            },
+            {
+              "description": "The count at the limit. Falls back to `--minnow-color-danger-icon`.",
+              "name": "--minnow-textarea-count-fg-limit"
+            },
+            {
+              "description": "`resize=\"auto\"`: a height cap in length units, for when `max-rows` isn't set (`max-rows` wins). Falls back to `none`.",
+              "name": "--minnow-textarea-max-block-size"
+            },
+            {
+              "description": "The count's text size. Falls back to `--minnow-type-body-sm-font-size`.",
+              "name": "--minnow-textarea-count-font-size"
+            },
+            {
+              "description": "The count's line height. Falls back to `--minnow-type-body-sm-line-height`.",
+              "name": "--minnow-textarea-count-line-height"
+            },
+            {
+              "description": "The count's weight. Falls back to `--minnow-type-body-sm-font-weight`.",
+              "name": "--minnow-textarea-count-font-weight"
+            },
+            {
+              "description": "The count's letter spacing. Falls back to `--minnow-type-body-sm-letter-spacing`.",
+              "name": "--minnow-textarea-count-letter-spacing"
+            },
+            {
+              "description": "Focus ring color. Falls back to `--minnow-focus-ring-color`.",
+              "name": "--minnow-textarea-focus-ring-color"
+            },
+            {
+              "description": "Focus ring width. Falls back to `--minnow-focus-ring-width`.",
+              "name": "--minnow-textarea-focus-ring-width"
+            },
+            {
+              "description": "Focus ring offset. Falls back to `--minnow-focus-ring-offset`.",
+              "name": "--minnow-textarea-focus-ring-offset"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "Root: label, field, hint, count, and error.",
+              "name": "base"
+            },
+            {
+              "description": "The `<label>` around the `label` slot.",
+              "name": "label"
+            },
+            {
+              "description": "The bordered box around the adornments and the textarea; draws the focus ring.",
+              "name": "field"
+            },
+            {
+              "description": "The native `<textarea>`.",
+              "name": "input"
+            },
+            {
+              "description": "Leading adornment area; hidden when empty.",
+              "name": "start"
+            },
+            {
+              "description": "Trailing adornment area; hidden when empty.",
+              "name": "end"
+            },
+            {
+              "description": "The hint text, around the `hint` slot.",
+              "name": "hint"
+            },
+            {
+              "description": "The character count (\"120 / 500\"); shown while `maxlength` is set and `hide-count` is not. Left to right in every direction (\"120 / 500\", not \"500 / 120\"), unless `countFormatter` sets the text. Its visible text is hidden from screen readers, which read the described form (\"120 of 500 characters\") instead.",
+              "name": "count"
+            },
+            {
+              "description": "The visually hidden live region that announces the count near the limit (\"20 characters left\").",
+              "name": "status"
+            },
+            {
+              "description": "The error message with its icon; shown only while there is an error.",
+              "name": "error"
+            },
+            {
+              "description": "The error's icon, so the error is not shown by color alone.",
+              "name": "error-icon"
+            }
+          ],
+          "slots": [
+            {
+              "description": "Visible label, for markup; wins over the `label` attribute. Names the field.",
+              "name": "label"
+            },
+            {
+              "description": "For markup; wins over the `hint` attribute. Instructions or format. Describes the field.",
+              "name": "hint"
+            },
+            {
+              "description": "Leading adornment beside the first line (an icon).",
+              "name": "start"
+            },
+            {
+              "description": "Trailing adornment beside the first line (an icon, a button).",
+              "name": "end"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "shadowRootOptions",
+              "type": {
+                "text": "ShadowRootInit"
+              },
+              "static": true,
+              "default": "{ ...LitElement.shadowRootOptions, delegatesFocus: true, }",
+              "description": "Focus goes to the inner native textarea: one tab stop, no host `tabindex`."
+            },
+            {
+              "kind": "field",
+              "name": "defaultValue",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The initial value (the `value` attribute), restored on form reset (decision F).",
+              "attribute": "value",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "valueValue",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "private",
+              "default": "''"
+            },
+            {
+              "kind": "field",
+              "name": "dirty",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false",
+              "description": "Set once the value is changed by the user or by code; until then `value` follows `defaultValue`."
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "The live value. Setting it fires no events."
+            },
+            {
+              "kind": "field",
+              "name": "minLength",
+              "type": {
+                "text": "number"
+              },
+              "default": "-1",
+              "description": "Minimum number of characters (UTF-16 code units), or -1.",
+              "attribute": "minlength",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "maxLength",
+              "type": {
+                "text": "number"
+              },
+              "default": "-1",
+              "description": "Maximum number of characters (UTF-16 code units), or -1. Shows the count (decision B).",
+              "attribute": "maxlength",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "rows",
+              "type": {
+                "text": "number"
+              },
+              "default": "3",
+              "description": "Lines tall; the minimum while growing (decision C).",
+              "attribute": "rows",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "maxRows",
+              "type": {
+                "text": "number | undefined"
+              },
+              "description": "`resize=\"auto\"`: lines before the field scrolls, or `undefined` for no limit (decision C).",
+              "attribute": "max-rows",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "resizeValue",
+              "type": {
+                "text": "MinnowTextareaResize"
+              },
+              "privacy": "private",
+              "default": "'auto'"
+            },
+            {
+              "kind": "field",
+              "name": "resize",
+              "type": {
+                "text": "MinnowTextareaResize"
+              },
+              "description": "`auto` (default) grows with the content, `vertical` adds a handle, `none` is fixed (C).",
+              "attribute": "resize",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "hideCount",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Hides the character count that `maxlength` shows (decision B).",
+              "attribute": "hide-count",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "countFormatter",
+              "type": {
+                "text": "(count: number, max: number, left: number) => MinnowTextareaCountText"
+              },
+              "description": "The count's text: `{ visible, described, announced }`. Default: \"120 / 500\", then the locale's `characterCount` (\"120 of 500 characters\" in English) and `charactersLeft` (\"20 characters left\") terms."
+            },
+            {
+              "kind": "field",
+              "name": "variant",
+              "type": {
+                "text": "MinnowFieldVariant"
+              },
+              "default": "'outlined'",
+              "description": "The field's look: `outlined` (default), `filled`, or `underlined`. Appearance only. Reflects.\nOther values read as `outlined` and log one warning per page (CLAUDE.md section 6, Variants).",
+              "attribute": "variant",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "localize",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new LocalizeController(this)",
+              "description": "Built-in text in the element's language (docs/localization.spec.md)."
+            },
+            {
+              "kind": "field",
+              "name": "statusText",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "private",
+              "default": "''",
+              "description": "The announced count (decision B), and the timer that sets it after typing pauses."
+            },
+            {
+              "kind": "field",
+              "name": "statusTimer",
+              "type": {
+                "text": "ReturnType<typeof setTimeout> | undefined"
+              },
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "textarea",
+              "type": {
+                "text": "HTMLTextAreaElement | null"
+              },
+              "privacy": "private",
+              "description": "The inner native textarea, once rendered.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "showCount",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "description": "Whether the count is shown: `maxlength` is set and `hide-count` is not (decision B).",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "countText",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "MinnowTextareaCountText"
+                }
+              },
+              "description": "The count's three texts (decision B): `countFormatter`, else \"120 / 500\" and the terms."
+            },
+            {
+              "kind": "method",
+              "name": "extraDescription",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "Array<[HTMLElement | null, boolean]>"
+                }
+              },
+              "description": "The count's described form, read between the hint and the error (decision B)."
+            },
+            {
+              "kind": "method",
+              "name": "select",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Selects all the text."
+            },
+            {
+              "kind": "method",
+              "name": "setSelectionRange",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "start",
+                  "type": {
+                    "text": "number | null"
+                  }
+                },
+                {
+                  "name": "end",
+                  "type": {
+                    "text": "number | null"
+                  }
+                },
+                {
+                  "name": "direction",
+                  "optional": true,
+                  "type": {
+                    "text": "'forward' | 'backward' | 'none'"
+                  }
+                }
+              ],
+              "description": "Sets the selection, as on a native textarea."
+            },
+            {
+              "kind": "method",
+              "name": "setRangeText",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "replacement",
+                  "type": {
+                    "text": "string"
+                  }
+                },
+                {
+                  "name": "start",
+                  "optional": true,
+                  "type": {
+                    "text": "number"
+                  }
+                },
+                {
+                  "name": "end",
+                  "optional": true,
+                  "type": {
+                    "text": "number"
+                  }
+                },
+                {
+                  "name": "mode",
+                  "optional": true,
+                  "type": {
+                    "text": "SelectionMode"
+                  }
+                }
+              ],
+              "description": "Replaces a range of text, as on a native textarea; updates `value` without events."
+            },
+            {
+              "kind": "field",
+              "name": "selectionStart",
+              "type": {
+                "text": "number | null"
+              },
+              "description": "Start of the selection (or the caret position), as on a native textarea."
+            },
+            {
+              "kind": "field",
+              "name": "selectionEnd",
+              "type": {
+                "text": "number | null"
+              },
+              "description": "End of the selection, as on a native textarea."
+            },
+            {
+              "kind": "field",
+              "name": "selectionDirection",
+              "type": {
+                "text": "'forward' | 'backward' | 'none' | null"
+              },
+              "description": "Direction of the selection, as on a native textarea."
+            },
+            {
+              "kind": "method",
+              "name": "formValue",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "FormValue"
+                }
+              },
+              "description": "The value, submitted even when empty (native)."
+            },
+            {
+              "kind": "method",
+              "name": "validationTarget",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "HTMLTextAreaElement | null"
+                }
+              },
+              "description": "Copies what affects validity onto the inner textarea, so validity is current before a render."
+            },
+            {
+              "kind": "method",
+              "name": "setStatus",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "text",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "Sets the status a frame after clearing it, so a repeat is announced (Copy Button's rule)."
+            },
+            {
+              "kind": "field",
+              "name": "nearLimit",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "description": "Whether the count is near enough the limit to announce: 10% or less left (decision B).",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "scheduleStatus",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "After typing pauses, announces what's left when near the limit (decision B)."
+            },
+            {
+              "kind": "field",
+              "name": "handleInput",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleBlur",
+              "privacy": "private",
+              "readonly": true,
+              "description": "Leaving the field cancels a pending announcement and empties the region."
+            },
+            {
+              "kind": "field",
+              "name": "handleChange",
+              "privacy": "private",
+              "readonly": true,
+              "description": "The inner `change` stops at the shadow root; re-dispatch it on the host (decision H)."
+            },
+            {
+              "kind": "field",
+              "name": "form",
+              "type": {
+                "text": "HTMLFormElement | null"
+              },
+              "description": "The owning form, or `null`.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "readOnly",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Focusable and submitted, but not editable; not validated.",
+              "attribute": "readonly",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "The field must have a value for its form to submit.",
+              "attribute": "required",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "placeholder",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Example text shown while empty. Never the field's name.",
+              "attribute": "placeholder",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "autocomplete",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Autofill hint (`email`, `name`, `current-password`, ...).",
+              "attribute": "autocomplete",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "The visible label as plain text; the `label` slot, for markup, wins over it (CLAUDE.md\nsection 6, Labels). It is the slot's fallback content, in the same `<label>`.",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "hint",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "The hint as plain text; the `hint` slot, for markup, wins over it (CLAUDE.md section 6,\nHints). It is the slot's fallback content, so it describes the control the same way.",
+              "attribute": "hint"
+            },
+            {
+              "kind": "field",
+              "name": "hideLabel",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Hides the label visually; it stays the field's accessible name.",
+              "attribute": "hide-label",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "error",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "An author's error message: shown, read with the field, and the form won't submit.",
+              "attribute": "error",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "userValidity",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "protected",
+              "default": "false",
+              "description": "Set once the user has committed a change or tried to submit (user-invalid rule)."
+            },
+            {
+              "kind": "field",
+              "name": "authorValidity",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "private",
+              "default": "''",
+              "description": "The author's own `setCustomValidity()` message; `error` wins over it."
+            },
+            {
+              "kind": "field",
+              "name": "hasLabel",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "protected",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "hasHint",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "protected",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "hasStart",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "protected",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "hasEnd",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "protected",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "nativeField",
+              "type": {
+                "text": "HTMLInputElement | HTMLTextAreaElement | null"
+              },
+              "privacy": "protected",
+              "description": "The native field (an `<input>` or a `<textarea>`), once rendered.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "fieldInput",
+              "type": {
+                "text": "HTMLInputElement | null"
+              },
+              "privacy": "protected",
+              "description": "The single-line components' native `<input>` (Input, Spinbutton, Combobox), once rendered.",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "setCustomValidity",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "message",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "Sets a custom validation message; an `error` attribute, when set, wins."
+            },
+            {
+              "kind": "field",
+              "name": "shownError",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "protected",
+              "description": "The message shown under the field: the author's `error`, or the browser's once user-invalid.",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "syncDescription",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "input",
+                  "type": {
+                    "text": "HTMLInputElement | HTMLTextAreaElement"
+                  }
+                },
+                {
+                  "name": "error",
+                  "type": {
+                    "text": "HTMLElement | null"
+                  }
+                }
+              ],
+              "description": "The field's description: the hint, then any extra description (Textarea's count), then\nthe error, then anything else (a tooltip added through the description controller), by\nelement reflection."
+            },
+            {
+              "kind": "field",
+              "name": "handleInvalid",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleSlotChange",
+              "privacy": "protected",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "handleFieldEnter",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "KeyboardEvent"
+                  }
+                }
+              ],
+              "description": "Enter on the field: implicit submission (a shadow field has no form owner), decided after\nthe event has reached every listener, so a page listener that cancels Enter\n(`preventDefault`) or stops it keeps the form from submitting, as natively. Returns whether\nthe key was Enter."
+            },
+            {
+              "kind": "method",
+              "name": "implicitSubmit",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "HTML implicit submission: click the form's default button; with none, submit only when\nthis is the form's one field that blocks implicit submission."
+            },
+            {
+              "kind": "field",
+              "name": "handleFieldPointerdown",
+              "privacy": "protected",
+              "readonly": true,
+              "description": "A click on the field's box (not on the input or a control in it) focuses the input."
+            },
+            {
+              "kind": "field",
+              "name": "keepFocus",
+              "privacy": "protected",
+              "readonly": true,
+              "description": "A field button keeps focus in the field (it is not a Tab stop either)."
+            },
+            {
+              "kind": "method",
+              "name": "renderError",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "TemplateResult"
+                }
+              },
+              "description": "The error message: hidden until there is one; its text is set in `updated`."
+            },
+            {
+              "kind": "field",
+              "name": "customValidityMessage",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "private",
+              "default": "''"
+            },
+            {
+              "kind": "field",
+              "name": "labels",
+              "type": {
+                "text": "NodeList"
+              },
+              "description": "`<label>` elements associated with the control.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "validity",
+              "type": {
+                "text": "ValidityState"
+              },
+              "description": "The control's validity state, current even right after a property change.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "validationMessage",
+              "type": {
+                "text": "string"
+              },
+              "description": "The browser's validation message, or `''` when valid.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "willValidate",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the control takes part in constraint validation (`false` while disabled).",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "checkValidity",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "description": "Returns `true` if valid; otherwise fires `invalid` on the host and returns `false`."
+            },
+            {
+              "kind": "method",
+              "name": "reportValidity",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "description": "Like `checkValidity()`, and also shows the browser's validation message."
+            },
+            {
+              "kind": "method",
+              "name": "validationAnchor",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "HTMLElement"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "target",
+                  "type": {
+                    "text": "ValidationTarget"
+                  }
+                }
+              ],
+              "description": "The element the browser's validation message points at: the host itself or any\nshadow-including descendant (`ElementInternals.setValidity()`). Defaults to the\nvalidation target."
+            },
+            {
+              "kind": "method",
+              "name": "syncFormState",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Pushes the current value and validity to `ElementInternals`. Runs after every update and\nbefore any validity read, so validity is current even right after a property change."
+            },
+            {
+              "kind": "field",
+              "name": "formAssociated",
+              "type": {
+                "text": "boolean"
+              },
+              "static": true,
+              "default": "true",
+              "description": "Form-associated, so the host takes part in its form (CLAUDE.md section 5)."
+            },
+            {
+              "kind": "field",
+              "name": "internals",
+              "type": {
+                "text": "ElementInternals"
+              },
+              "privacy": "protected",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "formDisabled",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false",
+              "description": "Disabled by an ancestor `<fieldset disabled>`. Recomputed before each render."
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Disables the control: removes it from the tab order and blocks activation.",
+              "attribute": "disabled",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Form field name.",
+              "attribute": "name",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "isDisabled",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "protected",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "setCustomState",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "name",
+                  "type": {
+                    "text": "string"
+                  }
+                },
+                {
+                  "name": "on",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ],
+              "description": "Adds or removes a custom state for `:state(...)` styling (CLAUDE.md section 4)."
+            },
+            {
+              "kind": "field",
+              "name": "suppressClickWhenDisabled",
+              "privacy": "private",
+              "readonly": true,
+              "description": "Clicks on slotted content or the host can reach listeners while disabled. Stop them."
+            }
+          ],
+          "events": [
+            {
+              "type": {
+                "text": "Event"
+              },
+              "description": "The user committed a new value: left the field after an edit. Native-shaped `Event` (bubbles, not composed).",
+              "name": "change"
+            },
+            {
+              "type": {
+                "text": "Event"
+              },
+              "description": "The value changed as the user typed (passes through from the inner textarea).",
+              "name": "input"
+            }
+          ],
+          "attributes": [
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "The initial value (the `value` attribute), restored on form reset (decision F).",
+              "name": "value",
+              "default": "''",
+              "fieldName": "defaultValue"
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Form field name. Nothing is submitted while it is empty.",
+              "fieldName": "name"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Disables the field: out of the tab order, not editable, not submitted or validated.",
+              "fieldName": "disabled"
+            },
+            {
+              "name": "readonly",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Focusable and submitted, but not editable; not validated.",
+              "fieldName": "readOnly"
+            },
+            {
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "The field must have a value for its form to submit.",
+              "fieldName": "required"
+            },
+            {
+              "type": {
+                "text": "number"
+              },
+              "description": "Minimum number of characters (UTF-16 code units), or -1.",
+              "name": "minlength",
+              "default": "-1",
+              "fieldName": "minLength"
+            },
+            {
+              "type": {
+                "text": "number"
+              },
+              "description": "Maximum number of characters (UTF-16 code units), or -1. Shows the count (decision B).",
+              "name": "maxlength",
+              "default": "-1",
+              "fieldName": "maxLength"
+            },
+            {
+              "type": {
+                "text": "number"
+              },
+              "description": "Lines tall; the minimum while growing (decision C).",
+              "name": "rows",
+              "default": "3",
+              "fieldName": "rows"
+            },
+            {
+              "type": {
+                "text": "number | undefined"
+              },
+              "description": "`resize=\"auto\"`: lines before the field scrolls, or `undefined` for no limit (decision C).",
+              "name": "max-rows",
+              "fieldName": "maxRows"
+            },
+            {
+              "type": {
+                "text": "MinnowTextareaResize"
+              },
+              "description": "`auto` (default) grows with the content, `vertical` adds a handle, `none` is fixed (C).",
+              "name": "resize",
+              "fieldName": "resize"
+            },
+            {
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the character count that `maxlength` shows (decision B).",
+              "name": "hide-count",
+              "default": "false",
+              "fieldName": "hideCount"
+            },
+            {
+              "name": "placeholder",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Example text shown while empty. Never the field's name.",
+              "fieldName": "placeholder"
+            },
+            {
+              "name": "autocomplete",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Autofill hint.",
+              "fieldName": "autocomplete"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "The visible label as plain text; the `label` slot wins over it, for markup.",
+              "fieldName": "label"
+            },
+            {
+              "name": "hide-label",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Hides the label visually; it stays the field's accessible name.",
+              "fieldName": "hideLabel"
+            },
+            {
+              "name": "hint",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "The hint as plain text; the `hint` slot wins over it, for markup. Describes the field.",
+              "fieldName": "hint"
+            },
+            {
+              "name": "error",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Error message shown under the field and read with it; the form won't submit while it is set.",
+              "fieldName": "error"
+            },
+            {
+              "type": {
+                "text": "MinnowFieldVariant"
+              },
+              "description": "The field's look: `outlined` (default), `filled`, or `underlined`. Appearance only. Reflects.\nOther values read as `outlined` and log one warning per page (CLAUDE.md section 6, Variants).",
+              "name": "variant",
+              "default": "'outlined'",
+              "fieldName": "variant"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "summary": "Textarea. Spec: src/components/textarea/textarea.spec.md",
+          "tagName": "minnow-textarea",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "MinnowFieldVariant",
+          "declaration": {
+            "name": "MinnowFieldVariant",
+            "module": "../../internal/variant.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "statusTick",
+          "declaration": {
+            "name": "statusTick",
+            "module": "src/components/textarea/textarea.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "STATUS_DELAY",
+          "declaration": {
+            "name": "STATUS_DELAY",
+            "module": "src/components/textarea/textarea.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "MinnowTextarea",
+          "declaration": {
+            "name": "MinnowTextarea",
+            "module": "src/components/textarea/textarea.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "minnow-textarea",
+          "declaration": {
+            "name": "MinnowTextarea",
+            "module": "src/components/textarea/textarea.ts"
           }
         }
       ]
@@ -24602,6 +26001,38 @@
           "declaration": {
             "name": "MinnowFieldVariant",
             "module": "./components/input/input.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "MinnowTextarea",
+          "declaration": {
+            "name": "MinnowTextarea",
+            "module": "./components/textarea/textarea.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "MinnowTextareaResize",
+          "declaration": {
+            "name": "MinnowTextareaResize",
+            "module": "./components/textarea/textarea.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "MinnowTextareaCountFormatter",
+          "declaration": {
+            "name": "MinnowTextareaCountFormatter",
+            "module": "./components/textarea/textarea.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "MinnowTextareaCountText",
+          "declaration": {
+            "name": "MinnowTextareaCountText",
+            "module": "./components/textarea/textarea.js"
           }
         },
         {

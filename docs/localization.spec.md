@@ -31,6 +31,7 @@ element at a time):
 | Multi-Thumb Slider   | "Minimum", "Maximum" (the thumbs' names)                   | `lower-label`, `upper-label`                        |
 | Spinbutton           | "Increase", "Decrease"                                     | `increment-label`, `decrement-label`                |
 | Table                | "Sorted by Age, ascending" (status)                        | `sortFormatter`                                     |
+| Textarea             | "120 of 500 characters", "20 characters left" (count)      | `countFormatter`                                    |
 
 Not in scope: text authors write (labels, hints, errors they set), the browser's own validation
 messages (already in the browser's language), and value formatters that have no default
@@ -101,6 +102,8 @@ Approved as drafted on 2026-12-01: each decision below is the recommended option
   | `increase`       | Increase                                                           | Spinbutton                  |
   | `decrease`       | Decrease                                                           | Spinbutton                  |
   | `sortedBy`       | `(header, direction) => …` ("Sorted by Age, ascending")            | Table                       |
+  | `characterCount` | `(count, max) => …` ("120 of 500 characters")                      | Textarea (added 2026-12-01) |
+  | `charactersLeft` | `(remaining) => …` ("20 characters left", "No characters left")    | Textarea (added 2026-12-01) |
 
   Functions take the numbers or words they need, so a translation can handle plurals and word
   order (`Intl.PluralRules` is available to them).

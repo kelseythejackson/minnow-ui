@@ -100,6 +100,10 @@
       "types": "./dist/components/input/input.d.ts",
       "default": "./dist/components/input/input.js"
     },
+    "./textarea": {
+      "types": "./dist/components/textarea/textarea.d.ts",
+      "default": "./dist/components/textarea/textarea.js"
+    },
     "./slider": {
       "types": "./dist/components/slider/slider.d.ts",
       "default": "./dist/components/slider/slider.js"
