@@ -210,5 +210,5 @@ Each change to CLAUDE.md is shown as a diff for approval before editing.
   and each one's Stage 1 must name the gap it fills over the native elements. Treegrid needs
   two-dimensional grid navigation, and the APG Grid pattern is not on the list; Treegrid
   establishes it for now.
-- Not blocking any build: replace placeholder token values; add the `LICENSE` file (see
-  `docs/decisions.md`).
+- Not blocking any build: replace placeholder token values. (The `LICENSE` file, MIT, was added
+  2026-12-01; see `docs/decisions.md`.)

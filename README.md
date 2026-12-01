@@ -114,4 +114,4 @@ The last two versions of Chrome, Edge, Firefox, and Safari (macOS and iOS). No p
 
 ## License
 
-MIT
+MIT. See [`LICENSE`](./LICENSE).

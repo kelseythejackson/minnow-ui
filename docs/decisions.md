@@ -22,4 +22,4 @@ until both are reconciled.
   replaced by the "Ink" palette (black, white, true greys) on 2026-11-28; the Minnow UI Figma
   file is still empty, so `tokens.css` remains the source of truth until it holds Variables.
 - Since the docs host (Netlify) is separate from CI (GitHub Actions), set up the Netlify site and PR previews.
-- Add the `LICENSE` file (MIT) when the repo is scaffolded.
+- ~~Add the `LICENSE` file (MIT) when the repo is scaffolded.~~ Added 2026-12-01.
