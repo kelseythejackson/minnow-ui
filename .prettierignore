@@ -12,3 +12,6 @@ site/.astro/
 site/node_modules/
 site/src/content/docs/components/
 site/src/content/docs/guides/
+
+# Framework type fixtures: Prettier has no Svelte parser here; checked by npm run check:types.
+type-tests/**/*.svelte

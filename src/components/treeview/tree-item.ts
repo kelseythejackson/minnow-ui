@@ -70,10 +70,10 @@ function notifySelected(item: HTMLElement): void {
  * @prop {number} level - Its depth: 1 for root items. Read-only.
  * @prop {MinnowTreeItem[]} items - Its child items. Read-only.
  *
- * @fires minnow-before-open - The user is about to open its branch. Cancelable. `detail: { open: true }`.
- * @fires minnow-before-close - The user is about to close its branch. Cancelable. `detail: { open: false }`.
- * @fires minnow-open - The user opened its branch. `detail: { open: true }`.
- * @fires minnow-close - The user closed its branch. `detail: { open: false }`.
+ * @fires {CustomEvent<MinnowOpenEventDetail>} minnow-before-open - The user is about to open its branch. Cancelable. `detail: { open: true }`.
+ * @fires {CustomEvent<MinnowOpenEventDetail>} minnow-before-close - The user is about to close its branch. Cancelable. `detail: { open: false }`.
+ * @fires {CustomEvent<MinnowOpenEventDetail>} minnow-open - The user opened its branch. `detail: { open: true }`.
+ * @fires {CustomEvent<MinnowOpenEventDetail>} minnow-close - The user closed its branch. `detail: { open: false }`.
  *
  * @csspart row - The visible line: indentation, focus, and selection styling.
  * @csspart chevron - The open / closed indicator (parents only).

@@ -81,7 +81,7 @@ export interface MinnowLoadEventDetail {
  * @attr {boolean} busy - Articles are being added or removed (`aria-busy`).
  * @attr {number} load-threshold - `minnow-load` fires when focus or scrolling reaches this many articles from the end. Default 2.
  *
- * @fires minnow-load - The reader is near the end: fetch and append more cards. `detail: { loaded }`.
+ * @fires {CustomEvent<MinnowLoadEventDetail>} minnow-load - The reader is near the end: fetch and append more cards. `detail: { loaded }`.
  *
  * @csspart base - The stack of articles.
  *

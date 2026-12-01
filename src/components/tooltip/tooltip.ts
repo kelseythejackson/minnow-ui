@@ -51,10 +51,10 @@ function isDisabled(trigger: Element): boolean {
  *
  * @slot - The tooltip text. Text and inline phrasing only; no links, buttons, or form controls.
  *
- * @fires minnow-before-open - A hover or keyboard focus is about to open it. Cancelable. `detail: { open: true }`.
- * @fires minnow-before-close - Pointer leave, blur, Escape, or another tooltip opening is about to close it. Cancelable, except for Escape. `detail: { open: false }`.
- * @fires minnow-open - The user opened it; it is shown and positioned. `detail: { open: true }`.
- * @fires minnow-close - The user closed it. `detail: { open: false }`.
+ * @fires {CustomEvent<MinnowOpenEventDetail>} minnow-before-open - A hover or keyboard focus is about to open it. Cancelable. `detail: { open: true }`.
+ * @fires {CustomEvent<MinnowOpenEventDetail>} minnow-before-close - Pointer leave, blur, Escape, or another tooltip opening is about to close it. Cancelable, except for Escape. `detail: { open: false }`.
+ * @fires {CustomEvent<MinnowOpenEventDetail>} minnow-open - The user opened it; it is shown and positioned. `detail: { open: true }`.
+ * @fires {CustomEvent<MinnowOpenEventDetail>} minnow-close - The user closed it. `detail: { open: false }`.
  *
  * @csspart base - The visible tooltip box, in the top layer.
  *

@@ -26,7 +26,7 @@ import { styles } from './checkbox.styles.js';
  * @prop {string} name - Form field name. Nothing is submitted while it is empty.
  * @prop {HTMLFormElement | null} form - The owning form, or `null`. Use the `form` attribute to associate with a form by ID.
  *
- * @fires change - The user toggled the checkbox. Native-shaped `Event` (bubbles, not composed).
+ * @fires {Event} change - The user toggled the checkbox. Native-shaped `Event` (bubbles, not composed).
  *
  * @csspart base - The `<label>` that wraps the box and the label text; the pointer target.
  * @csspart control - The native `<input type="checkbox">`, drawn as the box.

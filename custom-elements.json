@@ -447,6 +447,9 @@
           ],
           "events": [
             {
+              "type": {
+                "text": "CustomEvent<MinnowOpenEventDetail>"
+              },
               "description": "The user is about to open it. Cancelable. `detail: { open: true }`.",
               "name": "minnow-before-open",
               "inheritedFrom": {
@@ -455,6 +458,9 @@
               }
             },
             {
+              "type": {
+                "text": "CustomEvent<MinnowOpenEventDetail>"
+              },
               "description": "The user is about to close it. Cancelable. `detail: { open: false }`.",
               "name": "minnow-before-close",
               "inheritedFrom": {
@@ -463,6 +469,9 @@
               }
             },
             {
+              "type": {
+                "text": "CustomEvent<MinnowOpenEventDetail>"
+              },
               "description": "The user opened it; the content is rendered. `detail: { open: true }`.",
               "name": "minnow-open",
               "inheritedFrom": {
@@ -471,6 +480,9 @@
               }
             },
             {
+              "type": {
+                "text": "CustomEvent<MinnowOpenEventDetail>"
+              },
               "description": "The user closed it. `detail: { open: false }`.",
               "name": "minnow-close",
               "inheritedFrom": {
@@ -1305,10 +1317,16 @@
           ],
           "events": [
             {
+              "type": {
+                "text": "CustomEvent<MinnowOpenEventDetail>"
+              },
               "description": "The user is about to close it (Escape, the close button, a `method=\"dialog\"` form, or `requestClose()`). Cancelable, except for an Escape the browser won't let be cancelled. `detail: { open: false, returnValue }`.",
               "name": "minnow-before-close"
             },
             {
+              "type": {
+                "text": "CustomEvent<MinnowDialogCloseEventDetail>"
+              },
               "description": "The user closed it, and focus was restored. `detail: { open: false, returnValue }`.",
               "name": "minnow-close"
             }
@@ -2243,6 +2261,9 @@
           ],
           "events": [
             {
+              "type": {
+                "text": "CustomEvent<MinnowToggleEventDetail>"
+              },
               "description": "The user toggled a `toggle` button. `detail: { pressed: boolean }`.",
               "name": "minnow-toggle"
             }
@@ -3340,10 +3361,16 @@
           ],
           "events": [
             {
+              "type": {
+                "text": "CustomEvent<MinnowCarouselSelectEventDetail>"
+              },
               "description": "A different slide is shown by the user or by automatic rotation. `detail: { slide, index, cause }`.",
               "name": "minnow-select"
             },
             {
+              "type": {
+                "text": "CustomEvent<MinnowToggleEventDetail>"
+              },
               "description": "The user started or stopped rotation with the rotation button. `detail: { pressed }`.",
               "name": "minnow-toggle"
             }
@@ -4066,6 +4093,9 @@
           ],
           "events": [
             {
+              "type": {
+                "text": "Event"
+              },
               "description": "The user toggled the checkbox. Native-shaped `Event` (bubbles, not composed).",
               "name": "change"
             }
@@ -5622,30 +5652,51 @@
           ],
           "events": [
             {
+              "type": {
+                "text": "Event"
+              },
               "description": "The text changed as the user typed (from the inner input), or an option was accepted. Native-shaped `Event`.",
               "name": "input"
             },
             {
+              "type": {
+                "text": "Event"
+              },
               "description": "An option was accepted, or focus left after an edit. Native-shaped `Event` (bubbles, not composed).",
               "name": "change"
             },
             {
+              "type": {
+                "text": "CustomEvent<MinnowComboboxSelectEventDetail>"
+              },
               "description": "The user accepted an option (key, click, or leaving the field), after `input` and `change`. `detail: { option }`.",
               "name": "minnow-select"
             },
             {
+              "type": {
+                "text": "CustomEvent<MinnowOpenEventDetail>"
+              },
               "description": "The user is about to open the list. Cancelable. `detail: { open: true }`.",
               "name": "minnow-before-open"
             },
             {
+              "type": {
+                "text": "CustomEvent<MinnowOpenEventDetail>"
+              },
               "description": "The user is about to close the list. Cancelable, except when focus is leaving. `detail: { open: false }`.",
               "name": "minnow-before-close"
             },
             {
+              "type": {
+                "text": "CustomEvent<MinnowOpenEventDetail>"
+              },
               "description": "The user opened the list. `detail: { open: true }`.",
               "name": "minnow-open"
             },
             {
+              "type": {
+                "text": "CustomEvent<MinnowOpenEventDetail>"
+              },
               "description": "The user closed the list. `detail: { open: false }`.",
               "name": "minnow-close"
             }
@@ -6355,14 +6406,14 @@
             {
               "name": "minnow-copy",
               "type": {
-                "text": "CustomEvent"
+                "text": "CustomEvent<MinnowCopyEventDetail>"
               },
               "description": "The user copied text. `detail: { value: string }`."
             },
             {
               "name": "minnow-copy-error",
               "type": {
-                "text": "CustomEvent"
+                "text": "CustomEvent<MinnowCopyErrorEventDetail>"
               },
               "description": "The user's copy failed. `detail: { error: unknown }`."
             }
@@ -7115,10 +7166,16 @@
           ],
           "events": [
             {
+              "type": {
+                "text": "CustomEvent<MinnowOpenEventDetail>"
+              },
               "description": "The user is about to close it (Escape, the close button, a backdrop click with `light-dismiss`, a `method=\"dialog\"` form, or `requestClose()`). Cancelable, except for an Escape the browser won't let be cancelled. `detail: { open: false, returnValue }`.",
               "name": "minnow-before-close"
             },
             {
+              "type": {
+                "text": "CustomEvent<MinnowDialogCloseEventDetail>"
+              },
               "description": "The user closed it, and focus was restored. `detail: { open: false, returnValue }`.",
               "name": "minnow-close"
             }
@@ -7505,18 +7562,30 @@
           ],
           "events": [
             {
+              "type": {
+                "text": "CustomEvent<MinnowOpenEventDetail>"
+              },
               "description": "The user is about to open it. Cancelable. `detail: { open: true }`.",
               "name": "minnow-before-open"
             },
             {
+              "type": {
+                "text": "CustomEvent<MinnowOpenEventDetail>"
+              },
               "description": "The user is about to close it. Cancelable. `detail: { open: false }`.",
               "name": "minnow-before-close"
             },
             {
+              "type": {
+                "text": "CustomEvent<MinnowOpenEventDetail>"
+              },
               "description": "The user opened it; the content is rendered. `detail: { open: true }`.",
               "name": "minnow-open"
             },
             {
+              "type": {
+                "text": "CustomEvent<MinnowOpenEventDetail>"
+              },
               "description": "The user closed it. `detail: { open: false }`.",
               "name": "minnow-close"
             }
@@ -7922,7 +7991,7 @@
             {
               "name": "minnow-load",
               "type": {
-                "text": "CustomEvent"
+                "text": "CustomEvent<MinnowLoadEventDetail>"
               },
               "description": "The reader is near the end: fetch and append more cards. `detail: { loaded }`."
             }
@@ -8993,10 +9062,16 @@
           ],
           "events": [
             {
+              "type": {
+                "text": "Event"
+              },
               "description": "The user committed a new value: left the field after an edit, pressed Enter, or cleared a search field. Native-shaped `Event` (bubbles, not composed).",
               "name": "change"
             },
             {
+              "type": {
+                "text": "Event"
+              },
               "description": "The value changed as the user typed (passes through from the inner input), or a search field was cleared.",
               "name": "input"
             }
@@ -10412,10 +10487,16 @@
           ],
           "events": [
             {
+              "type": {
+                "text": "Event"
+              },
               "description": "The user changed the selection. Native-shaped `Event` (bubbles, composed).",
               "name": "input"
             },
             {
+              "type": {
+                "text": "Event"
+              },
               "description": "The user changed the selection, after `input`. Native-shaped `Event` (bubbles, not composed).",
               "name": "change"
             }
@@ -11147,22 +11228,37 @@
           ],
           "events": [
             {
+              "type": {
+                "text": "CustomEvent<MinnowOpenEventDetail>"
+              },
               "description": "The user is about to open the menu. Cancelable. `detail: { open: true }`.",
               "name": "minnow-before-open"
             },
             {
+              "type": {
+                "text": "CustomEvent<MinnowOpenEventDetail>"
+              },
               "description": "The user opened the menu. `detail: { open: true }`.",
               "name": "minnow-open"
             },
             {
+              "type": {
+                "text": "CustomEvent<MinnowOpenEventDetail>"
+              },
               "description": "The user is about to close the menu. Cancelable, except when focus is leaving or an item was activated. `detail: { open: false }`.",
               "name": "minnow-before-close"
             },
             {
+              "type": {
+                "text": "CustomEvent<MinnowOpenEventDetail>"
+              },
               "description": "The user closed the menu. `detail: { open: false }`.",
               "name": "minnow-close"
             },
             {
+              "type": {
+                "text": "CustomEvent<MinnowMenuSelectEventDetail>"
+              },
               "description": "The user activated an item. `detail: { item, value, checked }`.",
               "name": "minnow-select"
             }
@@ -11718,18 +11814,30 @@
           ],
           "events": [
             {
+              "type": {
+                "text": "CustomEvent<MinnowOpenEventDetail>"
+              },
               "description": "The user is opening the menu. Cancelable. `detail: { open: true }`.",
               "name": "minnow-before-open"
             },
             {
+              "type": {
+                "text": "CustomEvent<MinnowOpenEventDetail>"
+              },
               "description": "The user opened the menu. `detail: { open: true }`.",
               "name": "minnow-open"
             },
             {
+              "type": {
+                "text": "CustomEvent<MinnowOpenEventDetail>"
+              },
               "description": "The user is closing the menu. Cancelable, except when focus is leaving or an item was activated. `detail: { open: false }`.",
               "name": "minnow-before-close"
             },
             {
+              "type": {
+                "text": "CustomEvent<MinnowOpenEventDetail>"
+              },
               "description": "The user closed the menu. `detail: { open: false }`.",
               "name": "minnow-close"
             }
@@ -12424,6 +12532,9 @@
           ],
           "events": [
             {
+              "type": {
+                "text": "CustomEvent<MinnowMenuSelectEventDetail>"
+              },
               "description": "An item that isn't a parent was activated, once its `checked` has changed. `detail: { item, value, checked }`.",
               "name": "minnow-select"
             }
@@ -13787,10 +13898,16 @@
           ],
           "events": [
             {
+              "type": {
+                "text": "Event"
+              },
               "description": "A value changed: each key, while dragging, and when the track is pressed. Passes through from the thumb.",
               "name": "input"
             },
             {
+              "type": {
+                "text": "Event"
+              },
               "description": "The user committed a value: after each key, and when a drag ends. Native-shaped `Event` (bubbles, not composed).",
               "name": "change"
             }
@@ -14747,10 +14864,16 @@
           ],
           "events": [
             {
+              "type": {
+                "text": "Event"
+              },
               "description": "The user checked a radio (a click, Space, an arrow key).",
               "name": "input"
             },
             {
+              "type": {
+                "text": "Event"
+              },
               "description": "Right after `input`. Native-shaped `Event` (bubbles, not composed).",
               "name": "change"
             }
@@ -16084,26 +16207,44 @@
           ],
           "events": [
             {
+              "type": {
+                "text": "Event"
+              },
               "description": "The user committed a different option. Native-shaped `Event` (bubbles, composed).",
               "name": "input"
             },
             {
+              "type": {
+                "text": "Event"
+              },
               "description": "The user committed a different option, after `input`. Native-shaped `Event` (bubbles, not composed).",
               "name": "change"
             },
             {
+              "type": {
+                "text": "CustomEvent<MinnowOpenEventDetail>"
+              },
               "description": "The user is about to open the list. Cancelable. `detail: { open: true }`.",
               "name": "minnow-before-open"
             },
             {
+              "type": {
+                "text": "CustomEvent<MinnowOpenEventDetail>"
+              },
               "description": "The user is about to close the list. Cancelable, except when focus is leaving (Tab or focus loss). `detail: { open: false }`.",
               "name": "minnow-before-close"
             },
             {
+              "type": {
+                "text": "CustomEvent<MinnowOpenEventDetail>"
+              },
               "description": "The user opened the list; it is shown with the active option in view. `detail: { open: true }`.",
               "name": "minnow-open"
             },
             {
+              "type": {
+                "text": "CustomEvent<MinnowOpenEventDetail>"
+              },
               "description": "The user closed the list; after `input` and `change` when a commit changed the value. `detail: { open: false }`.",
               "name": "minnow-close"
             }
@@ -16900,10 +17041,16 @@
           ],
           "events": [
             {
+              "type": {
+                "text": "Event"
+              },
               "description": "The value changed: each key, and while dragging. Passes through from the native input.",
               "name": "input"
             },
             {
+              "type": {
+                "text": "Event"
+              },
               "description": "The user committed a value: after each key, and when a drag ends. Native-shaped `Event` (bubbles, not composed).",
               "name": "change"
             }
@@ -18158,10 +18305,16 @@
           ],
           "events": [
             {
+              "type": {
+                "text": "Event"
+              },
               "description": "The value changed: typing, Up and Down, Home, End, the Page keys, or a button. Passes through from the native field, or is dispatched like it.",
               "name": "input"
             },
             {
+              "type": {
+                "text": "Event"
+              },
               "description": "The user committed a value: after each key or button press, or on leaving the field after typing. Native-shaped `Event` (bubbles, not composed).",
               "name": "change"
             }
@@ -18941,10 +19094,16 @@
           ],
           "events": [
             {
+              "type": {
+                "text": "Event"
+              },
               "description": "The user toggled the switch. Native-shaped `Event` (bubbles, composed).",
               "name": "input"
             },
             {
+              "type": {
+                "text": "Event"
+              },
               "description": "The user toggled the switch, after `input`. Native-shaped `Event` (bubbles, not composed).",
               "name": "change"
             }
@@ -19476,10 +19635,16 @@
           ],
           "events": [
             {
+              "type": {
+                "text": "CustomEvent<MinnowTableSortEventDetail>"
+              },
               "description": "The user asked to sort a column, before anything changes. Cancelable: cancel it to sort the data yourself, then call `sort()`. `detail: { column, header, direction }`.",
               "name": "minnow-before-sort"
             },
             {
+              "type": {
+                "text": "CustomEvent<MinnowTableSortEventDetail>"
+              },
               "description": "The rows were sorted and `aria-sort` set, after a user sort. `detail: { column, header, direction }`.",
               "name": "minnow-sort"
             }
@@ -20136,10 +20301,16 @@
           ],
           "events": [
             {
+              "type": {
+                "text": "CustomEvent<MinnowSelectEventDetail>"
+              },
               "description": "The user is about to select a tab. Cancelable: the current tab stays selected. `detail: { tab, index }`.",
               "name": "minnow-before-select"
             },
             {
+              "type": {
+                "text": "CustomEvent<MinnowSelectEventDetail>"
+              },
               "description": "The user selected a tab; its panel is shown. `detail: { tab, index }`.",
               "name": "minnow-select"
             }
@@ -21088,18 +21259,30 @@
           ],
           "events": [
             {
+              "type": {
+                "text": "CustomEvent<MinnowOpenEventDetail>"
+              },
               "description": "A hover or keyboard focus is about to open it. Cancelable. `detail: { open: true }`.",
               "name": "minnow-before-open"
             },
             {
+              "type": {
+                "text": "CustomEvent<MinnowOpenEventDetail>"
+              },
               "description": "Pointer leave, blur, Escape, or another tooltip opening is about to close it. Cancelable, except for Escape. `detail: { open: false }`.",
               "name": "minnow-before-close"
             },
             {
+              "type": {
+                "text": "CustomEvent<MinnowOpenEventDetail>"
+              },
               "description": "The user opened it; it is shown and positioned. `detail: { open: true }`.",
               "name": "minnow-open"
             },
             {
+              "type": {
+                "text": "CustomEvent<MinnowOpenEventDetail>"
+              },
               "description": "The user closed it. `detail: { open: false }`.",
               "name": "minnow-close"
             }
@@ -21577,18 +21760,30 @@
           ],
           "events": [
             {
+              "type": {
+                "text": "CustomEvent<MinnowOpenEventDetail>"
+              },
               "description": "The user is about to open its branch. Cancelable. `detail: { open: true }`.",
               "name": "minnow-before-open"
             },
             {
+              "type": {
+                "text": "CustomEvent<MinnowOpenEventDetail>"
+              },
               "description": "The user is about to close its branch. Cancelable. `detail: { open: false }`.",
               "name": "minnow-before-close"
             },
             {
+              "type": {
+                "text": "CustomEvent<MinnowOpenEventDetail>"
+              },
               "description": "The user opened its branch. `detail: { open: true }`.",
               "name": "minnow-open"
             },
             {
+              "type": {
+                "text": "CustomEvent<MinnowOpenEventDetail>"
+              },
               "description": "The user closed its branch. `detail: { open: false }`.",
               "name": "minnow-close"
             }
@@ -22400,10 +22595,16 @@
           ],
           "events": [
             {
+              "type": {
+                "text": "CustomEvent<MinnowTreegridSelectEventDetail>"
+              },
               "description": "The user changed the selection. `detail: { row }`, the row acted on.",
               "name": "minnow-select"
             },
             {
+              "type": {
+                "text": "CustomEvent<MinnowTreegridActivateEventDetail>"
+              },
               "description": "The user pressed Enter on a leaf row, or on a cell without a widget in one. `detail: { row, cell }`.",
               "name": "minnow-activate"
             }
@@ -22798,18 +22999,30 @@
           ],
           "events": [
             {
+              "type": {
+                "text": "CustomEvent<MinnowOpenEventDetail>"
+              },
               "description": "The user is about to open its branch. Cancelable. `detail: { open: true }`.",
               "name": "minnow-before-open"
             },
             {
+              "type": {
+                "text": "CustomEvent<MinnowOpenEventDetail>"
+              },
               "description": "The user is about to close its branch. Cancelable. `detail: { open: false }`.",
               "name": "minnow-before-close"
             },
             {
+              "type": {
+                "text": "CustomEvent<MinnowOpenEventDetail>"
+              },
               "description": "The user opened its branch. `detail: { open: true }`.",
               "name": "minnow-open"
             },
             {
+              "type": {
+                "text": "CustomEvent<MinnowOpenEventDetail>"
+              },
               "description": "The user closed its branch. `detail: { open: false }`.",
               "name": "minnow-close"
             }
@@ -23330,10 +23543,16 @@
           ],
           "events": [
             {
+              "type": {
+                "text": "CustomEvent<MinnowTreeItemEventDetail>"
+              },
               "description": "The user changed the selection. `detail: { item }`, the item acted on.",
               "name": "minnow-select"
             },
             {
+              "type": {
+                "text": "CustomEvent<MinnowTreeItemEventDetail>"
+              },
               "description": "The user pressed Enter on, or clicked, an end node. `detail: { item }`.",
               "name": "minnow-activate"
             }

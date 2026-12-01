@@ -13,7 +13,7 @@ import { dispatchOpenEvent } from '../../internal/open-contract.js';
  * @slot summary - The header button's label. Phrasing content only.
  * @slot - The panel content.
  *
- * @fires minnow-close - Also fired when the user opened another item of an `exclusive` accordion, which closed this one. `detail: { open: false }`.
+ * @fires {CustomEvent<MinnowOpenEventDetail>} minnow-close - Also fired when the user opened another item of an `exclusive` accordion, which closed this one. `detail: { open: false }`.
  */
 /**
  * @internal Package-internal hook: an item calls its parent's `[siblingOpened](item)`, if the

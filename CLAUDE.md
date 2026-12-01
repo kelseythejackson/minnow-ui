@@ -95,6 +95,11 @@ docs/                    # long-form guides linked from this file
 - `npm run docs:dev`: regenerate the manifest and the generated site pages (`docs:sync`), then
   serve the Astro Starlight docs site in `site/` with live reload.
 - `npm run docs:build`: same generation steps, then build the static docs site to `site/dist/`.
+- `npm run build:cdn`: build, then write the no-build files to `dist/cdn/` (`scripts/build-cdn.mjs`);
+  `npm run check:cdn` loads them in Chromium, Firefox, and WebKit.
+- `npm run build:types`: generate the framework typings (`dist/types/`) and editor data from
+  `custom-elements.json` (`scripts/build-types.mjs`); `npm run check:types` compiles
+  `type-tests/` against React, Preact, Solid, Vue, and Svelte's own types.
 
 ## 3. Accessibility requirements
 
@@ -274,6 +279,9 @@ New difficulties found during a build are added to this table in the same PR.
   `formResetCallback`, and `formStateRestoreCallback`.
 - **Docs.** Every public property, attribute, event, slot, part, and custom property has
   JSDoc (`@attr`, `@fires`, `@slot`, `@csspart`, `@cssprop`). Undocumented API is private.
+  `@fires` names the event's type (`@fires {CustomEvent<MinnowOpenEventDetail>} minnow-open - …`,
+  `{Event}` for native-shaped `input` and `change`): the framework typings and editor data are
+  generated from it (`docs/framework-types.spec.md`).
 
 ## 7. Component build specification
 

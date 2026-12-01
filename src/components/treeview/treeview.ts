@@ -79,8 +79,8 @@ function itemsUnder(root: Element): MinnowTreeItem[] {
  * @prop {MinnowTreeItem[]} items - Every item, in tree order. Read-only.
  * @prop {MinnowTreeItem[]} selectedItems - The selected items, in tree order. Read-only.
  *
- * @fires minnow-select - The user changed the selection. `detail: { item }`, the item acted on.
- * @fires minnow-activate - The user pressed Enter on, or clicked, an end node. `detail: { item }`.
+ * @fires {CustomEvent<MinnowTreeItemEventDetail>} minnow-select - The user changed the selection. `detail: { item }`, the item acted on.
+ * @fires {CustomEvent<MinnowTreeItemEventDetail>} minnow-activate - The user pressed Enter on, or clicked, an end node. `detail: { item }`.
  *
  * @csspart base - The tree's container.
  *

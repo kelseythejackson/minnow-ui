@@ -36,8 +36,8 @@ function setSwitchRole(internals: ElementInternals): void {
  * @prop {string} value - Value submitted with `name` when on. Defaults to `on`.
  * @prop {HTMLFormElement | null} form - The owning form, or `null`. Use the `form` attribute to associate with a form by ID.
  *
- * @fires input - The user toggled the switch. Native-shaped `Event` (bubbles, composed).
- * @fires change - The user toggled the switch, after `input`. Native-shaped `Event` (bubbles, not composed).
+ * @fires {Event} input - The user toggled the switch. Native-shaped `Event` (bubbles, composed).
+ * @fires {Event} change - The user toggled the switch, after `input`. Native-shaped `Event` (bubbles, not composed).
  *
  * @csspart base - Lays out the track and the label text; the pointer target.
  * @csspart track - The switch graphic's container.

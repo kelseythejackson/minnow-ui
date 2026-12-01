@@ -95,8 +95,8 @@ const check = html`<span part="check" aria-hidden="true"
  * @prop {string} validationMessage - The browser's validation message, or `''` when valid.
  * @prop {boolean} willValidate - Whether the listbox takes part in constraint validation (`false` while disabled).
  *
- * @fires input - The user changed the selection. Native-shaped `Event` (bubbles, composed).
- * @fires change - The user changed the selection, after `input`. Native-shaped `Event` (bubbles, not composed).
+ * @fires {Event} input - The user changed the selection. Native-shaped `Event` (bubbles, composed).
+ * @fires {Event} change - The user changed the selection, after `input`. Native-shaped `Event` (bubbles, not composed).
  *
  * @csspart base - Root; the label above the listbox.
  * @csspart label - The visible label (`<label>` around the `label` slot). Hidden when the slot is empty.

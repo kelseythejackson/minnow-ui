@@ -123,8 +123,8 @@ function deepActiveElement(): Element | null {
  * @prop {(header: string, direction: 'ascending' | 'descending') => string} sortFormatter - The words of the status after a user sort. Default: the locale's `sortedBy` term ("Sorted by Age, ascending" in English).
  * @prop {HTMLTableElement | null} table - The slotted table. Read-only.
  *
- * @fires minnow-before-sort - The user asked to sort a column, before anything changes. Cancelable: cancel it to sort the data yourself, then call `sort()`. `detail: { column, header, direction }`.
- * @fires minnow-sort - The rows were sorted and `aria-sort` set, after a user sort. `detail: { column, header, direction }`.
+ * @fires {CustomEvent<MinnowTableSortEventDetail>} minnow-before-sort - The user asked to sort a column, before anything changes. Cancelable: cancel it to sort the data yourself, then call `sort()`. `detail: { column, header, direction }`.
+ * @fires {CustomEvent<MinnowTableSortEventDetail>} minnow-sort - The rows were sorted and `aria-sort` set, after a user sort. `detail: { column, header, direction }`.
  *
  * @cssprop --minnow-table-fg - Cell text. Falls back to `--minnow-color-text`.
  * @cssprop --minnow-table-bg - Table background. Falls back to `--minnow-color-surface`.

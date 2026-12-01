@@ -72,8 +72,8 @@ const eyeIcon = svg`<svg viewBox="0 0 16 16" width="16" height="16" fill="none" 
  * @attr {string} clear-label - `type="search"` only: name of the clear button. Default: the locale's `clear` term ("Clear" in English).
  * @prop {HTMLFormElement | null} form - The owning form, or `null`.
  *
- * @fires change - The user committed a new value: left the field after an edit, pressed Enter, or cleared a search field. Native-shaped `Event` (bubbles, not composed).
- * @fires input - The value changed as the user typed (passes through from the inner input), or a search field was cleared.
+ * @fires {Event} change - The user committed a new value: left the field after an edit, pressed Enter, or cleared a search field. Native-shaped `Event` (bubbles, not composed).
+ * @fires {Event} input - The value changed as the user typed (passes through from the inner input), or a search field was cleared.
  *
  * @csspart base - Root: label, field, hint, and error.
  * @csspart label - The `<label>` around the `label` slot.

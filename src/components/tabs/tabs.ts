@@ -57,8 +57,8 @@ function dispatchSelect(
  * @slot tab - The tabs: `<minnow-tab>` elements, in order.
  * @slot - The panels: `<minnow-tab-panel>` elements, in the same order as their tabs.
  *
- * @fires minnow-before-select - The user is about to select a tab. Cancelable: the current tab stays selected. `detail: { tab, index }`.
- * @fires minnow-select - The user selected a tab; its panel is shown. `detail: { tab, index }`.
+ * @fires {CustomEvent<MinnowSelectEventDetail>} minnow-before-select - The user is about to select a tab. Cancelable: the current tab stays selected. `detail: { tab, index }`.
+ * @fires {CustomEvent<MinnowSelectEventDetail>} minnow-select - The user selected a tab; its panel is shown. `detail: { tab, index }`.
  *
  * @csspart base - Wraps the tablist and the panels.
  * @csspart tablist - The tablist that holds the tabs.

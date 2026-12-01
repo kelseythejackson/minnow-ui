@@ -54,8 +54,8 @@ export type MinnowMultiThumbSliderThumb = 'lower' | 'upper';
  * @attr {boolean} disabled - Disables both thumbs: out of the tab order, not adjustable, not submitted.
  * @prop {HTMLFormElement | null} form - The owning form, or `null`.
  *
- * @fires input - A value changed: each key, while dragging, and when the track is pressed. Passes through from the thumb.
- * @fires change - The user committed a value: after each key, and when a drag ends. Native-shaped `Event` (bubbles, not composed).
+ * @fires {Event} input - A value changed: each key, while dragging, and when the track is pressed. Passes through from the thumb.
+ * @fires {Event} change - The user committed a value: after each key, and when a drag ends. Native-shaped `Event` (bubbles, not composed).
  *
  * @csspart base - Root: the `<fieldset>` grouping the thumbs.
  * @csspart label - The `<legend>`: the label (the `label` slot, or the `label` attribute's text) and, at its end, the visible values.

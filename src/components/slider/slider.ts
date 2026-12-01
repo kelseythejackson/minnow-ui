@@ -50,8 +50,8 @@ export type MinnowSliderOrientation = 'horizontal' | 'vertical';
  * @attr {boolean} disabled - Disables the slider: out of the tab order, not adjustable, not submitted.
  * @prop {HTMLFormElement | null} form - The owning form, or `null`.
  *
- * @fires input - The value changed: each key, and while dragging. Passes through from the native input.
- * @fires change - The user committed a value: after each key, and when a drag ends. Native-shaped `Event` (bubbles, not composed).
+ * @fires {Event} input - The value changed: each key, and while dragging. Passes through from the native input.
+ * @fires {Event} change - The user committed a value: after each key, and when a drag ends. Native-shaped `Event` (bubbles, not composed).
  *
  * @csspart base - Root: header, track row, hint.
  * @csspart header - The row with the label and, at its end, the visible value.

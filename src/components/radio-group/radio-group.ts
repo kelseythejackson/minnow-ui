@@ -60,8 +60,8 @@ function dispatchChange(host: HTMLElement): void {
  * @prop {string} value - The checked radio's `value`, or `''` when none is checked. Setting it checks that radio (or none) without firing events.
  * @prop {HTMLFormElement | null} form - The owning form, or `null`.
  *
- * @fires input - The user checked a radio (a click, Space, an arrow key).
- * @fires change - Right after `input`. Native-shaped `Event` (bubbles, not composed).
+ * @fires {Event} input - The user checked a radio (a click, Space, an arrow key).
+ * @fires {Event} change - Right after `input`. Native-shaped `Event` (bubbles, not composed).
  *
  * @csspart base - Root: the `<fieldset>` holding the label, hint, radios, and error.
  * @csspart label - The `<legend>`: the group's label.
