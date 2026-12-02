@@ -337,6 +337,31 @@ export const components = [
     preview: null,
   },
   {
+    name: 'textarea',
+    title: 'Textarea',
+    group: 'Form controls',
+    summary:
+      'A multi-line text field that grows with its text, with a label, hint, error, and character count.',
+    pattern: {
+      name: 'None; a native multi-line text field',
+      url: 'https://www.w3.org/TR/wai-aria-1.2/#textbox',
+    },
+    native: "<textarea>, with the count, growing, and Input's label, hint, and error",
+    forms:
+      'Submits name=value, line breaks included; validated, reset, and restored like a native textarea',
+    keys: [
+      [['Enter'], 'Starts a new line (never submits the form)'],
+      [['Tab'], 'Moves to the next element (no tab character is typed)'],
+    ],
+    semantics: [
+      ['Role', 'textbox, multi-line, from a native <textarea> in the shadow root'],
+      ['Name', 'The visible label: the label slot, or the label attribute (hide-label hides it)'],
+      ['Description', 'The hint, then the count ("120 of 500 characters"), then the error'],
+      ['Count', 'Announced politely near the limit, a second after typing pauses'],
+    ],
+    preview: null,
+  },
+  {
     name: 'slider',
     title: 'Slider',
     group: 'Form controls',
@@ -823,12 +848,6 @@ export const components = [
 
 /** Planned components, in build order (docs/backlog.md, "Build order"). */
 export const planned = [
-  {
-    title: 'Textarea',
-    pattern: 'None (a native textarea, with label, hint, and error)',
-    url: 'https://developer.mozilla.org/en-US/docs/Web/HTML/Element/textarea',
-    note: 'A multi-line text field with the same label, hint, and error as Input',
-  },
   {
     title: 'Progress',
     pattern: 'None (the progressbar role)',

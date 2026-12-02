@@ -36,6 +36,8 @@ export interface MinnowTranslationTerms {
   increase: string;
   decrease: string;
   sortedBy: (header: string, direction: 'ascending' | 'descending') => string;
+  characterCount: (count: number, max: number) => string;
+  charactersLeft: (remaining: number) => string;
   comparisonDivider: string;
   comparisonBefore: string;
   comparisonAfter: string;
@@ -80,6 +82,13 @@ const ENGLISH: MinnowTranslation & MinnowTranslationTerms = {
   increase: 'Increase',
   decrease: 'Decrease',
   sortedBy: (header, direction) => `Sorted by ${header}, ${direction}`,
+  characterCount: (count, max) => `${count} of ${max} characters`,
+  charactersLeft: (remaining) =>
+    remaining <= 0
+      ? 'No characters left'
+      : remaining === 1
+        ? '1 character left'
+        : `${remaining} characters left`,
   comparisonDivider: 'Comparison divider',
   comparisonBefore: 'Before',
   comparisonAfter: 'After',

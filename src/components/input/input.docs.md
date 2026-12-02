@@ -336,7 +336,8 @@ Events: `input` and `change`, shaped like a native input's. Slots: `label`, `hin
 
 - **Autofill and password managers** may not find a field inside a shadow root in every browser
   and password manager. Until that's confirmed, use a native `<input>` for sign-in forms.
-- **Single-line text only**: no `number`, date, color, range, or file, and no multi-line text.
+- **Single-line text only**: no `number`, date, color, range, or file. For multi-line text, use
+  [Textarea](/components/textarea/).
 - **No `list` suggestions** (`<datalist>`); a combobox will cover suggestions.
 - **No character counter** yet.
 - **`SubmitEvent.submitter`** is the default button when Enter clicks a native submit button.

@@ -176,6 +176,12 @@ export const illustrations = {
     lines: ['<path d="M12 20h32"/>'],
     onKey: ['<path d="M22 46h36"/>', '<path d="M64 40v12"/>'],
   },
+  textarea: {
+    shapes: [],
+    key: ['<rect x="12" y="18" width="96" height="46" rx="6"/>'],
+    lines: ['<path d="M12 8h32"/>', '<path d="M86 74h22"/>'],
+    onKey: ['<path d="M22 30h64"/>', '<path d="M22 41h72"/>', '<path d="M22 52h40"/>'],
+  },
   slider: {
     shapes: ['<rect x="12" y="36" width="96" height="8" rx="4"/>'],
     key: ['<circle cx="72" cy="40" r="12"/>'],

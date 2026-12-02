@@ -5,16 +5,19 @@ import type { Constructor } from './form-associated.js';
 import type { FormControlInterface } from './form-control.js';
 
 /**
- * The text field shared by Input and Spinbutton (spinbutton.spec.md, decision J): the shared
+ * The text field shared by Input, Spinbutton, Combobox, and Textarea (spinbutton.spec.md,
+ * decision J; textarea.spec.md, decision A): the shared
  * properties (`readonly`, `required`, `placeholder`, `autocomplete`, `label`, `error`), which
  * slots have content, the user-invalid rule and the error message, the description (hint, then
  * error, then anything a tooltip added), Enter's implicit submission, and the field's pointer
  * handling. Styles: `text-field.styles.ts`.
  *
- * A component using it renders `[part="input"]` (the native field), `[part="field"]` with
- * `@pointerdown=${this.handleFieldPointerdown}`, `[part="hint"]`, and `this.renderError()`; it
- * calls `this.handleFieldEnter(event)` from its input's `keydown`, and sets `this.userValidity`
- * after the user commits a change.
+ * A component using it renders `[part="input"]` (the native field: an `<input>`, or Textarea's
+ * `<textarea>`), `[part="field"]` with `@pointerdown=${this.handleFieldPointerdown}`,
+ * `[part="hint"]`, and `this.renderError()`; a single-line field calls
+ * `this.handleFieldEnter(event)` from its input's `keydown`; it sets `this.userValidity` after the
+ * user commits a change. Extra description elements (Textarea's count) come from
+ * `extraDescription()`, read between the hint and the error.
  */
 
 /**
@@ -89,14 +92,16 @@ export declare class TextFieldInterface {
   hideLabel: boolean;
   hint?: string;
   error: string;
-  readonly [blocksImplicitSubmission]: true;
+  get [blocksImplicitSubmission](): boolean;
 
   protected userValidity: boolean;
   protected hasLabel: boolean;
   protected hasHint: boolean;
   protected hasStart: boolean;
   protected hasEnd: boolean;
+  protected get nativeField(): HTMLInputElement | HTMLTextAreaElement | null;
   protected get fieldInput(): HTMLInputElement | null;
+  protected extraDescription(): Array<[HTMLElement | null, boolean]>;
   protected get shownError(): string;
   protected handleFieldEnter(event: KeyboardEvent): boolean;
   protected renderError(): TemplateResult;
@@ -139,8 +144,11 @@ export function TextFieldMixin<T extends Constructor<LitElement & FormControlInt
     /** An author's error message: shown, read with the field, and the form won't submit. */
     @property({ converter: optionalString, reflect: true }) error = '';
 
-    /** @internal See `blocksImplicitSubmission`. */
-    get [blocksImplicitSubmission](): true {
+    /**
+     * @internal See `blocksImplicitSubmission`. True for a single-line field; Textarea returns
+     * false, as a native `<textarea>` doesn't block implicit submission.
+     */
+    get [blocksImplicitSubmission](): boolean {
       return true;
     }
 
@@ -162,9 +170,27 @@ export function TextFieldMixin<T extends Constructor<LitElement & FormControlInt
       this.addEventListener('invalid', this.handleInvalid);
     }
 
-    /** The native field, once rendered. */
+    /** The native field (an `<input>` or a `<textarea>`), once rendered. */
+    protected get nativeField(): HTMLInputElement | HTMLTextAreaElement | null {
+      return (
+        this.renderRoot?.querySelector<HTMLInputElement | HTMLTextAreaElement>('[part="input"]') ??
+        null
+      );
+    }
+
+    /** The single-line components' native `<input>` (Input, Spinbutton, Combobox), once rendered. */
     protected get fieldInput(): HTMLInputElement | null {
-      return this.renderRoot?.querySelector<HTMLInputElement>('[part="input"]') ?? null;
+      const field = this.nativeField;
+      return field instanceof HTMLInputElement ? field : null;
+    }
+
+    /**
+     * Description elements read between the hint and the error, each with whether it is shown
+     * now (Textarea's count). Every listed element is the component's own, so it is removed when
+     * not shown; others (a tooltip's) are kept.
+     */
+    protected extraDescription(): Array<[HTMLElement | null, boolean]> {
+      return [];
     }
 
     /** Sets a custom validation message; an `error` attribute, when set, wins. */
@@ -200,7 +226,7 @@ export function TextFieldMixin<T extends Constructor<LitElement & FormControlInt
     protected override updated(changed: PropertyValues<this>): void {
       // The mixin syncs value and validity first, so the error and aria-invalid read them current.
       super.updated(changed);
-      const input = this.fieldInput;
+      const input = this.nativeField;
       if (!input) return;
       const message = this.shownError;
       const error = this.renderRoot.querySelector<HTMLElement>('[part="error"]');
@@ -219,13 +245,26 @@ export function TextFieldMixin<T extends Constructor<LitElement & FormControlInt
     }
 
     /**
-     * The field's description: the hint, then the error, then anything else (a tooltip added
-     * through the description controller), by element reflection.
+     * The field's description: the hint, then any extra description (Textarea's count), then
+     * the error, then anything else (a tooltip added through the description controller), by
+     * element reflection.
      */
-    private syncDescription(input: HTMLInputElement, error: HTMLElement | null): void {
+    private syncDescription(
+      input: HTMLInputElement | HTMLTextAreaElement,
+      error: HTMLElement | null,
+    ): void {
       const hint = this.renderRoot.querySelector<HTMLElement>('[part="hint"]');
-      const ownAll = [hint, this.renderRoot.querySelector<HTMLElement>('[part="error"]')];
-      const own = [this.hasHint ? hint : null, error].filter((e): e is HTMLElement => e !== null);
+      const extra = this.extraDescription();
+      const ownAll = [
+        hint,
+        ...extra.map(([e]) => e),
+        this.renderRoot.querySelector<HTMLElement>('[part="error"]'),
+      ];
+      const own = [
+        this.hasHint ? hint : null,
+        ...extra.map(([e, shown]) => (shown ? e : null)),
+        error,
+      ].filter((e): e is HTMLElement => e !== null);
       const others = (input.ariaDescribedByElements ?? []).filter(
         (e) => !ownAll.includes(e as HTMLElement),
       );
@@ -278,7 +317,7 @@ export function TextFieldMixin<T extends Constructor<LitElement & FormControlInt
 
     /** A click on the field's box (not on the input or a control in it) focuses the input. */
     protected readonly handleFieldPointerdown = (event: PointerEvent): void => {
-      const input = this.fieldInput;
+      const input = this.nativeField;
       if (!input || this.isDisabled || event.button !== 0) return;
       const field = event.currentTarget as HTMLElement;
       const interactive = event
@@ -296,7 +335,7 @@ export function TextFieldMixin<T extends Constructor<LitElement & FormControlInt
 
     /** A field button keeps focus in the field (it is not a Tab stop either). */
     protected readonly keepFocus = (event: PointerEvent): void => {
-      if (event.button === 0 && this.shadowRoot?.activeElement === this.fieldInput) {
+      if (event.button === 0 && this.shadowRoot?.activeElement === this.nativeField) {
         event.preventDefault();
       }
     };

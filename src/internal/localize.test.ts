@@ -45,6 +45,13 @@ const FRENCH: MinnowTranslation = {
   decrease: 'Diminuer',
   sortedBy: (header, direction) =>
     `Trié par ${header}, ${direction === 'ascending' ? 'croissant' : 'décroissant'}`,
+  characterCount: (count, max) => `${count} caractères sur ${max}`,
+  charactersLeft: (remaining) =>
+    remaining <= 0
+      ? 'Plus aucun caractère disponible'
+      : remaining === 1
+        ? '1 caractère restant'
+        : `${remaining} caractères restants`,
   comparisonDivider: 'Séparateur de comparaison',
   comparisonBefore: 'Avant',
   comparisonAfter: 'Après',

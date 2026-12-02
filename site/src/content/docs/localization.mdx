@@ -46,6 +46,13 @@ registerTranslation({
   decrease: 'Diminuer',
   sortedBy: (header, direction) =>
     `Trié par ${header}, ${direction === 'ascending' ? 'croissant' : 'décroissant'}`,
+  characterCount: (count, max) => `${count} caractères sur ${max}`,
+  charactersLeft: (remaining) =>
+    remaining <= 0
+      ? 'Plus aucun caractère disponible'
+      : remaining === 1
+        ? '1 caractère restant'
+        : `${remaining} caractères restants`,
   comparisonDivider: 'Séparateur de comparaison',
   comparisonBefore: 'Avant',
   comparisonAfter: 'Après',
@@ -56,7 +63,8 @@ registerTranslation({
 
 - `$code` is the language tag (`fr`, or `fr-CA` for a region) and `$name` its own name.
 - Any term you leave out falls back (below). Registering the same code again adds to it.
-- Terms that include a number or a word (`slideOf`, `suggestions`, `sortedBy`) are functions, so
+- Terms that include a number or a word (`slideOf`, `suggestions`, `sortedBy`, `characterCount`,
+  `charactersLeft`) are functions, so
   a translation can handle plurals and word order. `Intl.PluralRules` helps with plurals.
 - Components already on the page update when you register.
 
@@ -113,36 +121,69 @@ over the translation, for that one element:
 
 ## Every term
 
-| Term                | English                                                                        | Component (attribute or property that overrides it) |
+<<<<<<< HEAD
+| Term | English | Component (attribute or property that overrides it) |
+| ---------------- | ---------------------------------------------------------------------------------------- | --------------------------------------------------- |
+| `breadcrumb` | Breadcrumb | Breadcrumb (`label`) |
+| `carousel` | carousel | Carousel (`role-description`) |
+| `slide` | slide | Carousel (`slide-role-description`) |
+| `previousSlide` | Previous slide | Carousel (`previous-label`) |
+| `nextSlide` | Next slide | Carousel (`next-label`) |
+| `startSlideShow` | Start automatic slide show | Carousel (`start-label`) |
+| `stopSlideShow` | Stop automatic slide show | Carousel (`stop-label`) |
+| `chooseSlide` | Choose slide to display | Carousel (`picker-label`) |
+| `slideOf` | "3 of 5" (`(n, total) => string`) | Carousel (`slideLabelFormatter`) |
+| `chooseFromList` | Choose an option from the list. | Combobox (`restrict-message`) |
+| `suggestions` | "No suggestions", "1 suggestion", "5 suggestions" (`(count) => string`) | Combobox (`resultsFormatter`) |
+| `copy` | Copy | Copy Button (`label`) |
+| `copied` | Copied | Copy Button (`copied-label`) |
+| `copyFailed` | Couldn't copy | Copy Button (`error-label`) |
+| `close` | Close | Dialog, Alert Dialog (`close-label`) |
+| `showPassword` | Show password | Input (`reveal-label`) |
+| `clear` | Clear | Input (`clear-label`) |
+| `opensInNewTab` | (opens in a new tab) | Link (`new-tab-label`) |
+| `externalSite` | (external site) | Link (`external-label`) |
+| `download` | (download) | Link (`download-label`) |
+| `minimum` | Minimum | Multi-Thumb Slider (`lower-label`) |
+| `maximum` | Maximum | Multi-Thumb Slider (`upper-label`) |
+| `increase` | Increase | Spinbutton (`increment-label`) |
+| `decrease` | Decrease | Spinbutton (`decrement-label`) |
+| `sortedBy` | "Sorted by Age, ascending" (`(header, direction) => string`) | Table (`sortFormatter`) |
+| `characterCount` | "120 of 500 characters" (`(count, max) => string`) | Textarea (`countFormatter`) |
+| `charactersLeft` | "No characters left", "1 character left", "20 characters left" (`(remaining) => string`) | Textarea (`countFormatter`) |
+=======
+| Term | English | Component (attribute or property that overrides it) |
 | ------------------- | ------------------------------------------------------------------------------ | --------------------------------------------------- |
-| `breadcrumb`        | Breadcrumb                                                                     | Breadcrumb (`label`)                                |
-| `carousel`          | carousel                                                                       | Carousel (`role-description`)                       |
-| `slide`             | slide                                                                          | Carousel (`slide-role-description`)                 |
-| `previousSlide`     | Previous slide                                                                 | Carousel (`previous-label`)                         |
-| `nextSlide`         | Next slide                                                                     | Carousel (`next-label`)                             |
-| `startSlideShow`    | Start automatic slide show                                                     | Carousel (`start-label`)                            |
-| `stopSlideShow`     | Stop automatic slide show                                                      | Carousel (`stop-label`)                             |
-| `chooseSlide`       | Choose slide to display                                                        | Carousel (`picker-label`)                           |
-| `slideOf`           | "3 of 5" (`(n, total) => string`)                                              | Carousel (`slideLabelFormatter`)                    |
-| `chooseFromList`    | Choose an option from the list.                                                | Combobox (`restrict-message`)                       |
-| `suggestions`       | "No suggestions", "1 suggestion", "5 suggestions" (`(count) => string`)        | Combobox (`resultsFormatter`)                       |
-| `copy`              | Copy                                                                           | Copy Button (`label`)                               |
-| `copied`            | Copied                                                                         | Copy Button (`copied-label`)                        |
-| `copyFailed`        | Couldn't copy                                                                  | Copy Button (`error-label`)                         |
-| `close`             | Close                                                                          | Dialog, Alert Dialog (`close-label`)                |
-| `showPassword`      | Show password                                                                  | Input (`reveal-label`)                              |
-| `clear`             | Clear                                                                          | Input (`clear-label`)                               |
-| `opensInNewTab`     | (opens in a new tab)                                                           | Link (`new-tab-label`)                              |
-| `externalSite`      | (external site)                                                                | Link (`external-label`)                             |
-| `download`          | (download)                                                                     | Link (`download-label`)                             |
-| `minimum`           | Minimum                                                                        | Multi-Thumb Slider (`lower-label`)                  |
-| `maximum`           | Maximum                                                                        | Multi-Thumb Slider (`upper-label`)                  |
-| `increase`          | Increase                                                                       | Spinbutton (`increment-label`)                      |
-| `decrease`          | Decrease                                                                       | Spinbutton (`decrement-label`)                      |
-| `sortedBy`          | "Sorted by Age, ascending" (`(header, direction) => string`)                   | Table (`sortFormatter`)                             |
-| `comparisonDivider` | Comparison divider                                                             | Comparison (`label`)                                |
-| `comparisonBefore`  | Before                                                                         | Comparison (`before-label`)                         |
-| `comparisonAfter`   | After                                                                          | Comparison (`after-label`)                          |
-| `comparisonValue`   | "Before 60%, After 40%" (`(before, after, beforeLabel, afterLabel) => string`) | Comparison (`valueFormatter`)                       |
+| `breadcrumb` | Breadcrumb | Breadcrumb (`label`) |
+| `carousel` | carousel | Carousel (`role-description`) |
+| `slide` | slide | Carousel (`slide-role-description`) |
+| `previousSlide` | Previous slide | Carousel (`previous-label`) |
+| `nextSlide` | Next slide | Carousel (`next-label`) |
+| `startSlideShow` | Start automatic slide show | Carousel (`start-label`) |
+| `stopSlideShow` | Stop automatic slide show | Carousel (`stop-label`) |
+| `chooseSlide` | Choose slide to display | Carousel (`picker-label`) |
+| `slideOf` | "3 of 5" (`(n, total) => string`) | Carousel (`slideLabelFormatter`) |
+| `chooseFromList` | Choose an option from the list. | Combobox (`restrict-message`) |
+| `suggestions` | "No suggestions", "1 suggestion", "5 suggestions" (`(count) => string`) | Combobox (`resultsFormatter`) |
+| `copy` | Copy | Copy Button (`label`) |
+| `copied` | Copied | Copy Button (`copied-label`) |
+| `copyFailed` | Couldn't copy | Copy Button (`error-label`) |
+| `close` | Close | Dialog, Alert Dialog (`close-label`) |
+| `showPassword` | Show password | Input (`reveal-label`) |
+| `clear` | Clear | Input (`clear-label`) |
+| `opensInNewTab` | (opens in a new tab) | Link (`new-tab-label`) |
+| `externalSite` | (external site) | Link (`external-label`) |
+| `download` | (download) | Link (`download-label`) |
+| `minimum` | Minimum | Multi-Thumb Slider (`lower-label`) |
+| `maximum` | Maximum | Multi-Thumb Slider (`upper-label`) |
+| `increase` | Increase | Spinbutton (`increment-label`) |
+| `decrease` | Decrease | Spinbutton (`decrement-label`) |
+| `sortedBy` | "Sorted by Age, ascending" (`(header, direction) => string`) | Table (`sortFormatter`) |
+| `comparisonDivider` | Comparison divider | Comparison (`label`) |
+| `comparisonBefore` | Before | Comparison (`before-label`) |
+| `comparisonAfter` | After | Comparison (`after-label`) |
+| `comparisonValue` | "Before 60%, After 40%" (`(before, after, beforeLabel, afterLabel) => string`) | Comparison (`valueFormatter`) |
+
+> > > > > > > main
 
 In TypeScript, `MinnowTranslation` and `MinnowTranslationTerms` type a translation.

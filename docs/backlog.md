@@ -40,7 +40,7 @@ section 9 is unchanged and wins until the two are reconciled (see "Follow-ups").
 | Listbox            | Stages 1–8 done 2026-11-30; Stage 9 pending (manual); Stage 10 dry run done, CLAUDE.md applied                   |
 | Treeview           | Stages 1–8 done 2026-11-30; Stage 9 pending (manual); Stage 10 dry run done, CLAUDE.md applied                   |
 | Treegrid           | Stages 1–8 done 2026-12-01; Stage 9 pending (manual); Stage 10 dry run done, CLAUDE.md applied                   |
-| Textarea           | Not started; scope set by `docs/text-field-type-variant.plan.md` (approved 2026-12-01), phase 3                  |
+| Textarea           | Stage 9 plan written 2026-12-01 (`textarea-example.html`); manual pass next                                      |
 | Variant mechanism  | Phase 1 built 2026-12-01: `variant.ts`, Alert on it, Input's field variants; phase 2 (Spinbutton, Combobox) next |
 | Type roles         | Phase 1 built 2026-12-01: role tokens and `mn-type--<role>` utilities; components adopt them in phase 2          |
 | Character count    | Approved 2026-12-01 (same plan, Input decision G); phase 2, shared by Input and Textarea                         |

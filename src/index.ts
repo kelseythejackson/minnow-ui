@@ -45,6 +45,12 @@ export {
   type MinnowInputType,
   type MinnowFieldVariant,
 } from './components/input/input.js';
+export {
+  MinnowTextarea,
+  type MinnowTextareaResize,
+  type MinnowTextareaCountFormatter,
+  type MinnowTextareaCountText,
+} from './components/textarea/textarea.js';
 export { MinnowSlider, type MinnowSliderOrientation } from './components/slider/slider.js';
 export {
   MinnowMultiThumbSlider,
