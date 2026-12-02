@@ -28,8 +28,9 @@ const tokens = css`
     );
     --_radius: var(--minnow-input-radius, var(--minnow-radius-control));
     --_padding-inline: var(--minnow-input-padding-inline, var(--minnow-space-3));
-    --_padding-block: var(--minnow-input-padding-block, var(--minnow-space-2));
+    --_padding-block: var(--minnow-input-padding-block, var(--minnow-space-1));
     --_min-size: var(--minnow-input-min-size, var(--minnow-target-size-min));
+    --_control-min-size: var(--minnow-input-min-size, var(--minnow-size-control-min));
     --_font-size: var(--minnow-input-font-size, var(--minnow-font-size-md));
     --_icon-size: var(--minnow-input-icon-size, var(--minnow-control-size));
     --_button-bg-hover: var(--minnow-input-button-bg-hover, var(--minnow-color-surface-hover));

@@ -6,16 +6,20 @@ import { css } from 'lit';
  * appear only as token values inside the forced-colors blocks. Logical properties only, so the
  * tabs mirror in RTL.
  *
- * Selected state: an indicator bar on the selected tab plus stronger text color, never color
- * alone. The bar is a border, not a box-shadow: forced colors removes shadows, and borders are
- * logical. Weight doesn't change, so tabs don't shift width when selected.
+ * Look: a segmented control. The tablist is a track (`--minnow-color-surface-raised` with a
+ * subtle edge) as wide as its tabs; the selected tab is a raised key on it
+ * (`--minnow-color-surface-key`, the key shadow) with an edge in `--minnow-color-border`, which
+ * meets 3:1 against the track, so selection is never color alone. Every tab has the same edge
+ * width (transparent unless selected), so nothing shifts when the selection moves, and weight
+ * doesn't change, so tabs don't change width.
  *
- * Orientation: horizontal, the bar sits on the tab's block-end edge, over the tablist's
- * baseline; vertical, on its inline-end edge, facing the panels. `minnow-tabs` switches this by
- * setting private custom properties (`--_minnow-tab-*`, Select's convention) on its slotted tabs.
+ * Orientation: horizontal, the track is a row that wraps; vertical, a column beside the panels.
  *
- * Motion: colors ease over `--minnow-motion-duration-short`, 0s under prefers-reduced-motion.
- * The bar doesn't slide between tabs.
+ * Forced colors: shadows are removed (directly, CLAUDE.md section 5); the selected tab's edge is
+ * Highlight and 2px wide on every tab, the track's edge CanvasText, disabled text GrayText.
+ *
+ * Motion: colors and the shadow ease over `--minnow-motion-duration-short`, 0s under
+ * prefers-reduced-motion. The key doesn't slide between tabs.
  */
 
 export const tabsStyles = css`
@@ -30,43 +34,37 @@ export const tabsStyles = css`
   [part='tablist'] {
     display: flex;
     flex-wrap: wrap;
+    box-sizing: border-box;
+    inline-size: fit-content;
+    max-inline-size: 100%;
     gap: var(--minnow-tabs-gap, var(--minnow-space-1));
-    border-block-end: var(--minnow-tabs-border-width, var(--minnow-border-width)) solid
+    padding: var(--minnow-tabs-padding, var(--minnow-space-1));
+    border: var(--minnow-tabs-border-width, var(--minnow-border-width)) solid
       var(--minnow-tabs-border-color, var(--minnow-color-border-subtle));
+    /* Concentric with the tabs: their radius plus the track's padding. */
+    border-radius: var(
+      --minnow-tabs-radius,
+      calc(
+        var(--minnow-tab-radius, var(--minnow-radius-control)) +
+          var(--minnow-tabs-padding, var(--minnow-space-1))
+      )
+    );
+    background-color: var(--minnow-tabs-bg, var(--minnow-color-surface-raised));
+    /* As tall as a button or text field; the tabs stretch to fill it. */
+    min-block-size: var(--minnow-size-control-min);
   }
 
-  /* Horizontal: each tab's bar overlaps the baseline by its width. */
-  ::slotted(minnow-tab) {
-    --_minnow-tab-indicator-block: var(--minnow-tab-indicator-width, var(--minnow-indicator-width));
-    --_minnow-tab-indicator-inline: var(--minnow-space-0);
-    margin-block-end: calc(-1 * var(--minnow-tabs-border-width, var(--minnow-border-width)));
-  }
-
-  /* Vertical: the tablist is a column beside the panels; bars face the panels. */
+  /* Vertical: the track is a column beside the panels. */
   :host([orientation='vertical']) [part='base'] {
     display: flex;
     align-items: flex-start;
+    gap: var(--minnow-tabs-gap, var(--minnow-space-1));
   }
 
   :host([orientation='vertical']) [part='tablist'] {
     flex-direction: column;
     flex-wrap: nowrap;
     align-items: stretch;
-    border-block-end: none;
-    border-inline-end: var(--minnow-tabs-border-width, var(--minnow-border-width)) solid
-      var(--minnow-tabs-border-color, var(--minnow-color-border-subtle));
-  }
-
-  :host([orientation='vertical']) ::slotted(minnow-tab) {
-    --_minnow-tab-indicator-block: var(--minnow-space-0);
-    --_minnow-tab-indicator-inline: var(
-      --minnow-tab-indicator-width,
-      var(--minnow-indicator-width)
-    );
-    --_minnow-tab-radius-start-end: var(--minnow-radius-none);
-    --_minnow-tab-radius-end-start: var(--minnow-tab-radius, var(--minnow-radius-control));
-    margin-block-end: var(--minnow-space-0);
-    margin-inline-end: calc(-1 * var(--minnow-tabs-border-width, var(--minnow-border-width)));
   }
 
   :host([orientation='vertical']) [part='panels'] {
@@ -87,25 +85,20 @@ export const tabStyles = css`
     box-sizing: border-box;
     min-inline-size: var(--minnow-tab-min-size, var(--minnow-target-size-min));
     min-block-size: var(--minnow-tab-min-size, var(--minnow-target-size-min));
-    padding-block: var(--minnow-tab-padding-block, var(--minnow-space-2));
+    align-items: center;
+    padding-block: var(--minnow-tab-padding-block, var(--minnow-space-0));
     padding-inline: var(--minnow-tab-padding-inline, var(--minnow-space-3));
     border-style: solid;
     border-color: transparent;
-    border-width: var(--minnow-space-0);
-    border-block-end-width: var(--_minnow-tab-indicator-block, var(--minnow-indicator-width));
-    border-inline-end-width: var(--_minnow-tab-indicator-inline, var(--minnow-space-0));
-    /* Round the corners away from the bar: the top two when horizontal, the inline-start two
-       when vertical (minnow-tabs sets the private values). */
-    border-start-start-radius: var(--minnow-tab-radius, var(--minnow-radius-control));
-    border-start-end-radius: var(
-      --_minnow-tab-radius-start-end,
-      var(--minnow-tab-radius, var(--minnow-radius-control))
+    border-width: var(
+      --_minnow-tab-edge,
+      var(--minnow-tab-indicator-width, var(--minnow-border-width))
     );
-    border-end-start-radius: var(--_minnow-tab-radius-end-start, var(--minnow-radius-none));
+    border-radius: var(--minnow-tab-radius, var(--minnow-radius-control));
     color: var(--minnow-tab-fg, var(--minnow-color-text-subtle));
     cursor: pointer;
     user-select: none;
-    transition-property: background-color, border-color, color;
+    transition-property: background-color, border-color, color, box-shadow;
     transition-duration: var(--minnow-motion-duration-short);
     transition-timing-function: var(--minnow-motion-easing);
   }
@@ -121,13 +114,16 @@ export const tabStyles = css`
   }
 
   :host(:state(selected)) {
-    border-color: var(--minnow-tab-indicator-color, var(--minnow-color-text));
+    border-color: var(--minnow-tab-indicator-color, var(--minnow-color-border));
+    background-color: var(--minnow-tab-bg-selected, var(--minnow-color-surface-key));
+    box-shadow: var(--minnow-tab-shadow-selected, var(--minnow-shadow-control));
     color: var(--minnow-tab-fg-selected, var(--minnow-color-text));
   }
 
-  /* Hover only on devices that hover, so touch doesn't leave a sticky hover color. */
+  /* Hover only on devices that hover, so touch doesn't leave a sticky hover color. The selected
+     key keeps its own background. */
   @media (hover: hover) {
-    :host(:hover:not(:state(disabled))) {
+    :host(:hover:not(:state(disabled)):not(:state(selected))) {
       background-color: var(--minnow-tab-bg-hover, var(--minnow-color-surface-hover));
     }
   }
@@ -149,11 +145,18 @@ export const tabStyles = css`
     cursor: not-allowed;
   }
 
-  /* Forced colors: the bar becomes Highlight; disabled text GrayText (token values only). */
+  /* Forced colors: a 2px Highlight edge on the selected tab (every tab gets the 2px width, so
+     nothing shifts), no shadow, GrayText when disabled (token values only, except the shadow). */
   @media (forced-colors: active) {
     :host {
+      --_minnow-tab-edge: var(--minnow-border-width-strong);
       --minnow-tab-indicator-color: Highlight;
       --minnow-tab-fg-disabled: GrayText;
+      box-shadow: none;
+    }
+
+    :host(:state(selected)) {
+      box-shadow: none;
     }
   }
 `;

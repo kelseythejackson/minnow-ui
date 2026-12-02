@@ -195,7 +195,7 @@ The tabs follow the reading direction: they start on the right, and Left moves t
 <!-- example: theming-tokens -->
 <style>
   .bold-tabs {
-    --minnow-tab-indicator-width: 4px;
+    --minnow-tab-indicator-width: 2px;
     --minnow-tab-padding-inline: 1rem;
     --minnow-tabs-gap: 0.5rem;
     --minnow-tab-panel-padding: 1.5rem 0.5rem;
@@ -210,7 +210,8 @@ The tabs follow the reading direction: they start on the right, and Left moves t
 ```
 
 When you change colors, check that both selected and unselected tab text still have at least
-4.5:1 against the background.
+4.5:1 against what is behind them (the selected tab's key, and the track), and that the selected
+tab's edge (`--minnow-tab-indicator-color`) keeps 3:1 against the track (`--minnow-tabs-bg`).
 
 ### Theming with parts
 
@@ -287,8 +288,9 @@ No properties. The default slot holds the panel's content.
 - **Automatic or manual.** By default the arrow keys also select, which is right when panels
   appear instantly, as they do when their content is already on the page. Use
   `activation="manual"` when showing a panel takes time.
-- **Selection is shown by a bar and darker text**, not by color alone, and the bar uses the
-  system highlight color in Windows Contrast themes.
+- **Selection is shown by shape and darker text**, not by color alone: the tabs sit on a track,
+  and the selected tab is a raised key with an edge at 3:1 against the track. In Windows Contrast
+  themes the edge is 2px in the system highlight color.
 - **Right-to-left:** the tabs start on the right and the arrow keys follow the reading
   direction.
 - **Disabled tabs** stay reachable with the arrow keys and are announced as unavailable. Say

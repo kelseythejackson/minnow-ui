@@ -43,7 +43,7 @@ export interface MinnowToggleEventDetail {
  * @cssprop --minnow-button-fg - Text and `currentColor` icon color. Falls back to `--minnow-color-action-fg`.
  * @cssprop --minnow-button-bg-disabled - Background when disabled. Falls back to `--minnow-color-disabled-bg`.
  * @cssprop --minnow-button-fg-disabled - Text color when disabled. Falls back to `--minnow-color-disabled-fg`.
- * @cssprop --minnow-button-padding-block - Block padding. Falls back to `--minnow-space-2`.
+ * @cssprop --minnow-button-padding-block - Block padding. Falls back to `--minnow-space-1` (`--minnow-size-control-min` sets the height).
  * @cssprop --minnow-button-padding-inline - Inline padding. Falls back to `--minnow-space-4`.
  * @cssprop --minnow-button-gap - Space between `start`, label, and `end`. Falls back to `--minnow-space-2`.
  * @cssprop --minnow-button-radius - Corner radius. Falls back to `--minnow-radius-control`.
@@ -54,7 +54,9 @@ export interface MinnowToggleEventDetail {
  * @cssprop --minnow-button-focus-ring-color - Focus outline color. Falls back to `--minnow-focus-ring-color`.
  * @cssprop --minnow-button-focus-ring-width - Focus outline width. Falls back to `--minnow-focus-ring-width`.
  * @cssprop --minnow-button-focus-ring-offset - Focus outline offset. Falls back to `--minnow-focus-ring-offset`.
- * @cssprop --minnow-button-min-size - Minimum block and inline size (24×24 CSS px target). Falls back to `--minnow-target-size-min`.
+ * @cssprop --minnow-button-min-size - Minimum block and inline size. Falls back to `--minnow-size-control-min` (40px; never set it below the 24px target, `--minnow-target-size-min`).
+ * @cssprop --minnow-button-shadow - The key's edge and top highlight. Falls back to `--minnow-shadow-control`; none in forced colors.
+ * @cssprop --minnow-button-shadow-active - The collapsed edge while pressed, and on a pressed toggle. Falls back to `--minnow-shadow-control-pressed`.
  */
 @customElement('minnow-button')
 export class MinnowButton extends FormAssociatedMixin(LitElement) {

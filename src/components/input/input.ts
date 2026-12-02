@@ -101,9 +101,9 @@ const eyeIcon = svg`<svg viewBox="0 0 16 16" width="16" height="16" fill="none" 
  * @cssprop --minnow-input-border-width - Field edge width. Falls back to `--minnow-border-width`.
  * @cssprop --minnow-input-radius - Field and button corners. Falls back to `--minnow-radius-control`.
  * @cssprop --minnow-input-padding-inline - Field inline padding. Falls back to `--minnow-space-3`.
- * @cssprop --minnow-input-padding-block - Field block padding. Falls back to `--minnow-space-2`.
+ * @cssprop --minnow-input-padding-block - Field block padding. Falls back to `--minnow-space-1` (`--minnow-size-control-min` sets the height).
  * @cssprop --minnow-input-gap - Space between label, field, hint, and error, and between the field's contents. Falls back to `--minnow-space-2`.
- * @cssprop --minnow-input-min-size - Minimum field height and button size (24 × 24). Falls back to `--minnow-target-size-min`.
+ * @cssprop --minnow-input-min-size - Minimum field height and button size. The field falls back to `--minnow-size-control-min` (40px), its buttons to `--minnow-target-size-min` (24 × 24).
  * @cssprop --minnow-input-font-size - Typed text; never below 16px. Falls back to `--minnow-font-size-md`.
  * @cssprop --minnow-input-icon-size - Clear, show-password, and error icons. Falls back to `--minnow-control-size`.
  * @cssprop --minnow-input-hint-fg - Hint text and adornments. Falls back to `--minnow-color-text-subtle`.

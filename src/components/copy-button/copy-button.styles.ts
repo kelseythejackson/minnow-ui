@@ -5,8 +5,10 @@ import { css } from 'lit';
  * src/tokens/tokens.css (CLAUDE.md section 4); system colors appear only as token values inside
  * the forced-colors block. Logical properties only, so the icon and label mirror in RTL.
  *
- * Look (spec decision 1): quiet, a surface with an edge, because copying is almost always a
- * secondary action. Icon-only buttons are square.
+ * Look (spec decision 1): quiet, because copying is almost always a secondary action: a raised
+ * key on `--minnow-color-surface-key` with a subtle edge, and Button's key shadow, which collapses
+ * while pressed. It keeps its compact size (it often sits in a code block), not Button's 40px.
+ * Icon-only buttons are square.
  *
  * State (decision 2): the icon's shape shows the result (copy, check, alert), never a color, so
  * it survives greyscale themes and forced colors. The status text is visually hidden; authors
@@ -35,14 +37,15 @@ export const styles = css`
     border-style: solid;
     border-color: var(--minnow-copy-button-border-color, var(--minnow-color-border-subtle));
     border-radius: var(--minnow-copy-button-radius, var(--minnow-radius-control));
-    background-color: var(--minnow-copy-button-bg, var(--minnow-color-surface));
+    background-color: var(--minnow-copy-button-bg, var(--minnow-color-surface-key));
+    box-shadow: var(--minnow-copy-button-shadow, var(--minnow-shadow-control));
     color: var(--minnow-copy-button-fg, var(--minnow-color-text));
     font: inherit;
     letter-spacing: inherit;
     line-height: inherit;
     text-align: center;
     cursor: pointer;
-    transition-property: background-color, border-color, color;
+    transition-property: background-color, border-color, color, box-shadow;
     transition-duration: var(--minnow-motion-duration-short);
     transition-timing-function: var(--minnow-motion-easing);
   }
@@ -89,6 +92,10 @@ export const styles = css`
     }
   }
 
+  [part='base']:active:not(:disabled) {
+    box-shadow: var(--minnow-copy-button-shadow-active, var(--minnow-shadow-control-pressed));
+  }
+
   /* Focus: replace the UA ring only where a visible replacement is drawn (CLAUDE.md 3.5). */
   [part='base']:focus-visible {
     outline-style: solid;
@@ -104,6 +111,7 @@ export const styles = css`
   /* Disabled: own attribute or a disabled ancestor fieldset (the inner button carries both). */
   [part='base']:disabled {
     color: var(--minnow-copy-button-fg-disabled, var(--minnow-color-disabled-fg));
+    box-shadow: none;
     cursor: not-allowed;
   }
 
@@ -124,12 +132,17 @@ export const styles = css`
   /*
    * Forced colors: the native button already gets ButtonText / ButtonFace, and the icons follow
    * through currentColor. Give it a ButtonBorder edge and GrayText when disabled. System colors
-   * are set only as token values (CLAUDE.md section 4).
+   * are set only as token values (CLAUDE.md section 4); the key shadow is removed directly
+   * (CLAUDE.md section 5, Forced colors row).
    */
   @media (forced-colors: active) {
     :host {
       --minnow-copy-button-border-color: ButtonBorder;
       --minnow-copy-button-fg-disabled: GrayText;
+    }
+
+    [part='base'] {
+      box-shadow: none;
     }
   }
 

@@ -77,11 +77,21 @@ const tokens = css`
     );
     --_padding-block: var(
       --minnow-combobox-padding-block,
+      var(--minnow-input-padding-block, var(--minnow-space-1))
+    );
+    /* Options and group labels keep the roomier padding; the field's height comes from
+       --_control-min-size. */
+    --_option-padding-block: var(
+      --minnow-combobox-padding-block,
       var(--minnow-input-padding-block, var(--minnow-space-2))
     );
     --_min-size: var(
       --minnow-combobox-min-size,
       var(--minnow-input-min-size, var(--minnow-target-size-min))
+    );
+    --_control-min-size: var(
+      --minnow-combobox-min-size,
+      var(--minnow-input-min-size, var(--minnow-size-control-min))
     );
     --_font-size: var(
       --minnow-combobox-font-size,
@@ -154,7 +164,7 @@ const own = css`
   }
 
   [part='group-label'] {
-    padding-block: var(--_padding-block);
+    padding-block: var(--_option-padding-block);
     padding-inline: var(--_padding-inline);
     color: var(--minnow-combobox-group-label-fg, var(--minnow-color-text-subtle));
     font-size: var(--minnow-font-size-sm);
@@ -167,7 +177,7 @@ const own = css`
     align-items: center;
     box-sizing: border-box;
     min-block-size: var(--_min-size);
-    padding-block: var(--_padding-block);
+    padding-block: var(--_option-padding-block);
     padding-inline: var(--_padding-inline);
     border-radius: var(--_radius);
     overflow-wrap: anywhere;

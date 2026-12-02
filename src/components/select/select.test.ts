@@ -1390,11 +1390,11 @@ describe('minnow-select', () => {
         l.maxHeight,
       ]).to.deep.equal([
         'rgb(255, 255, 255)',
-        'rgb(18, 18, 18)',
-        'rgb(18, 18, 18)', // open: the hover / open border color
+        'rgb(20, 23, 22)',
+        'rgb(4, 120, 87)', // open: the hover / open border color
         '1px',
-        '6px',
-        '8px',
+        '10px',
+        '4px', // the trigger's height comes from --minnow-size-control-min
         '12px',
         'rgb(255, 255, 255)',
         '4px',
@@ -1403,12 +1403,12 @@ describe('minnow-select', () => {
       await expect(l.boxShadow).to.not.equal('none');
       const active = getComputedStyle(part(el, 'option-active'));
       await expect([active.backgroundColor, active.color]).to.deep.equal([
-        'rgb(235, 235, 235)',
-        'rgb(18, 18, 18)',
+        'rgb(227, 243, 236)',
+        'rgb(5, 90, 65)',
       ]);
       // The indicator bar: a shape at inline-start, so the active option is not color alone.
       const bar = getComputedStyle(part(el, 'option-active'), '::before');
-      await expect([bar.width, bar.backgroundColor]).to.deep.equal(['3px', 'rgb(18, 18, 18)']);
+      await expect([bar.width, bar.backgroundColor]).to.deep.equal(['3px', 'rgb(4, 120, 87)']);
     });
 
     it('component tokens override the defaults', async () => {
@@ -1506,7 +1506,7 @@ describe('minnow-select', () => {
       await expect([focusOf(el), t.outlineStyle, t.outlineColor, t.outlineWidth]).to.deep.equal([
         'trigger',
         'solid',
-        'rgb(18, 18, 18)',
+        'rgb(4, 120, 87)',
         '2px',
       ]);
       input.remove();
@@ -1523,10 +1523,10 @@ describe('minnow-select', () => {
         t.borderTopColor,
         styleOf(el, 'label').color,
       ]).to.deep.equal([
-        'rgb(246, 246, 246)',
-        'rgb(111, 111, 111)',
-        'rgb(111, 111, 111)',
-        'rgb(111, 111, 111)',
+        'rgb(233, 235, 235)',
+        'rgb(95, 103, 100)',
+        'rgb(95, 103, 100)',
+        'rgb(95, 103, 100)',
       ]);
     });
 

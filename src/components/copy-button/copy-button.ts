@@ -90,7 +90,9 @@ function hasValue(el: Element): el is Element & { value: string } {
  * @csspart label - Container for the default slot; hidden when empty.
  * @csspart status - The `role="status"` live region. Visually hidden by default.
  *
- * @cssprop --minnow-copy-button-bg - Background. Falls back to `--minnow-color-surface`.
+ * @cssprop --minnow-copy-button-bg - Background. Falls back to `--minnow-color-surface-key`.
+ * @cssprop --minnow-copy-button-shadow - The key's edge and top highlight. Falls back to `--minnow-shadow-control`; none in forced colors.
+ * @cssprop --minnow-copy-button-shadow-active - The collapsed edge while pressed. Falls back to `--minnow-shadow-control-pressed`.
  * @cssprop --minnow-copy-button-bg-hover - Background on hover. Falls back to `--minnow-color-surface-hover`.
  * @cssprop --minnow-copy-button-fg - Text and `currentColor` icon color. Falls back to `--minnow-color-text`.
  * @cssprop --minnow-copy-button-fg-disabled - Text and icon color when disabled. Falls back to `--minnow-color-disabled-fg`.

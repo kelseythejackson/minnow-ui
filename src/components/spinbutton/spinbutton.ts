@@ -99,9 +99,9 @@ function textFor(value: number | null): string {
  * @cssprop --minnow-spinbutton-border-width - Field edge width. Falls back to `--minnow-input-border-width`, then `--minnow-border-width`.
  * @cssprop --minnow-spinbutton-radius - Field and button corners. Falls back to `--minnow-input-radius`, then `--minnow-radius-control`.
  * @cssprop --minnow-spinbutton-padding-inline - Field inline padding. Falls back to `--minnow-input-padding-inline`, then `--minnow-space-3`.
- * @cssprop --minnow-spinbutton-padding-block - Field block padding. Falls back to `--minnow-input-padding-block`, then `--minnow-space-2`.
+ * @cssprop --minnow-spinbutton-padding-block - Field block padding. Falls back to `--minnow-input-padding-block`, then `--minnow-space-1`.
  * @cssprop --minnow-spinbutton-gap - Space between label, field, hint, and error, and inside the field. Falls back to `--minnow-input-gap`, then `--minnow-space-2`.
- * @cssprop --minnow-spinbutton-min-size - Minimum field height and button size (24 × 24). Falls back to `--minnow-input-min-size`, then `--minnow-target-size-min`.
+ * @cssprop --minnow-spinbutton-min-size - Minimum field height and button size. Falls back to `--minnow-input-min-size`, then `--minnow-size-control-min` (40px) for the field and `--minnow-target-size-min` (24 × 24) for its buttons.
  * @cssprop --minnow-spinbutton-font-size - The number; never below 16px. Falls back to `--minnow-input-font-size`, then `--minnow-font-size-md`.
  * @cssprop --minnow-spinbutton-icon-size - The − / + and error icons. Falls back to `--minnow-input-icon-size`, then `--minnow-control-size`.
  * @cssprop --minnow-spinbutton-hint-fg - Hint text and adornments. Falls back to `--minnow-input-hint-fg`, then `--minnow-color-text-subtle`.

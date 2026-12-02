@@ -271,7 +271,7 @@ listeners while the button is disabled.
 | `--minnow-button-fg`                   | `--minnow-color-action-fg`         |
 | `--minnow-button-bg-disabled`          | `--minnow-color-disabled-bg`       |
 | `--minnow-button-fg-disabled`          | `--minnow-color-disabled-fg`       |
-| `--minnow-button-padding-block`        | `--minnow-space-2`                 |
+| `--minnow-button-padding-block`        | `--minnow-space-1`                 |
 | `--minnow-button-padding-inline`       | `--minnow-space-4`                 |
 | `--minnow-button-gap`                  | `--minnow-space-2`                 |
 | `--minnow-button-radius`               | `--minnow-radius-control`          |
@@ -282,7 +282,9 @@ listeners while the button is disabled.
 | `--minnow-button-focus-ring-color`     | `--minnow-focus-ring-color`        |
 | `--minnow-button-focus-ring-width`     | `--minnow-focus-ring-width`        |
 | `--minnow-button-focus-ring-offset`    | `--minnow-focus-ring-offset`       |
-| `--minnow-button-min-size`             | `--minnow-target-size-min`         |
+| `--minnow-button-min-size`             | `--minnow-size-control-min`        |
+| `--minnow-button-shadow`               | `--minnow-shadow-control`          |
+| `--minnow-button-shadow-active`        | `--minnow-shadow-control-pressed`  |
 
 ## Accessibility notes
 
@@ -302,8 +304,13 @@ listeners while the button is disabled.
 - **Safari:** by default, Safari leaves buttons out of the Tab order and does not focus them on
   click. `<minnow-button>` behaves exactly like a native `<button>` in this respect.
 - **Forced colors** (e.g. Windows Contrast themes): the button gets a visible border, pressed
-  toggles use the system highlight color, and disabled text uses `GrayText`.
-- **Target size:** at least 24×24 CSS px, even with no padding.
+  toggles use the system highlight color, disabled text uses `GrayText`, and the key shadow is
+  removed.
+- **The key shadow is decoration.** Hover, pressed, and disabled each also change the
+  background, and a pressed toggle adds an inner ring, so no state depends on the shadow.
+- **Size:** at least 40px tall by default (`--minnow-size-control-min`), so buttons line up with
+  text fields and selects. If you lower `--minnow-button-min-size`, keep it at 24×24 CSS px or
+  more (WCAG 2.5.8).
 - **Reduced motion:** color changes are instant instead of easing.
 
 ## Form notes and known limits

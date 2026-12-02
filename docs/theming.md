@@ -3,7 +3,7 @@
 This guide expands CLAUDE.md section 4. It does not override it. If anything here seems to
 conflict with CLAUDE.md, CLAUDE.md wins: flag the conflict instead of picking a side.
 
-Token values below are the "Ink" palette: black, white, and true greys. They may still change
+Token values below are the "Loft" palette: green-tinted neutrals with an emerald accent. They may still change
 when a real token source is adopted (see `docs/decisions.md`, decision 6); the names and the
 structure are what matter. Browser support statements marked **verify** were not confirmed
 when this guide was written (2026-11-11).
@@ -28,21 +28,22 @@ names components read as fallbacks.
 :root {
   /* Global */
   --minnow-color-gray-0: #ffffff;
-  --minnow-color-gray-800: #2a2a2a;
-  --minnow-color-gray-950: #121212;
+  --minnow-color-gray-950: #141716;
+  --minnow-color-green-600: #047857;
+  --minnow-color-green-700: #05684c;
   --minnow-scale-space-8: 0.5rem;
-  --minnow-scale-radius-6: 0.375rem;
+  --minnow-scale-radius-10: 0.625rem;
   --minnow-scale-outline-width-2: 2px;
   --minnow-scale-border-width-1: 1px;
   --minnow-scale-size-24: 1.5rem;
 
   /* Semantic */
-  --minnow-color-action-bg: var(--minnow-color-gray-950);
-  --minnow-color-action-bg-hover: var(--minnow-color-gray-800);
+  --minnow-color-action-bg: var(--minnow-color-green-600);
+  --minnow-color-action-bg-hover: var(--minnow-color-green-700);
   --minnow-color-action-fg: var(--minnow-color-gray-0);
   --minnow-color-text: var(--minnow-color-gray-950);
   --minnow-space-2: var(--minnow-scale-space-8);
-  --minnow-radius-control: var(--minnow-scale-radius-6);
+  --minnow-radius-control: var(--minnow-scale-radius-10);
   --minnow-focus-ring-width: var(--minnow-scale-outline-width-2);
   --minnow-border-width: var(--minnow-scale-border-width-1);
   --minnow-target-size-min: var(--minnow-scale-size-24);
@@ -55,7 +56,7 @@ The names are stable. Color roles have a light and a dark value (section 2, "Dar
 
 | Group          | Tokens                                                                                                                                                                                                                                                                                                                                                                                                       |
 | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Surfaces, text | `--minnow-color-surface`, `-surface-raised`, `-surface-hover`, `-surface-inverse`, `--minnow-color-text`, `-text-subtle`, `-text-inverse`                                                                                                                                                                                                                                                                    |
+| Surfaces, text | `--minnow-color-surface`, `-surface-raised`, `-surface-hover`, `-surface-inverse`, `-surface-key` (a raised key: a selected tab, Copy Button), `--minnow-color-text`, `-text-subtle`, `-text-inverse`                                                                                                                                                                                                        |
 | Borders, color | `--minnow-color-border` (controls, 3:1), `--minnow-color-border-subtle` (popup edges and dividers)                                                                                                                                                                                                                                                                                                           |
 | Primary action | `--minnow-color-action-bg`, `--minnow-color-action-bg-hover`, `--minnow-color-action-bg-pressed`, `--minnow-color-action-fg`                                                                                                                                                                                                                                                                                 |
 | Selected item  | `--minnow-color-selected-bg`, `--minnow-color-selected-fg`; `--minnow-indicator-width` for the bar at the item's inline-start edge                                                                                                                                                                                                                                                                           |
@@ -69,9 +70,9 @@ The names are stable. Color roles have a light and a dark value (section 2, "Dar
 | Type roles     | `--minnow-type-<role>-{font-size,line-height,font-weight,letter-spacing}` for `display-{lg,md}`, `headline-{lg,md,sm}`, `title-{md,sm}`, `body-{lg,md,sm}`, `label-{md,sm}`, `caption` (section 8). Display and headline sizes are fluid                                                                                                                                                                     |
 | Links          | `--minnow-color-link`, `--minnow-color-link-visited` (prose links, underlined)                                                                                                                                                                                                                                                                                                                               |
 | Motion         | `--minnow-motion-duration-short`, `--minnow-motion-duration-medium`, `--minnow-motion-easing` (section 5)                                                                                                                                                                                                                                                                                                    |
-| Elevation      | `--minnow-shadow-raised`; `--minnow-popup-max-inline-size`, `--minnow-popup-max-block-size`                                                                                                                                                                                                                                                                                                                  |
+| Elevation      | `--minnow-shadow-raised` (popups, dialogs); `--minnow-shadow-control` and `--minnow-shadow-control-pressed` (keys: buttons and a selected tab, the edge collapsing while pressed); `--minnow-popup-max-inline-size`, `--minnow-popup-max-block-size`                                                                                                                                                         |
 | Borders        | `--minnow-border-width`: default width for control borders, including transparent borders that only become visible in forced colors (section 6); `--minnow-border-width-strong` (2px) for a boundary drawn on one side only (an underlined field)                                                                                                                                                            |
-| Target size    | `--minnow-target-size-min`: minimum inline and block size of any pointer target, 24×24 CSS px (WCAG 2.2 SC 2.5.8, CLAUDE.md 3.6); see "Target size" below                                                                                                                                                                                                                                                    |
+| Target size    | `--minnow-target-size-min`: minimum inline and block size of any pointer target, 24×24 CSS px (WCAG 2.2 SC 2.5.8, CLAUDE.md 3.6); `--minnow-size-control-min`: minimum block size of buttons, text fields, and select and combobox triggers, 40px; see "Target size" below                                                                                                                                   |
 | Focus ring     | `--minnow-focus-ring-width`, `--minnow-focus-ring-offset`, `--minnow-focus-ring-color`                                                                                                                                                                                                                                                                                                                       |
 
 `src/tokens/tokens.css` is the source of truth; its header lists the computed contrast ratio of
@@ -110,12 +111,14 @@ theming API without any piercing selector.
 ### Target size
 
 Every interactive part sets a minimum size from a component token that falls back to
-`--minnow-target-size-min`, so the 24×24 CSS px floor holds even when a themer removes padding:
+`--minnow-target-size-min`, so the 24×24 CSS px floor holds even when a themer removes padding.
+Buttons, text fields, and select and combobox triggers fall back to the larger
+`--minnow-size-control-min` (40px) instead, so they line up in a row:
 
 ```css
 [part='base'] {
-  min-inline-size: var(--minnow-button-min-size, var(--minnow-target-size-min));
-  min-block-size: var(--minnow-button-min-size, var(--minnow-target-size-min));
+  min-inline-size: var(--minnow-button-min-size, var(--minnow-size-control-min));
+  min-block-size: var(--minnow-button-min-size, var(--minnow-size-control-min));
 }
 ```
 

@@ -619,13 +619,21 @@ describe('minnow-tabs styling', () => {
   const style = (el: Element) => getComputedStyle(el);
   const surface = (el: Element) => resolveColor('var(--minnow-color-surface)', el);
 
-  it('marks the selected tab with a bar and stronger text, not color alone', async () => {
-    const { tabs } = await tabsFixture();
+  it('marks the selected tab as a raised key with a 3:1 edge and stronger text, not color alone', async () => {
+    const { el, tabs } = await tabsFixture();
     const selected = style(tabs[0]);
     const other = style(tabs[1]);
-    await expect(selected.borderBottomColor).to.equal(resolveColor('var(--minnow-color-text)'));
-    await expect(parseFloat(selected.borderBottomWidth) >= 2).to.equal(true);
+    const track = style(tablistOf(el)).backgroundColor;
+    await expect(selected.borderBottomColor).to.equal(resolveColor('var(--minnow-color-border)'));
+    await expect(selected.borderTopColor).to.equal(selected.borderBottomColor);
+    await expect(parseFloat(selected.borderBottomWidth) >= 1).to.equal(true);
+    await expect(contrast(selected.borderBottomColor, track) >= 3).to.equal(true);
+    await expect(selected.backgroundColor).to.equal(
+      resolveColor('var(--minnow-color-surface-key)'),
+    );
+    await expect(selected.boxShadow).not.to.equal('none');
     await expect(other.borderBottomColor).to.equal('rgba(0, 0, 0, 0)');
+    await expect(other.boxShadow).to.equal('none');
     await expect(selected.color).to.equal(resolveColor('var(--minnow-color-text)'));
     await expect(other.color).to.equal(resolveColor('var(--minnow-color-text-subtle)'));
   });
@@ -645,35 +653,48 @@ describe('minnow-tabs styling', () => {
       const el = wrapper.querySelector('minnow-tabs')!;
       const tabs = [...el.querySelectorAll('minnow-tab')];
       await settle(el, ...tabs);
-      const bg = surface(wrapper);
-      await expect(contrast(style(tabs[0]).color, bg) >= 4.5).to.equal(true);
-      await expect(contrast(style(tabs[1]).color, bg) >= 4.5).to.equal(true);
+      // Each tab's text against what is behind it: the key, or the track.
+      const track = style(tablistOf(el)).backgroundColor;
+      await expect(contrast(style(tabs[0]).color, style(tabs[0]).backgroundColor) >= 4.5).to.equal(
+        true,
+      );
+      await expect(contrast(style(tabs[1]).color, track) >= 4.5).to.equal(true);
+      await expect(contrast(style(tabs[1]).color, surface(wrapper)) >= 4.5).to.equal(true);
     });
   }
 
-  it('draws the baseline under a horizontal tablist, with the bar over it', async () => {
+  it('draws the tablist as a track around its tabs, as wide as the tabs', async () => {
     const { el, tabs } = await tabsFixture();
     const tablist = tablistOf(el);
-    await expect(style(tablist).borderBottomStyle).to.equal('solid');
-    const lineTop =
-      tablist.getBoundingClientRect().bottom - parseFloat(style(tablist).borderBottomWidth);
-    await expect(
-      Math.abs(tabs[0].getBoundingClientRect().bottom - tablist.getBoundingClientRect().bottom) < 1,
-    ).to.equal(true);
-    await expect(lineTop < tablist.getBoundingClientRect().bottom).to.equal(true);
+    const t = style(tablist);
+    await expect(t.backgroundColor).to.equal(resolveColor('var(--minnow-color-surface-raised)'));
+    await expect([t.borderTopStyle, t.borderBottomStyle, t.borderLeftStyle]).to.deep.equal([
+      'solid',
+      'solid',
+      'solid',
+    ]);
+    const track = tablist.getBoundingClientRect();
+    const first = tabs[0].getBoundingClientRect();
+    const last = tabs[tabs.length - 1].getBoundingClientRect();
+    await expect(first.left - track.left >= parseFloat(t.paddingLeft)).to.equal(true);
+    await expect(first.top - track.top >= parseFloat(t.paddingTop)).to.equal(true);
+    await expect(track.right - last.right >= parseFloat(t.paddingRight)).to.equal(true);
+    await expect(track.width < el.getBoundingClientRect().width).to.equal(true);
   });
 
-  it('puts the bar and baseline on the inline-end side when vertical, mirrored in RTL', async () => {
+  it('stacks the tabs in a column when vertical, in RTL too', async () => {
     const { el, tabs } = await tabsFixture('label="Settings" orientation="vertical"');
+    const column = () => {
+      const [a, b] = [tabs[0].getBoundingClientRect(), tabs[1].getBoundingClientRect()];
+      return b.top >= a.bottom - 1 && Math.abs(a.left - b.left) < 1;
+    };
+    await expect(column()).to.equal(true);
     await expect(style(tablistOf(el)).borderRightStyle).to.equal('solid');
-    await expect(style(tablistOf(el)).borderBottomStyle).to.equal('none');
-    await expect(parseFloat(style(tabs[0]).borderRightWidth) >= 2).to.equal(true);
-    await expect(parseFloat(style(tabs[0]).borderBottomWidth)).to.equal(0);
+    await expect(style(tabs[0]).borderLeftWidth).to.equal(style(tabs[0]).borderRightWidth);
 
     el.setAttribute('dir', 'rtl');
     await settle(el);
-    await expect(parseFloat(style(tabs[0]).borderLeftWidth) >= 2).to.equal(true);
-    await expect(style(tablistOf(el)).borderLeftStyle).to.equal('solid');
+    await expect(column()).to.equal(true);
   });
 
   it('component tokens win over the fallbacks', async () => {

@@ -64,9 +64,9 @@ export const styles = css`
     align-items: center;
     gap: var(--minnow-select-gap, var(--minnow-space-2));
     box-sizing: border-box;
-    min-block-size: var(--minnow-select-min-size, var(--minnow-target-size-min));
+    min-block-size: var(--minnow-select-min-size, var(--minnow-size-control-min));
     min-inline-size: var(--minnow-select-min-size, var(--minnow-target-size-min));
-    padding-block: var(--minnow-select-padding-block, var(--minnow-space-2));
+    padding-block: var(--minnow-select-padding-block, var(--minnow-space-1));
     padding-inline: var(--minnow-select-padding-inline, var(--minnow-space-3));
     border-style: solid;
     border-width: var(--minnow-select-border-width, var(--minnow-border-width));

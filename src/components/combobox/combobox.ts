@@ -177,8 +177,8 @@ function optionsOf(host: Element): MinnowOption[] {
  * @cssprop --minnow-combobox-border-width - Field and list edge width. Falls back to `--minnow-input-border-width`, then `--minnow-border-width`.
  * @cssprop --minnow-combobox-radius - Field and option corners. Falls back to `--minnow-input-radius`, then `--minnow-radius-control`.
  * @cssprop --minnow-combobox-padding-inline - Field and option inline padding. Falls back to `--minnow-input-padding-inline`, then `--minnow-space-3`.
- * @cssprop --minnow-combobox-padding-block - Field and option block padding. Falls back to `--minnow-input-padding-block`, then `--minnow-space-2`.
- * @cssprop --minnow-combobox-min-size - Minimum field height, Open button, and option height (24 × 24). Falls back to `--minnow-input-min-size`, then `--minnow-target-size-min`.
+ * @cssprop --minnow-combobox-padding-block - Field and option block padding. Falls back to `--minnow-input-padding-block`, then `--minnow-space-1` for the field and `--minnow-space-2` for options.
+ * @cssprop --minnow-combobox-min-size - Minimum field height, Open button, and option height. Falls back to `--minnow-input-min-size`, then `--minnow-size-control-min` (40px) for the field and `--minnow-target-size-min` (24 × 24) for the button and options.
  * @cssprop --minnow-combobox-font-size - Typed text; never below 16px. Falls back to `--minnow-input-font-size`, then `--minnow-font-size-md`.
  * @cssprop --minnow-combobox-icon-size - The chevron and error icon. Falls back to `--minnow-input-icon-size`, then `--minnow-control-size`.
  * @cssprop --minnow-combobox-gap - Space between label, field, hint, and error. Falls back to `--minnow-input-gap`, then `--minnow-space-2`.

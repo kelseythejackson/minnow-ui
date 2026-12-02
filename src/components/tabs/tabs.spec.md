@@ -203,26 +203,32 @@ nothing (CLAUDE.md section 6).
 
 ### Tokens
 
-| Component token                 | Semantic fallback              | Used for                                                 |
-| ------------------------------- | ------------------------------ | -------------------------------------------------------- |
-| `--minnow-tabs-gap`             | `--minnow-space-1`             | Space between tabs                                       |
-| `--minnow-tabs-border-width`    | `--minnow-border-width`        | The tablist's baseline (inline-start edge when vertical) |
-| `--minnow-tabs-border-color`    | `--minnow-color-border-subtle` | The baseline; `CanvasText` in forced colors              |
-| `--minnow-tab-fg`               | `--minnow-color-text-subtle`   | Unselected tab text                                      |
-| `--minnow-tab-fg-selected`      | `--minnow-color-text`          | Selected tab text                                        |
-| `--minnow-tab-bg-hover`         | `--minnow-color-surface-hover` | Tab background on hover                                  |
-| `--minnow-tab-indicator-color`  | `--minnow-color-text`          | The selected tab's bar; `Highlight` in forced colors     |
-| `--minnow-tab-indicator-width`  | `--minnow-indicator-width`     | Thickness of the bar                                     |
-| `--minnow-tab-padding-block`    | `--minnow-space-2`             | Tab block padding                                        |
-| `--minnow-tab-padding-inline`   | `--minnow-space-3`             | Tab inline padding                                       |
-| `--minnow-tab-radius`           | `--minnow-radius-control`      | Tab corners (top corners when horizontal)                |
-| `--minnow-tab-fg-disabled`      | `--minnow-color-disabled-fg`   | Disabled tab text                                        |
-| `--minnow-tab-min-size`         | `--minnow-target-size-min`     | 24×24 CSS px minimum target                              |
-| `--minnow-tab-focus-ring-color` | `--minnow-focus-ring-color`    | Focus outline color                                      |
-| `--minnow-tab-panel-padding`    | `--minnow-space-4`             | Panel padding                                            |
+| Component token                 | Semantic fallback                               | Used for                                                                |
+| ------------------------------- | ----------------------------------------------- | ----------------------------------------------------------------------- |
+| `--minnow-tabs-gap`             | `--minnow-space-1`                              | Space between tabs                                                      |
+| `--minnow-tabs-bg`              | `--minnow-color-surface-raised`                 | The track behind the tabs (added 2026-12-02)                            |
+| `--minnow-tabs-padding`         | `--minnow-space-1`                              | Space between the track's edge and the tabs (added 2026-12-02)          |
+| `--minnow-tabs-radius`          | `--minnow-tab-radius` + `--minnow-tabs-padding` | The track's corners, concentric with the tabs (added 2026-12-02)        |
+| `--minnow-tabs-border-width`    | `--minnow-border-width`                         | The track's edge (was the baseline until 2026-12-02)                    |
+| `--minnow-tabs-border-color`    | `--minnow-color-border-subtle`                  | The track's edge; `CanvasText` in forced colors                         |
+| `--minnow-tab-fg`               | `--minnow-color-text-subtle`                    | Unselected tab text                                                     |
+| `--minnow-tab-fg-selected`      | `--minnow-color-text`                           | Selected tab text                                                       |
+| `--minnow-tab-bg-hover`         | `--minnow-color-surface-hover`                  | Unselected tab background on hover                                      |
+| `--minnow-tab-bg-selected`      | `--minnow-color-surface-key`                    | The selected tab's key (added 2026-12-02)                               |
+| `--minnow-tab-shadow-selected`  | `--minnow-shadow-control`                       | The selected tab's key shadow (added 2026-12-02)                        |
+| `--minnow-tab-indicator-color`  | `--minnow-color-border`                         | The selected tab's edge, 3:1 on the track; `Highlight` in forced colors |
+| `--minnow-tab-indicator-width`  | `--minnow-border-width`                         | Every tab's edge width (transparent unless selected)                    |
+| `--minnow-tab-padding-block`    | `--minnow-space-0`                              | Tab block padding                                                       |
+| `--minnow-tab-padding-inline`   | `--minnow-space-3`                              | Tab inline padding                                                      |
+| `--minnow-tab-radius`           | `--minnow-radius-control`                       | Tab corners (all four)                                                  |
+| `--minnow-tab-fg-disabled`      | `--minnow-color-disabled-fg`                    | Disabled tab text                                                       |
+| `--minnow-tab-min-size`         | `--minnow-target-size-min`                      | 24×24 CSS px minimum target                                             |
+| `--minnow-tab-focus-ring-color` | `--minnow-focus-ring-color`                     | Focus outline color                                                     |
+| `--minnow-tab-panel-padding`    | `--minnow-space-4`                              | Panel padding                                                           |
 
-- **Selected state:** shown by an indicator bar and stronger text, not color alone; in forced
-  colors, the bar uses `Highlight`.
+- **Selected state:** shown by a raised key with a 3:1 edge and stronger text, not color alone;
+  in forced colors, the edge is 2px `Highlight` (until 2026-12-02 an indicator bar; see the
+  Stage 6 amendment).
 - **Motion:** colors ease over the short motion token (0s under reduced motion). The indicator
   doesn't slide.
 - **RTL:** logical properties; the tab order follows reading direction.
@@ -390,6 +396,32 @@ properties only; no raw px, hex, or percentage values.
 | Hover         | `--minnow-color-surface-hover` background          | Same token                      | Background (devices that hover; not disabled) |
 | Focus-visible | 2px ring, 18.73:1                                  | 17.33:1                         | Outline on tabs; inside the panel's edge      |
 | Disabled      | `--minnow-color-disabled-fg`, `not-allowed` cursor | Same token                      | Text color; no hover                          |
+
+### Stage 6 amendment (2026-12-02): segmented look
+
+The default style moved to "Loft" (`docs/decisions.md`, follow-ups), whose tabs are a segmented
+control. This replaces the bar and baseline above; token names are unchanged, and the bar and
+baseline tokens now style the selected tab's edge and the track's edge.
+
+- **Track:** the tablist is as wide as its tabs (`fit-content`, capped at 100%), with
+  `--minnow-tabs-bg` (`--minnow-color-surface-raised`), a `--minnow-tabs-border-*` edge, and
+  `--minnow-tabs-padding`. Its radius is the tabs' radius plus the padding, so the corners are
+  concentric.
+- **Selected tab:** a raised key: `--minnow-color-surface-key`, the key shadow
+  (`--minnow-shadow-control`), and an edge in `--minnow-color-border`, which meets 3:1 against the
+  track (light 3.14:1 on `#f3f4f4`; dark 4.70:1 on `#1d2120`), so selection isn't color alone.
+  Text still changes from `--minnow-color-text-subtle` to `--minnow-color-text`.
+- **No shift:** every tab has the same edge width, transparent unless selected, and weight doesn't
+  change, so selecting a tab moves nothing (tested).
+- **Hover:** unselected tabs only; the selected key keeps its background.
+- **Vertical:** the same track as a column; no side-specific rules, so the private
+  `--_minnow-tab-indicator-*` and `--_minnow-tab-radius-*` properties are gone.
+- **Forced colors:** the shadow is removed directly (CLAUDE.md section 5, Forced colors row);
+  every tab's edge becomes 2px (`--minnow-border-width-strong`) and the selected one
+  `Highlight`. Stage 9 should re-check this on a real Windows Contrast theme.
+- **Height:** the track's minimum block size is `--minnow-size-control-min` (40px, the height of
+  a button or text field) and the tabs stretch to fill it, so tab block padding drops to
+  `--minnow-space-0`.
 
 **Checked:**
 

@@ -880,7 +880,7 @@ describe('minnow-disclosure', () => {
         html`<minnow-disclosure><span slot="summary">Details</span>Content</minnow-disclosure>`,
       );
       const s = styleOf(el, 'button');
-      await expect(s.color).to.equal('rgb(18, 18, 18)');
+      await expect(s.color).to.equal('rgb(20, 23, 22)');
       await expect(contrast(s.color, surface()) >= 4.5).to.equal(true);
       el.style.setProperty('--minnow-disclosure-fg', 'rgb(1, 2, 3)');
       await expect(styleOf(el, 'button').color).to.equal('rgb(1, 2, 3)');
@@ -933,8 +933,12 @@ describe('minnow-disclosure', () => {
         html`<minnow-disclosure><span slot="summary">Details</span>Content</minnow-disclosure>`,
       );
       const r = button(el).getBoundingClientRect();
-      await sendMouse({ type: 'move', position: [Math.round(r.x + 2), Math.round(r.y + 2)] });
-      await expect(styleOf(el, 'button').backgroundColor).to.equal('rgb(235, 235, 235)');
+      // The centre, not a corner: a rounded corner is outside the hit area in Firefox.
+      await sendMouse({
+        type: 'move',
+        position: [Math.round(r.x + r.width / 2), Math.round(r.y + r.height / 2)],
+      });
+      await expect(styleOf(el, 'button').backgroundColor).to.equal('rgb(233, 235, 235)');
     });
 
     it('draws a focus-visible outline on the button with at least 3:1 against the page', async () => {

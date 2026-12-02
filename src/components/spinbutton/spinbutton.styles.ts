@@ -65,11 +65,15 @@ const tokens = css`
     );
     --_padding-block: var(
       --minnow-spinbutton-padding-block,
-      var(--minnow-input-padding-block, var(--minnow-space-2))
+      var(--minnow-input-padding-block, var(--minnow-space-1))
     );
     --_min-size: var(
       --minnow-spinbutton-min-size,
       var(--minnow-input-min-size, var(--minnow-target-size-min))
+    );
+    --_control-min-size: var(
+      --minnow-spinbutton-min-size,
+      var(--minnow-input-min-size, var(--minnow-size-control-min))
     );
     --_font-size: var(
       --minnow-spinbutton-font-size,

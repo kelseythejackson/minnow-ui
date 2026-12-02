@@ -288,21 +288,23 @@ Both bubble, cross shadow roots, and can't be cancelled. The native `click` pass
 
 ### CSS custom properties
 
-| Token                                   | Falls back to                  |
-| --------------------------------------- | ------------------------------ |
-| `--minnow-copy-button-bg`               | `--minnow-color-surface`       |
-| `--minnow-copy-button-bg-hover`         | `--minnow-color-surface-hover` |
-| `--minnow-copy-button-fg`               | `--minnow-color-text`          |
-| `--minnow-copy-button-fg-disabled`      | `--minnow-color-disabled-fg`   |
-| `--minnow-copy-button-border-width`     | `--minnow-border-width`        |
-| `--minnow-copy-button-border-color`     | `--minnow-color-border-subtle` |
-| `--minnow-copy-button-radius`           | `--minnow-radius-control`      |
-| `--minnow-copy-button-padding-block`    | `--minnow-space-1`             |
-| `--minnow-copy-button-padding-inline`   | `--minnow-space-3`             |
-| `--minnow-copy-button-gap`              | `--minnow-space-2`             |
-| `--minnow-copy-button-icon-size`        | `1em`                          |
-| `--minnow-copy-button-min-size`         | `--minnow-target-size-min`     |
-| `--minnow-copy-button-focus-ring-color` | `--minnow-focus-ring-color`    |
+| Token                                   | Falls back to                     |
+| --------------------------------------- | --------------------------------- |
+| `--minnow-copy-button-bg`               | `--minnow-color-surface-key`      |
+| `--minnow-copy-button-shadow`           | `--minnow-shadow-control`         |
+| `--minnow-copy-button-shadow-active`    | `--minnow-shadow-control-pressed` |
+| `--minnow-copy-button-bg-hover`         | `--minnow-color-surface-hover`    |
+| `--minnow-copy-button-fg`               | `--minnow-color-text`             |
+| `--minnow-copy-button-fg-disabled`      | `--minnow-color-disabled-fg`      |
+| `--minnow-copy-button-border-width`     | `--minnow-border-width`           |
+| `--minnow-copy-button-border-color`     | `--minnow-color-border-subtle`    |
+| `--minnow-copy-button-radius`           | `--minnow-radius-control`         |
+| `--minnow-copy-button-padding-block`    | `--minnow-space-1`                |
+| `--minnow-copy-button-padding-inline`   | `--minnow-space-3`                |
+| `--minnow-copy-button-gap`              | `--minnow-space-2`                |
+| `--minnow-copy-button-icon-size`        | `1em`                             |
+| `--minnow-copy-button-min-size`         | `--minnow-target-size-min`        |
+| `--minnow-copy-button-focus-ring-color` | `--minnow-focus-ring-color`       |
 
 ## Accessibility notes
 

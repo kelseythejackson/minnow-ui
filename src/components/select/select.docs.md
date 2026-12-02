@@ -332,36 +332,36 @@ selected. Native `click`, `focus`, `blur`, and `keydown` pass through from the c
 
 ### CSS custom properties
 
-| Token                                    | Falls back to                   |
-| ---------------------------------------- | ------------------------------- |
-| `--minnow-select-bg`                     | `--minnow-color-surface`        |
-| `--minnow-select-fg`                     | `--minnow-color-text`           |
-| `--minnow-select-border-color`           | `--minnow-color-border`         |
-| `--minnow-select-border-color-hover`     | `--minnow-color-action-bg`      |
-| `--minnow-select-border-width`           | `--minnow-border-width`         |
-| `--minnow-select-radius`                 | `--minnow-radius-control`       |
-| `--minnow-select-padding-inline`         | `--minnow-space-3`              |
-| `--minnow-select-padding-block`          | `--minnow-space-2`              |
-| `--minnow-select-gap`                    | `--minnow-space-2`              |
-| `--minnow-select-min-size`               | `--minnow-target-size-min`      |
-| `--minnow-select-icon-size`              | `--minnow-control-size`         |
-| `--minnow-select-bg-disabled`            | `--minnow-color-disabled-bg`    |
-| `--minnow-select-fg-disabled`            | `--minnow-color-disabled-fg`    |
-| `--minnow-select-listbox-bg`             | `--minnow-color-surface`        |
-| `--minnow-select-listbox-border-color`   | `--minnow-color-border-subtle`  |
-| `--minnow-select-listbox-radius`         | `--minnow-radius-popup`         |
-| `--minnow-select-listbox-padding`        | `--minnow-space-1`              |
-| `--minnow-select-listbox-shadow`         | `--minnow-shadow-raised`        |
-| `--minnow-select-listbox-max-block-size` | `--minnow-popup-max-block-size` |
-| `--minnow-select-listbox-offset`         | `--minnow-space-1`              |
-| `--minnow-select-option-bg-active`       | `--minnow-color-selected-bg`    |
-| `--minnow-select-option-fg-active`       | `--minnow-color-selected-fg`    |
-| `--minnow-select-option-indicator-color` | `--minnow-color-action-bg`      |
-| `--minnow-select-option-indicator-width` | `--minnow-indicator-width`      |
-| `--minnow-select-option-radius`          | `--minnow-radius-control`       |
-| `--minnow-select-focus-ring-color`       | `--minnow-focus-ring-color`     |
-| `--minnow-select-focus-ring-width`       | `--minnow-focus-ring-width`     |
-| `--minnow-select-focus-ring-offset`      | `--minnow-focus-ring-offset`    |
+| Token                                    | Falls back to                                                                    |
+| ---------------------------------------- | -------------------------------------------------------------------------------- |
+| `--minnow-select-bg`                     | `--minnow-color-surface`                                                         |
+| `--minnow-select-fg`                     | `--minnow-color-text`                                                            |
+| `--minnow-select-border-color`           | `--minnow-color-border`                                                          |
+| `--minnow-select-border-color-hover`     | `--minnow-color-action-bg`                                                       |
+| `--minnow-select-border-width`           | `--minnow-border-width`                                                          |
+| `--minnow-select-radius`                 | `--minnow-radius-control`                                                        |
+| `--minnow-select-padding-inline`         | `--minnow-space-3`                                                               |
+| `--minnow-select-padding-block`          | `--minnow-space-1` (the combobox), `--minnow-space-2` (options)                  |
+| `--minnow-select-gap`                    | `--minnow-space-2`                                                               |
+| `--minnow-select-min-size`               | `--minnow-size-control-min` (the combobox), `--minnow-target-size-min` (options) |
+| `--minnow-select-icon-size`              | `--minnow-control-size`                                                          |
+| `--minnow-select-bg-disabled`            | `--minnow-color-disabled-bg`                                                     |
+| `--minnow-select-fg-disabled`            | `--minnow-color-disabled-fg`                                                     |
+| `--minnow-select-listbox-bg`             | `--minnow-color-surface`                                                         |
+| `--minnow-select-listbox-border-color`   | `--minnow-color-border-subtle`                                                   |
+| `--minnow-select-listbox-radius`         | `--minnow-radius-popup`                                                          |
+| `--minnow-select-listbox-padding`        | `--minnow-space-1`                                                               |
+| `--minnow-select-listbox-shadow`         | `--minnow-shadow-raised`                                                         |
+| `--minnow-select-listbox-max-block-size` | `--minnow-popup-max-block-size`                                                  |
+| `--minnow-select-listbox-offset`         | `--minnow-space-1`                                                               |
+| `--minnow-select-option-bg-active`       | `--minnow-color-selected-bg`                                                     |
+| `--minnow-select-option-fg-active`       | `--minnow-color-selected-fg`                                                     |
+| `--minnow-select-option-indicator-color` | `--minnow-color-action-bg`                                                       |
+| `--minnow-select-option-indicator-width` | `--minnow-indicator-width`                                                       |
+| `--minnow-select-option-radius`          | `--minnow-radius-control`                                                        |
+| `--minnow-select-focus-ring-color`       | `--minnow-focus-ring-color`                                                      |
+| `--minnow-select-focus-ring-width`       | `--minnow-focus-ring-width`                                                      |
+| `--minnow-select-focus-ring-offset`      | `--minnow-focus-ring-offset`                                                     |
 
 ## More API
 

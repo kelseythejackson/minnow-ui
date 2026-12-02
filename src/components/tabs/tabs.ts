@@ -65,8 +65,11 @@ function dispatchSelect(
  * @csspart panels - Wraps the panels.
  *
  * @cssprop --minnow-tabs-gap - Space between tabs. Falls back to `--minnow-space-1`.
- * @cssprop --minnow-tabs-border-width - The tablist's baseline (inline-end edge when vertical). Falls back to `--minnow-border-width`.
- * @cssprop --minnow-tabs-border-color - The baseline's color. Falls back to `--minnow-color-border-subtle`; `CanvasText` in forced colors.
+ * @cssprop --minnow-tabs-bg - The track behind the tabs. Falls back to `--minnow-color-surface-raised`.
+ * @cssprop --minnow-tabs-padding - Space between the track's edge and the tabs. Falls back to `--minnow-space-1`.
+ * @cssprop --minnow-tabs-radius - The track's corner radius. Falls back to `--minnow-tab-radius` plus `--minnow-tabs-padding`, so the corners are concentric.
+ * @cssprop --minnow-tabs-border-width - The track's edge. Falls back to `--minnow-border-width`.
+ * @cssprop --minnow-tabs-border-color - The track edge's color. Falls back to `--minnow-color-border-subtle`; `CanvasText` in forced colors.
  */
 @customElement('minnow-tabs')
 export class MinnowTabs extends LitElement {

@@ -38,12 +38,14 @@ export const applyTabState = Symbol('minnow.tabs.applyTabState');
  *
  * @cssprop --minnow-tab-fg - Unselected tab text. Falls back to `--minnow-color-text-subtle`.
  * @cssprop --minnow-tab-fg-selected - Selected tab text. Falls back to `--minnow-color-text`.
- * @cssprop --minnow-tab-bg-hover - Background on hover. Falls back to `--minnow-color-surface-hover`.
- * @cssprop --minnow-tab-indicator-color - The selected tab's bar. Falls back to `--minnow-color-text`; `Highlight` in forced colors.
- * @cssprop --minnow-tab-indicator-width - Thickness of the bar. Falls back to `--minnow-indicator-width`.
- * @cssprop --minnow-tab-padding-block - Block padding. Falls back to `--minnow-space-2`.
+ * @cssprop --minnow-tab-bg-hover - Background of an unselected tab on hover. Falls back to `--minnow-color-surface-hover`.
+ * @cssprop --minnow-tab-bg-selected - The selected tab's background (the raised key). Falls back to `--minnow-color-surface-key`.
+ * @cssprop --minnow-tab-shadow-selected - The selected tab's key shadow. Falls back to `--minnow-shadow-control`; none in forced colors.
+ * @cssprop --minnow-tab-indicator-color - The selected tab's edge (3:1 against the track). Falls back to `--minnow-color-border`; `Highlight` in forced colors.
+ * @cssprop --minnow-tab-indicator-width - Width of every tab's edge (transparent unless selected). Falls back to `--minnow-border-width`; `--minnow-border-width-strong` in forced colors.
+ * @cssprop --minnow-tab-padding-block - Block padding. Falls back to `--minnow-space-0`: the track's 40px minimum (`--minnow-size-control-min`) sets the height, and the tabs stretch to fill it.
  * @cssprop --minnow-tab-padding-inline - Inline padding. Falls back to `--minnow-space-3`.
- * @cssprop --minnow-tab-radius - Corners away from the bar. Falls back to `--minnow-radius-control`.
+ * @cssprop --minnow-tab-radius - Corner radius. Falls back to `--minnow-radius-control`.
  * @cssprop --minnow-tab-fg-disabled - Disabled tab text. Falls back to `--minnow-color-disabled-fg`; `GrayText` in forced colors.
  * @cssprop --minnow-tab-min-size - Minimum block and inline size (24×24 CSS px target). Falls back to `--minnow-target-size-min`.
  * @cssprop --minnow-tab-focus-ring-color - Focus outline color. Falls back to `--minnow-focus-ring-color`.

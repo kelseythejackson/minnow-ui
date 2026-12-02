@@ -93,9 +93,9 @@ function optionsOf(host: Element): MinnowOption[] {
  * @cssprop --minnow-select-border-width - Combobox and list border width. Falls back to `--minnow-border-width`.
  * @cssprop --minnow-select-radius - Combobox corners. Falls back to `--minnow-radius-control`.
  * @cssprop --minnow-select-padding-inline - Combobox and option inline padding. Falls back to `--minnow-space-3`.
- * @cssprop --minnow-select-padding-block - Combobox and option block padding. Falls back to `--minnow-space-2`.
+ * @cssprop --minnow-select-padding-block - Combobox and option block padding. Falls back to `--minnow-space-1` for the combobox (`--minnow-size-control-min` sets its height) and `--minnow-space-2` for options.
  * @cssprop --minnow-select-gap - Space between label and combobox, and between value and icon. Falls back to `--minnow-space-2`.
- * @cssprop --minnow-select-min-size - Minimum block size of the combobox and each option (24×24 CSS px target). Falls back to `--minnow-target-size-min`.
+ * @cssprop --minnow-select-min-size - Minimum block size of the combobox and each option. The combobox falls back to `--minnow-size-control-min` (40px), each option to `--minnow-target-size-min` (24×24 CSS px target).
  * @cssprop --minnow-select-icon-size - Icon size. Falls back to `--minnow-control-size`.
  * @cssprop --minnow-select-bg-disabled - Combobox background when disabled. Falls back to `--minnow-color-disabled-bg`.
  * @cssprop --minnow-select-fg-disabled - Combobox text, border, and icon, and the label, when disabled; disabled option text. Falls back to `--minnow-color-disabled-fg`.

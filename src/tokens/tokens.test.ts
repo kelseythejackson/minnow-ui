@@ -57,7 +57,7 @@ describe('design tokens', () => {
       await expect([
         colorOf(el, '--minnow-color-surface'),
         colorOf(el, '--minnow-color-text'),
-      ]).to.deep.equal(['rgb(255, 255, 255)', 'rgb(18, 18, 18)']);
+      ]).to.deep.equal(['rgb(255, 255, 255)', 'rgb(20, 23, 22)']);
     });
 
     it('data-minnow-theme="dark" swaps the color roles for that subtree only', async () => {
@@ -73,7 +73,7 @@ describe('design tokens', () => {
         colorOf(inside, '--minnow-color-surface'),
         colorOf(inside, '--minnow-color-action-bg'),
         colorOf(outside, '--minnow-color-surface'),
-      ]).to.deep.equal(['rgb(18, 18, 18)', 'rgb(246, 246, 246)', 'rgb(255, 255, 255)']);
+      ]).to.deep.equal(['rgb(20, 23, 22)', 'rgb(76, 199, 154)', 'rgb(255, 255, 255)']);
       await expect(getComputedStyle(wrapper.querySelector('section')!).colorScheme).to.equal(
         'dark',
       );
@@ -94,7 +94,7 @@ describe('design tokens', () => {
       const light = colorOf(el, '--minnow-color-surface');
       await emulateMedia({ colorScheme: 'dark' });
       const dark = colorOf(el, '--minnow-color-surface');
-      await expect([light, dark]).to.deep.equal(['rgb(255, 255, 255)', 'rgb(18, 18, 18)']);
+      await expect([light, dark]).to.deep.equal(['rgb(255, 255, 255)', 'rgb(20, 23, 22)']);
     });
   });
 });

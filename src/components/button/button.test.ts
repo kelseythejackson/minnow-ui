@@ -776,7 +776,7 @@ describe('minnow-button', () => {
 
     it('reads component tokens before semantic fallbacks', async () => {
       const el = await fixture<MinnowButton>(html`<minnow-button>Save</minnow-button>`);
-      await expect(styleOf(el).backgroundColor).to.equal('rgb(18, 18, 18)');
+      await expect(styleOf(el).backgroundColor).to.equal('rgb(4, 120, 87)');
       el.style.setProperty('--minnow-button-bg', 'rgb(1, 2, 3)');
       await expect(styleOf(el).backgroundColor).to.equal('rgb(1, 2, 3)');
     });
@@ -792,7 +792,7 @@ describe('minnow-button', () => {
         html`<minnow-button toggle pressed>Bold</minnow-button>`,
       );
       const s = styleOf(el);
-      await expect(s.backgroundColor).to.equal('rgb(61, 61, 61)');
+      await expect(s.backgroundColor).to.equal('rgb(5, 90, 65)');
       await expect(s.boxShadow.includes('inset')).to.equal(true);
       await expect(contrast(s.color, s.backgroundColor) >= 4.5).to.equal(true);
     });
@@ -800,8 +800,8 @@ describe('minnow-button', () => {
     it('disabled uses the disabled tokens', async () => {
       const el = await fixture<MinnowButton>(html`<minnow-button disabled>Save</minnow-button>`);
       const s = styleOf(el);
-      await expect(s.backgroundColor).to.equal('rgb(246, 246, 246)');
-      await expect(s.color).to.equal('rgb(111, 111, 111)');
+      await expect(s.backgroundColor).to.equal('rgb(233, 235, 235)');
+      await expect(s.color).to.equal('rgb(95, 103, 100)');
       await expect(s.cursor).to.equal('not-allowed');
     });
 

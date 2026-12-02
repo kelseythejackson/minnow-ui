@@ -19,7 +19,11 @@ until both are reconciled.
 ## Follow-ups
 
 - Choose a real token source (e.g. Figma Variables or DTCG JSON). The placeholder values were
-  replaced by the "Ink" palette (black, white, true greys) on 2026-11-28; the Minnow UI Figma
-  file is still empty, so `tokens.css` remains the source of truth until it holds Variables.
+  replaced by the "Ink" palette (black, white, true greys) on 2026-11-28, then by "Loft"
+  (green-tinted neutrals, emerald accent) on 2026-12-02, chosen from seven candidates in the
+  Minnow UI Figma file (pages "Default style / …", one variable collection each). The Figma
+  variables use their own names (`color/field-bg`, `size/control`, …) and include component-level
+  values (raised-key shadows, segmented tabs, 40px controls) that `tokens.css` doesn't hold, so
+  `tokens.css` remains the source of truth for the global and semantic tiers.
 - Since the docs host (Netlify) is separate from CI (GitHub Actions), set up the Netlify site and PR previews.
 - ~~Add the `LICENSE` file (MIT) when the repo is scaffolded.~~ Added 2026-12-01.

@@ -846,7 +846,9 @@ describe('minnow-menu-button styling', () => {
     ).join('');
     const { el } = await openStyled('', `<span slot="button">Many</span>${many}`);
     const menu = part(el, 'menu')!;
-    const fits = menu.scrollHeight <= innerHeight - menu.getBoundingClientRect().top;
+    // The whole box (content, padding, and the borders scrollHeight leaves out) must fit.
+    const borders = menu.offsetHeight - menu.clientHeight;
+    const fits = menu.scrollHeight + borders <= innerHeight - menu.getBoundingClientRect().top;
     if (fits) await expect(menu.scrollHeight - menu.clientHeight <= 1).to.equal(true);
     el.style.setProperty('--minnow-menu-max-block-size', '6rem');
     await new Promise((r) => requestAnimationFrame(r));

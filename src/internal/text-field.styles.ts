@@ -6,7 +6,8 @@ import { css } from 'lit';
  * semantic fallbacks, in its `:host` rule (listed before these styles): `--_gap`, `--_fg`,
  * `--_bg`, `--_bg-readonly`, `--_bg-disabled`, `--_fg-disabled`, `--_placeholder-fg`,
  * `--_hint-fg`, `--_error-fg`, `--_border-width`, `--_border-color`, `--_border-color-hover`,
- * `--_border-color-invalid`, `--_radius`, `--_padding-inline`, `--_padding-block`, `--_min-size`,
+ * `--_border-color-invalid`, `--_radius`, `--_padding-inline`, `--_padding-block`, `--_min-size`
+ * (the field's buttons), `--_control-min-size` (the field's block size),
  * `--_font-size`, `--_icon-size`, `--_button-bg-hover`, `--_ring-color`, `--_ring-width`,
  * `--_ring-offset`. Logical properties only, so `start` and `end` follow the direction.
  *
@@ -81,7 +82,7 @@ export const textFieldStyles = css`
     align-items: center;
     gap: var(--_gap);
     box-sizing: border-box;
-    min-block-size: var(--_min-size);
+    min-block-size: var(--_control-min-size);
     padding-block: var(--_padding-block);
     padding-inline: var(--_field-padding-inline);
     border-style: solid;
