@@ -947,7 +947,7 @@ kbd {
   color: var(--sl-color-gray-3);
 }
 
-/* ---------- Live examples: the canvas sits directly on its code block ---------- */
+/* ---------- Live examples: full width, the canvas sits directly on its code block ---------- */
 .minnow-example {
   margin-block: 1.5rem 0;
   border: 1px solid var(--minnow-color-border-subtle);
@@ -966,10 +966,38 @@ kbd {
   border-start-end-radius: 0;
 }
 
+/* The example's source: a "Code" disclosure (closed by default) that closes the canvas's box;
+   open, the code block fills it edge to edge. */
+.minnow-example + .minnow-example__code {
+  display: block;
+  margin-block-start: 0;
+  border: 1px solid var(--minnow-color-border-subtle);
+  border-end-start-radius: var(--minnow-radius-popup);
+  border-end-end-radius: var(--minnow-radius-popup);
+  overflow: hidden;
+  background-color: var(--minnow-color-surface);
+  --minnow-disclosure-button-inline-size: 100%;
+  --minnow-disclosure-radius: 0;
+  --minnow-disclosure-padding-block: var(--minnow-space-2);
+  --minnow-disclosure-padding-inline: var(--minnow-space-4);
+  --minnow-disclosure-content-padding: 0;
+}
+
+.minnow-example__code > * {
+  margin: 0;
+}
+
+.minnow-example__code .expressive-code .frame pre {
+  border: 0;
+  border-block-start: 1px solid var(--minnow-color-border-subtle);
+  border-radius: 0;
+}
+
+/* Every top-level item in an example gets its own full-width row (stacked, stretched). */
 .minnow-example__canvas {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
+  flex-direction: column;
+  align-items: stretch;
   gap: var(--minnow-space-4);
   padding: var(--minnow-space-8) var(--minnow-space-6);
   color: var(--minnow-color-text);

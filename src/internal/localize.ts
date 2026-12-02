@@ -36,6 +36,15 @@ export interface MinnowTranslationTerms {
   increase: string;
   decrease: string;
   sortedBy: (header: string, direction: 'ascending' | 'descending') => string;
+  comparisonDivider: string;
+  comparisonBefore: string;
+  comparisonAfter: string;
+  comparisonValue: (
+    before: number,
+    after: number,
+    beforeLabel: string,
+    afterLabel: string,
+  ) => string;
 }
 
 /** A translation: its language tag and name, and any terms (the rest fall back). */
@@ -71,6 +80,11 @@ const ENGLISH: MinnowTranslation & MinnowTranslationTerms = {
   increase: 'Increase',
   decrease: 'Decrease',
   sortedBy: (header, direction) => `Sorted by ${header}, ${direction}`,
+  comparisonDivider: 'Comparison divider',
+  comparisonBefore: 'Before',
+  comparisonAfter: 'After',
+  comparisonValue: (before, after, beforeLabel, afterLabel) =>
+    `${beforeLabel} ${before}%, ${afterLabel} ${after}%`,
 };
 
 /** What a page shares, however many copies of Minnow it loads (decision E). */

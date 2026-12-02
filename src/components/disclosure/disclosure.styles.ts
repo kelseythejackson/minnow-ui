@@ -12,13 +12,20 @@ import { css } from 'lit';
  * hidden`, so it is not rendered, not focusable, and not in the accessibility tree. Its padding
  * applies only while open, so a closed disclosure takes no space below the button.
  *
- * Motion: only the button's hover background eases, over `--minnow-motion-duration-short`
- * (0s under prefers-reduced-motion). Opening and closing are not animated; any open/close
- * animation added later must be removed under prefers-reduced-motion and forced colors (APG
- * card example).
+ * Motion: the button's hover background eases over `--minnow-motion-duration-short`. Opening
+ * and closing animate (spec, "Amendment: opening and closing animation", M1–M7): the content
+ * fades, its padding eases, and where `interpolate-size` exists (Chromium) its height slides
+ * between 0 and `auto`, clipped, with room for a focus ring (`overflow-clip-margin`). The
+ * `content-visibility: hidden` that `hidden="until-found"` gives is transitioned as a discrete
+ * step, so closing content stays drawn until the animation ends; it is already out of the
+ * accessibility tree and not focusable. Nothing waits for `transitionend`. With `region`, open
+ * content is a new `<section>`, so `@starting-style` gives it a start (only after the first render,
+ * through `data-enter`, so content open at load doesn't fade in); closing it is instant (M6).
+ * Under prefers-reduced-motion every duration is 0s; forced colors has no transition (APG card
+ * example).
  *
  * Forced colors: the native button gets ButtonText / ButtonFace from the browser, and the icon
- * uses currentColor with forced-color-adjust: auto, so no forced-colors overrides are needed.
+ * uses currentColor with forced-color-adjust: auto, so no color overrides are needed.
  */
 export const styles = css`
   :host {
@@ -117,7 +124,63 @@ export const styles = css`
     outline-style: none;
   }
 
+  /* Opening and closing (M1–M7). */
+  [part='content'] {
+    --_motion: var(--minnow-disclosure-motion-duration, var(--minnow-motion-duration-medium));
+    opacity: 1;
+    transition-property: opacity, padding, block-size, content-visibility;
+    transition-duration: var(--_motion);
+    transition-timing-function: var(--minnow-disclosure-motion-easing, var(--minnow-motion-easing));
+    transition-behavior: allow-discrete;
+  }
+
   :host([open]) [part='content'] {
     padding: var(--minnow-disclosure-content-padding, var(--minnow-space-2));
+  }
+
+  :host(:not([open])) [part='content'] {
+    opacity: 0;
+  }
+
+  /* Height to and from auto: Chromium only (M4); other engines fade. */
+  @supports (interpolate-size: allow-keywords) {
+    [part='content'] {
+      interpolate-size: allow-keywords;
+      block-size: auto;
+      overflow: clip;
+      overflow-clip-margin: calc(var(--minnow-focus-ring-width) + var(--minnow-focus-ring-offset));
+    }
+
+    :host(:not([open])) [part='content'] {
+      block-size: 0;
+    }
+  }
+
+  /* A region's <section> is a new element on opening: give it a start (M6). */
+  @starting-style {
+    :host([open]) section[part='content'][data-enter] {
+      opacity: 0;
+      padding-block: 0;
+    }
+  }
+
+  @supports (interpolate-size: allow-keywords) {
+    @starting-style {
+      :host([open]) section[part='content'][data-enter] {
+        block-size: 0;
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [part='content'] {
+      --_motion: 0s;
+    }
+  }
+
+  @media (forced-colors: active) {
+    [part='content'] {
+      transition: none;
+    }
   }
 `;

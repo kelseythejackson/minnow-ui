@@ -66,7 +66,7 @@ screen readers hear "Copied".
 
 ```html
 <!-- example: from-input -->
-<div class="mn-cluster mn-gap--3 mn-align--end mn-width--lg">
+<div class="mn-cluster mn-gap--3 mn-align--end">
   <minnow-input
     id="cb-link"
     value="https://example.com/invite/4c7f"

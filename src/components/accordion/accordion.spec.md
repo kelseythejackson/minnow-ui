@@ -237,7 +237,8 @@ so an author's value on an item or the page still wins.
 - **Look:** a bordered box with a divider between items, and full-width headers. (Corrected in
   Stage 6: a button sizes to its content, so Disclosure gains `--minnow-disclosure-button-inline-size`,
   which the accordion sets to `100%`.)
-- **Motion:** none beyond Disclosure's hover color. Opening isn't animated, as in Disclosure.
+- **Motion:** none of its own. Opening and closing animate through Disclosure (disclosure.spec.md,
+  amendment M1–M7, 2026-12-01).
 - **Forced colors:** dividers become `CanvasText`.
 - **RTL:** logical properties.
 
@@ -417,8 +418,8 @@ standalone disclosures don't change), which the accordion sets to `100%`.
   real Windows Contrast theme is a Stage 9 row.
 - **RTL:** checked in the browser pane with Arabic text. The icon is on the right and points
   left when closed (Disclosure's RTL path), and the dividers are unchanged. Tested.
-- **Reduced motion:** no transition (Disclosure's hover color eases over the motion token, 0s
-  under reduce). Opening is not animated. Tested.
+- **Reduced motion:** no transition (Disclosure's hover color and, since 2026-12-01, its opening
+  and closing ease over motion tokens, 0s under reduce). Tested in Disclosure.
 - **200% zoom:** checked in the browser pane (CSS `zoom: 2`). Everything scales and nothing
   clips.
 
@@ -739,7 +740,7 @@ Versions tested: iOS \_\_\_, device \_\_\_
 | Forced colors        | Windows: Settings, Accessibility, Contrast themes, pick one. The box edge and dividers are visible; headers use button colors; the icon's direction still shows the state. Others: record "n/a"                                           |        |      |         |                |              |
 | RTL                  | The Arabic example: icons on the right, pointing left when closed and down when open; text right-aligned                                                                                                                                  |        |      |         |                |              |
 | 200% zoom / reflow   | Zoom to 200%, and separately narrow the window to 320 CSS px: headers wrap their text, nothing is clipped, and the page doesn't scroll sideways                                                                                           |        |      |         |                |              |
-| Reduced motion       | Turn on the OS "reduce motion" setting: the header hover color changes instantly (it eases over 120ms otherwise); opening is never animated                                                                                               |        |      |         |                |              |
+| Reduced motion       | Turn on the OS "reduce motion" setting: the header hover color changes instantly (it eases over 120ms otherwise), and items open and close instantly (they slide or fade over 200ms otherwise)                                            |        |      |         |                |              |
 | Touch                | Tapping a header opens and closes it and doesn't leave a hover color behind                                                                                                                                                               |        |      |         |                |              |
 
 Defects and workarounds: <list, or "none">

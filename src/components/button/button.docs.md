@@ -45,7 +45,7 @@ are sent with the form data only when this button submits the form.
 
 ```html
 <!-- example: submit -->
-<form class="mn-stack mn-width--md" id="order">
+<form class="mn-stack" id="order">
   <minnow-input name="item" value="Coffee" label="Item"></minnow-input>
   <div class="mn-cluster mn-gap--3">
     <minnow-button type="submit" name="action" value="buy">Buy</minnow-button>
@@ -67,7 +67,7 @@ are sent with the form data only when this button submits the form.
 
 ```html
 <!-- example: reset -->
-<form class="mn-stack mn-width--md">
+<form class="mn-stack">
   <minnow-input name="name" value="Ada" label="Name"></minnow-input>
   <minnow-button type="reset">Reset</minnow-button>
 </form>

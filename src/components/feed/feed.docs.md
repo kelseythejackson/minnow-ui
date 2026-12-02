@@ -51,7 +51,7 @@ Every example on this page runs in plain HTML. Set up a test page once, as descr
 
 ```html
 <!-- example: default -->
-<div class="mn-width--lg">
+<div>
   <h3 id="feed-default-title" style="margin: 0 0 1rem">Restaurant reviews</h3>
   <minnow-feed labelledby="feed-default-title" complete>
     <minnow-card>
@@ -85,7 +85,7 @@ the page after it can always be reached.
 
 ```html
 <!-- example: loading -->
-<div class="mn-stack mn-width--lg">
+<div class="mn-stack">
   <h3 id="feed-loading-title" style="margin: 0">Latest posts</h3>
   <minnow-feed id="post-feed" labelledby="feed-loading-title" load-threshold="1">
     <minnow-card
@@ -145,7 +145,7 @@ even before they've all loaded. Without it, the count is unknown until `complete
 
 ```html
 <!-- example: total -->
-<div class="mn-width--lg">
+<div>
   <minnow-feed label="Search results" total="120">
     <minnow-card
       ><h4 slot="heading">Result 1</h4>
@@ -163,7 +163,7 @@ even before they've all loaded. Without it, the count is unknown until `complete
 
 ```html
 <!-- example: rtl -->
-<div class="mn-width--lg" dir="rtl" lang="ar">
+<div dir="rtl" lang="ar">
   <h3 id="feed-rtl-title" style="margin: 0 0 1rem">مراجعات المطاعم</h3>
   <minnow-feed labelledby="feed-rtl-title" complete>
     <minnow-card
@@ -192,7 +192,7 @@ from Card's tokens.
     --minnow-card-focus-ring-color: var(--minnow-color-blue-600);
   }
 </style>
-<div class="mn-width--lg">
+<div>
   <minnow-feed class="compact-feed" label="Notifications" complete>
     <minnow-card
       ><h4 slot="heading">Build passed</h4>

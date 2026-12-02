@@ -268,11 +268,24 @@ function componentPage(name, markdown, order, meta, results) {
  * Every ```html block marked <!-- example: id --> becomes a live example plus its source.
  * `layout: 'block'` gives the canvas normal block flow instead of the centered flex row, for
  * examples that are themselves layouts (the utilities page).
+ *
+ * The source sits in a closed `<minnow-disclosure>` ("Code") under the canvas, so long examples
+ * don't push the page down; its content is `hidden="until-found"`, so find-in-page still reaches
+ * the code, and the copy button (Head.astro) reads the code when pressed.
  */
 function liveExamples(mdx, layout) {
   const layoutProp = layout ? ` layout=${yamlString(layout)}` : '';
   return mdx.replace(/```html\n<!-- example: ([\w-]+) -->\n([\s\S]*?)```/g, (_, id, source) => {
-    return `<Example name=${yamlString(id)}${layoutProp} code={${JSON.stringify(source)}} />\n\n\`\`\`html\n${source}\`\`\``;
+    return [
+      `<Example name=${yamlString(id)}${layoutProp} code={${JSON.stringify(source)}} />`,
+      '',
+      '<minnow-disclosure class="minnow-example__code">',
+      '<span slot="summary">Code</span>',
+      '',
+      `\`\`\`html\n${source}\`\`\``,
+      '',
+      '</minnow-disclosure>',
+    ].join('\n');
   });
 }
 

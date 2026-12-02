@@ -183,7 +183,7 @@ disabled menubar item doesn't open its menu.
 
 ```html
 <!-- example: vertical -->
-<minnow-menubar label="Tools" orientation="vertical" class="mn-max-width--xs">
+<minnow-menubar label="Tools" orientation="vertical">
   <minnow-menu-item>Shapes</minnow-menu-item>
   <minnow-menu>
     <minnow-menu-item>Rectangle</minnow-menu-item>

@@ -45,6 +45,11 @@ const FRENCH: MinnowTranslation = {
   decrease: 'Diminuer',
   sortedBy: (header, direction) =>
     `Trié par ${header}, ${direction === 'ascending' ? 'croissant' : 'décroissant'}`,
+  comparisonDivider: 'Séparateur de comparaison',
+  comparisonBefore: 'Avant',
+  comparisonAfter: 'Après',
+  comparisonValue: (before, after, beforeLabel, afterLabel) =>
+    `${beforeLabel} ${before} %, ${afterLabel} ${after} %`,
 };
 
 registerTranslation(FRENCH);

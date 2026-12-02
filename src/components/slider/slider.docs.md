@@ -42,7 +42,7 @@ Every example on this page runs in plain HTML. Set up a test page once, as descr
 
 ```html
 <!-- example: default -->
-<div class="mn-width--md">
+<div>
   <minnow-slider name="volume" value="40" label="Volume"> </minnow-slider>
 </div>
 ```
@@ -54,7 +54,7 @@ visible one is hidden from them.
 
 ```html
 <!-- example: range -->
-<div class="mn-width--md">
+<div>
   <minnow-slider name="zoom" min="50" max="200" step="10" value="100" label="Zoom (%)">
   </minnow-slider>
 </div>
@@ -71,7 +71,7 @@ instead of the number and shown as the value.
 
 ```html
 <!-- example: value-text -->
-<div class="mn-width--md">
+<div>
   <minnow-slider
     id="rating-slider"
     name="rating"
@@ -96,7 +96,7 @@ readers; what the ends mean belongs in the label or the hint.
 
 ```html
 <!-- example: adornments -->
-<div class="mn-width--md">
+<div>
   <minnow-slider name="brightness" value="70" hide-value label="Brightness">
     <svg
       slot="start"
@@ -137,7 +137,7 @@ lets go or after a key.
 
 ```html
 <!-- example: events -->
-<div class="mn-stack mn-width--md">
+<div class="mn-stack">
   <minnow-slider id="font-slider" min="12" max="32" value="16" hide-value label="Text size">
   </minnow-slider>
   <p id="font-preview" style="margin: 0; font-size: 16px">The quick brown fox.</p>
@@ -176,7 +176,7 @@ increase the value, Down and Left decrease it.
 
 ```html
 <!-- example: disabled -->
-<div class="mn-width--md">
+<div>
   <minnow-slider value="30" disabled hint="Turn on alarms to change this." label="Alarm volume">
   </minnow-slider>
 </div>
@@ -188,7 +188,7 @@ The fill grows from the right. Right Arrow moves the thumb right, toward the min
 
 ```html
 <!-- example: rtl -->
-<div class="mn-width--md" dir="rtl" lang="ar">
+<div dir="rtl" lang="ar">
   <minnow-slider value="30" value-text="٣٠٪" label="مستوى الصوت"> </minnow-slider>
 </div>
 ```
@@ -205,7 +205,7 @@ The fill grows from the right. Right Arrow moves the thumb right, toward the min
     --minnow-slider-thumb-border-color: var(--minnow-color-blue-600);
   }
 </style>
-<div class="mn-width--md">
+<div>
   <minnow-slider class="chunky-slider" value="65" label="Progress goal"> </minnow-slider>
 </div>
 ```

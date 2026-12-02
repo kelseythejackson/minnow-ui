@@ -42,7 +42,7 @@ Every example on this page runs in plain HTML. Set up a test page once, as descr
 
 ```html
 <!-- example: default -->
-<minnow-meter class="mn-max-width--md" value="0.6" label="Battery"> </minnow-meter>
+<minnow-meter value="0.6" label="Battery"> </minnow-meter>
 ```
 
 ### Words for the value
@@ -52,13 +52,7 @@ Screen readers usually read a meter's value as a percentage. When words say more
 
 ```html
 <!-- example: value-text -->
-<minnow-meter
-  class="mn-max-width--md"
-  value="72"
-  max="100"
-  value-text="72 GB of 100 GB used"
-  label="Storage"
->
+<minnow-meter value="72" max="100" value-text="72 GB of 100 GB used" label="Storage">
 </minnow-meter>
 ```
 
@@ -69,7 +63,7 @@ fill's color says how good the value is. Color alone isn't enough, so say it in 
 
 ```html
 <!-- example: regions -->
-<div class="mn-stack mn-max-width--md">
+<div class="mn-stack">
   <minnow-meter
     value="35"
     max="100"
@@ -113,7 +107,7 @@ Give the meter a `label` when the text around it already says what it measures.
 
 ```html
 <!-- example: label -->
-<p class="mn-max-width--md">
+<p>
   Password strength
   <minnow-meter
     value="2"
@@ -135,14 +129,7 @@ matters, use an [Alert](/components/alert/).
 
 ```html
 <!-- example: update -->
-<minnow-meter
-  class="mn-max-width--md"
-  id="signal-meter"
-  value="3"
-  max="5"
-  value-text="3 of 5 bars"
-  label="Signal"
->
+<minnow-meter id="signal-meter" value="3" max="5" value-text="3 of 5 bars" label="Signal">
 </minnow-meter>
 <minnow-button id="signal-button">Move closer</minnow-button>
 
@@ -161,7 +148,7 @@ The bar fills from the right.
 
 ```html
 <!-- example: rtl -->
-<div class="mn-max-width--md" dir="rtl" lang="ar">
+<div dir="rtl" lang="ar">
   <minnow-meter value="0.4" value-text="٤٠٪" label="البطارية"> </minnow-meter>
 </div>
 ```
@@ -177,12 +164,7 @@ The bar fills from the right.
     --minnow-meter-fill: var(--minnow-color-blue-600);
   }
 </style>
-<minnow-meter
-  class="thick-meter mn-max-width--md"
-  value="0.45"
-  value-text="45%"
-  label="Upload quota"
->
+<minnow-meter class="thick-meter" value="0.45" value-text="45%" label="Upload quota">
 </minnow-meter>
 ```
 
