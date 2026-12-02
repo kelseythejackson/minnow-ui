@@ -49,7 +49,7 @@ Every example on this page runs in plain HTML. Set up a test page once, as descr
 
 ```html
 <!-- example: default -->
-<div class="mn-width--md">
+<div>
   <minnow-multi-thumb-slider
     id="price-range"
     name="price"
@@ -79,7 +79,7 @@ night.
 
 ```html
 <!-- example: gap -->
-<div class="mn-width--md">
+<div>
   <minnow-multi-thumb-slider
     min="1"
     max="14"
@@ -102,7 +102,7 @@ lets go or after a key. Read `lowerValue` and `upperValue`.
 
 ```html
 <!-- example: events -->
-<div class="mn-stack mn-width--md">
+<div class="mn-stack">
   <minnow-multi-thumb-slider
     id="age-range"
     min="18"
@@ -131,7 +131,7 @@ Both values are submitted under `name`, low first (`price=100&price=250`). For t
 
 ```html
 <!-- example: form -->
-<form class="mn-stack mn-width--md" id="filter-form">
+<form class="mn-stack" id="filter-form">
   <minnow-multi-thumb-slider
     lower-name="min_price"
     upper-name="max_price"
@@ -165,7 +165,7 @@ readers.
 
 ```html
 <!-- example: adornments -->
-<div class="mn-width--md">
+<div>
   <minnow-multi-thumb-slider
     max="10"
     lower-value="2"
@@ -186,7 +186,7 @@ hear the numbers.
 
 ```html
 <!-- example: disabled -->
-<div class="mn-width--md">
+<div>
   <minnow-multi-thumb-slider
     disabled
     lower-value="20"
@@ -205,7 +205,7 @@ toward the minimum.
 
 ```html
 <!-- example: rtl -->
-<div class="mn-width--md" dir="rtl" lang="ar">
+<div dir="rtl" lang="ar">
   <minnow-multi-thumb-slider
     lower-value="20"
     upper-value="60"
@@ -232,7 +232,7 @@ so a theme for Slider covers both. Set the multi-thumb token to style this one a
     --minnow-multi-thumb-slider-thumb-border-color: var(--minnow-color-blue-600);
   }
 </style>
-<div class="mn-width--md">
+<div>
   <minnow-multi-thumb-slider
     class="chunky-range"
     lower-value="30"

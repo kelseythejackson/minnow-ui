@@ -127,7 +127,7 @@ left to the controls (a slider adjusts).
 
 ```html
 <!-- example: vertical -->
-<minnow-toolbar label="Drawing tools" orientation="vertical" class="mn-max-width--xs">
+<minnow-toolbar label="Drawing tools" orientation="vertical">
   <minnow-button toggle>Pen</minnow-button>
   <minnow-button toggle>Highlighter</minnow-button>
   <minnow-button toggle>Eraser</minnow-button>

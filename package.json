@@ -120,6 +120,10 @@
       "types": "./dist/components/window-splitter/window-splitter.d.ts",
       "default": "./dist/components/window-splitter/window-splitter.js"
     },
+    "./comparison": {
+      "types": "./dist/components/comparison/comparison.d.ts",
+      "default": "./dist/components/comparison/comparison.js"
+    },
     "./feed": {
       "types": "./dist/components/feed/feed.d.ts",
       "default": "./dist/components/feed/feed.js"

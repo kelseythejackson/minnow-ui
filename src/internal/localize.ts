@@ -38,6 +38,15 @@ export interface MinnowTranslationTerms {
   sortedBy: (header: string, direction: 'ascending' | 'descending') => string;
   characterCount: (count: number, max: number) => string;
   charactersLeft: (remaining: number) => string;
+  comparisonDivider: string;
+  comparisonBefore: string;
+  comparisonAfter: string;
+  comparisonValue: (
+    before: number,
+    after: number,
+    beforeLabel: string,
+    afterLabel: string,
+  ) => string;
 }
 
 /** A translation: its language tag and name, and any terms (the rest fall back). */
@@ -80,6 +89,11 @@ const ENGLISH: MinnowTranslation & MinnowTranslationTerms = {
       : remaining === 1
         ? '1 character left'
         : `${remaining} characters left`,
+  comparisonDivider: 'Comparison divider',
+  comparisonBefore: 'Before',
+  comparisonAfter: 'After',
+  comparisonValue: (before, after, beforeLabel, afterLabel) =>
+    `${beforeLabel} ${before}%, ${afterLabel} ${after}%`,
 };
 
 /** What a page shares, however many copies of Minnow it loads (decision E). */

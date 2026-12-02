@@ -65,6 +65,12 @@ export {
 } from './components/window-splitter/window-splitter.js';
 export { MinnowFeed, type MinnowLoadEventDetail } from './components/feed/feed.js';
 export {
+  MinnowComparison,
+  MINNOW_COMPARISON_ORIENTATIONS,
+  type MinnowComparisonOrientation,
+  type MinnowComparisonValueFormatter,
+} from './components/comparison/comparison.js';
+export {
   MinnowRadioGroup,
   MinnowRadio,
   type MinnowRadioGroupOrientation,

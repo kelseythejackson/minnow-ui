@@ -51,7 +51,7 @@ The arrow keys move between tabs and select them; Tab moves on to the panel.
 
 ```html
 <!-- example: default -->
-<minnow-tabs class="mn-max-width--xl" label="Product details">
+<minnow-tabs label="Product details">
   <minnow-tab slot="tab">Overview</minnow-tab>
   <minnow-tab slot="tab">Specs</minnow-tab>
   <minnow-tab slot="tab">Reviews</minnow-tab>
@@ -73,7 +73,7 @@ When the tabs have a visible title, point `labelledby` at it instead of repeatin
 
 ```html
 <!-- example: labelledby -->
-<section class="mn-max-width--xl">
+<section>
   <h3 id="plan-title" style="margin-block: 0 0.5rem">Choose a plan</h3>
   <minnow-tabs labelledby="plan-title">
     <minnow-tab slot="tab">Monthly</minnow-tab>
@@ -94,7 +94,7 @@ tabs without waiting.
 
 ```html
 <!-- example: manual -->
-<minnow-tabs class="mn-max-width--xl" label="Reports" activation="manual">
+<minnow-tabs label="Reports" activation="manual">
   <minnow-tab slot="tab">Daily</minnow-tab>
   <minnow-tab slot="tab">Weekly</minnow-tab>
   <minnow-tab slot="tab">Monthly</minnow-tab>
@@ -111,7 +111,7 @@ them. It suits settings pages with several sections.
 
 ```html
 <!-- example: vertical -->
-<minnow-tabs class="mn-max-width--xl" label="Settings" orientation="vertical">
+<minnow-tabs label="Settings" orientation="vertical">
   <minnow-tab slot="tab">General</minnow-tab>
   <minnow-tab slot="tab">Privacy</minnow-tab>
   <minnow-tab slot="tab">Notifications</minnow-tab>
@@ -128,7 +128,7 @@ be selected. Say why somewhere nearby.
 
 ```html
 <!-- example: disabled -->
-<div class="mn-max-width--xl">
+<div>
   <minnow-tabs label="Order">
     <minnow-tab slot="tab">Items</minnow-tab>
     <minnow-tab slot="tab">Delivery</minnow-tab>
@@ -148,7 +148,7 @@ screen readers. For a tab that shows only an icon, give it a `label`.
 
 ```html
 <!-- example: adornments -->
-<minnow-tabs class="mn-max-width--xl" label="Mail">
+<minnow-tabs label="Mail">
   <minnow-tab slot="tab">
     <svg
       slot="start"
@@ -180,7 +180,7 @@ The tabs follow the reading direction: they start on the right, and Left moves t
 ```html
 <!-- example: rtl -->
 <div dir="rtl" lang="ar">
-  <minnow-tabs class="mn-max-width--xl" label="تفاصيل المنتج">
+  <minnow-tabs label="تفاصيل المنتج">
     <minnow-tab slot="tab">نظرة عامة</minnow-tab>
     <minnow-tab slot="tab">المواصفات</minnow-tab>
     <minnow-tab-panel><p>سترة خفيفة للرياح والمطر الخفيف.</p></minnow-tab-panel>
@@ -201,7 +201,7 @@ The tabs follow the reading direction: they start on the right, and Left moves t
     --minnow-tab-panel-padding: 1.5rem 0.5rem;
   }
 </style>
-<minnow-tabs class="bold-tabs mn-max-width--xl" label="Plans">
+<minnow-tabs class="bold-tabs" label="Plans">
   <minnow-tab slot="tab">Starter</minnow-tab>
   <minnow-tab slot="tab">Team</minnow-tab>
   <minnow-tab-panel><p>One person, unlimited projects.</p></minnow-tab-panel>
@@ -225,7 +225,7 @@ When you change colors, check that both selected and unselected tab text still h
     border-block-end-color: var(--minnow-color-border);
   }
 </style>
-<minnow-tabs class="boxed-tabs mn-max-width--xl" label="Account">
+<minnow-tabs class="boxed-tabs" label="Account">
   <minnow-tab slot="tab">Profile</minnow-tab>
   <minnow-tab slot="tab">Security</minnow-tab>
   <minnow-tab-panel><p>Name and photo.</p></minnow-tab-panel>

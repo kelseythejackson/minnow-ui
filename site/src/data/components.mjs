@@ -818,6 +818,32 @@ export const components = [
     ],
     preview: null,
   },
+  {
+    name: 'comparison',
+    title: 'Comparison',
+    group: 'Content',
+    summary: 'Two versions of a picture in one frame, with a divider people move between them.',
+    pattern: {
+      name: 'Slider (no comparison pattern)',
+      url: 'https://www.w3.org/WAI/ARIA/apg/patterns/slider/',
+    },
+    native: 'A native <input type="range"> over the whole frame, in the shadow root',
+    forms: 'None; it has no form value',
+    keys: [
+      [['Left', 'Right'], 'Move the divider left or right, the way the arrow points'],
+      [['Up', 'Down'], 'Stacked: move the divider up or down. Side by side: +1 and −1'],
+      [['Home'], 'Position 0: only the after version shows'],
+      [['End'], 'Position 100: only the before version shows'],
+      [['Page Up', 'Page Down'], '+10 and −10'],
+    ],
+    semantics: [
+      ['Role', 'slider (a native range), with aria-orientation when stacked'],
+      ['Name', 'The label attribute, else “Comparison divider”'],
+      ['Value', 'The position, 0 to 100, read as “Before 60%, After 40%” from the captions'],
+      ['Versions', 'The author’s pictures, with their own alt text, both always in the tree'],
+    ],
+    preview: null,
+  },
 ];
 
 /** Planned components, in build order (docs/backlog.md, "Build order"). */

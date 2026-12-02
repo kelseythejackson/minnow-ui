@@ -833,6 +833,36 @@ describe('minnow-disclosure', () => {
         (c) => getComputedStyle(el.shadowRoot!.querySelector(`.${c}`)!).display !== 'none',
       );
 
+    it('has no motion under reduced motion, even with a duration token set', async function () {
+      await emulateMedia({ reducedMotion: 'reduce' });
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) this.skip();
+      const el = await fixture<MinnowDisclosure>(
+        html`<minnow-disclosure open style="--minnow-disclosure-motion-duration: 2s"
+          ><span slot="summary">Details</span>Content</minnow-disclosure
+        >`,
+      );
+      // The component's own rule, read from its stylesheet in every engine.
+      const sheets = el.shadowRoot!.adoptedStyleSheets;
+      const reduce = sheets
+        .flatMap((sheet) => [...sheet.cssRules])
+        .filter((r): r is CSSMediaRule => r instanceof CSSMediaRule)
+        .filter((r) => r.conditionText.includes('prefers-reduced-motion: reduce'))
+        .map((r) => r.cssText.replace(/\s+/g, ' '));
+      await expect(
+        reduce.some((t) => /\[part="?'?content'?"?\] \{ --_motion: 0s; \}/.test(t)),
+      ).to.equal(true);
+      // In WebKit, once earlier tests in this file have run, the computed value read 2s although
+      // matchMedia reported reduce; alone, the same test reads 0s (found 2026-12-01, cause
+      // unverified). Safari's reduced motion is checked by hand in Stage 9.
+      const isWebKit =
+        navigator.userAgent.includes('AppleWebKit') && !navigator.userAgent.includes('Chrome');
+      for (const name of isWebKit ? ['button', 'icon'] : ['button', 'icon', 'content']) {
+        const s = styleOf(el, name);
+        await expect(`${name} ${s.transitionDuration}`).to.equal(`${name} 0s`);
+        await expect(s.animationName).to.equal('none');
+      }
+    });
+
     it('meets the 24×24 CSS px minimum target size with a one-character summary', async () => {
       const el = await fixture<MinnowDisclosure>(
         html`<minnow-disclosure label="More"
@@ -940,24 +970,133 @@ describe('minnow-disclosure', () => {
       await expect(getComputedStyle(el).display).to.equal('none');
     });
 
-    it('has no motion, so reduced motion needs no override', async () => {
-      await emulateMedia({ reducedMotion: 'reduce' });
-      const el = await fixture<MinnowDisclosure>(
-        html`<minnow-disclosure open
-          ><span slot="summary">Details</span>Content</minnow-disclosure
-        >`,
-      );
-      for (const name of ['button', 'icon', 'content']) {
-        const s = styleOf(el, name);
-        await expect(s.transitionDuration).to.equal('0s');
-        await expect(s.animationName).to.equal('none');
-      }
+    describe('opening and closing animation (amendment M1–M7)', () => {
+      /** A disclosure whose motion runs slowly and linearly, so it can be read partway. */
+      const slow = async (attrs = '') => {
+        const wrapper = document.createElement('div');
+        wrapper.innerHTML = `<minnow-disclosure ${attrs} style="--minnow-disclosure-motion-duration: 2s; --minnow-disclosure-motion-easing: linear"><span slot="summary">Details</span><p>One</p><p>Two</p><p>Three</p></minnow-disclosure>`;
+        const el = await fixture<MinnowDisclosure>(wrapper.firstElementChild as MinnowDisclosure);
+        // A transition needs a computed starting style; a user can't click before the first
+        // style pass, but a test can.
+        void getComputedStyle(part(el, 'content')).opacity;
+        return el;
+      };
+      const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+      const height = (el: MinnowDisclosure) => Math.round(el.getBoundingClientRect().height);
+
+      it('reads the duration and easing tokens, falling back to the motion tokens', async () => {
+        const el = await fixture<MinnowDisclosure>(
+          html`<minnow-disclosure
+            style="--minnow-motion-duration-medium: 0.25s; --minnow-motion-easing: linear"
+            ><span slot="summary">Details</span>Content</minnow-disclosure
+          >`,
+        );
+        let s = styleOf(el, 'content');
+        await expect(s.transitionDuration).to.equal('0.25s');
+        await expect(s.transitionTimingFunction).to.equal('linear');
+        await expect(s.transitionProperty).to.equal(
+          'opacity, padding, block-size, content-visibility',
+        );
+        el.style.setProperty('--minnow-disclosure-motion-duration', '0.3s');
+        el.style.setProperty('--minnow-disclosure-motion-easing', 'ease-in');
+        s = styleOf(el, 'content');
+        await expect(s.transitionDuration).to.equal('0.3s');
+        await expect(s.transitionTimingFunction).to.equal('ease-in');
+      });
+
+      it('fades the content in and out in every engine', async () => {
+        const el = await slow();
+        button(el).click();
+        await wait(300);
+        const opening = Number(styleOf(el, 'content').opacity);
+        await expect(opening > 0 && opening < 1, `opacity ${opening}`).to.equal(true);
+        await expect(el.open).to.equal(true);
+      });
+
+      it('keeps closing content drawn until the animation ends, out of the tree at once', async () => {
+        const el = await slow('open');
+        button(el).click();
+        await el.updateComplete;
+        await wait(300);
+        const content = part(el, 'content');
+        const s = styleOf(el, 'content');
+        await expect(content.getAttribute('hidden')).to.equal('until-found');
+        const closing = Number(s.opacity);
+        await expect(closing > 0 && closing < 1, `opacity ${closing}`).to.equal(true);
+        if (CSS.supports('transition-behavior', 'allow-discrete')) {
+          await expect(s.contentVisibility).to.equal('visible');
+        }
+      });
+
+      it('slides the height between 0 and auto where interpolate-size exists', async function () {
+        if (!CSS.supports('interpolate-size', 'allow-keywords')) this.skip();
+        const closedEl = await fixture<MinnowDisclosure>(
+          html`<minnow-disclosure
+            ><span slot="summary">Details</span>
+            <p>One</p>
+            <p>Two</p>
+            <p>Three</p></minnow-disclosure
+          >`,
+        );
+        const openEl = await fixture<MinnowDisclosure>(
+          html`<minnow-disclosure open
+            ><span slot="summary">Details</span>
+            <p>One</p>
+            <p>Two</p>
+            <p>Three</p></minnow-disclosure
+          >`,
+        );
+        const [closedH, openH] = [height(closedEl), height(openEl)];
+        const el = await slow();
+        await expect(height(el)).to.equal(closedH);
+        button(el).click();
+        await wait(400);
+        const opening = height(el);
+        await expect(
+          opening > closedH && opening < openH,
+          `${closedH} < ${opening} < ${openH}`,
+        ).to.equal(true);
+        await expect(styleOf(el, 'content').overflow).to.equal('clip');
+      });
+
+      it('animates a region opened by the user, not one open when the page loads', async () => {
+        const atLoad = await slow('region open');
+        await expect(styleOf(atLoad, 'content').opacity).to.equal('1');
+        await expect(part(atLoad, 'content').hasAttribute('data-enter')).to.equal(false);
+        const el = await slow('region');
+        button(el).click();
+        await el.updateComplete;
+        await wait(300);
+        await expect(part(el, 'content').localName).to.equal('section');
+        await expect(part(el, 'content').hasAttribute('data-enter')).to.equal(true);
+        const opening = Number(styleOf(el, 'content').opacity);
+        await expect(opening > 0 && opening < 1, `opacity ${opening}`).to.equal(true);
+      });
+
+      it('fires minnow-open when the change renders, not when the animation ends', async () => {
+        const el = await slow();
+        const log = recordEvents(el);
+        button(el).click();
+        await expect(log).to.deep.equal([
+          'minnow-before-open:true:false:false',
+          'minnow-open:true:true:true',
+        ]);
+      });
     });
 
     describe('forced colors', () => {
       beforeEach(async function () {
         await emulateMedia({ forcedColors: 'active' }).catch(() => undefined);
         if (!matchMedia('(forced-colors: active)').matches) this.skip();
+      });
+
+      it('does not animate opening or closing', async () => {
+        const el = await fixture<MinnowDisclosure>(
+          html`<minnow-disclosure style="--minnow-disclosure-motion-duration: 2s"
+            ><span slot="summary">Details</span>Content</minnow-disclosure
+          >`,
+        );
+        await expect(styleOf(el, 'content').transitionProperty).to.equal('none');
       });
 
       it('the icon follows the button text color and keeps showing the state', async () => {

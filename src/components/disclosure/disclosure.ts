@@ -55,6 +55,8 @@ const HEADING_TAGS = new Map(
  * @cssprop --minnow-disclosure-focus-ring-color - Focus outline color. Falls back to `--minnow-focus-ring-color`.
  * @cssprop --minnow-disclosure-focus-ring-width - Focus outline width. Falls back to `--minnow-focus-ring-width`.
  * @cssprop --minnow-disclosure-focus-ring-offset - Focus outline offset. Falls back to `--minnow-focus-ring-offset`.
+ * @cssprop --minnow-disclosure-motion-duration - How long opening and closing take (the content's height, opacity, and padding). Falls back to `--minnow-motion-duration-medium`; `0s` turns the animation off. Always 0s under `prefers-reduced-motion: reduce`, and no animation in forced colors.
+ * @cssprop --minnow-disclosure-motion-easing - The opening and closing curve. Falls back to `--minnow-motion-easing`.
  */
 @customElement('minnow-disclosure')
 export class MinnowDisclosure extends OpenContractMixin(LitElement) {
@@ -158,6 +160,9 @@ export class MinnowDisclosure extends OpenContractMixin(LitElement) {
     // unnamed div: Chromium still exposes a named hidden="until-found" container as an empty
     // region (measured 2026-11-29), which would clutter the landmarks list.
     const landmark = this.region && this.open;
+    // A region's <section> is a new element each time it opens, so it animates in from
+    // @starting-style; \`data-enter\` limits that to openings after the first render, so content
+    // that is open when the page loads doesn't fade in (spec, amendment M6).
     const container = landmark ? SECTION : DIV;
     return html`
       <div part="base">
@@ -167,6 +172,7 @@ export class MinnowDisclosure extends OpenContractMixin(LitElement) {
           id="content"
           aria-labelledby=${landmark ? 'button' : nothing}
           hidden=${this.open ? nothing : 'until-found'}
+          data-enter=${landmark && this.hasUpdated ? '' : nothing}
           @beforematch=${this.handleBeforeMatch}
         >
           <slot></slot>

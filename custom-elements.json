@@ -443,6 +443,22 @@
                 "name": "MinnowDisclosure",
                 "module": "src/components/disclosure/disclosure.ts"
               }
+            },
+            {
+              "description": "How long opening and closing take (the content's height, opacity, and padding). Falls back to `--minnow-motion-duration-medium`; `0s` turns the animation off. Always 0s under `prefers-reduced-motion: reduce`, and no animation in forced colors.",
+              "name": "--minnow-disclosure-motion-duration",
+              "inheritedFrom": {
+                "name": "MinnowDisclosure",
+                "module": "src/components/disclosure/disclosure.ts"
+              }
+            },
+            {
+              "description": "The opening and closing curve. Falls back to `--minnow-motion-easing`.",
+              "name": "--minnow-disclosure-motion-easing",
+              "inheritedFrom": {
+                "name": "MinnowDisclosure",
+                "module": "src/components/disclosure/disclosure.ts"
+              }
             }
           ],
           "events": [
@@ -520,7 +536,7 @@
           "kind": "variable",
           "name": "styles",
           "default": "css` :host { display: block; /* Internal: the box's radius minus its edge, for the outer headers' corners. */ --_minnow-accordion-inner-radius: calc( var(--minnow-accordion-radius, var(--minnow-radius-box)) - var( --minnow-accordion-border-width, var(--minnow-border-width) ) ); } :host([hidden]) { display: none; } [part='base'] { border-width: var(--minnow-accordion-border-width, var(--minnow-border-width)); border-style: solid; border-color: var(--minnow-accordion-border-color, var(--minnow-color-border-subtle)); border-radius: var(--minnow-accordion-radius, var(--minnow-radius-box)); background-color: var(--minnow-accordion-bg, var(--minnow-color-surface)); } ::slotted(minnow-accordion-item) { --minnow-disclosure-button-inline-size: 100%; --minnow-disclosure-padding-block: var(--minnow-space-3); --minnow-disclosure-padding-inline: var(--minnow-space-4); --minnow-disclosure-content-padding: var(--minnow-space-4); --minnow-disclosure-radius: var(--minnow-radius-none); --minnow-disclosure-focus-ring-offset: calc( -1 * (var(--minnow-focus-ring-width) + var(--minnow-focus-ring-offset)) ); } /* * The outer headers follow the box's rounded corners (its radius minus its edge), so the hover * color stays inside them without clipping the panels. Both sides round equally, so the * physical corner order of the shorthand mirrors correctly in RTL. */ ::slotted(minnow-accordion-item:first-child) { --minnow-disclosure-radius: var(--_minnow-accordion-inner-radius) var(--_minnow-accordion-inner-radius) var(--minnow-radius-none) var(--minnow-radius-none); } ::slotted(minnow-accordion-item:last-child:not([open])) { --minnow-disclosure-radius: var(--minnow-radius-none) var(--minnow-radius-none) var(--_minnow-accordion-inner-radius) var(--_minnow-accordion-inner-radius); } ::slotted(minnow-accordion-item:only-child:not([open])) { --minnow-disclosure-radius: var(--_minnow-accordion-inner-radius); } /* A divider above every item but the first. */ ::slotted(minnow-accordion-item:not(:first-child)) { border-block-start-width: var(--minnow-accordion-border-width, var(--minnow-border-width)); border-block-start-style: solid; border-block-start-color: var( --minnow-accordion-border-color, var(--minnow-color-border-subtle) ); } @media (forced-colors: active) { :host { --minnow-accordion-border-color: CanvasText; } } `",
-          "description": "Styles for minnow-accordion. Every value is a component token with a semantic fallback from\nsrc/tokens/tokens.css (CLAUDE.md section 4); system colors appear only as token values inside\nthe forced-colors block. Logical properties only, so the accordion mirrors in RTL.\n\nLook: a box with an edge, a divider between items, and full-width headers. A button sizes to\nits content, so the accordion sets Disclosure's `--minnow-disclosure-button-inline-size`.\n\nItem defaults: the headers and panels are Disclosure's, themed with `--minnow-disclosure-*`\ntokens. The accordion sets defaults for them on its slotted items (spec, Tokens). Styles\nfrom outside the shadow root win over `::slotted()`, so an author's value on an item or a\npage-wide value still applies.\n\n- Headers: roomier padding, and square corners so the hover color meets the dividers.\n- Focus: the ring is drawn inside the button (a negative offset), so the box's edge and the\n  neighboring items never cover it.\n\nMotion: none of its own; Disclosure's hover color eases over the motion token, 0s under\nprefers-reduced-motion. Opening and closing are not animated.\n\nForced colors: the edge and dividers become `CanvasText`, set as token values."
+          "description": "Styles for minnow-accordion. Every value is a component token with a semantic fallback from\nsrc/tokens/tokens.css (CLAUDE.md section 4); system colors appear only as token values inside\nthe forced-colors block. Logical properties only, so the accordion mirrors in RTL.\n\nLook: a box with an edge, a divider between items, and full-width headers. A button sizes to\nits content, so the accordion sets Disclosure's `--minnow-disclosure-button-inline-size`.\n\nItem defaults: the headers and panels are Disclosure's, themed with `--minnow-disclosure-*`\ntokens. The accordion sets defaults for them on its slotted items (spec, Tokens). Styles\nfrom outside the shadow root win over `::slotted()`, so an author's value on an item or a\npage-wide value still applies.\n\n- Headers: roomier padding, and square corners so the hover color meets the dividers.\n- Focus: the ring is drawn inside the button (a negative offset), so the box's edge and the\n  neighboring items never cover it.\n\nMotion: none of its own; Disclosure's hover color, opening, and closing ease over motion\ntokens, 0s under prefers-reduced-motion (disclosure.spec.md, amendment M1–M7).\n\nForced colors: the edge and dividers become `CanvasText`, set as token values."
         }
       ],
       "exports": [
@@ -5934,6 +5950,477 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/components/comparison/comparison.styles.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "styles",
+          "default": "css` :host { --_line: var(--minnow-comparison-divider-width, var(--minnow-border-width)); --_line-color: var(--minnow-comparison-divider-color, var(--minnow-color-surface)); --_edge: var(--minnow-comparison-divider-edge-color, var(--minnow-color-text)); --_handle: var(--minnow-comparison-handle-size, var(--minnow-target-size-min)); --_handle-bg: var(--minnow-comparison-handle-bg, var(--minnow-color-surface)); --_handle-fg: var(--minnow-comparison-handle-fg, var(--minnow-color-text)); --_label-bg: var(--minnow-comparison-label-bg, var(--minnow-color-surface-inverse)); --_label-fg: var(--minnow-comparison-label-fg, var(--minnow-color-text-inverse)); --_ring-color: var(--minnow-comparison-focus-ring-color, var(--minnow-focus-ring-color)); --_ring-width: var(--minnow-comparison-focus-ring-width, var(--minnow-focus-ring-width)); --_ring-offset: var(--minnow-comparison-focus-ring-offset, var(--minnow-focus-ring-offset)); --_ring-inner: var(--minnow-comparison-focus-ring-inner-color, var(--minnow-color-surface)); --_motion: var(--minnow-comparison-motion-duration, var(--minnow-motion-duration-short)); display: block; } :host([hidden]) { display: none; } [part='base'] { position: relative; overflow: hidden; isolation: isolate; inline-size: fit-content; max-inline-size: 100%; border-radius: var(--minnow-comparison-radius, var(--minnow-radius-none)); } [part='before'] ::slotted(*) { display: block; max-inline-size: 100%; block-size: auto; } [part='after'] { position: absolute; inset: 0; clip-path: inset(0 0 0 var(--_position)); } :host(:dir(rtl)) [part='after'] { clip-path: inset(0 var(--_position) 0 0); } :host([orientation='vertical']) [part='after'] { clip-path: inset(var(--_position) 0 0 0); } [part='after'] ::slotted(*) { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; } /* Captions */ [part='before-label'], [part='after-label'] { position: absolute; z-index: 1; inset-block-start: var(--minnow-comparison-label-inset, var(--minnow-space-2)); padding-block: var(--minnow-comparison-label-padding, var(--minnow-space-1)); padding-inline: var(--minnow-comparison-label-padding, var(--minnow-space-2)); border-radius: var(--minnow-comparison-label-radius, var(--minnow-radius-sm)); background: var(--_label-bg); color: var(--_label-fg); font-size: var(--minnow-comparison-label-font-size, var(--minnow-type-label-sm-font-size)); line-height: var( --minnow-comparison-label-line-height, var(--minnow-type-label-sm-line-height) ); font-weight: var( --minnow-comparison-label-font-weight, var(--minnow-type-label-sm-font-weight) ); letter-spacing: var( --minnow-comparison-label-letter-spacing, var(--minnow-type-label-sm-letter-spacing) ); pointer-events: none; transition: opacity var(--_motion); } [part='before-label'][hidden], [part='after-label'][hidden] { display: none; } [part='before-label'] { inset-inline-start: var(--minnow-comparison-label-inset, var(--minnow-space-2)); } [part='after-label'] { inset-inline-end: var(--minnow-comparison-label-inset, var(--minnow-space-2)); } :host([orientation='vertical']) [part='after-label'] { inset-block: auto var(--minnow-comparison-label-inset, var(--minnow-space-2)); inset-inline: var(--minnow-comparison-label-inset, var(--minnow-space-2)) auto; } [data-faded] { opacity: 0; } @media (prefers-reduced-motion: reduce) { [part='before-label'], [part='after-label'] { transition-duration: 0s; } } /* The range: transparent, over the frame, overhanging by half a thumb at each end. */ [part='input'] { position: absolute; z-index: 2; inset-block: 0; inset-inline: calc(var(--_handle) / -2); box-sizing: border-box; margin: 0; padding: 0; border: 0; background: transparent; cursor: ew-resize; touch-action: pan-y; -webkit-tap-highlight-color: transparent; appearance: none; -webkit-appearance: none; } /* Logical insets follow the range's own writing mode: in vertical-lr its inline axis is vertical, so the overhang is \\`inset-inline\\` (top and bottom of the frame). */ :host([orientation='vertical']) [part='input'] { inset-block: 0; inset-inline: calc(var(--_handle) / -2); writing-mode: vertical-lr; direction: ltr; cursor: ns-resize; touch-action: pan-x; } [part='input']:focus { outline: none; } [part='input']::-webkit-slider-runnable-track { block-size: 100%; background: transparent; } [part='input']::-moz-range-track { block-size: 100%; background: transparent; } [part='input']::-webkit-slider-thumb { inline-size: var(--_handle); block-size: 100%; border: 0; background: transparent; -webkit-appearance: none; appearance: none; } [part='input']::-moz-range-thumb { inline-size: var(--_handle); block-size: 100%; border: 0; border-radius: 0; background: transparent; } [part='input']::-moz-range-progress { background: transparent; } /* The divider: a line with a contrasting edge each side, the handle centred on it. */ [part='divider'] { position: absolute; z-index: 1; inset-block: 0; inset-inline-start: var(--_position); display: flex; align-items: center; justify-content: center; box-sizing: content-box; inline-size: var(--_line); margin-inline-start: calc(var(--_line) / -2 - var(--minnow-border-width)); border-inline: var(--minnow-border-width) solid var(--_edge); background: var(--_line-color); pointer-events: none; } :host([orientation='vertical']) [part='divider'] { inset-block: var(--_position) auto; inset-inline: 0; inline-size: auto; block-size: var(--_line); margin-inline-start: 0; margin-block-start: calc(var(--_line) / -2 - var(--minnow-border-width)); border-inline: 0; border-block: var(--minnow-border-width) solid var(--_edge); } [part='handle'] { display: flex; flex: none; align-items: center; justify-content: center; box-sizing: border-box; inline-size: var(--_handle); block-size: var(--_handle); border: var(--minnow-border-width) solid var(--_handle-fg); border-radius: var(--minnow-radius-full); background: var(--_handle-bg); color: var(--_handle-fg); } :host([orientation='vertical']) [part='handle'] svg { rotate: 90deg; } /* Focus: the ring on the handle, two-tone (CLAUDE.md 3.5). */ [part='input']:focus-visible + [part='divider'] [part='handle'] { outline: var(--_ring-width) solid var(--_ring-color); outline-offset: var(--_ring-offset); box-shadow: 0 0 0 var(--_ring-offset) var(--_ring-inner); } @media (forced-colors: active) { :host { --_line-color: CanvasText; --_edge: Canvas; --_handle-bg: Canvas; --_handle-fg: CanvasText; --_label-bg: Canvas; --_label-fg: CanvasText; --_ring-color: Highlight; } [part='before-label'], [part='after-label'] { border: var(--minnow-border-width) solid CanvasText; } [part='handle'], [part='input']:focus-visible + [part='divider'] [part='handle'] { box-shadow: none; } [part='input'] { forced-color-adjust: none; } } `",
+          "description": "Styles for minnow-comparison. Every value is a component token with a semantic fallback\n(CLAUDE.md section 4), read once into private properties on the host so the forced-colors\nblock can swap them for system colors.\n\nFrame: the base is as wide as the before version (`fit-content`, never wider than the host);\nthe after version is laid over it and clipped with `clip-path: inset()` from the start edge to\nthe position (`--_position`, set on the base), so it shows from the divider to the end edge.\n`inset()` has no logical form, so right-to-left and vertical have their own rules.\n\nRange: the native `<input type=\"range\">` covers the frame, transparent, so a press anywhere\nmoves the divider there and drags it. A range puts its thumb's centre at\n`thumb / 2 + (100% − thumb) × value`, so the input overhangs the frame by half a thumb at each\nend (clipped by the base): the thumb's centre then falls exactly on the divider at every\nposition. The thumb is the handle's width along the track and the frame's whole length across\nit, so touch can grab it anywhere on the line. A vertical range runs top to bottom\n(`vertical-lr`, `direction: ltr`) in either text direction. `touch-action` leaves the other\naxis to the page, so a swipe across the divider still scrolls.\n\nDivider: a line `--_line` wide with an edge on each side in a contrasting color, so it shows on\nlight and dark pictures (WCAG 1.4.11); the handle sits on it, centred by flexbox (an item wider\nthan its line overflows both sides equally). Neither takes pointer events.\n\nFocus: the range has `:focus-visible`; the ring is drawn on the handle (the range is invisible),\nas an outline in the ring color with an inner ring (`box-shadow`) in a contrasting color, so\none of the two keeps 3:1 against any picture. The range's own outline is replaced, not removed\n(CLAUDE.md 3.5).\n\nCaptions: in the corners, over the pictures, in the inverse surface colors (4.5:1 whatever is\nunder them); they fade out while their side shows less than 10% (`data-faded`), over\n`--_motion` (0s under reduced motion, through the global token and here).\n\nForced colors: line, edges, handle, and captions from Canvas / CanvasText, the focus ring\nHighlight, `box-shadow: none` set directly (CLAUDE.md section 5, Card row); the range keeps\ntransparent colors with `forced-color-adjust: none`."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "styles",
+          "declaration": {
+            "name": "styles",
+            "module": "src/components/comparison/comparison.styles.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/comparison/comparison.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "MINNOW_COMPARISON_ORIENTATIONS",
+          "type": {
+            "text": "['horizontal', 'vertical']"
+          },
+          "default": "['horizontal', 'vertical']",
+          "description": "The comparison's orientations (spec, decision C)."
+        },
+        {
+          "kind": "function",
+          "name": "sanitizePosition",
+          "return": {
+            "type": {
+              "text": "number"
+            }
+          },
+          "parameters": [
+            {
+              "name": "value",
+              "type": {
+                "text": "number"
+              }
+            }
+          ],
+          "description": "The divider's position: a whole number from 0 to 100; not a number reads as 50 (decision B)."
+        },
+        {
+          "kind": "class",
+          "description": "Two versions of the same picture in one frame, with a divider the user moves to show more of\none and less of the other. The divider is a native `<input type=\"range\">` laid over the frame\n(the WAI-ARIA APG Slider pattern; there is no comparison pattern), so a click anywhere moves\nit there and touch screen readers can adjust it.",
+          "name": "MinnowComparison",
+          "cssProperties": [
+            {
+              "description": "The frame's corners. Falls back to `--minnow-radius-none`.",
+              "name": "--minnow-comparison-radius"
+            },
+            {
+              "description": "The line. Falls back to `--minnow-border-width`.",
+              "name": "--minnow-comparison-divider-width"
+            },
+            {
+              "description": "The line. Falls back to `--minnow-color-surface`.",
+              "name": "--minnow-comparison-divider-color"
+            },
+            {
+              "description": "The edge each side of the line, so it shows on light and dark pictures. Falls back to `--minnow-color-text`.",
+              "name": "--minnow-comparison-divider-edge-color"
+            },
+            {
+              "description": "The grip, and the thumb's width along the track (at least 24px). Falls back to `--minnow-target-size-min`.",
+              "name": "--minnow-comparison-handle-size"
+            },
+            {
+              "description": "The grip's fill. Falls back to `--minnow-color-surface`.",
+              "name": "--minnow-comparison-handle-bg"
+            },
+            {
+              "description": "The grip's icon and edge. Falls back to `--minnow-color-text`.",
+              "name": "--minnow-comparison-handle-fg"
+            },
+            {
+              "description": "Caption background. Falls back to `--minnow-color-surface-inverse`.",
+              "name": "--minnow-comparison-label-bg"
+            },
+            {
+              "description": "Caption text. Falls back to `--minnow-color-text-inverse`.",
+              "name": "--minnow-comparison-label-fg"
+            },
+            {
+              "description": "Caption text size. Falls back to `--minnow-type-label-sm-font-size`.",
+              "name": "--minnow-comparison-label-font-size"
+            },
+            {
+              "description": "Caption line height. Falls back to `--minnow-type-label-sm-line-height`.",
+              "name": "--minnow-comparison-label-line-height"
+            },
+            {
+              "description": "Caption weight. Falls back to `--minnow-type-label-sm-font-weight`.",
+              "name": "--minnow-comparison-label-font-weight"
+            },
+            {
+              "description": "Caption letter spacing. Falls back to `--minnow-type-label-sm-letter-spacing`.",
+              "name": "--minnow-comparison-label-letter-spacing"
+            },
+            {
+              "description": "Inside a caption. Falls back to `--minnow-space-1` (block) and `--minnow-space-2` (inline).",
+              "name": "--minnow-comparison-label-padding"
+            },
+            {
+              "description": "A caption's distance from the frame's corner. Falls back to `--minnow-space-2`.",
+              "name": "--minnow-comparison-label-inset"
+            },
+            {
+              "description": "Caption corners. Falls back to `--minnow-radius-sm`.",
+              "name": "--minnow-comparison-label-radius"
+            },
+            {
+              "description": "Focus ring color. Falls back to `--minnow-focus-ring-color`.",
+              "name": "--minnow-comparison-focus-ring-color"
+            },
+            {
+              "description": "Focus ring width. Falls back to `--minnow-focus-ring-width`.",
+              "name": "--minnow-comparison-focus-ring-width"
+            },
+            {
+              "description": "Focus ring offset. Falls back to `--minnow-focus-ring-offset`.",
+              "name": "--minnow-comparison-focus-ring-offset"
+            },
+            {
+              "description": "A second ring inside the focus ring, so one keeps 3:1 against any picture. Falls back to `--minnow-color-surface`.",
+              "name": "--minnow-comparison-focus-ring-inner-color"
+            },
+            {
+              "description": "The captions' fade. Falls back to `--minnow-motion-duration-short`.",
+              "name": "--minnow-comparison-motion-duration"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The frame: both versions, the divider, and the range.",
+              "name": "base"
+            },
+            {
+              "description": "Around the `before` slot.",
+              "name": "before"
+            },
+            {
+              "description": "Around the `after` slot; clipped at the position.",
+              "name": "after"
+            },
+            {
+              "description": "The before caption, in the top-start corner.",
+              "name": "before-label"
+            },
+            {
+              "description": "The after caption: top-end corner, or bottom-start when vertical.",
+              "name": "after-label"
+            },
+            {
+              "description": "The visible line at the position.",
+              "name": "divider"
+            },
+            {
+              "description": "The grip on the divider, around the `handle` slot; carries the focus ring.",
+              "name": "handle"
+            },
+            {
+              "description": "The native `<input type=\"range\">` over the whole frame, transparent.",
+              "name": "input"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The before version, on the start side (or top). Sets the frame's size; its alt text should name the version.",
+              "name": "before"
+            },
+            {
+              "description": "The after version, laid over the before version and clipped at the divider.",
+              "name": "after"
+            },
+            {
+              "description": "The before caption, for markup; wins over the `before-label` attribute.",
+              "name": "before-label"
+            },
+            {
+              "description": "The after caption, for markup; wins over the `after-label` attribute.",
+              "name": "after-label"
+            },
+            {
+              "description": "Replaces the default grip on the divider. Decorative.",
+              "name": "handle"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "shadowRootOptions",
+              "type": {
+                "text": "ShadowRootInit"
+              },
+              "static": true,
+              "default": "{ ...LitElement.shadowRootOptions, delegatesFocus: true, }",
+              "description": "Focus goes to the inner native range: one tab stop, no host `tabindex`."
+            },
+            {
+              "kind": "field",
+              "name": "position",
+              "type": {
+                "text": "number"
+              },
+              "default": "50",
+              "description": "Where the divider sits, in percent from the start edge (the top when vertical): how much of\nthe before version shows (decision B). Clamped to 0–100 and rounded. Setting it fires no\nevents.",
+              "attribute": "position",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "orientation",
+              "type": {
+                "text": "MinnowComparisonOrientation"
+              },
+              "default": "'horizontal'",
+              "description": "`horizontal` (default) or `vertical`, before on top (decision C).",
+              "attribute": "orientation",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "beforeLabel",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "The before caption as plain text; the `before-label` slot wins (decision H).",
+              "attribute": "before-label"
+            },
+            {
+              "kind": "field",
+              "name": "afterLabel",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "The after caption as plain text; the `after-label` slot wins (decision H).",
+              "attribute": "after-label"
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "The divider's accessible name. Reads `undefined` until set; the built-in term is\n`comparisonDivider`, \"Comparison divider\" (CLAUDE.md section 6, Built-in text).",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "valueFormatter",
+              "type": {
+                "text": "MinnowComparisonValueFormatter | undefined"
+              },
+              "description": "Words for the position, read instead of the built-in value text. Reads `undefined` until\nset; the built-in term is `comparisonValue`, \"Before 60%, After 40%\"."
+            },
+            {
+              "kind": "field",
+              "name": "localize",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new LocalizeController(this)"
+            },
+            {
+              "kind": "field",
+              "name": "beforeSlotText",
+              "type": {
+                "text": "string | undefined"
+              },
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "afterSlotText",
+              "type": {
+                "text": "string | undefined"
+              },
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "input",
+              "type": {
+                "text": "HTMLInputElement | null"
+              },
+              "privacy": "private",
+              "description": "The inner native range, once rendered.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "beforeCaption",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "private",
+              "description": "The before caption's text: the slot's, else the attribute, else the `comparisonBefore` term.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "afterCaption",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "private",
+              "description": "The after caption's text: the slot's, else the attribute, else the `comparisonAfter` term.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "currentValueText",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "private",
+              "description": "The words a screen reader reads for the position: the formatter's, else the built-in term.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleInput",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "inputSinceChange",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false",
+              "description": "Whether the position changed (an `input`) since the last `change`."
+            },
+            {
+              "kind": "field",
+              "name": "handleChange",
+              "privacy": "private",
+              "readonly": true,
+              "description": "The inner `change` stops at the shadow root; re-dispatch it on the host (decision I), only\nafter an `input` (Firefox fires a `change` with no `input` after script sets a range's value;\nCLAUDE.md section 5, Slider row)."
+            },
+            {
+              "kind": "field",
+              "name": "handleKeydown",
+              "privacy": "private",
+              "readonly": true,
+              "description": "Keys the native range gets wrong or doesn't have (spec, Keyboard; decisions E and F):\n- Page Up / Page Down move 10 (native: engine-dependent);\n- Left / Right move the divider the way they point: in right-to-left, Right decreases\n  (`rangeKeyDelta()`, shared with Slider); vertical, Right increases, as Slider;\n- vertical: Up moves the divider up (decreases), Down moves it down (increases), in every\n  engine (Chromium already does; Firefox and WebKit increase on Up, measured in Stage 1).\nHorizontal Up / Down, Home, and End stay native. Keys with Alt, Control, or Meta are left\nalone; Shift + Arrow is not added (decision F), so it moves one step, as native."
+            },
+            {
+              "kind": "field",
+              "name": "handleSlotChange",
+              "privacy": "private",
+              "readonly": true
+            }
+          ],
+          "events": [
+            {
+              "type": {
+                "text": "Event"
+              },
+              "description": "The position changed: each key, and while dragging. Passes through from the native range.",
+              "name": "input"
+            },
+            {
+              "type": {
+                "text": "Event"
+              },
+              "description": "The user moved the divider: after each key, and when a drag or click ends. Native-shaped `Event` (bubbles, not composed).",
+              "name": "change"
+            }
+          ],
+          "attributes": [
+            {
+              "type": {
+                "text": "number"
+              },
+              "description": "Where the divider sits, in percent from the start edge (the top when vertical): how much of\nthe before version shows (decision B). Clamped to 0–100 and rounded. Setting it fires no\nevents.",
+              "name": "position",
+              "default": "50",
+              "fieldName": "position"
+            },
+            {
+              "type": {
+                "text": "MinnowComparisonOrientation"
+              },
+              "description": "`horizontal` (default) or `vertical`, before on top (decision C).",
+              "name": "orientation",
+              "default": "'horizontal'",
+              "fieldName": "orientation"
+            },
+            {
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "The before caption as plain text; the `before-label` slot wins (decision H).",
+              "name": "before-label",
+              "fieldName": "beforeLabel"
+            },
+            {
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "The after caption as plain text; the `after-label` slot wins (decision H).",
+              "name": "after-label",
+              "fieldName": "afterLabel"
+            },
+            {
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "The divider's accessible name. Reads `undefined` until set; the built-in term is\n`comparisonDivider`, \"Comparison divider\" (CLAUDE.md section 6, Built-in text).",
+              "name": "label",
+              "fieldName": "label"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "summary": "Comparison. Spec: src/components/comparison/comparison.spec.md",
+          "tagName": "minnow-comparison",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "MINNOW_COMPARISON_ORIENTATIONS",
+          "declaration": {
+            "name": "MINNOW_COMPARISON_ORIENTATIONS",
+            "module": "src/components/comparison/comparison.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "sanitizePosition",
+          "declaration": {
+            "name": "sanitizePosition",
+            "module": "src/components/comparison/comparison.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "MinnowComparison",
+          "declaration": {
+            "name": "MinnowComparison",
+            "module": "src/components/comparison/comparison.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "minnow-comparison",
+          "declaration": {
+            "name": "MinnowComparison",
+            "module": "src/components/comparison/comparison.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/components/copy-button/copy-button.styles.ts",
       "declarations": [
         {
@@ -7305,8 +7792,8 @@
         {
           "kind": "variable",
           "name": "styles",
-          "default": "css` :host { display: block; } :host([hidden]) { display: none; } /* The heading only carries semantics: the button inside it keeps its own look. */ [part='heading'] { margin: var(--minnow-space-0); font: inherit; letter-spacing: inherit; } [part='button'] { display: flex; align-items: center; gap: var(--minnow-disclosure-gap, var(--minnow-space-2)); box-sizing: border-box; /* A button sizes to its content even as a flex container; an accordion sets 100%. */ inline-size: var(--minnow-disclosure-button-inline-size, auto); min-block-size: var(--minnow-disclosure-min-size, var(--minnow-target-size-min)); min-inline-size: var(--minnow-disclosure-min-size, var(--minnow-target-size-min)); margin: var(--minnow-space-0); padding-block: var(--minnow-disclosure-padding-block, var(--minnow-space-2)); padding-inline: var(--minnow-disclosure-padding-inline, var(--minnow-space-2)); border-style: none; border-radius: var(--minnow-disclosure-radius, var(--minnow-radius-control)); background-color: var(--minnow-disclosure-bg, transparent); color: var(--minnow-disclosure-fg, var(--minnow-color-text)); font: inherit; font-weight: var(--minnow-disclosure-font-weight, var(--minnow-font-weight-strong)); letter-spacing: inherit; text-align: start; cursor: pointer; transition-property: background-color; transition-duration: var(--minnow-motion-duration-short); transition-timing-function: var(--minnow-motion-easing); } [part='icon'] { display: inline-flex; flex: none; inline-size: var(--minnow-disclosure-icon-size, var(--minnow-control-size)); block-size: var(--minnow-disclosure-icon-size, var(--minnow-control-size)); } [part='icon'] svg { display: block; inline-size: inherit; block-size: inherit; forced-color-adjust: auto; } .closed-rtl, .open { display: none; } :host(:dir(rtl)) .closed-ltr { display: none; } :host(:dir(rtl)) .closed-rtl { display: inline; } :host([open]) .closed-ltr, :host([open]) .closed-rtl { display: none; } :host([open]) .open { display: inline; } /* Hover only on devices that hover, so touch does not leave a sticky hover color. */ @media (hover: hover) { [part='button']:hover { background-color: var(--minnow-disclosure-bg-hover, var(--minnow-color-surface-hover)); } } /* Focus: replace the UA ring only where a visible replacement is drawn (CLAUDE.md 3.5). */ [part='button']:focus-visible { outline-style: solid; outline-width: var(--minnow-disclosure-focus-ring-width, var(--minnow-focus-ring-width)); outline-color: var(--minnow-disclosure-focus-ring-color, var(--minnow-focus-ring-color)); outline-offset: var(--minnow-disclosure-focus-ring-offset, var(--minnow-focus-ring-offset)); } [part='button']:focus:not(:focus-visible) { outline-style: none; } :host([open]) [part='content'] { padding: var(--minnow-disclosure-content-padding, var(--minnow-space-2)); } `",
-          "description": "Styles for minnow-disclosure. Every value is a component token with a semantic fallback from\nsrc/tokens/tokens.css (CLAUDE.md section 4). Logical properties only.\n\nState styling uses `:host([open])` (open contract rule 1: `open` reflects). The state is\nshown by the icon's direction, not by colour: closed points to inline-end (right in LTR, left\nin RTL), open points down. The three shapes are separate paths, so no transform is needed.\n\nClosed content: `hidden=\"until-found\"` (set in the template) gives `content-visibility:\nhidden`, so it is not rendered, not focusable, and not in the accessibility tree. Its padding\napplies only while open, so a closed disclosure takes no space below the button.\n\nMotion: only the button's hover background eases, over `--minnow-motion-duration-short`\n(0s under prefers-reduced-motion). Opening and closing are not animated; any open/close\nanimation added later must be removed under prefers-reduced-motion and forced colors (APG\ncard example).\n\nForced colors: the native button gets ButtonText / ButtonFace from the browser, and the icon\nuses currentColor with forced-color-adjust: auto, so no forced-colors overrides are needed."
+          "default": "css` :host { display: block; } :host([hidden]) { display: none; } /* The heading only carries semantics: the button inside it keeps its own look. */ [part='heading'] { margin: var(--minnow-space-0); font: inherit; letter-spacing: inherit; } [part='button'] { display: flex; align-items: center; gap: var(--minnow-disclosure-gap, var(--minnow-space-2)); box-sizing: border-box; /* A button sizes to its content even as a flex container; an accordion sets 100%. */ inline-size: var(--minnow-disclosure-button-inline-size, auto); min-block-size: var(--minnow-disclosure-min-size, var(--minnow-target-size-min)); min-inline-size: var(--minnow-disclosure-min-size, var(--minnow-target-size-min)); margin: var(--minnow-space-0); padding-block: var(--minnow-disclosure-padding-block, var(--minnow-space-2)); padding-inline: var(--minnow-disclosure-padding-inline, var(--minnow-space-2)); border-style: none; border-radius: var(--minnow-disclosure-radius, var(--minnow-radius-control)); background-color: var(--minnow-disclosure-bg, transparent); color: var(--minnow-disclosure-fg, var(--minnow-color-text)); font: inherit; font-weight: var(--minnow-disclosure-font-weight, var(--minnow-font-weight-strong)); letter-spacing: inherit; text-align: start; cursor: pointer; transition-property: background-color; transition-duration: var(--minnow-motion-duration-short); transition-timing-function: var(--minnow-motion-easing); } [part='icon'] { display: inline-flex; flex: none; inline-size: var(--minnow-disclosure-icon-size, var(--minnow-control-size)); block-size: var(--minnow-disclosure-icon-size, var(--minnow-control-size)); } [part='icon'] svg { display: block; inline-size: inherit; block-size: inherit; forced-color-adjust: auto; } .closed-rtl, .open { display: none; } :host(:dir(rtl)) .closed-ltr { display: none; } :host(:dir(rtl)) .closed-rtl { display: inline; } :host([open]) .closed-ltr, :host([open]) .closed-rtl { display: none; } :host([open]) .open { display: inline; } /* Hover only on devices that hover, so touch does not leave a sticky hover color. */ @media (hover: hover) { [part='button']:hover { background-color: var(--minnow-disclosure-bg-hover, var(--minnow-color-surface-hover)); } } /* Focus: replace the UA ring only where a visible replacement is drawn (CLAUDE.md 3.5). */ [part='button']:focus-visible { outline-style: solid; outline-width: var(--minnow-disclosure-focus-ring-width, var(--minnow-focus-ring-width)); outline-color: var(--minnow-disclosure-focus-ring-color, var(--minnow-focus-ring-color)); outline-offset: var(--minnow-disclosure-focus-ring-offset, var(--minnow-focus-ring-offset)); } [part='button']:focus:not(:focus-visible) { outline-style: none; } /* Opening and closing (M1–M7). */ [part='content'] { --_motion: var(--minnow-disclosure-motion-duration, var(--minnow-motion-duration-medium)); opacity: 1; transition-property: opacity, padding, block-size, content-visibility; transition-duration: var(--_motion); transition-timing-function: var(--minnow-disclosure-motion-easing, var(--minnow-motion-easing)); transition-behavior: allow-discrete; } :host([open]) [part='content'] { padding: var(--minnow-disclosure-content-padding, var(--minnow-space-2)); } :host(:not([open])) [part='content'] { opacity: 0; } /* Height to and from auto: Chromium only (M4); other engines fade. */ @supports (interpolate-size: allow-keywords) { [part='content'] { interpolate-size: allow-keywords; block-size: auto; overflow: clip; overflow-clip-margin: calc(var(--minnow-focus-ring-width) + var(--minnow-focus-ring-offset)); } :host(:not([open])) [part='content'] { block-size: 0; } } /* A region's <section> is a new element on opening: give it a start (M6). */ @starting-style { :host([open]) section[part='content'][data-enter] { opacity: 0; padding-block: 0; } } @supports (interpolate-size: allow-keywords) { @starting-style { :host([open]) section[part='content'][data-enter] { block-size: 0; } } } @media (prefers-reduced-motion: reduce) { [part='content'] { --_motion: 0s; } } @media (forced-colors: active) { [part='content'] { transition: none; } } `",
+          "description": "Styles for minnow-disclosure. Every value is a component token with a semantic fallback from\nsrc/tokens/tokens.css (CLAUDE.md section 4). Logical properties only.\n\nState styling uses `:host([open])` (open contract rule 1: `open` reflects). The state is\nshown by the icon's direction, not by colour: closed points to inline-end (right in LTR, left\nin RTL), open points down. The three shapes are separate paths, so no transform is needed.\n\nClosed content: `hidden=\"until-found\"` (set in the template) gives `content-visibility:\nhidden`, so it is not rendered, not focusable, and not in the accessibility tree. Its padding\napplies only while open, so a closed disclosure takes no space below the button.\n\nMotion: the button's hover background eases over `--minnow-motion-duration-short`. Opening\nand closing animate (spec, \"Amendment: opening and closing animation\", M1–M7): the content\nfades, its padding eases, and where `interpolate-size` exists (Chromium) its height slides\nbetween 0 and `auto`, clipped, with room for a focus ring (`overflow-clip-margin`). The\n`content-visibility: hidden` that `hidden=\"until-found\"` gives is transitioned as a discrete\nstep, so closing content stays drawn until the animation ends; it is already out of the\naccessibility tree and not focusable. Nothing waits for `transitionend`. With `region`, open\ncontent is a new `<section>`, so `@starting-style` gives it a start (only after the first render,\nthrough `data-enter`, so content open at load doesn't fade in); closing it is instant (M6).\nUnder prefers-reduced-motion every duration is 0s; forced colors has no transition (APG card\nexample).\n\nForced colors: the native button gets ButtonText / ButtonFace from the browser, and the icon\nuses currentColor with forced-color-adjust: auto, so no color overrides are needed."
         }
       ],
       "exports": [
@@ -7388,6 +7875,14 @@
             {
               "description": "Focus outline offset. Falls back to `--minnow-focus-ring-offset`.",
               "name": "--minnow-disclosure-focus-ring-offset"
+            },
+            {
+              "description": "How long opening and closing take (the content's height, opacity, and padding). Falls back to `--minnow-motion-duration-medium`; `0s` turns the animation off. Always 0s under `prefers-reduced-motion: reduce`, and no animation in forced colors.",
+              "name": "--minnow-disclosure-motion-duration"
+            },
+            {
+              "description": "The opening and closing curve. Falls back to `--minnow-motion-easing`.",
+              "name": "--minnow-disclosure-motion-easing"
             }
           ],
           "cssParts": [
@@ -26121,6 +26616,38 @@
           "declaration": {
             "name": "MinnowLoadEventDetail",
             "module": "./components/feed/feed.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "MinnowComparison",
+          "declaration": {
+            "name": "MinnowComparison",
+            "module": "./components/comparison/comparison.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "MINNOW_COMPARISON_ORIENTATIONS",
+          "declaration": {
+            "name": "MINNOW_COMPARISON_ORIENTATIONS",
+            "module": "./components/comparison/comparison.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "MinnowComparisonOrientation",
+          "declaration": {
+            "name": "MinnowComparisonOrientation",
+            "module": "./components/comparison/comparison.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "MinnowComparisonValueFormatter",
+          "declaration": {
+            "name": "MinnowComparisonValueFormatter",
+            "module": "./components/comparison/comparison.js"
           }
         },
         {

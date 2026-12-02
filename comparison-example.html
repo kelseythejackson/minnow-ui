@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Comparison test page</title>
+    <link rel="stylesheet" href="/src/tokens/tokens.css" />
+    <link rel="stylesheet" href="/src/utilities/layout.css" />
+    <link rel="stylesheet" href="/src/utilities/style.css" />
+    <style>
+      body {
+        font-family: system-ui, sans-serif;
+        line-height: 1.5;
+        margin: 0;
+        padding: 1rem;
+        color: var(--minnow-color-text);
+        background: var(--minnow-color-surface);
+      }
+      main {
+        max-inline-size: 48rem;
+        margin-inline: auto;
+      }
+      .stage9-example {
+        margin-block: 2rem;
+        padding-block-start: 1rem;
+        border-block-start: 1px solid var(--minnow-color-border-subtle);
+      }
+      .stage9-label {
+        font-size: 1.25rem;
+        margin: 0 0 0.75rem;
+      }
+    </style>
+    <script type="importmap">
+      {
+        "imports": {
+          "lit": "/node_modules/lit/index.js",
+          "lit/": "/node_modules/lit/",
+          "lit-html": "/node_modules/lit-html/lit-html.js",
+          "lit-html/": "/node_modules/lit-html/",
+          "lit-element/": "/node_modules/lit-element/",
+          "@lit/reactive-element": "/node_modules/@lit/reactive-element/reactive-element.js",
+          "@lit/reactive-element/": "/node_modules/@lit/reactive-element/"
+        }
+      }
+    </script>
+    <script type="module" src="/dist/index.js"></script>
+  </head>
+  <body>
+    <main>
+      <h1>Comparison test page</h1>
+      <p>
+        Stage 9 test page, generated from
+        <code>src/components/comparison/comparison.docs.md</code>. Scenarios and
+        steps: <code>src/components/comparison/comparison.spec.md</code>, "Screen
+        reader results".
+      </p>
+      <p><input aria-label="Start here" /></p>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: default</h2>
+        <minnow-comparison before-label="Sketch" after-label="Painted">
+          <svg
+            slot="before"
+            role="img"
+            aria-label="Before: a pencil sketch of a hillside with a tree and the sun"
+            viewBox="0 0 320 180"
+            width="1280"
+            height="720"
+          >
+            <rect width="320" height="180" fill="#f2f2ef" />
+            <path
+              d="M0 130 Q80 90 160 120 T320 110 V180 H0Z"
+              fill="none"
+              stroke="#4a4a48"
+              stroke-width="2"
+            />
+            <circle cx="250" cy="45" r="18" fill="none" stroke="#4a4a48" stroke-width="2" />
+            <circle cx="90" cy="96" r="14" fill="none" stroke="#4a4a48" stroke-width="2" />
+            <path d="M90 110 V124" stroke="#4a4a48" stroke-width="2" />
+          </svg>
+          <svg
+            slot="after"
+            role="img"
+            aria-label="After: the same hillside painted, green grass, a dark green tree, a yellow sun"
+            viewBox="0 0 320 180"
+            width="1280"
+            height="720"
+          >
+            <rect width="320" height="180" fill="#bfe3f5" />
+            <path d="M0 130 Q80 90 160 120 T320 110 V180 H0Z" fill="#5a9e4b" />
+            <circle cx="250" cy="45" r="18" fill="#f4c542" />
+            <circle cx="90" cy="96" r="14" fill="#2f6b2a" />
+            <path d="M90 110 V124" stroke="#6b4a2b" stroke-width="4" />
+          </svg>
+        </minnow-comparison>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: caption-slots</h2>
+        <minnow-comparison position="35">
+          <span slot="before-label">Original <small>(2019)</small></span>
+          <span slot="after-label">Restored <small>(2024)</small></span>
+          <svg
+            slot="before"
+            role="img"
+            aria-label="Before: a faded grey photo of a hillside"
+            viewBox="0 0 320 180"
+            width="1280"
+            height="720"
+          >
+            <rect width="320" height="180" fill="#c9c9c4" />
+            <path d="M0 130 Q80 90 160 120 T320 110 V180 H0Z" fill="#9c9c96" />
+            <circle cx="250" cy="45" r="18" fill="#e1e1dc" />
+          </svg>
+          <svg
+            slot="after"
+            role="img"
+            aria-label="After: the same photo restored in full color"
+            viewBox="0 0 320 180"
+            width="1280"
+            height="720"
+          >
+            <rect width="320" height="180" fill="#bfe3f5" />
+            <path d="M0 130 Q80 90 160 120 T320 110 V180 H0Z" fill="#5a9e4b" />
+            <circle cx="250" cy="45" r="18" fill="#f4c542" />
+          </svg>
+        </minnow-comparison>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: vertical</h2>
+        <minnow-comparison orientation="vertical" position="40" before-label="Night" after-label="Day">
+          <svg
+            slot="before"
+            role="img"
+            aria-label="Before: the hillside at night under a pale moon"
+            viewBox="0 0 320 180"
+            width="1280"
+            height="720"
+          >
+            <rect width="320" height="180" fill="#1e2a44" />
+            <path d="M0 130 Q80 90 160 120 T320 110 V180 H0Z" fill="#2c4a33" />
+            <circle cx="250" cy="45" r="18" fill="#e8e8f0" />
+          </svg>
+          <svg
+            slot="after"
+            role="img"
+            aria-label="After: the hillside by day under the sun"
+            viewBox="0 0 320 180"
+            width="1280"
+            height="720"
+          >
+            <rect width="320" height="180" fill="#bfe3f5" />
+            <path d="M0 130 Q80 90 160 120 T320 110 V180 H0Z" fill="#5a9e4b" />
+            <circle cx="250" cy="45" r="18" fill="#f4c542" />
+          </svg>
+        </minnow-comparison>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: events</h2>
+        <div class="mn-stack mn-gap--2">
+          <minnow-comparison id="tuned-comparison" label="Color correction" position="50">
+            <svg
+              slot="before"
+              role="img"
+              aria-label="Before: a hillside photo with a blue cast"
+              viewBox="0 0 320 180"
+              width="1280"
+              height="720"
+            >
+              <rect width="320" height="180" fill="#9fc4e8" />
+              <path d="M0 130 Q80 90 160 120 T320 110 V180 H0Z" fill="#3f7c86" />
+              <circle cx="250" cy="45" r="18" fill="#cfe3d6" />
+            </svg>
+            <svg
+              slot="after"
+              role="img"
+              aria-label="After: the same photo with natural color"
+              viewBox="0 0 320 180"
+              width="1280"
+              height="720"
+            >
+              <rect width="320" height="180" fill="#bfe3f5" />
+              <path d="M0 130 Q80 90 160 120 T320 110 V180 H0Z" fill="#5a9e4b" />
+              <circle cx="250" cy="45" r="18" fill="#f4c542" />
+            </svg>
+          </minnow-comparison>
+          <p id="tuned-position" style="margin: 0">Showing 50% of the original</p>
+        </div>
+
+        <script>
+          const tuned = document.querySelector('#tuned-comparison');
+          tuned.valueFormatter = (position) => `${position}% original, ${100 - position}% corrected`;
+          tuned.addEventListener('change', () => {
+            document.querySelector('#tuned-position').textContent =
+              `Showing ${tuned.position}% of the original`;
+          });
+        </script>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: handle</h2>
+        <style>
+          .round-handle {
+            --minnow-comparison-handle-size: var(--minnow-space-8);
+          }
+        </style>
+        <minnow-comparison class="round-handle" before-label="A" after-label="B">
+          <span slot="handle" aria-hidden="true">↔</span>
+          <svg
+            slot="before"
+            role="img"
+            aria-label="Option A: the hillside with a single tree"
+            viewBox="0 0 320 180"
+            width="1280"
+            height="720"
+          >
+            <rect width="320" height="180" fill="#bfe3f5" />
+            <path d="M0 130 Q80 90 160 120 T320 110 V180 H0Z" fill="#5a9e4b" />
+            <circle cx="90" cy="96" r="14" fill="#2f6b2a" />
+          </svg>
+          <svg
+            slot="after"
+            role="img"
+            aria-label="Option B: the hillside with three trees"
+            viewBox="0 0 320 180"
+            width="1280"
+            height="720"
+          >
+            <rect width="320" height="180" fill="#bfe3f5" />
+            <path d="M0 130 Q80 90 160 120 T320 110 V180 H0Z" fill="#5a9e4b" />
+            <circle cx="90" cy="96" r="14" fill="#2f6b2a" />
+            <circle cx="160" cy="104" r="12" fill="#2f6b2a" />
+            <circle cx="230" cy="96" r="14" fill="#2f6b2a" />
+          </svg>
+        </minnow-comparison>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: rtl</h2>
+        <div dir="rtl" lang="ar">
+          <minnow-comparison before-label="قبل" after-label="بعد" label="مقارنة">
+            <svg
+              slot="before"
+              role="img"
+              aria-label="قبل: رسم بالقلم لتلة"
+              viewBox="0 0 320 180"
+              width="1280"
+              height="720"
+            >
+              <rect width="320" height="180" fill="#f2f2ef" />
+              <path
+                d="M0 130 Q80 90 160 120 T320 110 V180 H0Z"
+                fill="none"
+                stroke="#4a4a48"
+                stroke-width="2"
+              />
+            </svg>
+            <svg
+              slot="after"
+              role="img"
+              aria-label="بعد: التلة نفسها بالألوان"
+              viewBox="0 0 320 180"
+              width="1280"
+              height="720"
+            >
+              <rect width="320" height="180" fill="#bfe3f5" />
+              <path d="M0 130 Q80 90 160 120 T320 110 V180 H0Z" fill="#5a9e4b" />
+            </svg>
+          </minnow-comparison>
+        </div>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: theming</h2>
+        <style>
+          .framed-comparison {
+            --minnow-comparison-radius: var(--minnow-radius-lg);
+            --minnow-comparison-divider-width: var(--minnow-scale-border-width-2);
+            --minnow-comparison-handle-bg: var(--minnow-color-surface-inverse);
+            --minnow-comparison-handle-fg: var(--minnow-color-text-inverse);
+          }
+        </style>
+        <minnow-comparison class="framed-comparison" position="60">
+          <svg
+            slot="before"
+            role="img"
+            aria-label="Before: a pencil sketch of a hillside"
+            viewBox="0 0 320 180"
+            width="1280"
+            height="720"
+          >
+            <rect width="320" height="180" fill="#f2f2ef" />
+            <path
+              d="M0 130 Q80 90 160 120 T320 110 V180 H0Z"
+              fill="none"
+              stroke="#4a4a48"
+              stroke-width="2"
+            />
+          </svg>
+          <svg
+            slot="after"
+            role="img"
+            aria-label="After: the hillside painted"
+            viewBox="0 0 320 180"
+            width="1280"
+            height="720"
+          >
+            <rect width="320" height="180" fill="#bfe3f5" />
+            <path d="M0 130 Q80 90 160 120 T320 110 V180 H0Z" fill="#5a9e4b" />
+          </svg>
+        </minnow-comparison>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Baseline: a native range</h2>
+        <p>
+          <input type="range" aria-label="Native divider" aria-valuetext="Before 50%, After 50%" />
+        </p>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Images (S11): img elements with alt text</h2>
+        <minnow-comparison before-label="Winter" after-label="Summer" class="mn-max-width--sm">
+          <img
+            slot="before"
+            width="320"
+            height="180"
+            src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 180'%3E%3Crect width='320' height='180' fill='%23dfe7ee'/%3E%3Cpath d='M0 130 Q80 90 160 120 T320 110 V180 H0Z' fill='%23f4f6f8'/%3E%3Ccircle cx='250' cy='45' r='18' fill='%23cfd8e0'/%3E%3C/svg%3E"
+            alt="Before: the hillside under snow in winter"
+          />
+          <img
+            slot="after"
+            width="320"
+            height="180"
+            src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 180'%3E%3Crect width='320' height='180' fill='%23bfe3f5'/%3E%3Cpath d='M0 130 Q80 90 160 120 T320 110 V180 H0Z' fill='%235a9e4b'/%3E%3Ccircle cx='250' cy='45' r='18' fill='%23f4c542'/%3E%3C/svg%3E"
+            alt="After: the same hillside green in summer"
+          />
+        </minnow-comparison>
+      </div>
+      <p><input aria-label="End here" /></p>
+    </main>
+  </body>
+</html>

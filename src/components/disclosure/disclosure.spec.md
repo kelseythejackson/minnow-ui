@@ -403,6 +403,71 @@ Tooltip, Select, Menu Button, Combobox) cite the open contract and document thei
   `disabled` that disables the native button (removes it from the Tab order, unlike Accordion's
   focusable `aria-disabled` header).
 
+## Amendment: opening and closing animation (approved 2026-12-01)
+
+**Approval:** Kelsey Jackson, 2026-12-01, "Approve as drafted" (M1–M7 as proposed).
+
+Requested by Kelsey Jackson on 2026-12-01 ("make the disclosure component animate too"), after
+the docs site's "Code" bars were animated in `site.css`. The approved API listed animation as
+"Not included", so this amends it. APG's Card example animates, and turns the animation off
+under reduced motion and forced colors. That is the rule this spec already set for any
+animation added later ("API", Tokens).
+
+| #   | Question         | Proposed                                                                                                                                                                                                                                                                                                                                                                                              | Alternative                                                                                                                                           |
+| --- | ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| M1  | On by default?   | **Yes.** Every disclosure and accordion animates. Authors turn it off by setting the duration token to `0s`. There's no attribute: motion is styling, and tokens are the theming route (CLAUDE.md section 4)                                                                                                                                                                                          | Off by default, with an `animated` attribute (a new behavior attribute)                                                                               |
+| M2  | What moves       | **The content's height (0 to `auto`) and its opacity.** The icon still switches at once, because its three drawn arrows are separate paths, not one rotated shape                                                                                                                                                                                                                                     | Opacity only; or also rotate the icon, which means redrawing it as one path (the `icon` part looks the same)                                          |
+| M3  | Tokens           | **`--minnow-disclosure-motion-duration`**, falling back to `--minnow-motion-duration-medium` (200ms), and **`--minnow-disclosure-motion-easing`**, falling back to `--minnow-motion-easing`. No new semantic tokens. The global duration is 0s under `prefers-reduced-motion: reduce`, and the component also sets 0s there itself                                                                    | One token (duration only)                                                                                                                             |
+| M4  | Browsers         | **Progressive.** Height to and from `auto` needs `interpolate-size` (Chromium only, Stage 1 platform notes). Elsewhere the content only fades, if a discrete `content-visibility` transition works there; if not, it opens at once. Stage 7 measures each engine and records what it finds                                                                                                            | Animate height with JavaScript (measure, then set pixels): ruled out, because no component waits for `transitionend` (tokens.css)                     |
+| M5  | Events and focus | **Unchanged.** `minnow-open` / `minnow-close` still fire once the change has rendered, which is when the animation starts, not when it ends; the docs say so. Closing with focus inside still moves focus to the button first (`willUpdate`). While it closes, the content stays visible for the animation, but it is already `hidden="until-found"`: out of the accessibility tree and not focusable | Fire the after-events at `transitionend` (breaks the open contract's timing for every component)                                                      |
+| M6  | `region` content | **Opening animates (`@starting-style`); closing with `region` is instant.** On close the container is replaced (a `<section>` becomes an unnamed `<div>`, so that an empty region doesn't clutter the landmarks list), and a new element has nothing to animate from. Accordion items use `region` only when set                                                                                      | Always render a `<div part="content">` with the `<section>` inside it. The `content` part would no longer be the section: a breaking change to a part |
+| M7  | Forced colors    | **No animation** (`transition: none`), as APG's Card example                                                                                                                                                                                                                                                                                                                                          | Keep it                                                                                                                                               |
+
+Also, if approved:
+
+- Accordion's spec and styles notes ("Opening isn't animated") are updated. Accordion has no
+  motion of its own and gets this through Disclosure.
+- The docs site's own rule for the "Code" bars in `site.css` is removed, because the component
+  then does it.
+- Tests (all three engines): the token values, `0s` under emulated reduced motion, no transition
+  in forced colors, and the height partway through opening and closing where `interpolate-size`
+  exists. The existing open-contract, focus, and find-in-page tests stay as they are.
+- Docs: the two tokens, a "Motion" note, and how to turn it off.
+- `.changeset` entry (minor: a new feature and new tokens). The Stage 9 reduced-motion rows for
+  Disclosure and Accordion change from "never animated" to "instant under reduce; animated
+  otherwise".
+- CLAUDE.md: probably nothing. The `region` close is a choice, not an engine difficulty. If
+  Stage 7 finds an engine defect, a section 5 row is drafted as a diff first.
+
+### Build results (2026-12-01)
+
+- Styles (`disclosure.styles.ts`): the content's opacity, padding, height, and
+  `content-visibility` transition over `--_motion` (the duration token, else
+  `--minnow-motion-duration-medium`) with `transition-behavior: allow-discrete`. The height part
+  sits in `@supports (interpolate-size: allow-keywords)`, with `overflow: clip` and an
+  `overflow-clip-margin` of the focus ring's width plus offset, so slotted controls keep their
+  rings. Reduced motion sets `--_motion: 0s`; forced colors sets `transition: none`.
+- M6 as built: `@starting-style` applies only to a `<section>` with `data-enter`, which the
+  template sets when a region opens after the first render. Without it, an accordion with
+  `regions` and an item open at load faded in, and axe's contrast check failed on the half-faded
+  text (found in Accordion's axe test).
+- Measured: Chromium slides the height (0 to `auto`) and fades; Firefox and WebKit fade, and
+  their discrete `content-visibility` transition keeps closing content drawn until the end.
+  Events, focus, and find-in-page tests pass unchanged.
+- Tests (8 new or changed, three engines): the token values and fallbacks, the fade in every
+  engine, closing content drawn while already `hidden="until-found"`, the height partway where
+  `interpolate-size` exists (skipped in Firefox and WebKit), a region opened by the user animating
+  and one open at load not, `minnow-open` before the animation ends, forced colors with no
+  transition, and reduced motion.
+- Found: in WebKit, once earlier tests in the file have run, the component's reduced-motion rule
+  computed 2s although `matchMedia` reported reduce; alone, the same test computes 0s (cause
+  unverified). The test reads the rule from the stylesheet in every engine and the computed value
+  in Chromium and Firefox; Safari's reduced motion is a Stage 9 check (row updated).
+- A transition needs a computed starting style: a test that clicks in the same task as inserting
+  the element sees no transition. Tests read the content's style first; a user can't click before
+  the first style pass.
+- The docs site's own "Code" bar animation (`site.css`) was removed; the component animates it.
+
 ## Screen reader results
 
 <!-- Stage 9, CLAUDE.md 3.7. Steps and expected results written 2026-11-12 by the build agent,
@@ -540,7 +605,7 @@ Versions tested: iOS \_\_\_, device \_\_\_
 | Forced colors        | Windows: Settings, Accessibility, Contrast themes, pick one. Buttons use system button colors; the marker is visible and still points the right way in both states. Safari: record "n/a" if no forced-colors mode.                         |        |      |         |                |              |
 | RTL                  | The Arabic example: marker at the right of the text, pointing left when closed and down when open; focus outline intact.                                                                                                                   |        |      |         |                |              |
 | 200% zoom / reflow   | Zoom to 200%, and separately narrow the window to 320 CSS px wide: summaries wrap, content reflows, no horizontal scrolling caused by a disclosure.                                                                                        |        |      |         |                |              |
-| Reduced motion       | Turn on the OS "reduce motion" setting: opening and closing are instant (there is no animation either way).                                                                                                                                |        |      |         |                |              |
+| Reduced motion       | Turn on the OS "reduce motion" setting: opening and closing are instant. With it off, they slide (Chromium) or fade (Firefox, Safari) over 200ms; check Safari with it on, since WebKit under test emulation was inconclusive              |        |      |         |                |              |
 | Touch                | On touch devices, tapping a button toggles once, and no hover tint is left behind.                                                                                                                                                         |        |      |         |                |              |
 
 Defects and workarounds: <list, or "none">

@@ -52,6 +52,11 @@ const FRENCH: MinnowTranslation = {
       : remaining === 1
         ? '1 caractère restant'
         : `${remaining} caractères restants`,
+  comparisonDivider: 'Séparateur de comparaison',
+  comparisonBefore: 'Avant',
+  comparisonAfter: 'Après',
+  comparisonValue: (before, after, beforeLabel, afterLabel) =>
+    `${beforeLabel} ${before} %, ${afterLabel} ${after} %`,
 };
 
 registerTranslation(FRENCH);

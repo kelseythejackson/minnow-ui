@@ -75,35 +75,39 @@ Approved as drafted on 2026-12-01: each decision below is the recommended option
 - **D. Terms.** **One flat set, named by what they say, shared where components say the same
   thing:**
 
-  | Term             | English                                                            | Used by                     |
-  | ---------------- | ------------------------------------------------------------------ | --------------------------- |
-  | `breadcrumb`     | Breadcrumb                                                         | Breadcrumb                  |
-  | `carousel`       | carousel                                                           | Carousel (role description) |
-  | `slide`          | slide                                                              | Carousel (role description) |
-  | `previousSlide`  | Previous slide                                                     | Carousel                    |
-  | `nextSlide`      | Next slide                                                         | Carousel                    |
-  | `startSlideShow` | Start automatic slide show                                         | Carousel                    |
-  | `stopSlideShow`  | Stop automatic slide show                                          | Carousel                    |
-  | `chooseSlide`    | Choose slide to display                                            | Carousel                    |
-  | `slideOf`        | `(n, total) => \`${n} of ${total}\``                               | Carousel                    |
-  | `chooseFromList` | Choose an option from the list.                                    | Combobox                    |
-  | `suggestions`    | `(count) => …` ("No suggestions", "1 suggestion", "5 suggestions") | Combobox                    |
-  | `copy`           | Copy                                                               | Copy Button                 |
-  | `copied`         | Copied                                                             | Copy Button                 |
-  | `copyFailed`     | Couldn't copy                                                      | Copy Button                 |
-  | `close`          | Close                                                              | Dialog, Alert Dialog        |
-  | `showPassword`   | Show password                                                      | Input                       |
-  | `clear`          | Clear                                                              | Input                       |
-  | `opensInNewTab`  | (opens in a new tab)                                               | Link                        |
-  | `externalSite`   | (external site)                                                    | Link                        |
-  | `download`       | (download)                                                         | Link                        |
-  | `minimum`        | Minimum                                                            | Multi-Thumb Slider          |
-  | `maximum`        | Maximum                                                            | Multi-Thumb Slider          |
-  | `increase`       | Increase                                                           | Spinbutton                  |
-  | `decrease`       | Decrease                                                           | Spinbutton                  |
-  | `sortedBy`       | `(header, direction) => …` ("Sorted by Age, ascending")            | Table                       |
-  | `characterCount` | `(count, max) => …` ("120 of 500 characters")                      | Textarea (added 2026-12-01) |
-  | `charactersLeft` | `(remaining) => …` ("20 characters left", "No characters left")    | Textarea (added 2026-12-01) |
+  | Term                | English                                                                   | Used by                     |
+  | ------------------- | ------------------------------------------------------------------------- | --------------------------- |
+  | `breadcrumb`        | Breadcrumb                                                                | Breadcrumb                  |
+  | `carousel`          | carousel                                                                  | Carousel (role description) |
+  | `slide`             | slide                                                                     | Carousel (role description) |
+  | `previousSlide`     | Previous slide                                                            | Carousel                    |
+  | `nextSlide`         | Next slide                                                                | Carousel                    |
+  | `startSlideShow`    | Start automatic slide show                                                | Carousel                    |
+  | `stopSlideShow`     | Stop automatic slide show                                                 | Carousel                    |
+  | `chooseSlide`       | Choose slide to display                                                   | Carousel                    |
+  | `slideOf`           | `(n, total) => \`${n} of ${total}\``                                      | Carousel                    |
+  | `chooseFromList`    | Choose an option from the list.                                           | Combobox                    |
+  | `suggestions`       | `(count) => …` ("No suggestions", "1 suggestion", "5 suggestions")        | Combobox                    |
+  | `copy`              | Copy                                                                      | Copy Button                 |
+  | `copied`            | Copied                                                                    | Copy Button                 |
+  | `copyFailed`        | Couldn't copy                                                             | Copy Button                 |
+  | `close`             | Close                                                                     | Dialog, Alert Dialog        |
+  | `showPassword`      | Show password                                                             | Input                       |
+  | `clear`             | Clear                                                                     | Input                       |
+  | `opensInNewTab`     | (opens in a new tab)                                                      | Link                        |
+  | `externalSite`      | (external site)                                                           | Link                        |
+  | `download`          | (download)                                                                | Link                        |
+  | `minimum`           | Minimum                                                                   | Multi-Thumb Slider          |
+  | `maximum`           | Maximum                                                                   | Multi-Thumb Slider          |
+  | `increase`          | Increase                                                                  | Spinbutton                  |
+  | `decrease`          | Decrease                                                                  | Spinbutton                  |
+  | `sortedBy`          | `(header, direction) => …` ("Sorted by Age, ascending")                   | Table                       |
+  | `characterCount`    | `(count, max) => …` ("120 of 500 characters")                             | Textarea (added 2026-12-01) |
+  | `charactersLeft`    | `(remaining) => …` ("20 characters left", "No characters left")           | Textarea (added 2026-12-01) |
+  | `comparisonDivider` | Comparison divider                                                        | Comparison                  |
+  | `comparisonBefore`  | Before                                                                    | Comparison                  |
+  | `comparisonAfter`   | After                                                                     | Comparison                  |
+  | `comparisonValue`   | `(before, after, beforeLabel, afterLabel) => …` ("Before 60%, After 40%") | Comparison                  |
 
   Functions take the numbers or words they need, so a translation can handle plurals and word
   order (`Intl.PluralRules` is available to them).

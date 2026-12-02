@@ -211,6 +211,12 @@ export const illustrations = {
     ],
     onKey: [],
   },
+  comparison: {
+    shapes: ['<rect x="12" y="10" width="96" height="60" rx="6"/>'],
+    key: ['<path d="M56 10v60"/>', '<circle cx="56" cy="40" r="8"/>'],
+    lines: ['<path d="M12 56l18-14 14 10 12-8"/>', '<path d="M56 44l16-12 14 10 22-14"/>'],
+    onKey: [],
+  },
   table: {
     shapes: ['<rect x="14" y="12" width="92" height="56" rx="6"/>'],
     key: ['<rect x="14" y="12" width="92" height="14" rx="6"/>'],

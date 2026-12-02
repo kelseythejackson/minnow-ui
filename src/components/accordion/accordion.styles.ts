@@ -17,8 +17,8 @@ import { css } from 'lit';
  * - Focus: the ring is drawn inside the button (a negative offset), so the box's edge and the
  *   neighboring items never cover it.
  *
- * Motion: none of its own; Disclosure's hover color eases over the motion token, 0s under
- * prefers-reduced-motion. Opening and closing are not animated.
+ * Motion: none of its own; Disclosure's hover color, opening, and closing ease over motion
+ * tokens, 0s under prefers-reduced-motion (disclosure.spec.md, amendment M1–M7).
  *
  * Forced colors: the edge and dividers become `CanvasText`, set as token values.
  */

@@ -311,6 +311,8 @@ find-in-page revealing a match), never when your code sets `open` or calls a met
 | `--minnow-disclosure-focus-ring-color`   | `--minnow-focus-ring-color`       |
 | `--minnow-disclosure-focus-ring-width`   | `--minnow-focus-ring-width`       |
 | `--minnow-disclosure-focus-ring-offset`  | `--minnow-focus-ring-offset`      |
+| `--minnow-disclosure-motion-duration`    | `--minnow-motion-duration-medium` |
+| `--minnow-disclosure-motion-easing`      | `--minnow-motion-easing`          |
 
 ## Accessibility notes
 
@@ -333,6 +335,12 @@ find-in-page revealing a match), never when your code sets `open` or calls a met
 - **Forced colors** (e.g. Windows Contrast themes): the button uses the system button colors,
   and the marker follows the text color. The marker's direction shows the state.
 - **Target size:** the button is at least 24×24 CSS px.
+- **Motion:** opening and closing slide and fade over `--minnow-disclosure-motion-duration`
+  (200ms by default). Set it to `0s` to turn the animation off. It is always off when people ask
+  their system to reduce motion, and in forced colors. The height slides only in browsers that can
+  animate to `auto` (Chromium); elsewhere the content fades. `minnow-open` and `minnow-close` fire
+  when the change is made, as the animation starts, not when it ends. Content in a `region`
+  disclosure fades in on opening but closes at once.
 
 ## Do and don't
 

@@ -50,7 +50,7 @@ Every example on this page runs in plain HTML. Set up a test page once, as descr
 
 ```html
 <!-- example: default -->
-<div class="mn-stack mn-width--md">
+<div class="mn-stack">
   <minnow-input
     name="email"
     type="email"
@@ -69,7 +69,7 @@ like one, `tel` brings up the number pad.
 
 ```html
 <!-- example: types -->
-<div class="mn-stack mn-width--md">
+<div class="mn-stack">
   <minnow-input type="url" name="site" placeholder="https://example.com" label="Website">
   </minnow-input>
   <minnow-input type="tel" name="phone" autocomplete="tel" label="Phone number"> </minnow-input>
@@ -83,7 +83,7 @@ readers hear whether it's pressed. Add `no-reveal` to leave it out.
 
 ```html
 <!-- example: password -->
-<div class="mn-stack mn-width--md">
+<div class="mn-stack">
   <minnow-input
     type="password"
     name="password"
@@ -103,7 +103,7 @@ With an icon and no visible label, set `label` and `hide-label`.
 
 ```html
 <!-- example: search -->
-<div class="mn-stack mn-width--md">
+<div class="mn-stack">
   <minnow-input type="search" label="Search the docs" hide-label value="tabs">
     <svg
       slot="start"
@@ -130,7 +130,7 @@ belongs in the label too.
 
 ```html
 <!-- example: adornments -->
-<div class="mn-stack mn-width--md">
+<div class="mn-stack">
   <minnow-input name="price" value="42.50" inputmode="decimal" label="Price (US dollars)">
     <span slot="start" aria-hidden="true">$</span>
     <span slot="end" aria-hidden="true">USD</span>
@@ -146,7 +146,7 @@ type and goes away when it's fixed. Press Submit with the fields empty.
 
 ```html
 <!-- example: validation -->
-<form class="mn-stack mn-width--md" id="signup-form">
+<form class="mn-stack" id="signup-form">
   <minnow-input name="name" required autocomplete="name" label="Full name"> </minnow-input>
   <minnow-input
     name="postcode"
@@ -179,7 +179,7 @@ is read with the field, and keeps the form from submitting until you clear it.
 
 ```html
 <!-- example: error -->
-<div class="mn-stack mn-width--md">
+<div class="mn-stack">
   <minnow-input
     id="username-input"
     name="username"
@@ -212,7 +212,7 @@ focus ring, and the error look the same in each.
 
 ```html
 <!-- example: variants -->
-<div class="mn-stack mn-width--md">
+<div class="mn-stack">
   <minnow-input name="v-outlined" label="Outlined" hint="The default"> </minnow-input>
   <minnow-input name="v-filled" variant="filled" label="Filled"> </minnow-input>
   <minnow-input name="v-underlined" variant="underlined" label="Underlined"> </minnow-input>
@@ -237,7 +237,7 @@ focused and aren't submitted.
 
 ```html
 <!-- example: states -->
-<div class="mn-stack mn-width--md">
+<div class="mn-stack">
   <minnow-input name="account" value="ACC-2041" readonly label="Account number"> </minnow-input>
   <minnow-input name="plan" value="Team" disabled hint="Change your plan in Billing." label="Plan">
   </minnow-input>
@@ -250,7 +250,7 @@ The `start` slot sits on the right, and the text flows from the right.
 
 ```html
 <!-- example: rtl -->
-<div class="mn-stack mn-width--md" dir="rtl" lang="ar">
+<div class="mn-stack" dir="rtl" lang="ar">
   <minnow-input name="city" hint="المدينة التي تعيش فيها" label="المدينة"> </minnow-input>
 </div>
 ```
@@ -266,7 +266,7 @@ The `start` slot sits on the right, and the text flows from the right.
     --minnow-input-border-color-hover: var(--minnow-color-blue-600);
   }
 </style>
-<div class="mn-stack mn-width--md">
+<div class="mn-stack">
   <minnow-input class="rounded-input" name="coupon" label="Coupon code"> </minnow-input>
 </div>
 ```
