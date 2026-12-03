@@ -457,7 +457,10 @@ describe('minnow-menubar keyboard', () => {
     await expect(await keys(['Tab'])).to.equal('post[none]');
   });
 
-  it('type-ahead: the next item starting with the letter, in the menubar and in a menu', async () => {
+  it('type-ahead: the next item starting with the letter, in the menubar and in a menu', async function () {
+    // Three real pauses (1.8s) for the 500ms type-ahead buffer to clear, plus the key round
+    // trips: over mocha's 2s on a busy machine (timed out in full runs, 2026-12-02).
+    this.timeout(6000);
     await menubar(EDITOR);
     const pause = () => new Promise((r) => setTimeout(r, 600));
     byId('file').focus();

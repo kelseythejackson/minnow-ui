@@ -27,7 +27,7 @@ markup (the slot wins); `hide-label` hides it and keeps it as the name.
 ### Meter or something else?
 
 - **Meter** suits a measurement within a range: storage used, signal strength, a score.
-- **A progress bar** suits how far a task has got: an upload, a download, steps done. A meter
+- **A [progress bar](/components/progress/)** suits how far a task has got: an upload, a download, steps done. A meter
   shouldn't be used for progress.
 - A count with no meaningful maximum (followers, visits) is a number, not a meter.
 

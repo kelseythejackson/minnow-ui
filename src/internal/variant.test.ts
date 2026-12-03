@@ -51,6 +51,20 @@ describe('variant converter (internal)', () => {
     await expect(warnings[1].startsWith('<x-b>: unknown variant ""')).to.equal(true);
   });
 
+  it('names another attribute in its warning, counted apart from variant', async () => {
+    const placement = (value: string) =>
+      variantConverter('x-a', ['end', 'start'] as const, 'end', 'icon-placement').fromAttribute!(
+        value,
+      );
+    fromAttribute('x-a', 'bogus');
+    await expect(placement('left')).to.equal('end');
+    await expect(placement('right')).to.equal('end');
+    await expect(warnings.length).to.equal(2);
+    await expect(warnings[1]).to.equal(
+      '<x-a>: unknown icon-placement "left". Use "end", "start"; showing "end".',
+    );
+  });
+
   it('writes the value back as the attribute', async () => {
     const converter = variantConverter('x-a', FIELD_VARIANTS, 'outlined');
     await expect(converter.toAttribute!('filled')).to.equal('filled');

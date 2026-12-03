@@ -47,6 +47,7 @@ export interface MinnowTranslationTerms {
     beforeLabel: string,
     afterLabel: string,
   ) => string;
+  loading: string;
 }
 
 /** A translation: its language tag and name, and any terms (the rest fall back). */
@@ -94,6 +95,7 @@ const ENGLISH: MinnowTranslation & MinnowTranslationTerms = {
   comparisonAfter: 'After',
   comparisonValue: (before, after, beforeLabel, afterLabel) =>
     `${beforeLabel} ${before}%, ${afterLabel} ${after}%`,
+  loading: 'Loading',
 };
 
 /** What a page shares, however many copies of Minnow it loads (decision E). */

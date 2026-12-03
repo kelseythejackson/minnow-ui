@@ -281,6 +281,10 @@ Built as decision J planned, all additive:
   (accordion.spec.md decision E).
 - Tests are in `accordion.test.ts`: headings, levels, regions, and a standalone disclosure.
   Disclosure's own 50 tests pass unchanged.
+- **`iconPlacement`** (`icon-placement`, `end` | `start`, unset by default, reflects; added
+  2026-12-02, accordion.spec.md "Amendment: icon placement"): unset or `start` draws the icon
+  before the summary, as before; `end` moves it after the summary with CSS `order`. An accordion
+  sets `end` on its items unless told otherwise.
 
 ## API
 

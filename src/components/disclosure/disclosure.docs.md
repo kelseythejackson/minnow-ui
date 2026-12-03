@@ -251,12 +251,13 @@ complete reference. Summary:
 
 ### Properties and attributes
 
-| Property       | Attribute       | Type                   | Default     | Description                                                                                    |
-| -------------- | --------------- | ---------------------- | ----------- | ---------------------------------------------------------------------------------------------- |
-| `open`         | `open`          | `boolean`              | `false`     | Whether the content is shown. Reflects.                                                        |
-| `label`        | `label`         | `string \| undefined`  | `undefined` | Accessible name of the button when the summary is not enough.                                  |
-| `headingLevel` | `heading-level` | `1`–`6` \| `undefined` | `undefined` | Puts the button inside a heading of this level. No heading when unset or invalid.              |
-| `region`       | `region`        | `boolean`              | `false`     | While open, makes the content a region landmark (a `<section>`) named by the button. Reflects. |
+| Property        | Attribute        | Type                            | Default     | Description                                                                                                               |
+| --------------- | ---------------- | ------------------------------- | ----------- | ------------------------------------------------------------------------------------------------------------------------- |
+| `open`          | `open`           | `boolean`                       | `false`     | Whether the content is shown. Reflects.                                                                                   |
+| `label`         | `label`          | `string \| undefined`           | `undefined` | Accessible name of the button when the summary is not enough.                                                             |
+| `headingLevel`  | `heading-level`  | `1`–`6` \| `undefined`          | `undefined` | Puts the button inside a heading of this level. No heading when unset or invalid.                                         |
+| `region`        | `region`         | `boolean`                       | `false`     | While open, makes the content a region landmark (a `<section>`) named by the button. Reflects.                            |
+| `iconPlacement` | `icon-placement` | `'end' \| 'start' \| undefined` | `undefined` | Where the icon sits: before the summary when unset or `start`, after it with `end`. Reflects; other values read as unset. |
 
 Methods: `show()`, `hide()`, and `toggle(force?)`, which returns the new state. None of them fire
 events.
@@ -283,14 +284,14 @@ find-in-page revealing a match), never when your code sets `open` or calls a met
 
 ### Parts
 
-| Part      | Description                                                                    |
-| --------- | ------------------------------------------------------------------------------ |
-| `base`    | Root; wraps the button and the content.                                        |
-| `heading` | The native heading (`h1`–`h6`) around the button, when `heading-level` is set. |
-| `button`  | The native disclosure button; carries the focus outline.                       |
-| `icon`    | The marker: points to inline-end when closed and down when open.               |
-| `summary` | Container for the `summary` slot.                                              |
-| `content` | The container that is shown and hidden; the button's `aria-controls` target.   |
+| Part      | Description                                                                                                                   |
+| --------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| `base`    | Root; wraps the button and the content.                                                                                       |
+| `heading` | The native heading (`h1`–`h6`) around the button, when `heading-level` is set.                                                |
+| `button`  | The native disclosure button; carries the focus outline.                                                                      |
+| `icon`    | The marker: points to inline-end when closed and down when open. Before the summary, or after it with `icon-placement="end"`. |
+| `summary` | Container for the `summary` slot.                                                                                             |
+| `content` | The container that is shown and hidden; the button's `aria-controls` target.                                                  |
 
 ### CSS custom properties
 

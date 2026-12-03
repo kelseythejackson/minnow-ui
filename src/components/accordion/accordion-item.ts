@@ -1,12 +1,13 @@
 import { customElement } from 'lit/decorators.js';
 import { MinnowDisclosure } from '../disclosure/disclosure.js';
+import type { MinnowIconPlacement } from '../disclosure/disclosure.js';
 import { dispatchOpenEvent } from '../../internal/open-contract.js';
 
 /**
  * One section of a `<minnow-accordion>`: a disclosure whose button sits inside a heading. It
  * has Disclosure's whole API (slots, `label`, `open`, `show()` / `hide()` / `toggle()`, the open
  * contract's events, parts, and `--minnow-disclosure-*` tokens); its accordion sets its heading
- * level and region. Outside an accordion, use `<minnow-disclosure>`.
+ * level, region, and icon placement. Outside an accordion, use `<minnow-disclosure>`.
  *
  * @summary Accordion item. Spec: src/components/accordion/accordion.spec.md (decision A)
  *
@@ -27,6 +28,13 @@ type SiblingOpenedHost = { [siblingOpened]?: (item: MinnowAccordionItem) => void
 
 @customElement('minnow-accordion-item')
 export class MinnowAccordionItem extends MinnowDisclosure {
+  /** In an accordion, an unknown value is replaced by the accordion's placement. */
+  protected override get defaultIconPlacement(): MinnowIconPlacement {
+    const parent = this.parentElement as (Element & { iconPlacement?: unknown }) | null;
+    if (parent?.localName !== 'minnow-accordion') return 'start';
+    return parent.iconPlacement === 'start' ? 'start' : 'end';
+  }
+
   /**
    * After a user's open has applied, rendered, and fired `minnow-open`, tell the accordion, so
    * listeners hear this item open before the other one closes (accordion.spec.md decision C).

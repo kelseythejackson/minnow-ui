@@ -16,20 +16,35 @@ export const FIELD_VARIANTS = ['outlined', 'filled', 'underlined'] as const;
 /** `outlined` (default), `filled`, or `underlined`. Appearance only. */
 export type MinnowFieldVariant = (typeof FIELD_VARIANTS)[number];
 
-/** Element names already warned about, so each logs once per page. */
+/**
+ * Placement of a disclosure's or accordion header's icon (accordion.spec.md, amendment P1).
+ * Not a variant (it is its own axis), but it shares the unknown-value rule below.
+ */
+export const ICON_PLACEMENTS = ['end', 'start'] as const;
+
+/** `end` (the default in an accordion) or `start` (the default on a standalone disclosure). */
+export type MinnowIconPlacement = (typeof ICON_PLACEMENTS)[number];
+
+/** Element and attribute names already warned about, so each pair logs once per page. */
 const warned = new Set<string>();
 
-/** Logs one warning per page per element name for an unknown variant. Exported for tests. */
+/**
+ * Logs one warning per page per element name and attribute for an unknown value of an
+ * enumerated attribute: `variant` by default, or another one such as `icon-placement`.
+ * Exported for tests.
+ */
 export function warnUnknownVariant(
   tagName: string,
   value: string,
   values: readonly string[],
   fallback: string,
+  attribute = 'variant',
 ): void {
-  if (warned.has(tagName)) return;
-  warned.add(tagName);
+  const key = `${tagName} ${attribute}`;
+  if (warned.has(key)) return;
+  warned.add(key);
   console.warn(
-    `<${tagName}>: unknown variant "${value}". Use ${values.map((v) => `"${v}"`).join(', ')}; ` +
+    `<${tagName}>: unknown ${attribute} "${value}". Use ${values.map((v) => `"${v}"`).join(', ')}; ` +
       `showing "${fallback}".`,
   );
 }
@@ -49,18 +64,20 @@ export function resolveVariant<T extends string>(
 }
 
 /**
- * The attribute converter for a `variant` property. A missing attribute reads as `fallback`
- * silently; an unknown one reads as `fallback` and warns once per page for `tagName`.
+ * The attribute converter for a `variant` property, or another enumerated attribute named by
+ * `attribute`. A missing attribute reads as `fallback` silently; an unknown one reads as
+ * `fallback` and warns once per page for `tagName`.
  */
 export function variantConverter<T extends string>(
   tagName: string,
   values: readonly T[],
   fallback: T,
+  attribute = 'variant',
 ): ComplexAttributeConverter<T> {
   return {
     fromAttribute: (value: string | null): T => {
       if (value !== null && !values.includes(value as T)) {
-        warnUnknownVariant(tagName, value, values, fallback);
+        warnUnknownVariant(tagName, value, values, fallback, attribute);
       }
       return resolveVariant(values, value, fallback);
     },

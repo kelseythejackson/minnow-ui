@@ -3,9 +3,12 @@ import { html as staticHtml, unsafeStatic } from 'lit/static-html.js';
 import { customElement, property } from 'lit/decorators.js';
 import type { PropertyValues } from 'lit';
 import { OpenContractMixin, type MinnowOpenEventDetail } from '../../internal/open-contract.js';
+import { ICON_PLACEMENTS, warnUnknownVariant } from '../../internal/variant.js';
+import type { MinnowIconPlacement } from '../../internal/variant.js';
 import { styles } from './disclosure.styles.js';
 
 export type { MinnowOpenEventDetail } from '../../internal/open-contract.js';
+export type { MinnowIconPlacement } from '../../internal/variant.js';
 
 /** Values accepted by `headingLevel`. */
 export type MinnowHeadingLevel = 1 | 2 | 3 | 4 | 5 | 6;
@@ -36,7 +39,7 @@ const HEADING_TAGS = new Map(
  * @csspart base - Root; wraps the button and the content.
  * @csspart heading - The native heading (`h1`–`h6`) around the button, when `heading-level` is set.
  * @csspart button - The native disclosure button; carries the focus outline.
- * @csspart icon - The marker: points to inline-end when closed and down when open.
+ * @csspart icon - The marker: points to inline-end when closed and down when open. At the button's start, or its end with `icon-placement="end"`.
  * @csspart summary - Container for the `summary` slot.
  * @csspart content - The container that is shown and hidden (a `<section>` with `region`); the button's `aria-controls` target.
  *
@@ -80,11 +83,38 @@ export class MinnowDisclosure extends OpenContractMixin(LitElement) {
   /** While open, makes the content a `<section>` landmark (role `region`), named by the button. */
   @property({ type: Boolean, reflect: true }) region = false;
 
+  /**
+   * Where the icon sits in the button: `start` (before the summary) or `end` (at the button's
+   * end; the left in right-to-left). Unset means `start` on a disclosure; an accordion sets its
+   * own on its items (`end` unless the accordion says otherwise). Other values read as unset and
+   * log one warning per page. Stays unset until set, so nothing is written on the host.
+   */
+  @property({ attribute: 'icon-placement', reflect: true }) iconPlacement?: MinnowIconPlacement;
+
+  /** The placement an unset or unknown `iconPlacement` shows, for the warning's text. */
+  protected get defaultIconPlacement(): MinnowIconPlacement {
+    return 'start';
+  }
+
   /** Focus was inside the content when it started to close (open contract rule 5). */
   private focusWasInContent = false;
 
   protected override willUpdate(changed: PropertyValues<this>): void {
     super.willUpdate(changed);
+    const placement = this.iconPlacement;
+    if (
+      changed.has('iconPlacement') &&
+      placement !== undefined &&
+      !ICON_PLACEMENTS.includes(placement)
+    ) {
+      warnUnknownVariant(
+        this.localName,
+        String(placement),
+        ICON_PLACEMENTS,
+        this.defaultIconPlacement,
+        'icon-placement',
+      );
+    }
     // Checked before rendering: once the content is hidden, the browser moves focus out of it.
     this.focusWasInContent =
       changed.has('open') && changed.get('open') === true && !this.open && this.focusIsInContent();

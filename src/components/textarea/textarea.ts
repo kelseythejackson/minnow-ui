@@ -152,7 +152,7 @@ const FORWARDED = ['inputmode', 'enterkeyhint', 'spellcheck', 'autocapitalize', 
  * @cssprop --minnow-textarea-padding-inline - Field inline padding. Falls back to `--minnow-space-3`.
  * @cssprop --minnow-textarea-padding-block - Field block padding. Falls back to `--minnow-space-2`.
  * @cssprop --minnow-textarea-gap - Space between label, field, hint, count, and error. Falls back to `--minnow-space-2`.
- * @cssprop --minnow-textarea-min-size - Minimum field height (24 × 24). Falls back to `--minnow-target-size-min`.
+ * @cssprop --minnow-textarea-min-size - Minimum field height and button size. The field falls back to `--minnow-size-control-min` (40px), its buttons to `--minnow-target-size-min` (24 × 24).
  * @cssprop --minnow-textarea-font-size - Typed text; never below 16px. Falls back to `--minnow-font-size-md`.
  * @cssprop --minnow-textarea-icon-size - Error icon. Falls back to `--minnow-control-size`.
  * @cssprop --minnow-textarea-hint-fg - Hint text and adornments. Falls back to `--minnow-color-text-subtle`.

@@ -610,6 +610,32 @@ export const components = [
     preview: null,
   },
   {
+    name: 'progress',
+    title: 'Progress',
+    group: 'Feedback',
+    summary:
+      'How far a task has got, or that something is loading: a bar, or a ring for a spinner.',
+    pattern: {
+      name: 'None; the progressbar role',
+      url: 'https://www.w3.org/TR/wai-aria-1.2/#progressbar',
+    },
+    native:
+      '<progress>, kept for screen readers, with a bar or ring drawn the same in every browser',
+    forms: 'None',
+    keys: [],
+    noKeys: 'No keys of its own: it is information, never focused.',
+    semantics: [
+      ['Role', 'progressbar, from a native <progress> in the shadow root'],
+      ['Name', 'The visible label (label slot or attribute; hide-label hides it), else “Loading”'],
+      ['Value', 'value within 0–max; value-text read instead of a percentage'],
+      [
+        'Indeterminate',
+        'No value: no amount is read, and the bar sweeps (or fades, with reduced motion)',
+      ],
+    ],
+    preview: null,
+  },
+  {
     name: 'link',
     title: 'Link',
     group: 'Navigation',
@@ -848,12 +874,6 @@ export const components = [
 
 /** Planned components, in build order (docs/backlog.md, "Build order"). */
 export const planned = [
-  {
-    title: 'Progress',
-    pattern: 'None (the progressbar role)',
-    url: 'https://www.w3.org/TR/wai-aria-1.2/#progressbar',
-    note: 'Progress bars and spinners, for known and unknown durations',
-  },
   {
     title: 'Popover',
     pattern: 'Disclosure (a non-modal panel)',

@@ -83,6 +83,15 @@ export const styles = css`
     forced-color-adjust: auto;
   }
 
+  /* icon-placement="end" (accordion.spec.md, amendment P5): the icon moves after the summary in
+     the button's flex row, and the summary takes the free space, so the icon sits at the
+     button's end. The DOM order is unchanged; the icon is aria-hidden. Logical, so it mirrors. */
+  :host([icon-placement='end']) [part='icon'] {
+    order: 1;
+  }
+  :host([icon-placement='end']) [part='summary'] {
+    flex: 1 1 auto;
+  }
   .closed-rtl,
   .open {
     display: none;

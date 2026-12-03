@@ -29,6 +29,7 @@ element at a time):
 | Input                | "Show password", "Clear"                                   | `reveal-label`, `clear-label`                       |
 | Link                 | "(opens in a new tab)", "(external site)", "(download)"    | `new-tab-label`, `external-label`, `download-label` |
 | Multi-Thumb Slider   | "Minimum", "Maximum" (the thumbs' names)                   | `lower-label`, `upper-label`                        |
+| Progress             | "Loading" (name with no label)                             | `label` (with `hide-label`)                         |
 | Spinbutton           | "Increase", "Decrease"                                     | `increment-label`, `decrement-label`                |
 | Table                | "Sorted by Age, ascending" (status)                        | `sortFormatter`                                     |
 | Textarea             | "120 of 500 characters", "20 characters left" (count)      | `countFormatter`                                    |
@@ -108,6 +109,7 @@ Approved as drafted on 2026-12-01: each decision below is the recommended option
   | `comparisonBefore`  | Before                                                                    | Comparison                  |
   | `comparisonAfter`   | After                                                                     | Comparison                  |
   | `comparisonValue`   | `(before, after, beforeLabel, afterLabel) => …` ("Before 60%, After 40%") | Comparison                  |
+  | `loading`           | Loading                                                                   | Progress (added 2026-12-02) |
 
   Functions take the numbers or words they need, so a translation can handle plurals and word
   order (`Intl.PluralRules` is available to them).

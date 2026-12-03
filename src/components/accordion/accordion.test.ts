@@ -4,6 +4,7 @@ import { emulateMedia, sendKeys } from '@web/test-runner-commands';
 import { MinnowAccordion } from './accordion.js';
 import { MinnowAccordionItem } from './accordion-item.js';
 import { MinnowDisclosure } from '../disclosure/disclosure.js';
+import { resetVariantWarnings } from '../../internal/variant.js';
 
 type Item = MinnowAccordionItem;
 
@@ -70,6 +71,7 @@ describe('minnow-accordion (scaffold)', () => {
     await expect(el.headingLevel).to.equal(3);
     await expect(el.exclusive).to.equal(false);
     await expect(el.regions).to.equal(false);
+    await expect(el.iconPlacement).to.equal('end');
     await expect(item.open).to.equal(false);
 
     // Semantics placement: nothing on the accordion host (CLAUDE.md 3.3).
@@ -640,14 +642,72 @@ describe('minnow-accordion styling', () => {
     await expect(contrast(s.outlineColor, base(el).backgroundColor) >= 3).to.equal(true);
   });
 
-  it('places the icon at inline-start, which is the right in RTL', async () => {
+  /** The icon's and summary's boxes, and the button's padding box, of an item or disclosure. */
+  function iconLayout(host: Element) {
+    const box = (part: string) => shadow(host, `[part="${part}"]`)!.getBoundingClientRect();
+    const b = box('button');
+    const s = getComputedStyle(shadow(host, '[part="button"]')!);
+    return {
+      icon: box('icon'),
+      summary: box('summary'),
+      inner: {
+        left: b.left + parseFloat(s.paddingLeft),
+        right: b.right - parseFloat(s.paddingRight),
+      },
+    };
+  }
+
+  it("places the icon at the header's end by default (amendment P3)", async () => {
+    const { items } = await accordion();
+    const { icon, summary, inner } = iconLayout(items[0]);
+    await expect(icon.left >= summary.right).to.equal(true);
+    await expect(Math.abs(icon.right - inner.right) < 1).to.equal(true);
+  });
+
+  it('places the icon at the end in RTL, which is the left', async () => {
     const wrapper = await fixture<HTMLDivElement>(html`<div dir="rtl"></div>`);
     wrapper.innerHTML = threeItems();
     const el = wrapper.querySelector('minnow-accordion')!;
     const items = [...el.querySelectorAll('minnow-accordion-item')];
     await settle(el, ...items);
-    const x = (part: string) => shadow(items[0], `[part="${part}"]`)!.getBoundingClientRect().x;
-    await expect(x('icon') > x('summary')).to.equal(true);
+    const { icon, summary, inner } = iconLayout(items[0]);
+    await expect(icon.right <= summary.left).to.equal(true);
+    await expect(Math.abs(icon.left - inner.left) < 1).to.equal(true);
+  });
+
+  it('icon-placement="start" puts the icon before the summary, at inline-start (the right in RTL)', async () => {
+    const { items } = await accordion('icon-placement="start"');
+    const ltr = iconLayout(items[0]);
+    await expect(ltr.icon.right <= ltr.summary.left).to.equal(true);
+    await expect(Math.abs(ltr.icon.left - ltr.inner.left) < 1).to.equal(true);
+
+    const wrapper = await fixture<HTMLDivElement>(html`<div dir="rtl"></div>`);
+    wrapper.innerHTML = threeItems('icon-placement="start"');
+    const el = wrapper.querySelector('minnow-accordion')!;
+    const rtlItems = [...el.querySelectorAll('minnow-accordion-item')];
+    await settle(el, ...rtlItems);
+    const rtl = iconLayout(rtlItems[0]);
+    await expect(rtl.icon.left >= rtl.summary.right).to.equal(true);
+  });
+
+  it('a standalone disclosure keeps the icon at its start, next to the text; end on request', async () => {
+    const plain = await fixture<MinnowDisclosure>(
+      html`<minnow-disclosure><span slot="summary">More details</span></minnow-disclosure>`,
+    );
+    const p = iconLayout(plain);
+    await expect(p.icon.right <= p.summary.left).to.equal(true);
+    const end = await fixture<MinnowDisclosure>(
+      html`<minnow-disclosure icon-placement="end"
+        ><span slot="summary">More details</span></minnow-disclosure
+      >`,
+    );
+    const e = iconLayout(end);
+    await expect(e.icon.left >= e.summary.right).to.equal(true);
+    // The button still sizes to its content: the icon follows the text, not the page's edge.
+    await expect(Math.abs(e.icon.right - e.inner.right) < 1).to.equal(true);
+    await expect(shadow(end, '[part="button"]')!.getBoundingClientRect().width < 400).to.equal(
+      true,
+    );
   });
 
   it('honors [hidden] on the host', async () => {
@@ -836,6 +896,135 @@ describe('minnow-accordion axe, more variants', () => {
       ...wrapper.querySelectorAll('minnow-accordion-item, minnow-disclosure'),
     );
     await expect(wrapper).to.be.accessible();
+  });
+});
+
+describe('minnow-accordion icon-placement (amendment)', () => {
+  let warnings: string[] = [];
+  const original = console.warn;
+  beforeEach(() => {
+    warnings = [];
+    console.warn = (...args: unknown[]) => warnings.push(args.join(' '));
+    resetVariantWarnings();
+  });
+  afterEach(() => {
+    console.warn = original;
+    resetVariantWarnings();
+  });
+
+  const placements = (items: Item[]) =>
+    items.map((i) => `${i.iconPlacement}/${i.getAttribute('icon-placement')}`).join();
+
+  it('applies end to every item by default, as a reflected attribute; the accordion host gets none', async () => {
+    const { el, items } = await accordion();
+    await expect(placements(items)).to.equal('end/end,end/end,end/end');
+    await expect(el.hasAttribute('icon-placement')).to.equal(false);
+  });
+
+  it('a disclosure is unset by default, writes nothing, and reflects a value set in code', async () => {
+    const el = await fixture<MinnowDisclosure>(
+      html`<minnow-disclosure><span slot="summary">More</span></minnow-disclosure>`,
+    );
+    await expect(el.iconPlacement === undefined && !el.hasAttribute('icon-placement')).to.equal(
+      true,
+    );
+    el.iconPlacement = 'end';
+    await el.updateComplete;
+    await expect(el.getAttribute('icon-placement')).to.equal('end');
+    el.iconPlacement = undefined;
+    await el.updateComplete;
+    await expect(el.hasAttribute('icon-placement')).to.equal(false);
+    await expect(warnings.length).to.equal(0);
+  });
+
+  it('applies start, and follows the accordion when it changes', async () => {
+    const { el, items } = await accordion('icon-placement="start"');
+    await expect(placements(items)).to.equal('start/start,start/start,start/start');
+    el.iconPlacement = 'end';
+    await settle(el, ...items);
+    await expect(placements(items)).to.equal('end/end,end/end,end/end');
+  });
+
+  it("an item's own icon-placement wins, from markup or set later", async () => {
+    const wrapper = await fixture<HTMLDivElement>(html`<div></div>`);
+    wrapper.innerHTML = `<minnow-accordion>
+      <minnow-accordion-item icon-placement="start"><span slot="summary">A</span>One</minnow-accordion-item>
+      <minnow-accordion-item><span slot="summary">B</span>Two</minnow-accordion-item>
+    </minnow-accordion>`;
+    const el = wrapper.querySelector('minnow-accordion')!;
+    const items = [...el.querySelectorAll('minnow-accordion-item')];
+    await settle(el, ...items);
+    await expect(placements(items)).to.equal('start/start,end/end');
+
+    el.iconPlacement = 'start';
+    await settle(el, ...items);
+    el.iconPlacement = 'end';
+    await settle(el, ...items);
+    await expect(placements(items)).to.equal('start/start,end/end');
+
+    // The author changes the second item after the accordion wrote its value.
+    items[1].setAttribute('icon-placement', 'start');
+    await settle(el, ...items);
+    el.iconPlacement = 'end';
+    await settle(el, ...items);
+    await expect(placements(items)).to.equal('start/start,start/start');
+
+    // Removing the author's attribute hands the item back to the accordion.
+    items[1].removeAttribute('icon-placement');
+    await settle(el, ...items);
+    await expect(placements(items)).to.equal('start/start,end/end');
+  });
+
+  it('gives items added later the placement', async () => {
+    const { el, items } = await accordion('icon-placement="start"');
+    const added = document.createElement('minnow-accordion-item');
+    added.innerHTML = '<span slot="summary">Care</span><p>Wash cold.</p>';
+    el.append(added);
+    await settle(el, ...items, added);
+    await expect(added.iconPlacement).to.equal('start');
+  });
+
+  it('an unknown value reads as the default and warns once per element', async () => {
+    const { el } = await accordion('icon-placement="sideways"');
+    await expect(el.iconPlacement).to.equal('end');
+    const plain = await fixture<MinnowDisclosure>(
+      html`<minnow-disclosure icon-placement="Left"
+        ><span slot="summary">More</span></minnow-disclosure
+      >`,
+    );
+    await fixture(html`<minnow-disclosure icon-placement="top"></minnow-disclosure>`);
+    // A disclosure's own unknown value shows as start (it matches no style).
+    const box = (part: string) => shadow(plain, `[part="${part}"]`)!.getBoundingClientRect();
+    await expect(box('icon').right <= box('summary').left).to.equal(true);
+    await expect(warnings).to.deep.equal([
+      '<minnow-accordion>: unknown icon-placement "sideways". Use "end", "start"; showing "end".',
+      '<minnow-disclosure>: unknown icon-placement "Left". Use "end", "start"; showing "start".',
+    ]);
+  });
+
+  it("an item's unknown value is replaced by the accordion's, and warns", async () => {
+    const wrapper = await fixture<HTMLDivElement>(html`<div></div>`);
+    wrapper.innerHTML = `<minnow-accordion>
+      <minnow-accordion-item icon-placement="middle"><span slot="summary">A</span>One</minnow-accordion-item>
+    </minnow-accordion>`;
+    const el = wrapper.querySelector('minnow-accordion')!;
+    const item = el.querySelector('minnow-accordion-item')!;
+    await settle(el, item);
+    await settle(el, item);
+    await expect(placements([item])).to.equal('end/end');
+    await expect(warnings).to.deep.equal([
+      '<minnow-accordion-item>: unknown icon-placement "middle". Use "end", "start"; showing "end".',
+    ]);
+  });
+
+  it('changes nothing in the accessibility checks: axe passes at both placements', async () => {
+    for (const attrs of ['', 'icon-placement="start"']) {
+      const { el, items } = await accordion(attrs);
+      items[0].open = true;
+      await settle(el, ...items);
+      await expect(el).to.be.accessible();
+      await expect(shadow(items[0], '[part="icon"]')!.getAttribute('aria-hidden')).to.equal('true');
+    }
   });
 });
 

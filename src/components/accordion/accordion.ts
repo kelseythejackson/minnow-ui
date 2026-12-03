@@ -2,6 +2,13 @@ import { LitElement, html } from 'lit';
 import type { PropertyValues } from 'lit';
 import { customElement, property } from 'lit/decorators.js';
 import type { MinnowHeadingLevel } from '../disclosure/disclosure.js';
+import {
+  ICON_PLACEMENTS,
+  resolveVariant,
+  variantConverter,
+  warnUnknownVariant,
+} from '../../internal/variant.js';
+import type { MinnowIconPlacement } from '../../internal/variant.js';
 import { MinnowAccordionItem, siblingOpened } from './accordion-item.js';
 import { styles } from './accordion.styles.js';
 
@@ -40,10 +47,24 @@ export class MinnowAccordion extends LitElement {
   /** Makes every open panel a region landmark (a native `<section>`), named by its header. */
   @property({ type: Boolean, reflect: true }) regions = false;
 
+  /**
+   * Where every header's icon sits: `end` (default, at the header's end; the left in
+   * right-to-left) or `start` (before the summary, as in sidebars and tree-style navigation).
+   * An item's own `icon-placement` wins. Other values read as `end` and log one warning per page.
+   */
+  @property({
+    attribute: 'icon-placement',
+    converter: variantConverter('minnow-accordion', ICON_PLACEMENTS, 'end', 'icon-placement'),
+  })
+  iconPlacement: MinnowIconPlacement = 'end';
+
   /** Items whose `region` the accordion turned on, so it only turns off its own. */
   private readonly regionsApplied = new WeakSet<MinnowAccordionItem>();
 
-  /** Watches items being added and their `open`, `heading-level`, and `region` attributes. */
+  /** The icon placement the accordion last wrote on each item, to tell it from an author's. */
+  private readonly placementApplied = new WeakMap<MinnowAccordionItem, MinnowIconPlacement>();
+
+  /** Watches items being added and their `open`, `heading-level`, `region`, and `icon-placement` attributes. */
   private readonly observer = new MutationObserver((records) => this.handleMutations(records));
 
   override connectedCallback(): void {
@@ -56,7 +77,7 @@ export class MinnowAccordion extends LitElement {
       subtree: true,
       attributes: true,
       attributeOldValue: true,
-      attributeFilter: ['open', 'heading-level', 'region'],
+      attributeFilter: ['open', 'heading-level', 'region', 'icon-placement'],
     });
     this.syncItems();
   }
@@ -83,7 +104,7 @@ export class MinnowAccordion extends LitElement {
   }
 
   /**
-   * Applies the heading level and regions to the items, and enforces exclusive mode. `opened`
+   * Applies the heading level, regions, and icon placement to the items, and enforces exclusive mode. `opened`
    * is the item that code or markup just opened, which wins; otherwise the first open item in
    * document order stays open, as with native `<details name>`. Silent: code changes fire no
    * events (CLAUDE.md section 6).
@@ -95,7 +116,26 @@ export class MinnowAccordion extends LitElement {
     const level: MinnowHeadingLevel = HEADING_LEVELS.includes(this.headingLevel)
       ? this.headingLevel
       : 3;
+    const placement = resolveVariant(ICON_PLACEMENTS, this.iconPlacement, 'end');
     for (const item of items) {
+      // An item's own icon-placement wins (amendment P2). `iconPlacement` reflects, so an
+      // attribute the accordion wrote is told from an author's by the value it wrote; an
+      // unknown value counts as unset, and the accordion's replaces it.
+      const own = item.getAttribute('icon-placement');
+      const placementAuthored =
+        own !== null &&
+        ICON_PLACEMENTS.includes(own as MinnowIconPlacement) &&
+        own !== this.placementApplied.get(item);
+      if (own !== null && !ICON_PLACEMENTS.includes(own as MinnowIconPlacement)) {
+        // Replaced below before the item renders, so the item itself never sees it: warn here.
+        warnUnknownVariant(item.localName, own, ICON_PLACEMENTS, placement, 'icon-placement');
+      }
+      if (placementAuthored) {
+        this.placementApplied.delete(item);
+      } else if (item.iconPlacement !== placement) {
+        item.iconPlacement = placement;
+        this.placementApplied.set(item, placement);
+      }
       // An item's own heading-level attribute wins (decision B). The property does not reflect,
       // so setting it here never looks like an author's attribute.
       if (!item.hasAttribute('heading-level') && item.headingLevel !== level) {

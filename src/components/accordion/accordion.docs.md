@@ -32,7 +32,8 @@ import 'minnow/accordion'; // registers <minnow-accordion> and <minnow-accordion
 ```
 
 Put each section's title in the `summary` slot and its content in the default slot. Set
-`heading-level` to fit where the accordion sits in the page outline.
+`heading-level` to fit where the accordion sits in the page outline. Each header's icon sits at
+its end; `icon-placement="start"` moves it before the title.
 
 ### Accordion, Disclosure, or `<details>`?
 
@@ -190,16 +191,38 @@ belong to the form and are submitted with it.
 When a section holds a required field, keep it open, or open it in code when the field is
 invalid: people can't fix a field they can't see.
 
+### Icon at the start
+
+The icon sits at the end of each header by default. Set `icon-placement="start"` to put it
+before the title: the icons then line up in a column, which suits sidebars and tree-style
+navigation. An item's own `icon-placement` wins over its accordion's.
+
+```html
+<!-- example: icon-placement -->
+<minnow-accordion icon-placement="start">
+  <minnow-accordion-item open>
+    <span slot="summary">Getting started</span>
+    <p>Install, then import the components you use.</p>
+  </minnow-accordion-item>
+  <minnow-accordion-item>
+    <span slot="summary">Theming</span>
+    <p>Tokens first, then parts.</p>
+  </minnow-accordion-item>
+</minnow-accordion>
+```
+
 ### Nested
 
-An accordion inside a panel coordinates only its own items. Give it the next heading level.
+An accordion inside a panel coordinates only its own items. Give it the next heading level. Nested
+accordions read like a tree, so this example puts the icons at the start, where each level's icons
+line up.
 
 ```html
 <!-- example: nested -->
-<minnow-accordion>
+<minnow-accordion icon-placement="start">
   <minnow-accordion-item open>
     <span slot="summary">Account</span>
-    <minnow-accordion heading-level="4">
+    <minnow-accordion heading-level="4" icon-placement="start">
       <minnow-accordion-item>
         <span slot="summary">Password</span>
         <p>Last changed in March.</p>
@@ -219,7 +242,8 @@ An accordion inside a panel coordinates only its own items. Give it the next hea
 
 ### Right-to-left
 
-The accordion mirrors with the page: the icons move to the right and point left when closed.
+The accordion mirrors with the page: the icons move to the left end of each header and point left
+when closed.
 
 ```html
 <!-- example: rtl -->
@@ -315,11 +339,12 @@ accordion.addEventListener('minnow-before-open', (event) => {
 The Custom Elements Manifest (`custom-elements.json`, from `npm run docs:manifest`) is the
 complete reference. Summary for `<minnow-accordion>`:
 
-| Property       | Attribute       | Type                         | Default | Description                                                                                     |
-| -------------- | --------------- | ---------------------------- | ------- | ----------------------------------------------------------------------------------------------- |
-| `headingLevel` | `heading-level` | `1 \| 2 \| 3 \| 4 \| 5 \| 6` | `3`     | Heading level of every header. An item's own `heading-level` wins; other values fall back to 3. |
-| `exclusive`    | `exclusive`     | `boolean`                    | `false` | Only one item open at a time. Reflects.                                                         |
-| `regions`      | `regions`       | `boolean`                    | `false` | Every open panel becomes a region landmark named by its header. Reflects.                       |
+| Property        | Attribute        | Type                         | Default | Description                                                                                                                       |
+| --------------- | ---------------- | ---------------------------- | ------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| `headingLevel`  | `heading-level`  | `1 \| 2 \| 3 \| 4 \| 5 \| 6` | `3`     | Heading level of every header. An item's own `heading-level` wins; other values fall back to 3.                                   |
+| `exclusive`     | `exclusive`      | `boolean`                    | `false` | Only one item open at a time. Reflects.                                                                                           |
+| `regions`       | `regions`        | `boolean`                    | `false` | Every open panel becomes a region landmark named by its header. Reflects.                                                         |
+| `iconPlacement` | `icon-placement` | `'end' \| 'start'`           | `'end'` | Where every header's icon sits: at its end, or before the title. An item's own `icon-placement` wins; other values read as `end`. |
 
 No events of its own: items' events bubble through it. Slot: the items. Part: `base`. Tokens:
 `--minnow-accordion-border-width`, `--minnow-accordion-border-color`,
@@ -328,8 +353,9 @@ No events of its own: items' events bubble through it. Slot: the items. Part: `b
 ## API: minnow-accordion-item
 
 `<minnow-accordion-item>` has the whole [`<minnow-disclosure>`](/components/disclosure/) API:
-`open`, `label`, `heading-level`, `region`, `show()`, `hide()`, `toggle()`, the open contract's
-events, the `summary` and default slots, its parts, and its `--minnow-disclosure-*` tokens.
+`open`, `label`, `heading-level`, `region`, `icon-placement`, `show()`, `hide()`, `toggle()`, the
+open contract's events, the `summary` and default slots, its parts, and its `--minnow-disclosure-*`
+tokens. Its accordion sets its `icon-placement` (as a reflected attribute) unless you wrote one.
 
 ## Accessibility notes
 
@@ -372,6 +398,8 @@ events, the `summary` and default slots, its parts, and its `--minnow-disclosure
 - **Do** set `heading-level` to fit the page outline.
 - **Do** keep summaries short and plain.
 - **Do** keep sections with required or invalid fields open.
+- **Do** keep the icon at the end for content sections, and use `icon-placement="start"` for
+  sidebars and tree-style navigation, where the icons line up in a column.
 - **Don't** use `exclusive` when people may want to compare sections.
 - **Don't** put links or buttons in the summary.
 - **Don't** wrap items in other elements inside the accordion.

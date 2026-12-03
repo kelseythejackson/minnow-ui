@@ -31,6 +31,7 @@ const tokens = css`
     --_padding-inline: var(--minnow-textarea-padding-inline, var(--minnow-space-3));
     --_padding-block: var(--minnow-textarea-padding-block, var(--minnow-space-2));
     --_min-size: var(--minnow-textarea-min-size, var(--minnow-target-size-min));
+    --_control-min-size: var(--minnow-textarea-min-size, var(--minnow-size-control-min));
     --_font-size: var(--minnow-textarea-font-size, var(--minnow-font-size-md));
     --_icon-size: var(--minnow-textarea-icon-size, var(--minnow-control-size));
     --_ring-color: var(--minnow-textarea-focus-ring-color, var(--minnow-focus-ring-color));

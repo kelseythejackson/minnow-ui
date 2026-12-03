@@ -12,6 +12,20 @@
           "name": "MinnowAccordionItem",
           "members": [
             {
+              "kind": "field",
+              "name": "defaultIconPlacement",
+              "type": {
+                "text": "MinnowIconPlacement"
+              },
+              "privacy": "protected",
+              "description": "In an accordion, an unknown value is replaced by the accordion's placement.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "MinnowDisclosure",
+                "module": "src/components/disclosure/disclosure.ts"
+              }
+            },
+            {
               "kind": "method",
               "name": "requestOpen",
               "privacy": "protected",
@@ -151,6 +165,20 @@
             },
             {
               "kind": "field",
+              "name": "iconPlacement",
+              "type": {
+                "text": "MinnowIconPlacement | undefined"
+              },
+              "description": "Where the icon sits in the button: `start` (before the summary) or `end` (at the button's\nend; the left in right-to-left). Unset means `start` on a disclosure; an accordion sets its\nown on its items (`end` unless the accordion says otherwise). Other values read as unset and\nlog one warning per page. Stays unset until set, so nothing is written on the host.",
+              "attribute": "icon-placement",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "MinnowDisclosure",
+                "module": "src/components/disclosure/disclosure.ts"
+              }
+            },
+            {
+              "kind": "field",
               "name": "focusWasInContent",
               "type": {
                 "text": "boolean"
@@ -253,6 +281,18 @@
                 "name": "MinnowDisclosure",
                 "module": "src/components/disclosure/disclosure.ts"
               }
+            },
+            {
+              "name": "icon-placement",
+              "type": {
+                "text": "MinnowIconPlacement | undefined"
+              },
+              "description": "Where the icon sits in the button: `start` (before the summary) or `end` (at the button's\nend; the left in right-to-left). Unset means `start` on a disclosure; an accordion sets its\nown on its items (`end` unless the accordion says otherwise). Other values read as unset and\nlog one warning per page. Stays unset until set, so nothing is written on the host.",
+              "fieldName": "iconPlacement",
+              "inheritedFrom": {
+                "name": "MinnowDisclosure",
+                "module": "src/components/disclosure/disclosure.ts"
+              }
             }
           ],
           "slots": [
@@ -299,7 +339,7 @@
               }
             },
             {
-              "description": "The marker: points to inline-end when closed and down when open.",
+              "description": "The marker: points to inline-end when closed and down when open. At the button's start, or its end with `icon-placement=\"end\"`.",
               "name": "icon",
               "inheritedFrom": {
                 "name": "MinnowDisclosure",
@@ -623,6 +663,16 @@
             },
             {
               "kind": "field",
+              "name": "iconPlacement",
+              "type": {
+                "text": "MinnowIconPlacement"
+              },
+              "default": "'end'",
+              "description": "Where every header's icon sits: `end` (default, at the header's end; the left in\nright-to-left) or `start` (before the summary, as in sidebars and tree-style navigation).\nAn item's own `icon-placement` wins. Other values read as `end` and log one warning per page.",
+              "attribute": "icon-placement"
+            },
+            {
+              "kind": "field",
               "name": "regionsApplied",
               "privacy": "private",
               "readonly": true,
@@ -631,11 +681,19 @@
             },
             {
               "kind": "field",
+              "name": "placementApplied",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new WeakMap<MinnowAccordionItem, MinnowIconPlacement>()",
+              "description": "The icon placement the accordion last wrote on each item, to tell it from an author's."
+            },
+            {
+              "kind": "field",
               "name": "observer",
               "privacy": "private",
               "readonly": true,
               "default": "new MutationObserver((records) => this.handleMutations(records))",
-              "description": "Watches items being added and their `open`, `heading-level`, and `region` attributes."
+              "description": "Watches items being added and their `open`, `heading-level`, `region`, and `icon-placement` attributes."
             },
             {
               "kind": "field",
@@ -665,7 +723,7 @@
                   }
                 }
               ],
-              "description": "Applies the heading level and regions to the items, and enforces exclusive mode. `opened`\nis the item that code or markup just opened, which wins; otherwise the first open item in\ndocument order stays open, as with native `<details name>`. Silent: code changes fire no\nevents (CLAUDE.md section 6)."
+              "description": "Applies the heading level, regions, and icon placement to the items, and enforces exclusive mode. `opened`\nis the item that code or markup just opened, which wins; otherwise the first open item in\ndocument order stays open, as with native `<details name>`. Silent: code changes fire no\nevents (CLAUDE.md section 6)."
             },
             {
               "kind": "method",
@@ -713,6 +771,15 @@
               "default": "false",
               "description": "Makes every open panel a region landmark (a native `<section>`), named by its header.",
               "fieldName": "regions"
+            },
+            {
+              "name": "icon-placement",
+              "type": {
+                "text": "MinnowIconPlacement"
+              },
+              "default": "'end'",
+              "description": "Where every header's icon sits: `end` (default, at the header's end; the left in\nright-to-left) or `start` (before the summary, as in sidebars and tree-style navigation).\nAn item's own `icon-placement` wins. Other values read as `end` and log one warning per page.",
+              "fieldName": "iconPlacement"
             }
           ],
           "superclass": {
@@ -7808,7 +7875,7 @@
         {
           "kind": "variable",
           "name": "styles",
-          "default": "css` :host { display: block; } :host([hidden]) { display: none; } /* The heading only carries semantics: the button inside it keeps its own look. */ [part='heading'] { margin: var(--minnow-space-0); font: inherit; letter-spacing: inherit; } [part='button'] { display: flex; align-items: center; gap: var(--minnow-disclosure-gap, var(--minnow-space-2)); box-sizing: border-box; /* A button sizes to its content even as a flex container; an accordion sets 100%. */ inline-size: var(--minnow-disclosure-button-inline-size, auto); min-block-size: var(--minnow-disclosure-min-size, var(--minnow-target-size-min)); min-inline-size: var(--minnow-disclosure-min-size, var(--minnow-target-size-min)); margin: var(--minnow-space-0); padding-block: var(--minnow-disclosure-padding-block, var(--minnow-space-2)); padding-inline: var(--minnow-disclosure-padding-inline, var(--minnow-space-2)); border-style: none; border-radius: var(--minnow-disclosure-radius, var(--minnow-radius-control)); background-color: var(--minnow-disclosure-bg, transparent); color: var(--minnow-disclosure-fg, var(--minnow-color-text)); font: inherit; font-weight: var(--minnow-disclosure-font-weight, var(--minnow-font-weight-strong)); letter-spacing: inherit; text-align: start; cursor: pointer; transition-property: background-color; transition-duration: var(--minnow-motion-duration-short); transition-timing-function: var(--minnow-motion-easing); } [part='icon'] { display: inline-flex; flex: none; inline-size: var(--minnow-disclosure-icon-size, var(--minnow-control-size)); block-size: var(--minnow-disclosure-icon-size, var(--minnow-control-size)); } [part='icon'] svg { display: block; inline-size: inherit; block-size: inherit; forced-color-adjust: auto; } .closed-rtl, .open { display: none; } :host(:dir(rtl)) .closed-ltr { display: none; } :host(:dir(rtl)) .closed-rtl { display: inline; } :host([open]) .closed-ltr, :host([open]) .closed-rtl { display: none; } :host([open]) .open { display: inline; } /* Hover only on devices that hover, so touch does not leave a sticky hover color. */ @media (hover: hover) { [part='button']:hover { background-color: var(--minnow-disclosure-bg-hover, var(--minnow-color-surface-hover)); } } /* Focus: replace the UA ring only where a visible replacement is drawn (CLAUDE.md 3.5). */ [part='button']:focus-visible { outline-style: solid; outline-width: var(--minnow-disclosure-focus-ring-width, var(--minnow-focus-ring-width)); outline-color: var(--minnow-disclosure-focus-ring-color, var(--minnow-focus-ring-color)); outline-offset: var(--minnow-disclosure-focus-ring-offset, var(--minnow-focus-ring-offset)); } [part='button']:focus:not(:focus-visible) { outline-style: none; } /* Opening and closing (M1–M7). */ [part='content'] { --_motion: var(--minnow-disclosure-motion-duration, var(--minnow-motion-duration-medium)); opacity: 1; transition-property: opacity, padding, block-size, content-visibility; transition-duration: var(--_motion); transition-timing-function: var(--minnow-disclosure-motion-easing, var(--minnow-motion-easing)); transition-behavior: allow-discrete; } :host([open]) [part='content'] { padding: var(--minnow-disclosure-content-padding, var(--minnow-space-2)); } :host(:not([open])) [part='content'] { opacity: 0; } /* Height to and from auto: Chromium only (M4); other engines fade. */ @supports (interpolate-size: allow-keywords) { [part='content'] { interpolate-size: allow-keywords; block-size: auto; overflow: clip; overflow-clip-margin: calc(var(--minnow-focus-ring-width) + var(--minnow-focus-ring-offset)); } :host(:not([open])) [part='content'] { block-size: 0; } } /* A region's <section> is a new element on opening: give it a start (M6). */ @starting-style { :host([open]) section[part='content'][data-enter] { opacity: 0; padding-block: 0; } } @supports (interpolate-size: allow-keywords) { @starting-style { :host([open]) section[part='content'][data-enter] { block-size: 0; } } } @media (prefers-reduced-motion: reduce) { [part='content'] { --_motion: 0s; } } @media (forced-colors: active) { [part='content'] { transition: none; } } `",
+          "default": "css` :host { display: block; } :host([hidden]) { display: none; } /* The heading only carries semantics: the button inside it keeps its own look. */ [part='heading'] { margin: var(--minnow-space-0); font: inherit; letter-spacing: inherit; } [part='button'] { display: flex; align-items: center; gap: var(--minnow-disclosure-gap, var(--minnow-space-2)); box-sizing: border-box; /* A button sizes to its content even as a flex container; an accordion sets 100%. */ inline-size: var(--minnow-disclosure-button-inline-size, auto); min-block-size: var(--minnow-disclosure-min-size, var(--minnow-target-size-min)); min-inline-size: var(--minnow-disclosure-min-size, var(--minnow-target-size-min)); margin: var(--minnow-space-0); padding-block: var(--minnow-disclosure-padding-block, var(--minnow-space-2)); padding-inline: var(--minnow-disclosure-padding-inline, var(--minnow-space-2)); border-style: none; border-radius: var(--minnow-disclosure-radius, var(--minnow-radius-control)); background-color: var(--minnow-disclosure-bg, transparent); color: var(--minnow-disclosure-fg, var(--minnow-color-text)); font: inherit; font-weight: var(--minnow-disclosure-font-weight, var(--minnow-font-weight-strong)); letter-spacing: inherit; text-align: start; cursor: pointer; transition-property: background-color; transition-duration: var(--minnow-motion-duration-short); transition-timing-function: var(--minnow-motion-easing); } [part='icon'] { display: inline-flex; flex: none; inline-size: var(--minnow-disclosure-icon-size, var(--minnow-control-size)); block-size: var(--minnow-disclosure-icon-size, var(--minnow-control-size)); } [part='icon'] svg { display: block; inline-size: inherit; block-size: inherit; forced-color-adjust: auto; } /* icon-placement=\"end\" (accordion.spec.md, amendment P5): the icon moves after the summary in the button's flex row, and the summary takes the free space, so the icon sits at the button's end. The DOM order is unchanged; the icon is aria-hidden. Logical, so it mirrors. */ :host([icon-placement='end']) [part='icon'] { order: 1; } :host([icon-placement='end']) [part='summary'] { flex: 1 1 auto; } .closed-rtl, .open { display: none; } :host(:dir(rtl)) .closed-ltr { display: none; } :host(:dir(rtl)) .closed-rtl { display: inline; } :host([open]) .closed-ltr, :host([open]) .closed-rtl { display: none; } :host([open]) .open { display: inline; } /* Hover only on devices that hover, so touch does not leave a sticky hover color. */ @media (hover: hover) { [part='button']:hover { background-color: var(--minnow-disclosure-bg-hover, var(--minnow-color-surface-hover)); } } /* Focus: replace the UA ring only where a visible replacement is drawn (CLAUDE.md 3.5). */ [part='button']:focus-visible { outline-style: solid; outline-width: var(--minnow-disclosure-focus-ring-width, var(--minnow-focus-ring-width)); outline-color: var(--minnow-disclosure-focus-ring-color, var(--minnow-focus-ring-color)); outline-offset: var(--minnow-disclosure-focus-ring-offset, var(--minnow-focus-ring-offset)); } [part='button']:focus:not(:focus-visible) { outline-style: none; } /* Opening and closing (M1–M7). */ [part='content'] { --_motion: var(--minnow-disclosure-motion-duration, var(--minnow-motion-duration-medium)); opacity: 1; transition-property: opacity, padding, block-size, content-visibility; transition-duration: var(--_motion); transition-timing-function: var(--minnow-disclosure-motion-easing, var(--minnow-motion-easing)); transition-behavior: allow-discrete; } :host([open]) [part='content'] { padding: var(--minnow-disclosure-content-padding, var(--minnow-space-2)); } :host(:not([open])) [part='content'] { opacity: 0; } /* Height to and from auto: Chromium only (M4); other engines fade. */ @supports (interpolate-size: allow-keywords) { [part='content'] { interpolate-size: allow-keywords; block-size: auto; overflow: clip; overflow-clip-margin: calc(var(--minnow-focus-ring-width) + var(--minnow-focus-ring-offset)); } :host(:not([open])) [part='content'] { block-size: 0; } } /* A region's <section> is a new element on opening: give it a start (M6). */ @starting-style { :host([open]) section[part='content'][data-enter] { opacity: 0; padding-block: 0; } } @supports (interpolate-size: allow-keywords) { @starting-style { :host([open]) section[part='content'][data-enter] { block-size: 0; } } } @media (prefers-reduced-motion: reduce) { [part='content'] { --_motion: 0s; } } @media (forced-colors: active) { [part='content'] { transition: none; } } `",
           "description": "Styles for minnow-disclosure. Every value is a component token with a semantic fallback from\nsrc/tokens/tokens.css (CLAUDE.md section 4). Logical properties only.\n\nState styling uses `:host([open])` (open contract rule 1: `open` reflects). The state is\nshown by the icon's direction, not by colour: closed points to inline-end (right in LTR, left\nin RTL), open points down. The three shapes are separate paths, so no transform is needed.\n\nClosed content: `hidden=\"until-found\"` (set in the template) gives `content-visibility:\nhidden`, so it is not rendered, not focusable, and not in the accessibility tree. Its padding\napplies only while open, so a closed disclosure takes no space below the button.\n\nMotion: the button's hover background eases over `--minnow-motion-duration-short`. Opening\nand closing animate (spec, \"Amendment: opening and closing animation\", M1–M7): the content\nfades, its padding eases, and where `interpolate-size` exists (Chromium) its height slides\nbetween 0 and `auto`, clipped, with room for a focus ring (`overflow-clip-margin`). The\n`content-visibility: hidden` that `hidden=\"until-found\"` gives is transitioned as a discrete\nstep, so closing content stays drawn until the animation ends; it is already out of the\naccessibility tree and not focusable. Nothing waits for `transitionend`. With `region`, open\ncontent is a new `<section>`, so `@starting-style` gives it a start (only after the first render,\nthrough `data-enter`, so content open at load doesn't fade in); closing it is instant (M6).\nUnder prefers-reduced-motion every duration is 0s; forced colors has no transition (APG card\nexample).\n\nForced colors: the native button gets ButtonText / ButtonFace from the browser, and the icon\nuses currentColor with forced-color-adjust: auto, so no color overrides are needed."
         }
       ],
@@ -7915,7 +7982,7 @@
               "name": "button"
             },
             {
-              "description": "The marker: points to inline-end when closed and down when open.",
+              "description": "The marker: points to inline-end when closed and down when open. At the button's start, or its end with `icon-placement=\"end\"`.",
               "name": "icon"
             },
             {
@@ -7976,6 +8043,26 @@
               "description": "While open, makes the content a `<section>` landmark (role `region`), named by the button.",
               "attribute": "region",
               "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "iconPlacement",
+              "type": {
+                "text": "MinnowIconPlacement | undefined"
+              },
+              "description": "Where the icon sits in the button: `start` (before the summary) or `end` (at the button's\nend; the left in right-to-left). Unset means `start` on a disclosure; an accordion sets its\nown on its items (`end` unless the accordion says otherwise). Other values read as unset and\nlog one warning per page. Stays unset until set, so nothing is written on the host.",
+              "attribute": "icon-placement",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "defaultIconPlacement",
+              "type": {
+                "text": "MinnowIconPlacement"
+              },
+              "privacy": "protected",
+              "description": "The placement an unset or unknown `iconPlacement` shows, for the warning's text.",
+              "readonly": true
             },
             {
               "kind": "field",
@@ -8149,6 +8236,14 @@
               "fieldName": "region"
             },
             {
+              "name": "icon-placement",
+              "type": {
+                "text": "MinnowIconPlacement | undefined"
+              },
+              "description": "Where the icon sits in the button: `start` (before the summary) or `end` (at the button's\nend; the left in right-to-left). Unset means `start` on a disclosure; an accordion sets its\nown on its items (`end` unless the accordion says otherwise). Other values read as unset and\nlog one warning per page. Stays unset until set, so nothing is written on the host.",
+              "fieldName": "iconPlacement"
+            },
+            {
               "name": "open",
               "type": {
                 "text": "boolean"
@@ -8174,6 +8269,14 @@
           "declaration": {
             "name": "MinnowOpenEventDetail",
             "module": "../../internal/open-contract.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "MinnowIconPlacement",
+          "declaration": {
+            "name": "MinnowIconPlacement",
+            "module": "../../internal/variant.js"
           }
         },
         {
@@ -14680,6 +14783,357 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/components/progress/progress.styles.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "styles",
+          "default": "css` :host { --_fill: var(--minnow-progress-fill, var(--minnow-color-action-bg)); --_track-bg: var(--minnow-progress-track-bg, var(--minnow-color-surface-hover)); --_track-border: var(--minnow-progress-track-border, var(--minnow-color-border)); --_ring-track: var(--_track-bg); --_ring-size: var(--minnow-progress-ring-size, var(--minnow-control-size)); --_ring-width: var(--minnow-progress-ring-width, var(--minnow-border-width-strong)); --_duration: var(--minnow-progress-duration, var(--minnow-motion-duration-loop)); /* +1 sweeps toward the right; -1 in right-to-left, so the segment leaves the inline start. */ --_dir: 1; display: block; } :host(:dir(rtl)) { --_dir: -1; } :host([shape='ring']) { display: inline-block; vertical-align: middle; } :host([hidden]) { display: none; } [part='base'] { position: relative; display: grid; /* As Meter: the value text takes at most 40% of the width and wraps; a layout proportion. */ grid-template-columns: 1fr fit-content(40%); align-items: center; column-gap: var(--minnow-progress-gap, var(--minnow-space-2)); row-gap: var(--minnow-progress-gap, var(--minnow-space-1)); } [part='label'] { grid-column: 1 / -1; } :host([shape='ring']) [part='base'] { display: flex; align-items: center; gap: var(--minnow-progress-gap, var(--minnow-space-2)); } /* Ring: the indicator first, then the label and the value text beside it. */ :host([shape='ring']) .ring { order: -1; } [part='label'][hidden] { display: none; } /* ------------------------------------------------------------ bar */ [part='track'] { box-sizing: border-box; position: relative; /* As Meter: a drawn bar has no width of its own, so it would collapse in a shrink-to-fit box. */ min-inline-size: var(--minnow-progress-min-inline-size, var(--minnow-size-meter)); block-size: var(--minnow-progress-block-size, var(--minnow-space-2)); overflow: hidden; border: var(--minnow-border-width) solid var(--_track-border); border-radius: var(--minnow-progress-radius, var(--minnow-radius-full)); background-color: var(--_track-bg); } div[part='fill'] { block-size: 100%; inline-size: calc(var(--_value, 0) * 1%); background-color: var(--_fill); transition-property: inline-size; transition-duration: var(--minnow-motion-duration-short); transition-timing-function: var(--minnow-motion-easing); } /* Indeterminate: a segment, 40% of the track, sweeps from just before the inline start to just past the end (translate percentages are the segment's own width: 100% / 40% = 250%). */ :host(:state(indeterminate)) div[part='fill'] { inline-size: 40%; border-radius: inherit; transition: none; animation: minnow-progress-sweep var(--_duration) linear infinite; } @keyframes minnow-progress-sweep { from { translate: calc(var(--_dir) * -100%) 0; } to { translate: calc(var(--_dir) * 250%) 0; } } /* ----------------------------------------------------------- ring */ .ring { display: block; flex: none; inline-size: var(--_ring-size); block-size: var(--_ring-size); /* The fill starts at the top. */ rotate: -90deg; overflow: visible; } /* Right-to-left: the fill runs counter-clockwise from the top. */ :host(:dir(rtl)) .ring { scale: -1 1; rotate: 90deg; } circle { cx: 50%; cy: 50%; /* 50% is half the side of a square box (the normalized diagonal); inset by half a stroke. */ r: calc(50% - var(--_ring-width) / 2); fill: none; stroke-width: var(--_ring-width); } circle[part='track'] { stroke: var(--_ring-track); } circle[part='fill'] { stroke: var(--_fill); stroke-linecap: round; stroke-dasharray: calc(var(--_value, 0) * 1px) 100px; transition-property: stroke-dasharray; transition-duration: var(--minnow-motion-duration-short); transition-timing-function: var(--minnow-motion-easing); } /* At 0 the round cap would still draw a dot, so the fill shows only above 0 (any value above 0 gives 1). */ circle[part='fill'] { stroke-opacity: clamp(0, var(--_value, 0) * 1000, 1); } :host(:state(indeterminate)) circle[part='fill'] { stroke-dasharray: 25px 100px; stroke-opacity: 1; transition: none; } :host(:state(indeterminate)) .ring { animation: minnow-progress-turn var(--_duration) linear infinite; } :host(:state(indeterminate):dir(rtl)) .ring { animation-direction: reverse; } @keyframes minnow-progress-turn { from { rotate: -90deg; } to { rotate: 270deg; } } [part='value'] { font-variant-numeric: tabular-nums; } /* --------------------------------------------------------- hidden */ /* The native progress bar stays in the accessibility tree but out of sight (decision B), with Meter's rule for native controls (CLAUDE.md section 5); 1px is part of the technique. */ [part='native'] { appearance: none; position: absolute; inline-size: 1px; block-size: 1px; margin: var(--minnow-space-0); padding: var(--minnow-space-0); border: none; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } /* hide-label: the label stays the accessible name but isn't shown (CLAUDE.md section 6, Labels). */ :host([hide-label]) [part='label'] { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } /* Reduced motion (decision H): nothing moves; the segment and the arc stay at the inline start (the ring's at the top) and fade in and out. */ @media (prefers-reduced-motion: reduce) { :host(:state(indeterminate)) div[part='fill'], :host(:state(indeterminate)) .ring { translate: none; animation: minnow-progress-fade var(--_duration) ease-in-out infinite alternate; } :host(:state(indeterminate):dir(rtl)) .ring { animation-direction: alternate; } } @keyframes minnow-progress-fade { from { opacity: 1; } to { opacity: 0.4; } } @media (forced-colors: active) { :host { --_track-border: CanvasText; --_fill: CanvasText; --_ring-track: GrayText; } div[part='fill'], .ring { forced-color-adjust: none; } } `",
+          "description": "Styles for minnow-progress. Every value is a component token with a semantic fallback from\nsrc/tokens/tokens.css (CLAUDE.md section 4); system colors appear only as token values inside\nthe forced-colors block. Logical properties only.\n\nBar: Meter's layout and track (the label on its own row; the bar and the value text below it,\nside by side), with an action-colored fill (decision I). Ring: an inline row of the ring, the\nlabel, and the value text; two SVG circles, the fill's dash its share of the circle.\n\nMotion (decision H): a determinate fill eases over the short duration (0s under reduced\nmotion, from the tokens). Indeterminate, the bar sweeps a segment from the inline start to the\nend and the ring turns an arc, one loop per `--minnow-progress-duration`; under reduced motion\nnothing moves, and the same segment or arc fades in and out instead. These are the one\nanimation that runs without a user action (docs/theming.md, section 5).\n\nForced colors: backgrounds are removed in this mode, so the fill opts out of the adjustment and\npaints `CanvasText` itself; the bar keeps a `CanvasText` border; the ring's track is `GrayText`."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "styles",
+          "declaration": {
+            "name": "styles",
+            "module": "src/components/progress/progress.styles.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/progress/progress.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "PROGRESS_SHAPES",
+          "type": {
+            "text": "['bar', 'ring']"
+          },
+          "default": "['bar', 'ring']",
+          "description": "How the indicator is drawn (decision J)."
+        },
+        {
+          "kind": "function",
+          "name": "resetProgressShapeWarning",
+          "return": {
+            "type": {
+              "text": "void"
+            }
+          },
+          "description": "Forgets the unknown-shape warning. Tests only."
+        },
+        {
+          "kind": "class",
+          "description": "Shows how far along a task is, or that something is loading when that isn't known. A native\n`<progress>` in the shadow root carries the `progressbar` role, value, and name for screen\nreaders (visually hidden); a bar or ring drawn from tokens looks the same in every engine.\nNo APG pattern: it follows the ARIA `progressbar` role, and Meter.",
+          "name": "MinnowProgress",
+          "cssProperties": [
+            {
+              "description": "The track. Falls back to `--minnow-color-surface-hover`.",
+              "name": "--minnow-progress-track-bg"
+            },
+            {
+              "description": "The bar's edge, 3:1 against the page. Falls back to `--minnow-color-border`; `CanvasText` in forced colors.",
+              "name": "--minnow-progress-track-border"
+            },
+            {
+              "description": "The fill, 3:1 against the track. Falls back to `--minnow-color-action-bg`; `CanvasText` in forced colors.",
+              "name": "--minnow-progress-fill"
+            },
+            {
+              "description": "The bar's thickness. Falls back to `--minnow-space-2`.",
+              "name": "--minnow-progress-block-size"
+            },
+            {
+              "description": "The bar's shortest width, when nothing else sizes it. Falls back to `--minnow-size-meter` (10rem).",
+              "name": "--minnow-progress-min-inline-size"
+            },
+            {
+              "description": "The bar's corners. Falls back to `--minnow-radius-full`.",
+              "name": "--minnow-progress-radius"
+            },
+            {
+              "description": "The ring's diameter. Falls back to `--minnow-control-size`.",
+              "name": "--minnow-progress-ring-size"
+            },
+            {
+              "description": "The ring's stroke. Falls back to `--minnow-border-width-strong`.",
+              "name": "--minnow-progress-ring-width"
+            },
+            {
+              "description": "Space between the label, the indicator, and the value text. Falls back to `--minnow-space-1` (rows) and `--minnow-space-2` (beside).",
+              "name": "--minnow-progress-gap"
+            },
+            {
+              "description": "One loop of the indeterminate animation (or, under reduced motion, of its fade). Falls back to `--minnow-motion-duration-loop` (1.5s).",
+              "name": "--minnow-progress-duration"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "Wraps the label, the indicator, and the value text.",
+              "name": "base"
+            },
+            {
+              "description": "Wraps the `label` slot; hidden when empty.",
+              "name": "label"
+            },
+            {
+              "description": "The native `<progress>`, visually hidden; it carries the role, value, and name.",
+              "name": "native"
+            },
+            {
+              "description": "The indicator's background: a `<div>` for the bar, an SVG `<circle>` for the ring.",
+              "name": "track"
+            },
+            {
+              "description": "The filled part: the value's share, or the moving segment while indeterminate. A `<div>` for the bar, an SVG `<circle>` for the ring.",
+              "name": "fill"
+            },
+            {
+              "description": "The visible value text, when `value-text` is set; hidden from screen readers, which get it from `aria-valuetext`.",
+              "name": "value"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The visible label, for markup; wins over the `label` attribute. Names the progress bar.",
+              "name": "label"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "internals",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "localize",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new LocalizeController(this)"
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "type": {
+                "text": "number | undefined"
+              },
+              "description": "How far along, clamped to 0–`max`. `undefined` (no attribute) means indeterminate: the\namount is unknown (decision C).",
+              "attribute": "value"
+            },
+            {
+              "kind": "field",
+              "name": "max",
+              "type": {
+                "text": "number"
+              },
+              "default": "1",
+              "description": "The value when done. Defaults to 1, as the native `<progress>`; invalid or 0 and below read as 1.",
+              "attribute": "max"
+            },
+            {
+              "kind": "field",
+              "name": "shape",
+              "type": {
+                "text": "MinnowProgressShape"
+              },
+              "default": "'bar'",
+              "description": "`bar` (default) or `ring`. Reflects; unknown values read as `bar` and warn once per page.",
+              "attribute": "shape",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "The visible label as plain text; the `label` slot, for markup, wins over it (CLAUDE.md\nsection 6, Labels). Without either, the name is the locale's `loading` term (\"Loading\").",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "hideLabel",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Hides the label visually; it stays the accessible name.",
+              "attribute": "hide-label",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "valueText",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Words for the value, read instead of a percentage and shown beside the indicator.",
+              "attribute": "value-text"
+            },
+            {
+              "kind": "field",
+              "name": "hasLabel",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false",
+              "description": "Whether the `label` slot has content (read before each render: CLAUDE.md section 5)."
+            },
+            {
+              "kind": "field",
+              "name": "indeterminate",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether no value is set, so the amount of progress is unknown.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "range",
+              "type": {
+                "text": "{ max: number; value: number }"
+              },
+              "privacy": "private",
+              "description": "The native `<progress>` rules: `max` invalid or ≤ 0 reads 1; the value clamped, NaN as 0.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "percent",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "private",
+              "description": "The value's share of `max`, 0–100, for the drawn fill.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleLabelChange",
+              "privacy": "private",
+              "readonly": true,
+              "description": "A label added or removed later: render again, which re-reads it."
+            },
+            {
+              "kind": "method",
+              "name": "renderIndicator",
+              "privacy": "private"
+            }
+          ],
+          "attributes": [
+            {
+              "type": {
+                "text": "number | undefined"
+              },
+              "description": "How far along, clamped to 0–`max`. `undefined` (no attribute) means indeterminate: the\namount is unknown (decision C).",
+              "name": "value",
+              "fieldName": "value"
+            },
+            {
+              "type": {
+                "text": "number"
+              },
+              "description": "The value when done. Defaults to 1, as the native `<progress>`; invalid or 0 and below read as 1.",
+              "name": "max",
+              "default": "1",
+              "fieldName": "max"
+            },
+            {
+              "type": {
+                "text": "MinnowProgressShape"
+              },
+              "description": "`bar` (default) or `ring`. Reflects; unknown values read as `bar` and warn once per page.",
+              "name": "shape",
+              "default": "'bar'",
+              "fieldName": "shape"
+            },
+            {
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "The visible label as plain text; the `label` slot, for markup, wins over it (CLAUDE.md\nsection 6, Labels). Without either, the name is the locale's `loading` term (\"Loading\").",
+              "name": "label",
+              "fieldName": "label"
+            },
+            {
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the label visually; it stays the accessible name.",
+              "name": "hide-label",
+              "default": "false",
+              "fieldName": "hideLabel"
+            },
+            {
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Words for the value, read instead of a percentage and shown beside the indicator.",
+              "name": "value-text",
+              "fieldName": "valueText"
+            }
+          ],
+          "cssStates": [
+            {
+              "description": "No value is set: the amount of progress is unknown.",
+              "name": "indeterminate"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "summary": "Progress. Spec: src/components/progress/progress.spec.md",
+          "tagName": "minnow-progress",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "PROGRESS_SHAPES",
+          "declaration": {
+            "name": "PROGRESS_SHAPES",
+            "module": "src/components/progress/progress.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "resetProgressShapeWarning",
+          "declaration": {
+            "name": "resetProgressShapeWarning",
+            "module": "src/components/progress/progress.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "MinnowProgress",
+          "declaration": {
+            "name": "MinnowProgress",
+            "module": "src/components/progress/progress.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "minnow-progress",
+          "declaration": {
+            "name": "MinnowProgress",
+            "module": "src/components/progress/progress.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/components/radio-group/radio-group.styles.ts",
       "declarations": [
         {
@@ -21101,7 +21555,7 @@
               "name": "--minnow-textarea-gap"
             },
             {
-              "description": "Minimum field height (24 × 24). Falls back to `--minnow-target-size-min`.",
+              "description": "Minimum field height and button size. The field falls back to `--minnow-size-control-min` (40px), its buttons to `--minnow-target-size-min` (24 × 24).",
               "name": "--minnow-textarea-min-size"
             },
             {
@@ -26272,6 +26726,14 @@
         },
         {
           "kind": "js",
+          "name": "MinnowIconPlacement",
+          "declaration": {
+            "name": "MinnowIconPlacement",
+            "module": "./components/disclosure/disclosure.js"
+          }
+        },
+        {
+          "kind": "js",
           "name": "MinnowTooltip",
           "declaration": {
             "name": "MinnowTooltip",
@@ -26508,6 +26970,30 @@
           "declaration": {
             "name": "MinnowMeterRegion",
             "module": "./components/meter/meter.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "MinnowProgress",
+          "declaration": {
+            "name": "MinnowProgress",
+            "module": "./components/progress/progress.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "PROGRESS_SHAPES",
+          "declaration": {
+            "name": "PROGRESS_SHAPES",
+            "module": "./components/progress/progress.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "MinnowProgressShape",
+          "declaration": {
+            "name": "MinnowProgressShape",
+            "module": "./components/progress/progress.js"
           }
         },
         {

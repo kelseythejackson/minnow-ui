@@ -9,6 +9,7 @@ export {
   MinnowDisclosure,
   type MinnowOpenEventDetail,
   type MinnowHeadingLevel,
+  type MinnowIconPlacement,
 } from './components/disclosure/disclosure.js';
 export { MinnowTooltip, type MinnowTooltipPlacement } from './components/tooltip/tooltip.js';
 export { MinnowSelect, MinnowOption } from './components/select/select.js';
@@ -40,6 +41,11 @@ export { MinnowAlertDialog } from './components/alert-dialog/alert-dialog.js';
 export { MinnowBreadcrumb } from './components/breadcrumb/breadcrumb.js';
 export { MinnowBreadcrumbItem } from './components/breadcrumb/breadcrumb-item.js';
 export { MinnowMeter, type MinnowMeterRegion } from './components/meter/meter.js';
+export {
+  MinnowProgress,
+  PROGRESS_SHAPES,
+  type MinnowProgressShape,
+} from './components/progress/progress.js';
 export {
   MinnowInput,
   type MinnowInputType,

@@ -11,6 +11,7 @@ import '../components/alert-dialog/alert-dialog.js';
 import '../components/input/input.js';
 import '../components/link/link.js';
 import '../components/multi-thumb-slider/multi-thumb-slider.js';
+import '../components/progress/progress.js';
 import '../components/spinbutton/spinbutton.js';
 import '../components/table/table.js';
 
@@ -57,6 +58,7 @@ const FRENCH: MinnowTranslation = {
   comparisonAfter: 'Après',
   comparisonValue: (before, after, beforeLabel, afterLabel) =>
     `${beforeLabel} ${before} %, ${afterLabel} ${after} %`,
+  loading: 'Chargement',
 };
 
 registerTranslation(FRENCH);
@@ -271,6 +273,16 @@ describe('locale registry: every component', () => {
     await expect(
       `${shadow(el, '#lower-word').textContent}|${shadow(el, '#upper-word').textContent}`,
     ).to.equal('Plancher|Maximum');
+  });
+
+  it('Progress: the name with no label', async () => {
+    const wrap = await inFrench(
+      `<minnow-progress id="a"></minnow-progress><minnow-progress id="b" label="Envoi" hide-label></minnow-progress>`,
+    );
+    const native = (id: string) => shadow(wrap.querySelector(id)!, 'progress');
+    await expect(
+      `${native('#a').getAttribute('aria-label')}|${native('#b').getAttribute('aria-labelledby')}`,
+    ).to.equal('Chargement|label');
   });
 
   it('Spinbutton: the − and + buttons', async () => {

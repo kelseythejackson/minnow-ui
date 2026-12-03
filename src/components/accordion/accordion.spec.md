@@ -152,11 +152,12 @@ shadow root.
 
 ### `minnow-accordion` properties and attributes
 
-| Property       | Attribute       | Type                         | Default | Reflects | Native equivalent       | Description                                                                                                                                           |
-| -------------- | --------------- | ---------------------------- | ------- | -------- | ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `headingLevel` | `heading-level` | `1 \| 2 \| 3 \| 4 \| 5 \| 6` | `3`     | No       | none                    | The heading level of every header. Pick the level that fits where the accordion sits in the page outline (decision B)                                 |
-| `exclusive`    | `exclusive`     | `boolean`                    | `false` | Yes      | `<details name>` groups | Only one panel open at a time: opening one closes the other (decision C)                                                                              |
-| `regions`      | `regions`       | `boolean`                    | `false` | Yes      | none                    | Makes every open panel a region landmark (a native `<section>`), named by its header. For panels that hold headings or nested accordions (decision D) |
+| Property        | Attribute        | Type                         | Default | Reflects | Native equivalent       | Description                                                                                                                                           |
+| --------------- | ---------------- | ---------------------------- | ------- | -------- | ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `headingLevel`  | `heading-level`  | `1 \| 2 \| 3 \| 4 \| 5 \| 6` | `3`     | No       | none                    | The heading level of every header. Pick the level that fits where the accordion sits in the page outline (decision B)                                 |
+| `exclusive`     | `exclusive`      | `boolean`                    | `false` | Yes      | `<details name>` groups | Only one panel open at a time: opening one closes the other (decision C)                                                                              |
+| `regions`       | `regions`        | `boolean`                    | `false` | Yes      | none                    | Makes every open panel a region landmark (a native `<section>`), named by its header. For panels that hold headings or nested accordions (decision D) |
+| `iconPlacement` | `icon-placement` | `'end' \| 'start'`           | `'end'` | No       | none                    | Where every header's icon sits; an item's own value wins (amendment: icon placement, 2026-12-02)                                                      |
 
 No methods: authors open and close items through each item's `open`, `show()`, `hide()`,
 and `toggle()`. Not included: an "always one open" mode (decision E), `disabled` items
@@ -186,10 +187,11 @@ Outside an accordion it behaves exactly like a `<minnow-disclosure>`, with no he
 
 ### `minnow-disclosure` additions (additive; Disclosure decision J; inherited by items)
 
-| Property       | Attribute       | Type                                      | Default     | Reflects | Description                                                                                                           |
-| -------------- | --------------- | ----------------------------------------- | ----------- | -------- | --------------------------------------------------------------------------------------------------------------------- |
-| `headingLevel` | `heading-level` | `1 \| 2 \| 3 \| 4 \| 5 \| 6 \| undefined` | `undefined` | No       | Wraps the button in a heading of this level. Set by an accordion on its items; also usable on a standalone disclosure |
-| `region`       | `region`        | `boolean`                                 | `false`     | Yes      | While open, the content container is a native `<section>` landmark named by the button                                |
+| Property        | Attribute        | Type                                      | Default     | Reflects | Description                                                                                                                  |
+| --------------- | ---------------- | ----------------------------------------- | ----------- | -------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| `headingLevel`  | `heading-level`  | `1 \| 2 \| 3 \| 4 \| 5 \| 6 \| undefined` | `undefined` | No       | Wraps the button in a heading of this level. Set by an accordion on its items; also usable on a standalone disclosure        |
+| `region`        | `region`         | `boolean`                                 | `false`     | Yes      | While open, the content container is a native `<section>` landmark named by the button                                       |
+| `iconPlacement` | `icon-placement` | `'end' \| 'start' \| undefined`           | `undefined` | Yes      | The icon before the summary (unset or `start`) or after it (`end`). Set by an accordion on its items (amendment, 2026-12-02) |
 
 A new token, `--minnow-disclosure-button-inline-size` (default `auto`), sets the button's
 width (added in Stage 6). A new part, `heading`, is the heading wrapper. It is rendered only when `headingLevel` is set.
@@ -727,21 +729,21 @@ Versions tested: iOS \_\_\_, device \_\_\_
 
 <!-- Stage 9 manual pass. Pass / fail / defect link, with notes. Same test page as above. -->
 
-| Check                | How to check                                                                                                                                                                                                                              | Chrome | Edge | Firefox | Safari (macOS) | Safari (iOS) |
-| -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------ | ---- | ------- | -------------- | ------------ |
-| Rendering and states | Every example renders: a box with dividers, full-width headers, closed icons pointing to inline-end and open ones down; hover (pointer devices) colors the whole header, staying inside the rounded corners of the first and last headers |        |      |         |                |              |
-| Keyboard             | Enter and Space open and close each header; Space doesn't scroll the page; no other keys do anything                                                                                                                                      |        |      |         |                |              |
-| Tab order            | `Tab` reaches each header once and the content of open sections, skipping closed ones. Compare with a native `<button>` (Safari skips both unless its Tab setting is on)                                                                  |        |      |         |                |              |
-| Focus visible        | Keyboard focus shows a ring inside the header, never cut off by the box edge or a neighbor. Mouse clicks don't leave a ring                                                                                                               |        |      |         |                |              |
-| One open at a time   | In "One open at a time", opening any section closes the open one                                                                                                                                                                          |        |      |         |                |              |
-| Find in page         | With "Warranty" closed in "Sections", find "Two years": the section opens and the match shows. Record where it doesn't (known: Safari partial, CLAUDE.md section 5 Disclosure row)                                                        |        |      |         |                |              |
-| Forms                | "A form in sections": fill a field in a closed section after opening it; submitting doesn't reload the page (the example cancels it)                                                                                                      |        |      |         |                |              |
-| Target size          | Each header is at least 24 CSS px tall (DevTools box model)                                                                                                                                                                               |        |      |         |                |              |
-| Forced colors        | Windows: Settings, Accessibility, Contrast themes, pick one. The box edge and dividers are visible; headers use button colors; the icon's direction still shows the state. Others: record "n/a"                                           |        |      |         |                |              |
-| RTL                  | The Arabic example: icons on the right, pointing left when closed and down when open; text right-aligned                                                                                                                                  |        |      |         |                |              |
-| 200% zoom / reflow   | Zoom to 200%, and separately narrow the window to 320 CSS px: headers wrap their text, nothing is clipped, and the page doesn't scroll sideways                                                                                           |        |      |         |                |              |
-| Reduced motion       | Turn on the OS "reduce motion" setting: the header hover color changes instantly (it eases over 120ms otherwise), and items open and close instantly (they slide or fade over 200ms otherwise)                                            |        |      |         |                |              |
-| Touch                | Tapping a header opens and closes it and doesn't leave a hover color behind                                                                                                                                                               |        |      |         |                |              |
+| Check                | How to check                                                                                                                                                                                                                                                                                                                        | Chrome | Edge | Firefox | Safari (macOS) | Safari (iOS) |
+| -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------ | ---- | ------- | -------------- | ------------ |
+| Rendering and states | Every example renders: a box with dividers, full-width headers, icons at the end of each header (at the start in the icon-placement and nested examples), closed icons pointing to inline-end and open ones down; hover (pointer devices) colors the whole header, staying inside the rounded corners of the first and last headers |        |      |         |                |              |
+| Keyboard             | Enter and Space open and close each header; Space doesn't scroll the page; no other keys do anything                                                                                                                                                                                                                                |        |      |         |                |              |
+| Tab order            | `Tab` reaches each header once and the content of open sections, skipping closed ones. Compare with a native `<button>` (Safari skips both unless its Tab setting is on)                                                                                                                                                            |        |      |         |                |              |
+| Focus visible        | Keyboard focus shows a ring inside the header, never cut off by the box edge or a neighbor. Mouse clicks don't leave a ring                                                                                                                                                                                                         |        |      |         |                |              |
+| One open at a time   | In "One open at a time", opening any section closes the open one                                                                                                                                                                                                                                                                    |        |      |         |                |              |
+| Find in page         | With "Warranty" closed in "Sections", find "Two years": the section opens and the match shows. Record where it doesn't (known: Safari partial, CLAUDE.md section 5 Disclosure row)                                                                                                                                                  |        |      |         |                |              |
+| Forms                | "A form in sections": fill a field in a closed section after opening it; submitting doesn't reload the page (the example cancels it)                                                                                                                                                                                                |        |      |         |                |              |
+| Target size          | Each header is at least 24 CSS px tall (DevTools box model)                                                                                                                                                                                                                                                                         |        |      |         |                |              |
+| Forced colors        | Windows: Settings, Accessibility, Contrast themes, pick one. The box edge and dividers are visible; headers use button colors; the icon's direction still shows the state. Others: record "n/a"                                                                                                                                     |        |      |         |                |              |
+| RTL                  | The Arabic example: icons at the left end of each header, pointing left when closed and down when open; text right-aligned                                                                                                                                                                                                          |        |      |         |                |              |
+| 200% zoom / reflow   | Zoom to 200%, and separately narrow the window to 320 CSS px: headers wrap their text, nothing is clipped, and the page doesn't scroll sideways                                                                                                                                                                                     |        |      |         |                |              |
+| Reduced motion       | Turn on the OS "reduce motion" setting: the header hover color changes instantly (it eases over 120ms otherwise), and items open and close instantly (they slide or fade over 200ms otherwise)                                                                                                                                      |        |      |         |                |              |
+| Touch                | Tapping a header opens and closes it and doesn't leave a hover color behind                                                                                                                                                                                                                                                         |        |      |         |                |              |
 
 Defects and workarounds: <list, or "none">
 
@@ -791,3 +793,72 @@ Approved as drafted on 2026-11-29: each decision below is the recommended option
   - No section 2 naming note: decision A now follows the naming rule.
   - Add a section 5 row only when Stage 4 measures something new.
   - Show these CLAUDE.md edits as a diff before making them.
+
+## Amendment: icon placement (approved 2026-12-02)
+
+**Approval:** Kelsey Jackson, 2026-12-02, "Approve as drafted" (P1–P7 as proposed).
+
+Requested by Kelsey Jackson on 2026-12-02, after the Figma structure explorations (page
+"Accordion – structure explorations"): "The expand/collapse icon should appear at the end of
+each header by default. Set `icon-placement="start"` to move it to the beginning, a common
+pattern for sidebars and tree style navigation." Today every header draws Disclosure's `icon`
+part at the start, before the summary, and the approved API has no way to move it. This amends
+the API.
+
+| #   | Question               | Proposed                                                                                                                                                                                                                                                                                                                  | Alternative                                                                                                                                               |
+| --- | ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| P1  | Attribute              | **`icon-placement`** (`iconPlacement`), values **`end` \| `start`**, logical, so `end` is the left in right-to-left. Reflects, because the styles read it (`:host([icon-placement='end'])`, CLAUDE.md section 6). Its own attribute, not a `variant` value: placement is its own axis (section 6, one attribute per axis) | `icon-position`; or physical `left` \| `right` (would not mirror)                                                                                         |
+| P2  | Where it lives         | **On the accordion, applied to its direct items**, as `heading-level` is (decision B): an item's own `icon-placement`, if the author wrote one, wins. Also on `minnow-disclosure` (inherited by items), so a standalone disclosure can use it                                                                             | Accordion only, with no attribute on items or disclosures                                                                                                 |
+| P3  | Defaults               | **Accordion: `end`. Standalone disclosure: `start`, unchanged.** A full-width accordion header reads title first, then the state at the edge. A disclosure button sizes to its content, so the icon at its start stays next to the text, like a native `<details>` marker, and the docs site's "Code" bars don't change   | `end` for both, which changes every standalone disclosure too; or keep `start` for both, which doesn't do what was asked                                  |
+| P4  | Icon shapes at the end | **Unchanged:** closed points to inline-end, open points down, in both placements. One rule for the state, no new paths, and the Stage 9 scripts' wording still holds                                                                                                                                                      | At the end: down when closed and up when open, a common pattern for end chevrons. Needs a fourth path and per-placement rules                             |
+| P5  | How it's drawn         | **CSS only.** The `icon` part keeps its place in the shadow DOM (it is `aria-hidden`, so order isn't read); `:host([icon-placement='end'])` gives it `order: 1` and the `summary` part `flex: 1`, so the icon sits at the button's end however short the title is. Logical properties throughout, so it mirrors in RTL    | Render the icon before or after the summary from the template (two DOM orders to test)                                                                    |
+| P6  | Unknown values         | **Read as the default and warn once per page per element**, as `variant` does. `src/internal/variant.ts`'s warning helper is generalised to name the attribute                                                                                                                                                            | Ignore silently                                                                                                                                           |
+| P7  | Changelog              | **Minor (`0.x`), with a note:** every existing accordion moves its icon to the end. Authors who want the current look set `icon-placement="start"`. CLAUDE.md section 8 asks for a changelog entry for a visible change to the API's behavior                                                                             | Default `start` for one release with a console note, then `end` (section 6's two-step rule for renaming values; not needed for a new attribute's default) |
+
+Also, if approved:
+
+- **Stage 4 to 6:** no new role, state, or key. The icon stays `aria-hidden` and the button's
+  name is unchanged, so axe and the CDP name checks hold. Focus ring, 44px target, hover, and
+  forced colors are unchanged; the icon's direction still shows the state.
+- **Tests (all three engines):** the default `end` and `start` on the accordion and on an item;
+  an item's own value winning; a standalone disclosure keeping `start`; the icon's inline
+  position against the button's edges, in LTR and RTL; the unknown-value warning; the attribute
+  reflecting.
+- **Docs:** the attribute in the API tables (accordion and disclosure); the Nested example and a
+  sidebar-style example use `icon-placement="start"`; a do and don't line: start for sidebars and
+  tree-style navigation, where carets line up in a column, end for content sections.
+- **Spec updates:** this spec's API table and the Disclosure spec's "Accordion additions" list
+  gain the attribute. The Stage 9 Cross-browser rows ("Rendering and states", "RTL") say icons
+  at the end of each header (the left in Arabic).
+- **`.changeset` entry:** minor, with the default change spelled out.
+- **CLAUDE.md:** nothing, unless the build measures an engine difference, in which case a
+  section 5 row is drafted as a diff first.
+- **Later, not in this amendment:** an `end` slot for status text outside the button's name
+  (structure explorations 03 and 06) would sit between the summary and an end icon.
+
+### Build results (2026-12-02)
+
+Built as approved, P1–P7, with these details:
+
+- **Accordion host:** `iconPlacement` doesn't reflect there (P1's reason, styling, applies to the
+  items only), so no attribute is written on the accordion, as with `heading-level`.
+- **Disclosure stays unset until set** (CLAUDE.md section 5, "reflected properties"): an unset
+  `iconPlacement` reads `undefined` and writes nothing, and styles match only
+  `:host([icon-placement='end'])`, so unset, `start`, and unknown values all draw the icon at the
+  start.
+- **Author or accordion:** the accordion remembers the value it wrote on each item. An item
+  attribute that is a known value and differs from it is the author's and wins; removing it hands
+  the item back. An unknown item value counts as unset: the accordion replaces it and warns,
+  because the item never renders it.
+- **Warnings:** `warnUnknownVariant()` and `variantConverter()` in `src/internal/variant.ts` take
+  the attribute's name (default `variant`), counted per element and attribute. `ICON_PLACEMENTS`
+  and `MinnowIconPlacement` live there; the type is exported from `minnow`.
+- **Tests** (`accordion.test.ts`, `variant.test.ts`): the default end, start, and RTL positions
+  measured against the button's padding edges; a standalone disclosure at start and at end; item
+  attributes from markup, set later, and removed; items added later; the accordion changing;
+  unknown values on the accordion, a disclosure, and an item; axe at both placements. Accordion,
+  Disclosure, and variant tests pass in Chromium, Firefox, and WebKit (127, 126 + 1 skipped as
+  before, 127).
+- **Docs:** an "Icon at the start" example, the Nested example at `start`, API rows on both pages,
+  and a do line. The Stage 9 Cross-browser rows above say where the icons sit.
+- **CLAUDE.md:** nothing new measured.

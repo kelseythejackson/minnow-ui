@@ -266,6 +266,7 @@
   --minnow-scale-duration-0: 0s;
   --minnow-scale-duration-120: 120ms;
   --minnow-scale-duration-200: 200ms;
+  --minnow-scale-duration-1500: 1500ms;
   --minnow-scale-easing-out: cubic-bezier(0.2, 0.9, 0.1, 1);
 
   /* Focus ring primitives */
@@ -440,6 +441,10 @@
   --minnow-motion-duration-short: var(--minnow-scale-duration-120);
   --minnow-motion-duration-medium: var(--minnow-scale-duration-200);
   --minnow-motion-easing: var(--minnow-scale-easing-out);
+  /* One loop of an indicator that runs while something loads (Progress, indeterminate). The
+     exception to "nothing moves on its own"; not zeroed under reduced motion, where the
+     component swaps its movement for a fade instead. */
+  --minnow-motion-duration-loop: var(--minnow-scale-duration-1500);
 
   /* Focus ring (CLAUDE.md 3.5: visible, at least 3:1 against adjacent colors) */
   --minnow-focus-ring-width: var(--minnow-scale-outline-width-2);

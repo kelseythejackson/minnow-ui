@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Progress test page</title>
+    <link rel="stylesheet" href="/src/tokens/tokens.css" />
+    <link rel="stylesheet" href="/src/utilities/layout.css" />
+    <link rel="stylesheet" href="/src/utilities/style.css" />
+    <style>
+      body {
+        font-family: system-ui, sans-serif;
+        line-height: 1.5;
+        margin: 0;
+        padding: 1rem;
+        color: var(--minnow-color-text);
+        background: var(--minnow-color-surface);
+      }
+      main {
+        max-inline-size: 48rem;
+        margin-inline: auto;
+      }
+      .stage9-example {
+        margin-block: 2rem;
+        padding-block-start: 1rem;
+        border-block-start: 1px solid var(--minnow-color-border-subtle);
+      }
+      .stage9-label {
+        font-size: 1.25rem;
+        margin: 0 0 0.75rem;
+      }
+    </style>
+    <script type="importmap">
+      {
+        "imports": {
+          "lit": "/node_modules/lit/index.js",
+          "lit/": "/node_modules/lit/",
+          "lit-html": "/node_modules/lit-html/lit-html.js",
+          "lit-html/": "/node_modules/lit-html/",
+          "lit-element/": "/node_modules/lit-element/",
+          "@lit/reactive-element": "/node_modules/@lit/reactive-element/reactive-element.js",
+          "@lit/reactive-element/": "/node_modules/@lit/reactive-element/"
+        }
+      }
+    </script>
+    <script type="module" src="/dist/index.js"></script>
+  </head>
+  <body>
+    <main>
+      <h1>Progress test page</h1>
+      <p>
+        Stage 9 test page, generated from
+        <code>src/components/progress/progress.docs.md</code>. Scenarios and steps:
+        <code>src/components/progress/progress.spec.md</code>, "Screen reader results".
+      </p>
+      <p><input aria-label="Start here" /></p>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: default</h2>
+        <minnow-progress value="0.3" label="Uploading photos"></minnow-progress>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: indeterminate</h2>
+        <minnow-progress label="Loading your files"></minnow-progress>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: value-text</h2>
+        <minnow-progress value="3" max="10" value-text="3 of 10 files" label="Uploading">
+        </minnow-progress>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: ring</h2>
+        <div class="mn-cluster">
+          <minnow-progress shape="ring" label="Saving"></minnow-progress>
+          <minnow-progress shape="ring" label="Saving" hide-label></minnow-progress>
+          <minnow-progress
+            shape="ring"
+            value="0.6"
+            value-text="60%"
+            label="Syncing"
+          ></minnow-progress>
+        </div>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: update</h2>
+        <div class="mn-stack">
+          <minnow-button id="upload-start">Upload files</minnow-button>
+          <section id="upload-list" aria-label="Uploaded files">
+            <minnow-progress id="upload-progress" value="0" max="10" label="Uploading" hidden>
+            </minnow-progress>
+          </section>
+        </div>
+
+        <script>
+          const uploadProgress = document.querySelector('#upload-progress');
+          const uploadList = document.querySelector('#upload-list');
+          document.querySelector('#upload-start').addEventListener('click', () => {
+            uploadProgress.value = 0;
+            uploadProgress.valueText = '0 of 10 files';
+            uploadProgress.hidden = false;
+            uploadList.setAttribute('aria-busy', 'true');
+            uploadList.setAttribute('aria-describedby', 'upload-progress');
+            document.querySelector('#upload-done')?.remove();
+            const timer = setInterval(() => {
+              uploadProgress.value += 1;
+              uploadProgress.valueText = `${uploadProgress.value} of 10 files`;
+              if (uploadProgress.value >= 10) {
+                clearInterval(timer);
+                uploadProgress.hidden = true;
+                uploadList.removeAttribute('aria-busy');
+                uploadList.removeAttribute('aria-describedby');
+                const done = document.createElement('minnow-alert');
+                done.id = 'upload-done';
+                done.variant = 'success';
+                done.polite = true;
+                done.textContent = 'Upload complete: 10 files.';
+                uploadList.after(done);
+              }
+            }, 500);
+          });
+        </script>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: rtl</h2>
+        <div dir="rtl" lang="ar" class="mn-stack">
+          <minnow-progress value="0.4" value-text="٤٠٪" label="التحميل"></minnow-progress>
+          <minnow-progress label="جارٍ التحميل"></minnow-progress>
+        </div>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: theming</h2>
+        <style>
+          .thick-progress {
+            --minnow-progress-block-size: 1rem;
+            --minnow-progress-radius: 2px;
+            --minnow-progress-fill: var(--minnow-color-blue-600);
+          }
+          .big-ring {
+            --minnow-progress-ring-size: 2.5rem;
+            --minnow-progress-ring-width: 4px;
+            --minnow-progress-duration: 2s;
+          }
+        </style>
+        <div class="mn-stack">
+          <minnow-progress class="thick-progress" value="0.45" value-text="45%" label="Backup">
+          </minnow-progress>
+          <minnow-progress
+            class="big-ring"
+            shape="ring"
+            label="Preparing your report"
+          ></minnow-progress>
+        </div>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Baseline: native progress bars</h2>
+        <div class="mn-stack">
+          <label for="native-upload">Native upload</label>
+          <progress id="native-upload" value="0.3"></progress>
+          <label for="native-loading">Native loading</label>
+          <progress id="native-loading"></progress>
+        </div>
+      </div>
+      <p><input aria-label="End here" /></p>
+    </main>
+  </body>
+</html>

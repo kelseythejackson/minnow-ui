@@ -282,6 +282,12 @@ export const illustrations = {
     lines: ['<path d="M12 22h36"/>'],
     onKey: [],
   },
+  progress: {
+    shapes: ['<rect x="12" y="34" width="96" height="12" rx="6"/>'],
+    key: ['<rect x="12" y="34" width="34" height="12" rx="6"/>'],
+    lines: ['<path d="M12 22h44"/>'],
+    onKey: [],
+  },
   card: {
     shapes: ['<rect x="28" y="6" width="64" height="68" rx="8"/>'],
     key: ['<path d="M36 6h48a8 8 0 0 1 8 8v16H28V14a8 8 0 0 1 8-8z"/>'],

@@ -44,7 +44,7 @@ section 9 is unchanged and wins until the two are reconciled (see "Follow-ups").
 | Variant mechanism  | Phase 1 built 2026-12-01: `variant.ts`, Alert on it, Input's field variants; phase 2 (Spinbutton, Combobox) next |
 | Type roles         | Phase 1 built 2026-12-01: role tokens and `mn-type--<role>` utilities; components adopt them in phase 2          |
 | Character count    | Approved 2026-12-01 (same plan, Input decision G); phase 2, shared by Input and Textarea                         |
-| Progress           | Not started (added 2026-12-01 from the competitive review)                                                       |
+| Progress           | Stage 8 done 2026-12-02; Stage 9 (manual screen reader pass) next                                                |
 | Comparison         | Stages 1–8 done 2026-12-01 (CLAUDE.md section 9, row 36); Stage 9 plan written, manual pass next                 |
 | Popover            | Not started (added 2026-12-01 from the competitive review)                                                       |
 | Toast              | Not started (added 2026-12-01 from the competitive review)                                                       |
