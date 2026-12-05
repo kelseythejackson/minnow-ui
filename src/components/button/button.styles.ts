@@ -10,8 +10,11 @@ import { css } from 'lit';
  * danger: the status hues), so the component tokens (`--minnow-button-bg`, ...) still win.
  *
  * Sizes (decision 12): each sets private `--_minnow-button-size-*` properties (block size, inline
- * padding, gap, font size). `m` (the default) is 40px and inherits the page's font size; `small`,
- * `medium`, and `large` are the same as `s`, `m`, and `l`. `xs` is the 24px target floor.
+ * and block padding, gap, font size). `m` (the default) is 40px and inherits the page's font size;
+ * `small`, `medium`, and `large` are the same as `s`, `m`, and `l`. `xs` is the 24px target floor.
+ * The text's line height is the label role's (`--minnow-type-label-md-line-height`, 1.25), not
+ * the page's, as a native button resets it: an inherited body line height (1.65 on the docs site)
+ * made `xs` 30px and `s` 33px. `xs` has no block padding, so its 12px text fits in 24px.
  *
  * Shape: flat, with no shadow by default (`--minnow-button-shadow` and
  * `--minnow-button-shadow-active` are hooks for themes that want one). Hover, pressed, and
@@ -32,6 +35,7 @@ export const styles = css`
     --_minnow-button-tone-fg: var(--minnow-color-neutral-solid-fg);
     --_minnow-button-size-block: var(--minnow-size-control-min);
     --_minnow-button-size-padding-inline: var(--minnow-space-4);
+    --_minnow-button-size-padding-block: var(--minnow-space-1);
     --_minnow-button-size-gap: var(--minnow-space-2);
     /* initial at m: the var() below is then invalid, so font-size inherits the page's. */
     --_minnow-button-size-font-size: initial;
@@ -68,6 +72,8 @@ export const styles = css`
   :host([size='xs']) {
     --_minnow-button-size-block: var(--minnow-size-control-xs);
     --_minnow-button-size-padding-inline: var(--minnow-space-2);
+    /* 12px text at a 1.25 line height and a 1px border leave no room for padding in 24px. */
+    --_minnow-button-size-padding-block: var(--minnow-space-0);
     --_minnow-button-size-gap: var(--minnow-space-1);
     --_minnow-button-size-font-size: var(--minnow-font-size-xs);
   }
@@ -107,7 +113,7 @@ export const styles = css`
     min-inline-size: var(--minnow-button-min-size, var(--_minnow-button-size-block));
     min-block-size: var(--minnow-button-min-size, var(--_minnow-button-size-block));
     margin: var(--minnow-space-0);
-    padding-block: var(--minnow-button-padding-block, var(--minnow-space-1));
+    padding-block: var(--minnow-button-padding-block, var(--_minnow-button-size-padding-block));
     padding-inline: var(--minnow-button-padding-inline, var(--_minnow-button-size-padding-inline));
     border-width: var(--minnow-button-border-width, var(--minnow-border-width));
     border-style: solid;
@@ -118,6 +124,7 @@ export const styles = css`
     color: var(--minnow-button-fg, var(--_minnow-button-tone-fg));
     font: inherit;
     font-size: var(--minnow-button-font-size, var(--_minnow-button-size-font-size));
+    line-height: var(--minnow-button-line-height, var(--minnow-type-label-md-line-height));
     font-weight: var(--minnow-button-font-weight, var(--minnow-font-weight-medium));
     letter-spacing: inherit;
     text-align: center;

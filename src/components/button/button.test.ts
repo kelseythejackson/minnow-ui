@@ -1002,6 +1002,29 @@ describe('minnow-button', () => {
       await expect(aliases).to.deep.equal([true, true, true]);
     });
 
+    it('size: each step keeps its height under a tall page line height; the token can change it', async () => {
+      const wrapper = await fixture<HTMLDivElement>(
+        html`<div style="line-height: 2; font-size: 16px">
+          <minnow-button size="xs">Extra small</minnow-button>
+          <minnow-button size="s">Small</minnow-button>
+          <minnow-button>Medium</minnow-button>
+          <minnow-button size="l">Large</minnow-button>
+          <minnow-button size="xl">Extra large</minnow-button>
+          <minnow-button size="xs"
+            ><span slot="start" style="display:inline-block;inline-size:12px;block-size:12px"></span
+            >Icon</minnow-button
+          >
+        </div>`,
+      );
+      const buttons = [...wrapper.querySelectorAll('minnow-button')];
+      await Promise.all(buttons.map((b) => b.updateComplete));
+      const heights = buttons.map((b) => base(b).getBoundingClientRect().height);
+      await expect(heights).to.deep.equal([24, 32, 40, 48, 56, 24]);
+      await expect(styleOf(buttons[0]).lineHeight).to.equal('15px');
+      buttons[2].style.setProperty('--minnow-button-line-height', '3');
+      await expect(base(buttons[2]).getBoundingClientRect().height > 40).to.equal(true);
+    });
+
     it('size: xs keeps the 24px target; an unknown value shows m', async () => {
       const el = await fixture<MinnowButton>(html`<minnow-button size="xs">+</minnow-button>`);
       const rect = base(el).getBoundingClientRect();

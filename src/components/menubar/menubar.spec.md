@@ -323,7 +323,10 @@ recent"` (parent, expanded) and `menu "Open recent"` › `menuitem "Report.pdf"`
 - **Shared module** (decision G): `src/internal/menu-activation.ts` holds `itemLabel()`
   (type-ahead labels), `toggleItem()` (a checkbox item toggles; a radio item checks and unchecks
   the others in its group or menu), `dispatchSelect()`, and `selectAfterClick()` (`minnow-select`
-  from a one-time `window` listener, after every page `click` listener). Menu Button now uses it
+  from a one-time `window` listener, after every page `click` listener). Amended 2026-12-05
+  (menu-button.spec.md decision N): `chooseAfterClick()` replaces `selectAfterClick()`; the toggle
+  and `minnow-select` wait for the page's listeners, a cancelled click chooses nothing, and a
+  stopped click is chosen just after it. Menu Button now uses it
   instead of its own copies; its 67 tests pass unchanged.
 - **Menu** (`minnow-menu`): a package-internal `[menuControl](next, { cancelable, quiet })` for
   the menubar's user opens and closes (the open contract's events). The focus rule (CLAUDE.md
@@ -404,7 +407,7 @@ recent"` (parent, expanded) and `menu "Open recent"` › `menuitem "Report.pdf"`
 
 - **Added (18):** properties and edges (14: defaults and which attributes reflect; `toggle(force)`
   and the `open` attribute; `closeAll()` without events; `focus()`; hidden items left out;
-  `minnow-select`'s detail; a stopped click stops `minnow-select`; a parent item's click fires none;
+  `minnow-select`'s detail; a stopped click stops `minnow-select` (since 2026-12-05: still chooses; a cancelled click chooses nothing); a parent item's click fires none;
   focus leaving closes every menu; pressing a separator keeps focus; Escape inside a modal dialog
   closes the menu, not the dialog; a cancelled `minnow-before-close` keeps the menu open on Escape;
   activation closes menus even when a listener cancels; a menu with no item before it still opens

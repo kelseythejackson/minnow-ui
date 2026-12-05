@@ -1,7 +1,7 @@
 import { LitElement, html } from 'lit';
 import type { PropertyValues } from 'lit';
 import { customElement, property } from 'lit/decorators.js';
-import { itemLabel, selectAfterClick, toggleItem } from '../../internal/menu-activation.js';
+import { chooseAfterClick, itemLabel } from '../../internal/menu-activation.js';
 import {
   deepActiveElement,
   nextRovingIndex,
@@ -441,8 +441,7 @@ export class MinnowMenubar extends LitElement {
       }
       return;
     }
-    toggleItem(item, this.itemsOf(container), container);
-    selectAfterClick(this, item, event);
+    chooseAfterClick(this, item, this.itemsOf(container), container, event);
     if (this.keepOpen || container === this) return;
     // Close every menu with focus on the menubar item first, so an action that opens a dialog
     // restores focus to a visible element (decision G; section 5, Menu Button row).

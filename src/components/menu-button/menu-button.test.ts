@@ -918,6 +918,139 @@ describe('minnow-menu-button styling', () => {
       resolve('HighlightText'),
     ]);
   });
+
+  // Decision O: Button's appearance attributes, as real properties.
+  const baseStyle = (el: MinnowMenuButton) => getComputedStyle(part(el, 'base')!);
+
+  it('variant: the same tones as <minnow-button>, 4.5:1 text; the menu looks the same in each', async () => {
+    const { el } = await menuFixture();
+    await expect(el.getAttribute('variant')).to.equal('default');
+    const menuBg = getComputedStyle(part(el, 'menu')!).backgroundColor;
+    const seen: string[] = [];
+    for (const [variant, token] of [
+      ['default', 'neutral-solid'],
+      ['primary', 'action'],
+      ['success', 'success-solid'],
+      ['warning', 'warning-solid'],
+      ['danger', 'danger-solid'],
+    ]) {
+      el.variant = variant as MinnowMenuButton['variant'];
+      await el.updateComplete;
+      const s = baseStyle(el);
+      seen.push(
+        `${variant} ${s.backgroundColor === resolve(`var(--minnow-color-${token}-bg)`)} ${
+          s.color === resolve(`var(--minnow-color-${token}-fg)`)
+        } ${contrast(s.color, s.backgroundColor) >= 4.5} ${
+          getComputedStyle(part(el, 'menu')!).backgroundColor === menuBg
+        }`,
+      );
+    }
+    await expect(seen).to.deep.equal([
+      'default true true true true',
+      'primary true true true true',
+      'success true true true true',
+      'warning true true true true',
+      'danger true true true true',
+    ]);
+  });
+
+  it('variant: component tokens still win; an unknown value shows default and warns', async () => {
+    const { el } = await menuFixture('variant="danger" style="--minnow-button-bg: rgb(1, 2, 3)"');
+    await expect(baseStyle(el).backgroundColor).to.equal('rgb(1, 2, 3)');
+    const warn = console.warn;
+    const warnings: string[] = [];
+    console.warn = (m: string) => warnings.push(String(m));
+    try {
+      el.setAttribute('variant', 'loud-menu');
+      el.style.removeProperty('--minnow-button-bg');
+      await el.updateComplete;
+    } finally {
+      console.warn = warn;
+    }
+    await expect(el.variant).to.equal('default');
+    await expect(baseStyle(el).backgroundColor).to.equal(
+      resolve('var(--minnow-color-neutral-solid-bg)'),
+    );
+    await expect(warnings.every((w) => w.includes('minnow-menu-button'))).to.equal(true);
+  });
+
+  it('size: block size, padding, text, and chevron per step; aliases match; items keep their size', async () => {
+    const { el } = await menuFixture('open');
+    const item = el.querySelector('minnow-menu-item')!;
+    const itemHeight = item.getBoundingClientRect().height;
+    const measure = async (size: string) => {
+      el.setAttribute('size', size);
+      await settle(el);
+      const s = baseStyle(el);
+      const chevron = part(el, 'indicator')!.getBoundingClientRect().height;
+      return `${s.minBlockSize} ${s.paddingInlineStart} ${s.fontSize} ${chevron}`;
+    };
+    const pageFont = getComputedStyle(el).fontSize;
+    await expect(el.getAttribute('size')).to.equal('m');
+    const rows = [];
+    for (const size of ['xs', 's', 'm', 'l', 'xl']) rows.push(`${size} ${await measure(size)}`);
+    await expect(rows).to.deep.equal([
+      'xs 24px 8px 12px 12',
+      's 32px 12px 14px 14',
+      `m 40px 16px ${pageFont} ${parseFloat(getComputedStyle(document.documentElement).fontSize)}`,
+      'l 48px 20px 18px 18',
+      'xl 56px 24px 20px 20',
+    ]);
+    const aliases = [];
+    for (const [alias, short] of [
+      ['small', 's'],
+      ['medium', 'm'],
+      ['large', 'l'],
+    ]) {
+      aliases.push((await measure(alias)) === (await measure(short)));
+    }
+    await expect(aliases).to.deep.equal([true, true, true]);
+    await expect(item.getBoundingClientRect().height).to.equal(itemHeight);
+  });
+
+  it('size: keeps Button heights under a tall page line height', async () => {
+    const wrapper = await fixture<HTMLDivElement>(html`<div style="line-height: 2"></div>`);
+    wrapper.innerHTML = ['xs', 's', 'm', 'l', 'xl']
+      .map(
+        (size) =>
+          `<minnow-menu-button size="${size}"><span slot="button">Sort</span></minnow-menu-button>`,
+      )
+      .join('');
+    const buttons = [...wrapper.querySelectorAll('minnow-menu-button')];
+    await Promise.all(buttons.map((b) => b.updateComplete));
+    await expect(buttons.map((b) => part(b, 'base')!.getBoundingClientRect().height)).to.deep.equal(
+      [24, 32, 40, 48, 56],
+    );
+  });
+
+  it('size: xs keeps the 24px target, icon-only too; an unknown value shows m', async () => {
+    const { el } = await menuFixture(
+      'size="xs" label="More"',
+      '<svg slot="button" aria-hidden="true" width="12" height="12"></svg><minnow-menu-item>Copy</minnow-menu-item>',
+    );
+    const rect = part(el, 'base')!.getBoundingClientRect();
+    await expect(rect.width >= 24 && rect.height >= 24).to.equal(true);
+    const warn = console.warn;
+    console.warn = () => {};
+    try {
+      el.setAttribute('size', 'huge');
+      await el.updateComplete;
+    } finally {
+      console.warn = warn;
+    }
+    await expect(`${el.size} ${baseStyle(el).minBlockSize}`).to.equal('m 40px');
+  });
+
+  it('pill: fully rounded ends, over the radius token; reflects; the menu keeps its corners', async () => {
+    const { el } = await menuFixture('style="--minnow-button-radius: 2px"');
+    await expect(baseStyle(el).borderTopLeftRadius).to.equal('2px');
+    const menuRadius = getComputedStyle(part(el, 'menu')!).borderTopLeftRadius;
+    el.pill = true;
+    await el.updateComplete;
+    await expect(el.hasAttribute('pill')).to.equal(true);
+    await expect(baseStyle(el).borderTopLeftRadius).to.equal('9999px');
+    await expect(getComputedStyle(part(el, 'menu')!).borderTopLeftRadius).to.equal(menuRadius);
+  });
 });
 
 describe('minnow-menu-button properties, events, and edge cases', () => {
@@ -1003,16 +1136,120 @@ describe('minnow-menu-button properties, events, and edge cases', () => {
     await expect(details.join()).to.equal('plain:"":false');
   });
 
-  it('a page listener that stops the click also stops minnow-select (documented limit)', async () => {
+  it('a stopped item click still chooses, just after it, so checked and minnow-select agree (decision N)', async () => {
     const { el, log } = await keyFixture('open');
-    el.querySelector('#rename')!.addEventListener('click', (e) => e.stopPropagation());
-    el.querySelector<MinnowMenuItem>('#rename')!.click();
+    const wrap = el.querySelector<MinnowMenuItem>('#wrap')!;
+    wrap.addEventListener('click', (e) => e.stopPropagation());
+    wrap.click();
+    await expect(
+      `${String(wrap.checked)} ${String(log.some((l) => l.startsWith('select')))}`,
+    ).to.equal('false false');
+    await new Promise((r) => setTimeout(r));
     await settle(el);
     await expect(el.open).to.equal(false);
-    await expect(log.some((l) => l.startsWith('select'))).to.equal(false);
-    // The leftover window listener ignores the next, unrelated click.
-    document.body.click();
-    await expect(log.some((l) => l.startsWith('select'))).to.equal(false);
+    await expect(
+      `${String(wrap.checked)} ${log.filter((l) => l.startsWith('select')).length}`,
+    ).to.equal('true 1');
+  });
+
+  for (const where of ['item', 'ancestor'] as const) {
+    it(`preventDefault() on an item's click (${where}) chooses nothing; the menu still closes (decision N)`, async () => {
+      const { wrapper, el, log } = await keyFixture('open');
+      const wrap = el.querySelector<MinnowMenuItem>('#wrap')!;
+      const date = el.querySelector<MinnowMenuItem>('#date')!;
+      (where === 'item' ? el : wrapper).addEventListener('click', (e) => e.preventDefault());
+      wrap.click();
+      await settle(el);
+      await expect(el.open).to.equal(false);
+      el.show();
+      await settle(el);
+      date.click();
+      await settle(el);
+      await new Promise((r) => setTimeout(r));
+      const names = el.querySelector<MinnowMenuItem>('#name')!;
+      await expect(
+        `${String(wrap.checked)} ${String(date.checked)} ${String(names.checked)} ${String(log.some((l) => l.startsWith('select')))}`,
+      ).to.equal('false false true false');
+    });
+  }
+
+  it('page click listeners on an item read checked before it changes; minnow-select after', async () => {
+    const { el } = await keyFixture('open');
+    const wrap = el.querySelector<MinnowMenuItem>('#wrap')!;
+    const seen: string[] = [];
+    wrap.addEventListener('click', () => seen.push(`click:${String(wrap.checked)}`));
+    el.addEventListener('minnow-select', () => seen.push(`select:${String(wrap.checked)}`));
+    wrap.click();
+    await expect(seen.join()).to.equal('click:false,select:true');
+  });
+
+  it('el.click() on the host opens and closes the menu, with one click seen by the page', async () => {
+    const { el, log } = await keyFixture();
+    let clicks = 0;
+    el.addEventListener('click', () => clicks++);
+    el.click();
+    await settle(el);
+    await expect(`${String(el.open)} ${clicks}`).to.equal('true 1');
+    await expect(focused()).to.equal('rename');
+    el.click();
+    await settle(el);
+    await expect(`${String(el.open)} ${clicks}`).to.equal('false 2');
+    await expect(log.join()).to.equal('before-open?,open,before-close?,close');
+  });
+
+  it('an external <label for> opens the menu', async () => {
+    const { wrapper, el } = await keyFixture();
+    const label = document.createElement('label');
+    label.htmlFor = 'mb';
+    label.textContent = 'More';
+    wrapper.prepend(label);
+    label.click();
+    await settle(el);
+    await expect(el.open).to.equal(true);
+  });
+
+  it("preventDefault() on the button's click keeps the menu closed (decision N)", async () => {
+    const { el, log } = await keyFixture();
+    el.addEventListener('click', (e) => e.preventDefault());
+    part(el, 'base')!.click();
+    el.click();
+    await settle(el);
+    await expect(el.open).to.equal(false);
+    await expect(log.join()).to.equal('');
+  });
+
+  it('a <fieldset disabled> disables it, as a native button, and enabling it again restores it (decision M)', async () => {
+    const wrapper = await fixture<HTMLFieldSetElement>(
+      html`<fieldset disabled><button id="native">N</button></fieldset>`,
+    );
+    wrapper.insertAdjacentHTML('beforeend', `<minnow-menu-button>${KEY_MENU}</minnow-menu-button>`);
+    const el = wrapper.querySelector('minnow-menu-button')!;
+    await settle(el);
+    const base = part(el, 'base') as HTMLButtonElement;
+    const native = wrapper.querySelector<HTMLButtonElement>('#native')!;
+    await expect(
+      `${String(base.matches(':disabled'))} ${String(native.matches(':disabled'))}`,
+    ).to.equal('true true');
+    base.click();
+    el.click();
+    await settle(el);
+    await expect(el.open).to.equal(false);
+    wrapper.disabled = false;
+    await settle(el);
+    await expect(base.matches(':disabled')).to.equal(false);
+    el.click();
+    await settle(el);
+    await expect(el.open).to.equal(true);
+    await expect(el.form).to.equal(null);
+  });
+
+  it('in a form it submits nothing and appears in form.elements, as a native button', async () => {
+    const form = await fixture<HTMLFormElement>(html`<form><input name="q" value="x" /></form>`);
+    form.insertAdjacentHTML('beforeend', `<minnow-menu-button>${KEY_MENU}</minnow-menu-button>`);
+    const el = form.querySelector('minnow-menu-button')!;
+    await settle(el);
+    await expect(el.form === form).to.equal(true);
+    await expect([...new FormData(form).keys()].join()).to.equal('q');
   });
 
   it('focus moved away in code closes the menu, not cancelably', async () => {
@@ -1114,7 +1351,14 @@ describe('minnow-menu-button properties, events, and edge cases', () => {
 
 describe('minnow-menu-button axe, more variants', () => {
   it('passes in the dark theme, right to left, with hints and shortcuts, and inside a dialog', async () => {
-    for (const attrs of ['open data-minnow-theme="dark"', 'open dir="rtl" lang="ar"']) {
+    for (const attrs of [
+      'open data-minnow-theme="dark"',
+      'open dir="rtl" lang="ar"',
+      'variant="primary" size="xs" pill',
+      'variant="success" size="xl"',
+      'variant="warning" data-minnow-theme="dark"',
+      'variant="danger" size="small"',
+    ]) {
       const { wrapper, el } = await keyFixture(attrs);
       await expect(wrapper).to.be.accessible();
       el.hide();

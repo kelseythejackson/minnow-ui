@@ -196,6 +196,67 @@ same words to sighted mouse and keyboard users.
 <minnow-tooltip for="more-menu">More actions</minnow-tooltip>
 ```
 
+### Variants
+
+`variant` sets the button's look, with the same values as `<minnow-button>`: `default` (dark),
+`primary`, `success`, `warning`, and `danger`. The menu looks the same in each. Color is never the
+only cue, so the button's text still says what the menu is for.
+
+```html
+<!-- example: variants -->
+<minnow-menu-button>
+  <span slot="button">Default</span>
+  <minnow-menu-item value="one">One</minnow-menu-item>
+</minnow-menu-button>
+<minnow-menu-button variant="primary">
+  <span slot="button">Primary</span>
+  <minnow-menu-item value="one">One</minnow-menu-item>
+</minnow-menu-button>
+<minnow-menu-button variant="success">
+  <span slot="button">Success</span>
+  <minnow-menu-item value="one">One</minnow-menu-item>
+</minnow-menu-button>
+<minnow-menu-button variant="warning">
+  <span slot="button">Warning</span>
+  <minnow-menu-item value="one">One</minnow-menu-item>
+</minnow-menu-button>
+<minnow-menu-button variant="danger">
+  <span slot="button">Delete</span>
+  <minnow-menu-item value="file">This file</minnow-menu-item>
+  <minnow-menu-item value="folder">The whole folder</minnow-menu-item>
+</minnow-menu-button>
+```
+
+### Sizes and pill
+
+`size` takes `xs` (24px), `s` (32px), `m` (40px, the default), `l` (48px), or `xl` (56px), or the
+aliases `small`, `medium`, and `large`. The chevron follows the text size; the menu's items keep
+their size. `pill` fully rounds the button's ends.
+
+```html
+<!-- example: sizes -->
+<minnow-menu-button size="xs">
+  <span slot="button">Extra small</span>
+  <minnow-menu-item value="one">One</minnow-menu-item>
+</minnow-menu-button>
+<minnow-menu-button size="s">
+  <span slot="button">Small</span>
+  <minnow-menu-item value="one">One</minnow-menu-item>
+</minnow-menu-button>
+<minnow-menu-button>
+  <span slot="button">Medium</span>
+  <minnow-menu-item value="one">One</minnow-menu-item>
+</minnow-menu-button>
+<minnow-menu-button size="l">
+  <span slot="button">Large</span>
+  <minnow-menu-item value="one">One</minnow-menu-item>
+</minnow-menu-button>
+<minnow-menu-button size="xl" variant="primary" pill>
+  <span slot="button">Extra large pill</span>
+  <minnow-menu-item value="one">One</minnow-menu-item>
+</minnow-menu-button>
+```
+
 ### Disabled
 
 A disabled menu button can't be focused or opened. Say nearby why it's unavailable.
@@ -326,8 +387,10 @@ menu.addEventListener('minnow-select', (event) => {
 document.querySelector('#rename').addEventListener('click', startRename);
 ```
 
-If a `click` listener stops the event's propagation, `minnow-select` doesn't fire for that
-choice.
+An item's `click` listeners run before the choice takes effect, so they read `checked` as it was.
+Call `preventDefault()` on the `click` to cancel the choice: a checkbox or radio item stays as it
+was and `minnow-select` doesn't fire. The menu still closes. If a listener stops the click's
+propagation, the choice still happens, a moment after the click.
 
 Opening and closing fire `minnow-before-open`, `minnow-open`, `minnow-before-close`, and
 `minnow-close`, for user actions only. Cancelling `minnow-before-close` keeps the menu open for
@@ -338,11 +401,19 @@ Escape or a click on the button, but not when an item is chosen or focus leaves.
 The Custom Elements Manifest (`custom-elements.json`, from `npm run docs:manifest`) is the
 complete reference. Summary for `<minnow-menu-button>`:
 
-| Property   | Attribute  | Type      | Default | Description                                                     |
-| ---------- | ---------- | --------- | ------- | --------------------------------------------------------------- |
-| `open`     | `open`     | `boolean` | `false` | Whether the menu shows. Reflects. Stays `false` while disabled. |
-| `disabled` | `disabled` | `boolean` | `false` | Disables the button and closes the menu. Reflects.              |
-| `label`    | `label`    | `string`  | none    | The button's name when it shows only an icon.                   |
+| Property   | Attribute  | Type                                                                  | Default     | Description                                                                                      |
+| ---------- | ---------- | --------------------------------------------------------------------- | ----------- | ------------------------------------------------------------------------------------------------ |
+| `open`     | `open`     | `boolean`                                                             | `false`     | Whether the menu shows. Reflects. Stays `false` while disabled.                                  |
+| `disabled` | `disabled` | `boolean`                                                             | `false`     | Disables the button and closes the menu. Reflects.                                               |
+| `label`    | `label`    | `string`                                                              | none        | The button's name when it shows only an icon.                                                    |
+| `variant`  | `variant`  | `'default' \| 'primary' \| 'success' \| 'warning' \| 'danger'`        | `'default'` | The button's look, as `<minnow-button>`'s. Reflects. An unknown value shows `default` and warns. |
+| `size`     | `size`     | `'xs' \| 's' \| 'm' \| 'l' \| 'xl' \| 'small' \| 'medium' \| 'large'` | `'m'`       | The button's size, as `<minnow-button>`'s. Reflects. An unknown value shows `m` and warns.       |
+| `pill`     | `pill`     | `boolean`                                                             | `false`     | Fully rounds the button's ends. Reflects.                                                        |
+| `form`     | none       | `HTMLFormElement \| null`                                             | none        | The enclosing form, read-only. The menu button never submits it.                                 |
+
+Like a native `<button type="button">`, `el.click()` and an external `<label for>` open the menu,
+`preventDefault()` on the button's `click` keeps it closed, and a `<fieldset disabled>` disables
+it.
 
 Methods: `show()`, `hide()`, and `toggle(force?)` open and close the menu without events or
 moving focus; `focus()` focuses the button.
@@ -396,7 +467,8 @@ Slots: the default slot is the item's text; `start` holds an icon; `end` holds a
 - **No split button** (an action plus a menu) and no context menu (right-click or Shift+F10).
 - **The menu opens on the side of the button with more room**, below or above, like Select's
   list; there's no placement option.
-- **A stopped `click`** stops `minnow-select` for that choice.
+- **A late `window` listener can't cancel a choice.** A `click` listener on `window` added after
+  Minnow loads runs after the item has been chosen.
 - **Radio items checked in code** don't uncheck the others; only a user's choice does.
 
 ## Do and don't

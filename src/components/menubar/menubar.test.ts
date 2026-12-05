@@ -831,14 +831,27 @@ describe('minnow-menubar properties and edges', () => {
     await expect(detail).to.equal('ruler ruler false');
   });
 
-  it('a page listener that stops the click also stops minnow-select (as Menu Button)', async () => {
+  it('a stopped item click still chooses, just after it (as Menu Button)', async () => {
     const el = await menubar(EDITOR);
     let selects = 0;
     el.addEventListener('minnow-select', () => selects++);
     byId('new').addEventListener('click', (e) => e.stopPropagation());
     byId('file').focus();
     await keys(['ArrowDown', 'Enter']);
-    await expect(`${selects} ${openMenus()}`).to.equal('0 none');
+    await new Promise((r) => setTimeout(r));
+    await expect(`${selects} ${openMenus()}`).to.equal('1 none');
+  });
+
+  it("preventDefault() on an item's click chooses nothing (as Menu Button)", async () => {
+    const el = await menubar(EDITOR);
+    let selects = 0;
+    el.addEventListener('minnow-select', () => selects++);
+    el.addEventListener('click', (e) => e.preventDefault());
+    const ruler = byId<MinnowMenuItem>('ruler');
+    byId('view').focus();
+    await keys(['ArrowDown', 'Space']);
+    await new Promise((r) => setTimeout(r));
+    await expect(`${selects} ${String(ruler.checked)}`).to.equal('0 true');
   });
 
   it('a parent item’s click fires no minnow-select', async () => {

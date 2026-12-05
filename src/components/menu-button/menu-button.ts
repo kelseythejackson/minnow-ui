@@ -6,7 +6,16 @@ import { anchoredPopupStyles, hideAnchored, showAnchored } from '../../internal/
 import { descriptionTarget } from '../../internal/describedby-controller.js';
 import { deepActiveElement, nextRovingIndex } from '../../internal/roving-tabindex.js';
 import { TypeAhead } from '../../internal/type-ahead.js';
-import { itemLabel, selectAfterClick, toggleItem } from '../../internal/menu-activation.js';
+import { chooseAfterClick, itemLabel } from '../../internal/menu-activation.js';
+import { actAfterClick, forwardHostClick } from '../../internal/activation.js';
+import { isDisabledByFieldset } from '../../internal/fieldset-disabled.js';
+import { variantConverter } from '../../internal/variant.js';
+import {
+  BUTTON_SIZES,
+  BUTTON_VARIANTS,
+  type MinnowButtonSize,
+  type MinnowButtonVariant,
+} from '../button/button-appearance.js';
 import {
   toolbarItem,
   type ToolbarContext,
@@ -35,6 +44,10 @@ export interface MinnowMenuSelectEventDetail {
  * @summary Menu button. Spec: src/components/menu-button/menu-button.spec.md
  *
  * @slot button - The button's text, and an optional icon.
+ *
+ * @attr {'default' | 'primary' | 'success' | 'warning' | 'danger'} variant - The button's appearance, as `<minnow-button>`'s. Default `default` (dark). The menu is the same in every variant.
+ * @attr {'xs' | 's' | 'm' | 'l' | 'xl' | 'small' | 'medium' | 'large'} size - The button's size, as `<minnow-button>`'s. Default `m` (40px). Items keep their size.
+ * @attr {boolean} pill - Fully rounds the button's ends.
  * @slot - The menu: `<minnow-menu-item>`, `<minnow-menu-group>`, and `<hr>` separators.
  *
  * @fires {CustomEvent<MinnowOpenEventDetail>} minnow-before-open - The user is about to open the menu. Cancelable. `detail: { open: true }`.
@@ -74,11 +87,62 @@ export class MinnowMenuButton extends OpenContractMixin(LitElement) {
   // Button's styles first, so the button looks and themes like <minnow-button> (decision H).
   static override styles = [anchoredPopupStyles, buttonStyles, menuButtonStyles];
 
+  /**
+   * Form-associated with no value (decision M): a `<fieldset disabled>` disables it and a
+   * `<label for>` reaches it, as with a native `<button type="button">`. It submits nothing.
+   */
+  static formAssociated = true;
+
+  private readonly internals: ElementInternals = this.attachInternals();
+
+  /** Disabled by an ancestor `<fieldset disabled>`; recomputed in `willUpdate` (CLAUDE.md 5). */
+  private fieldsetDisabled = false;
+
   /** Disables the button and closes the menu without events. Reflects. */
   @property({ type: Boolean, reflect: true }) disabled = false;
 
+  /** The form the menu button is in, or `null`. It never submits or resets it. */
+  get form(): HTMLFormElement | null {
+    return this.internals.form;
+  }
+
+  /** @internal A `<fieldset>` changed its disabled state: recompute before the next render. */
+  formDisabledCallback(): void {
+    this.requestUpdate();
+  }
+
+  /** Disabled by its own `disabled` or by an ancestor `<fieldset disabled>`. */
+  private get isDisabled(): boolean {
+    return this.disabled || this.fieldsetDisabled;
+  }
+
   /** The button's name when it shows only an icon. */
   @property() label?: string;
+
+  /**
+   * The button's appearance, as on `<minnow-button>` (decision O): `default` (dark), `primary`,
+   * `success`, `warning`, or `danger`. The menu looks the same in each. An unknown value shows
+   * `default` and warns.
+   */
+  @property({
+    reflect: true,
+    converter: variantConverter('minnow-menu-button', BUTTON_VARIANTS, 'default'),
+  })
+  variant: MinnowButtonVariant = 'default';
+
+  /**
+   * The button's size, as on `<minnow-button>` (decision O): `xs` (24px), `s` / `small` (32px),
+   * `m` / `medium` (40px, the default), `l` / `large` (48px), or `xl` (56px). Items keep their
+   * size. An unknown value shows `m` and warns.
+   */
+  @property({
+    reflect: true,
+    converter: variantConverter('minnow-menu-button', BUTTON_SIZES, 'm', 'size'),
+  })
+  size: MinnowButtonSize = 'm';
+
+  /** Fully rounds the button's ends (a pill). Appearance only. */
+  @property({ type: Boolean, reflect: true }) pill = false;
 
   private readonly typeAhead = new TypeAhead();
 
@@ -98,6 +162,8 @@ export class MinnowMenuButton extends OpenContractMixin(LitElement) {
     // fires from a one-time window listener, the end of the click's path, so it follows every
     // page `click` listener (spec, Events).
     this.addEventListener('click', this.handleItemClickCapture, { capture: true });
+    // `el.click()` and a `<label for>` aim at the host; send them to the inner button.
+    this.addEventListener('click', this.forwardHostClick, { capture: true });
     this.addEventListener('focusout', this.handleFocusout);
   }
 
@@ -130,8 +196,9 @@ export class MinnowMenuButton extends OpenContractMixin(LitElement) {
 
   protected override willUpdate(changed: PropertyValues<this>): void {
     super.willUpdate(changed);
+    this.fieldsetDisabled = isDisabledByFieldset(this);
     // Never open while disabled; becoming disabled closes it without events (spec, Focus rules).
-    if (this.open && this.disabled) this.open = false;
+    if (this.open && this.isDisabled) this.open = false;
     // Focus rule: closing with focus on an item moves it to the button, unless a click outside
     // is moving it somewhere else. Detected before the popover hides and drops focus.
     if (changed.has('open') && !this.open) {
@@ -175,7 +242,7 @@ export class MinnowMenuButton extends OpenContractMixin(LitElement) {
 
   /** Opens as a user action (unless already open) and focuses the first or last item. */
   private openAndFocus(index: 'first' | 'last'): void {
-    if (this.disabled) return;
+    if (this.isDisabled) return;
     if (!this.open && !this.requestOpen(true)) return;
     const items = this.items;
     this.focusItem(index === 'first' ? 0 : items.length - 1);
@@ -240,15 +307,24 @@ export class MinnowMenuButton extends OpenContractMixin(LitElement) {
 
   // ---- Button ----
 
-  /** A click (pointer, Enter, or Space on the native button) opens, or closes when open. */
-  private readonly handleButtonClick = (): void => {
-    if (this.disabled) return;
-    if (this.open) this.close(true);
-    else this.openAndFocus('first');
+  private readonly forwardHostClick = (event: MouseEvent): void => {
+    forwardHostClick(this, event, () => this.button);
+  };
+
+  /**
+   * A click (pointer, Enter, or Space on the native button) opens, or closes when open, once the
+   * page's `click` listeners have seen it and none cancelled it (decision N).
+   */
+  private readonly handleButtonClick = (event: MouseEvent): void => {
+    actAfterClick(event, () => {
+      if (this.isDisabled) return;
+      if (this.open) this.close(true);
+      else this.openAndFocus('first');
+    });
   };
 
   private readonly handleButtonKeydown = (event: KeyboardEvent): void => {
-    if (this.disabled) return;
+    if (this.isDisabled) return;
     // In a vertical toolbar, Up and Down move between the controls (toolbar.spec.md, decision E).
     const vertical = this.toolbarOrientation === 'vertical';
     if (vertical && (event.key === 'ArrowUp' || event.key === 'ArrowDown')) return;
@@ -365,8 +441,10 @@ export class MinnowMenuButton extends OpenContractMixin(LitElement) {
       event.preventDefault();
       return;
     }
-    toggleItem(item, this.items, this);
-    selectAfterClick(this, item, event);
+    // Close and focus the button now, before the item's listeners (decision F); the choice
+    // itself waits until the page's listeners have seen the click, and a cancelled click
+    // chooses nothing (decision N).
+    chooseAfterClick(this, item, this.items, this, event);
     if (!this.keepOpen) this.close(false);
   };
 
@@ -391,7 +469,7 @@ export class MinnowMenuButton extends OpenContractMixin(LitElement) {
         aria-expanded=${this.open ? 'true' : 'false'}
         aria-controls="menu"
         aria-label=${this.label || nothing}
-        ?disabled=${this.disabled}
+        ?disabled=${this.isDisabled}
         @click=${this.handleButtonClick}
         @keydown=${this.handleButtonKeydown}
       >

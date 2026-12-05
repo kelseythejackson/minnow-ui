@@ -186,27 +186,28 @@ Form `submit` and `reset` events are fired by the form itself, as with a native 
 
 ### Tokens
 
-| Component token                        | Semantic fallback                  | Used for                                                                                                                                                                |
-| -------------------------------------- | ---------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `--minnow-button-bg`                   | `--minnow-color-action-bg`         | Background                                                                                                                                                              |
-| `--minnow-button-bg-hover`             | `--minnow-color-action-bg-hover`   | Background on hover                                                                                                                                                     |
-| `--minnow-button-bg-active`            | `--minnow-color-action-bg-pressed` | Background while being pressed (`:active`)                                                                                                                              |
-| `--minnow-button-bg-pressed`           | `--minnow-color-action-bg-pressed` | Background of a toggle when `pressed`                                                                                                                                   |
-| `--minnow-button-fg`                   | `--minnow-color-action-fg`         | Text and `currentColor` icons                                                                                                                                           |
-| `--minnow-button-bg-disabled`          | `--minnow-color-disabled-bg`       | Background when disabled                                                                                                                                                |
-| `--minnow-button-fg-disabled`          | `--minnow-color-disabled-fg`       | Text when disabled                                                                                                                                                      |
-| `--minnow-button-padding-block`        | `--minnow-space-2`                 | Block padding                                                                                                                                                           |
-| `--minnow-button-padding-inline`       | `--minnow-space-4`                 | Inline padding                                                                                                                                                          |
-| `--minnow-button-gap`                  | `--minnow-space-2`                 | Space between `start`, label, and `end`                                                                                                                                 |
-| `--minnow-button-radius`               | `--minnow-radius-button`           | Corner radius                                                                                                                                                           |
-| `--minnow-button-font-weight`          | `--minnow-font-weight-medium`      | Label weight                                                                                                                                                            |
-| `--minnow-button-focus-ring-color`     | `--minnow-focus-ring-color`        | Focus outline color                                                                                                                                                     |
-| `--minnow-button-focus-ring-width`     | `--minnow-focus-ring-width`        | Focus outline width                                                                                                                                                     |
-| `--minnow-button-focus-ring-offset`    | `--minnow-focus-ring-offset`       | Focus outline offset                                                                                                                                                    |
-| `--minnow-button-min-size`             | `--minnow-target-size-min`         | Minimum block and inline size for the 24×24 CSS px target (CLAUDE.md 3.6). The semantic token was added to `tokens.css` in Stage 6 (decision 6).                        |
-| `--minnow-button-border-width`         | `--minnow-border-width`            | Border width. The border is transparent by default; it gives the button an edge in forced colors and sets the width of the pressed ring. Added in Stage 6 (decision 8). |
-| `--minnow-button-border-color`         | none (`transparent`)               | Border color. Set to `ButtonBorder` in forced colors. Added in Stage 6 (decision 8).                                                                                    |
-| `--minnow-button-border-color-pressed` | `--minnow-color-action-fg`         | Inner ring on a pressed toggle, so pressed differs by more than background color. Added in Stage 6 (decision 8).                                                        |
+| Component token                        | Semantic fallback                    | Used for                                                                                                                                                                |
+| -------------------------------------- | ------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `--minnow-button-bg`                   | `--minnow-color-action-bg`           | Background                                                                                                                                                              |
+| `--minnow-button-bg-hover`             | `--minnow-color-action-bg-hover`     | Background on hover                                                                                                                                                     |
+| `--minnow-button-bg-active`            | `--minnow-color-action-bg-pressed`   | Background while being pressed (`:active`)                                                                                                                              |
+| `--minnow-button-bg-pressed`           | `--minnow-color-action-bg-pressed`   | Background of a toggle when `pressed`                                                                                                                                   |
+| `--minnow-button-fg`                   | `--minnow-color-action-fg`           | Text and `currentColor` icons                                                                                                                                           |
+| `--minnow-button-bg-disabled`          | `--minnow-color-disabled-bg`         | Background when disabled                                                                                                                                                |
+| `--minnow-button-fg-disabled`          | `--minnow-color-disabled-fg`         | Text when disabled                                                                                                                                                      |
+| `--minnow-button-padding-block`        | `--minnow-space-1` (none at `xs`)    | Block padding                                                                                                                                                           |
+| `--minnow-button-line-height`          | `--minnow-type-label-md-line-height` | Label line height (decision 12, amended)                                                                                                                                |
+| `--minnow-button-padding-inline`       | `--minnow-space-4`                   | Inline padding                                                                                                                                                          |
+| `--minnow-button-gap`                  | `--minnow-space-2`                   | Space between `start`, label, and `end`                                                                                                                                 |
+| `--minnow-button-radius`               | `--minnow-radius-button`             | Corner radius                                                                                                                                                           |
+| `--minnow-button-font-weight`          | `--minnow-font-weight-medium`        | Label weight                                                                                                                                                            |
+| `--minnow-button-focus-ring-color`     | `--minnow-focus-ring-color`          | Focus outline color                                                                                                                                                     |
+| `--minnow-button-focus-ring-width`     | `--minnow-focus-ring-width`          | Focus outline width                                                                                                                                                     |
+| `--minnow-button-focus-ring-offset`    | `--minnow-focus-ring-offset`         | Focus outline offset                                                                                                                                                    |
+| `--minnow-button-min-size`             | `--minnow-target-size-min`           | Minimum block and inline size for the 24×24 CSS px target (CLAUDE.md 3.6). The semantic token was added to `tokens.css` in Stage 6 (decision 6).                        |
+| `--minnow-button-border-width`         | `--minnow-border-width`              | Border width. The border is transparent by default; it gives the button an edge in forced colors and sets the width of the pressed ring. Added in Stage 6 (decision 8). |
+| `--minnow-button-border-color`         | none (`transparent`)                 | Border color. Set to `ButtonBorder` in forced colors. Added in Stage 6 (decision 8).                                                                                    |
+| `--minnow-button-border-color-pressed` | `--minnow-color-action-fg`           | Inner ring on a pressed toggle, so pressed differs by more than background color. Added in Stage 6 (decision 8).                                                        |
 
 Forced colors (`@media (forced-colors: active)`): the native `<button>` already gets
 `ButtonText` / `ButtonFace`. Set `--minnow-button-bg-pressed: Highlight` with `HighlightText`
@@ -281,6 +282,14 @@ Recorded 2026-11-11 with the Stage 2 approval.
     (`--minnow-size-control-*`), inline padding, gap, and text size (`--minnow-font-size-xs`,
     `-sm`, `-lg`, `-xl`); `m` inherits the page's font size, so the CLAUDE.md section 4 rule
     still holds at the default. `xs` is the 24px target floor (CLAUDE.md 3.6).
+    **Amended 2026-12-05 (fixed after the Menu Button audit):** with `font: inherit`, the label
+    took the page's line height, so on the docs site (1.65) `xs` was 30px and `s` 33px, and with
+    a line height of 2 even `m` grew past 40px. A native button resets its line height. The label
+    now uses `--minnow-button-line-height`, falling back to the label role's
+    `--minnow-type-label-md-line-height` (1.25, CLAUDE.md section 4's type-role rule), and `xs`
+    has no block padding (12px text at 1.25 plus a 1px border leaves none in 24px). Every step
+    keeps its height under `line-height: 2` (tested); Menu Button gets the same through Button's
+    styles.
 
 ## Screen reader results
 

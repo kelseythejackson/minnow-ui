@@ -10,13 +10,14 @@ import { styles } from './button.styles.js';
 /** Values accepted by `MinnowButton.type`. */
 export type MinnowButtonType = 'submit' | 'reset' | 'button';
 
-/** Values accepted by `MinnowButton.variant`. */
-export const BUTTON_VARIANTS = ['default', 'primary', 'success', 'warning', 'danger'] as const;
-export type MinnowButtonVariant = (typeof BUTTON_VARIANTS)[number];
+import {
+  BUTTON_SIZES,
+  BUTTON_VARIANTS,
+  type MinnowButtonSize,
+  type MinnowButtonVariant,
+} from './button-appearance.js';
 
-/** Values accepted by `MinnowButton.size`; `small`, `medium`, and `large` equal `s`, `m`, `l`. */
-export const BUTTON_SIZES = ['xs', 's', 'm', 'l', 'xl', 'small', 'medium', 'large'] as const;
-export type MinnowButtonSize = (typeof BUTTON_SIZES)[number];
+export { BUTTON_SIZES, BUTTON_VARIANTS, type MinnowButtonSize, type MinnowButtonVariant };
 
 /** Detail of the `minnow-toggle` event. */
 export interface MinnowToggleEventDetail {
@@ -56,10 +57,11 @@ export interface MinnowToggleEventDetail {
  * @cssprop --minnow-button-fg - Text and `currentColor` icon color. Falls back to the variant's `-solid-fg`.
  * @cssprop --minnow-button-bg-disabled - Background when disabled. Falls back to `--minnow-color-disabled-bg`.
  * @cssprop --minnow-button-fg-disabled - Text color when disabled. Falls back to `--minnow-color-disabled-fg`.
- * @cssprop --minnow-button-padding-block - Block padding. Falls back to `--minnow-space-1` (`--minnow-size-control-min` sets the height).
+ * @cssprop --minnow-button-padding-block - Block padding. Falls back to `--minnow-space-1` (none at `xs`); the size sets the height.
  * @cssprop --minnow-button-padding-inline - Inline padding. Falls back to the size's (`--minnow-space-4` at `m`).
  * @cssprop --minnow-button-gap - Space between `start`, label, and `end`. Falls back to the size's (`--minnow-space-2` at `m`).
  * @cssprop --minnow-button-font-size - Label size. Falls back to the size's (`--minnow-font-size-xs` to `-xl`); inherits the page's at `m`.
+ * @cssprop --minnow-button-line-height - Label line height. Falls back to `--minnow-type-label-md-line-height` (1.25), not the page's, so each size keeps its height.
  * @cssprop --minnow-button-radius - Corner radius. Falls back to `--minnow-radius-button`.
  * @cssprop --minnow-button-font-weight - Label weight. Falls back to `--minnow-font-weight-medium`.
  * @cssprop --minnow-button-border-width - Border width; also the pressed ring width. Falls back to `--minnow-border-width`.

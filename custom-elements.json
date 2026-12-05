@@ -2006,13 +2006,55 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/components/button/button-appearance.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "BUTTON_VARIANTS",
+          "type": {
+            "text": "['default', 'primary', 'success', 'warning', 'danger']"
+          },
+          "default": "['default', 'primary', 'success', 'warning', 'danger']",
+          "description": "Values accepted by `variant` on `<minnow-button>` and `<minnow-menu-button>`."
+        },
+        {
+          "kind": "variable",
+          "name": "BUTTON_SIZES",
+          "type": {
+            "text": "['xs', 's', 'm', 'l', 'xl', 'small', 'medium', 'large']"
+          },
+          "default": "['xs', 's', 'm', 'l', 'xl', 'small', 'medium', 'large']",
+          "description": "Values accepted by `size`; `small`, `medium`, and `large` equal `s`, `m`, `l`."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "BUTTON_VARIANTS",
+          "declaration": {
+            "name": "BUTTON_VARIANTS",
+            "module": "src/components/button/button-appearance.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "BUTTON_SIZES",
+          "declaration": {
+            "name": "BUTTON_SIZES",
+            "module": "src/components/button/button-appearance.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/components/button/button.styles.ts",
       "declarations": [
         {
           "kind": "variable",
           "name": "styles",
-          "default": "css` :host { display: inline-block; --_minnow-button-tone-bg: var(--minnow-color-neutral-solid-bg); --_minnow-button-tone-bg-hover: var(--minnow-color-neutral-solid-bg-hover); --_minnow-button-tone-bg-pressed: var(--minnow-color-neutral-solid-bg-pressed); --_minnow-button-tone-fg: var(--minnow-color-neutral-solid-fg); --_minnow-button-size-block: var(--minnow-size-control-min); --_minnow-button-size-padding-inline: var(--minnow-space-4); --_minnow-button-size-gap: var(--minnow-space-2); /* initial at m: the var() below is then invalid, so font-size inherits the page's. */ --_minnow-button-size-font-size: initial; } :host([variant='primary']) { --_minnow-button-tone-bg: var(--minnow-color-action-bg); --_minnow-button-tone-bg-hover: var(--minnow-color-action-bg-hover); --_minnow-button-tone-bg-pressed: var(--minnow-color-action-bg-pressed); --_minnow-button-tone-fg: var(--minnow-color-action-fg); } :host([variant='success']) { --_minnow-button-tone-bg: var(--minnow-color-success-solid-bg); --_minnow-button-tone-bg-hover: var(--minnow-color-success-solid-bg-hover); --_minnow-button-tone-bg-pressed: var(--minnow-color-success-solid-bg-pressed); --_minnow-button-tone-fg: var(--minnow-color-success-solid-fg); } :host([variant='warning']) { --_minnow-button-tone-bg: var(--minnow-color-warning-solid-bg); --_minnow-button-tone-bg-hover: var(--minnow-color-warning-solid-bg-hover); --_minnow-button-tone-bg-pressed: var(--minnow-color-warning-solid-bg-pressed); --_minnow-button-tone-fg: var(--minnow-color-warning-solid-fg); } :host([variant='danger']) { --_minnow-button-tone-bg: var(--minnow-color-danger-solid-bg); --_minnow-button-tone-bg-hover: var(--minnow-color-danger-solid-bg-hover); --_minnow-button-tone-bg-pressed: var(--minnow-color-danger-solid-bg-pressed); --_minnow-button-tone-fg: var(--minnow-color-danger-solid-fg); } :host([size='xs']) { --_minnow-button-size-block: var(--minnow-size-control-xs); --_minnow-button-size-padding-inline: var(--minnow-space-2); --_minnow-button-size-gap: var(--minnow-space-1); --_minnow-button-size-font-size: var(--minnow-font-size-xs); } :host([size='s']), :host([size='small']) { --_minnow-button-size-block: var(--minnow-size-control-sm); --_minnow-button-size-padding-inline: var(--minnow-space-3); --_minnow-button-size-gap: var(--minnow-space-1); --_minnow-button-size-font-size: var(--minnow-font-size-sm); } :host([size='l']), :host([size='large']) { --_minnow-button-size-block: var(--minnow-size-control-lg); --_minnow-button-size-padding-inline: var(--minnow-space-5); --_minnow-button-size-font-size: var(--minnow-font-size-lg); } :host([size='xl']) { --_minnow-button-size-block: var(--minnow-size-control-xl); --_minnow-button-size-padding-inline: var(--minnow-space-6); --_minnow-button-size-gap: var(--minnow-space-3); --_minnow-button-size-font-size: var(--minnow-font-size-xl); } :host([hidden]) { display: none; } [part='base'] { display: inline-flex; align-items: center; justify-content: center; gap: var(--minnow-button-gap, var(--_minnow-button-size-gap)); box-sizing: border-box; min-inline-size: var(--minnow-button-min-size, var(--_minnow-button-size-block)); min-block-size: var(--minnow-button-min-size, var(--_minnow-button-size-block)); margin: var(--minnow-space-0); padding-block: var(--minnow-button-padding-block, var(--minnow-space-1)); padding-inline: var(--minnow-button-padding-inline, var(--_minnow-button-size-padding-inline)); border-width: var(--minnow-button-border-width, var(--minnow-border-width)); border-style: solid; border-color: var(--minnow-button-border-color, transparent); border-radius: var(--minnow-button-radius, var(--minnow-radius-button)); background-color: var(--minnow-button-bg, var(--_minnow-button-tone-bg)); box-shadow: var(--minnow-button-shadow, none); color: var(--minnow-button-fg, var(--_minnow-button-tone-fg)); font: inherit; font-size: var(--minnow-button-font-size, var(--_minnow-button-size-font-size)); font-weight: var(--minnow-button-font-weight, var(--minnow-font-weight-medium)); letter-spacing: inherit; text-align: center; cursor: pointer; transition-property: background-color, border-color, color, box-shadow; transition-duration: var(--minnow-motion-duration-short); transition-timing-function: var(--minnow-motion-easing); } [part='start'], [part='label'], [part='end'] { display: inline-flex; align-items: center; } [part='start'][hidden], [part='end'][hidden] { display: none; } /* Pill: fully rounded ends, whatever the radius token says (the attribute is the explicit request). */ :host([pill]) [part='base'] { border-radius: var(--minnow-radius-full); } /* Hover only on devices that hover, so touch does not leave a sticky hover color. */ @media (hover: hover) { [part='base']:hover { background-color: var(--minnow-button-bg-hover, var(--_minnow-button-tone-bg-hover)); } } [part='base']:active { background-color: var(--minnow-button-bg-active, var(--_minnow-button-tone-bg-pressed)); box-shadow: var(--minnow-button-shadow-active, none); } /* Pressed toggle: the pressed background and an inner ring (the border, which every button has at the same width, so nothing moves), so state is not color alone. */ :host([toggle][pressed]) [part='base'] { border-color: var(--minnow-button-border-color-pressed, var(--_minnow-button-tone-fg)); background-color: var(--minnow-button-bg-pressed, var(--_minnow-button-tone-bg-pressed)); box-shadow: var(--minnow-button-shadow-active, none); } /* Focus: replace the UA ring only where a visible replacement is drawn (CLAUDE.md 3.5). */ [part='base']:focus-visible { outline-style: solid; outline-width: var(--minnow-button-focus-ring-width, var(--minnow-focus-ring-width)); outline-color: var(--minnow-button-focus-ring-color, var(--minnow-focus-ring-color)); outline-offset: var(--minnow-button-focus-ring-offset, var(--minnow-focus-ring-offset)); } [part='base']:focus:not(:focus-visible) { outline-style: none; } /* Disabled: own attribute or a disabled ancestor (the inner button carries both). */ [part='base']:disabled { background-color: var(--minnow-button-bg-disabled, var(--minnow-color-disabled-bg)); color: var(--minnow-button-fg-disabled, var(--minnow-color-disabled-fg)); box-shadow: none; cursor: not-allowed; } /* * Forced colors: the native button already gets ButtonText / ButtonFace. Give it a visible * edge, show pressed with Highlight, and use GrayText for disabled. System colors are set only * as token values (CLAUDE.md section 4). The key shadow is removed directly, not through a * token an author can override (CLAUDE.md section 5, Forced colors row). */ @media (forced-colors: active) { :host { --minnow-button-border-color: ButtonBorder; --minnow-button-fg-disabled: GrayText; } [part='base'], :host([toggle][pressed]) [part='base'] { box-shadow: none; } :host([toggle][pressed]) { --minnow-button-bg-pressed: Highlight; --minnow-button-fg: HighlightText; } } `",
-          "description": "Styles for minnow-button. Every value is a component token with a semantic fallback from\nsrc/tokens/tokens.css (CLAUDE.md section 4); system colors appear only as token values\ninside the forced-colors block. Logical properties only.\n\nVariants (decision 11): each sets private `--_minnow-button-tone-*` properties to its solid\ntone tokens (default: neutral, the dark button; primary: the action color; success, warning,\ndanger: the status hues), so the component tokens (`--minnow-button-bg`, ...) still win.\n\nSizes (decision 12): each sets private `--_minnow-button-size-*` properties (block size, inline\npadding, gap, font size). `m` (the default) is 40px and inherits the page's font size; `small`,\n`medium`, and `large` are the same as `s`, `m`, and `l`. `xs` is the 24px target floor.\n\nShape: flat, with no shadow by default (`--minnow-button-shadow` and\n`--minnow-button-shadow-active` are hooks for themes that want one). Hover, pressed, and\ndisabled each change the background, and a pressed toggle also turns its border into an inner\nring, so state is not color alone. The minimum block size is\n`--minnow-size-control-min` (40px), so a button lines up with text fields and selects.\n\nMotion: background, border, text colors, and the shadow ease over\n`--minnow-motion-duration-short`. The motion tokens are 0s under prefers-reduced-motion\n(src/tokens/tokens.css)."
+          "default": "css` :host { display: inline-block; --_minnow-button-tone-bg: var(--minnow-color-neutral-solid-bg); --_minnow-button-tone-bg-hover: var(--minnow-color-neutral-solid-bg-hover); --_minnow-button-tone-bg-pressed: var(--minnow-color-neutral-solid-bg-pressed); --_minnow-button-tone-fg: var(--minnow-color-neutral-solid-fg); --_minnow-button-size-block: var(--minnow-size-control-min); --_minnow-button-size-padding-inline: var(--minnow-space-4); --_minnow-button-size-padding-block: var(--minnow-space-1); --_minnow-button-size-gap: var(--minnow-space-2); /* initial at m: the var() below is then invalid, so font-size inherits the page's. */ --_minnow-button-size-font-size: initial; } :host([variant='primary']) { --_minnow-button-tone-bg: var(--minnow-color-action-bg); --_minnow-button-tone-bg-hover: var(--minnow-color-action-bg-hover); --_minnow-button-tone-bg-pressed: var(--minnow-color-action-bg-pressed); --_minnow-button-tone-fg: var(--minnow-color-action-fg); } :host([variant='success']) { --_minnow-button-tone-bg: var(--minnow-color-success-solid-bg); --_minnow-button-tone-bg-hover: var(--minnow-color-success-solid-bg-hover); --_minnow-button-tone-bg-pressed: var(--minnow-color-success-solid-bg-pressed); --_minnow-button-tone-fg: var(--minnow-color-success-solid-fg); } :host([variant='warning']) { --_minnow-button-tone-bg: var(--minnow-color-warning-solid-bg); --_minnow-button-tone-bg-hover: var(--minnow-color-warning-solid-bg-hover); --_minnow-button-tone-bg-pressed: var(--minnow-color-warning-solid-bg-pressed); --_minnow-button-tone-fg: var(--minnow-color-warning-solid-fg); } :host([variant='danger']) { --_minnow-button-tone-bg: var(--minnow-color-danger-solid-bg); --_minnow-button-tone-bg-hover: var(--minnow-color-danger-solid-bg-hover); --_minnow-button-tone-bg-pressed: var(--minnow-color-danger-solid-bg-pressed); --_minnow-button-tone-fg: var(--minnow-color-danger-solid-fg); } :host([size='xs']) { --_minnow-button-size-block: var(--minnow-size-control-xs); --_minnow-button-size-padding-inline: var(--minnow-space-2); /* 12px text at a 1.25 line height and a 1px border leave no room for padding in 24px. */ --_minnow-button-size-padding-block: var(--minnow-space-0); --_minnow-button-size-gap: var(--minnow-space-1); --_minnow-button-size-font-size: var(--minnow-font-size-xs); } :host([size='s']), :host([size='small']) { --_minnow-button-size-block: var(--minnow-size-control-sm); --_minnow-button-size-padding-inline: var(--minnow-space-3); --_minnow-button-size-gap: var(--minnow-space-1); --_minnow-button-size-font-size: var(--minnow-font-size-sm); } :host([size='l']), :host([size='large']) { --_minnow-button-size-block: var(--minnow-size-control-lg); --_minnow-button-size-padding-inline: var(--minnow-space-5); --_minnow-button-size-font-size: var(--minnow-font-size-lg); } :host([size='xl']) { --_minnow-button-size-block: var(--minnow-size-control-xl); --_minnow-button-size-padding-inline: var(--minnow-space-6); --_minnow-button-size-gap: var(--minnow-space-3); --_minnow-button-size-font-size: var(--minnow-font-size-xl); } :host([hidden]) { display: none; } [part='base'] { display: inline-flex; align-items: center; justify-content: center; gap: var(--minnow-button-gap, var(--_minnow-button-size-gap)); box-sizing: border-box; min-inline-size: var(--minnow-button-min-size, var(--_minnow-button-size-block)); min-block-size: var(--minnow-button-min-size, var(--_minnow-button-size-block)); margin: var(--minnow-space-0); padding-block: var(--minnow-button-padding-block, var(--_minnow-button-size-padding-block)); padding-inline: var(--minnow-button-padding-inline, var(--_minnow-button-size-padding-inline)); border-width: var(--minnow-button-border-width, var(--minnow-border-width)); border-style: solid; border-color: var(--minnow-button-border-color, transparent); border-radius: var(--minnow-button-radius, var(--minnow-radius-button)); background-color: var(--minnow-button-bg, var(--_minnow-button-tone-bg)); box-shadow: var(--minnow-button-shadow, none); color: var(--minnow-button-fg, var(--_minnow-button-tone-fg)); font: inherit; font-size: var(--minnow-button-font-size, var(--_minnow-button-size-font-size)); line-height: var(--minnow-button-line-height, var(--minnow-type-label-md-line-height)); font-weight: var(--minnow-button-font-weight, var(--minnow-font-weight-medium)); letter-spacing: inherit; text-align: center; cursor: pointer; transition-property: background-color, border-color, color, box-shadow; transition-duration: var(--minnow-motion-duration-short); transition-timing-function: var(--minnow-motion-easing); } [part='start'], [part='label'], [part='end'] { display: inline-flex; align-items: center; } [part='start'][hidden], [part='end'][hidden] { display: none; } /* Pill: fully rounded ends, whatever the radius token says (the attribute is the explicit request). */ :host([pill]) [part='base'] { border-radius: var(--minnow-radius-full); } /* Hover only on devices that hover, so touch does not leave a sticky hover color. */ @media (hover: hover) { [part='base']:hover { background-color: var(--minnow-button-bg-hover, var(--_minnow-button-tone-bg-hover)); } } [part='base']:active { background-color: var(--minnow-button-bg-active, var(--_minnow-button-tone-bg-pressed)); box-shadow: var(--minnow-button-shadow-active, none); } /* Pressed toggle: the pressed background and an inner ring (the border, which every button has at the same width, so nothing moves), so state is not color alone. */ :host([toggle][pressed]) [part='base'] { border-color: var(--minnow-button-border-color-pressed, var(--_minnow-button-tone-fg)); background-color: var(--minnow-button-bg-pressed, var(--_minnow-button-tone-bg-pressed)); box-shadow: var(--minnow-button-shadow-active, none); } /* Focus: replace the UA ring only where a visible replacement is drawn (CLAUDE.md 3.5). */ [part='base']:focus-visible { outline-style: solid; outline-width: var(--minnow-button-focus-ring-width, var(--minnow-focus-ring-width)); outline-color: var(--minnow-button-focus-ring-color, var(--minnow-focus-ring-color)); outline-offset: var(--minnow-button-focus-ring-offset, var(--minnow-focus-ring-offset)); } [part='base']:focus:not(:focus-visible) { outline-style: none; } /* Disabled: own attribute or a disabled ancestor (the inner button carries both). */ [part='base']:disabled { background-color: var(--minnow-button-bg-disabled, var(--minnow-color-disabled-bg)); color: var(--minnow-button-fg-disabled, var(--minnow-color-disabled-fg)); box-shadow: none; cursor: not-allowed; } /* * Forced colors: the native button already gets ButtonText / ButtonFace. Give it a visible * edge, show pressed with Highlight, and use GrayText for disabled. System colors are set only * as token values (CLAUDE.md section 4). The key shadow is removed directly, not through a * token an author can override (CLAUDE.md section 5, Forced colors row). */ @media (forced-colors: active) { :host { --minnow-button-border-color: ButtonBorder; --minnow-button-fg-disabled: GrayText; } [part='base'], :host([toggle][pressed]) [part='base'] { box-shadow: none; } :host([toggle][pressed]) { --minnow-button-bg-pressed: Highlight; --minnow-button-fg: HighlightText; } } `",
+          "description": "Styles for minnow-button. Every value is a component token with a semantic fallback from\nsrc/tokens/tokens.css (CLAUDE.md section 4); system colors appear only as token values\ninside the forced-colors block. Logical properties only.\n\nVariants (decision 11): each sets private `--_minnow-button-tone-*` properties to its solid\ntone tokens (default: neutral, the dark button; primary: the action color; success, warning,\ndanger: the status hues), so the component tokens (`--minnow-button-bg`, ...) still win.\n\nSizes (decision 12): each sets private `--_minnow-button-size-*` properties (block size, inline\nand block padding, gap, font size). `m` (the default) is 40px and inherits the page's font size;\n`small`, `medium`, and `large` are the same as `s`, `m`, and `l`. `xs` is the 24px target floor.\nThe text's line height is the label role's (`--minnow-type-label-md-line-height`, 1.25), not\nthe page's, as a native button resets it: an inherited body line height (1.65 on the docs site)\nmade `xs` 30px and `s` 33px. `xs` has no block padding, so its 12px text fits in 24px.\n\nShape: flat, with no shadow by default (`--minnow-button-shadow` and\n`--minnow-button-shadow-active` are hooks for themes that want one). Hover, pressed, and\ndisabled each change the background, and a pressed toggle also turns its border into an inner\nring, so state is not color alone. The minimum block size is\n`--minnow-size-control-min` (40px), so a button lines up with text fields and selects.\n\nMotion: background, border, text colors, and the shadow ease over\n`--minnow-motion-duration-short`. The motion tokens are 0s under prefers-reduced-motion\n(src/tokens/tokens.css)."
         }
       ],
       "exports": [
@@ -2030,24 +2072,6 @@
       "kind": "javascript-module",
       "path": "src/components/button/button.ts",
       "declarations": [
-        {
-          "kind": "variable",
-          "name": "BUTTON_VARIANTS",
-          "type": {
-            "text": "['default', 'primary', 'success', 'warning', 'danger']"
-          },
-          "default": "['default', 'primary', 'success', 'warning', 'danger']",
-          "description": "Values accepted by `MinnowButton.variant`."
-        },
-        {
-          "kind": "variable",
-          "name": "BUTTON_SIZES",
-          "type": {
-            "text": "['xs', 's', 'm', 'l', 'xl', 'small', 'medium', 'large']"
-          },
-          "default": "['xs', 's', 'm', 'l', 'xl', 'small', 'medium', 'large']",
-          "description": "Values accepted by `MinnowButton.size`; `small`, `medium`, and `large` equal `s`, `m`, `l`."
-        },
         {
           "kind": "class",
           "description": "A button that performs an action, submits or resets a form, or toggles a pressed state.\nImplements the WAI-ARIA APG Button pattern with a native `<button>` in its shadow root.",
@@ -2082,7 +2106,7 @@
               "name": "--minnow-button-fg-disabled"
             },
             {
-              "description": "Block padding. Falls back to `--minnow-space-1` (`--minnow-size-control-min` sets the height).",
+              "description": "Block padding. Falls back to `--minnow-space-1` (none at `xs`); the size sets the height.",
               "name": "--minnow-button-padding-block"
             },
             {
@@ -2096,6 +2120,10 @@
             {
               "description": "Label size. Falls back to the size's (`--minnow-font-size-xs` to `-xl`); inherits the page's at `m`.",
               "name": "--minnow-button-font-size"
+            },
+            {
+              "description": "Label line height. Falls back to `--minnow-type-label-md-line-height` (1.25), not the page's, so each size keeps its height.",
+              "name": "--minnow-button-line-height"
             },
             {
               "description": "Corner radius. Falls back to `--minnow-radius-button`.",
@@ -2535,6 +2563,14 @@
       "exports": [
         {
           "kind": "js",
+          "name": "BUTTON_SIZES",
+          "declaration": {
+            "name": "BUTTON_SIZES",
+            "module": "src/components/button/button.ts"
+          }
+        },
+        {
+          "kind": "js",
           "name": "BUTTON_VARIANTS",
           "declaration": {
             "name": "BUTTON_VARIANTS",
@@ -2543,9 +2579,17 @@
         },
         {
           "kind": "js",
-          "name": "BUTTON_SIZES",
+          "name": "MinnowButtonSize",
           "declaration": {
-            "name": "BUTTON_SIZES",
+            "name": "MinnowButtonSize",
+            "module": "src/components/button/button.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "MinnowButtonVariant",
+          "declaration": {
+            "name": "MinnowButtonVariant",
             "module": "src/components/button/button.ts"
           }
         },
@@ -11535,7 +11579,7 @@
         {
           "kind": "variable",
           "name": "menuButtonStyles",
-          "default": "css` [part='indicator'] { flex: none; inline-size: var(--minnow-control-size); block-size: var(--minnow-control-size); margin-inline-end: calc(-1 * var(--minnow-space-1)); } :host([open]) [part='indicator'] { transform: scaleY(-1); } [part='menu'] { /* Default: the space available (the anchored popup caps it there), not the 20rem popup token, which suits a listbox but cuts most menus short (spec, Stage 6). */ --_minnow-popup-max-block-size: var(--minnow-menu-max-block-size, 100dvh); box-sizing: border-box; margin-block-start: var(--minnow-menu-offset, var(--minnow-space-1)); padding: var(--minnow-menu-padding, var(--minnow-space-1)); border-style: solid; border-width: var(--minnow-border-width); border-color: var(--minnow-menu-border-color, var(--minnow-color-border-subtle)); border-radius: var(--minnow-menu-radius, var(--minnow-radius-popup)); background-color: var(--minnow-menu-bg, var(--minnow-color-surface)); color: var(--minnow-menu-fg, var(--minnow-color-text)); box-shadow: var(--minnow-menu-shadow, none); font: inherit; font-weight: var(--minnow-font-weight-normal); letter-spacing: inherit; text-align: start; } /* A slotted <hr> is the separator (native role). */ [part='menu'] ::slotted(hr) { margin-block: var(--minnow-space-1); margin-inline: var(--minnow-space-0); border: none; border-block-start: var(--minnow-border-width) solid var(--minnow-menu-separator-color, var(--minnow-color-border-subtle)); } @media (forced-colors: active) { :host { --minnow-menu-border-color: CanvasText; --minnow-menu-separator-color: CanvasText; } [part='menu'] { box-shadow: none; } } `",
+          "default": "css` [part='indicator'] { /* Follows the size's text (decision O); at m that property is the guaranteed-invalid initial value, so the chevron keeps the control size. */ --_minnow-menu-button-indicator-size: var( --_minnow-button-size-font-size, var(--minnow-control-size) ); flex: none; inline-size: var(--_minnow-menu-button-indicator-size); block-size: var(--_minnow-menu-button-indicator-size); margin-inline-end: calc(-1 * var(--minnow-space-1)); } :host([open]) [part='indicator'] { transform: scaleY(-1); } [part='menu'] { /* Default: the space available (the anchored popup caps it there), not the 20rem popup token, which suits a listbox but cuts most menus short (spec, Stage 6). */ --_minnow-popup-max-block-size: var(--minnow-menu-max-block-size, 100dvh); box-sizing: border-box; margin-block-start: var(--minnow-menu-offset, var(--minnow-space-1)); padding: var(--minnow-menu-padding, var(--minnow-space-1)); border-style: solid; border-width: var(--minnow-border-width); border-color: var(--minnow-menu-border-color, var(--minnow-color-border-subtle)); border-radius: var(--minnow-menu-radius, var(--minnow-radius-popup)); background-color: var(--minnow-menu-bg, var(--minnow-color-surface)); color: var(--minnow-menu-fg, var(--minnow-color-text)); box-shadow: var(--minnow-menu-shadow, none); font: inherit; font-weight: var(--minnow-font-weight-normal); letter-spacing: inherit; text-align: start; } /* A slotted <hr> is the separator (native role). */ [part='menu'] ::slotted(hr) { margin-block: var(--minnow-space-1); margin-inline: var(--minnow-space-0); border: none; border-block-start: var(--minnow-border-width) solid var(--minnow-menu-separator-color, var(--minnow-color-border-subtle)); } @media (forced-colors: active) { :host { --minnow-menu-border-color: CanvasText; --minnow-menu-separator-color: CanvasText; } [part='menu'] { box-shadow: none; } } `",
           "description": "Styles for minnow-menu-button, minnow-menu-item, and minnow-menu-group. Every value is a\ncomponent token with a semantic fallback from src/tokens/tokens.css (CLAUDE.md section 4);\nsystem colors appear only as token values inside the forced-colors blocks, except the menu's\n`box-shadow: none`, set directly (CLAUDE.md section 5, Forced colors row). Logical properties\nonly, so the menu and its items mirror in RTL.\n\nThe button: Button's own styles (`src/components/button/button.styles.ts`) are applied first\n(decision H), so `--minnow-button-*` tokens style it and it matches `<minnow-button>`. These\nstyles add only the chevron.\n\nThe menu: `anchoredPopupStyles` places it below the button, start-aligned, at least as wide as\nthe button, and scrolling within `--minnow-menu-max-block-size`.\n\nItems: tokens set on `<minnow-menu-button>` reach slotted items by inheritance (slotted\nelements inherit from their slot). The focused item gets the selected colors plus an indicator\nbar at its inline start, Select's active-option style, so focus isn't shown by a background\nalone. Items are focused by script for both mouse and keyboard, so `:focus` (not\n`:focus-visible`) draws it; the UA outline is replaced by that style.\n\nMotion: item backgrounds ease over `--minnow-motion-duration-short` (0s under reduced motion);\nthe menu itself opens instantly."
         },
         {
@@ -11697,6 +11741,35 @@
           "members": [
             {
               "kind": "field",
+              "name": "formAssociated",
+              "type": {
+                "text": "boolean"
+              },
+              "static": true,
+              "default": "true",
+              "description": "Form-associated with no value (decision M): a `<fieldset disabled>` disables it and a\n`<label for>` reaches it, as with a native `<button type=\"button\">`. It submits nothing."
+            },
+            {
+              "kind": "field",
+              "name": "internals",
+              "type": {
+                "text": "ElementInternals"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "fieldsetDisabled",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false",
+              "description": "Disabled by an ancestor `<fieldset disabled>`; recomputed in `willUpdate` (CLAUDE.md 5)."
+            },
+            {
+              "kind": "field",
               "name": "disabled",
               "type": {
                 "text": "boolean"
@@ -11708,12 +11781,64 @@
             },
             {
               "kind": "field",
+              "name": "form",
+              "type": {
+                "text": "HTMLFormElement | null"
+              },
+              "description": "The form the menu button is in, or `null`. It never submits or resets it.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "isDisabled",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "description": "Disabled by its own `disabled` or by an ancestor `<fieldset disabled>`.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
               "name": "label",
               "type": {
                 "text": "string | undefined"
               },
               "description": "The button's name when it shows only an icon.",
               "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "variant",
+              "type": {
+                "text": "MinnowButtonVariant"
+              },
+              "default": "'default'",
+              "description": "The button's appearance, as on `<minnow-button>` (decision O): `default` (dark), `primary`,\n`success`, `warning`, or `danger`. The menu looks the same in each. An unknown value shows\n`default` and warns.",
+              "attribute": "variant",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "type": {
+                "text": "MinnowButtonSize"
+              },
+              "default": "'m'",
+              "description": "The button's size, as on `<minnow-button>` (decision O): `xs` (24px), `s` / `small` (32px),\n`m` / `medium` (40px, the default), `l` / `large` (48px), or `xl` (56px). Items keep their\nsize. An unknown value shows `m` and warns.",
+              "attribute": "size",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "pill",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Fully rounds the button's ends (a pill). Appearance only.",
+              "attribute": "pill",
+              "reflects": true
             },
             {
               "kind": "field",
@@ -11902,10 +12027,16 @@
             },
             {
               "kind": "field",
+              "name": "forwardHostClick",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
               "name": "handleButtonClick",
               "privacy": "private",
               "readonly": true,
-              "description": "A click (pointer, Enter, or Space on the native button) opens, or closes when open."
+              "description": "A click (pointer, Enter, or Space on the native button) opens, or closes when open, once the\npage's `click` listeners have seen it and none cancelled it (decision N)."
             },
             {
               "kind": "field",
@@ -12090,6 +12221,33 @@
             }
           ],
           "attributes": [
+            {
+              "type": {
+                "text": "MinnowButtonVariant"
+              },
+              "description": "The button's appearance, as on `<minnow-button>` (decision O): `default` (dark), `primary`,\n`success`, `warning`, or `danger`. The menu looks the same in each. An unknown value shows\n`default` and warns.",
+              "name": "variant",
+              "default": "'default'",
+              "fieldName": "variant"
+            },
+            {
+              "type": {
+                "text": "MinnowButtonSize"
+              },
+              "description": "The button's size, as on `<minnow-button>` (decision O): `xs` (24px), `s` / `small` (32px),\n`m` / `medium` (40px, the default), `l` / `large` (48px), or `xl` (56px). Items keep their\nsize. An unknown value shows `m` and warns.",
+              "name": "size",
+              "default": "'m'",
+              "fieldName": "size"
+            },
+            {
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Fully rounds the button's ends (a pill). Appearance only.",
+              "name": "pill",
+              "default": "false",
+              "fieldName": "pill"
+            },
             {
               "name": "disabled",
               "type": {

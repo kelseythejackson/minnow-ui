@@ -322,10 +322,11 @@ activates the button. Page `click` listeners run before the toggle, so they read
 | `--minnow-button-fg`                   | the variant's `-solid-fg`                                                               |
 | `--minnow-button-bg-disabled`          | `--minnow-color-disabled-bg`                                                            |
 | `--minnow-button-fg-disabled`          | `--minnow-color-disabled-fg`                                                            |
-| `--minnow-button-padding-block`        | `--minnow-space-1`                                                                      |
+| `--minnow-button-padding-block`        | `--minnow-space-1` (none at `xs`)                                                       |
 | `--minnow-button-padding-inline`       | the size's (`--minnow-space-4` at `m`)                                                  |
 | `--minnow-button-gap`                  | the size's (`--minnow-space-2` at `m`)                                                  |
 | `--minnow-button-font-size`            | the size's (`--minnow-font-size-xs` to `-xl`; the page's at `m`)                        |
+| `--minnow-button-line-height`          | `--minnow-type-label-md-line-height` (1.25), not the page's                             |
 | `--minnow-button-radius`               | `--minnow-radius-button`                                                                |
 | `--minnow-button-font-weight`          | `--minnow-font-weight-medium`                                                           |
 | `--minnow-button-border-width`         | `--minnow-border-width`                                                                 |

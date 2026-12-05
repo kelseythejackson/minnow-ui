@@ -25,9 +25,15 @@ import { css } from 'lit';
  */
 export const menuButtonStyles = css`
   [part='indicator'] {
+    /* Follows the size's text (decision O); at m that property is the guaranteed-invalid
+       initial value, so the chevron keeps the control size. */
+    --_minnow-menu-button-indicator-size: var(
+      --_minnow-button-size-font-size,
+      var(--minnow-control-size)
+    );
     flex: none;
-    inline-size: var(--minnow-control-size);
-    block-size: var(--minnow-control-size);
+    inline-size: var(--_minnow-menu-button-indicator-size);
+    block-size: var(--_minnow-menu-button-indicator-size);
     margin-inline-end: calc(-1 * var(--minnow-space-1));
   }
 

@@ -160,11 +160,15 @@ Items marked **verify** were not confirmed by fetching the source or testing for
 
 ### `minnow-menu-button`
 
-| Property   | Attribute  | Type                  | Default     | Reflects | Native equivalent   | Description                                                         |
-| ---------- | ---------- | --------------------- | ----------- | -------- | ------------------- | ------------------------------------------------------------------- |
-| `open`     | `open`     | `boolean`             | `false`     | Yes      | none                | Open contract: whether the menu shows. Stays `false` while disabled |
-| `disabled` | `disabled` | `boolean`             | `false`     | Yes      | `button.disabled`   | Disables the button; closes the menu without events                 |
-| `label`    | `label`    | `string \| undefined` | `undefined` | No       | none (`aria-label`) | The button's name when it shows only an icon                        |
+| Property   | Attribute  | Type                      | Default     | Reflects | Native equivalent   | Description                                                         |
+| ---------- | ---------- | ------------------------- | ----------- | -------- | ------------------- | ------------------------------------------------------------------- |
+| `open`     | `open`     | `boolean`                 | `false`     | Yes      | none                | Open contract: whether the menu shows. Stays `false` while disabled |
+| `disabled` | `disabled` | `boolean`                 | `false`     | Yes      | `button.disabled`   | Disables the button; closes the menu without events                 |
+| `label`    | `label`    | `string \| undefined`     | `undefined` | No       | none (`aria-label`) | The button's name when it shows only an icon                        |
+| `form`     | none       | `HTMLFormElement \| null` | n/a         | n/a      | `button.form`       | Read-only; form-associated with no value (decision M)               |
+| `variant`  | `variant`  | `MinnowButtonVariant`     | `'default'` | Yes      | none                | Button's appearance values (decision O)                             |
+| `size`     | `size`     | `MinnowButtonSize`        | `'m'`       | Yes      | none                | Button's sizes and aliases (decision O)                             |
+| `pill`     | `pill`     | `boolean`                 | `false`     | Yes      | none                | Fully rounded ends (decision O)                                     |
 
 Methods: `show()`, `hide()`, `toggle(force?)` (open contract; no events, no focus move).
 `focus()` focuses the button.
@@ -202,7 +206,8 @@ Shared by Menu Button now and Menubar later, so it has no parent name, like `min
 
 Order for an item activated with Enter or a click (decision F): `minnow-before-close`
 (not cancelable), the menu hides and the button is focused, `minnow-close`, then the item's
-`click` reaches the page's listeners, then `minnow-select`.
+`click` reaches the page's listeners, then, unless one of them cancelled it, the item's `checked`
+changes and `minnow-select` fires (decision N).
 
 ### Slots
 
@@ -341,11 +346,11 @@ disabled. All pass in Chromium, Firefox, and WebKit; the full suite is 750 in ea
   item, keeps the menu open; Escape closes cancelably and is consumed; Tab focuses the button,
   closes not cancelably, and lets the browser move on; Right / Left do nothing.
 - **Activation** (decisions E, F): a capture `click` listener on the host. A disabled item's
-  click is stopped, like a disabled native control. Otherwise it toggles a checkbox item, checks
-  a radio item and unchecks the others in its group (or the menu, with no group), then closes
-  (not cancelable) and focuses the button, all **before** the item's own listeners run.
-  `minnow-select` fires from a one-time `window` listener, so it follows every page `click`
-  listener.
+  click is stopped, like a disabled native control. Otherwise it closes (not cancelable) and
+  focuses the button **before** the item's own listeners run. The choice waits for the page
+  (decision N, amended 2026-12-05): from a one-time `window` listener, unless the click was
+  cancelled, it toggles a checkbox item, or checks a radio item and unchecks the others in its
+  group (or the menu, with no group), then fires `minnow-select`.
 - **Dismissal** (decision G): a capture `pointerdown` on the document while open closes the
   menu on a press outside, not cancelably, leaving focus where the press puts it; `focusout`
   to an element outside does the same. `mousedown` on the menu is prevented, so pressing a
@@ -372,7 +377,8 @@ disabled. All pass in Chromium, Firefox, and WebKit; the full suite is 750 in ea
 - `minnow-select` was first dispatched from a bubble listener on the host, which ran before page
   listeners added to the host itself, contradicting the documented order. It now fires from
   `window`. **Limit (for the docs):** a page listener that stops the click's propagation also
-  stops `minnow-select`.
+  stops `minnow-select`. (Superseded 2026-12-05 by decision N: a stopped click is chosen just
+  after it.)
 - The global `HTMLElementEventMap` already types `minnow-select` with Tabs' detail, so Menu
   Button's detail type is exported (`MinnowMenuSelectEventDetail`) but not added to the map,
   as Dialog does for `minnow-close`.
@@ -486,7 +492,7 @@ No defects found.
 | Focus rules                                | the Stage 5 map, plus focus moved away in code; `toggle()` doesn't move focus                                              |
 | Properties (`open`, `disabled`, `label`)   | approved defaults; reflection; opens from markup, never while disabled; `toggle()`; label changes                          |
 | Item properties                            | defaults and reflection; `type` / `checked` / `disabled` updates; `value` and `checked` in `minnow-select`; `keyshortcuts` |
-| Events                                     | event flags; the activation order; cancelling open and close; `minnow-select` detail; the stopped-click limit              |
+| Events                                     | event flags; the activation order; cancelling open and close; `minnow-select` detail; stopped and cancelled clicks         |
 | Edge cases                                 | items added or hidden while open; code radio checks; removal while open; inside a shadow root; a tooltip                   |
 | Styling (Stage 6)                          | the 12 styling tests                                                                                                       |
 | axe                                        | closed, open, icon-only, disabled; dark, RTL, hints, unnamed group, inside a dialog                                        |
@@ -502,7 +508,7 @@ All pass three times in Chromium, Firefox, and WebKit; the full suite is 801 in 
   runnable examples (actions, checkbox and radio items in a group, shortcut hints with a disabled
   item, icons, an icon-only button with a tooltip, an item that opens a dialog, RTL, tokens,
   parts); listening for choices; API tables for all three elements; accessibility notes; known
-  limits (no submenus or links, a stopped click stops `minnow-select`, radio items checked in
+  limits (no submenus or links, a stopped click stops `minnow-select` (since changed, decision N), radio items checked in
   code); do and don't.
 - **Site:** Menu Button joined the Actions group, with an illustration, and left the planned
   list; the home page says "Twelve built, twenty planned". `npm run docs:build` passes.
@@ -757,3 +763,31 @@ Approved as drafted on 2026-11-29: each decision below is the recommended option
   - **Approved:** the `end` hint is visual only, left out of the item's name; a `keyshortcuts`
     property announces the shortcut (`aria-keyshortcuts`) when the author says the key works.
   - Alternative: leave the hint in the name.
+
+**Found in the component API audit, fixed on 2026-12-05 ("Yes, fix the bugs"):**
+
+- **M. Form association.** The host is form-associated with no value, so a `<fieldset disabled>`
+  disables it (computed in `willUpdate` with `src/internal/fieldset-disabled.ts`, CLAUDE.md
+  section 5) and an external `<label for>` reaches it, as with a native `<button type="button">`.
+  It never submits or resets its form; `form` is read-only. No `name`: nothing is submitted.
+- **N. Click behavior** (Button's decision 10, through `src/internal/activation.ts`):
+  - `el.click()` and a `<label for>` aimed at the host are forwarded to the inner button, so
+    they open the menu.
+  - The button opens or closes only if the page didn't cancel its `click`.
+  - An item's choice (its `checked` change and `minnow-select`) waits until the page's listeners
+    have seen the click, and a cancelled click chooses nothing, as a cancelled click leaves a
+    native checkbox as it was. The menu still closes and focuses the button first (decision F).
+    A stopped click is chosen just after it, so `checked` and `minnow-select` always agree.
+    Shared with Menubar in `chooseAfterClick()` (`src/internal/menu-activation.ts`).
+
+**Approved on 2026-12-05 ("Make variant, size and pill real attributes"):**
+
+- **O. Button's appearance attributes.** The audit found that `variant`, `size`, and `pill`
+  already styled the button through Button's styles (decision H), with no property, type, docs,
+  or warning. They are now real properties with Button's values, converters, and reflection
+  (button.spec.md decisions 9, 11, and 12), sharing `BUTTON_VARIANTS` and `BUTTON_SIZES` from
+  `src/components/button/button-appearance.ts` (so importing them doesn't register
+  `<minnow-button>`). They change only the button: the menu and its items look the same in
+  every variant and size. The chevron follows the size's text size (12px at `xs` to 20px at
+  `xl`); at `m` it keeps `--minnow-control-size`. Unknown values show the default and warn, naming
+  `minnow-menu-button`. Recorded as an exception in CLAUDE.md section 6.
