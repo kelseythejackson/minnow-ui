@@ -4,7 +4,7 @@ import { customElement, property, state } from 'lit/decorators.js';
 import { repeat } from 'lit/directives/repeat.js';
 import { actAfterClick, forwardHostClick } from '../../internal/activation.js';
 import { descriptionTarget } from '../../internal/describedby-controller.js';
-import { FieldMixin } from '../../internal/field.js';
+import { FieldMixin, errorIcon } from '../../internal/field.js';
 import { FormControlMixin, type FormValue } from '../../internal/form-control.js';
 import { LocalizeController } from '../../internal/localize.js';
 import { styles } from './file-upload.styles.js';
@@ -217,6 +217,8 @@ const removeIcon = svg`<svg viewBox="0 0 16 16" width="16" height="16" fill="non
  * @cssprop --minnow-file-upload-type-color - The extension text. Falls back to `--minnow-color-text-subtle`.
  * @cssprop --minnow-file-upload-file-size-color - The size text. Falls back to `--minnow-color-text-subtle`.
  * @cssprop --minnow-file-upload-file-size-font-size - The size text's size (also `-line-height`, `-font-weight`, `-letter-spacing`). Falls back to `--minnow-type-caption-font-size`.
+ * @cssprop --minnow-file-upload-hint-font-size - The hint's size (also `-line-height`, `-font-weight`, `-letter-spacing`). Falls back to `--minnow-type-body-sm-font-size`.
+ * @cssprop --minnow-file-upload-error-font-size - The error's and the rejections' size (also `-line-height`, `-font-weight`, `-letter-spacing`). Falls back to `--minnow-type-body-sm-font-size`.
  * @cssprop --minnow-file-upload-rejection-bg - A refused file's row. Falls back to `--minnow-color-danger-bg`.
  *
  * @prop {(status: MinnowFileUploadStatus) => string} statusFormatter - The status announced after a change: `{ kind: 'added', count }`, `{ kind: 'removed', name }`, or `{ kind: 'duplicate', name }`. Default: the locale's `filesAdded` ("2 files added"), `fileRemoved` ("report.pdf removed"), and `fileAlreadyChosen` ("report.pdf is already chosen") terms.
@@ -660,9 +662,13 @@ export class MinnowFileUpload extends FieldMixin(FormControlMixin(LitElement)) {
               ? this.localize.term('dropToAdd', this.dragCount)
               : hasFiles
                 ? this.localize.term('filesChosen', files.length)
-                : html`<slot name="drop-text"
-                    >${this.localize.term('dropFiles', this.multiple)}</slot
-                  >`
+                : html`<span class="fine"
+                      ><slot name="drop-text"
+                        >${this.localize.term('dropFiles', this.multiple)}</slot
+                      ></span
+                    ><span class="coarse"
+                      >${this.localize.term('noFileChosen', this.multiple)}</span
+                    >`
           }
         </span>
         <div part="hint" ?hidden=${!this.hasHint}>
@@ -679,7 +685,7 @@ export class MinnowFileUpload extends FieldMixin(FormControlMixin(LitElement)) {
         </button>
         ${
           hasFiles
-            ? html`<ul part="list" aria-label=${this.localize.term('chosenFiles')}>
+            ? html`<ul part="list" role="list" aria-label=${this.localize.term('chosenFiles')}>
                 ${repeat(
                   files,
                   (file) => file,
@@ -704,9 +710,13 @@ export class MinnowFileUpload extends FieldMixin(FormControlMixin(LitElement)) {
         }
         ${
           this.rejections.length
-            ? html`<ul part="rejections">
+            ? html`<ul part="rejections" role="list">
                 ${this.rejections.map(
-                  (r) => html`<li>${this.rejectionText(r.file, r.reason)}</li>`,
+                  (r) =>
+                    html`<li>
+                      <span class="rejection-icon" aria-hidden="true">${errorIcon}</span
+                      ><span>${this.rejectionText(r.file, r.reason)}</span>
+                    </li>`,
                 )}
               </ul>`
             : nothing

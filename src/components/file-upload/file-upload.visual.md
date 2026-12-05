@@ -252,10 +252,20 @@ label, hint, and error, `--minnow-focus-ring-*`, and `--minnow-motion-duration-s
 `file-name`, `file-size`, `remove`, `rejections`, `error`, `status`, `input`. The 30rem narrow
 breakpoint isn't a token (a custom property can't feed a container query).
 
+## 7b. Built differences (Stage 6, 2026-12-05)
+
+- "Choose files" has no raised-key shadow: Button became flat, with `--minnow-button-shadow` as a
+  theme hook, and the trigger follows Button.
+- The 2px edge in drag-over and user-invalid is the 1px border plus a 1px outline just inside it,
+  so the content doesn't move when it thickens.
+- The hint and error type come through `--minnow-file-upload-hint-*` and
+  `--minnow-file-upload-error-*` (CLAUDE.md section 4), falling back to body-sm as drawn.
+
 ## 8. Open items
 
-1. The compact upload icon (20px) has no size token. Recommendation: keep 24px in compact unless
-   Stage 6 finds a fitting token.
-2. Extension text at the caption size may need a tile larger than 32px (section 2.2). Check in
-   Stage 6.
+1. The compact upload icon (20px) has no size token. **Resolved in Stage 6:** it stays 24px in
+   compact (`--minnow-file-upload-icon-size` can set it).
+2. Extension text at the caption size may need a tile larger than 32px (section 2.2). **Resolved
+   in Stage 6:** the tile is 32px at least, with inline padding, so it grows only for a long
+   extension ("JPEG", "DOCX" fit).
 3. Follow-up: re-sync the Figma Loft variables from `tokens.css` (assumption 4).

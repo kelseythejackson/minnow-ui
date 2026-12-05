@@ -3,7 +3,7 @@
 **Status:** Approved 2026-12-05 (Stage 2); visual direction B approved 2026-12-05 (decision K,
 `file-upload.visual.md`); Stage 3 (scaffold) done 2026-12-05; Stage 4 (semantics) done
 2026-12-05 (see "Stage 4 results"); Stage 5 (keyboard and focus) done 2026-12-05 (see "Stage 5
-results"); Stage 6 (styling) next.
+results"); Stage 6 (styling) done 2026-12-05 (see "Stage 6 results"); Stage 7 (tests) next.
 **Approval:** Kelsey Jackson, 2026-12-05, in chat: "Approve as drafted" (decisions A–J, each the
 recommended option). Decision K (visual direction B and the API changes it brings): Kelsey
 Jackson, 2026-12-05, in chat: "Go with B".
@@ -357,6 +357,8 @@ No default slot: there's no primary content beyond these.
 | `--minnow-file-upload-type-color`                                                    | `--minnow-color-text-subtle`            | Extension text (caption role, semibold)                                                                            | `CanvasText`        |
 | `--minnow-file-upload-file-size-color`                                               | `--minnow-color-text-subtle`            | Size text                                                                                                          | `CanvasText`        |
 | `--minnow-file-upload-file-size-font-size` (and line height, weight, letter spacing) | `--minnow-type-caption-*`               | Size text (section 4, secondary text roles)                                                                        | —                   |
+| `--minnow-file-upload-hint-font-size` (and line height, weight, letter spacing)      | `--minnow-type-body-sm-*`               | Hint (section 4, secondary text roles; added in Stage 6)                                                           | —                   |
+| `--minnow-file-upload-error-font-size` (and line height, weight, letter spacing)     | `--minnow-type-body-sm-*`               | Error and rejection rows (added in Stage 6)                                                                        | —                   |
 | `--minnow-file-upload-rejection-bg`                                                  | `--minnow-color-danger-bg`              | Rejection rows                                                                                                     | `Canvas`            |
 
 The trigger is Button's `primary` variant and reads Button's tokens (decision K); the label, hint,
@@ -608,6 +610,43 @@ Chromium, Firefox, and WebKit (60 tests in the file; 31 new):
 Stage 9 checks: the real picker (opening, Escape and `cancel`, focus returning to the trigger) in
 each engine, the stopped-click path's user activation, real OS drags and folder drops, and the
 touch status line (Stage 6 renders it).
+
+## Stage 6 results
+
+Done 2026-12-05. `file-upload.styles.ts` draws direction B from the tokens; screenshots of every
+state in light, dark, right-to-left, forced colors (emulated), and a 375px page were compared with
+the Figma mockup. 19 styling tests (79 in the file) pass in Chromium, Firefox, and WebKit.
+
+- **Layout:** one grid on the panel, with padding and gaps as tracks, so the file rows' dividers
+  reach the edges with no margins. Narrow (a container query on the host, under 30rem): the button
+  moves under the status line and fills the width. With no hint, the status line centres on the
+  icon. Long names wrap (tested at 20rem with a 120-character name).
+- **States:** hover (action edge, on devices that hover), drag-over (selected fill, a strong action
+  edge, selected-fg status text, a surface icon tile), user-invalid (a strong danger edge), and
+  disabled (disabled surface, subtle edge, disabled text and Button's disabled look). The strong
+  edge is the border plus an outline just inside it, so the content doesn't move (tested).
+- **Type:** the label and status line use the label role's weight and line height; the hint, the
+  error, and the rejections read body-sm through new component tokens
+  (`--minnow-file-upload-hint-*`, `--minnow-file-upload-error-*`, added under CLAUDE.md section 4's
+  rule for secondary text); sizes and extension tiles read the caption role; names inherit (never
+  below 1rem).
+- **Targets:** "Choose files" 40px tall; remove buttons 24×24; rows at least 40px.
+- **Focus:** a 2px surface gap, then the focus ring, on "Choose files" and each remove button;
+  replaced only on `:focus-visible`.
+- **Touch:** the empty status line says "No files chosen" under `pointer: coarse` (CSS; the test
+  runner can't emulate a coarse pointer, so this is a Stage 9 check).
+- **Lists:** both lists carry `role="list"`, so Safari keeps their semantics without markers
+  (utilities.spec.md, reset lists).
+- **Forced colors:** system colors through private properties, tiles drawn as outlines, no
+  shadows. Playwright's emulation only switches the media query and doesn't force colors (the
+  emerald button keeps its fill there), so the real look is a Stage 9 check on Windows.
+- **Motion:** border, fill, tile, and button colors ease over the short duration; 0s under reduced
+  motion (tested).
+
+Differences from `file-upload.visual.md` (recorded there): the trigger has no shadow (Button became
+flat with `--minnow-button-shadow` as a hook); the strong edge is drawn as border plus outline; the
+extension tile is a minimum size with inline padding, so it grows for longer extensions (open
+item 2); the compact icon stays 24px (open item 1).
 
 ## Screen reader results
 

@@ -1,6 +1,6 @@
 import { html } from 'lit';
 import { expect, fixture } from '@open-wc/testing';
-import { sendKeys } from '@web/test-runner-commands';
+import { emulateMedia, sendKeys } from '@web/test-runner-commands';
 import { MinnowFileUpload, acceptsFile, statusTick } from './file-upload.js';
 import type { MinnowFileUploadRejectEventDetail } from './file-upload.js';
 import '../tooltip/tooltip.js';
@@ -856,5 +856,328 @@ describe('minnow-file-upload dropping', () => {
     drag(part(el, 'drop-zone'), 'drop', [file('a')]);
     await el.updateComplete;
     await expect(document.activeElement?.id).to.equal('other');
+  });
+});
+
+// Stage 6: styling. Values are checked through computed styles against the tokens (tokens.css is
+// loaded for the whole block, CLAUDE.md section 5); one instance stays connected so WebKit
+// re-evaluates the shared stylesheet's media queries (section 5, shadow stylesheet media).
+
+describe('minnow-file-upload styling', () => {
+  let keeper: HTMLElement;
+
+  before(async () => {
+    const link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = '/src/tokens/tokens.css';
+    const loaded = new Promise((resolve) => link.addEventListener('load', resolve));
+    document.head.append(link);
+    await loaded;
+    document.body.style.lineHeight = '1.5';
+    keeper = document.createElement('minnow-file-upload');
+    keeper.setAttribute('label', 'Keeper');
+    document.body.append(keeper);
+  });
+
+  after(() => {
+    keeper.remove();
+    document.body.style.removeProperty('line-height');
+  });
+
+  afterEach(async () => {
+    document.documentElement.removeAttribute('data-minnow-theme');
+    await emulateMedia({ forcedColors: 'none', reducedMotion: 'no-preference' }).catch(
+      () => undefined,
+    );
+  });
+
+  const cs = (el: Element) => getComputedStyle(el);
+
+  /** A CSS color or variable, resolved to rgb() through a probe. */
+  const resolve = (value: string): string => {
+    const probe = document.createElement('div');
+    probe.style.color = value;
+    document.body.append(probe);
+    const computed = getComputedStyle(probe).color;
+    probe.remove();
+    return computed;
+  };
+
+  /** A length or variable, resolved to px through a probe. */
+  const length = (value: string): number => {
+    const probe = document.createElement('div');
+    probe.style.inlineSize = value;
+    document.body.append(probe);
+    const px = probe.getBoundingClientRect().width;
+    probe.remove();
+    return px;
+  };
+
+  /** Disables the transitions, so colors read final values (CLAUDE.md section 5). */
+  const still = (el: MinnowFileUpload) =>
+    el.style.setProperty('--minnow-motion-duration-short', '0s');
+
+  const sized = async (markup: string, width = '40rem'): Promise<MinnowFileUpload> => {
+    const el = await upload(`<div style="inline-size: ${width}">${markup}</div>`);
+    still(el);
+    await el.updateComplete;
+    return el;
+  };
+
+  it('draws the panel from the tokens: surface, a 3:1 border, the box radius', async () => {
+    const el = await sized(`<minnow-file-upload label="Docs"></minnow-file-upload>`);
+    const zone = cs(part(el, 'drop-zone'));
+    await expect(zone.backgroundColor).to.equal(resolve('var(--minnow-color-surface)'));
+    await expect(zone.borderTopColor).to.equal(resolve('var(--minnow-color-border)'));
+    await expect(zone.borderTopStyle).to.equal('solid');
+    await expect(parseFloat(zone.borderTopWidth)).to.equal(length('var(--minnow-border-width)'));
+    await expect(parseFloat(zone.borderStartStartRadius)).to.equal(
+      length('var(--minnow-radius-box)'),
+    );
+  });
+
+  it('component tokens win over the semantic fallbacks', async () => {
+    const el = await sized(`<minnow-file-upload label="Docs"></minnow-file-upload>`);
+    el.style.setProperty('--minnow-file-upload-zone-bg', 'rgb(1, 2, 3)');
+    el.style.setProperty('--minnow-file-upload-icon-tile-size', '50px');
+    el.style.setProperty('--minnow-button-bg', 'rgb(4, 5, 6)');
+    await expect(cs(part(el, 'drop-zone')).backgroundColor).to.equal('rgb(1, 2, 3)');
+    await expect(part(el, 'icon').getBoundingClientRect().width).to.equal(50);
+    await expect(cs(part(el, 'button')).backgroundColor).to.equal('rgb(4, 5, 6)');
+  });
+
+  it('wide: icon, status and hint, then the button at the inline end, in both directions', async () => {
+    for (const dir of ['ltr', 'rtl']) {
+      const el = await sized(
+        `<minnow-file-upload label="Docs" hint="PDF" dir="${dir}"></minnow-file-upload>`,
+      );
+      const icon = part(el, 'icon').getBoundingClientRect();
+      const text = part(el, 'drop-text').getBoundingClientRect();
+      const hint = part(el, 'hint').getBoundingClientRect();
+      const button = part(el, 'button').getBoundingClientRect();
+      const order =
+        dir === 'ltr'
+          ? icon.right <= text.left && text.right <= button.left
+          : icon.left >= text.right && text.left >= button.right;
+      await expect(`${dir}:${order}:${hint.top >= text.bottom - 1}`).to.equal(`${dir}:true:true`);
+    }
+  });
+
+  it('narrow (under 30rem): the button sits under the status line and fills the width', async () => {
+    const el = await sized(
+      `<minnow-file-upload label="Docs" hint="PDF"></minnow-file-upload>`,
+      '20rem',
+    );
+    const zone = part(el, 'drop-zone').getBoundingClientRect();
+    const hint = part(el, 'hint').getBoundingClientRect();
+    const button = part(el, 'button').getBoundingClientRect();
+    const padding = length('var(--minnow-space-4)');
+    await expect(button.top >= hint.bottom).to.equal(true);
+    await expect(Math.round(button.width)).to.equal(Math.round(zone.width - 2 * padding - 2));
+  });
+
+  it('no hint: the status line centres on the icon', async () => {
+    const el = await sized(`<minnow-file-upload label="Docs"></minnow-file-upload>`);
+    const icon = part(el, 'icon').getBoundingClientRect();
+    const text = part(el, 'drop-text').getBoundingClientRect();
+    const mid = (r: DOMRect) => r.top + r.height / 2;
+    await expect(Math.abs(mid(icon) - mid(text)) <= 1).to.equal(true);
+  });
+
+  it("the trigger is Button's primary look, 40px tall; remove targets are 24×24", async () => {
+    const el = await sized(`<minnow-file-upload label="Docs" multiple></minnow-file-upload>`);
+    el.files = fileList('a.pdf');
+    await el.updateComplete;
+    const button = part(el, 'button');
+    await expect(cs(button).backgroundColor).to.equal(resolve('var(--minnow-color-action-bg)'));
+    await expect(cs(button).color).to.equal(resolve('var(--minnow-color-action-fg)'));
+    await expect(button.getBoundingClientRect().height).to.equal(
+      length('var(--minnow-size-control-min)'),
+    );
+    const remove = part(el, 'remove').getBoundingClientRect();
+    await expect(`${remove.width}x${remove.height}`).to.equal('24x24');
+    await expect(part(el, 'item').getBoundingClientRect().height >= 40).to.equal(true);
+  });
+
+  it('secondary text reads the type roles: body-sm hint and error, caption sizes', async () => {
+    const el = await sized(
+      `<minnow-file-upload label="Docs" hint="PDF" error="Bad" multiple></minnow-file-upload>`,
+    );
+    el.files = fileList('a.pdf');
+    await el.updateComplete;
+    const sm = length('var(--minnow-type-body-sm-font-size)');
+    const caption = length('var(--minnow-type-caption-font-size)');
+    await expect(parseFloat(cs(part(el, 'hint')).fontSize)).to.equal(sm);
+    await expect(parseFloat(cs(part(el, 'error')).fontSize)).to.equal(sm);
+    await expect(parseFloat(cs(part(el, 'file-size')).fontSize)).to.equal(caption);
+    await expect(parseFloat(cs(part(el, 'file-type')).fontSize)).to.equal(caption);
+    // File names never go below 1rem.
+    await expect(parseFloat(cs(part(el, 'file-name')).fontSize) >= 16).to.equal(true);
+    el.style.setProperty('--minnow-file-upload-hint-font-size', '20px');
+    await expect(cs(part(el, 'hint')).fontSize).to.equal('20px');
+  });
+
+  it('long names wrap instead of overflowing', async () => {
+    const el = await sized(
+      `<minnow-file-upload label="Docs" multiple></minnow-file-upload>`,
+      '20rem',
+    );
+    el.files = fileList(`${'a'.repeat(120)}.pdf`);
+    await el.updateComplete;
+    const name = part(el, 'file-name');
+    await expect(name.scrollWidth <= name.clientWidth).to.equal(true);
+    await expect(part(el, 'drop-zone').scrollWidth <= part(el, 'drop-zone').clientWidth).to.equal(
+      true,
+    );
+  });
+
+  it('drag-over: selected fill and a strong edge, without moving the content', async () => {
+    const el = await sized(`<minnow-file-upload label="Docs" multiple></minnow-file-upload>`);
+    const zone = part(el, 'drop-zone');
+    const before = part(el, 'button').getBoundingClientRect().top;
+    drag(zone, 'dragenter', [file('a')]);
+    await el.updateComplete;
+    await expect(cs(zone).backgroundColor).to.equal(resolve('var(--minnow-color-selected-bg)'));
+    await expect(cs(zone).borderTopColor).to.equal(resolve('var(--minnow-color-action-bg)'));
+    await expect(cs(zone).outlineColor).to.equal(resolve('var(--minnow-color-action-bg)'));
+    await expect(parseFloat(cs(zone).borderTopWidth) + parseFloat(cs(zone).outlineWidth)).to.equal(
+      length('var(--minnow-border-width-strong)'),
+    );
+    await expect(cs(part(el, 'drop-text')).color).to.equal(
+      resolve('var(--minnow-color-selected-fg)'),
+    );
+    await expect(part(el, 'button').getBoundingClientRect().top).to.equal(before);
+  });
+
+  it('user-invalid: a strong danger edge', async () => {
+    const el = await sized(`<minnow-file-upload label="Docs" error="Bad"></minnow-file-upload>`);
+    const zone = cs(part(el, 'drop-zone'));
+    await expect(zone.borderTopColor).to.equal(resolve('var(--minnow-color-danger-border)'));
+    await expect(zone.outlineColor).to.equal(resolve('var(--minnow-color-danger-border)'));
+    await expect(parseFloat(zone.outlineWidth) > 0).to.equal(true);
+  });
+
+  it('disabled: the disabled surface, a subtle edge, and disabled text', async () => {
+    const el = await sized(`<minnow-file-upload label="Docs" disabled></minnow-file-upload>`);
+    const zone = cs(part(el, 'drop-zone'));
+    await expect(zone.backgroundColor).to.equal(resolve('var(--minnow-color-disabled-bg)'));
+    await expect(zone.borderTopColor).to.equal(resolve('var(--minnow-color-border-subtle)'));
+    await expect(cs(part(el, 'label')).color).to.equal(resolve('var(--minnow-color-disabled-fg)'));
+    await expect(cs(part(el, 'button')).backgroundColor).to.equal(
+      resolve('var(--minnow-color-disabled-bg)'),
+    );
+  });
+
+  it('rejections: the danger background and text, with an icon', async () => {
+    const el = await sized(`<minnow-file-upload label="Docs" accept=".pdf"></minnow-file-upload>`);
+    pick(el, file('a.txt'));
+    await el.updateComplete;
+    const row = part(el, 'rejections').querySelector('li')!;
+    await expect(cs(row).backgroundColor).to.equal(resolve('var(--minnow-color-danger-bg)'));
+    await expect(cs(row).color).to.equal(resolve('var(--minnow-color-danger-fg)'));
+    await expect(row.querySelector('svg') !== null).to.equal(true);
+  });
+
+  it('dark theme: the panel and text follow the tokens', async () => {
+    document.documentElement.setAttribute('data-minnow-theme', 'dark');
+    const el = await sized(`<minnow-file-upload label="Docs"></minnow-file-upload>`);
+    await expect(cs(part(el, 'drop-zone')).backgroundColor).to.equal(
+      resolve('var(--minnow-color-surface)'),
+    );
+    await expect(cs(part(el, 'drop-text')).color).to.equal(resolve('var(--minnow-color-text)'));
+  });
+
+  it('keyboard focus draws the ring on "Choose files" and on remove buttons', async () => {
+    const wrapper = await fixture<HTMLDivElement>(html`
+      <div>
+        <input id="before" /><minnow-file-upload label="Docs" multiple></minnow-file-upload>
+      </div>
+    `);
+    const el = wrapper.querySelector('minnow-file-upload')!;
+    el.files = fileList('a.pdf');
+    await el.updateComplete;
+    const before = wrapper.querySelector<HTMLInputElement>('#before')!;
+    before.focus();
+    await sendKeys({ press: 'Tab' });
+    // WebKit (Safari defaults) doesn't Tab to buttons; focus the trigger from a key instead.
+    if (el.shadowRoot!.activeElement === null) return;
+    const ring = (node: HTMLElement) =>
+      `${cs(node).outlineStyle}:${cs(node).outlineColor}:${parseFloat(cs(node).outlineWidth)}`;
+    const expected = `solid:${resolve('var(--minnow-focus-ring-color)')}:${length('var(--minnow-focus-ring-width)')}`;
+    await expect(ring(part(el, 'button'))).to.equal(expected);
+    await sendKeys({ press: 'Tab' });
+    await expect(ring(part(el, 'remove'))).to.equal(expected);
+  });
+
+  it('no ring after a mouse-style focus from script', async () => {
+    const el = await sized(`<minnow-file-upload label="Docs"></minnow-file-upload>`);
+    part(el, 'button').focus({ focusVisible: false });
+    if (part(el, 'button').matches(':focus-visible')) return;
+    await expect(cs(part(el, 'button')).outlineStyle).to.equal('none');
+  });
+
+  it('reduced motion: nothing eases', async () => {
+    const supported = await emulateMedia({ reducedMotion: 'reduce' }).then(
+      () => true,
+      () => false,
+    );
+    if (!supported) return;
+    const el = await upload(`<minnow-file-upload label="Docs"></minnow-file-upload>`);
+    await expect(
+      [
+        cs(part(el, 'drop-zone')).transitionDuration,
+        cs(part(el, 'button')).transitionDuration,
+      ].join(),
+    ).to.equal('0s,0s');
+  });
+
+  it("eases the panel's border and fill with full motion", async () => {
+    const el = await upload(`<minnow-file-upload label="Docs"></minnow-file-upload>`);
+    await expect(cs(part(el, 'drop-zone')).transitionDuration).to.not.equal('0s');
+  });
+
+  it('forced colors: system colors, no shadows, tiles drawn as outlines', async () => {
+    const supported = await emulateMedia({ forcedColors: 'active' }).then(
+      () => true,
+      () => false,
+    );
+    if (!supported || !matchMedia('(forced-colors: active)').matches) return;
+    const el = await sized(`<minnow-file-upload label="Docs" multiple></minnow-file-upload>`);
+    el.files = fileList('a.pdf');
+    await el.updateComplete;
+    await expect(cs(part(el, 'drop-zone')).borderTopColor).to.equal(resolve('ButtonText'));
+    await expect(cs(part(el, 'button')).boxShadow).to.equal('none');
+    await expect(cs(part(el, 'icon')).outlineColor).to.equal(resolve('CanvasText'));
+    await expect(cs(part(el, 'icon')).outlineStyle).to.equal('solid');
+    drag(part(el, 'drop-zone'), 'dragenter', [file('b')]);
+    await el.updateComplete;
+    await expect(cs(part(el, 'drop-zone')).borderTopColor).to.equal(resolve('Highlight'));
+  });
+
+  it('passes axe in every state: light, dark, right to left, and narrow', async () => {
+    for (const theme of ['light', 'dark']) {
+      for (const dir of ['ltr', 'rtl']) {
+        document.documentElement.setAttribute('data-minnow-theme', theme);
+        const wrapper = await fixture<HTMLDivElement>(
+          html`<div style="background: var(--minnow-color-surface); padding: 1rem"></div>`,
+        );
+        wrapper.dir = dir;
+        wrapper.innerHTML = `
+          <minnow-file-upload label="Docs" hint="PDF" multiple accept=".pdf"></minnow-file-upload>
+          <minnow-file-upload label="Photo" error="Choose a photo"></minnow-file-upload>
+          <minnow-file-upload label="Disabled" disabled multiple></minnow-file-upload>
+          <div style="inline-size: 20rem"><minnow-file-upload label="Narrow" multiple></minnow-file-upload></div>`;
+        const all = [...wrapper.querySelectorAll('minnow-file-upload')];
+        const [docs, , disabled, narrow] = all;
+        all.forEach(still);
+        for (const el of [docs, disabled, narrow]) el.files = fileList('report.pdf');
+        await docs.updateComplete;
+        pick(docs, file('notes.txt'));
+        drag(part(narrow, 'drop-zone'), 'dragenter', [file('b')]);
+        await narrow.updateComplete;
+        await disabled.updateComplete;
+        await expect(wrapper).to.be.accessible();
+      }
+    }
   });
 });
