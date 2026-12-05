@@ -294,6 +294,122 @@ export const illustrations = {
     lines: ['<path d="M36 42h34"/>', '<path d="M36 52h46"/>', '<path d="M36 62h26"/>'],
     onKey: [],
   },
+  // Planned components (CLAUDE.md section 9), shown on the planned page.
+  popover: {
+    shapes: ['<rect x="40" y="8" width="68" height="42" rx="6"/>'],
+    key: ['<rect x="12" y="54" width="36" height="18" rx="5"/>'],
+    lines: ['<path d="M50 22h28"/>', '<path d="M50 33h42"/>', '<path d="M94 16l6 6M100 16l-6 6"/>'],
+    onKey: ['<path d="M20 63h20"/>'],
+  },
+  toast: {
+    shapes: ['<rect x="32" y="10" width="76" height="22" rx="6"/>'],
+    key: ['<rect x="20" y="40" width="88" height="28" rx="6"/>'],
+    lines: ['<path d="M42 21h40"/>'],
+    onKey: ['<path d="M32 54h46"/>', '<path d="M92 51l6 6M98 51l-6 6"/>'],
+  },
+  drawer: {
+    shapes: ['<rect x="8" y="8" width="104" height="64" rx="6" stroke-dasharray="4 4"/>'],
+    key: ['<rect x="66" y="8" width="46" height="64" rx="6"/>'],
+    lines: ['<path d="M58 34l-6 6 6 6"/>', '<path d="M20 26h24"/>', '<path d="M20 36h18"/>'],
+    onKey: ['<path d="M76 22h26"/>', '<path d="M76 32h20"/>', '<path d="M76 42h24"/>'],
+  },
+  badge: {
+    shapes: ['<rect x="18" y="28" width="66" height="34" rx="7"/>'],
+    key: ['<rect x="70" y="14" width="34" height="20" rx="10"/>'],
+    lines: ['<path d="M32 45h30"/>'],
+    onKey: ['<path d="M80 24h14"/>'],
+  },
+  tag: {
+    shapes: ['<rect x="10" y="30" width="46" height="20" rx="10"/>'],
+    key: ['<rect x="62" y="30" width="48" height="20" rx="10"/>'],
+    lines: ['<path d="M20 40h16"/>', '<path d="M42 37l6 6M48 37l-6 6"/>'],
+    onKey: ['<path d="M72 40h16"/>', '<path d="M95 37l6 6M101 37l-6 6"/>'],
+  },
+  avatar: {
+    shapes: ['<circle cx="82" cy="40" r="20"/>'],
+    key: ['<circle cx="38" cy="40" r="20"/>'],
+    lines: ['<path d="M72 46l5-12 5 12M74 42h6"/>', '<path d="M88 34v12h7"/>'],
+    onKey: ['<circle cx="38" cy="35" r="6"/>', '<path d="M27 54a12 10 0 0 1 22 0"/>'],
+  },
+  icon: {
+    shapes: [],
+    key: [
+      '<path d="M60 17L66.2 32.5L82.8 33.6L70 44.2L74.1 60.4L60 51.5L45.9 60.4L50 44.2L37.2 33.6L53.8 32.5Z"/>',
+    ],
+    lines: [
+      '<path d="M22 22v10M17 27h10"/>',
+      '<path d="M98 50v10M93 55h10"/>',
+      '<circle cx="96" cy="22" r="2.5"/>',
+    ],
+    onKey: [],
+  },
+  pagination: {
+    shapes: [
+      '<rect x="26" y="30" width="18" height="20" rx="4"/>',
+      '<rect x="76" y="30" width="18" height="20" rx="4"/>',
+    ],
+    key: ['<rect x="51" y="30" width="18" height="20" rx="4"/>'],
+    lines: [
+      '<path d="M17 34l-6 6 6 6"/>',
+      '<path d="M103 34l6 6-6 6"/>',
+      '<path d="M35 35v10"/>',
+      '<path d="M85 35v10"/>',
+    ],
+    onKey: ['<path d="M60 35v10"/>'],
+  },
+  'file-upload': {
+    shapes: ['<rect x="12" y="6" width="96" height="42" rx="6" stroke-dasharray="4 4"/>'],
+    key: ['<rect x="12" y="54" width="96" height="20" rx="5"/>'],
+    lines: ['<path d="M60 38V18"/>', '<path d="M53 25l7-7 7 7"/>'],
+    onKey: ['<path d="M22 64h40"/>', '<path d="M88 64l3 3 7-7"/>'],
+  },
+  'command-palette': {
+    shapes: [
+      '<rect x="8" y="8" width="104" height="64" rx="6" stroke-dasharray="4 4"/>',
+      '<rect x="22" y="14" width="76" height="52" rx="6"/>',
+    ],
+    key: ['<rect x="28" y="36" width="64" height="11" rx="3"/>'],
+    lines: [
+      '<path d="M22 30h76"/>',
+      '<circle cx="32" cy="21.5" r="3.5"/>',
+      '<path d="M34.5 24l2.5 2.5"/>',
+      '<path d="M44 22h30"/>',
+      '<path d="M34 57h28"/>',
+    ],
+    onKey: ['<path d="M34 41.5h36"/>'],
+  },
+  'date-picker': {
+    shapes: ['<rect x="20" y="8" width="80" height="64" rx="6"/>'],
+    key: ['<rect x="67" y="43" width="14" height="14" rx="4"/>'],
+    lines: [
+      '<path d="M20 26h80"/>',
+      '<path d="M46 17h28"/>',
+      '<path d="M32 14l-3 3 3 3"/>',
+      '<path d="M88 14l3 3-3 3"/>',
+      // Days: a 5 x 3 grid of dots; the selected one (74, 50) is drawn over the key.
+      ...[38, 50, 62].flatMap((y) =>
+        [32, 46, 60, 74, 88]
+          .filter((x) => !(x === 74 && y === 50))
+          .map((x) => `<circle cx="${x}" cy="${y}" r="1.4"/>`),
+      ),
+    ],
+    onKey: ['<circle cx="74" cy="50" r="1.4"/>'],
+  },
+  'data-grid': {
+    shapes: ['<rect x="10" y="12" width="100" height="56" rx="5"/>'],
+    key: ['<rect x="38" y="40" width="36" height="14" rx="2"/>'],
+    lines: [
+      '<path d="M10 26h100"/>',
+      '<path d="M10 54h100"/>',
+      '<path d="M10 40h28M74 40h36"/>',
+      '<path d="M38 12v28M38 54v14"/>',
+      '<path d="M74 12v28M74 54v14"/>',
+      '<path d="M46 19h18"/>',
+      '<path d="M82 19h18"/>',
+      '<path d="M20 47l3 3 5-6"/>',
+    ],
+    onKey: ['<path d="M46 47h18"/>'],
+  },
   theming: {
     shapes: [
       '<rect x="16" y="32" width="40" height="40" rx="8"/>',

@@ -939,8 +939,23 @@ kbd {
 /* ---------- Planned list ---------- */
 .minnow-planned li {
   display: grid;
-  gap: 0.1rem;
+  grid-template-columns: 8rem 1fr;
+  align-items: center;
+  gap: 0.5rem 1.25rem;
   margin-block-end: 1rem;
+}
+
+.minnow-planned__art {
+  display: flex;
+  justify-content: center;
+  padding: 0.75rem;
+  border-radius: var(--minnow-radius-box);
+  background-color: var(--minnow-color-surface-raised);
+}
+
+.minnow-planned__text {
+  display: grid;
+  gap: 0.1rem;
 }
 
 .minnow-planned span {
