@@ -937,6 +937,30 @@ describe('minnow-file-upload styling', () => {
     );
   });
 
+  it('keeps a minimum width in a shrink-to-fit parent, capped by a narrower container', async () => {
+    // Inline-size containment gives the host no width of its own: in a centred flex column (the
+    // docs site's example frame) it was 0px wide.
+    const centred = await upload(
+      `<form style="display: flex; flex-direction: column; align-items: center; inline-size: 40rem">
+        <minnow-file-upload label="CV"></minnow-file-upload>
+      </form>`,
+    );
+    await centred.updateComplete;
+    await expect(centred.getBoundingClientRect().width).to.equal(
+      length('var(--minnow-size-file-upload)'),
+    );
+    centred.style.setProperty('--minnow-file-upload-min-inline-size', '300px');
+    await expect(centred.getBoundingClientRect().width).to.equal(300);
+
+    const narrow = await upload(
+      `<div style="display: flex; flex-direction: column; align-items: center; inline-size: 200px">
+        <minnow-file-upload label="CV"></minnow-file-upload>
+      </div>`,
+    );
+    await narrow.updateComplete;
+    await expect(narrow.getBoundingClientRect().width).to.equal(200);
+  });
+
   it('component tokens win over the semantic fallbacks', async () => {
     const el = await sized(`<minnow-file-upload label="Docs"></minnow-file-upload>`);
     el.style.setProperty('--minnow-file-upload-zone-bg', 'rgb(1, 2, 3)');

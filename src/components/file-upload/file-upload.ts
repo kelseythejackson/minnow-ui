@@ -182,7 +182,7 @@ const removeIcon = svg`<svg viewBox="0 0 16 16" width="16" height="16" fill="non
  * @csspart file-type - The file's extension as text on a small tile. Hidden from screen readers.
  * @csspart file-name - The file's name; long names wrap.
  * @csspart file-size - The file's formatted size.
- * @csspart remove - The button that removes a file, named "Remove <file name>".
+ * @csspart remove - The button that removes a file, named for its file ("Remove report.pdf").
  * @csspart rejections - Files refused by the last pick or drop, with reasons (`<ul>`); cleared on the next change.
  * @csspart error - The error, with its icon.
  * @csspart status - The visually hidden live region that announces added, removed, and refused files.
@@ -193,6 +193,7 @@ const removeIcon = svg`<svg viewBox="0 0 16 16" width="16" height="16" fill="non
  * @cssstate has-files - At least one file is chosen.
  * @cssstate user-invalid - Invalid after the user changed the files or tried to submit.
  *
+ * @cssprop --minnow-file-upload-min-inline-size - The narrowest the element gets when nothing gives it a width (a centred flex column, an inline-block parent); never wider than its container. Falls back to `--minnow-size-file-upload` (20rem).
  * @cssprop --minnow-file-upload-gap - Space between the label, the panel, and the error. Falls back to `--minnow-space-2`.
  * @cssprop --minnow-file-upload-zone-bg - The panel's background. Falls back to `--minnow-color-surface`.
  * @cssprop --minnow-file-upload-zone-bg-dragover - The panel's background while files are dragged over it. Falls back to `--minnow-color-selected-bg`.

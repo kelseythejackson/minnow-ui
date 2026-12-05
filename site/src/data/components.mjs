@@ -362,6 +362,38 @@ export const components = [
     preview: null,
   },
   {
+    name: 'file-upload',
+    title: 'File Upload',
+    group: 'Form controls',
+    summary:
+      'Chooses files for a form, by button or by dropping, with a list to remove them and limits checked as they arrive.',
+    pattern: {
+      name: 'None; the Button pattern plus a native file input',
+      url: 'https://www.w3.org/WAI/ARIA/apg/patterns/button/',
+    },
+    native: '<button>, a list, and a hidden <input type="file"> for the picker and validity',
+    forms:
+      'Submits each file under name (an empty file when none); validated and reset like a native file input',
+    keys: [
+      [['Enter'], 'On "Choose files": opens the picker. On a remove button: removes that file'],
+      [['Space'], 'The same as Enter'],
+      [['Tab'], 'Moves through "Choose files", then each remove button'],
+    ],
+    semantics: [
+      ['Role', 'button, from a native <button> in the shadow root; a list of the chosen files'],
+      [
+        'Name',
+        'The label, then the button text: “Photo, Choose file” (hide-label hides the label)',
+      ],
+      ['Description', 'The hint, then the selection (“2 files chosen”), then the error'],
+      [
+        'Changes',
+        'Files added, removed, and refused, announced politely; focus kept after removal',
+      ],
+    ],
+    preview: null,
+  },
+  {
     name: 'slider',
     title: 'Slider',
     group: 'Form controls',
@@ -929,13 +961,6 @@ export const planned = [
     pattern: 'Link, in a navigation landmark',
     url: 'https://www.w3.org/WAI/ARIA/apg/patterns/link/',
     note: 'Page links with the current page marked',
-  },
-  {
-    name: 'file-upload',
-    title: 'File Upload',
-    pattern: 'None (a native file input)',
-    url: 'https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/file',
-    note: 'Choosing or dropping files, with a list and validity',
   },
   {
     name: 'command-palette',

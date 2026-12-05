@@ -4,7 +4,8 @@
 `file-upload.visual.md`); Stage 3 (scaffold) done 2026-12-05; Stage 4 (semantics) done
 2026-12-05 (see "Stage 4 results"); Stage 5 (keyboard and focus) done 2026-12-05 (see "Stage 5
 results"); Stage 6 (styling) done 2026-12-05 (see "Stage 6 results"); Stage 7 (tests) done 2026-12-05 (see
-"Stage 7 results"); Stage 8 (documentation) next.
+"Stage 7 results"); Stage 8 (documentation) done 2026-12-05 (see "Stage 8 results"); Stage 9
+(cross-browser and screen readers) next.
 **Approval:** Kelsey Jackson, 2026-12-05, in chat: "Approve as drafted" (decisions A–J, each the
 recommended option). Decision K (visual direction B and the API changes it brings): Kelsey
 Jackson, 2026-12-05, in chat: "Go with B".
@@ -334,33 +335,34 @@ No default slot: there's no primary content beyond these.
 
 ### Tokens
 
-| Component token                                                                      | Semantic fallback                       | Used for                                                                                                           | Forced-colors value |
-| ------------------------------------------------------------------------------------ | --------------------------------------- | ------------------------------------------------------------------------------------------------------------------ | ------------------- |
-| `--minnow-file-upload-gap`                                                           | `--minnow-space-2`                      | Space between label, panel, and error                                                                              | —                   |
-| `--minnow-file-upload-zone-bg`                                                       | `--minnow-color-surface`                | Panel background                                                                                                   | `Canvas`            |
-| `--minnow-file-upload-zone-bg-dragover`                                              | `--minnow-color-selected-bg`            | Panel background while dragging over                                                                               | `Canvas`            |
-| `--minnow-file-upload-zone-border-color`                                             | `--minnow-color-border`                 | Panel border (3:1 against the surface)                                                                             | `ButtonText`        |
-| `--minnow-file-upload-zone-border-color-hover`                                       | `--minnow-color-action-bg`              | Panel border under the pointer (as `--minnow-input-border-color-hover`)                                            | `Highlight`         |
-| `--minnow-file-upload-zone-border-color-dragover`                                    | `--minnow-color-action-bg`              | Panel border while dragging over                                                                                   | `Highlight`         |
-| `--minnow-file-upload-zone-border-width`                                             | `--minnow-border-width`                 | Border; `--minnow-border-width-strong` while dragging over and when user-invalid, so neither state is colour alone | —                   |
-| `--minnow-file-upload-zone-border-style`                                             | `solid` (a keyword, not a raw value)    | Border style                                                                                                       | —                   |
-| `--minnow-file-upload-zone-radius`                                                   | `--minnow-radius-box`                   | Panel corners                                                                                                      | —                   |
-| `--minnow-file-upload-zone-padding-block` / `-inline`                                | `--minnow-space-4` / `--minnow-space-4` | Header padding (compact: `--minnow-space-2` / `--minnow-space-3`)                                                  | —                   |
-| `--minnow-file-upload-icon-bg`                                                       | `--minnow-color-selected-bg`            | Icon tile (surface while dragging over)                                                                            | `Canvas`            |
-| `--minnow-file-upload-icon-color`                                                    | `--minnow-color-selected-fg`            | Upload icon                                                                                                        | `CanvasText`        |
-| `--minnow-file-upload-icon-tile-size`                                                | `--minnow-size-control-min` (40px)      | Icon tile (compact: `--minnow-size-control-sm`, 32px)                                                              | —                   |
-| `--minnow-file-upload-icon-size`                                                     | `--minnow-scale-size-24` (24px)         | Upload icon (compact: 20px, **verify** a token)                                                                    | —                   |
-| `--minnow-file-upload-drop-text-color`                                               | `--minnow-color-text`                   | Status line                                                                                                        | `CanvasText`        |
-| `--minnow-file-upload-drop-text-color-dragover`                                      | `--minnow-color-selected-fg`            | Status line while dragging over                                                                                    | `CanvasText`        |
-| `--minnow-file-upload-item-divider-color`                                            | `--minnow-color-border-subtle`          | Divider above each row (decorative)                                                                                | `CanvasText`        |
-| `--minnow-file-upload-item-padding-block` / `-inline`                                | `--minnow-space-2` / `--minnow-space-4` | Row padding (compact: `--minnow-space-1` / `--minnow-space-3`)                                                     | —                   |
-| `--minnow-file-upload-type-bg`                                                       | `--minnow-color-surface-raised`         | Extension tile                                                                                                     | `Canvas`            |
-| `--minnow-file-upload-type-color`                                                    | `--minnow-color-text-subtle`            | Extension text (caption role, semibold)                                                                            | `CanvasText`        |
-| `--minnow-file-upload-file-size-color`                                               | `--minnow-color-text-subtle`            | Size text                                                                                                          | `CanvasText`        |
-| `--minnow-file-upload-file-size-font-size` (and line height, weight, letter spacing) | `--minnow-type-caption-*`               | Size text (section 4, secondary text roles)                                                                        | —                   |
-| `--minnow-file-upload-hint-font-size` (and line height, weight, letter spacing)      | `--minnow-type-body-sm-*`               | Hint (section 4, secondary text roles; added in Stage 6)                                                           | —                   |
-| `--minnow-file-upload-error-font-size` (and line height, weight, letter spacing)     | `--minnow-type-body-sm-*`               | Error and rejection rows (added in Stage 6)                                                                        | —                   |
-| `--minnow-file-upload-rejection-bg`                                                  | `--minnow-color-danger-bg`              | Rejection rows                                                                                                     | `Canvas`            |
+| Component token                                                                      | Semantic fallback                                     | Used for                                                                                                           | Forced-colors value |
+| ------------------------------------------------------------------------------------ | ----------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ | ------------------- |
+| `--minnow-file-upload-min-inline-size`                                               | `--minnow-size-file-upload` (20rem, new global token) | Narrowest width when nothing gives it one, capped at the container (added 2026-12-05, Stage 8)                     | —                   |
+| `--minnow-file-upload-gap`                                                           | `--minnow-space-2`                                    | Space between label, panel, and error                                                                              | —                   |
+| `--minnow-file-upload-zone-bg`                                                       | `--minnow-color-surface`                              | Panel background                                                                                                   | `Canvas`            |
+| `--minnow-file-upload-zone-bg-dragover`                                              | `--minnow-color-selected-bg`                          | Panel background while dragging over                                                                               | `Canvas`            |
+| `--minnow-file-upload-zone-border-color`                                             | `--minnow-color-border`                               | Panel border (3:1 against the surface)                                                                             | `ButtonText`        |
+| `--minnow-file-upload-zone-border-color-hover`                                       | `--minnow-color-action-bg`                            | Panel border under the pointer (as `--minnow-input-border-color-hover`)                                            | `Highlight`         |
+| `--minnow-file-upload-zone-border-color-dragover`                                    | `--minnow-color-action-bg`                            | Panel border while dragging over                                                                                   | `Highlight`         |
+| `--minnow-file-upload-zone-border-width`                                             | `--minnow-border-width`                               | Border; `--minnow-border-width-strong` while dragging over and when user-invalid, so neither state is colour alone | —                   |
+| `--minnow-file-upload-zone-border-style`                                             | `solid` (a keyword, not a raw value)                  | Border style                                                                                                       | —                   |
+| `--minnow-file-upload-zone-radius`                                                   | `--minnow-radius-box`                                 | Panel corners                                                                                                      | —                   |
+| `--minnow-file-upload-zone-padding-block` / `-inline`                                | `--minnow-space-4` / `--minnow-space-4`               | Header padding (compact: `--minnow-space-2` / `--minnow-space-3`)                                                  | —                   |
+| `--minnow-file-upload-icon-bg`                                                       | `--minnow-color-selected-bg`                          | Icon tile (surface while dragging over)                                                                            | `Canvas`            |
+| `--minnow-file-upload-icon-color`                                                    | `--minnow-color-selected-fg`                          | Upload icon                                                                                                        | `CanvasText`        |
+| `--minnow-file-upload-icon-tile-size`                                                | `--minnow-size-control-min` (40px)                    | Icon tile (compact: `--minnow-size-control-sm`, 32px)                                                              | —                   |
+| `--minnow-file-upload-icon-size`                                                     | `--minnow-scale-size-24` (24px)                       | Upload icon (compact: 20px, **verify** a token)                                                                    | —                   |
+| `--minnow-file-upload-drop-text-color`                                               | `--minnow-color-text`                                 | Status line                                                                                                        | `CanvasText`        |
+| `--minnow-file-upload-drop-text-color-dragover`                                      | `--minnow-color-selected-fg`                          | Status line while dragging over                                                                                    | `CanvasText`        |
+| `--minnow-file-upload-item-divider-color`                                            | `--minnow-color-border-subtle`                        | Divider above each row (decorative)                                                                                | `CanvasText`        |
+| `--minnow-file-upload-item-padding-block` / `-inline`                                | `--minnow-space-2` / `--minnow-space-4`               | Row padding (compact: `--minnow-space-1` / `--minnow-space-3`)                                                     | —                   |
+| `--minnow-file-upload-type-bg`                                                       | `--minnow-color-surface-raised`                       | Extension tile                                                                                                     | `Canvas`            |
+| `--minnow-file-upload-type-color`                                                    | `--minnow-color-text-subtle`                          | Extension text (caption role, semibold)                                                                            | `CanvasText`        |
+| `--minnow-file-upload-file-size-color`                                               | `--minnow-color-text-subtle`                          | Size text                                                                                                          | `CanvasText`        |
+| `--minnow-file-upload-file-size-font-size` (and line height, weight, letter spacing) | `--minnow-type-caption-*`                             | Size text (section 4, secondary text roles)                                                                        | —                   |
+| `--minnow-file-upload-hint-font-size` (and line height, weight, letter spacing)      | `--minnow-type-body-sm-*`                             | Hint (section 4, secondary text roles; added in Stage 6)                                                           | —                   |
+| `--minnow-file-upload-error-font-size` (and line height, weight, letter spacing)     | `--minnow-type-body-sm-*`                             | Error and rejection rows (added in Stage 6)                                                                        | —                   |
+| `--minnow-file-upload-rejection-bg`                                                  | `--minnow-color-danger-bg`                            | Rejection rows                                                                                                     | `Canvas`            |
 
 The trigger is Button's `primary` variant and reads Button's tokens (decision K); the label, hint,
 and error read the shared field tokens; the remove button is a 24×24 minimum
@@ -622,6 +624,9 @@ the Figma mockup. 19 styling tests (79 in the file) pass in Chromium, Firefox, a
   reach the edges with no margins. Narrow (a container query on the host, under 30rem): the button
   moves under the status line and fills the width. With no hint, the status line centres on the
   icon. Long names wrap (tested at 20rem with a 120-character name).
+  Added in Stage 8: a minimum width (`--minnow-file-upload-min-inline-size`, 20rem, never wider
+  than the container), because inline-size containment gave the host no width of its own and a
+  centred flex column on the docs site drew it 0px wide (tested).
 - **States:** hover (action edge, on devices that hover), drag-over (selected fill, a strong action
   edge, selected-fg status text, a surface icon tile), user-invalid (a strong danger edge), and
   disabled (disabled surface, subtle edge, disabled text and Button's disabled look). The strong
@@ -678,6 +683,25 @@ brackets):
 Not automatable, left to Stage 9: the real picker and `cancel`, OS drags and folder drops
 (`webkitGetAsEntry()` can't be faked), the touch status line (`pointer: coarse`), forced colors on
 a real Windows theme, and the Firefox and WebKit accessibility trees.
+
+## Stage 8 results
+
+Done 2026-12-05.
+
+- `file-upload.docs.md`: usage, when to choose a native `<input type="file">` instead, plain-HTML
+  setup, and twelve runnable examples (default; limits with a `minnow-reject` log; required in a
+  form; error; uploading with `minnow-progress`; image previews from object URLs; own words through
+  slots and formatters; disabled; narrow; button only, through parts; right-to-left; theming),
+  then accessibility notes, known limits, and do and don't.
+- Docs site: File Upload moved from planned to Form controls (`site/src/data/components.mjs`),
+  with its illustration redrawn to match the built panel (`site/src/data/illustrations.mjs`).
+- JSDoc: every property, attribute, event, slot, part, state, and token appears in the regenerated
+  manifest and the page's API section. The `remove` part's text no longer holds `<file name>`,
+  which the site's MDX read as a tag.
+- `npm run docs:build` passes. In the built site (`astro preview`), every example renders with no
+  console errors: the limits example logs and lists a rejected file, the words example announces
+  its own text, the upload reaches 100% and reads "Uploaded", the preview shows an image, and the
+  disabled and button-only examples hold the files set by script.
 
 ## Screen reader results
 

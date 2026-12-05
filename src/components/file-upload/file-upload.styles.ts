@@ -40,6 +40,12 @@ export const styles = css`
   :host {
     display: block;
     container: minnow-file-upload / inline-size;
+    /* Inline-size containment gives the host no width of its own, so a shrink-to-fit parent
+       (a centred flex column) made it 0px wide: keep a minimum, capped by the container. */
+    min-inline-size: min(
+      var(--minnow-file-upload-min-inline-size, var(--minnow-size-file-upload)),
+      100%
+    );
     --_gap: var(--minnow-file-upload-gap, var(--minnow-space-2));
     --_fg: var(--minnow-color-text);
     --_hint-fg: var(--minnow-color-text-subtle);

@@ -358,10 +358,22 @@ export const illustrations = {
     onKey: ['<path d="M60 35v10"/>'],
   },
   'file-upload': {
-    shapes: ['<rect x="12" y="6" width="96" height="42" rx="6" stroke-dasharray="4 4"/>'],
-    key: ['<rect x="12" y="54" width="96" height="20" rx="5"/>'],
-    lines: ['<path d="M60 38V18"/>', '<path d="M53 25l7-7 7 7"/>'],
-    onKey: ['<path d="M22 64h40"/>', '<path d="M88 64l3 3 7-7"/>'],
+    shapes: [
+      '<rect x="8" y="10" width="104" height="60" rx="6"/>',
+      '<rect x="16" y="18" width="16" height="16" rx="3"/>',
+      '<path d="M8 44h104"/>',
+    ],
+    key: ['<rect x="78" y="20" width="26" height="12" rx="3"/>'],
+    lines: [
+      '<path d="M24 30v-8"/>',
+      '<path d="M21 25l3-3 3 3"/>',
+      '<path d="M38 24h28"/>',
+      '<path d="M38 30h18"/>',
+      '<path d="M18 57h50"/>',
+      '<path d="M98 54l6 6"/>',
+      '<path d="M104 54l-6 6"/>',
+    ],
+    onKey: [],
   },
   'command-palette': {
     shapes: [

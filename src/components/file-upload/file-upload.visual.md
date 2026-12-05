@@ -260,6 +260,10 @@ breakpoint isn't a token (a custom property can't feed a container query).
   so the content doesn't move when it thickens.
 - The hint and error type come through `--minnow-file-upload-hint-*` and
   `--minnow-file-upload-error-*` (CLAUDE.md section 4), falling back to body-sm as drawn.
+- A minimum width, `--minnow-file-upload-min-inline-size` → `--minnow-size-file-upload` (20rem),
+  capped at the container's width (added 2026-12-05, after the docs site). The host's width
+  container gives it no width of its own, so in a shrink-to-fit parent (a centred flex column)
+  it was 0px wide and the error wrapped one letter per line.
 
 ## 8. Open items
 
