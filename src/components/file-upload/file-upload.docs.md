@@ -341,26 +341,65 @@ The built-in English text stays English until you register an Arabic translation
 ```html
 <!-- example: theming -->
 <style>
-  .compact-upload {
-    --minnow-file-upload-zone-padding-block: var(--minnow-space-2);
-    --minnow-file-upload-zone-padding-inline: var(--minnow-space-3);
-    --minnow-file-upload-icon-tile-size: var(--minnow-size-control-sm);
-    --minnow-file-upload-item-padding-block: var(--minnow-space-1);
-    --minnow-file-upload-item-padding-inline: var(--minnow-space-3);
-    --minnow-file-upload-zone-radius: var(--minnow-radius-lg);
+  .lilac-upload {
+    /* Each color has a light and a dark value; light-dark() follows the page's theme. */
+    --lilac-accent: light-dark(#5b3cc4, #b9a4ff);
+    --lilac-on-accent: light-dark(#ffffff, #1b1433);
+
+    /* The panel: a dashed 2px violet edge, round corners, a lilac fill */
+    --minnow-file-upload-zone-bg: light-dark(#f1ecff, #221a3d);
+    --minnow-file-upload-zone-bg-dragover: light-dark(#e2d8ff, #2e2352);
+    --minnow-file-upload-zone-border-color: light-dark(#7c5ce0, #9b82f0);
+    --minnow-file-upload-zone-border-color-hover: var(--lilac-accent);
+    --minnow-file-upload-zone-border-color-dragover: var(--lilac-accent);
+    --minnow-file-upload-zone-border-width: var(--minnow-border-width-strong);
+    --minnow-file-upload-zone-border-style: dashed;
+    --minnow-file-upload-zone-radius: 1.25rem;
+
+    /* The icon, the file rows, and their type tiles */
+    --minnow-file-upload-icon-bg: light-dark(#7c5ce0, #b9a4ff);
+    --minnow-file-upload-icon-color: var(--lilac-on-accent);
+    --minnow-file-upload-item-divider-color: light-dark(#dcd2fa, #3a2f63);
+    --minnow-file-upload-type-bg: light-dark(#e2d8ff, #3a2f63);
+    --minnow-file-upload-type-color: light-dark(#4a2fa8, #d9ceff);
+    --minnow-file-upload-file-size-color: light-dark(#5c5280, #b3a9d6);
+
+    /* "Choose files" reads Button's tokens: a pill in the accent color */
+    --minnow-button-bg: var(--lilac-accent);
+    --minnow-button-bg-hover: light-dark(#4a2fa8, #cbbaff);
+    --minnow-button-bg-active: light-dark(#3d2590, #ddd0ff);
+    --minnow-button-fg: var(--lilac-on-accent);
+    --minnow-button-radius: var(--minnow-radius-full);
+    --minnow-button-focus-ring-color: var(--lilac-accent);
+  }
+
+  /* The tiles' corners have no token, so they're styled through parts. */
+  .lilac-upload::part(icon),
+  .lilac-upload::part(file-type) {
+    border-radius: var(--minnow-radius-full);
   }
 </style>
 <div class="mn-stack mn-width--full">
-  <minnow-file-upload class="compact-upload" label="Attachments" multiple></minnow-file-upload>
+  <minnow-file-upload
+    class="lilac-upload"
+    label="Attachments"
+    hint="PDF or PNG, up to 10 MB each."
+    multiple
+  ></minnow-file-upload>
 </div>
 ```
 
-That's the compact density: tokens, not an attribute. It never shrinks "Choose files" (40px) or
-the remove buttons (24×24). "Choose files" reads Button's tokens (`--minnow-button-bg`,
-`--minnow-button-radius`, ...). The hint, error, and sizes read the `body-sm` and `caption` type
-roles through `--minnow-file-upload-hint-font-size`, `--minnow-file-upload-error-font-size`, and
-`--minnow-file-upload-file-size-font-size`, each with line-height, weight, and letter-spacing
-tokens.
+Tokens first, then parts for what tokens don't cover (here, the tiles' corners). Set the hover and
+active colors along with each color you change, or the old ones show through. The label, file
+names, and hint keep the page's text colors, so they follow its theme.
+
+The same tokens make a compact density: smaller `--minnow-file-upload-zone-padding-block`,
+`-zone-padding-inline`, `-item-padding-block`, and `-item-padding-inline`, and
+`--minnow-file-upload-icon-tile-size: var(--minnow-size-control-sm)`. They never shrink "Choose
+files" (40px) or the remove buttons (24×24). The hint, error, and sizes read the `body-sm` and
+`caption` type roles through `--minnow-file-upload-hint-font-size`,
+`--minnow-file-upload-error-font-size`, and `--minnow-file-upload-file-size-font-size`, each with
+line-height, weight, and letter-spacing tokens.
 
 Keep the panel's edge at 3:1 against the page, and text at 4.5:1 against the panel.
 
