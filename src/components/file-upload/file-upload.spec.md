@@ -2,7 +2,8 @@
 
 **Status:** Approved 2026-12-05 (Stage 2); visual direction B approved 2026-12-05 (decision K,
 `file-upload.visual.md`); Stage 3 (scaffold) done 2026-12-05; Stage 4 (semantics) done
-2026-12-05 (see "Stage 4 results"); Stage 5 (keyboard, picking, dropping, removing) next.
+2026-12-05 (see "Stage 4 results"); Stage 5 (keyboard and focus) done 2026-12-05 (see "Stage 5
+results"); Stage 6 (styling) next.
 **Approval:** Kelsey Jackson, 2026-12-05, in chat: "Approve as drafted" (decisions A–J, each the
 recommended option). Decision K (visual direction B and the API changes it brings): Kelsey
 Jackson, 2026-12-05, in chat: "Go with B".
@@ -242,6 +243,8 @@ There's no APG keyboard table; these are the native button keys, all provided by
 | `hint`                                                            | `hint`          | `string \| undefined`                  | `undefined` | No       | none                  | Shared (section 6, Hints): e.g. "PDF or Word, up to 10 MB"; the `hint` slot wins                                                   |
 | `error`                                                           | `error`         | `string`                               | `''`        | No       | `setCustomValidity()` | Shared: a custom error shown under the field that blocks submission                                                                |
 | `form`, `labels`, `validity`, `validationMessage`, `willValidate` | —               | read-only                              | —           | n/a      | same                  | Shared (`FormControlMixin`)                                                                                                        |
+
+| `selectionFormatter`, `statusFormatter`, `rejectionFormatter` | — | functions (below) | `undefined` | n/a | none | Override the built-in text (Built-in text table). Signatures set in Stage 5, 2026-12-05: `(count, multiple) => string`; `(status) => string` with `status` one of `{ kind: 'added', count }`, `{ kind: 'removed', name }`, `{ kind: 'duplicate', name }`; `(file, reason, limit) => string`, `limit` as shown ("10 MB", "3", `''` for `type`) |
 
 Number attributes are read with `type: Number`; a negative, zero, or non-numeric `max-file-size`
 or `max-files` reads as unset. Reflected properties start `undefined` (CLAUDE.md section 5,
@@ -570,6 +573,41 @@ names, extension tiles, and `:state(has-files)`; sizes in the element's language
 the status line; the empty status region; the hidden native input's constraints and files; disabled
 itself and through a fieldset; nothing on the host; the submitted entries (one empty file, as
 native) and form reset; axe in every state.
+
+## Stage 5 results
+
+Done 2026-12-05. Every row of the keyboard table and every focus rule is implemented and tested in
+Chromium, Firefox, and WebKit (60 tests in the file; 31 new):
+
+- **"Choose files"** opens the picker through `actAfterClick()`, so `preventDefault()` on `click`
+  cancels it; `el.click()` and an external `<label for>` reach it through `forwardHostClick()`;
+  Enter and Space are the native button's. A click on the panel's empty area focuses the trigger
+  and opens the picker; clicks on buttons, the list, and links or controls in slotted content don't.
+  Nothing opens while disabled. `showPicker()` calls the hidden input's.
+- **Picking** adds the inner input's files under the limits (decision E): `accept` (matched by the
+  exported `acceptsFile()`, unit-tested), `max-file-size`, `max-files` (one without `multiple`).
+  Refused files are listed in `[part=rejections]`, announced, and reported by `minnow-reject` after
+  `input` and `change`; a file already chosen is skipped and announced, firing nothing. The inner
+  input's own `input` and `change` stop at the shadow root, its `cancel` is re-dispatched on the
+  host, and its `files` are reset to the host's at the next sync, so a refused pick leaves nothing
+  behind. Files set from code and a form reset fire nothing.
+- **Removing** fires `input` and `change`, announces "report.pdf removed", and, when focus was on
+  that button, focuses the next file's remove button, else the previous one's, else "Choose
+  files" (tested for first, middle, last, and only). The list is keyed by file (`repeat`), so the
+  removed button leaves the DOM instead of being relabelled. A cancelled click removes nothing.
+- **Dropping**: `:state(dragover)` and the "Drop to add 2 files" status line, counted across
+  children; drags without `Files` are left to the page; `dragover` and `drop` are cancelled on the
+  panel even while disabled; several files without `multiple` are refused (`count`); folders
+  (`webkitGetAsEntry().isDirectory`) are refused (`type`); focus doesn't move.
+- **Status**: emptied, then set a frame later (Copy Button's rule); a `statusTick` test hook shows it
+  at once. Messages from one change are joined with ". ".
+- **User-invalid** starts after the user's first change (pick, drop, or removal).
+- **Form state**: `setFormValue()` gets no restore state, as the spec says (no history restore);
+  the Stage 4 restore callback was removed.
+
+Stage 9 checks: the real picker (opening, Escape and `cancel`, focus returning to the trigger) in
+each engine, the stopped-click path's user activation, real OS drags and folder drops, and the
+touch status line (Stage 6 renders it).
 
 ## Screen reader results
 

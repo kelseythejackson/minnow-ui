@@ -8947,6 +8947,30 @@
           "description": "Why a file wasn't added (decision E)."
         },
         {
+          "kind": "function",
+          "name": "acceptsFile",
+          "return": {
+            "type": {
+              "text": "boolean"
+            }
+          },
+          "parameters": [
+            {
+              "name": "accept",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "file",
+              "type": {
+                "text": "File"
+              }
+            }
+          ],
+          "description": "Whether `file` matches `accept`, as HTML describes it for the picker: `.ext` matches the name's\nend without regard to case, `type/*` the MIME type's prefix, and anything else the whole MIME\ntype. A file with no type passes only through an extension. An empty `accept` takes any file."
+        },
+        {
           "kind": "class",
           "description": "Chooses files for a form: a labelled \"Choose files\" button in a bordered panel that also takes\ndropped files, the chosen files listed with a remove button each, and limits (`accept`,\n`max-file-size`, `max-files`) checked as files arrive. A native `<button>`, a list, and a hidden\nnative `<input type=\"file\">` in the shadow root; the files are submitted with the form. It\ndoesn't upload anything itself. No APG pattern: it follows the Button pattern, plus a native\nfile input's form behaviour.",
           "name": "MinnowFileUpload",
@@ -9222,10 +9246,102 @@
             },
             {
               "kind": "field",
+              "name": "statusFormatter",
+              "type": {
+                "text": "(status: MinnowFileUploadStatus) => string"
+              },
+              "description": "The status announced after a change: `{ kind: 'added', count }`, `{ kind: 'removed', name }`, or `{ kind: 'duplicate', name }`. Default: the locale's `filesAdded` (\"2 files added\"), `fileRemoved` (\"report.pdf removed\"), and `fileAlreadyChosen` (\"report.pdf is already chosen\") terms."
+            },
+            {
+              "kind": "field",
+              "name": "rejectionFormatter",
+              "type": {
+                "text": "(file: File, reason: 'type' | 'size' | 'count', limit: string) => string"
+              },
+              "description": "A refused file's text, listed and announced. Default: the locale's `fileRejected` term (\"notes.txt wasn't added: larger than 10 MB\")."
+            },
+            {
+              "kind": "field",
               "name": "localize",
               "privacy": "private",
               "readonly": true,
               "default": "new LocalizeController(this)"
+            },
+            {
+              "kind": "field",
+              "name": "rejections",
+              "type": {
+                "text": "Array<{ file: File; reason: MinnowFileRejectReason }>"
+              },
+              "privacy": "private",
+              "default": "[]",
+              "description": "Files refused by the last pick or drop; cleared by the next change (decision E)."
+            },
+            {
+              "kind": "field",
+              "name": "statusText",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "private",
+              "default": "''",
+              "description": "The live region's text: emptied, then set a frame later (Copy Button's rule)."
+            },
+            {
+              "kind": "field",
+              "name": "pendingStatus",
+              "type": {
+                "text": "string | null"
+              },
+              "privacy": "private",
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "statusFrame",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "private",
+              "default": "0"
+            },
+            {
+              "kind": "field",
+              "name": "dragging",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false",
+              "description": "Files are being dragged over the panel; enters minus leaves, as children are crossed."
+            },
+            {
+              "kind": "field",
+              "name": "dragDepth",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "private",
+              "default": "0"
+            },
+            {
+              "kind": "field",
+              "name": "dragCount",
+              "type": {
+                "text": "number | undefined"
+              },
+              "privacy": "private",
+              "default": "undefined"
+            },
+            {
+              "kind": "field",
+              "name": "focusAfterRender",
+              "type": {
+                "text": "number | null"
+              },
+              "privacy": "private",
+              "default": "null",
+              "description": "Where focus goes after a removal re-renders: an index into the list, or -1 for the trigger."
             },
             {
               "kind": "field",
@@ -9242,6 +9358,16 @@
                 "text": "string"
               },
               "description": "`C:\\fakepath\\` and the first file's name, or `''` when none is chosen, as a native file\ninput. Setting `''` clears the files; any other value is ignored."
+            },
+            {
+              "kind": "method",
+              "name": "showPicker",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Opens the picker, as `input.showPicker()`: throws `NotAllowedError` without a user\nactivation, and `InvalidStateError` while disabled."
             },
             {
               "kind": "field",
@@ -9304,6 +9430,227 @@
                 }
               ],
               "description": "The browser's message points at the trigger: the input is never shown."
+            },
+            {
+              "kind": "field",
+              "name": "forwardHostClick",
+              "privacy": "private",
+              "readonly": true,
+              "description": "`el.click()` and `<label for>` act as a click on \"Choose files\" (activation.ts)."
+            },
+            {
+              "kind": "field",
+              "name": "handleButtonClick",
+              "privacy": "private",
+              "readonly": true,
+              "description": "\"Choose files\": opens the picker once the page's listeners have seen the click."
+            },
+            {
+              "kind": "field",
+              "name": "handleZoneClick",
+              "privacy": "private",
+              "readonly": true,
+              "description": "A click on the panel's empty area opens the picker and focuses the trigger (decision C); a\nclick on a button, the list, or a control or link in slotted content does what it does."
+            },
+            {
+              "kind": "method",
+              "name": "openPicker",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "name": "stopInnerEvent",
+              "privacy": "private",
+              "readonly": true,
+              "description": "The inner input's own events: its files aren't the host's, so they stop here (decision F)."
+            },
+            {
+              "kind": "field",
+              "name": "handlePicked",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleCancel",
+              "privacy": "private",
+              "readonly": true,
+              "description": "The picker closed without a choice: `cancel` on the host, as native."
+            },
+            {
+              "kind": "field",
+              "name": "handleRemoveClick",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "removeAt",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "index",
+                  "type": {
+                    "text": "number"
+                  }
+                },
+                {
+                  "name": "moveFocus",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ],
+              "description": "Removes one file. Focus, if it was on that file's button, goes to the next file's button,\nelse the previous one's, else \"Choose files\" (spec, Focus rules)."
+            },
+            {
+              "kind": "method",
+              "name": "addFiles",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "incoming",
+                  "type": {
+                    "text": "readonly File[]"
+                  }
+                },
+                {
+                  "name": "folders",
+                  "type": {
+                    "text": "readonly File[]"
+                  }
+                }
+              ],
+              "description": "Adds picked or dropped files under the limits (decision E): refused files never get in; with\n`multiple` new files join the list (a file already chosen is skipped), else one replaces it."
+            },
+            {
+              "kind": "method",
+              "name": "commit",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "files",
+                  "type": {
+                    "text": "readonly File[]"
+                  }
+                }
+              ],
+              "description": "Sets the files from a user change: user-invalid timing, then `input` and `change`."
+            },
+            {
+              "kind": "method",
+              "name": "announce",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "message",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "Empties the live region, then sets it a frame later, so a repeat is a new change."
+            },
+            {
+              "kind": "method",
+              "name": "statusOf",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "status",
+                  "type": {
+                    "text": "MinnowFileUploadStatus"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "rejectionText",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "file",
+                  "type": {
+                    "text": "File"
+                  }
+                },
+                {
+                  "name": "reason",
+                  "type": {
+                    "text": "MinnowFileRejectReason"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "handleDragEnter",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleDragOver",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleDragLeave",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleDrop",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "endDrag",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
             },
             {
               "kind": "method",
@@ -9670,18 +10017,25 @@
           ],
           "events": [
             {
+              "name": "minnow-reject",
               "type": {
-                "text": "Event"
+                "text": "CustomEvent<MinnowFileUploadRejectEventDetail>"
               },
-              "description": "The user added (picked or dropped) or removed files. Bubbles and is composed.",
-              "name": "input"
+              "description": "A pick or drop had files that weren't added; `detail.rejected` lists each with its reason. After `input` and `change` when other files were added."
             },
             {
+              "name": "input",
               "type": {
                 "text": "Event"
               },
-              "description": "Right after `input`. Bubbles; not composed, as native.",
-              "name": "change"
+              "description": "The user added (picked or dropped) or removed files. Bubbles and is composed."
+            },
+            {
+              "name": "change",
+              "type": {
+                "text": "Event"
+              },
+              "description": "Right after `input`. Bubbles; not composed, as native."
             },
             {
               "type": {
@@ -9689,13 +10043,6 @@
               },
               "description": "The user closed the picker without choosing.",
               "name": "cancel"
-            },
-            {
-              "type": {
-                "text": "CustomEvent<MinnowFileUploadRejectEventDetail>"
-              },
-              "description": "A pick or drop had files that weren't added; `detail.rejected` lists each with its reason. After `input` and `change` when other files were added.",
-              "name": "minnow-reject"
             }
           ],
           "attributes": [
@@ -9839,6 +10186,14 @@
           "name": "FILE_REJECT_REASONS",
           "declaration": {
             "name": "FILE_REJECT_REASONS",
+            "module": "src/components/file-upload/file-upload.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "acceptsFile",
+          "declaration": {
+            "name": "acceptsFile",
             "module": "src/components/file-upload/file-upload.ts"
           }
         },
@@ -28873,6 +29228,38 @@
           "name": "MinnowFileUploadRejectEventDetail",
           "declaration": {
             "name": "MinnowFileUploadRejectEventDetail",
+            "module": "./components/file-upload/file-upload.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "MinnowFileUploadSelectionFormatter",
+          "declaration": {
+            "name": "MinnowFileUploadSelectionFormatter",
+            "module": "./components/file-upload/file-upload.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "MinnowFileUploadStatus",
+          "declaration": {
+            "name": "MinnowFileUploadStatus",
+            "module": "./components/file-upload/file-upload.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "MinnowFileUploadStatusFormatter",
+          "declaration": {
+            "name": "MinnowFileUploadStatusFormatter",
+            "module": "./components/file-upload/file-upload.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "MinnowFileUploadRejectionFormatter",
+          "declaration": {
+            "name": "MinnowFileUploadRejectionFormatter",
             "module": "./components/file-upload/file-upload.js"
           }
         },

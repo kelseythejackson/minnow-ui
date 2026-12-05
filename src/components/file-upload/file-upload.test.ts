@@ -1,6 +1,8 @@
 import { html } from 'lit';
 import { expect, fixture } from '@open-wc/testing';
-import { MinnowFileUpload } from './file-upload.js';
+import { sendKeys } from '@web/test-runner-commands';
+import { MinnowFileUpload, acceptsFile, statusTick } from './file-upload.js';
+import type { MinnowFileUploadRejectEventDetail } from './file-upload.js';
 import '../tooltip/tooltip.js';
 
 // Stage 3 smoke test: the element registers, renders, and holds the approved API's defaults.
@@ -425,5 +427,434 @@ describe('minnow-file-upload axe', () => {
     el.disabled = true;
     await el.updateComplete;
     await expect(el.parentElement).to.be.accessible();
+  });
+});
+
+// Stage 5: keyboard, focus, and the user's changes (pick, drop, remove). The picker can't be
+// driven in tests: the hidden input's click() is stubbed, and a pick is simulated by setting its
+// files and dispatching its change event (spec, flagged risks). Drops use synthetic DragEvents.
+
+const file = (name: string, size = 1, type = ''): File =>
+  new File([new Uint8Array(size)], name, { type, lastModified: 1 });
+
+/** Stubs the hidden input's click(); returns how many times the picker would have opened. */
+const stubPicker = (el: MinnowFileUpload): { opened: number } => {
+  const calls = { opened: 0 };
+  (part(el, 'input') as HTMLInputElement).click = () => {
+    calls.opened += 1;
+  };
+  return calls;
+};
+
+/** The user picks `files` in the picker. */
+const pick = (el: MinnowFileUpload, ...files: File[]): void => {
+  const input = part(el, 'input') as HTMLInputElement;
+  input.files = toList(files);
+  input.dispatchEvent(new Event('input', { bubbles: true, composed: true }));
+  input.dispatchEvent(new Event('change', { bubbles: true }));
+};
+
+const toList = (files: File[]): FileList => {
+  const transfer = new DataTransfer();
+  for (const f of files) transfer.items.add(f);
+  return transfer.files;
+};
+
+const drag = (target: Element, type: string, files: File[] = [], text = false): DragEvent => {
+  const dataTransfer = new DataTransfer();
+  if (text) dataTransfer.setData('text/plain', 'hello');
+  for (const f of files) dataTransfer.items.add(f);
+  const event = new DragEvent(type, {
+    bubbles: true,
+    composed: true,
+    cancelable: true,
+    dataTransfer,
+  });
+  target.dispatchEvent(event);
+  return event;
+};
+
+/** Records the host's events by type, in order. */
+const record = (el: MinnowFileUpload, ...types: string[]): string[] => {
+  const log: string[] = [];
+  for (const type of types) el.addEventListener(type, () => log.push(type));
+  return log;
+};
+
+const names = (el: MinnowFileUpload): string => [...el.files].map((f) => f.name).join();
+
+const focused = (el: MinnowFileUpload): string => {
+  const active = el.shadowRoot!.activeElement;
+  if (!active) return document.activeElement?.id ? `#${document.activeElement.id}` : 'none';
+  return active.getAttribute('aria-label') ?? active.getAttribute('part') ?? active.localName;
+};
+
+describe('minnow-file-upload accept matching', () => {
+  it('matches extensions, MIME wildcards, and exact types as HTML describes', async () => {
+    await expect(acceptsFile('', file('a.exe'))).to.equal(true);
+    await expect(acceptsFile('.pdf', file('Report.PDF'))).to.equal(true);
+    await expect(acceptsFile('.pdf', file('report.pdf.txt'))).to.equal(false);
+    await expect(acceptsFile('image/*', file('a.png', 1, 'image/png'))).to.equal(true);
+    await expect(acceptsFile('image/*', file('a.pdf', 1, 'application/pdf'))).to.equal(false);
+    await expect(acceptsFile('application/pdf', file('a', 1, 'application/pdf'))).to.equal(true);
+    await expect(acceptsFile(' .PNG , image/jpeg ', file('x.png'))).to.equal(true);
+    // A file with no type passes only on an extension.
+    await expect(acceptsFile('image/*', file('photo'))).to.equal(false);
+  });
+});
+
+describe('minnow-file-upload keyboard and focus', () => {
+  it('Tab moves through "Choose files", then each remove button, as native buttons do', async () => {
+    const wrapper = await fixture<HTMLDivElement>(html`
+      <div>
+        <input id="a" /><button id="native">Native</button>
+        <input id="before" />
+        <minnow-file-upload label="Docs" multiple></minnow-file-upload>
+        <input id="after" />
+      </div>
+    `);
+    const el = wrapper.querySelector('minnow-file-upload')!;
+    el.files = fileList('a.pdf', 'b.pdf');
+    await el.updateComplete;
+    await expect(el.hasAttribute('tabindex')).to.equal(false);
+
+    wrapper.querySelector<HTMLInputElement>('#a')!.focus();
+    await sendKeys({ press: 'Tab' });
+    const nativeIsTabbable = document.activeElement?.id === 'native';
+
+    wrapper.querySelector<HTMLInputElement>('#before')!.focus();
+    const stops: string[] = [];
+    for (let i = 0; i < 4; i++) {
+      await sendKeys({ press: 'Tab' });
+      stops.push(focused(el));
+    }
+    // WebKit (Safari defaults) leaves native buttons out of the Tab order: so does this.
+    await expect(nativeIsTabbable ? stops.join(' > ') : stops[0]).to.equal(
+      nativeIsTabbable ? 'button > Remove a.pdf > Remove b.pdf > #after' : '#after',
+    );
+    if (!nativeIsTabbable) return;
+    await sendKeys({ press: 'Shift+Tab' });
+    await expect(focused(el)).to.equal('Remove b.pdf');
+  });
+
+  it('focus() lands on "Choose files", before the remove buttons', async () => {
+    const el = await upload(`<minnow-file-upload label="Docs" multiple></minnow-file-upload>`);
+    el.files = fileList('a.pdf');
+    await el.updateComplete;
+    el.focus();
+    await expect(focused(el)).to.equal('button');
+  });
+
+  for (const key of ['Enter', ' ']) {
+    it(`${key === ' ' ? 'Space' : key} on "Choose files" opens the picker once`, async () => {
+      const el = await upload(`<minnow-file-upload label="Photo"></minnow-file-upload>`);
+      const picker = stubPicker(el);
+      el.focus();
+      await sendKeys({ press: key === ' ' ? 'Space' : key });
+      await expect(picker.opened).to.equal(1);
+    });
+  }
+
+  it('el.click() opens the picker; preventDefault() on click cancels it', async () => {
+    const el = await upload(`<minnow-file-upload label="Photo"></minnow-file-upload>`);
+    const picker = stubPicker(el);
+    const clicks = record(el, 'click');
+    el.click();
+    await expect(picker.opened).to.equal(1);
+    await expect(clicks.length).to.equal(1);
+    el.addEventListener('click', (e) => e.preventDefault(), { once: true });
+    part(el, 'button').click();
+    await expect(picker.opened).to.equal(1);
+  });
+
+  it('a <label for> click opens the picker', async () => {
+    const wrapper = await fixture<HTMLDivElement>(html`
+      <div>
+        <label for="up">Outside label</label>
+        <minnow-file-upload id="up" label="Photo"></minnow-file-upload>
+      </div>
+    `);
+    const el = wrapper.querySelector('minnow-file-upload')!;
+    await el.updateComplete;
+    const picker = stubPicker(el);
+    wrapper.querySelector('label')!.click();
+    await expect(picker.opened).to.equal(1);
+  });
+
+  it("a click on the panel opens the picker and focuses the trigger; buttons and the list don't", async () => {
+    const el = await upload(`<minnow-file-upload label="Docs" multiple></minnow-file-upload>`);
+    el.files = fileList('a.pdf');
+    await el.updateComplete;
+    const picker = stubPicker(el);
+    part(el, 'icon').click();
+    await expect(picker.opened).to.equal(1);
+    await expect(focused(el)).to.equal('button');
+    part(el, 'file-name').click();
+    await expect(picker.opened).to.equal(1);
+  });
+
+  it('opens nothing while disabled', async () => {
+    const el = await upload(`<minnow-file-upload label="Photo" disabled></minnow-file-upload>`);
+    const picker = stubPicker(el);
+    el.click();
+    part(el, 'drop-zone').click();
+    await expect(picker.opened).to.equal(0);
+  });
+
+  const removal: Array<[string, string[], number, string, string]> = [
+    ['first', ['a', 'b', 'c'], 0, 'b,c', 'Remove b'],
+    ['middle', ['a', 'b', 'c'], 1, 'a,c', 'Remove c'],
+    ['last', ['a', 'b', 'c'], 2, 'a,b', 'Remove b'],
+    ['only', ['a'], 0, '', 'button'],
+  ];
+  for (const [which, start, index, left, target] of removal) {
+    it(`Enter on the ${which} file's remove button removes it and focuses ${target}`, async () => {
+      const el = await upload(`<minnow-file-upload label="Docs" multiple></minnow-file-upload>`);
+      el.files = fileList(...start);
+      await el.updateComplete;
+      const log = record(el, 'input', 'change');
+      el.shadowRoot!.querySelectorAll<HTMLElement>('[part="remove"]')[index].focus();
+      await sendKeys({ press: 'Enter' });
+      await el.updateComplete;
+      await expect(names(el)).to.equal(left);
+      await expect(focused(el)).to.equal(target);
+      await expect(log.join()).to.equal('input,change');
+    });
+  }
+
+  it('Space on a remove button removes the file', async () => {
+    const el = await upload(`<minnow-file-upload label="Docs" multiple></minnow-file-upload>`);
+    el.files = fileList('a', 'b');
+    await el.updateComplete;
+    el.shadowRoot!.querySelector<HTMLElement>('[part="remove"]')!.focus();
+    await sendKeys({ press: 'Space' });
+    await el.updateComplete;
+    await expect(names(el)).to.equal('b');
+  });
+
+  it('a cancelled click on a remove button removes nothing', async () => {
+    const el = await upload(`<minnow-file-upload label="Docs" multiple></minnow-file-upload>`);
+    el.files = fileList('a', 'b');
+    await el.updateComplete;
+    el.addEventListener('click', (e) => e.preventDefault(), { once: true });
+    el.shadowRoot!.querySelector<HTMLElement>('[part="remove"]')!.click();
+    await el.updateComplete;
+    await expect(names(el)).to.equal('a,b');
+  });
+});
+
+describe('minnow-file-upload picking', () => {
+  it("a pick fires input then change; the inner input's own input never reaches the page", async () => {
+    const el = await upload(`<minnow-file-upload label="Photo"></minnow-file-upload>`);
+    const log = record(el, 'input', 'change');
+    let inputValidity = '';
+    el.addEventListener('input', () => {
+      inputValidity = names(el);
+    });
+    pick(el, file('me.png'));
+    await expect(log.join()).to.equal('input,change');
+    await expect(inputValidity).to.equal('me.png');
+  });
+
+  it('with multiple a second pick adds; without, it replaces', async () => {
+    const el = await upload(`<minnow-file-upload label="Docs" multiple></minnow-file-upload>`);
+    pick(el, file('a'));
+    pick(el, file('b'), file('c'));
+    await expect(names(el)).to.equal('a,b,c');
+    el.multiple = false;
+    await el.updateComplete;
+    pick(el, file('d'));
+    await expect(names(el)).to.equal('d');
+  });
+
+  it('skips a file already chosen and says so, firing nothing', async () => {
+    const el = await upload(`<minnow-file-upload label="Docs" multiple></minnow-file-upload>`);
+    pick(el, file('a'));
+    const log = record(el, 'input', 'change', 'minnow-reject');
+    pick(el, file('a'));
+    el[statusTick]();
+    await el.updateComplete;
+    await expect(names(el)).to.equal('a');
+    await expect(log.join()).to.equal('');
+    await expect(text(part(el, 'status'))).to.equal('a is already chosen');
+  });
+
+  it('refuses files outside accept, over max-file-size, and past max-files', async () => {
+    const el = await upload(
+      `<minnow-file-upload label="Docs" multiple accept=".pdf" max-file-size="10000000" max-files="2"></minnow-file-upload>`,
+    );
+    const log = record(el, 'input', 'change', 'minnow-reject');
+    let detail: MinnowFileUploadRejectEventDetail | undefined;
+    el.addEventListener('minnow-reject', (e) => {
+      detail = e.detail;
+    });
+    pick(
+      el,
+      file('a.pdf'),
+      file('notes.txt'),
+      file('big.pdf', 10_000_001),
+      file('b.pdf'),
+      file('c.pdf'),
+    );
+    await el.updateComplete;
+    await expect(names(el)).to.equal('a.pdf,b.pdf');
+    await expect(log.join()).to.equal('input,change,minnow-reject');
+    await expect(detail!.rejected.map((r) => `${r.file.name}:${r.reason}`).join()).to.equal(
+      'notes.txt:type,big.pdf:size,c.pdf:count',
+    );
+    const listed = [...part(el, 'rejections').querySelectorAll('li')].map(text);
+    await expect(listed.join(' | ')).to.equal(
+      "notes.txt wasn't added: not an accepted file type | big.pdf wasn't added: larger than 10 MB | c.pdf wasn't added: no more than 2 files",
+    );
+    el[statusTick]();
+    await el.updateComplete;
+    await expect(text(part(el, 'status'))).to.equal(`2 files added. ${listed.join('. ')}`);
+  });
+
+  it('fires only minnow-reject when nothing was added, and the next change clears the refusals', async () => {
+    const el = await upload(
+      `<minnow-file-upload label="Photo" accept="image/*"></minnow-file-upload>`,
+    );
+    const log = record(el, 'input', 'change', 'minnow-reject');
+    pick(el, file('a.txt', 1, 'text/plain'));
+    await el.updateComplete;
+    await expect(log.join()).to.equal('minnow-reject');
+    await expect(el.files.length).to.equal(0);
+    await expect(el.shadowRoot!.querySelector('[part="rejections"]') !== null).to.equal(true);
+    // The inner input doesn't keep the refused file.
+    await expect((part(el, 'input') as HTMLInputElement).files?.length ?? 0).to.equal(0);
+    pick(el, file('a.png', 1, 'image/png'));
+    await el.updateComplete;
+    await expect(el.shadowRoot!.querySelector('[part="rejections"]') === null).to.equal(true);
+  });
+
+  it('the formatters replace the status and rejection text', async () => {
+    const el = await upload(
+      `<minnow-file-upload label="Docs" multiple accept=".pdf"></minnow-file-upload>`,
+    );
+    el.statusFormatter = (s) => (s.kind === 'added' ? `+${s.count}` : `${s.kind} ${s.name}`);
+    el.rejectionFormatter = (f, reason, limit) => `${f.name}/${reason}/${limit}`;
+    pick(el, file('a.pdf'), file('b.txt'));
+    el[statusTick]();
+    await el.updateComplete;
+    await expect(text(part(el, 'status'))).to.equal('+1. b.txt/type/');
+    el.shadowRoot!.querySelector<HTMLElement>('[part="remove"]')!.click();
+    el[statusTick]();
+    await el.updateComplete;
+    await expect(text(part(el, 'status'))).to.equal('removed a.pdf');
+  });
+
+  it('announces a removal, emptying the region first so a repeat is announced', async () => {
+    const el = await upload(`<minnow-file-upload label="Docs" multiple></minnow-file-upload>`);
+    el.files = fileList('a', 'b');
+    await el.updateComplete;
+    el.shadowRoot!.querySelector<HTMLElement>('[part="remove"]')!.click();
+    await el.updateComplete;
+    await expect(text(part(el, 'status'))).to.equal('');
+    await new Promise((r) => requestAnimationFrame(r));
+    await el.updateComplete;
+    await expect(text(part(el, 'status'))).to.equal('a removed');
+  });
+
+  it("re-dispatches the picker's cancel on the host", async () => {
+    const el = await upload(`<minnow-file-upload label="Photo"></minnow-file-upload>`);
+    const log = record(el, 'cancel');
+    part(el, 'input').dispatchEvent(new Event('cancel', { bubbles: true }));
+    await expect(log.join()).to.equal('cancel');
+  });
+
+  it('becomes user-invalid after the user removes the last file of a required field', async () => {
+    const el = await upload(`<minnow-file-upload label="Photo" required></minnow-file-upload>`);
+    pick(el, file('a.png'));
+    await el.updateComplete;
+    await expect(part(el, 'button').getAttribute('aria-invalid')).to.equal('false');
+    el.shadowRoot!.querySelector<HTMLElement>('[part="remove"]')!.click();
+    await el.updateComplete;
+    await expect(part(el, 'button').getAttribute('aria-invalid')).to.equal('true');
+  });
+
+  it('fires nothing for files set from code or a form reset', async () => {
+    const form = await fixture<HTMLFormElement>(html`
+      <form><minnow-file-upload name="f" multiple></minnow-file-upload></form>
+    `);
+    const el = form.querySelector('minnow-file-upload')!;
+    const log = record(el, 'input', 'change', 'minnow-reject');
+    el.files = fileList('a');
+    form.reset();
+    await el.updateComplete;
+    await expect(log.join()).to.equal('');
+  });
+});
+
+describe('minnow-file-upload dropping', () => {
+  it('shows the drag-over state across children and adds dropped files', async () => {
+    const el = await upload(`<minnow-file-upload label="Docs" multiple></minnow-file-upload>`);
+    const zone = part(el, 'drop-zone');
+    const files = [file('a.pdf'), file('b.pdf')];
+    await expect(drag(zone, 'dragenter', files).defaultPrevented).to.equal(true);
+    drag(part(el, 'icon'), 'dragenter', files);
+    drag(zone, 'dragleave', files);
+    await el.updateComplete;
+    await expect(el.matches(':state(dragover)')).to.equal(true);
+    await expect(text(part(el, 'drop-text'))).to.equal('Drop to add 2 files');
+    await expect(drag(zone, 'dragover', files).defaultPrevented).to.equal(true);
+    const log = record(el, 'input', 'change');
+    await expect(drag(zone, 'drop', files).defaultPrevented).to.equal(true);
+    await el.updateComplete;
+    await expect(names(el)).to.equal('a.pdf,b.pdf');
+    await expect(log.join()).to.equal('input,change');
+    await expect(el.matches(':state(dragover)')).to.equal(false);
+  });
+
+  it('leaving the panel ends the drag-over state', async () => {
+    const el = await upload(`<minnow-file-upload label="Docs" multiple></minnow-file-upload>`);
+    const zone = part(el, 'drop-zone');
+    drag(zone, 'dragenter', [file('a')]);
+    drag(zone, 'dragleave', [file('a')]);
+    await el.updateComplete;
+    await expect(el.matches(':state(dragover)')).to.equal(false);
+  });
+
+  it('refuses several dropped files without multiple, with reason count', async () => {
+    const el = await upload(`<minnow-file-upload label="Photo"></minnow-file-upload>`);
+    let reasons = '';
+    el.addEventListener('minnow-reject', (e) => {
+      reasons = e.detail.rejected.map((r) => r.reason).join();
+    });
+    drag(part(el, 'drop-zone'), 'drop', [file('a'), file('b')]);
+    await expect(el.files.length).to.equal(0);
+    await expect(reasons).to.equal('count,count');
+  });
+
+  it('ignores drags of text, leaving them to the page', async () => {
+    const el = await upload(`<minnow-file-upload label="Docs" multiple></minnow-file-upload>`);
+    const zone = part(el, 'drop-zone');
+    await expect(drag(zone, 'dragenter', [], true).defaultPrevented).to.equal(false);
+    await expect(drag(zone, 'dragover', [], true).defaultPrevented).to.equal(false);
+    await expect(drag(zone, 'drop', [], true).defaultPrevented).to.equal(false);
+  });
+
+  it("while disabled, cancels the drop (so the browser doesn't open the file) and adds nothing", async () => {
+    const el = await upload(
+      `<minnow-file-upload label="Docs" multiple disabled></minnow-file-upload>`,
+    );
+    const zone = part(el, 'drop-zone');
+    drag(zone, 'dragenter', [file('a')]);
+    await el.updateComplete;
+    await expect(el.matches(':state(dragover)')).to.equal(false);
+    await expect(drag(zone, 'drop', [file('a')]).defaultPrevented).to.equal(true);
+    await expect(el.files.length).to.equal(0);
+  });
+
+  it("doesn't move focus on a drop", async () => {
+    const wrapper = await fixture<HTMLDivElement>(html`
+      <div><input id="other" /><minnow-file-upload label="Docs" multiple></minnow-file-upload></div>
+    `);
+    const el = wrapper.querySelector('minnow-file-upload')!;
+    await el.updateComplete;
+    wrapper.querySelector<HTMLInputElement>('#other')!.focus();
+    drag(part(el, 'drop-zone'), 'drop', [file('a')]);
+    await el.updateComplete;
+    await expect(document.activeElement?.id).to.equal('other');
   });
 });

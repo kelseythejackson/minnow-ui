@@ -134,6 +134,10 @@ export {
   type MinnowFileRejectReason,
   type MinnowFileUploadCapture,
   type MinnowFileUploadRejectEventDetail,
+  type MinnowFileUploadSelectionFormatter,
+  type MinnowFileUploadStatus,
+  type MinnowFileUploadStatusFormatter,
+  type MinnowFileUploadRejectionFormatter,
 } from './components/file-upload/file-upload.js';
 export {
   registerTranslation,
