@@ -42,8 +42,8 @@ export const styles = css`
     align-items: center;
     justify-content: flex-start;
     box-sizing: border-box;
-    inline-size: var(--minnow-switch-track-inline-size, var(--minnow-space-8));
-    block-size: var(--minnow-switch-track-block-size, var(--minnow-control-size));
+    inline-size: var(--minnow-switch-track-inline-size, var(--minnow-size-switch-inline));
+    block-size: var(--minnow-switch-track-block-size, var(--minnow-size-switch-block));
     /* Keeps the thumb off the border at both ends, as it is above and below. */
     padding-inline: var(--minnow-switch-border-width, var(--minnow-border-width));
     border-width: var(--minnow-switch-border-width, var(--minnow-border-width));
@@ -58,8 +58,8 @@ export const styles = css`
 
   [part='thumb'] {
     flex: none;
-    inline-size: var(--minnow-switch-thumb-size, var(--minnow-space-3));
-    block-size: var(--minnow-switch-thumb-size, var(--minnow-space-3));
+    inline-size: var(--minnow-switch-thumb-size, var(--minnow-size-switch-thumb));
+    block-size: var(--minnow-switch-thumb-size, var(--minnow-size-switch-thumb));
     margin-inline-start: var(--minnow-space-0);
     border-radius: var(--minnow-switch-radius, var(--minnow-radius-full));
     background-color: var(--minnow-switch-thumb-bg, var(--minnow-color-border));
@@ -81,9 +81,9 @@ export const styles = css`
   /* Travel = track width minus the thumb, both borders, and both inline paddings. */
   :host(:state(checked)) [part='thumb'] {
     margin-inline-start: calc(
-      var(--minnow-switch-track-inline-size, var(--minnow-space-8)) - var(
+      var(--minnow-switch-track-inline-size, var(--minnow-size-switch-inline)) - var(
           --minnow-switch-thumb-size,
-          var(--minnow-space-3)
+          var(--minnow-size-switch-thumb)
         ) -
         4 * var(--minnow-switch-border-width, var(--minnow-border-width))
     );

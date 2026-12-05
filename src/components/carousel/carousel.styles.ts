@@ -62,9 +62,9 @@ export const styles = css`
     border-width: var(--minnow-button-border-width, var(--minnow-border-width));
     border-style: solid;
     border-color: var(--minnow-button-border-color, transparent);
-    border-radius: var(--minnow-button-radius, var(--minnow-radius-control));
-    background-color: var(--minnow-button-bg, var(--minnow-color-action-bg));
-    color: var(--minnow-button-fg, var(--minnow-color-action-fg));
+    border-radius: var(--minnow-button-radius, var(--minnow-radius-button));
+    background-color: var(--minnow-button-bg, var(--minnow-color-neutral-solid-bg));
+    color: var(--minnow-button-fg, var(--minnow-color-neutral-solid-fg));
     font: inherit;
     cursor: pointer;
     transition-property: background-color, border-color, color;
@@ -89,14 +89,14 @@ export const styles = css`
     [part='rotation']:hover,
     [part='previous']:hover,
     [part='next']:hover {
-      background-color: var(--minnow-button-bg-hover, var(--minnow-color-action-bg-hover));
+      background-color: var(--minnow-button-bg-hover, var(--minnow-color-neutral-solid-bg-hover));
     }
   }
 
   [part='rotation']:active,
   [part='previous']:active,
   [part='next']:active {
-    background-color: var(--minnow-button-bg-active, var(--minnow-color-action-bg-pressed));
+    background-color: var(--minnow-button-bg-active, var(--minnow-color-neutral-solid-bg-pressed));
   }
 
   [part='rotation']:focus-visible,

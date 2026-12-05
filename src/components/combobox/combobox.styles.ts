@@ -71,6 +71,12 @@ const tokens = css`
       --minnow-combobox-radius,
       var(--minnow-input-radius, var(--minnow-radius-control))
     );
+    /* The buttons inside the field (clear, show password, step) are 6px buttons until a theme
+       sets the field's own radius; then they follow it. */
+    --_button-radius: var(
+      --minnow-combobox-radius,
+      var(--minnow-input-radius, var(--minnow-radius-button))
+    );
     --_padding-inline: var(
       --minnow-combobox-padding-inline,
       var(--minnow-input-padding-inline, var(--minnow-space-3))

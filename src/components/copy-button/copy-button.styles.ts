@@ -5,9 +5,8 @@ import { css } from 'lit';
  * src/tokens/tokens.css (CLAUDE.md section 4); system colors appear only as token values inside
  * the forced-colors block. Logical properties only, so the icon and label mirror in RTL.
  *
- * Look (spec decision 1): quiet, because copying is almost always a secondary action: a raised
- * key on `--minnow-color-surface-key` with a subtle edge, and Button's key shadow, which collapses
- * while pressed. It keeps its compact size (it often sits in a code block), not Button's 40px.
+ * Look (spec decision 1): quiet, because copying is almost always a secondary action: a flat
+ * key on `--minnow-color-surface-key` with a subtle edge and no shadow by default. It keeps its compact size (it often sits in a code block), not Button's 40px.
  * Icon-only buttons are square.
  *
  * State (decision 2): the icon's shape shows the result (copy, check, alert), never a color, so
@@ -36,9 +35,9 @@ export const styles = css`
     border-width: var(--minnow-copy-button-border-width, var(--minnow-border-width));
     border-style: solid;
     border-color: var(--minnow-copy-button-border-color, var(--minnow-color-border-subtle));
-    border-radius: var(--minnow-copy-button-radius, var(--minnow-radius-control));
+    border-radius: var(--minnow-copy-button-radius, var(--minnow-radius-button));
     background-color: var(--minnow-copy-button-bg, var(--minnow-color-surface-key));
-    box-shadow: var(--minnow-copy-button-shadow, var(--minnow-shadow-control));
+    box-shadow: var(--minnow-copy-button-shadow, none);
     color: var(--minnow-copy-button-fg, var(--minnow-color-text));
     font: inherit;
     letter-spacing: inherit;
@@ -93,7 +92,7 @@ export const styles = css`
   }
 
   [part='base']:active:not(:disabled) {
-    box-shadow: var(--minnow-copy-button-shadow-active, var(--minnow-shadow-control-pressed));
+    box-shadow: var(--minnow-copy-button-shadow-active, none);
   }
 
   /* Focus: replace the UA ring only where a visible replacement is drawn (CLAUDE.md 3.5). */

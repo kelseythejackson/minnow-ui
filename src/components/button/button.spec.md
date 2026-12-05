@@ -136,16 +136,19 @@ No other keys. Both rows come from the APG Keyboard Interaction section.
 
 ### Properties and attributes
 
-| Property   | Attribute        | Type                              | Default     | Reflects      | Native equivalent                               | Description                                                                                                                                                            |
-| ---------- | ---------------- | --------------------------------- | ----------- | ------------- | ----------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `type`     | `type`           | `'submit' \| 'reset' \| 'button'` | `'button'`  | Yes           | `button.type`                                   | What a click does in a form. Default is `'button'`, unlike native `'submit'` (decision 1): submitting needs an explicit `type="submit"`. Has no effect outside a form. |
-| `disabled` | `disabled`       | `boolean`                         | `false`     | Yes           | `button.disabled`                               | Disables the button: removes it from the tab order, blocks activation, styles it as disabled.                                                                          |
-| `name`     | `name`           | `string`                          | `''`        | Yes           | `button.name`                                   | Name sent with the form data when this button submits the form (decision 3, option A).                                                                                 |
-| `value`    | `value`          | `string`                          | `''`        | Yes           | `button.value`                                  | Value sent with `name` when this button submits the form (decision 3, option A).                                                                                       |
-| `label`    | `label`          | `string \| undefined`             | `undefined` | No            | none (maps to `aria-label` on the inner button) | Accessible name when the visible content is not enough, e.g. icon-only buttons. String fallback from CLAUDE.md section 5, All row.                                     |
-| `toggle`   | `toggle`         | `boolean`                         | `false`     | Yes (styling) | none                                            | Makes this a toggle button: renders `aria-pressed` and flips `pressed` on activation.                                                                                  |
-| `pressed`  | `pressed`        | `boolean`                         | `false`     | Yes (styling) | none (ARIA `aria-pressed`)                      | Toggle state. Ignored unless `toggle` is true. Setting it in code does not fire an event.                                                                              |
-| `form`     | none (read-only) | `HTMLFormElement \| null`         | n/a         | n/a           | `button.form`                                   | The owning form, from `ElementInternals.form`.                                                                                                                         |
+| Property   | Attribute        | Type                                                                  | Default     | Reflects      | Native equivalent                               | Description                                                                                                                                                            |
+| ---------- | ---------------- | --------------------------------------------------------------------- | ----------- | ------------- | ----------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `type`     | `type`           | `'submit' \| 'reset' \| 'button'`                                     | `'button'`  | Yes           | `button.type`                                   | What a click does in a form. Default is `'button'`, unlike native `'submit'` (decision 1): submitting needs an explicit `type="submit"`. Has no effect outside a form. |
+| `disabled` | `disabled`       | `boolean`                                                             | `false`     | Yes           | `button.disabled`                               | Disables the button: removes it from the tab order, blocks activation, styles it as disabled.                                                                          |
+| `name`     | `name`           | `string`                                                              | `''`        | Yes           | `button.name`                                   | Name sent with the form data when this button submits the form (decision 3, option A).                                                                                 |
+| `value`    | `value`          | `string`                                                              | `''`        | Yes           | `button.value`                                  | Value sent with `name` when this button submits the form (decision 3, option A).                                                                                       |
+| `label`    | `label`          | `string \| undefined`                                                 | `undefined` | No            | none (maps to `aria-label` on the inner button) | Accessible name when the visible content is not enough, e.g. icon-only buttons. String fallback from CLAUDE.md section 5, All row.                                     |
+| `toggle`   | `toggle`         | `boolean`                                                             | `false`     | Yes (styling) | none                                            | Makes this a toggle button: renders `aria-pressed` and flips `pressed` on activation.                                                                                  |
+| `pressed`  | `pressed`        | `boolean`                                                             | `false`     | Yes (styling) | none (ARIA `aria-pressed`)                      | Toggle state. Ignored unless `toggle` is true. Setting it in code does not fire an event.                                                                              |
+| `variant`  | `variant`        | `'default' \| 'primary' \| 'success' \| 'warning' \| 'danger'`        | `'default'` | Yes (styling) | none                                            | Appearance only (decision 11). An unknown value reads as `default` and warns once per page.                                                                            |
+| `size`     | `size`           | `'xs' \| 's' \| 'm' \| 'l' \| 'xl' \| 'small' \| 'medium' \| 'large'` | `'m'`       | Yes (styling) | none                                            | Block size, inline padding, gap, and text size (decision 12). An unknown value reads as `m` and warns once per page.                                                   |
+| `pill`     | `pill`           | `boolean`                                                             | `false`     | Yes (styling) | none                                            | Fully rounds the ends. Wins over `--minnow-button-radius` (decision 9).                                                                                                |
+| `form`     | none (read-only) | `HTMLFormElement \| null`                                             | n/a         | n/a           | `button.form`                                   | The owning form, from `ElementInternals.form`.                                                                                                                         |
 
 The host's `form` _attribute_ (to associate with a form by ID) is handled by the platform for
 form-associated custom elements, so it needs no property of its own (**verify** in Stage 7).
@@ -156,11 +159,11 @@ Not included: `formaction`, `formenctype`, `formmethod`, `formnovalidate`, `form
 
 ### Events
 
-| Event                                 | Detail type            | Cancelable | Fired when                                                                                                                               |
-| ------------------------------------- | ---------------------- | ---------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| `click` (native)                      | n/a                    | n/a        | Passes through from the shadow `<button>` (composed); not re-emitted. Not dispatched while disabled.                                     |
-| `focus` / `blur` / `keydown` (native) | n/a                    | n/a        | Pass through; not re-emitted.                                                                                                            |
-| `minnow-toggle`                       | `{ pressed: boolean }` | No         | The user activates a button with `toggle` set (click, Enter, or Space), after `pressed` has changed. Not fired for programmatic changes. |
+| Event                                 | Detail type            | Cancelable | Fired when                                                                                                                                                                                               |
+| ------------------------------------- | ---------------------- | ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `click` (native)                      | n/a                    | n/a        | Passes through from the shadow `<button>` (composed); not re-emitted. Not dispatched while disabled. Cancelling it cancels the toggle and form action; `el.click()` on the host activates (decision 10). |
+| `focus` / `blur` / `keydown` (native) | n/a                    | n/a        | Pass through; not re-emitted.                                                                                                                                                                            |
+| `minnow-toggle`                       | `{ pressed: boolean }` | No         | The user activates a button with `toggle` set (click, Enter, or Space), after `pressed` has changed. Not fired for programmatic changes.                                                                 |
 
 Form `submit` and `reset` events are fired by the form itself, as with a native button.
 
@@ -195,8 +198,8 @@ Form `submit` and `reset` events are fired by the form itself, as with a native 
 | `--minnow-button-padding-block`        | `--minnow-space-2`                 | Block padding                                                                                                                                                           |
 | `--minnow-button-padding-inline`       | `--minnow-space-4`                 | Inline padding                                                                                                                                                          |
 | `--minnow-button-gap`                  | `--minnow-space-2`                 | Space between `start`, label, and `end`                                                                                                                                 |
-| `--minnow-button-radius`               | `--minnow-radius-control`          | Corner radius                                                                                                                                                           |
-| `--minnow-button-font-weight`          | `--minnow-font-weight-strong`      | Label weight                                                                                                                                                            |
+| `--minnow-button-radius`               | `--minnow-radius-button`           | Corner radius                                                                                                                                                           |
+| `--minnow-button-font-weight`          | `--minnow-font-weight-medium`      | Label weight                                                                                                                                                            |
 | `--minnow-button-focus-ring-color`     | `--minnow-focus-ring-color`        | Focus outline color                                                                                                                                                     |
 | `--minnow-button-focus-ring-width`     | `--minnow-focus-ring-width`        | Focus outline width                                                                                                                                                     |
 | `--minnow-button-focus-ring-offset`    | `--minnow-focus-ring-offset`       | Focus outline offset                                                                                                                                                    |
@@ -245,11 +248,39 @@ Recorded 2026-11-11 with the Stage 2 approval.
 4. **Description:** deferred to the Tooltip build (shared description controller).
 5. **Disabled:** native `disabled` only; no focusable-while-disabled mode.
 6. **Target size:** add a semantic `--minnow-target-size-min` to `tokens.css` in Stage 6.
-7. **Variants:** primary only for now.
+7. **Variants:** primary only for now. Superseded by decision 11.
 8. **Border tokens** (approved during Stage 6, 2026-11-11): add `--minnow-button-border-width`,
    `--minnow-button-border-color`, and `--minnow-button-border-color-pressed`, plus the global
    `--minnow-scale-border-width-*` and semantic `--minnow-border-width` tokens, so forced colors
    gets a visible edge and the pressed state is not shown by color alone.
+
+9. **Pill** (approved 2026-12-05, from the owner's request): a reflected boolean `pill` that
+   sets `border-radius: var(--minnow-radius-full)` on the base, over `--minnow-button-radius`,
+   because the attribute is the explicit request.
+10. **Click behavior** (fixed 2026-12-05): the action (toggle, then submit or reset) waits until
+    the click has reached the page's listeners, so `preventDefault()` cancels it as on a native
+    button. It runs from a one-time `window` listener, synchronously within the dispatch; a click
+    whose propagation was stopped is settled by a timer after dispatch and still acts (as
+    natively). A click aimed at the host (`el.click()`, `<label for>`) is replaced by a click on
+    the inner button (Checkbox's rule), so `.click()` activates. Page `click` listeners now read
+    `pressed` before it changes; `minnow-toggle` still fires after.
+
+11. **Variants** (approved 2026-12-05 by the owner; CLAUDE.md section 6 amended): `variant` =
+    `default` (the unattributed base: a dark button, `--minnow-color-neutral-solid-*`) |
+    `primary` (the action color, the old default) | `success` | `warning` | `danger` (new
+    `--minnow-color-<tone>-solid-*` tokens). Emphasis and tone share one attribute for Button, an
+    exception to "one attribute per axis". The default changed from green to dark, allowed
+    because the package is unreleased (0.0.0). Primary and success both use the green action hue
+    (green-600 light, green-500 dark), so they look the same; the owner chose this mapping. Every
+    fill meets 4.5:1 with its text in both themes (tokens.css contrast table). Menu Button shares
+    Button's styles, so its trigger is dark too; Carousel's
+    previous, next, and rotation buttons fall back to the neutral solid tokens to match.
+12. **Size** (approved 2026-12-05 by the owner; CLAUDE.md section 6 amended): `size` = `xs`
+    (24px) | `s` (32px) | `m` (40px, default) | `l` (48px) | `xl` (56px), plus the aliases
+    `small`, `medium`, `large` for `s`, `m`, `l`. Each step sets the minimum block size
+    (`--minnow-size-control-*`), inline padding, gap, and text size (`--minnow-font-size-xs`,
+    `-sm`, `-lg`, `-xl`); `m` inherits the page's font size, so the CLAUDE.md section 4 rule
+    still holds at the default. `xs` is the 24px target floor (CLAUDE.md 3.6).
 
 ## Screen reader results
 

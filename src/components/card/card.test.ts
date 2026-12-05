@@ -408,10 +408,10 @@ describe('minnow-card', () => {
         b.boxShadow,
       ]).to.deep.equal([
         'rgb(255, 255, 255)',
-        'rgb(20, 23, 22)',
+        'rgb(24, 32, 28)',
         'rgb(218, 221, 222)',
         '1px',
-        '12px',
+        '14px',
         '24px',
         '12px',
         'none',
@@ -455,7 +455,7 @@ describe('minnow-card', () => {
         Math.round(media.left - base.left),
         Math.round(base.right - media.right),
       ]).to.deep.equal([1, 1, 1]);
-      await expect(getComputedStyle(part(el, 'media')!).borderTopLeftRadius).to.equal('11px');
+      await expect(getComputedStyle(part(el, 'media')!).borderTopLeftRadius).to.equal('13px');
     });
 
     it('keeps actions at the bottom of a tall card, so cards in a row line up', async () => {

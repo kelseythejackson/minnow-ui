@@ -27,6 +27,9 @@ const tokens = css`
       var(--minnow-color-danger-border)
     );
     --_radius: var(--minnow-input-radius, var(--minnow-radius-control));
+    /* The buttons inside the field (clear, show password, step) are 6px buttons until a theme
+       sets the field's own radius; then they follow it. */
+    --_button-radius: var(--minnow-input-radius, var(--minnow-radius-button));
     --_padding-inline: var(--minnow-input-padding-inline, var(--minnow-space-3));
     --_padding-block: var(--minnow-input-padding-block, var(--minnow-space-1));
     --_min-size: var(--minnow-input-min-size, var(--minnow-target-size-min));

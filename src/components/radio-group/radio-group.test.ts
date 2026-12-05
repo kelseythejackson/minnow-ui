@@ -815,7 +815,7 @@ describe('minnow-radio-group styling', () => {
   it('a circle at the control size, round, with a 3:1 edge; each row a 24px target', async () => {
     const el = await group(SIZES);
     const box = nth(el, 'control', 0).getBoundingClientRect();
-    await expect(`${box.width}x${box.height}`).to.equal('16x16');
+    await expect(`${box.width}x${box.height}`).to.equal('18x18');
     const s = style(el, 'control');
     await expect(s.appearance).to.equal('none');
     await expect(Number.parseFloat(s.borderTopLeftRadius) >= 8).to.equal(true);

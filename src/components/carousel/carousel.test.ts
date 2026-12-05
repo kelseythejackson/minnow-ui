@@ -564,6 +564,20 @@ describe('minnow-carousel styling', () => {
     ).to.equal(true);
   });
 
+  it('buttons: the dark default, like <minnow-button>', async () => {
+    const el = await carousel(AUTO);
+    const [bg, fg] = [
+      resolveColor('var(--minnow-color-neutral-solid-bg)'),
+      resolveColor('var(--minnow-color-neutral-solid-fg)'),
+    ];
+    for (const name of ['rotation', 'previous', 'next']) {
+      const s = getComputedStyle(part(el, name));
+      await expect(`${name} ${s.backgroundColor === bg} ${s.color === fg}`).to.equal(
+        `${name} true true`,
+      );
+    }
+  });
+
   it('buttons: Button’s tokens, at least 24 × 24 px', async () => {
     const el = await carousel(AUTO);
     el.style.setProperty('--minnow-button-bg', 'rgb(1, 2, 3)');

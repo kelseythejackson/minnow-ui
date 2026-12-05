@@ -409,7 +409,7 @@ baseline tokens now style the selected tab's edge and the track's edge.
   concentric.
 - **Selected tab:** a raised key: `--minnow-color-surface-key`, the key shadow
   (`--minnow-shadow-control`), and an edge in `--minnow-color-border`, which meets 3:1 against the
-  track (light 3.14:1 on `#f3f4f4`; dark 4.70:1 on `#1d2120`), so selection isn't color alone.
+  track (light 3.14:1 on `#f3f4f4`; dark 3.74:1 on `#1d2120`, amended 2026-12-05 for the Loft border), so selection isn't color alone.
   Text still changes from `--minnow-color-text-subtle` to `--minnow-color-text`.
 - **No shift:** every tab has the same edge width, transparent unless selected, and weight doesn't
   change, so selecting a tab moves nothing (tested).

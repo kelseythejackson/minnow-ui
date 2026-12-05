@@ -57,7 +57,7 @@ export const styles = css`
     padding: var(--minnow-alert-padding, var(--minnow-space-4));
     border: var(--minnow-border-width) solid
       var(--minnow-alert-border-color, var(--_minnow-alert-tone-border));
-    border-radius: var(--minnow-alert-radius, var(--minnow-radius-box));
+    border-radius: var(--minnow-alert-radius, var(--minnow-radius-panel));
     background-color: var(--minnow-alert-bg, var(--_minnow-alert-tone-bg));
     color: var(--minnow-alert-fg, var(--_minnow-alert-tone-fg));
   }

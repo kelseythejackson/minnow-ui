@@ -38,6 +38,7 @@ export const applyTabState = Symbol('minnow.tabs.applyTabState');
  *
  * @cssprop --minnow-tab-fg - Unselected tab text. Falls back to `--minnow-color-text-subtle`.
  * @cssprop --minnow-tab-fg-selected - Selected tab text. Falls back to `--minnow-color-text`.
+ * @cssprop --minnow-tab-font-weight - Label weight, the same for every tab so selecting one moves nothing. Falls back to `--minnow-font-weight-medium`.
  * @cssprop --minnow-tab-bg-hover - Background of an unselected tab on hover. Falls back to `--minnow-color-surface-hover`.
  * @cssprop --minnow-tab-bg-selected - The selected tab's background (the raised key). Falls back to `--minnow-color-surface-key`.
  * @cssprop --minnow-tab-shadow-selected - The selected tab's key shadow. Falls back to `--minnow-shadow-control`; none in forced colors.
@@ -45,7 +46,7 @@ export const applyTabState = Symbol('minnow.tabs.applyTabState');
  * @cssprop --minnow-tab-indicator-width - Width of every tab's edge (transparent unless selected). Falls back to `--minnow-border-width`; `--minnow-border-width-strong` in forced colors.
  * @cssprop --minnow-tab-padding-block - Block padding. Falls back to `--minnow-space-0`: the track's 40px minimum (`--minnow-size-control-min`) sets the height, and the tabs stretch to fill it.
  * @cssprop --minnow-tab-padding-inline - Inline padding. Falls back to `--minnow-space-3`.
- * @cssprop --minnow-tab-radius - Corner radius. Falls back to `--minnow-radius-control`.
+ * @cssprop --minnow-tab-radius - Corner radius. Falls back to `--minnow-radius-tab`.
  * @cssprop --minnow-tab-fg-disabled - Disabled tab text. Falls back to `--minnow-color-disabled-fg`; `GrayText` in forced colors.
  * @cssprop --minnow-tab-min-size - Minimum block and inline size (24×24 CSS px target). Falls back to `--minnow-target-size-min`.
  * @cssprop --minnow-tab-focus-ring-color - Focus outline color. Falls back to `--minnow-focus-ring-color`.

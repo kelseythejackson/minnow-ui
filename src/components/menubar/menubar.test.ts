@@ -658,6 +658,16 @@ describe('minnow-menubar styling', () => {
     await expect(getComputedStyle(menu).backgroundColor).to.equal('rgb(7, 8, 9)');
   });
 
+  it('menus have no shadow by default; --minnow-menu-shadow adds one', async () => {
+    const el = await menubar(EDITOR);
+    const menu = byId<MinnowMenu>('m-file');
+    menu.show();
+    await frames();
+    await expect(getComputedStyle(menu).boxShadow).to.equal('none');
+    el.style.setProperty('--minnow-menu-shadow', '0 1px 0 rgb(1, 2, 3)');
+    await expect(getComputedStyle(menu).boxShadow).to.equal('rgb(1, 2, 3) 0px 1px 0px 0px');
+  });
+
   it('a menubar item’s menu opens below it, aligned to its start', async () => {
     await menubar(EDITOR);
     byId<MinnowMenu>('m-file').show();

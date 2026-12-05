@@ -57,7 +57,7 @@ describe('design tokens', () => {
       await expect([
         colorOf(el, '--minnow-color-surface'),
         colorOf(el, '--minnow-color-text'),
-      ]).to.deep.equal(['rgb(255, 255, 255)', 'rgb(20, 23, 22)']);
+      ]).to.deep.equal(['rgb(255, 255, 255)', 'rgb(24, 32, 28)']);
     });
 
     it('data-minnow-theme="dark" swaps the color roles for that subtree only', async () => {

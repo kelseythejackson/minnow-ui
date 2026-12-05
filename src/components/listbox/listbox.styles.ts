@@ -41,6 +41,10 @@ export const styles = css`
     color: var(--minnow-listbox-fg, var(--minnow-color-text));
   }
 
+  [part='label'] {
+    font-weight: var(--minnow-font-weight-medium);
+  }
+
   [part='label'][hidden] {
     display: none;
   }

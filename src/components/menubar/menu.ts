@@ -57,7 +57,7 @@ function composedContains(container: Node, node: Node | null): boolean {
  * @cssprop --minnow-menu-fg - Item text. Falls back to `--minnow-color-text`.
  * @cssprop --minnow-menu-border-color - Menu edge. Falls back to `--minnow-color-border-subtle`; `CanvasText` in forced colors.
  * @cssprop --minnow-menu-radius - Menu corners. Falls back to `--minnow-radius-popup`.
- * @cssprop --minnow-menu-shadow - Elevation. Falls back to `--minnow-shadow-raised`; removed in forced colors.
+ * @cssprop --minnow-menu-shadow - An optional elevation shadow. None by default, and always none in forced colors.
  * @cssprop --minnow-menu-padding - Space around the items. Falls back to `--minnow-space-1`.
  * @cssprop --minnow-menu-offset - Gap between the item and the menu. Falls back to `--minnow-space-1`.
  * @cssprop --minnow-menu-max-block-size - Tallest the menu gets before it scrolls. Defaults to the space available.

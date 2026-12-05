@@ -999,8 +999,8 @@ describe('minnow-switch', () => {
       const el = await fixture<MinnowSwitch>(html`<minnow-switch>Notifications</minnow-switch>`);
       const track = part(el, 'track').getBoundingClientRect();
       const thumb = part(el, 'thumb').getBoundingClientRect();
-      await expect([track.width, track.height]).to.deep.equal([32, 16]);
-      await expect([thumb.width, thumb.height]).to.deep.equal([12, 12]);
+      await expect([track.width, track.height]).to.deep.equal([40, 22]);
+      await expect([thumb.width, thumb.height]).to.deep.equal([18, 18]);
       el.style.setProperty('--minnow-switch-track-bg', 'rgb(1, 2, 3)');
       await expect(styleOf(el, 'track').backgroundColor).to.equal('rgb(1, 2, 3)');
     });

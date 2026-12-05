@@ -19,9 +19,9 @@
  * Contrast (WCAG 2.x relative luminance), computed for the semantic pairs below:
  *   Pair                                      Colors              Ratio    Required
  * Light
- *   text on surface                           #141716 / #ffffff   18.04:1  4.5:1
- *   text on surface-raised                    #141716 / #f3f4f4   16.37:1  4.5:1
- *   text on surface-hover                     #141716 / #e9ebeb   15.08:1  4.5:1
+ *   text on surface                           #18201c / #ffffff   16.64:1  4.5:1
+ *   text on surface-raised                    #18201c / #f3f4f4   15.10:1  4.5:1
+ *   text on surface-hover                     #18201c / #e9ebeb   13.90:1  4.5:1
  *   text-subtle on surface                    #535c58 / #ffffff    6.91:1  4.5:1
  *   text-subtle on surface-raised             #535c58 / #f3f4f4    6.27:1  4.5:1
  *   action-fg on action-bg                    #ffffff / #047857    5.48:1  4.5:1
@@ -29,8 +29,8 @@
  *   action-fg on action-bg-pressed            #ffffff / #055a41    8.25:1  4.5:1
  *   selected-fg on selected-bg                #055a41 / #e3f3ec    7.19:1  4.5:1
  *   action-bg on selected-bg (list stripe)    #047857 / #e3f3ec    4.78:1  3:1
- *   text-inverse on surface-inverse           #ffffff / #141716   18.04:1  4.5:1
- *   surface-inverse on surface (tooltip edge) #141716 / #ffffff   18.04:1  3:1
+ *   text-inverse on surface-inverse           #ffffff / #1d2120   16.27:1  4.5:1
+ *   surface-inverse on surface (tooltip edge) #1d2120 / #ffffff   16.27:1  3:1
  *   disabled-fg on disabled-bg                #5f6764 / #e9ebeb    4.86:1  exempt
  *   focus-ring-color on surface               #047857 / #ffffff    5.48:1  3:1
  *   focus-ring-color on surface-raised        #047857 / #f3f4f4    4.98:1  3:1
@@ -51,10 +51,18 @@
  *   danger-border on surface                  #c93a31 / #ffffff    5.08:1  3:1
  *   link on surface                           #047857 / #ffffff    5.48:1  4.5:1
  *   link-visited on surface                   #055a41 / #ffffff    8.25:1  4.5:1
+ *   neutral-solid-fg on neutral-solid-bg      #ffffff / #1d2120   16.27:1  4.5:1
+ *     on -bg-hover / -bg-pressed              #2e3331 / #535c58   12.85 / 6.91:1
+ *   success-solid-fg on success-solid-bg      #ffffff / #047857    5.48:1  4.5:1
+ *     on -bg-hover / -bg-pressed              #05684c / #055a41    6.79 / 8.25:1
+ *   warning-solid-fg on warning-solid-bg      #ffffff / #966000    5.29:1  4.5:1
+ *     on -bg-hover / -bg-pressed              #714700 / #5a320c    8.07 / 11.07:1
+ *   danger-solid-fg on danger-solid-bg        #ffffff / #c93a31    5.08:1  4.5:1
+ *     on -bg-hover / -bg-pressed              #a8281f / #6b1518    7.03 / 12.03:1
  * Dark
- *   text on surface                           #f3f4f4 / #141716   16.37:1  4.5:1
- *   text on surface-raised                    #f3f4f4 / #1d2120   14.77:1  4.5:1
- *   text on surface-hover                     #f3f4f4 / #262b29   13.05:1  4.5:1
+ *   text on surface                           #e9ebeb / #141716   15.08:1  4.5:1
+ *   text on surface-raised                    #e9ebeb / #1d2120   13.60:1  4.5:1
+ *   text on surface-hover                     #e9ebeb / #262b29   12.02:1  4.5:1
  *   text-subtle on surface                    #a3aca8 / #141716    7.75:1  4.5:1
  *   text-subtle on surface-raised             #a3aca8 / #1d2120    6.99:1  4.5:1
  *   action-fg on action-bg                    #141716 / #4cc79a    8.54:1  4.5:1
@@ -62,13 +70,13 @@
  *   action-fg on action-bg-pressed            #141716 / #7fddb9   11.12:1  4.5:1
  *   selected-fg on selected-bg                #9eddbf / #173328    8.79:1  4.5:1
  *   action-bg on selected-bg (list stripe)    #4cc79a / #173328    6.45:1  3:1
- *   text-inverse on surface-inverse           #141716 / #f3f4f4   16.37:1  4.5:1
- *   surface-inverse on surface (tooltip edge) #f3f4f4 / #141716   16.37:1  3:1
+ *   text-inverse on surface-inverse           #141716 / #e9ebeb   15.08:1  4.5:1
+ *   surface-inverse on surface (tooltip edge) #e9ebeb / #141716   15.08:1  3:1
  *   disabled-fg on disabled-bg                #848b8e / #1d2120    4.70:1  exempt
  *   focus-ring-color on surface               #4cc79a / #141716    8.54:1  3:1
  *   focus-ring-color on surface-raised        #4cc79a / #1d2120    7.70:1  3:1
- *   border on surface                         #848b8e / #141716    5.21:1  3:1
- *   border on surface-raised                  #848b8e / #1d2120    4.70:1  3:1
+ *   border on surface                         #737b78 / #141716    4.15:1  3:1
+ *   border on surface-raised                  #737b78 / #1d2120    3.74:1  3:1
  *   action-bg on surface                      #4cc79a / #141716    8.54:1  3:1
  *   info-fg on info-bg                        #b5ccf0 / #18253a    9.42:1  4.5:1
  *   info-icon on info-bg                      #8fb2e8 / #18253a    7.11:1  3:1
@@ -84,6 +92,14 @@
  *   danger-border on surface                  #ee6b62 / #141716    5.94:1  3:1
  *   link on surface                           #4cc79a / #141716    8.54:1  4.5:1
  *   link-visited on surface                   #9eddbf / #141716   11.64:1  4.5:1
+ *   neutral-solid-fg on neutral-solid-bg      #141716 / #e9ebeb   15.08:1  4.5:1
+ *     on -bg-hover / -bg-pressed              #daddde / #a3aca8   13.21 / 7.75:1
+ *   success-solid-fg on success-solid-bg      #141716 / #4cc79a    8.54:1  4.5:1
+ *     on -bg-hover / -bg-pressed              #66d3ab / #7fddb9    9.86 / 11.12:1
+ *   warning-solid-fg on warning-solid-bg      #141716 / #e5b550    9.50:1  4.5:1
+ *     on -bg-hover / -bg-pressed              #f0cb7a / #feedc7   11.62 / 15.60:1
+ *   danger-solid-fg on danger-solid-bg        #141716 / #ee6b62    5.94:1  4.5:1
+ *     on -bg-hover / -bg-pressed              #ff958d / #fde3e3    8.54 / 14.84:1
  * The focus ring is drawn with a positive offset, so it sits on the surface color, not on
  * the action background. The list indicator is a shape (an inline-start bar), so the active
  * option is not shown by color alone. Status tones (alerts) are never shown by color alone
@@ -102,11 +118,13 @@
   --minnow-color-gray-200: #daddde;
   --minnow-color-gray-300: #a3aca8;
   --minnow-color-gray-400: #848b8e;
+  --minnow-color-gray-450: #737b78;
   --minnow-color-gray-500: #5f6764;
   --minnow-color-gray-600: #535c58;
   --minnow-color-gray-700: #2e3331;
   --minnow-color-gray-800: #262b29;
   --minnow-color-gray-900: #1d2120;
+  --minnow-color-gray-925: #18201c;
   --minnow-color-gray-950: #141716;
 
   /* Blue: the info tone (alerts) only. */
@@ -159,6 +177,7 @@
   --minnow-scale-space-8: 0.5rem;
   --minnow-scale-space-12: 0.75rem;
   --minnow-scale-space-16: 1rem;
+  --minnow-scale-space-20: 1.25rem;
   --minnow-scale-space-24: 1.5rem;
   --minnow-scale-space-32: 2rem;
   --minnow-scale-space-48: 3rem;
@@ -171,6 +190,7 @@
   --minnow-scale-radius-8: 0.5rem;
   --minnow-scale-radius-10: 0.625rem;
   --minnow-scale-radius-12: 0.75rem;
+  --minnow-scale-radius-14: 0.875rem;
   --minnow-scale-radius-full: 9999px;
 
   /* Border width scale (px) */
@@ -180,8 +200,13 @@
   /* Size scale (step name = size in px at a 16px root) */
   --minnow-scale-size-3: 0.1875rem;
   --minnow-scale-size-16: 1rem;
+  --minnow-scale-size-18: 1.125rem;
+  --minnow-scale-size-22: 1.375rem;
   --minnow-scale-size-24: 1.5rem;
+  --minnow-scale-size-32: 2rem;
   --minnow-scale-size-40: 2.5rem;
+  --minnow-scale-size-48: 3rem;
+  --minnow-scale-size-56: 3.5rem;
   --minnow-scale-size-160: 10rem;
   --minnow-scale-size-256: 16rem;
   --minnow-scale-size-320: 20rem;
@@ -206,6 +231,7 @@
 
   /* Font weight scale */
   --minnow-scale-font-weight-400: 400;
+  --minnow-scale-font-weight-500: 500;
   --minnow-scale-font-weight-600: 600;
 
   /* Font size scale (step name = size in px at a 16px root) */
@@ -285,6 +311,7 @@
   --minnow-space-2: var(--minnow-scale-space-8);
   --minnow-space-3: var(--minnow-scale-space-12);
   --minnow-space-4: var(--minnow-scale-space-16);
+  --minnow-space-5: var(--minnow-scale-space-20);
   --minnow-space-6: var(--minnow-scale-space-24);
   --minnow-space-8: var(--minnow-scale-space-32);
 
@@ -295,18 +322,25 @@
   --minnow-radius-lg: var(--minnow-scale-radius-8);
   --minnow-radius-full: var(--minnow-scale-radius-full);
 
-  /* Radius by role: small marks (checkbox, tooltip), controls (buttons, fields), popups */
+  /* Radius by role: small marks (checkbox, tooltip), buttons (and the buttons inside fields),
+     fields, popups, panels (cards, alerts), and tabs (inside their track, whose radius adds the
+     track padding) */
   --minnow-radius-box: var(--minnow-scale-radius-6);
+  --minnow-radius-button: var(--minnow-scale-radius-6);
   --minnow-radius-control: var(--minnow-scale-radius-10);
   --minnow-radius-popup: var(--minnow-scale-radius-12);
+  --minnow-radius-panel: var(--minnow-scale-radius-14);
+  --minnow-radius-tab: var(--minnow-scale-radius-8);
 
   /* Borders */
   --minnow-border-width: var(--minnow-scale-border-width-1);
   /* A boundary drawn on one side only (an underlined field), so it carries the 3:1 edge */
   --minnow-border-width-strong: var(--minnow-scale-border-width-2);
 
-  /* Type: components inherit the page font; only the weight of control labels is set */
+  /* Type: components inherit the page font; only the weight of control labels is set
+     (medium for button labels, tabs, and field labels; strong for headings and emphasis) */
   --minnow-font-weight-normal: var(--minnow-scale-font-weight-400);
+  --minnow-font-weight-medium: var(--minnow-scale-font-weight-500);
   --minnow-font-weight-strong: var(--minnow-scale-font-weight-600);
 
   /* Type scale for utilities and prose (src/utilities); components inherit the page's size */
@@ -372,11 +406,11 @@
   --minnow-type-body-sm-letter-spacing: var(--minnow-letter-spacing-normal);
   --minnow-type-label-md-font-size: var(--minnow-font-size-md);
   --minnow-type-label-md-line-height: var(--minnow-scale-leading-125);
-  --minnow-type-label-md-font-weight: var(--minnow-font-weight-strong);
+  --minnow-type-label-md-font-weight: var(--minnow-font-weight-medium);
   --minnow-type-label-md-letter-spacing: var(--minnow-letter-spacing-normal);
   --minnow-type-label-sm-font-size: var(--minnow-font-size-sm);
   --minnow-type-label-sm-line-height: var(--minnow-scale-leading-125);
-  --minnow-type-label-sm-font-weight: var(--minnow-font-weight-strong);
+  --minnow-type-label-sm-font-weight: var(--minnow-font-weight-medium);
   --minnow-type-label-sm-letter-spacing: var(--minnow-letter-spacing-normal);
   --minnow-type-caption-font-size: var(--minnow-font-size-xs);
   --minnow-type-caption-line-height: var(--minnow-scale-leading-140);
@@ -396,6 +430,20 @@
   /* Minimum block size of a control with a text label or value: buttons, text fields, select
      and combobox triggers (40px). Small marks (checkbox, switch, tabs) keep the target size. */
   --minnow-size-control-min: var(--minnow-scale-size-40);
+
+  /* Button sizes around that 40px (size="m"): xs is the 24px target floor, never smaller */
+  --minnow-size-control-xs: var(--minnow-scale-size-24);
+  --minnow-size-control-sm: var(--minnow-scale-size-32);
+  --minnow-size-control-lg: var(--minnow-scale-size-48);
+  --minnow-size-control-xl: var(--minnow-scale-size-56);
+
+  /* Checkbox box and radio circle (18px), inside the 24px target */
+  --minnow-size-check: var(--minnow-scale-size-18);
+
+  /* Switch track (40 × 22px) and thumb (18px, 2px from the track's outer edge) */
+  --minnow-size-switch-inline: var(--minnow-scale-size-40);
+  --minnow-size-switch-block: var(--minnow-scale-size-22);
+  --minnow-size-switch-thumb: var(--minnow-scale-size-18);
 
   /* Width of the inline-start bar that marks the active item in a list */
   --minnow-indicator-width: var(--minnow-scale-size-3);
@@ -469,8 +517,8 @@
   --minnow-color-surface: var(--minnow-color-gray-0);
   --minnow-color-surface-raised: var(--minnow-color-gray-50);
   --minnow-color-surface-hover: var(--minnow-color-gray-100);
-  --minnow-color-surface-inverse: var(--minnow-color-gray-950);
-  --minnow-color-text: var(--minnow-color-gray-950);
+  --minnow-color-surface-inverse: var(--minnow-color-gray-900);
+  --minnow-color-text: var(--minnow-color-gray-925);
   --minnow-color-text-subtle: var(--minnow-color-gray-600);
   --minnow-color-text-inverse: var(--minnow-color-gray-0);
   --minnow-color-border: var(--minnow-color-gray-400);
@@ -518,6 +566,25 @@
   --minnow-color-danger-border: var(--minnow-color-red-600);
   --minnow-color-danger-icon: var(--minnow-color-red-600);
 
+  /* Solid tones (buttons): a filled background, its hover and pressed steps, and text at
+     4.5:1 or more on all three. Neutral is the default button. */
+  --minnow-color-neutral-solid-bg: var(--minnow-color-gray-900);
+  --minnow-color-neutral-solid-bg-hover: var(--minnow-color-gray-700);
+  --minnow-color-neutral-solid-bg-pressed: var(--minnow-color-gray-600);
+  --minnow-color-neutral-solid-fg: var(--minnow-color-gray-0);
+  --minnow-color-success-solid-bg: var(--minnow-color-green-600);
+  --minnow-color-success-solid-bg-hover: var(--minnow-color-green-700);
+  --minnow-color-success-solid-bg-pressed: var(--minnow-color-green-800);
+  --minnow-color-success-solid-fg: var(--minnow-color-gray-0);
+  --minnow-color-warning-solid-bg: var(--minnow-color-amber-600);
+  --minnow-color-warning-solid-bg-hover: var(--minnow-color-amber-700);
+  --minnow-color-warning-solid-bg-pressed: var(--minnow-color-amber-900);
+  --minnow-color-warning-solid-fg: var(--minnow-color-gray-0);
+  --minnow-color-danger-solid-bg: var(--minnow-color-red-600);
+  --minnow-color-danger-solid-bg-hover: var(--minnow-color-red-700);
+  --minnow-color-danger-solid-bg-pressed: var(--minnow-color-red-900);
+  --minnow-color-danger-solid-fg: var(--minnow-color-gray-0);
+
   /* Behind a modal dialog: the page, dimmed */
   --minnow-color-backdrop: color-mix(in srgb, var(--minnow-color-gray-950) 40%, transparent);
 
@@ -538,11 +605,11 @@
   --minnow-color-surface: var(--minnow-color-gray-950);
   --minnow-color-surface-raised: var(--minnow-color-gray-900);
   --minnow-color-surface-hover: var(--minnow-color-gray-800);
-  --minnow-color-surface-inverse: var(--minnow-color-gray-50);
-  --minnow-color-text: var(--minnow-color-gray-50);
+  --minnow-color-surface-inverse: var(--minnow-color-gray-100);
+  --minnow-color-text: var(--minnow-color-gray-100);
   --minnow-color-text-subtle: var(--minnow-color-gray-300);
   --minnow-color-text-inverse: var(--minnow-color-gray-950);
-  --minnow-color-border: var(--minnow-color-gray-400);
+  --minnow-color-border: var(--minnow-color-gray-450);
   --minnow-color-border-subtle: var(--minnow-color-gray-700);
 
   /* A raised key: a selected segment (tabs), a secondary key (Copy Button) */
@@ -587,8 +654,27 @@
   --minnow-color-danger-border: var(--minnow-color-red-400);
   --minnow-color-danger-icon: var(--minnow-color-red-400);
 
+  /* Solid tones (buttons): a filled background, its hover and pressed steps, and text at
+     4.5:1 or more on all three. Neutral is the default button. */
+  --minnow-color-neutral-solid-bg: var(--minnow-color-gray-100);
+  --minnow-color-neutral-solid-bg-hover: var(--minnow-color-gray-200);
+  --minnow-color-neutral-solid-bg-pressed: var(--minnow-color-gray-300);
+  --minnow-color-neutral-solid-fg: var(--minnow-color-gray-950);
+  --minnow-color-success-solid-bg: var(--minnow-color-green-500);
+  --minnow-color-success-solid-bg-hover: var(--minnow-color-green-400);
+  --minnow-color-success-solid-bg-pressed: var(--minnow-color-green-300);
+  --minnow-color-success-solid-fg: var(--minnow-color-gray-950);
+  --minnow-color-warning-solid-bg: var(--minnow-color-amber-400);
+  --minnow-color-warning-solid-bg-hover: var(--minnow-color-amber-300);
+  --minnow-color-warning-solid-bg-pressed: var(--minnow-color-amber-100);
+  --minnow-color-warning-solid-fg: var(--minnow-color-gray-950);
+  --minnow-color-danger-solid-bg: var(--minnow-color-red-400);
+  --minnow-color-danger-solid-bg-hover: var(--minnow-color-red-300);
+  --minnow-color-danger-solid-bg-pressed: var(--minnow-color-red-100);
+  --minnow-color-danger-solid-fg: var(--minnow-color-gray-950);
+
   /* Behind a modal dialog: the page, dimmed further */
-  --minnow-color-backdrop: color-mix(in srgb, var(--minnow-color-gray-950) 75%, transparent);
+  --minnow-color-backdrop: color-mix(in srgb, var(--minnow-color-gray-950) 65%, transparent);
 
   /* Links in prose (underlined, so not color alone) */
   --minnow-color-link: var(--minnow-color-green-500);
@@ -604,11 +690,11 @@
     --minnow-color-surface: var(--minnow-color-gray-950);
     --minnow-color-surface-raised: var(--minnow-color-gray-900);
     --minnow-color-surface-hover: var(--minnow-color-gray-800);
-    --minnow-color-surface-inverse: var(--minnow-color-gray-50);
-    --minnow-color-text: var(--minnow-color-gray-50);
+    --minnow-color-surface-inverse: var(--minnow-color-gray-100);
+    --minnow-color-text: var(--minnow-color-gray-100);
     --minnow-color-text-subtle: var(--minnow-color-gray-300);
     --minnow-color-text-inverse: var(--minnow-color-gray-950);
-    --minnow-color-border: var(--minnow-color-gray-400);
+    --minnow-color-border: var(--minnow-color-gray-450);
     --minnow-color-border-subtle: var(--minnow-color-gray-700);
 
     /* A raised key: a selected segment (tabs), a secondary key (Copy Button) */
@@ -653,8 +739,27 @@
     --minnow-color-danger-border: var(--minnow-color-red-400);
     --minnow-color-danger-icon: var(--minnow-color-red-400);
 
+    /* Solid tones (buttons): a filled background, its hover and pressed steps, and text at
+       4.5:1 or more on all three. Neutral is the default button. */
+    --minnow-color-neutral-solid-bg: var(--minnow-color-gray-100);
+    --minnow-color-neutral-solid-bg-hover: var(--minnow-color-gray-200);
+    --minnow-color-neutral-solid-bg-pressed: var(--minnow-color-gray-300);
+    --minnow-color-neutral-solid-fg: var(--minnow-color-gray-950);
+    --minnow-color-success-solid-bg: var(--minnow-color-green-500);
+    --minnow-color-success-solid-bg-hover: var(--minnow-color-green-400);
+    --minnow-color-success-solid-bg-pressed: var(--minnow-color-green-300);
+    --minnow-color-success-solid-fg: var(--minnow-color-gray-950);
+    --minnow-color-warning-solid-bg: var(--minnow-color-amber-400);
+    --minnow-color-warning-solid-bg-hover: var(--minnow-color-amber-300);
+    --minnow-color-warning-solid-bg-pressed: var(--minnow-color-amber-100);
+    --minnow-color-warning-solid-fg: var(--minnow-color-gray-950);
+    --minnow-color-danger-solid-bg: var(--minnow-color-red-400);
+    --minnow-color-danger-solid-bg-hover: var(--minnow-color-red-300);
+    --minnow-color-danger-solid-bg-pressed: var(--minnow-color-red-100);
+    --minnow-color-danger-solid-fg: var(--minnow-color-gray-950);
+
     /* Behind a modal dialog: the page, dimmed further */
-    --minnow-color-backdrop: color-mix(in srgb, var(--minnow-color-gray-950) 75%, transparent);
+    --minnow-color-backdrop: color-mix(in srgb, var(--minnow-color-gray-950) 65%, transparent);
 
     /* Links in prose (underlined, so not color alone) */
     --minnow-color-link: var(--minnow-color-green-500);

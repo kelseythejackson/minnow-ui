@@ -59,7 +59,7 @@ const warned = { heading: false };
  * @cssprop --minnow-card-border-width - Edge width. Falls back to `--minnow-border-width`.
  * @cssprop --minnow-card-border-color - Edge. Falls back to `--minnow-color-border-subtle`; `CanvasText` in forced colors.
  * @cssprop --minnow-card-border-color-hover - Edge on hover, used by the stretched-link recipe. Falls back to `--minnow-color-border`.
- * @cssprop --minnow-card-radius - Corners. Falls back to `--minnow-radius-popup`.
+ * @cssprop --minnow-card-radius - Corners. Falls back to `--minnow-radius-panel`.
  * @cssprop --minnow-card-padding - Inner spacing. Falls back to `--minnow-space-6`.
  * @cssprop --minnow-card-gap - Space between sections. Falls back to `--minnow-space-3`.
  * @cssprop --minnow-card-shadow - Optional elevation. None by default.

@@ -77,7 +77,7 @@ function dispatchChange(host: HTMLElement): void {
 
  * Each token falls back to the matching `--minnow-checkbox-*` token, then Checkbox's semantic fallback, so theming Checkbox themes radios too (decision J).
  *
- * @cssprop --minnow-radio-group-control-size - Circle diameter. Falls back to `--minnow-checkbox-size`, then `--minnow-control-size`.
+ * @cssprop --minnow-radio-group-control-size - Circle diameter. Falls back to `--minnow-checkbox-size`, then `--minnow-size-check` (18px).
  * @cssprop --minnow-radio-group-indicator-size - Dot diameter. Falls back to half the circle.
  * @cssprop --minnow-radio-group-border-width - Circle edge width. Falls back to `--minnow-checkbox-border-width`, then `--minnow-border-width`.
  * @cssprop --minnow-radio-group-border-color - Circle edge when unchecked (3:1). Falls back to `--minnow-checkbox-border-color`, then `--minnow-color-border`.

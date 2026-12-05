@@ -1023,11 +1023,11 @@ describe('minnow-tooltip', () => {
         cs.paddingLeft,
         cs.maxWidth,
       ]).to.deep.equal([
-        'rgb(20, 23, 22)',
+        'rgb(29, 33, 32)',
         'rgb(255, 255, 255)',
         '1px',
         'solid',
-        'rgb(20, 23, 22)',
+        'rgb(29, 33, 32)',
         '6px',
         '4px',
         '8px',

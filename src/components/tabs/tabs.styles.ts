@@ -45,7 +45,7 @@ export const tabsStyles = css`
     border-radius: var(
       --minnow-tabs-radius,
       calc(
-        var(--minnow-tab-radius, var(--minnow-radius-control)) +
+        var(--minnow-tab-radius, var(--minnow-radius-tab)) +
           var(--minnow-tabs-padding, var(--minnow-space-1))
       )
     );
@@ -94,8 +94,9 @@ export const tabStyles = css`
       --_minnow-tab-edge,
       var(--minnow-tab-indicator-width, var(--minnow-border-width))
     );
-    border-radius: var(--minnow-tab-radius, var(--minnow-radius-control));
+    border-radius: var(--minnow-tab-radius, var(--minnow-radius-tab));
     color: var(--minnow-tab-fg, var(--minnow-color-text-subtle));
+    font-weight: var(--minnow-tab-font-weight, var(--minnow-font-weight-medium));
     cursor: pointer;
     user-select: none;
     transition-property: background-color, border-color, color, box-shadow;

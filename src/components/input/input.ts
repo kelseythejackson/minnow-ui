@@ -99,7 +99,7 @@ const eyeIcon = svg`<svg viewBox="0 0 16 16" width="16" height="16" fill="none" 
  * @cssprop --minnow-input-border-color-hover - Field edge on hover. Falls back to `--minnow-color-action-bg`.
  * @cssprop --minnow-input-border-color-invalid - Field edge while an error is shown. Falls back to `--minnow-color-danger-border`.
  * @cssprop --minnow-input-border-width - Field edge width. Falls back to `--minnow-border-width`.
- * @cssprop --minnow-input-radius - Field and button corners. Falls back to `--minnow-radius-control`.
+ * @cssprop --minnow-input-radius - Field and button corners. Without it, the field falls back to `--minnow-radius-control` and its buttons to `--minnow-radius-button`.
  * @cssprop --minnow-input-padding-inline - Field inline padding. Falls back to `--minnow-space-3`.
  * @cssprop --minnow-input-padding-block - Field block padding. Falls back to `--minnow-space-1` (`--minnow-size-control-min` sets the height).
  * @cssprop --minnow-input-gap - Space between label, field, hint, and error, and between the field's contents. Falls back to `--minnow-space-2`.

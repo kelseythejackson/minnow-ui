@@ -1,6 +1,8 @@
 export {
   MinnowButton,
   type MinnowButtonType,
+  type MinnowButtonVariant,
+  type MinnowButtonSize,
   type MinnowToggleEventDetail,
 } from './components/button/button.js';
 export { MinnowCheckbox } from './components/checkbox/checkbox.js';

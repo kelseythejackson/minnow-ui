@@ -235,7 +235,7 @@ describe('minnow-copy-button', () => {
       await waitFor(() => !base(inside).disabled);
     });
 
-    it('does not copy while disabled', async () => {
+    it('does not copy while disabled, and copies once enabled (el.click() is not vacuous)', async () => {
       const el = await fixture<MinnowCopyButton>(
         html`<minnow-copy-button disabled value="x">Copy</minnow-copy-button>`,
       );
@@ -243,10 +243,67 @@ describe('minnow-copy-button', () => {
       base(el).click();
       await new Promise((r) => setTimeout(r, 20));
       await expect(clipboard.calls).to.deep.equal([]);
+      el.disabled = false;
+      await el.updateComplete;
+      el.click();
+      await expect(clipboard.calls).to.deep.equal(['x']);
     });
   });
 
   describe('copying and feedback', () => {
+    it('el.click() copies synchronously, with one click reaching page listeners', async () => {
+      const el = await fixture<MinnowCopyButton>(
+        html`<minnow-copy-button value="abc">Copy</minnow-copy-button>`,
+      );
+      const clicks: boolean[] = [];
+      el.addEventListener('click', (e) => clicks.push(e.target === el));
+      el.click();
+      await expect(`${clipboard.calls.join()} ${clicks.join()}`).to.equal('abc true');
+    });
+
+    it('an external <label for> copies', async () => {
+      const wrapper = await fixture<HTMLDivElement>(
+        html`<div>
+          <label for="cb-l">Copy the command</label
+          ><minnow-copy-button id="cb-l" value="npm i">Copy</minnow-copy-button>
+        </div>`,
+      );
+      wrapper.querySelector('label')!.click();
+      await expect(clipboard.calls).to.deep.equal(['npm i']);
+    });
+
+    it('preventDefault() on click, on the element or an ancestor, cancels the copy', async () => {
+      const wrapper = await fixture<HTMLDivElement>(
+        html`<div>
+          <minnow-copy-button id="a" value="a">A</minnow-copy-button
+          ><minnow-copy-button id="b" value="b">B</minnow-copy-button>
+        </div>`,
+      );
+      const [a, b] = [...wrapper.querySelectorAll<MinnowCopyButton>('minnow-copy-button')];
+      let copies = 0;
+      for (const el of [a, b]) el.addEventListener('minnow-copy', () => copies++);
+      a.addEventListener('click', (e) => e.preventDefault());
+      await clickCenter(a);
+      await press(a, 'Enter');
+      wrapper.addEventListener('click', (e) => e.preventDefault(), { once: true });
+      await clickCenter(b);
+      await wait(20);
+      await expect(`${clipboard.calls.length} ${copies}`).to.equal('0 0');
+      await clickCenter(b);
+      await waitFor(() => clipboard.calls.length === 1);
+      await expect(clipboard.calls).to.deep.equal(['b']);
+    });
+
+    it('a click whose propagation was stopped still copies', async () => {
+      const el = await fixture<MinnowCopyButton>(
+        html`<minnow-copy-button value="s">Copy</minnow-copy-button>`,
+      );
+      el.addEventListener('click', (e) => e.stopPropagation());
+      await clickCenter(el);
+      await waitFor(() => clipboard.calls.length === 1);
+      await expect(clipboard.calls).to.deep.equal(['s']);
+    });
+
     it('copies value, fires minnow-copy, announces, and returns to rest', async () => {
       const el = await fixture<MinnowCopyButton>(html`
         <minnow-copy-button value="npm install minnow" feedback-duration="500">
@@ -682,6 +739,8 @@ describe('minnow-copy-button', () => {
       await expect(s.color).to.equal(resolveColor('var(--minnow-color-text)'));
       await expect(s.borderTopColor).to.equal(resolveColor('var(--minnow-color-border-subtle)'));
       await expect(s.borderTopStyle).to.equal('solid');
+      await expect(s.boxShadow).to.equal('none');
+      await expect(s.borderTopLeftRadius).to.equal('6px');
 
       el.style.setProperty('--minnow-copy-button-bg', 'rgb(1, 2, 3)');
       el.style.setProperty('--minnow-copy-button-fg', 'rgb(4, 5, 6)');

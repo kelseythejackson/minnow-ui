@@ -40,7 +40,7 @@ export const styles = css`
     border-style: solid;
     border-width: var(--minnow-card-border-width, var(--minnow-border-width));
     border-color: var(--minnow-card-border-color, var(--minnow-color-border-subtle));
-    border-radius: var(--minnow-card-radius, var(--minnow-radius-popup));
+    border-radius: var(--minnow-card-radius, var(--minnow-radius-panel));
     background-color: var(--minnow-card-bg, var(--minnow-color-surface));
     color: var(--minnow-card-fg, var(--minnow-color-text));
     box-shadow: var(--minnow-card-shadow, none);
@@ -70,13 +70,13 @@ export const styles = css`
     margin-inline: calc(-1 * var(--minnow-card-padding, var(--minnow-space-6)));
     /* Inside the card's border, so the inner corner is the radius minus the border. */
     border-start-start-radius: calc(
-      var(--minnow-card-radius, var(--minnow-radius-popup)) - var(
+      var(--minnow-card-radius, var(--minnow-radius-panel)) - var(
           --minnow-card-border-width,
           var(--minnow-border-width)
         )
     );
     border-start-end-radius: calc(
-      var(--minnow-card-radius, var(--minnow-radius-popup)) - var(
+      var(--minnow-card-radius, var(--minnow-radius-panel)) - var(
           --minnow-card-border-width,
           var(--minnow-border-width)
         )

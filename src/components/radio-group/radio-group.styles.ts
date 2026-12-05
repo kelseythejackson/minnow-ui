@@ -34,7 +34,7 @@ export const styles = css`
     display: block;
     --_size: var(
       --minnow-radio-group-control-size,
-      var(--minnow-checkbox-size, var(--minnow-control-size))
+      var(--minnow-checkbox-size, var(--minnow-size-check))
     );
     --_dot: var(--minnow-radio-group-indicator-size, calc(var(--_size) / 2));
     --_border-width: var(

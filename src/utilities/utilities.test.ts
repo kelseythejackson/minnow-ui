@@ -482,8 +482,8 @@ describe('utilities: style', () => {
     'body-lg': [1.5, 400, 0],
     'body-md': [1.5, 400, 0],
     'body-sm': [1.5, 400, 0],
-    'label-md': [1.25, 600, 0],
-    'label-sm': [1.25, 600, 0],
+    'label-md': [1.25, 500, 0],
+    'label-sm': [1.25, 500, 0],
     caption: [1.4, 400, 0.04],
   };
 

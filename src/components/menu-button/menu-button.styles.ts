@@ -48,7 +48,7 @@ export const menuButtonStyles = css`
     border-radius: var(--minnow-menu-radius, var(--minnow-radius-popup));
     background-color: var(--minnow-menu-bg, var(--minnow-color-surface));
     color: var(--minnow-menu-fg, var(--minnow-color-text));
-    box-shadow: var(--minnow-menu-shadow, var(--minnow-shadow-raised));
+    box-shadow: var(--minnow-menu-shadow, none);
     font: inherit;
     font-weight: var(--minnow-font-weight-normal);
     letter-spacing: inherit;

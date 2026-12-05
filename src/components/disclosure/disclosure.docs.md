@@ -300,7 +300,7 @@ find-in-page revealing a match), never when your code sets `open` or calls a met
 | `--minnow-disclosure-fg`                 | `--minnow-color-text`             |
 | `--minnow-disclosure-bg`                 | `transparent`                     |
 | `--minnow-disclosure-bg-hover`           | `--minnow-color-surface-hover`    |
-| `--minnow-disclosure-radius`             | `--minnow-radius-control`         |
+| `--minnow-disclosure-radius`             | `--minnow-radius-button`          |
 | `--minnow-disclosure-font-weight`        | `--minnow-font-weight-strong`     |
 | `--minnow-disclosure-padding-block`      | `--minnow-space-2`                |
 | `--minnow-disclosure-padding-inline`     | `--minnow-space-2`                |

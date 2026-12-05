@@ -46,7 +46,7 @@ const HEADING_TAGS = new Map(
  * @cssprop --minnow-disclosure-fg - Button text and icon. Falls back to `--minnow-color-text`.
  * @cssprop --minnow-disclosure-bg - Button background. Transparent by default.
  * @cssprop --minnow-disclosure-bg-hover - Button background on hover. Falls back to `--minnow-color-surface-hover`.
- * @cssprop --minnow-disclosure-radius - Button corners. Falls back to `--minnow-radius-control`.
+ * @cssprop --minnow-disclosure-radius - Button corners. Falls back to `--minnow-radius-button`.
  * @cssprop --minnow-disclosure-font-weight - Summary weight. Falls back to `--minnow-font-weight-strong`.
  * @cssprop --minnow-disclosure-padding-block - Button block padding. Falls back to `--minnow-space-2`.
  * @cssprop --minnow-disclosure-padding-inline - Button inline padding. Falls back to `--minnow-space-2`.

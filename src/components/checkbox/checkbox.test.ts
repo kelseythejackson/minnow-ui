@@ -1189,7 +1189,7 @@ describe('minnow-checkbox', () => {
     it('draws the box at the control size and reads component tokens first', async () => {
       const el = await fixture<MinnowCheckbox>(html`<minnow-checkbox>Agree</minnow-checkbox>`);
       const box = part(el, 'control').getBoundingClientRect();
-      await expect([box.width, box.height]).to.deep.equal([16, 16]);
+      await expect([box.width, box.height]).to.deep.equal([18, 18]);
       await expect(styleOf(el, 'control').appearance).to.equal('none');
       el.style.setProperty('--minnow-checkbox-bg', 'rgb(1, 2, 3)');
       await expect(styleOf(el, 'control').backgroundColor).to.equal('rgb(1, 2, 3)');

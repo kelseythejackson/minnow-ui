@@ -51,7 +51,7 @@ function applyRole(internals: ElementInternals, polite: boolean): void {
  * @cssprop --minnow-alert-fg - Text. Falls back to the variant's `--minnow-color-<tone>-fg`.
  * @cssprop --minnow-alert-border-color - Edge. Falls back to the variant's `--minnow-color-<tone>-border`; `CanvasText` in forced colors.
  * @cssprop --minnow-alert-icon-color - Icon. Falls back to the variant's `--minnow-color-<tone>-icon`; `CanvasText` in forced colors.
- * @cssprop --minnow-alert-radius - Corners. Falls back to `--minnow-radius-box`.
+ * @cssprop --minnow-alert-radius - Corners. Falls back to `--minnow-radius-panel`.
  * @cssprop --minnow-alert-padding - Inner spacing. Falls back to `--minnow-space-4`.
  * @cssprop --minnow-alert-gap - Space between the icon and the text. Falls back to `--minnow-space-3`.
  */

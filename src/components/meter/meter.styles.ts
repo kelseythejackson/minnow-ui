@@ -41,6 +41,7 @@ export const styles = css`
 
   [part='label'] {
     grid-column: 1 / -1;
+    font-weight: var(--minnow-font-weight-medium);
   }
 
   [part='label'][hidden] {

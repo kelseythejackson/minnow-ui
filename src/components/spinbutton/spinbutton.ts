@@ -97,7 +97,7 @@ function textFor(value: number | null): string {
  * @cssprop --minnow-spinbutton-border-color-hover - Field edge on hover. Falls back to `--minnow-input-border-color-hover`, then `--minnow-color-action-bg`.
  * @cssprop --minnow-spinbutton-border-color-invalid - Field edge while an error is shown. Falls back to `--minnow-input-border-color-invalid`, then `--minnow-color-danger-border`.
  * @cssprop --minnow-spinbutton-border-width - Field edge width. Falls back to `--minnow-input-border-width`, then `--minnow-border-width`.
- * @cssprop --minnow-spinbutton-radius - Field and button corners. Falls back to `--minnow-input-radius`, then `--minnow-radius-control`.
+ * @cssprop --minnow-spinbutton-radius - Field and button corners. Falls back to `--minnow-input-radius`; without either, the field uses `--minnow-radius-control` and its buttons `--minnow-radius-button`.
  * @cssprop --minnow-spinbutton-padding-inline - Field inline padding. Falls back to `--minnow-input-padding-inline`, then `--minnow-space-3`.
  * @cssprop --minnow-spinbutton-padding-block - Field block padding. Falls back to `--minnow-input-padding-block`, then `--minnow-space-1`.
  * @cssprop --minnow-spinbutton-gap - Space between label, field, hint, and error, and inside the field. Falls back to `--minnow-input-gap`, then `--minnow-space-2`.

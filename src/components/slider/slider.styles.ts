@@ -72,6 +72,10 @@ export const styles = css`
     gap: var(--minnow-slider-gap, var(--minnow-space-2));
   }
 
+  [part='label'] {
+    font-weight: var(--minnow-font-weight-medium);
+  }
+
   /* hide-label: the label stays the accessible name but isn't shown (CLAUDE.md section 6, Labels).
      1px is part of the visually-hidden technique, not a theme value (as Copy Button's status). */
   :host([hide-label]) [part='label'] {

@@ -133,9 +133,10 @@ From the APG Button keyboard table. Nothing is added.
 | `feedbackDuration` | `feedback-duration` | `number`                  | `2000`            | No       | none                | How long, in milliseconds, the success or error state stays visible and the status text stays in the region                                                             |
 | `copiedLabel`      | `copied-label`      | `string`                  | `'Copied'`        | No       | none                | Status text after a successful copy. For translation                                                                                                                    |
 | `errorLabel`       | `error-label`       | `string`                  | `"Couldn't copy"` | No       | none                | Status text after a failed copy. For translation. The docs suggest including the fix ("Couldn't copy. Select the text and copy it.")                                    |
+| `name`             | `name`              | `string`                  | `''`              | Yes      | `button.name`       | Inherited from the form mixin; has no effect, since nothing is submitted (Stage 8)                                                                                      |
 | `form`             | none (read-only)    | `HTMLFormElement \| null` | n/a               | n/a      | `button.form`       | The owning form (decision 3)                                                                                                                                            |
 
-Not included: `name` (nothing is submitted); `type` (always a plain button); `toggle`;
+Not included: `type` (always a plain button); `toggle`;
 `id[attr]` / `id.prop` forms of `from`; a tooltip of its own.
 
 ### Events
@@ -175,24 +176,26 @@ edge rather than Button's solid fill (decision 1).
 
 | Component token                         | Semantic fallback              | Used for                                      |
 | --------------------------------------- | ------------------------------ | --------------------------------------------- |
-| `--minnow-copy-button-bg`               | `--minnow-color-surface`       | Background                                    |
+| `--minnow-copy-button-bg`               | `--minnow-color-surface-key`   | Background                                    |
 | `--minnow-copy-button-bg-hover`         | `--minnow-color-surface-hover` | Background on hover                           |
 | `--minnow-copy-button-fg`               | `--minnow-color-text`          | Text and `currentColor` icons                 |
 | `--minnow-copy-button-fg-disabled`      | `--minnow-color-disabled-fg`   | Text and icons when disabled                  |
 | `--minnow-copy-button-border-width`     | `--minnow-border-width`        | Edge width                                    |
 | `--minnow-copy-button-border-color`     | `--minnow-color-border-subtle` | Edge; `ButtonBorder` in forced colors         |
-| `--minnow-copy-button-radius`           | `--minnow-radius-control`      | Corners                                       |
+| `--minnow-copy-button-radius`           | `--minnow-radius-button`       | Corners                                       |
 | `--minnow-copy-button-padding-block`    | `--minnow-space-1`             | Block padding                                 |
 | `--minnow-copy-button-padding-inline`   | `--minnow-space-3`             | Inline padding (block padding when icon-only) |
 | `--minnow-copy-button-gap`              | `--minnow-space-2`             | Space between icon and label                  |
 | `--minnow-copy-button-icon-size`        | `1em` (sized with the text)    | Icon width and height                         |
 | `--minnow-copy-button-min-size`         | `--minnow-target-size-min`     | 24×24 CSS px minimum target (CLAUDE.md 3.6)   |
 | `--minnow-copy-button-focus-ring-color` | `--minnow-focus-ring-color`    | Focus outline color                           |
+| `--minnow-copy-button-shadow`           | `none`                         | Optional shadow; none in forced colors        |
+| `--minnow-copy-button-shadow-active`    | `none`                         | Optional shadow while pressed                 |
 
 - **Motion:** the result icon fades in over `--minnow-motion-duration-short`, which is
   `0s` under reduced motion.
-- **Contrast:** with Ink, the text is `--minnow-color-text` on `--minnow-color-surface`, the same
-  pair as body text.
+- **Contrast:** with Ink, the text is `--minnow-color-text` on `--minnow-color-surface-key`
+  (amended 2026-12-05; a key surface checked in the token contrast table).
 - **`1em` icon size:** a CSS length, not a design token. Like `currentColor`, it ties the icon to
   the text instead of picking a value. Listed for the reviewer.
 
@@ -238,8 +241,8 @@ and one `console.warn` per page, checked after parsing (or a task after connecti
 asynchronous, so the click's user activation still applies. An attempt counter discards a late
 clipboard answer or a late frame. The status is emptied, then set one animation frame later.
 `feedbackDuration` ends the feedback; a form reset and disconnecting end it at once.
-`host.click()` does not copy, which matches Button: a click aimed at the host never reaches the
-inner button's listener.
+`host.click()` did not copy here (Button's behavior then); both were changed on 2026-12-05, see
+decision 7.
 
 **Chromium's accessibility tree, via CDP** (`Accessibility.getFullAXTree`; Playwright's
 Chromium on the docs dev server, clipboard permission granted; generic and ignored nodes
@@ -681,3 +684,10 @@ Approved as drafted on 2026-11-29: each decision below is the recommended option
    description controller, which both already exist. After it is built, the docs site's two ad
    hoc copy controls switch to it: the code-block "Copy code" button and the `import 'minnow';`
    pill on the home page.
+7. **Click behavior** (fixed 2026-12-05, from the component API audit): as Button (its decision
+   10), through the shared `src/internal/activation.ts`. A click aimed at the host
+   (`el.click()`, `<label for>`) is forwarded to the inner button, so it copies; the copy waits
+   until the page's listeners have seen the click, so `preventDefault()` cancels it. It still
+   runs inside the click's dispatch, so the clipboard write keeps the user's activation. A click
+   whose propagation was stopped copies from a timer just after the dispatch, which Safari may
+   refuse; that goes through the error state (a Stage 9 check).

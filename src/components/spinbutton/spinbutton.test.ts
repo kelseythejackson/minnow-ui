@@ -908,6 +908,16 @@ describe('minnow-spinbutton styling', () => {
     ).to.equal(true);
   });
 
+  it('buttons have 6px corners, and follow the field once a theme sets its radius', async () => {
+    const el = await spin(`<minnow-spinbutton label="A"></minnow-spinbutton>`);
+    await expect(getComputedStyle(dec(el)).borderTopLeftRadius).to.equal('6px');
+    await expect(getComputedStyle(part(el, 'field')).borderTopLeftRadius).to.equal('10px');
+    el.style.setProperty('--minnow-input-radius', '2px');
+    await expect(getComputedStyle(dec(el)).borderTopLeftRadius).to.equal('2px');
+    el.style.setProperty('--minnow-spinbutton-radius', '20px');
+    await expect(getComputedStyle(inc(el)).borderTopLeftRadius).to.equal('20px');
+  });
+
   it('takes its colors from its tokens, then from Input’s (decision L)', async () => {
     const el = await spin(
       `<minnow-spinbutton label="A" style="--minnow-input-border-color: rgb(1, 2, 3); --minnow-input-bg: rgb(4, 5, 6); --minnow-spinbutton-bg: rgb(7, 8, 9)"></minnow-spinbutton>`,

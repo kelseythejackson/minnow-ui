@@ -42,8 +42,8 @@ export const styles = css`
   [part='indicator'] {
     grid-area: control;
     justify-self: center;
-    inline-size: var(--minnow-checkbox-size, var(--minnow-control-size));
-    block-size: var(--minnow-checkbox-size, var(--minnow-control-size));
+    inline-size: var(--minnow-checkbox-size, var(--minnow-size-check));
+    block-size: var(--minnow-checkbox-size, var(--minnow-size-check));
   }
 
   [part='control'] {

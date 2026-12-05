@@ -87,7 +87,7 @@ export const styles = css`
     margin-inline-end: calc(-1 * var(--minnow-space-1));
     padding: var(--minnow-space-1);
     border: none;
-    border-radius: var(--minnow-radius-control);
+    border-radius: var(--minnow-radius-button);
     background-color: transparent;
     color: inherit;
     font: inherit;

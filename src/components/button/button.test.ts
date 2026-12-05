@@ -69,6 +69,13 @@ describe('minnow-button', () => {
       ['type="submit"', html`<form><minnow-button type="submit">Save</minnow-button></form>`],
       ['type="reset"', html`<form><minnow-button type="reset">Reset</minnow-button></form>`],
       ['disabled', html`<minnow-button disabled>Save</minnow-button>`],
+      ['variant="primary"', html`<minnow-button variant="primary">Save</minnow-button>`],
+      ['variant="success"', html`<minnow-button variant="success">Save</minnow-button>`],
+      ['variant="warning"', html`<minnow-button variant="warning">Save</minnow-button>`],
+      ['variant="danger"', html`<minnow-button variant="danger">Delete</minnow-button>`],
+      ['size="xs"', html`<minnow-button size="xs">Save</minnow-button>`],
+      ['size="xl"', html`<minnow-button size="xl">Save</minnow-button>`],
+      ['pill', html`<minnow-button pill>Save</minnow-button>`],
       [
         'disabled by fieldset',
         html`<form>
@@ -424,6 +431,96 @@ describe('minnow-button', () => {
       await expect(clicks).to.equal(0);
     });
 
+    it('a click cancelled by a page listener neither toggles nor submits (as native)', async () => {
+      const form = await fixture<HTMLFormElement>(html`
+        <form>
+          <minnow-button toggle id="t">Mute</minnow-button>
+          <minnow-button type="submit" id="s">Save</minnow-button>
+        </form>
+      `);
+      const submit = captureSubmit(form);
+      const toggle = form.querySelector<MinnowButton>('#t')!;
+      const save = form.querySelector<MinnowButton>('#s')!;
+      let toggles = 0;
+      toggle.addEventListener('minnow-toggle', () => toggles++);
+      for (const el of [toggle, save]) el.addEventListener('click', (e) => e.preventDefault());
+      await clickCenter(toggle);
+      await clickCenter(save);
+      await press(toggle, 'Space');
+      await press(save, 'Enter');
+      await new Promise((r) => setTimeout(r, 20));
+      await expect(`${toggle.pressed} ${toggles} ${submit.submits}`).to.equal('false 0 0');
+    });
+
+    it('a cancelled click on an ancestor cancels too; a stopped click still acts', async () => {
+      const wrapper = await fixture<HTMLDivElement>(
+        html`<div>
+          <minnow-button toggle id="a">A</minnow-button
+          ><minnow-button toggle id="b">B</minnow-button>
+        </div>`,
+      );
+      const [a, b] = [...wrapper.querySelectorAll<MinnowButton>('minnow-button')];
+      a.addEventListener('click', (e) => e.stopPropagation());
+      wrapper.addEventListener('click', (e) => e.preventDefault());
+      await clickCenter(a);
+      await clickCenter(b);
+      await new Promise((r) => setTimeout(r, 20));
+      await expect(`${a.pressed} ${b.pressed}`).to.equal('true false');
+    });
+
+    it('page click listeners see the state before the action; minnow-toggle after', async () => {
+      const el = await fixture<MinnowButton>(html`<minnow-button toggle>Mute</minnow-button>`);
+      const seen: string[] = [];
+      el.addEventListener('click', () => seen.push(`click ${el.pressed}`));
+      el.addEventListener('minnow-toggle', () => seen.push(`toggle ${el.pressed}`));
+      await clickCenter(el);
+      await expect(seen.join(', ')).to.equal('click false, toggle true');
+    });
+
+    it('el.click() activates like a native button, synchronously, with one click event', async () => {
+      const form = await fixture<HTMLFormElement>(html`
+        <form>
+          <minnow-button toggle id="t">Mute</minnow-button>
+          <minnow-button type="submit" name="action" value="save" id="s">Save</minnow-button>
+        </form>
+      `);
+      const submit = captureSubmit(form);
+      const toggle = form.querySelector<MinnowButton>('#t')!;
+      const save = form.querySelector<MinnowButton>('#s')!;
+      const clicks: boolean[] = [];
+      toggle.addEventListener('click', (e) => clicks.push(e.target === toggle));
+      toggle.click();
+      await expect(`${toggle.pressed} ${clicks.join()}`).to.equal('true true');
+      save.click();
+      await expect(submit.submits).to.equal(1);
+      await expect(submit.entries).to.deep.equal([['action', 'save']]);
+    });
+
+    it('el.click() does nothing while disabled, and a cancelled el.click() does nothing', async () => {
+      const el = await fixture<MinnowButton>(
+        html`<minnow-button toggle disabled>Mute</minnow-button>`,
+      );
+      el.click();
+      await expect(el.pressed).to.equal(false);
+      el.disabled = false;
+      await el.updateComplete;
+      el.addEventListener('click', (e) => e.preventDefault(), { once: true });
+      el.click();
+      await expect(el.pressed).to.equal(false);
+      el.click();
+      await expect(el.pressed).to.equal(true);
+    });
+
+    it('an external <label for> activates it', async () => {
+      const wrapper = await fixture<HTMLDivElement>(
+        html`<div>
+          <label for="lb">Mute</label><minnow-button toggle id="lb">M</minnow-button>
+        </div>`,
+      );
+      wrapper.querySelector('label')!.click();
+      await expect(wrapper.querySelector<MinnowButton>('#lb')!.pressed).to.equal(true);
+    });
+
     it('focus, blur, and keydown pass through to the host once', async () => {
       const wrapper = await fixture<HTMLDivElement>(
         html`<div><minnow-button>Act</minnow-button><input /></div>`,
@@ -776,7 +873,7 @@ describe('minnow-button', () => {
 
     it('reads component tokens before semantic fallbacks', async () => {
       const el = await fixture<MinnowButton>(html`<minnow-button>Save</minnow-button>`);
-      await expect(styleOf(el).backgroundColor).to.equal('rgb(4, 120, 87)');
+      await expect(styleOf(el).backgroundColor).to.equal('rgb(29, 33, 32)');
       el.style.setProperty('--minnow-button-bg', 'rgb(1, 2, 3)');
       await expect(styleOf(el).backgroundColor).to.equal('rgb(1, 2, 3)');
     });
@@ -787,14 +884,137 @@ describe('minnow-button', () => {
       await expect(contrast(s.color, s.backgroundColor) >= 4.5).to.equal(true);
     });
 
+    it('has 6px corners from --minnow-radius-button', async () => {
+      const el = await fixture<MinnowButton>(html`<minnow-button>Save</minnow-button>`);
+      await expect(styleOf(el).borderTopLeftRadius).to.equal('6px');
+    });
+
+    it('has no shadow by default; a theme can add one', async () => {
+      const el = await fixture<MinnowButton>(html`<minnow-button>Save</minnow-button>`);
+      await expect(styleOf(el).boxShadow).to.equal('none');
+      el.style.setProperty('--minnow-button-shadow', '0 1px 0 rgb(1, 2, 3)');
+      await expect(styleOf(el).boxShadow).to.equal('rgb(1, 2, 3) 0px 1px 0px 0px');
+    });
+
+    it('pill: fully rounded ends, over the radius token; reflects', async () => {
+      const el = await fixture<MinnowButton>(
+        html`<minnow-button style="--minnow-button-radius: 2px">Save</minnow-button>`,
+      );
+      await expect(styleOf(el).borderTopLeftRadius).to.equal('2px');
+      el.pill = true;
+      await el.updateComplete;
+      await expect(el.hasAttribute('pill')).to.equal(true);
+      await expect(styleOf(el).borderTopLeftRadius).to.equal('9999px');
+    });
+
     it('pressed toggle has the pressed background and an inner ring', async () => {
       const el = await fixture<MinnowButton>(
         html`<minnow-button toggle pressed>Bold</minnow-button>`,
       );
       const s = styleOf(el);
-      await expect(s.backgroundColor).to.equal('rgb(5, 90, 65)');
-      await expect(s.boxShadow.includes('inset')).to.equal(true);
+      await expect(s.backgroundColor).to.equal('rgb(83, 92, 88)');
+      await expect(s.boxShadow).to.equal('none');
+      await expect(s.borderTopColor).to.equal(s.color);
+      await expect(s.borderTopWidth).to.equal('1px');
       await expect(contrast(s.color, s.backgroundColor) >= 4.5).to.equal(true);
+    });
+
+    it('variant: default is dark, primary the action color, the rest their solid tones; 4.5:1 text', async () => {
+      const el = await fixture<MinnowButton>(html`<minnow-button>Save</minnow-button>`);
+      await expect(el.getAttribute('variant')).to.equal('default');
+      const seen: string[] = [];
+      for (const [variant, token] of [
+        ['default', 'neutral-solid'],
+        ['primary', 'action'],
+        ['success', 'success-solid'],
+        ['warning', 'warning-solid'],
+        ['danger', 'danger-solid'],
+      ]) {
+        el.variant = variant as MinnowButton['variant'];
+        await el.updateComplete;
+        const s = styleOf(el);
+        seen.push(
+          `${variant} ${s.backgroundColor === resolveColor(`var(--minnow-color-${token}-bg)`)} ${
+            s.color === resolveColor(`var(--minnow-color-${token}-fg)`)
+          } ${contrast(s.color, s.backgroundColor) >= 4.5}`,
+        );
+      }
+      await expect(seen).to.deep.equal([
+        'default true true true',
+        'primary true true true',
+        'success true true true',
+        'warning true true true',
+        'danger true true true',
+      ]);
+    });
+
+    it('variant: component tokens still win; an unknown value shows default', async () => {
+      const el = await fixture<MinnowButton>(
+        html`<minnow-button variant="danger" style="--minnow-button-bg: rgb(1, 2, 3)"
+          >Delete</minnow-button
+        >`,
+      );
+      await expect(styleOf(el).backgroundColor).to.equal('rgb(1, 2, 3)');
+      const warn = console.warn;
+      const warnings: string[] = [];
+      console.warn = (m: string) => warnings.push(m);
+      try {
+        el.setAttribute('variant', 'loud');
+        el.style.removeProperty('--minnow-button-bg');
+        await el.updateComplete;
+      } finally {
+        console.warn = warn;
+      }
+      await expect(el.variant).to.equal('default');
+      await expect(styleOf(el).backgroundColor).to.equal(
+        resolveColor('var(--minnow-color-neutral-solid-bg)'),
+      );
+      await expect(warnings.length <= 1).to.equal(true);
+    });
+
+    it('size: block size, padding, and text size per step; aliases match', async () => {
+      const el = await fixture<MinnowButton>(html`<minnow-button>Save</minnow-button>`);
+      const measure = async (size: string) => {
+        el.setAttribute('size', size);
+        await el.updateComplete;
+        const s = styleOf(el);
+        return `${s.minBlockSize} ${s.paddingInlineStart} ${s.fontSize}`;
+      };
+      const pageFont = getComputedStyle(el).fontSize;
+      await expect(el.getAttribute('size')).to.equal('m');
+      const rows = [];
+      for (const size of ['xs', 's', 'm', 'l', 'xl']) rows.push(`${size} ${await measure(size)}`);
+      await expect(rows).to.deep.equal([
+        'xs 24px 8px 12px',
+        's 32px 12px 14px',
+        `m 40px 16px ${pageFont}`,
+        'l 48px 20px 18px',
+        'xl 56px 24px 20px',
+      ]);
+      const aliases = [];
+      for (const [alias, short] of [
+        ['small', 's'],
+        ['medium', 'm'],
+        ['large', 'l'],
+      ]) {
+        aliases.push((await measure(alias)) === (await measure(short)));
+      }
+      await expect(aliases).to.deep.equal([true, true, true]);
+    });
+
+    it('size: xs keeps the 24px target; an unknown value shows m', async () => {
+      const el = await fixture<MinnowButton>(html`<minnow-button size="xs">+</minnow-button>`);
+      const rect = base(el).getBoundingClientRect();
+      await expect(rect.width >= 24 && rect.height >= 24).to.equal(true);
+      const warn = console.warn;
+      console.warn = () => {};
+      try {
+        el.setAttribute('size', 'huge');
+        await el.updateComplete;
+      } finally {
+        console.warn = warn;
+      }
+      await expect(`${el.size} ${styleOf(el).minBlockSize}`).to.equal('m 40px');
     });
 
     it('disabled uses the disabled tokens', async () => {

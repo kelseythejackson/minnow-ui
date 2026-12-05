@@ -182,6 +182,51 @@ The button follows the page or ancestor `dir`. `start` content is on the right i
 </div>
 ```
 
+### Variants
+
+`variant` changes the look only. `default` (no attribute) is the dark button; `primary` uses the
+action color; `success`, `warning`, and `danger` use the status hues. Color is never the only
+cue, so say what the button does in its label ("Delete project", not "OK").
+
+```html
+<!-- example: variants -->
+<minnow-button>Default</minnow-button>
+<minnow-button variant="primary">Primary</minnow-button>
+<minnow-button variant="success">Success</minnow-button>
+<minnow-button variant="warning">Warning</minnow-button>
+<minnow-button variant="danger">Delete</minnow-button>
+```
+
+### Sizes
+
+`size` sets the height, padding, and text size: `xs` (24px), `s` (32px), `m` (40px, the
+default), `l` (48px), and `xl` (56px). `small`, `medium`, and `large` are the same as `s`, `m`,
+and `l`. `m` keeps the page's text size, so a medium button lines up with text fields. `xs`
+stays at the 24px minimum target; use it only where space is tight.
+
+```html
+<!-- example: sizes -->
+<minnow-button size="xs">Extra small</minnow-button>
+<minnow-button size="s">Small</minnow-button>
+<minnow-button>Medium</minnow-button>
+<minnow-button size="l">Large</minnow-button>
+<minnow-button size="xl">Extra large</minnow-button>
+```
+
+### Pill
+
+`pill` fully rounds the ends.
+
+```html
+<!-- example: pill -->
+<minnow-button pill>Follow</minnow-button>
+<minnow-button pill label="Add">
+  <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+    <path d="M7.25 2h1.5v5.25H14v1.5H8.75V14h-1.5V8.75H2v-1.5h5.25z" />
+  </svg>
+</minnow-button>
+```
+
 ### Theming with tokens
 
 Set component tokens on the element or any ancestor. See `docs/theming.md`.
@@ -189,14 +234,14 @@ Set component tokens on the element or any ancestor. See `docs/theming.md`.
 ```html
 <!-- example: theming-tokens -->
 <style>
-  .danger {
-    --minnow-button-bg: #b91c1c;
-    --minnow-button-bg-hover: #991b1b;
-    --minnow-button-bg-active: #7f1d1d;
-    --minnow-button-radius: 999px;
+  .brand {
+    --minnow-button-bg: #4338ca;
+    --minnow-button-bg-hover: #3730a3;
+    --minnow-button-bg-active: #312e81;
+    --minnow-button-fg: #ffffff;
   }
 </style>
-<minnow-button class="danger">Delete</minnow-button>
+<minnow-button class="brand">Upgrade</minnow-button>
 ```
 
 When you change colors, check that text still meets 4.5:1 against every background you set.
@@ -223,16 +268,19 @@ complete reference. Summary:
 
 ### Properties and attributes
 
-| Property   | Attribute  | Type                              | Default     | Description                                                              |
-| ---------- | ---------- | --------------------------------- | ----------- | ------------------------------------------------------------------------ |
-| `type`     | `type`     | `'button' \| 'submit' \| 'reset'` | `'button'`  | What activation does in a form.                                          |
-| `disabled` | `disabled` | `boolean`                         | `false`     | Removes the button from the tab order and blocks activation.             |
-| `name`     | `name`     | `string`                          | `''`        | Name sent with the form data when this button submits the form.          |
-| `value`    | `value`    | `string`                          | `''`        | Value sent with `name`.                                                  |
-| `label`    | `label`    | `string \| undefined`             | `undefined` | Accessible name when the visible content is not enough. Not reflected.   |
-| `toggle`   | `toggle`   | `boolean`                         | `false`     | Makes the button a two-state toggle.                                     |
-| `pressed`  | `pressed`  | `boolean`                         | `false`     | Toggle state. Ignored unless `toggle` is set.                            |
-| `form`     | none       | `HTMLFormElement \| null`         | n/a         | Read-only. The owning form. Use the `form` attribute to associate by ID. |
+| Property   | Attribute  | Type                                                                  | Default     | Description                                                                      |
+| ---------- | ---------- | --------------------------------------------------------------------- | ----------- | -------------------------------------------------------------------------------- |
+| `type`     | `type`     | `'button' \| 'submit' \| 'reset'`                                     | `'button'`  | What activation does in a form.                                                  |
+| `disabled` | `disabled` | `boolean`                                                             | `false`     | Removes the button from the tab order and blocks activation.                     |
+| `name`     | `name`     | `string`                                                              | `''`        | Name sent with the form data when this button submits the form.                  |
+| `value`    | `value`    | `string`                                                              | `''`        | Value sent with `name`.                                                          |
+| `label`    | `label`    | `string \| undefined`                                                 | `undefined` | Accessible name when the visible content is not enough. Not reflected.           |
+| `toggle`   | `toggle`   | `boolean`                                                             | `false`     | Makes the button a two-state toggle.                                             |
+| `pressed`  | `pressed`  | `boolean`                                                             | `false`     | Toggle state. Ignored unless `toggle` is set.                                    |
+| `variant`  | `variant`  | `'default' \| 'primary' \| 'success' \| 'warning' \| 'danger'`        | `'default'` | Appearance. Reflected; an unknown value shows `default` and warns.               |
+| `size`     | `size`     | `'xs' \| 's' \| 'm' \| 'l' \| 'xl' \| 'small' \| 'medium' \| 'large'` | `'m'`       | Height, padding, and text size. Reflected; an unknown value shows `m` and warns. |
+| `pill`     | `pill`     | `boolean`                                                             | `false`     | Fully rounds the ends. Reflected.                                                |
+| `form`     | none       | `HTMLFormElement \| null`                                             | n/a         | Read-only. The owning form. Use the `form` attribute to associate by ID.         |
 
 ### Events
 
@@ -241,7 +289,10 @@ complete reference. Summary:
 | `minnow-toggle` | `{ pressed: boolean }` | The user activates a `toggle` button. Bubbles, composed, not cancelable. |
 
 Native `click`, `focus`, `blur`, and `keydown` pass through unchanged. `click` does not reach
-listeners while the button is disabled.
+listeners while the button is disabled. As on a native button, `preventDefault()` on `click`
+cancels the toggle and the form action, and `el.click()` (or an external `<label for>`)
+activates the button. Page `click` listeners run before the toggle, so they read the old
+`pressed`; `minnow-toggle` comes after it.
 
 ### Slots
 
@@ -262,29 +313,30 @@ listeners while the button is disabled.
 
 ### CSS custom properties
 
-| Token                                  | Falls back to                      |
-| -------------------------------------- | ---------------------------------- |
-| `--minnow-button-bg`                   | `--minnow-color-action-bg`         |
-| `--minnow-button-bg-hover`             | `--minnow-color-action-bg-hover`   |
-| `--minnow-button-bg-active`            | `--minnow-color-action-bg-pressed` |
-| `--minnow-button-bg-pressed`           | `--minnow-color-action-bg-pressed` |
-| `--minnow-button-fg`                   | `--minnow-color-action-fg`         |
-| `--minnow-button-bg-disabled`          | `--minnow-color-disabled-bg`       |
-| `--minnow-button-fg-disabled`          | `--minnow-color-disabled-fg`       |
-| `--minnow-button-padding-block`        | `--minnow-space-1`                 |
-| `--minnow-button-padding-inline`       | `--minnow-space-4`                 |
-| `--minnow-button-gap`                  | `--minnow-space-2`                 |
-| `--minnow-button-radius`               | `--minnow-radius-control`          |
-| `--minnow-button-font-weight`          | `--minnow-font-weight-strong`      |
-| `--minnow-button-border-width`         | `--minnow-border-width`            |
-| `--minnow-button-border-color`         | `transparent`                      |
-| `--minnow-button-border-color-pressed` | `--minnow-color-action-fg`         |
-| `--minnow-button-focus-ring-color`     | `--minnow-focus-ring-color`        |
-| `--minnow-button-focus-ring-width`     | `--minnow-focus-ring-width`        |
-| `--minnow-button-focus-ring-offset`    | `--minnow-focus-ring-offset`       |
-| `--minnow-button-min-size`             | `--minnow-size-control-min`        |
-| `--minnow-button-shadow`               | `--minnow-shadow-control`          |
-| `--minnow-button-shadow-active`        | `--minnow-shadow-control-pressed`  |
+| Token                                  | Falls back to                                                                           |
+| -------------------------------------- | --------------------------------------------------------------------------------------- |
+| `--minnow-button-bg`                   | the variant's `--minnow-color-<tone>-solid-bg` (`--minnow-color-action-bg` for primary) |
+| `--minnow-button-bg-hover`             | the variant's `-solid-bg-hover`                                                         |
+| `--minnow-button-bg-active`            | the variant's `-solid-bg-pressed`                                                       |
+| `--minnow-button-bg-pressed`           | the variant's `-solid-bg-pressed`                                                       |
+| `--minnow-button-fg`                   | the variant's `-solid-fg`                                                               |
+| `--minnow-button-bg-disabled`          | `--minnow-color-disabled-bg`                                                            |
+| `--minnow-button-fg-disabled`          | `--minnow-color-disabled-fg`                                                            |
+| `--minnow-button-padding-block`        | `--minnow-space-1`                                                                      |
+| `--minnow-button-padding-inline`       | the size's (`--minnow-space-4` at `m`)                                                  |
+| `--minnow-button-gap`                  | the size's (`--minnow-space-2` at `m`)                                                  |
+| `--minnow-button-font-size`            | the size's (`--minnow-font-size-xs` to `-xl`; the page's at `m`)                        |
+| `--minnow-button-radius`               | `--minnow-radius-button`                                                                |
+| `--minnow-button-font-weight`          | `--minnow-font-weight-medium`                                                           |
+| `--minnow-button-border-width`         | `--minnow-border-width`                                                                 |
+| `--minnow-button-border-color`         | `transparent`                                                                           |
+| `--minnow-button-border-color-pressed` | the variant's text color                                                                |
+| `--minnow-button-focus-ring-color`     | `--minnow-focus-ring-color`                                                             |
+| `--minnow-button-focus-ring-width`     | `--minnow-focus-ring-width`                                                             |
+| `--minnow-button-focus-ring-offset`    | `--minnow-focus-ring-offset`                                                            |
+| `--minnow-button-min-size`             | the size's (`--minnow-size-control-xs` to `-xl`; `--minnow-size-control-min` at `m`)    |
+| `--minnow-button-shadow`               | `none`                                                                                  |
+| `--minnow-button-shadow-active`        | `none`                                                                                  |
 
 ## Accessibility notes
 
@@ -293,7 +345,8 @@ listeners while the button is disabled.
 - **Accessible name:** the slotted content, or `label` when set. `label` replaces the content
   name, so use it for icon-only buttons, not to add extra words. An `aria-label` or
   `aria-labelledby` attribute on `<minnow-button>` itself is not used; use `label`.
-- **Descriptions** (`aria-describedby`) are not supported yet. They will come with Tooltip.
+- **Descriptions:** an `aria-describedby` on `<minnow-button>` is not forwarded. Use
+  `<minnow-tooltip>`, which describes the inner button.
 - **Toggle buttons:** keep the label constant; screen readers announce "pressed" / "not
   pressed" (exact wording varies by screen reader).
 - **Disabled buttons leave the tab order.** If a focused button becomes disabled, browsers may
@@ -304,10 +357,11 @@ listeners while the button is disabled.
 - **Safari:** by default, Safari leaves buttons out of the Tab order and does not focus them on
   click. `<minnow-button>` behaves exactly like a native `<button>` in this respect.
 - **Forced colors** (e.g. Windows Contrast themes): the button gets a visible border, pressed
-  toggles use the system highlight color, disabled text uses `GrayText`, and the key shadow is
+  toggles use the system highlight color, disabled text uses `GrayText`, and any theme shadow is
   removed.
-- **The key shadow is decoration.** Hover, pressed, and disabled each also change the
-  background, and a pressed toggle adds an inner ring, so no state depends on the shadow.
+- **Flat by default.** Hover, pressed, and disabled each change the background, and a pressed
+  toggle adds an inner ring, so no state depends on a shadow. A theme can add one with
+  `--minnow-button-shadow` and `--minnow-button-shadow-active`.
 - **Size:** at least 40px tall by default (`--minnow-size-control-min`), so buttons line up with
   text fields and selects. If you lower `--minnow-button-min-size`, keep it at 24×24 CSS px or
   more (WCAG 2.5.8).
@@ -320,11 +374,11 @@ listeners while the button is disabled.
 - `formaction`, `formmethod`, `formenctype`, `formnovalidate`, and `formtarget` are not
   supported. Neither are `popovertarget`, `command`, or `commandfor`.
 - **Pressing Enter in a native text field** submits a form only when the form has a native
-  submit button (or a single field, depending on the browser). If `<minnow-button>` is the
-  only submit button, handle Enter yourself or add Minnow text-entry components, which do.
-- Calling `.click()` on `<minnow-button>` in code dispatches a `click` event but does not submit,
-  reset, or toggle. Activate it through user interaction, or call `form.requestSubmit()`
-  directly.
+  submit button (or a single field, depending on the browser). Minnow's text-entry components
+  (Input, Spinbutton, Combobox) submit through `<minnow-button type="submit">` themselves.
+- A `click` listener on `window` added before the page loads Minnow runs before the button acts,
+  so its `preventDefault()` still cancels; one added later on `window` runs after, too late to
+  cancel. Listeners on the button or any ancestor element always run in time.
 
 ## Do and don't
 

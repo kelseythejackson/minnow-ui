@@ -56,7 +56,7 @@ export const styles = css`
     padding-block: var(--minnow-disclosure-padding-block, var(--minnow-space-2));
     padding-inline: var(--minnow-disclosure-padding-inline, var(--minnow-space-2));
     border-style: none;
-    border-radius: var(--minnow-disclosure-radius, var(--minnow-radius-control));
+    border-radius: var(--minnow-disclosure-radius, var(--minnow-radius-button));
     background-color: var(--minnow-disclosure-bg, transparent);
     color: var(--minnow-disclosure-fg, var(--minnow-color-text));
     font: inherit;

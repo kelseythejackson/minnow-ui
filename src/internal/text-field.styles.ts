@@ -6,8 +6,9 @@ import { css } from 'lit';
  * semantic fallbacks, in its `:host` rule (listed before these styles): `--_gap`, `--_fg`,
  * `--_bg`, `--_bg-readonly`, `--_bg-disabled`, `--_fg-disabled`, `--_placeholder-fg`,
  * `--_hint-fg`, `--_error-fg`, `--_border-width`, `--_border-color`, `--_border-color-hover`,
- * `--_border-color-invalid`, `--_radius`, `--_padding-inline`, `--_padding-block`, `--_min-size`
- * (the field's buttons), `--_control-min-size` (the field's block size),
+ * `--_border-color-invalid`, `--_radius`, `--_button-radius` (the field's buttons),
+ * `--_padding-inline`, `--_padding-block`, `--_min-size` (the field's buttons),
+ * `--_control-min-size` (the field's block size),
  * `--_font-size`, `--_icon-size`, `--_button-bg-hover`, `--_ring-color`, `--_ring-width`,
  * `--_ring-offset`. Logical properties only, so `start` and `end` follow the direction.
  *
@@ -64,6 +65,7 @@ export const textFieldStyles = css`
   [part='label'] {
     align-self: start;
     cursor: default;
+    font-weight: var(--minnow-font-weight-medium);
   }
 
   /* hide-label: the label stays the accessible name but isn't shown (CLAUDE.md section 6, Labels).
@@ -154,7 +156,7 @@ export const textFieldStyles = css`
     margin-block: calc(-1 * var(--minnow-space-1));
     padding: var(--minnow-space-0);
     border: none;
-    border-radius: var(--_radius);
+    border-radius: var(--_button-radius, var(--minnow-radius-button));
     background: none;
     color: var(--_hint-fg);
     font: inherit;

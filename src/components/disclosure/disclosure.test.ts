@@ -880,7 +880,7 @@ describe('minnow-disclosure', () => {
         html`<minnow-disclosure><span slot="summary">Details</span>Content</minnow-disclosure>`,
       );
       const s = styleOf(el, 'button');
-      await expect(s.color).to.equal('rgb(20, 23, 22)');
+      await expect(s.color).to.equal('rgb(24, 32, 28)');
       await expect(contrast(s.color, surface()) >= 4.5).to.equal(true);
       el.style.setProperty('--minnow-disclosure-fg', 'rgb(1, 2, 3)');
       await expect(styleOf(el, 'button').color).to.equal('rgb(1, 2, 3)');

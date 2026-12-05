@@ -102,6 +102,7 @@ export const styles = css`
   [part='label'] {
     display: flex;
     align-items: baseline;
+    font-weight: var(--minnow-font-weight-medium);
     justify-content: space-between;
     gap: var(--_gap);
     box-sizing: border-box;

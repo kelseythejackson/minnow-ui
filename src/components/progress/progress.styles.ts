@@ -57,6 +57,7 @@ export const styles = css`
 
   [part='label'] {
     grid-column: 1 / -1;
+    font-weight: var(--minnow-font-weight-medium);
   }
 
   :host([shape='ring']) [part='base'] {

@@ -1390,7 +1390,7 @@ describe('minnow-select', () => {
         l.maxHeight,
       ]).to.deep.equal([
         'rgb(255, 255, 255)',
-        'rgb(20, 23, 22)',
+        'rgb(24, 32, 28)',
         'rgb(4, 120, 87)', // open: the hover / open border color
         '1px',
         '10px',

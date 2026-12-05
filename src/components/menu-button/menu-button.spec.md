@@ -233,19 +233,19 @@ Order for an item activated with Enter or a click (decision F): `minnow-before-c
 The button reuses Button's styles and tokens (`--minnow-button-*`), so a menu button looks like
 a button (decision H). New component tokens, with semantic fallbacks:
 
-| Component token                     | Semantic fallback               | Used for                             |
-| ----------------------------------- | ------------------------------- | ------------------------------------ |
-| `--minnow-menu-bg`                  | `--minnow-color-surface`        | Menu background                      |
-| `--minnow-menu-fg`                  | `--minnow-color-text`           | Item text                            |
-| `--minnow-menu-radius`              | `--minnow-radius-popup`         | Menu corners                         |
-| `--minnow-menu-shadow`              | `--minnow-shadow-raised`        | Elevation; a border in forced colors |
-| `--minnow-menu-padding`             | `--minnow-space-1`              | Space around the items               |
-| `--minnow-menu-max-block-size`      | `--minnow-popup-max-block-size` | Tallest before it scrolls            |
-| `--minnow-menu-item-padding-block`  | `--minnow-space-2`              | Item padding                         |
-| `--minnow-menu-item-padding-inline` | `--minnow-space-3`              | Item padding                         |
-| `--minnow-menu-item-bg-focus`       | `--minnow-color-surface-hover`  | Focused item background              |
-| `--minnow-menu-item-fg-disabled`    | `--minnow-color-disabled-fg`    | Disabled item text                   |
-| `--minnow-menu-separator-color`     | `--minnow-color-border-subtle`  | `<hr>` color                         |
+| Component token                     | Semantic fallback               | Used for                                  |
+| ----------------------------------- | ------------------------------- | ----------------------------------------- |
+| `--minnow-menu-bg`                  | `--minnow-color-surface`        | Menu background                           |
+| `--minnow-menu-fg`                  | `--minnow-color-text`           | Item text                                 |
+| `--minnow-menu-radius`              | `--minnow-radius-popup`         | Menu corners                              |
+| `--minnow-menu-shadow`              | `none` (amended 2026-12-05)     | Optional elevation; none in forced colors |
+| `--minnow-menu-padding`             | `--minnow-space-1`              | Space around the items                    |
+| `--minnow-menu-max-block-size`      | `--minnow-popup-max-block-size` | Tallest before it scrolls                 |
+| `--minnow-menu-item-padding-block`  | `--minnow-space-2`              | Item padding                              |
+| `--minnow-menu-item-padding-inline` | `--minnow-space-3`              | Item padding                              |
+| `--minnow-menu-item-bg-focus`       | `--minnow-color-surface-hover`  | Focused item background                   |
+| `--minnow-menu-item-fg-disabled`    | `--minnow-color-disabled-fg`    | Disabled item text                        |
+| `--minnow-menu-separator-color`     | `--minnow-color-border-subtle`  | `<hr>` color                              |
 
 - Items are at least `--minnow-target-size-min` tall.
 - **Motion:** none; the menu opens instantly.

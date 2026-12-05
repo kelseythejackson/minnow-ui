@@ -745,7 +745,17 @@ describe('minnow-menu-button styling', () => {
         (p) => cs(menu)[p as 'color'] === cs(plain)[p as 'color'],
       ),
     ).to.deep.equal([true, true, true, true, true]);
+    await expect(cs(menu).boxShadow).to.equal('none');
     await expect(cs(green).backgroundColor).to.equal('rgb(0, 128, 0)');
+  });
+
+  it('the menu has no shadow by default; --minnow-menu-shadow adds one', async () => {
+    const { el } = await openStyled();
+    await expect(getComputedStyle(part(el, 'menu')!).boxShadow).to.equal('none');
+    el.style.setProperty('--minnow-menu-shadow', '0 1px 0 rgb(1, 2, 3)');
+    await expect(getComputedStyle(part(el, 'menu')!).boxShadow).to.equal(
+      'rgb(1, 2, 3) 0px 1px 0px 0px',
+    );
   });
 
   it('flips the chevron while open', async () => {

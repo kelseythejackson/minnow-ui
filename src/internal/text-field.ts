@@ -72,13 +72,9 @@ export function clickDefaultButton(form: HTMLFormElement): boolean {
   const disabled =
     (submitter as HTMLElement & { disabled?: boolean }).disabled === true ||
     submitter.matches(':disabled');
-  // A <minnow-button> acts on clicks on its inner native button, not on its host (it forwards
-  // nothing from the host), so click that one (found 2026-11-30).
-  const target =
-    submitter.localName === 'minnow-button'
-      ? (submitter.shadowRoot?.querySelector<HTMLElement>('button') ?? submitter)
-      : submitter;
-  if (!disabled) target.click();
+  // A <minnow-button> forwards a click on its host to its inner button, so it activates like a
+  // native one.
+  if (!disabled) submitter.click();
   return true;
 }
 

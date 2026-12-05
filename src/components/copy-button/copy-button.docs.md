@@ -266,7 +266,9 @@ complete reference. Summary:
 | `minnow-copy`       | `{ value: string }`  | The text is on the clipboard, after a click, Enter, or Space.       |
 | `minnow-copy-error` | `{ error: unknown }` | Copying failed: nothing to copy, no clipboard, or the write failed. |
 
-Both bubble, cross shadow roots, and can't be cancelled. The native `click` passes through.
+Both bubble, cross shadow roots, and can't be cancelled. The native `click` passes through
+once. As on a native button, `preventDefault()` on `click` cancels the copy, and `el.click()` or
+an external `<label for>` copies. Page `click` listeners run before the copy starts.
 
 ### Slots
 
@@ -288,23 +290,23 @@ Both bubble, cross shadow roots, and can't be cancelled. The native `click` pass
 
 ### CSS custom properties
 
-| Token                                   | Falls back to                     |
-| --------------------------------------- | --------------------------------- |
-| `--minnow-copy-button-bg`               | `--minnow-color-surface-key`      |
-| `--minnow-copy-button-shadow`           | `--minnow-shadow-control`         |
-| `--minnow-copy-button-shadow-active`    | `--minnow-shadow-control-pressed` |
-| `--minnow-copy-button-bg-hover`         | `--minnow-color-surface-hover`    |
-| `--minnow-copy-button-fg`               | `--minnow-color-text`             |
-| `--minnow-copy-button-fg-disabled`      | `--minnow-color-disabled-fg`      |
-| `--minnow-copy-button-border-width`     | `--minnow-border-width`           |
-| `--minnow-copy-button-border-color`     | `--minnow-color-border-subtle`    |
-| `--minnow-copy-button-radius`           | `--minnow-radius-control`         |
-| `--minnow-copy-button-padding-block`    | `--minnow-space-1`                |
-| `--minnow-copy-button-padding-inline`   | `--minnow-space-3`                |
-| `--minnow-copy-button-gap`              | `--minnow-space-2`                |
-| `--minnow-copy-button-icon-size`        | `1em`                             |
-| `--minnow-copy-button-min-size`         | `--minnow-target-size-min`        |
-| `--minnow-copy-button-focus-ring-color` | `--minnow-focus-ring-color`       |
+| Token                                   | Falls back to                  |
+| --------------------------------------- | ------------------------------ |
+| `--minnow-copy-button-bg`               | `--minnow-color-surface-key`   |
+| `--minnow-copy-button-shadow`           | `none`                         |
+| `--minnow-copy-button-shadow-active`    | `none`                         |
+| `--minnow-copy-button-bg-hover`         | `--minnow-color-surface-hover` |
+| `--minnow-copy-button-fg`               | `--minnow-color-text`          |
+| `--minnow-copy-button-fg-disabled`      | `--minnow-color-disabled-fg`   |
+| `--minnow-copy-button-border-width`     | `--minnow-border-width`        |
+| `--minnow-copy-button-border-color`     | `--minnow-color-border-subtle` |
+| `--minnow-copy-button-radius`           | `--minnow-radius-button`       |
+| `--minnow-copy-button-padding-block`    | `--minnow-space-1`             |
+| `--minnow-copy-button-padding-inline`   | `--minnow-space-3`             |
+| `--minnow-copy-button-gap`              | `--minnow-space-2`             |
+| `--minnow-copy-button-icon-size`        | `1em`                          |
+| `--minnow-copy-button-min-size`         | `--minnow-target-size-min`     |
+| `--minnow-copy-button-focus-ring-color` | `--minnow-focus-ring-color`    |
 
 ## Accessibility notes
 
@@ -330,8 +332,12 @@ Both bubble, cross shadow roots, and can't be cancelled. The native `click` pass
 
 ## Known limits
 
-- **`host.click()` does not copy,** as with `<minnow-button>`: only a click that reaches the
-  inner button does, which is what a person's click, Enter, or Space produces.
+- **A late `window` listener can't cancel a copy.** `preventDefault()` on `click` in a
+  listener on the button or any ancestor cancels the copy. A `click` listener on `window` added
+  after Minnow loads runs after the copy has started.
+- **A stopped click still copies, a moment later.** If a page calls `stopPropagation()` on the
+  click, the copy runs just after the click instead of during it. Safari may refuse that late
+  write; the button then shows its error state and fires `minnow-copy-error`.
 - **No `copy()` method.** Browsers only allow copying during a user action, so a scripted copy
   would fail in Firefox and Safari.
 - **`from` can't reach into other shadow roots.** Use `fromElement` for those.

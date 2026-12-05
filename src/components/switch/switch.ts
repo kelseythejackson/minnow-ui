@@ -44,9 +44,9 @@ function setSwitchRole(internals: ElementInternals): void {
  * @csspart thumb - The knob: at inline-start when off, inline-end when on.
  * @csspart label - Container for the default slot.
  *
- * @cssprop --minnow-switch-track-inline-size - Track width. Falls back to `--minnow-space-8`.
- * @cssprop --minnow-switch-track-block-size - Track height. Falls back to `--minnow-control-size`.
- * @cssprop --minnow-switch-thumb-size - Thumb inline and block size. Falls back to `--minnow-space-3`.
+ * @cssprop --minnow-switch-track-inline-size - Track width. Falls back to `--minnow-size-switch-inline` (40px).
+ * @cssprop --minnow-switch-track-block-size - Track height. Falls back to `--minnow-size-switch-block` (22px).
+ * @cssprop --minnow-switch-thumb-size - Thumb inline and block size. Falls back to `--minnow-size-switch-thumb` (18px).
  * @cssprop --minnow-switch-radius - Track and thumb corners. Falls back to `--minnow-radius-full`.
  * @cssprop --minnow-switch-border-width - Track border, and the gap between thumb and border. Falls back to `--minnow-border-width`.
  * @cssprop --minnow-switch-border-color - Track border when off. Falls back to `--minnow-color-border`.

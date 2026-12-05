@@ -335,7 +335,7 @@ No events for `open` set in code or for the methods (rule 3).
 | `--minnow-disclosure-fg`                | `--minnow-color-text`          | Button text and icon                                   |
 | `--minnow-disclosure-bg`                | none (`transparent`)           | Button background                                      |
 | `--minnow-disclosure-bg-hover`          | `--minnow-color-surface-hover` | Button background on hover                             |
-| `--minnow-disclosure-radius`            | `--minnow-radius-control`      | Button corners                                         |
+| `--minnow-disclosure-radius`            | `--minnow-radius-button`       | Button corners                                         |
 | `--minnow-disclosure-font-weight`       | `--minnow-font-weight-strong`  | Summary weight                                         |
 | `--minnow-disclosure-padding-block`     | `--minnow-space-2`             | Button block padding                                   |
 | `--minnow-disclosure-padding-inline`    | `--minnow-space-2`             | Button inline padding                                  |

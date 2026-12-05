@@ -1,6 +1,7 @@
 import { LitElement, html, nothing, svg } from 'lit';
 import { customElement, property, state } from 'lit/decorators.js';
 import { LocalizeController } from '../../internal/localize.js';
+import { actAfterClick, forwardHostClick } from '../../internal/activation.js';
 import type { PropertyValues } from 'lit';
 import { FormAssociatedMixin } from '../../internal/form-associated.js';
 import { descriptionTarget } from '../../internal/describedby-controller.js';
@@ -91,14 +92,14 @@ function hasValue(el: Element): el is Element & { value: string } {
  * @csspart status - The `role="status"` live region. Visually hidden by default.
  *
  * @cssprop --minnow-copy-button-bg - Background. Falls back to `--minnow-color-surface-key`.
- * @cssprop --minnow-copy-button-shadow - The key's edge and top highlight. Falls back to `--minnow-shadow-control`; none in forced colors.
- * @cssprop --minnow-copy-button-shadow-active - The collapsed edge while pressed. Falls back to `--minnow-shadow-control-pressed`.
+ * @cssprop --minnow-copy-button-shadow - An optional shadow. None by default, and always none in forced colors.
+ * @cssprop --minnow-copy-button-shadow-active - An optional shadow while pressed. None by default.
  * @cssprop --minnow-copy-button-bg-hover - Background on hover. Falls back to `--minnow-color-surface-hover`.
  * @cssprop --minnow-copy-button-fg - Text and `currentColor` icon color. Falls back to `--minnow-color-text`.
  * @cssprop --minnow-copy-button-fg-disabled - Text and icon color when disabled. Falls back to `--minnow-color-disabled-fg`.
  * @cssprop --minnow-copy-button-border-width - Edge width. Falls back to `--minnow-border-width`.
  * @cssprop --minnow-copy-button-border-color - Edge color. Falls back to `--minnow-color-border-subtle`; `ButtonBorder` in forced colors.
- * @cssprop --minnow-copy-button-radius - Corner radius. Falls back to `--minnow-radius-control`.
+ * @cssprop --minnow-copy-button-radius - Corner radius. Falls back to `--minnow-radius-button`.
  * @cssprop --minnow-copy-button-padding-block - Block padding. Falls back to `--minnow-space-1`.
  * @cssprop --minnow-copy-button-padding-inline - Inline padding. Falls back to `--minnow-space-3`.
  * @cssprop --minnow-copy-button-gap - Space between icon and label. Falls back to `--minnow-space-2`.
@@ -174,6 +175,8 @@ export class MinnowCopyButton extends FormAssociatedMixin(LitElement) {
 
   override connectedCallback(): void {
     super.connectedCallback();
+    // Capture phase, after the mixin's disabled check (registered first in super).
+    this.addEventListener('click', this.forwardHostClick, { capture: true });
     this.scheduleNameCheck();
   }
 
@@ -232,11 +235,24 @@ export class MinnowCopyButton extends FormAssociatedMixin(LitElement) {
       .some((n) => n.nodeType === Node.ELEMENT_NODE || n.textContent?.trim());
   };
 
+  /** `el.click()` and `<label for>` copy (src/internal/activation.ts). */
+  private readonly forwardHostClick = (event: MouseEvent): void => {
+    forwardHostClick(this, event, () =>
+      this.renderRoot?.querySelector<HTMLButtonElement>('[part="base"]'),
+    );
+  };
+
   /**
-   * Activation by click, Enter, or Space (the native button fires `click` for all three).
-   * `writeText` is called before anything else asynchronous, while the user activation lasts.
+   * Activation by click, Enter, Space, or `click()` (the native button fires `click` for all).
+   * The copy waits until the page's listeners have seen the click, so `preventDefault()` on it
+   * cancels the copy; it still runs inside the click's dispatch, while the user activation lasts.
    */
-  private readonly handleClick = (): void => {
+  private readonly handleClick = (event: MouseEvent): void => {
+    actAfterClick(event, () => this.copy());
+  };
+
+  /** `writeText` is called before anything else asynchronous, while the user activation lasts. */
+  private copy(): void {
     if (this.isDisabled) return;
     const attempt = ++this.attempt;
     const text = this.textToCopy();
@@ -253,7 +269,7 @@ export class MinnowCopyButton extends FormAssociatedMixin(LitElement) {
       () => this.succeed(attempt, text),
       (error: unknown) => this.fail(attempt, error),
     );
-  };
+  }
 
   /** `value`, else the source element's value or text; `''` when there is nothing. */
   private textToCopy(): string {
