@@ -3,7 +3,8 @@
 **Status:** Approved 2026-12-05 (Stage 2); visual direction B approved 2026-12-05 (decision K,
 `file-upload.visual.md`); Stage 3 (scaffold) done 2026-12-05; Stage 4 (semantics) done
 2026-12-05 (see "Stage 4 results"); Stage 5 (keyboard and focus) done 2026-12-05 (see "Stage 5
-results"); Stage 6 (styling) done 2026-12-05 (see "Stage 6 results"); Stage 7 (tests) next.
+results"); Stage 6 (styling) done 2026-12-05 (see "Stage 6 results"); Stage 7 (tests) done 2026-12-05 (see
+"Stage 7 results"); Stage 8 (documentation) next.
 **Approval:** Kelsey Jackson, 2026-12-05, in chat: "Approve as drafted" (decisions A–J, each the
 recommended option). Decision K (visual direction B and the API changes it brings): Kelsey
 Jackson, 2026-12-05, in chat: "Go with B".
@@ -647,6 +648,36 @@ Differences from `file-upload.visual.md` (recorded there): the trigger has no sh
 flat with `--minnow-button-shadow` as a hook); the strong edge is drawn as border plus outline; the
 extension tile is a minimum size with inline padding, so it grows for longer extensions (open
 item 2); the compact icon stays 24px (open item 1).
+
+## Stage 7 results
+
+Done 2026-12-05. `file-upload.test.ts` has 103 tests, passing in Chromium, Firefox, and WebKit (the
+full suite too). Every row of the tables maps to at least one test (the `describe` block in
+brackets):
+
+| Item                                                                                                                                                                                          | Tests                                                          |
+| --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------- |
+| Trigger role and name (label attribute, label slot, button slot, hide-label, "Choose files" / "Replace file")                                                                                 | [semantics], [properties and attributes]                       |
+| Trigger description (hint, selection, error, tooltip order; hint slot; selection formatter)                                                                                                   | [semantics], [properties and attributes]                       |
+| Required (no `aria-required`; validity), invalid (user-invalid timing, error)                                                                                                                 | [semantics], [picking], [methods], [form contract]             |
+| Disabled (itself, fieldset; buttons, picker, drops, validation)                                                                                                                               | [semantics], [keyboard and focus], [dropping], [form contract] |
+| File list, remove buttons, status region, drop zone without a role                                                                                                                            | [semantics], [picking]                                         |
+| Keyboard: Tab order (native parity in WebKit); Enter and Space on "Choose files"; Enter and Space on remove (first, middle, last, only)                                                       | [keyboard and focus]                                           |
+| Keyboard: Escape in the picker                                                                                                                                                                | Stage 9 (the picker can't be driven)                           |
+| Focus: `focus()`, `<label for>`, after removal, after a drop, panel click                                                                                                                     | [keyboard and focus], [dropping]                               |
+| Properties and attributes: defaults, converters, reflection (and none for the limits), `files`, `value`, limits at their boundary, `max-files` without `multiple`, no re-check after a change | [scaffold], [properties and attributes]                        |
+| Methods: `showPicker()` (disabled, enabled), `checkValidity()`, `reportValidity()`, `setCustomValidity()` with `error` winning                                                                | [methods]                                                      |
+| Events: `input`, `change`, `cancel`, `minnow-reject` (order, shape, current state, none from code or reset); cancelled and stopped clicks                                                     | [picking], [events], [keyboard and focus]                      |
+| Slots: `label`, `hint`, `button`, `drop-text`                                                                                                                                                 | [semantics], [properties and attributes]                       |
+| Parts: all 17 rendered                                                                                                                                                                        | [properties and attributes]                                    |
+| Custom states: `disabled`, `dragover`, `has-files`, `user-invalid`                                                                                                                            | [semantics], [dropping], [styling]                             |
+| Form: entries (named, unnamed, disabled, empty file), reset, `willValidate`, `form`, `labels`                                                                                                 | [form value], [form contract]                                  |
+| Lifecycle: reconnecting (no doubled listeners), disconnecting mid-drag                                                                                                                        | [events]                                                       |
+| axe: every state, light and dark, both directions, narrow                                                                                                                                     | [axe], [styling]                                               |
+
+Not automatable, left to Stage 9: the real picker and `cancel`, OS drags and folder drops
+(`webkitGetAsEntry()` can't be faked), the touch status line (`pointer: coarse`), forced colors on
+a real Windows theme, and the Firefox and WebKit accessibility trees.
 
 ## Screen reader results
 
