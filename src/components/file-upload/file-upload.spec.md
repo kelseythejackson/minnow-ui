@@ -1,8 +1,12 @@
 # `minnow-file-upload` specification
 
-**Status:** Approved 2026-12-05 (Stage 2); Stage 3 (scaffold) next
+**Status:** Approved 2026-12-05 (Stage 2); visual direction B approved 2026-12-05 (decision K,
+`file-upload.visual.md`); Stage 3 (scaffold) done 2026-12-05; Stage 4 (semantics) next.
+**Scaffold note:** `label`, `hide-label`, `hint`, and `error` are declared on the class for now;
+Stage 4 moves them into the shared `FieldMixin` extracted from `TextFieldMixin` (decision D).
 **Approval:** Kelsey Jackson, 2026-12-05, in chat: "Approve as drafted" (decisions A–J, each the
-recommended option).
+recommended option). Decision K (visual direction B and the API changes it brings): Kelsey
+Jackson, 2026-12-05, in chat: "Go with B".
 **Requested:** 2026-12-05 (`/component-spec-audit file-upload`). Backlog row 45 (CLAUDE.md
 section 9): "File choice with drop, list, and validity; a native-element exception (section 1)".
 CLAUDE.md section 1 lists File Upload as an exception to "don't re-implement a native element" on
@@ -196,7 +200,7 @@ There's no APG keyboard table; these are the native button keys, all provided by
 | new: `accept` matching                   | `accept` mixes extensions (`.pdf`) and MIME types with wildcards (`image/*`); some files have an empty `type`                                                                                                      | Match as HTML describes for the picker: an extension token matches the name case-insensitively, `type/*` the MIME prefix, an exact MIME the type; a file with no type passes only on an extension match                                                                            | Planned (unit tests)      |
 | new: an empty submission                 | A native empty file input submits an empty `File` (measured)                                                                                                                                                       | Decision G                                                                                                                                                                                                                                                                         | Open                      |
 | All (delegated focus)                    | `delegatesFocus` focuses the first focusable shadow element                                                                                                                                                        | "Choose files" first in DOM order; the list after it                                                                                                                                                                                                                               | Planned                   |
-| Forced colors                            | A dashed border and a drag-over background must survive                                                                                                                                                            | `CanvasText` dashed border, `Highlight` border while dragging over (a border change, not only a colour fill); `box-shadow: none` set directly                                                                                                                                      | Planned                   |
+| Forced colors                            | A panel border and a drag-over background must survive                                                                                                                                                             | `CanvasText` dashed border, `Highlight` border while dragging over (a border change, not only a colour fill); `box-shadow: none` set directly                                                                                                                                      | Planned                   |
 | new: shared field code                   | `TextFieldMixin` brings `readonly`, `placeholder`, `autocomplete`, and Enter submission, which mean nothing for files (a native file input ignores `readonly`)                                                     | Decision D: extract the label / hint / error / user-invalid part into a `FieldMixin` that `TextFieldMixin` builds on; internal only, no public API change for Input and the rest                                                                                                   | Open                      |
 | new: page language for sizes             | Sizes ("2.4 MB") must follow the element's language                                                                                                                                                                | `Intl.NumberFormat(languageOf(this), { style: 'unit', unit: 'megabyte', … })`, decimal units (1 MB = 1,000,000 bytes, as macOS and the SI); documented                                                                                                                             | Planned                   |
 
@@ -284,34 +288,36 @@ a refusal; the status says "already chosen", decision E).
 
 ### Slots
 
-| Slot        | Expected content                               | Fallback                                                            | Empty behaviour                                               |
-| ----------- | ---------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------- |
-| `label`     | The label, for markup                          | The `label` attribute                                               | No label row (a name is still required; dev warning as Input) |
-| `hint`      | The hint, for markup                           | The `hint` attribute                                                | Hidden                                                        |
-| `button`    | The trigger's text (an icon may sit beside it) | Term `chooseFiles(multiple)`: "Choose file" / "Choose files"        | Fallback shown                                                |
-| `drop-text` | The drop area's text                           | Term `dropFiles(multiple)`: "or drop it here" / "or drop them here" | Fallback shown                                                |
+| Slot        | Expected content                               | Fallback                                                                                                                                                 | Empty behaviour                                                                                                |
+| ----------- | ---------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| `label`     | The label, for markup                          | The `label` attribute                                                                                                                                    | No label row (a name is still required; dev warning as Input)                                                  |
+| `hint`      | The hint, for markup                           | The `hint` attribute                                                                                                                                     | Hidden                                                                                                         |
+| `button`    | The trigger's text (an icon may sit beside it) | Term `chooseFiles(multiple)`: "Choose file" / "Choose files"; without `multiple` and with a file chosen, term `replaceFile`: "Replace file" (decision K) | Fallback shown                                                                                                 |
+| `drop-text` | The status line's text while nothing is chosen | Term `dropFiles(multiple)`: "Drop a file here" / "Drop files here" (decision K)                                                                          | Fallback shown. With files chosen the line shows `filesChosen(count)`; while dragging over, `dropToAdd(count)` |
 
 No default slot: there's no primary content beyond these.
 
 ### Parts
 
-| Part         | Element               | Description                                                                                                  |
-| ------------ | --------------------- | ------------------------------------------------------------------------------------------------------------ |
-| `base`       | `<div>`               | Root: label, hint, drop area, list, error                                                                    |
-| `label`      | `<span>`              | Wraps the `label` slot                                                                                       |
-| `hint`       | `<div>`               | Wraps the `hint` slot                                                                                        |
-| `drop-zone`  | `<div>`               | The drop area holding the button and drop text                                                               |
-| `button`     | `<button>`            | "Choose files" (Button's styles)                                                                             |
-| `drop-text`  | `<span>`              | Wraps the `drop-text` slot                                                                                   |
-| `list`       | `<ul>`                | The chosen files; absent while empty                                                                         |
-| `item`       | `<li>`                | One file                                                                                                     |
-| `file-name`  | `<span>`              | The file's name (wraps anywhere, long names don't overflow)                                                  |
-| `file-size`  | `<span>`              | The formatted size                                                                                           |
-| `remove`     | `<button>`            | Removes the file                                                                                             |
-| `rejections` | `<ul>`                | Files refused by the last pick or drop, with reasons; cleared on the next change                             |
-| `error`      | `<div>`               | Shared error (icon and text)                                                                                 |
-| `status`     | `<div role="status">` | The live region, visually hidden                                                                             |
-| `input`      | `<input type="file">` | The hidden native input (picker and validity); exposed so tests and authors can see it, never styled visible |
+| Part         | Element                                        | Description                                                                                                                                              |
+| ------------ | ---------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `base`       | `<div>`                                        | Root: label, hint, drop area, list, error                                                                                                                |
+| `label`      | `<span>`                                       | Wraps the `label` slot                                                                                                                                   |
+| `hint`       | `<div>`                                        | Wraps the `hint` slot; rendered in the drop zone's header, under the status line (decision K)                                                            |
+| `drop-zone`  | `<div>`                                        | The panel: a solid field border around the header (icon, status line, hint, button), the list, and the rejections (decision K)                           |
+| `icon`       | `<span aria-hidden>`                           | The upload icon on its tile, at the header's inline start (decision K)                                                                                   |
+| `button`     | The trigger's text (an icon may sit beside it) | Term `chooseFiles(multiple)`: "Choose file" / "Choose files"; without `multiple` and with a file chosen, term `replaceFile`: "Replace file" (decision K) | Fallback shown |
+| `drop-text`  | `<span>`                                       | The status line: the `drop-text` slot while empty, the chosen count, or the drag-over text (decision K)                                                  |
+| `list`       | `<ul>`                                         | The chosen files, inside the drop zone under a divider; absent while empty                                                                               |
+| `item`       | `<li>`                                         | One file; rows are separated by dividers, with no background of their own                                                                                |
+| `file-type`  | `<span aria-hidden>`                           | The extension as text ("PDF") on a small tile; not read, as the name already ends with it (decision K)                                                   |
+| `file-name`  | `<span>`                                       | The file's name (wraps anywhere, long names don't overflow)                                                                                              |
+| `file-size`  | `<span>`                                       | The formatted size                                                                                                                                       |
+| `remove`     | `<button>`                                     | Removes the file                                                                                                                                         |
+| `rejections` | `<ul>`                                         | Files refused by the last pick or drop, with reasons, as rows at the end of the drop zone; cleared on the next change                                    |
+| `error`      | `<div>`                                        | Shared error (icon and text)                                                                                                                             |
+| `status`     | `<div role="status">`                          | The live region, visually hidden                                                                                                                         |
+| `input`      | `<input type="file">`                          | The hidden native input (picker and validity); exposed so tests and authors can see it, never styled visible                                             |
 
 ### Custom states and host selectors
 
@@ -324,41 +330,53 @@ No default slot: there's no primary content beyond these.
 
 ### Tokens
 
-| Component token                                                                      | Semantic fallback                     | Used for                                                                                              | Forced-colors value |
-| ------------------------------------------------------------------------------------ | ------------------------------------- | ----------------------------------------------------------------------------------------------------- | ------------------- |
-| `--minnow-file-upload-zone-bg`                                                       | `--minnow-color-surface`              | Drop area background                                                                                  | `Canvas`            |
-| `--minnow-file-upload-zone-bg-dragover`                                              | `--minnow-color-selected-bg`          | Background while dragging over                                                                        | `Canvas`            |
-| `--minnow-file-upload-zone-border-color`                                             | `--minnow-color-border`               | Dashed border (3:1 against the page)                                                                  | `CanvasText`        |
-| `--minnow-file-upload-zone-border-color-dragover`                                    | `--minnow-color-action-bg`            | Border while dragging over                                                                            | `Highlight`         |
-| `--minnow-file-upload-zone-border-width`                                             | `--minnow-border-width`               | Border; doubles (`--minnow-border-width-strong`) while dragging over, so the state isn't colour alone | —                   |
-| `--minnow-file-upload-zone-border-style`                                             | `dashed` (a keyword, not a raw value) | Border style                                                                                          | —                   |
-| `--minnow-file-upload-zone-radius`                                                   | `--minnow-radius-box`                 | Drop area corners                                                                                     | —                   |
-| `--minnow-file-upload-zone-padding`                                                  | `--minnow-space-5`                    | Drop area padding                                                                                     | —                   |
-| `--minnow-file-upload-gap`                                                           | `--minnow-space-2`                    | Space between rows                                                                                    | —                   |
-| `--minnow-file-upload-item-bg`                                                       | `--minnow-color-surface-raised`       | File row background                                                                                   | `Canvas`            |
-| `--minnow-file-upload-item-border-color`                                             | `--minnow-color-border-subtle`        | File row border                                                                                       | `CanvasText`        |
-| `--minnow-file-upload-item-padding`                                                  | `--minnow-space-2`                    | File row padding                                                                                      | —                   |
-| `--minnow-file-upload-file-size-color`                                               | `--minnow-color-text-subtle`          | Size text                                                                                             | `CanvasText`        |
-| `--minnow-file-upload-file-size-font-size` (and line height, weight, letter spacing) | `--minnow-type-body-sm-*`             | Size text (section 4, secondary text roles)                                                           | —                   |
-| `--minnow-file-upload-drop-text-color`                                               | `--minnow-color-text-subtle`          | Drop text                                                                                             | `CanvasText`        |
+| Component token                                                                      | Semantic fallback                       | Used for                                                                                                           | Forced-colors value |
+| ------------------------------------------------------------------------------------ | --------------------------------------- | ------------------------------------------------------------------------------------------------------------------ | ------------------- |
+| `--minnow-file-upload-gap`                                                           | `--minnow-space-2`                      | Space between label, panel, and error                                                                              | —                   |
+| `--minnow-file-upload-zone-bg`                                                       | `--minnow-color-surface`                | Panel background                                                                                                   | `Canvas`            |
+| `--minnow-file-upload-zone-bg-dragover`                                              | `--minnow-color-selected-bg`            | Panel background while dragging over                                                                               | `Canvas`            |
+| `--minnow-file-upload-zone-border-color`                                             | `--minnow-color-border`                 | Panel border (3:1 against the surface)                                                                             | `ButtonText`        |
+| `--minnow-file-upload-zone-border-color-hover`                                       | `--minnow-color-action-bg`              | Panel border under the pointer (as `--minnow-input-border-color-hover`)                                            | `Highlight`         |
+| `--minnow-file-upload-zone-border-color-dragover`                                    | `--minnow-color-action-bg`              | Panel border while dragging over                                                                                   | `Highlight`         |
+| `--minnow-file-upload-zone-border-width`                                             | `--minnow-border-width`                 | Border; `--minnow-border-width-strong` while dragging over and when user-invalid, so neither state is colour alone | —                   |
+| `--minnow-file-upload-zone-border-style`                                             | `solid` (a keyword, not a raw value)    | Border style                                                                                                       | —                   |
+| `--minnow-file-upload-zone-radius`                                                   | `--minnow-radius-box`                   | Panel corners                                                                                                      | —                   |
+| `--minnow-file-upload-zone-padding-block` / `-inline`                                | `--minnow-space-4` / `--minnow-space-4` | Header padding (compact: `--minnow-space-2` / `--minnow-space-3`)                                                  | —                   |
+| `--minnow-file-upload-icon-bg`                                                       | `--minnow-color-selected-bg`            | Icon tile (surface while dragging over)                                                                            | `Canvas`            |
+| `--minnow-file-upload-icon-color`                                                    | `--minnow-color-selected-fg`            | Upload icon                                                                                                        | `CanvasText`        |
+| `--minnow-file-upload-icon-tile-size`                                                | `--minnow-size-control-min` (40px)      | Icon tile (compact: `--minnow-size-control-sm`, 32px)                                                              | —                   |
+| `--minnow-file-upload-icon-size`                                                     | `--minnow-scale-size-24` (24px)         | Upload icon (compact: 20px, **verify** a token)                                                                    | —                   |
+| `--minnow-file-upload-drop-text-color`                                               | `--minnow-color-text`                   | Status line                                                                                                        | `CanvasText`        |
+| `--minnow-file-upload-drop-text-color-dragover`                                      | `--minnow-color-selected-fg`            | Status line while dragging over                                                                                    | `CanvasText`        |
+| `--minnow-file-upload-item-divider-color`                                            | `--minnow-color-border-subtle`          | Divider above each row (decorative)                                                                                | `CanvasText`        |
+| `--minnow-file-upload-item-padding-block` / `-inline`                                | `--minnow-space-2` / `--minnow-space-4` | Row padding (compact: `--minnow-space-1` / `--minnow-space-3`)                                                     | —                   |
+| `--minnow-file-upload-type-bg`                                                       | `--minnow-color-surface-raised`         | Extension tile                                                                                                     | `Canvas`            |
+| `--minnow-file-upload-type-color`                                                    | `--minnow-color-text-subtle`            | Extension text (caption role, semibold)                                                                            | `CanvasText`        |
+| `--minnow-file-upload-file-size-color`                                               | `--minnow-color-text-subtle`            | Size text                                                                                                          | `CanvasText`        |
+| `--minnow-file-upload-file-size-font-size` (and line height, weight, letter spacing) | `--minnow-type-caption-*`               | Size text (section 4, secondary text roles)                                                                        | —                   |
+| `--minnow-file-upload-rejection-bg`                                                  | `--minnow-color-danger-bg`              | Rejection rows                                                                                                     | `Canvas`            |
 
-The trigger reads Button's tokens; the label, hint, and error read the shared field tokens; the
-remove button is a 24×24 minimum (`--minnow-size-control-xs`, **verify** its value meets 24px).
+The trigger is Button's `primary` variant and reads Button's tokens (decision K); the label, hint,
+and error read the shared field tokens; the remove button is a 24×24 minimum
+(`--minnow-size-control-xs`, 24px). Density (compact) is a set of
+these tokens, not an attribute; it never shrinks the button or the remove targets.
 
 ### Built-in text
 
-| Term                                            | English                                                                                                  | Used for                   | Override             |
-| ----------------------------------------------- | -------------------------------------------------------------------------------------------------------- | -------------------------- | -------------------- |
-| `chooseFiles: (multiple) => string`             | "Choose file" / "Choose files"                                                                           | Trigger text               | `button` slot        |
-| `dropFiles: (multiple) => string`               | "or drop it here" / "or drop them here"                                                                  | Drop text                  | `drop-text` slot     |
-| `noFileChosen`                                  | "No file chosen"                                                                                         | Selection description      | `selectionFormatter` |
-| `filesChosen: (count) => string`                | "1 file chosen" / "3 files chosen"                                                                       | Selection description      | `selectionFormatter` |
-| `chosenFiles`                                   | "Chosen files"                                                                                           | The list's name            | none (structural)    |
-| `removeFile: (name) => string`                  | "Remove report.pdf"                                                                                      | Remove button names        | none                 |
-| `filesAdded: (count) => string`                 | "1 file added" / "3 files added"                                                                         | Status                     | `statusFormatter`    |
-| `fileRemoved: (name) => string`                 | "report.pdf removed"                                                                                     | Status                     | `statusFormatter`    |
-| `fileAlreadyChosen: (name) => string`           | "report.pdf is already chosen"                                                                           | Status                     | `statusFormatter`    |
-| `fileRejected: (name, reason, limit) => string` | "notes.txt wasn't added: not an accepted file type" / "…: larger than 10 MB" / "…: no more than 3 files" | Rejections list and status | `rejectionFormatter` |
+| Term                                            | English                                                                                                  | Used for                                              | Override             |
+| ----------------------------------------------- | -------------------------------------------------------------------------------------------------------- | ----------------------------------------------------- | -------------------- |
+| `chooseFiles: (multiple) => string`             | "Choose file" / "Choose files"                                                                           | Trigger text                                          | `button` slot        |
+| `dropFiles: (multiple) => string`               | "Drop a file here" / "Drop files here"                                                                   | Status line while empty                               | `drop-text` slot     |
+| `dropToAdd: (count?) => string`                 | "Drop to add 3 files" / "Drop to add files" (count unknown)                                              | Status line while dragging over                       | none                 |
+| `replaceFile`                                   | "Replace file"                                                                                           | Trigger text without `multiple` once a file is chosen | `button` slot        |
+| `noFileChosen`                                  | "No file chosen"                                                                                         | Selection description                                 | `selectionFormatter` |
+| `filesChosen: (count) => string`                | "1 file chosen" / "3 files chosen"                                                                       | Selection description; status line with files chosen  | `selectionFormatter` |
+| `chosenFiles`                                   | "Chosen files"                                                                                           | The list's name                                       | none (structural)    |
+| `removeFile: (name) => string`                  | "Remove report.pdf"                                                                                      | Remove button names                                   | none                 |
+| `filesAdded: (count) => string`                 | "1 file added" / "3 files added"                                                                         | Status                                                | `statusFormatter`    |
+| `fileRemoved: (name) => string`                 | "report.pdf removed"                                                                                     | Status                                                | `statusFormatter`    |
+| `fileAlreadyChosen: (name) => string`           | "report.pdf is already chosen"                                                                           | Status                                                | `statusFormatter`    |
+| `fileRejected: (name, reason, limit) => string` | "notes.txt wasn't added: not an accepted file type" / "…: larger than 10 MB" / "…: no more than 3 files" | Rejections list and status                            | `rejectionFormatter` |
 
 The formatter properties read `undefined` until set; their JSDoc names the term and the English
 (CLAUDE.md section 6, Built-in text). Sizes use `Intl.NumberFormat`, not a term.
@@ -401,12 +419,16 @@ The formatter properties read `undefined` until set; their JSDoc names the term 
 ## Theming, right-to-left, and motion
 
 - Theming: tokens above; Button's tokens and `::part(button)`; `::part(item)`, `::part(remove)`.
-  A button-only look is `::part(drop-zone)` with no border and padding and `::part(drop-text)
-{ display: none }` (docs recipe; decision C).
+  A button-only look is `::part(drop-zone)` with no border and padding, and `::part(icon)` and
+  `::part(drop-text)` set to `display: none` (docs recipe; decision C).
 - Variants: none (the shared vocabulary's axes don't fit; the field variants
   `outlined | filled | underlined` describe text fields).
-- Right-to-left: logical properties; the remove button sits at the inline end; the remove icon
-  (×) doesn't mirror.
+- Right-to-left: logical properties; the icon tile sits at the inline start and the button and
+  remove buttons at the inline end; neither the upload arrow nor the × mirrors.
+- Narrow (container under 30rem): the button wraps under the status line and fills the width;
+  long file names wrap (never truncated).
+- Touch (`pointer: coarse`): the empty status line reads "No files chosen" (`noFileChosen`)
+  instead of the drop text, as files can't be dragged in.
 - Reduced motion: the drag-over change is a colour and border change with the field's short
   transition, zeroed by the motion tokens.
 - Forced colors: system colors above; the drag-over state changes border width as well as colour.
@@ -481,6 +503,15 @@ alternatives are kept for the record.
     HTML's own name for the state ("File Upload state"), although it doesn't upload. Alternative:
     `minnow-file-input` (closer to what it does), renaming the backlog row and site entry before any
     code exists.
+
+11. **K. Visual direction.** Chosen 2026-12-05: direction B, "panel" (`file-upload.visual.md`,
+    Figma "File Upload – spec mockup"), over A, a dashed drop area (Figma "File Upload – spec
+    mockup A (not chosen)"). It brings these API changes: the hint renders in the drop zone; the
+    drop text becomes an always-shown status line (terms `dropFiles` reworded, `dropToAdd` and
+    `replaceFile` new, `filesChosen` reused); new parts `icon` and `file-type`; the list and
+    rejections sit inside the drop zone; the trigger is Button's `primary` variant; the token set
+    above (solid border, hover border, icon, extension tile, dividers, caption-role sizes). No
+    attribute, event, or method changes. Decision C stands: the drop area is still always present.
 
 ## Spec readiness: 8/10
 

@@ -8893,6 +8893,806 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/components/file-upload/file-upload.styles.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "styles",
+          "default": "css` :host { display: block; } :host([hidden]) { display: none; } `",
+          "description": "Styles for minnow-file-upload. Every value is a component token with a semantic fallback from\nsrc/tokens/tokens.css (CLAUDE.md section 4); system colors appear only as token values inside\nthe forced-colors block. Logical properties only.\n\nLayout and states follow direction B, \"panel\" (file-upload.visual.md; spec decision K). Stage 3\nscaffold: only the host rules so far; parts are styled in Stage 6."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "styles",
+          "declaration": {
+            "name": "styles",
+            "module": "src/components/file-upload/file-upload.styles.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/file-upload/file-upload.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "FILE_REJECT_REASONS",
+          "type": {
+            "text": "['type', 'size', 'count']"
+          },
+          "default": "['type', 'size', 'count']",
+          "description": "Why a file wasn't added (decision E)."
+        },
+        {
+          "kind": "class",
+          "description": "Chooses files for a form: a labelled \"Choose files\" button in a bordered panel that also takes\ndropped files, the chosen files listed with a remove button each, and limits (`accept`,\n`max-file-size`, `max-files`) checked as files arrive. A native `<button>`, a list, and a hidden\nnative `<input type=\"file\">` in the shadow root; the files are submitted with the form. It\ndoesn't upload anything itself. No APG pattern: it follows the Button pattern, plus a native\nfile input's form behaviour.",
+          "name": "MinnowFileUpload",
+          "cssProperties": [
+            {
+              "description": "Space between the label, the panel, and the error. Falls back to `--minnow-space-2`.",
+              "name": "--minnow-file-upload-gap"
+            },
+            {
+              "description": "The panel's background. Falls back to `--minnow-color-surface`.",
+              "name": "--minnow-file-upload-zone-bg"
+            },
+            {
+              "description": "The panel's background while files are dragged over it. Falls back to `--minnow-color-selected-bg`.",
+              "name": "--minnow-file-upload-zone-bg-dragover"
+            },
+            {
+              "description": "The panel's border, 3:1 against the page. Falls back to `--minnow-color-border`.",
+              "name": "--minnow-file-upload-zone-border-color"
+            },
+            {
+              "description": "The panel's border under the pointer. Falls back to `--minnow-color-action-bg`.",
+              "name": "--minnow-file-upload-zone-border-color-hover"
+            },
+            {
+              "description": "The panel's border while files are dragged over it. Falls back to `--minnow-color-action-bg`.",
+              "name": "--minnow-file-upload-zone-border-color-dragover"
+            },
+            {
+              "description": "The panel's border width; the strong width while dragging over and when invalid. Falls back to `--minnow-border-width`.",
+              "name": "--minnow-file-upload-zone-border-width"
+            },
+            {
+              "description": "The panel's border style. Falls back to `solid`.",
+              "name": "--minnow-file-upload-zone-border-style"
+            },
+            {
+              "description": "The panel's corners. Falls back to `--minnow-radius-box`.",
+              "name": "--minnow-file-upload-zone-radius"
+            },
+            {
+              "description": "The header's block padding. Falls back to `--minnow-space-4`.",
+              "name": "--minnow-file-upload-zone-padding-block"
+            },
+            {
+              "description": "The header's inline padding. Falls back to `--minnow-space-4`.",
+              "name": "--minnow-file-upload-zone-padding-inline"
+            },
+            {
+              "description": "The icon tile. Falls back to `--minnow-color-selected-bg`.",
+              "name": "--minnow-file-upload-icon-bg"
+            },
+            {
+              "description": "The upload icon. Falls back to `--minnow-color-selected-fg`.",
+              "name": "--minnow-file-upload-icon-color"
+            },
+            {
+              "description": "The icon tile's size. Falls back to `--minnow-size-control-min`.",
+              "name": "--minnow-file-upload-icon-tile-size"
+            },
+            {
+              "description": "The upload icon's size. Falls back to `--minnow-scale-size-24`.",
+              "name": "--minnow-file-upload-icon-size"
+            },
+            {
+              "description": "The status line. Falls back to `--minnow-color-text`.",
+              "name": "--minnow-file-upload-drop-text-color"
+            },
+            {
+              "description": "The status line while files are dragged over. Falls back to `--minnow-color-selected-fg`.",
+              "name": "--minnow-file-upload-drop-text-color-dragover"
+            },
+            {
+              "description": "The divider above each file (decorative). Falls back to `--minnow-color-border-subtle`.",
+              "name": "--minnow-file-upload-item-divider-color"
+            },
+            {
+              "description": "A file row's block padding. Falls back to `--minnow-space-2`.",
+              "name": "--minnow-file-upload-item-padding-block"
+            },
+            {
+              "description": "A file row's inline padding. Falls back to `--minnow-space-4`.",
+              "name": "--minnow-file-upload-item-padding-inline"
+            },
+            {
+              "description": "The extension tile. Falls back to `--minnow-color-surface-raised`.",
+              "name": "--minnow-file-upload-type-bg"
+            },
+            {
+              "description": "The extension text. Falls back to `--minnow-color-text-subtle`.",
+              "name": "--minnow-file-upload-type-color"
+            },
+            {
+              "description": "The size text. Falls back to `--minnow-color-text-subtle`.",
+              "name": "--minnow-file-upload-file-size-color"
+            },
+            {
+              "description": "The size text's size (also `-line-height`, `-font-weight`, `-letter-spacing`). Falls back to `--minnow-type-caption-font-size`.",
+              "name": "--minnow-file-upload-file-size-font-size"
+            },
+            {
+              "description": "A refused file's row. Falls back to `--minnow-color-danger-bg`.",
+              "name": "--minnow-file-upload-rejection-bg"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "Wraps the label, the panel, and the error.",
+              "name": "base"
+            },
+            {
+              "description": "Wraps the `label` slot.",
+              "name": "label"
+            },
+            {
+              "description": "Wraps the `hint` slot, in the panel's header under the status line.",
+              "name": "hint"
+            },
+            {
+              "description": "The panel: its border, background, and every drop target. Holds the header, the list, and the rejections.",
+              "name": "drop-zone"
+            },
+            {
+              "description": "The upload icon on its tile, at the header's inline start. Hidden from screen readers.",
+              "name": "icon"
+            },
+            {
+              "description": "The status line: the drop text while empty, the chosen count, or the drag-over text.",
+              "name": "drop-text"
+            },
+            {
+              "description": "The \"Choose files\" `<button>`, styled as Button's `primary` variant.",
+              "name": "button"
+            },
+            {
+              "description": "The chosen files (`<ul>`); absent while empty.",
+              "name": "list"
+            },
+            {
+              "description": "One file (`<li>`).",
+              "name": "item"
+            },
+            {
+              "description": "The file's extension as text on a small tile. Hidden from screen readers.",
+              "name": "file-type"
+            },
+            {
+              "description": "The file's name; long names wrap.",
+              "name": "file-name"
+            },
+            {
+              "description": "The file's formatted size.",
+              "name": "file-size"
+            },
+            {
+              "description": "The button that removes a file, named \"Remove <file name>\".",
+              "name": "remove"
+            },
+            {
+              "description": "Files refused by the last pick or drop, with reasons (`<ul>`); cleared on the next change.",
+              "name": "rejections"
+            },
+            {
+              "description": "The error, with its icon.",
+              "name": "error"
+            },
+            {
+              "description": "The visually hidden live region that announces added, removed, and refused files.",
+              "name": "status"
+            },
+            {
+              "description": "The hidden native `<input type=\"file\">` (the picker and validity). Never shown.",
+              "name": "input"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The label, for markup; wins over the `label` attribute.",
+              "name": "label"
+            },
+            {
+              "description": "The hint, for markup; wins over the `hint` attribute.",
+              "name": "hint"
+            },
+            {
+              "description": "The button's text. Defaults to \"Choose files\" (\"Choose file\" without `multiple`, \"Replace file\" once one is chosen).",
+              "name": "button"
+            },
+            {
+              "description": "The status line while nothing is chosen. Defaults to \"Drop files here\" (\"Drop a file here\" without `multiple`).",
+              "name": "drop-text"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "shadowRootOptions",
+              "type": {
+                "text": "ShadowRootInit"
+              },
+              "static": true,
+              "default": "{ ...LitElement.shadowRootOptions, delegatesFocus: true, }",
+              "description": "Focus goes to \"Choose files\": one tab stop, no host `tabindex`."
+            },
+            {
+              "kind": "field",
+              "name": "chosen",
+              "type": {
+                "text": "FileList"
+              },
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "accept",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "File types allowed: extensions and MIME types, comma-separated. Checked on pick and drop.",
+              "attribute": "accept",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "multiple",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Allows more than one file; a later pick or drop adds to the list.",
+              "attribute": "multiple",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "maxFileSize",
+              "type": {
+                "text": "number | undefined"
+              },
+              "default": "undefined",
+              "description": "Largest file, in bytes; `undefined` for no limit.",
+              "attribute": "max-file-size"
+            },
+            {
+              "kind": "field",
+              "name": "maxFiles",
+              "type": {
+                "text": "number | undefined"
+              },
+              "default": "undefined",
+              "description": "Most files when `multiple` is set; `undefined` for no limit. Ignored without `multiple`.",
+              "attribute": "max-files"
+            },
+            {
+              "kind": "field",
+              "name": "capture",
+              "type": {
+                "text": "MinnowFileUploadCapture | undefined"
+              },
+              "default": "undefined",
+              "description": "Opens a phone's camera instead of the picker: `user` (front) or `environment` (back).",
+              "attribute": "capture",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "At least one file is needed for the form to submit.",
+              "attribute": "required",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "type": {
+                "text": "string | undefined"
+              },
+              "default": "undefined",
+              "description": "The visible label as plain text; the `label` slot wins over it.",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "hideLabel",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Hides the label visually; it stays the accessible name.",
+              "attribute": "hide-label",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "hint",
+              "type": {
+                "text": "string | undefined"
+              },
+              "default": "undefined",
+              "description": "A hint as plain text; the `hint` slot wins over it.",
+              "attribute": "hint"
+            },
+            {
+              "kind": "field",
+              "name": "error",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "A custom error shown under the field; blocks submission until cleared.",
+              "attribute": "error"
+            },
+            {
+              "kind": "field",
+              "name": "files",
+              "type": {
+                "text": "FileList"
+              },
+              "description": "The chosen files. Set it with a `FileList` (for example a `DataTransfer`'s `files`); setting\nit checks no limits and fires no events, as on a native file input."
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "`C:\\fakepath\\` and the first file's name, or `''` when none is chosen, as a native file\ninput. Setting `''` clears the files; any other value is ignored."
+            },
+            {
+              "kind": "field",
+              "name": "customValidityMessage",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "private",
+              "default": "''"
+            },
+            {
+              "kind": "field",
+              "name": "labels",
+              "type": {
+                "text": "NodeList"
+              },
+              "description": "`<label>` elements associated with the control.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "validity",
+              "type": {
+                "text": "ValidityState"
+              },
+              "description": "The control's validity state, current even right after a property change.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "validationMessage",
+              "type": {
+                "text": "string"
+              },
+              "description": "The browser's validation message, or `''` when valid.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "willValidate",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the control takes part in constraint validation (`false` while disabled).",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "checkValidity",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "description": "Returns `true` if valid; otherwise fires `invalid` on the host and returns `false`."
+            },
+            {
+              "kind": "method",
+              "name": "reportValidity",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "description": "Like `checkValidity()`, and also shows the browser's validation message."
+            },
+            {
+              "kind": "method",
+              "name": "setCustomValidity",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "message",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "Sets a custom validation message (`customError`); an empty string clears it."
+            },
+            {
+              "kind": "method",
+              "name": "formValue",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "FormValue"
+                }
+              },
+              "description": "What the form submits. Default: nothing."
+            },
+            {
+              "kind": "method",
+              "name": "validationTarget",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "ValidationTarget | null"
+                }
+              },
+              "description": "The inner native control to mirror validity from, or `null` for no validation."
+            },
+            {
+              "kind": "method",
+              "name": "validationAnchor",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "HTMLElement"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "target",
+                  "type": {
+                    "text": "ValidationTarget"
+                  }
+                }
+              ],
+              "description": "The element the browser's validation message points at: the host itself or any\nshadow-including descendant (`ElementInternals.setValidity()`). Defaults to the\nvalidation target."
+            },
+            {
+              "kind": "method",
+              "name": "syncFormState",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Pushes the current value and validity to `ElementInternals`. Runs after every update and\nbefore any validity read, so validity is current even right after a property change."
+            },
+            {
+              "kind": "field",
+              "name": "formAssociated",
+              "type": {
+                "text": "boolean"
+              },
+              "static": true,
+              "default": "true",
+              "description": "Form-associated, so the host takes part in its form (CLAUDE.md section 5)."
+            },
+            {
+              "kind": "field",
+              "name": "internals",
+              "type": {
+                "text": "ElementInternals"
+              },
+              "privacy": "protected",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "formDisabled",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false",
+              "description": "Disabled by an ancestor `<fieldset disabled>`. Recomputed before each render."
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Disables the control: removes it from the tab order and blocks activation.",
+              "attribute": "disabled",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Form field name.",
+              "attribute": "name",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "form",
+              "type": {
+                "text": "HTMLFormElement | null"
+              },
+              "description": "The owning form, or `null`.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "isDisabled",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "protected",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "setCustomState",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "name",
+                  "type": {
+                    "text": "string"
+                  }
+                },
+                {
+                  "name": "on",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ],
+              "description": "Adds or removes a custom state for `:state(...)` styling (CLAUDE.md section 4)."
+            },
+            {
+              "kind": "field",
+              "name": "suppressClickWhenDisabled",
+              "privacy": "private",
+              "readonly": true,
+              "description": "Clicks on slotted content or the host can reach listeners while disabled. Stop them."
+            }
+          ],
+          "events": [
+            {
+              "type": {
+                "text": "Event"
+              },
+              "description": "The user added (picked or dropped) or removed files. Bubbles and is composed.",
+              "name": "input"
+            },
+            {
+              "type": {
+                "text": "Event"
+              },
+              "description": "Right after `input`. Bubbles; not composed, as native.",
+              "name": "change"
+            },
+            {
+              "type": {
+                "text": "Event"
+              },
+              "description": "The user closed the picker without choosing.",
+              "name": "cancel"
+            },
+            {
+              "type": {
+                "text": "CustomEvent<MinnowFileUploadRejectEventDetail>"
+              },
+              "description": "A pick or drop had files that weren't added; `detail.rejected` lists each with its reason. After `input` and `change` when other files were added.",
+              "name": "minnow-reject"
+            }
+          ],
+          "attributes": [
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "File types allowed: extensions and MIME types, comma-separated. Checked on pick and drop.",
+              "name": "accept",
+              "default": "''",
+              "fieldName": "accept"
+            },
+            {
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Allows more than one file; a later pick or drop adds to the list.",
+              "name": "multiple",
+              "default": "false",
+              "fieldName": "multiple"
+            },
+            {
+              "type": {
+                "text": "number | undefined"
+              },
+              "description": "Largest file, in bytes; `undefined` for no limit.",
+              "name": "max-file-size",
+              "default": "undefined",
+              "fieldName": "maxFileSize"
+            },
+            {
+              "type": {
+                "text": "number | undefined"
+              },
+              "description": "Most files when `multiple` is set; `undefined` for no limit. Ignored without `multiple`.",
+              "name": "max-files",
+              "default": "undefined",
+              "fieldName": "maxFiles"
+            },
+            {
+              "type": {
+                "text": "MinnowFileUploadCapture | undefined"
+              },
+              "description": "Opens a phone's camera instead of the picker: `user` (front) or `environment` (back).",
+              "name": "capture",
+              "default": "undefined",
+              "fieldName": "capture"
+            },
+            {
+              "type": {
+                "text": "boolean"
+              },
+              "description": "At least one file is needed for the form to submit.",
+              "name": "required",
+              "default": "false",
+              "fieldName": "required"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Disables picking, dropping, and removing.",
+              "fieldName": "disabled"
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The form field name, submitted once per file.",
+              "fieldName": "name"
+            },
+            {
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "The visible label as plain text; the `label` slot wins over it.",
+              "name": "label",
+              "default": "undefined",
+              "fieldName": "label"
+            },
+            {
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the label visually; it stays the accessible name.",
+              "name": "hide-label",
+              "default": "false",
+              "fieldName": "hideLabel"
+            },
+            {
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "A hint as plain text; the `hint` slot wins over it.",
+              "name": "hint",
+              "default": "undefined",
+              "fieldName": "hint"
+            },
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "A custom error shown under the field; blocks submission until cleared.",
+              "name": "error",
+              "default": "''",
+              "fieldName": "error"
+            }
+          ],
+          "cssStates": [
+            {
+              "description": "Disabled itself or by a `<fieldset disabled>`.",
+              "name": "disabled"
+            },
+            {
+              "description": "Files are being dragged over the panel.",
+              "name": "dragover"
+            },
+            {
+              "description": "At least one file is chosen.",
+              "name": "has-files"
+            },
+            {
+              "description": "Invalid after the user changed the files or tried to submit.",
+              "name": "user-invalid"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "summary": "File Upload. Spec: src/components/file-upload/file-upload.spec.md",
+          "tagName": "minnow-file-upload",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "FILE_REJECT_REASONS",
+          "declaration": {
+            "name": "FILE_REJECT_REASONS",
+            "module": "src/components/file-upload/file-upload.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "MinnowFileUpload",
+          "declaration": {
+            "name": "MinnowFileUpload",
+            "module": "src/components/file-upload/file-upload.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "minnow-file-upload",
+          "declaration": {
+            "name": "MinnowFileUpload",
+            "module": "src/components/file-upload/file-upload.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/components/input/input.styles.ts",
       "declarations": [
         {
@@ -27805,6 +28605,46 @@
           "declaration": {
             "name": "MinnowLinkCurrent",
             "module": "./components/link/link.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "MinnowFileUpload",
+          "declaration": {
+            "name": "MinnowFileUpload",
+            "module": "./components/file-upload/file-upload.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "FILE_REJECT_REASONS",
+          "declaration": {
+            "name": "FILE_REJECT_REASONS",
+            "module": "./components/file-upload/file-upload.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "MinnowFileRejectReason",
+          "declaration": {
+            "name": "MinnowFileRejectReason",
+            "module": "./components/file-upload/file-upload.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "MinnowFileUploadCapture",
+          "declaration": {
+            "name": "MinnowFileUploadCapture",
+            "module": "./components/file-upload/file-upload.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "MinnowFileUploadRejectEventDetail",
+          "declaration": {
+            "name": "MinnowFileUploadRejectEventDetail",
+            "module": "./components/file-upload/file-upload.js"
           }
         },
         {

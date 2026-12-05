@@ -128,6 +128,10 @@
       "types": "./dist/components/comparison/comparison.d.ts",
       "default": "./dist/components/comparison/comparison.js"
     },
+    "./file-upload": {
+      "types": "./dist/components/file-upload/file-upload.d.ts",
+      "default": "./dist/components/file-upload/file-upload.js"
+    },
     "./feed": {
       "types": "./dist/components/feed/feed.d.ts",
       "default": "./dist/components/feed/feed.js"

@@ -129,6 +129,13 @@ export {
 } from './components/treegrid/treegrid.js';
 export { MinnowLink, type MinnowLinkCurrent } from './components/link/link.js';
 export {
+  MinnowFileUpload,
+  FILE_REJECT_REASONS,
+  type MinnowFileRejectReason,
+  type MinnowFileUploadCapture,
+  type MinnowFileUploadRejectEventDetail,
+} from './components/file-upload/file-upload.js';
+export {
   registerTranslation,
   type MinnowTranslation,
   type MinnowTranslationTerms,
