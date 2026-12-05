@@ -240,6 +240,11 @@ tab's edge (`--minnow-tab-indicator-color`) keeps 3:1 against the track (`--minn
 `minnow-before-select` fires before, and cancelling it keeps the current tab. Selecting in code
 (setting a tab's `selected`) fires neither.
 
+You can also veto a selection by cancelling the tab's `click` (`event.preventDefault()`), as on
+a [Button](/components/button/); a page `click` listener on the tab still reads the old
+`selected`. A cancelled key (`keydown`) is left to whoever cancelled it: the tabs don't move or
+select.
+
 ```js
 const tabs = document.querySelector('minnow-tabs');
 tabs.addEventListener('minnow-select', (event) => {
@@ -255,13 +260,13 @@ tabs.addEventListener('minnow-before-select', (event) => {
 The Custom Elements Manifest (`custom-elements.json`, from `npm run docs:manifest`) is the
 complete reference. Summary for `<minnow-tabs>`:
 
-| Property        | Attribute     | Type                         | Default        | Description                                                        |
-| --------------- | ------------- | ---------------------------- | -------------- | ------------------------------------------------------------------ |
-| `activation`    | `activation`  | `'automatic' \| 'manual'`    | `'automatic'`  | Whether the arrow keys also select. Reflects.                      |
-| `orientation`   | `orientation` | `'horizontal' \| 'vertical'` | `'horizontal'` | Layout and arrow keys. Reflects.                                   |
-| `label`         | `label`       | `string`                     | none           | The tablist's name.                                                |
-| `labelledby`    | `labelledby`  | `string`                     | none           | ID of a visible element that names the tablist. Wins over `label`. |
-| `selectedIndex` | none          | `number`                     | read-only      | Index of the selected tab, or -1.                                  |
+| Property        | Attribute     | Type                         | Default        | Description                                                                                   |
+| --------------- | ------------- | ---------------------------- | -------------- | --------------------------------------------------------------------------------------------- |
+| `activation`    | `activation`  | `'automatic' \| 'manual'`    | `'automatic'`  | Whether the arrow keys also select. Reflects. An unknown value acts as `automatic` and warns. |
+| `orientation`   | `orientation` | `'horizontal' \| 'vertical'` | `'horizontal'` | Layout and arrow keys. Reflects. An unknown value acts as `horizontal` and warns.             |
+| `label`         | `label`       | `string`                     | none           | The tablist's name.                                                                           |
+| `labelledby`    | `labelledby`  | `string`                     | none           | ID of a visible element that names the tablist. Wins over `label`.                            |
+| `selectedIndex` | none          | `number`                     | read-only      | Index of the selected tab, or -1.                                                             |
 
 Events: `minnow-before-select` (cancelable) and `minnow-select`, both with
 `detail: { tab, index }`.
@@ -300,8 +305,9 @@ No properties. The default slot holds the panel's content.
   so make sure people can see and fix any field that fails validation.
 - **Removing a tab** that has focus moves focus to the tab that replaces it. If you remove the
   last tab, move focus somewhere sensible first.
-- **Colors:** tabs and panels paint no background of their own; they use the page's background
-  and text color, like text does.
+- **Colors:** the tablist is a track (`--minnow-tabs-bg`) and the selected tab a raised key
+  (`--minnow-tab-bg-selected`); tab text uses the text tokens. Panels paint no background of their
+  own: they use the page's background and text color, like text does.
 - **Safari:** with default settings Safari leaves links out of the Tab order, so Tab may skip a
   panel's links there. The tabs and panels themselves are always reachable.
 
@@ -312,6 +318,10 @@ No properties. The default slot holds the panel's content.
 - **No closable tabs** (Delete key) and no tabs with popup menus.
 - **`labelledby` is read when it or the tabs change.** If the heading it points to is added to
   the page later, set `labelledby` again after adding it.
+- **A stopped tab click selects nothing.** A `click` whose propagation a page stops on the tab
+  never reaches the tabs, so nothing is selected or fired. (A stopped click on a Button still
+  acts, a moment later; there the action belongs to the clicked element.) A `window` click
+  listener added after the tabs' runs too late to cancel a selection.
 - **Find-in-page can't open a hidden panel**, unlike [Disclosure](/components/disclosure/) and
   Accordion sections.
 

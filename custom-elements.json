@@ -21396,6 +21396,24 @@
       "path": "src/components/tabs/tabs.ts",
       "declarations": [
         {
+          "kind": "variable",
+          "name": "TABS_ACTIVATIONS",
+          "type": {
+            "text": "['automatic', 'manual']"
+          },
+          "default": "['automatic', 'manual']",
+          "description": "Values accepted by `MinnowTabs.activation`; the first is the default."
+        },
+        {
+          "kind": "variable",
+          "name": "TABS_ORIENTATIONS",
+          "type": {
+            "text": "['horizontal', 'vertical']"
+          },
+          "default": "['horizontal', 'vertical']",
+          "description": "Values accepted by `MinnowTabs.orientation`; the first is the default."
+        },
+        {
           "kind": "class",
           "description": "A set of tabs, each showing its panel. Implements the WAI-ARIA APG Tabs pattern: a tablist of\n`<minnow-tab>` elements (in the `tab` slot) and their `<minnow-tab-panel>` elements (in the\ndefault slot), paired by order. Arrow keys move between tabs, and also select in `automatic`\nactivation; the tablist is one Tab stop.",
           "name": "MinnowTabs",
@@ -21457,7 +21475,7 @@
                 "text": "MinnowTabsActivation"
               },
               "default": "'automatic'",
-              "description": "Whether arrow keys also select the tab they move to (`automatic`), or only move focus. Reflects.",
+              "description": "Whether arrow keys also select the tab they move to (`automatic`), or only move focus.\nReflects. An unknown value reads as `automatic` and warns once per page.",
               "attribute": "activation",
               "reflects": true
             },
@@ -21468,7 +21486,7 @@
                 "text": "MinnowTabsOrientation"
               },
               "default": "'horizontal'",
-              "description": "Horizontal or vertical: sets the arrow keys, the layout, and `aria-orientation`. Reflects.",
+              "description": "Horizontal or vertical: sets the arrow keys, the layout, and `aria-orientation`. Reflects.\nAn unknown value reads as `horizontal` and warns once per page.",
               "attribute": "orientation",
               "reflects": true
             },
@@ -21626,7 +21644,8 @@
               "kind": "field",
               "name": "handleClick",
               "privacy": "private",
-              "readonly": true
+              "readonly": true,
+              "description": "Selects once the click has reached the page's listeners, and only if none cancelled it, as\nButton acts (CLAUDE.md section 5, Button click row). A click whose propagation a page stopped\non the tab never reaches this listener, so it selects nothing."
             },
             {
               "kind": "field",
@@ -21702,7 +21721,7 @@
                 "text": "MinnowTabsActivation"
               },
               "default": "'automatic'",
-              "description": "Whether arrow keys also select the tab they move to (`automatic`), or only move focus. Reflects.",
+              "description": "Whether arrow keys also select the tab they move to (`automatic`), or only move focus.\nReflects. An unknown value reads as `automatic` and warns once per page.",
               "fieldName": "activation"
             },
             {
@@ -21711,7 +21730,7 @@
                 "text": "MinnowTabsOrientation"
               },
               "default": "'horizontal'",
-              "description": "Horizontal or vertical: sets the arrow keys, the layout, and `aria-orientation`. Reflects.",
+              "description": "Horizontal or vertical: sets the arrow keys, the layout, and `aria-orientation`. Reflects.\nAn unknown value reads as `horizontal` and warns once per page.",
               "fieldName": "orientation"
             },
             {
@@ -21741,6 +21760,22 @@
         }
       ],
       "exports": [
+        {
+          "kind": "js",
+          "name": "TABS_ACTIVATIONS",
+          "declaration": {
+            "name": "TABS_ACTIVATIONS",
+            "module": "src/components/tabs/tabs.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "TABS_ORIENTATIONS",
+          "declaration": {
+            "name": "TABS_ORIENTATIONS",
+            "module": "src/components/tabs/tabs.ts"
+          }
+        },
         {
           "kind": "js",
           "name": "MinnowTabs",
@@ -27129,6 +27164,22 @@
           "name": "MinnowTabs",
           "declaration": {
             "name": "MinnowTabs",
+            "module": "./components/tabs/tabs.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "TABS_ACTIVATIONS",
+          "declaration": {
+            "name": "TABS_ACTIVATIONS",
+            "module": "./components/tabs/tabs.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "TABS_ORIENTATIONS",
+          "declaration": {
+            "name": "TABS_ORIENTATIONS",
             "module": "./components/tabs/tabs.js"
           }
         },

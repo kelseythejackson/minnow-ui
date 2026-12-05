@@ -4,17 +4,25 @@ import type { PropertyValues } from 'lit';
 import { MinnowTab, applyTabState, linkPanel } from './tab.js';
 import { MinnowTabPanel, linkTab, showPanel } from './tab-panel.js';
 import { tabsStyles } from './tabs.styles.js';
+import { actAfterClick } from '../../internal/activation.js';
+import { variantConverter } from '../../internal/variant.js';
 import {
   deepActiveElement,
   nextRovingIndex,
   setRovingStop,
 } from '../../internal/roving-tabindex.js';
 
-/** Values accepted by `MinnowTabs.activation`. */
-export type MinnowTabsActivation = 'automatic' | 'manual';
+/** Values accepted by `MinnowTabs.activation`; the first is the default. */
+export const TABS_ACTIVATIONS = ['automatic', 'manual'] as const;
 
-/** Values accepted by `MinnowTabs.orientation`. */
-export type MinnowTabsOrientation = 'horizontal' | 'vertical';
+/** `automatic` (default) or `manual`. */
+export type MinnowTabsActivation = (typeof TABS_ACTIVATIONS)[number];
+
+/** Values accepted by `MinnowTabs.orientation`; the first is the default. */
+export const TABS_ORIENTATIONS = ['horizontal', 'vertical'] as const;
+
+/** `horizontal` (default) or `vertical`. */
+export type MinnowTabsOrientation = (typeof TABS_ORIENTATIONS)[number];
 
 /** Detail of `minnow-before-select` and `minnow-select`. */
 export interface MinnowSelectEventDetail {
@@ -75,11 +83,25 @@ function dispatchSelect(
 export class MinnowTabs extends LitElement {
   static override styles = tabsStyles;
 
-  /** Whether arrow keys also select the tab they move to (`automatic`), or only move focus. Reflects. */
-  @property({ reflect: true }) activation: MinnowTabsActivation = 'automatic';
+  /**
+   * Whether arrow keys also select the tab they move to (`automatic`), or only move focus.
+   * Reflects. An unknown value reads as `automatic` and warns once per page.
+   */
+  @property({
+    reflect: true,
+    converter: variantConverter('minnow-tabs', TABS_ACTIVATIONS, 'automatic', 'activation'),
+  })
+  activation: MinnowTabsActivation = 'automatic';
 
-  /** Horizontal or vertical: sets the arrow keys, the layout, and `aria-orientation`. Reflects. */
-  @property({ reflect: true }) orientation: MinnowTabsOrientation = 'horizontal';
+  /**
+   * Horizontal or vertical: sets the arrow keys, the layout, and `aria-orientation`. Reflects.
+   * An unknown value reads as `horizontal` and warns once per page.
+   */
+  @property({
+    reflect: true,
+    converter: variantConverter('minnow-tabs', TABS_ORIENTATIONS, 'horizontal', 'orientation'),
+  })
+  orientation: MinnowTabsOrientation = 'horizontal';
 
   /** The tablist's accessible name, when no visible label names it. */
   @property() label?: string;
@@ -260,14 +282,22 @@ export class MinnowTabs extends LitElement {
     return event.composedPath().find((node): node is MinnowTab => tabs.includes(node as MinnowTab));
   }
 
+  /**
+   * Selects once the click has reached the page's listeners, and only if none cancelled it, as
+   * Button acts (CLAUDE.md section 5, Button click row). A click whose propagation a page stopped
+   * on the tab never reaches this listener, so it selects nothing.
+   */
   private readonly handleClick = (event: MouseEvent): void => {
     const tab = this.tabFrom(event);
-    if (tab) this.userSelect(tab);
+    if (tab) actAfterClick(event, () => this.userSelect(tab));
   };
 
   private readonly handleKeydown = (event: KeyboardEvent): void => {
     const tab = this.tabFrom(event);
-    if (!tab || event.altKey || event.ctrlKey || event.metaKey) return;
+    // A key the page or a nested component already handled stays theirs, and keys with a
+    // modifier are left alone (CLAUDE.md section 5, Toolbar row).
+    if (!tab || event.defaultPrevented) return;
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
     const tabs = this.tabs;
 
     if (event.key === 'Enter' || event.key === ' ') {
@@ -277,7 +307,9 @@ export class MinnowTabs extends LitElement {
     }
 
     const next = nextRovingIndex(event.key, tabs.indexOf(tab), tabs.length, {
-      orientation: this.orientation,
+      // A value set in code bypasses the converter: anything but `vertical` is horizontal, as
+      // the styles and `aria-orientation` read it, so keys and layout always agree.
+      orientation: this.orientation === 'vertical' ? 'vertical' : 'horizontal',
       rtl: this.matches(':dir(rtl)'),
     });
     if (next < 0) return;
@@ -285,7 +317,7 @@ export class MinnowTabs extends LitElement {
     const target = tabs[next];
     setRovingStop(tabs, target);
     target.focus();
-    if (this.activation === 'automatic') this.userSelect(target);
+    if (this.activation !== 'manual') this.userSelect(target);
   };
 
   private readonly handleFocusIn = (event: FocusEvent): void => {

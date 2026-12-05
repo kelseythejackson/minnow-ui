@@ -201,6 +201,10 @@ No properties. Slot: default (the content). Part: `base`.
 Both bubble and are composed, and fire on `minnow-tabs`. Setting `selected` in code fires
 nothing (CLAUDE.md section 6).
 
+Since 2026-12-05 (decision I), a click selects only once it has reached the page's listeners,
+and only if none cancelled it; a stopped click selects nothing. A `keydown` a page cancelled, or
+one with a modifier (Shift included), is left alone.
+
 ### Tokens
 
 | Component token                 | Semantic fallback                               | Used for                                                                |
@@ -761,3 +765,16 @@ Approved as drafted on 2026-11-29: each decision below is the recommended option
   - Add a section 5 row only for what Stage 4 measures (for example, support for element
     reflection on `ElementInternals` per engine).
   - Show CLAUDE.md edits as a diff first.
+- **I. Click veto, keys, and unknown values (2026-12-05, API audit; bug fixes, no new API).**
+  - A tab click selects through `actAfterClick()` (`src/internal/activation.ts`), as Button
+    acts: `preventDefault()` on the click, by a listener on the tab or the document, cancels the
+    selection, and tab `click` listeners read `selected` before it changes. A click stopped on
+    the tab never reaches the tabs' listener, so it selects nothing (unlike Button, whose action
+    belongs to the clicked element); documented in Known limits.
+  - `keydown`: a key whose default was already prevented is left alone, and so are keys with
+    Shift as well as Alt, Control, or Meta (CLAUDE.md section 5, Toolbar row).
+  - `orientation` and `activation` go through `variantConverter()` (`TABS_ORIENTATIONS`,
+    `TABS_ACTIVATIONS`, exported): an unknown attribute value reads as the default and warns once
+    per page. Measured before: `orientation="Vertical"` gave vertical keys on a horizontal row
+    with no `aria-orientation`. A value set in code still bypasses the converter, so the keys
+    treat anything but `vertical` as horizontal, as the styles and `aria-orientation` do.

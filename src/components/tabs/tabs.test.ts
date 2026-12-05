@@ -4,6 +4,7 @@ import { emulateMedia, sendKeys, sendMouse } from '@web/test-runner-commands';
 import { MinnowTabs } from './tabs.js';
 import { MinnowTab } from './tab.js';
 import { MinnowTabPanel } from './tab-panel.js';
+import { resetVariantWarnings } from '../../internal/variant.js';
 
 /** An element's ElementInternals (private in the classes). */
 const internalsOf = (el: Element) => (el as unknown as { internals: ElementInternals }).internals;
@@ -928,6 +929,109 @@ describe('minnow-tabs properties, events, and edge cases', () => {
     await expect(JSON.stringify([...new FormData(form)])).to.equal(
       '[["name","Ada"],["city","Oslo"]]',
     );
+  });
+});
+
+describe('minnow-tabs veto, modifiers, and unknown values', () => {
+  it('cancelling a tab click, on the tab or the document, selects nothing', async () => {
+    const { el, tabs } = await tabsFixture();
+    const log = recordSelects(el);
+    const cancel = (e: Event) => e.preventDefault();
+    tabs[1].addEventListener('click', cancel, { once: true });
+    tabs[1].click();
+    document.addEventListener('click', cancel, { once: true });
+    tabs[2].click();
+    await settle(el);
+    await expect(selectedStates(tabs)).to.equal('true,false,false');
+    await expect(log.join()).to.equal('');
+  });
+
+  it('a click selects by the time click() returns; tab listeners read the state before it', async () => {
+    const { el, tabs } = await tabsFixture();
+    let seen = '';
+    tabs[1].addEventListener('click', () => (seen = String(tabs[1].selected)), { once: true });
+    tabs[1].click();
+    await expect(seen).to.equal('false');
+    await expect(el.selectedIndex).to.equal(1);
+  });
+
+  it('a click whose propagation stopped at the tab selects nothing', async () => {
+    const { el, tabs } = await tabsFixture();
+    const log = recordSelects(el);
+    tabs[1].addEventListener('click', (e) => e.stopPropagation(), { once: true });
+    tabs[1].click();
+    await settle(el);
+    await expect(selectedStates(tabs)).to.equal('true,false,false');
+    await expect(log.join()).to.equal('');
+  });
+
+  it('a key the page cancelled is left alone', async () => {
+    const { el, tabs } = await tabsFixture();
+    const log = recordSelects(el);
+    tabs[0].focus();
+    const cancel = (e: Event) => e.preventDefault();
+    tabs[0].addEventListener('keydown', cancel);
+    await press('ArrowRight');
+    await press('Enter');
+    tabs[0].removeEventListener('keydown', cancel);
+    await expect(focused()).to.equal('tab:Overview');
+    await expect(selectedStates(tabs)).to.equal('true,false,false');
+    await expect(log.join()).to.equal('');
+  });
+
+  it('Shift with an arrow is left alone', async () => {
+    const { el, tabs } = await tabsFixture();
+    const log = recordSelects(el);
+    tabs[0].focus();
+    const seen: string[] = [];
+    el.addEventListener('keydown', (e) => seen.push(String(e.defaultPrevented)));
+    await press('Shift+ArrowRight');
+    await expect(focused()).to.equal('tab:Overview');
+    await expect(selectedStates(tabs)).to.equal('true,false,false');
+    await expect(log.join()).to.equal('');
+    await expect(seen.includes('true')).to.equal(false); // Shift's own keydown, then the arrow's
+  });
+
+  it('an unknown orientation or activation reads as the default and warns once each', async () => {
+    const warnings: string[] = [];
+    const warn = console.warn;
+    console.warn = (...args: unknown[]) => warnings.push(args.join(' '));
+    resetVariantWarnings();
+    try {
+      const { el, tabs } = await tabsFixture('label="T" orientation="Vertical" activation="bogus"');
+      await expect(el.orientation).to.equal('horizontal');
+      await expect(el.activation).to.equal('automatic');
+      await expect(el.getAttribute('orientation')).to.equal('horizontal');
+      await expect(tablistOf(el).hasAttribute('aria-orientation')).to.equal(false);
+      await expect(getComputedStyle(tablistOf(el)).flexDirection).to.equal('row');
+      tabs[0].focus();
+      await press('ArrowDown'); // horizontal: left to the page
+      await expect(focused()).to.equal('tab:Overview');
+      await press('ArrowRight'); // and automatic: moves and selects
+      await expect(focused()).to.equal('tab:Specs');
+      await expect(selectedStates(tabs)).to.equal('false,true,false');
+      await expect(warnings.filter((w) => w.includes('minnow-tabs')).length).to.equal(2);
+      await expect(warnings.some((w) => w.includes('unknown orientation "Vertical"'))).to.equal(
+        true,
+      );
+      await expect(warnings.some((w) => w.includes('unknown activation "bogus"'))).to.equal(true);
+    } finally {
+      console.warn = warn;
+      resetVariantWarnings();
+    }
+  });
+
+  it('an unknown orientation set in code keeps keys, layout, and aria-orientation horizontal', async () => {
+    const { el, tabs } = await tabsFixture();
+    (el as unknown as { orientation: string }).orientation = 'Vertical';
+    await settle(el);
+    await expect(tablistOf(el).hasAttribute('aria-orientation')).to.equal(false);
+    await expect(getComputedStyle(tablistOf(el)).flexDirection).to.equal('row');
+    tabs[0].focus();
+    await press('ArrowDown');
+    await expect(focused()).to.equal('tab:Overview');
+    await press('ArrowRight');
+    await expect(focused()).to.equal('tab:Specs');
   });
 });
 

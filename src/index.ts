@@ -25,6 +25,8 @@ export { MinnowAccordion } from './components/accordion/accordion.js';
 export { MinnowAccordionItem } from './components/accordion/accordion-item.js';
 export {
   MinnowTabs,
+  TABS_ACTIVATIONS,
+  TABS_ORIENTATIONS,
   type MinnowTabsActivation,
   type MinnowTabsOrientation,
   type MinnowSelectEventDetail,
