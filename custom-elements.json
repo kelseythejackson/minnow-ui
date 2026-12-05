@@ -5458,17 +5458,6 @@
             },
             {
               "kind": "field",
-              "name": "required",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "The field must have a value for its form to submit.",
-              "attribute": "required",
-              "reflects": true
-            },
-            {
-              "kind": "field",
               "name": "placeholder",
               "type": {
                 "text": "string"
@@ -5488,84 +5477,6 @@
               "description": "Autofill hint (`email`, `name`, `current-password`, ...).",
               "attribute": "autocomplete",
               "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "label",
-              "type": {
-                "text": "string | undefined"
-              },
-              "description": "The visible label as plain text; the `label` slot, for markup, wins over it (CLAUDE.md\nsection 6, Labels). It is the slot's fallback content, in the same `<label>`.",
-              "attribute": "label"
-            },
-            {
-              "kind": "field",
-              "name": "hint",
-              "type": {
-                "text": "string | undefined"
-              },
-              "description": "The hint as plain text; the `hint` slot, for markup, wins over it (CLAUDE.md section 6,\nHints). It is the slot's fallback content, so it describes the control the same way.",
-              "attribute": "hint"
-            },
-            {
-              "kind": "field",
-              "name": "hideLabel",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Hides the label visually; it stays the field's accessible name.",
-              "attribute": "hide-label",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "error",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "description": "An author's error message: shown, read with the field, and the form won't submit.",
-              "attribute": "error",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "userValidity",
-              "type": {
-                "text": "boolean"
-              },
-              "privacy": "protected",
-              "default": "false",
-              "description": "Set once the user has committed a change or tried to submit (user-invalid rule)."
-            },
-            {
-              "kind": "field",
-              "name": "authorValidity",
-              "type": {
-                "text": "string"
-              },
-              "privacy": "private",
-              "default": "''",
-              "description": "The author's own `setCustomValidity()` message; `error` wins over it."
-            },
-            {
-              "kind": "field",
-              "name": "hasLabel",
-              "type": {
-                "text": "boolean"
-              },
-              "privacy": "protected",
-              "default": "false"
-            },
-            {
-              "kind": "field",
-              "name": "hasHint",
-              "type": {
-                "text": "boolean"
-              },
-              "privacy": "protected",
-              "default": "false"
             },
             {
               "kind": "field",
@@ -5606,79 +5517,23 @@
               "readonly": true
             },
             {
-              "kind": "method",
-              "name": "extraDescription",
-              "privacy": "protected",
-              "return": {
-                "type": {
-                  "text": "Array<[HTMLElement | null, boolean]>"
-                }
-              },
-              "description": "Description elements read between the hint and the error, each with whether it is shown\nnow (Textarea's count). Every listed element is the component's own, so it is removed when\nnot shown; others (a tooltip's) are kept."
-            },
-            {
-              "kind": "method",
-              "name": "setCustomValidity",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "message",
-                  "type": {
-                    "text": "string"
-                  }
-                }
-              ],
-              "description": "Sets a custom validation message; an `error` attribute, when set, wins."
-            },
-            {
               "kind": "field",
-              "name": "shownError",
+              "name": "describedControl",
               "type": {
-                "text": "string"
+                "text": "HTMLElement | null"
               },
               "privacy": "protected",
-              "description": "The message shown under the field: the author's `error`, or the browser's once user-invalid.",
-              "readonly": true
-            },
-            {
-              "kind": "method",
-              "name": "syncDescription",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "input",
-                  "type": {
-                    "text": "HTMLInputElement | HTMLTextAreaElement"
-                  }
-                },
-                {
-                  "name": "error",
-                  "type": {
-                    "text": "HTMLElement | null"
-                  }
-                }
-              ],
-              "description": "The field's description: the hint, then any extra description (Textarea's count), then\nthe error, then anything else (a tooltip added through the description controller), by\nelement reflection."
-            },
-            {
-              "kind": "field",
-              "name": "handleInvalid",
-              "privacy": "private",
+              "description": "The native field carries the name, description, and `aria-invalid`.",
               "readonly": true
             },
             {
               "kind": "field",
-              "name": "handleSlotChange",
+              "name": "validationSuppressed",
+              "type": {
+                "text": "boolean"
+              },
               "privacy": "protected",
+              "description": "A read-only field isn't validated, so it shows no browser message.",
               "readonly": true
             },
             {
@@ -5724,6 +5579,171 @@
               "privacy": "protected",
               "readonly": true,
               "description": "A field button keeps focus in the field (it is not a Tab stop either)."
+            },
+            {
+              "kind": "field",
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "The control must have a value for its form to submit.",
+              "attribute": "required",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "The visible label as plain text; the `label` slot, for markup, wins over it (CLAUDE.md\nsection 6, Labels). It is the slot's fallback content, in the same element.",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "hint",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "The hint as plain text; the `hint` slot, for markup, wins over it (CLAUDE.md section 6,\nHints). It is the slot's fallback content, so it describes the control the same way.",
+              "attribute": "hint"
+            },
+            {
+              "kind": "field",
+              "name": "hideLabel",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Hides the label visually; it stays the control's accessible name.",
+              "attribute": "hide-label",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "error",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "An author's error message: shown, read with the control, and the form won't submit.",
+              "attribute": "error",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "userValidity",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "protected",
+              "default": "false",
+              "description": "Set once the user has committed a change or tried to submit (user-invalid rule)."
+            },
+            {
+              "kind": "field",
+              "name": "authorValidity",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "private",
+              "default": "''",
+              "description": "The author's own `setCustomValidity()` message; `error` wins over it."
+            },
+            {
+              "kind": "field",
+              "name": "hasLabel",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "protected",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "hasHint",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "protected",
+              "default": "false"
+            },
+            {
+              "kind": "method",
+              "name": "extraDescription",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "Array<[HTMLElement | null, boolean]>"
+                }
+              },
+              "description": "Description elements read between the hint and the error, each with whether it is shown\nnow (Textarea's count). Every listed element is the component's own, so it is removed when\nnot shown; others (a tooltip's) are kept."
+            },
+            {
+              "kind": "method",
+              "name": "setCustomValidity",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "message",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "Sets a custom validation message; an `error` attribute, when set, wins."
+            },
+            {
+              "kind": "field",
+              "name": "shownError",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "protected",
+              "description": "The message shown: the author's `error`, or the browser's once user-invalid.",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "syncDescription",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "control",
+                  "type": {
+                    "text": "HTMLElement"
+                  }
+                },
+                {
+                  "name": "error",
+                  "type": {
+                    "text": "HTMLElement | null"
+                  }
+                }
+              ],
+              "description": "The control's description: the hint, then any extra description, then the error, then\nanything else (a tooltip added through the description controller), by element reflection."
+            },
+            {
+              "kind": "field",
+              "name": "handleInvalid",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleSlotChange",
+              "privacy": "protected",
+              "readonly": true
             },
             {
               "kind": "method",
@@ -8898,8 +8918,8 @@
         {
           "kind": "variable",
           "name": "styles",
-          "default": "css` :host { display: block; } :host([hidden]) { display: none; } `",
-          "description": "Styles for minnow-file-upload. Every value is a component token with a semantic fallback from\nsrc/tokens/tokens.css (CLAUDE.md section 4); system colors appear only as token values inside\nthe forced-colors block. Logical properties only.\n\nLayout and states follow direction B, \"panel\" (file-upload.visual.md; spec decision K). Stage 3\nscaffold: only the host rules so far; parts are styled in Stage 6."
+          "default": "css` :host { display: block; } :host([hidden]) { display: none; } [hidden] { display: none !important; } /* Stage 4: only what the semantics need. hide-label keeps the label as the trigger's name, and the status region is read, not seen. 1px is part of the visually-hidden technique, not a theme value (as Copy Button's status). */ :host([hide-label]) [part='label'], [part='status'] { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } `",
+          "description": "Styles for minnow-file-upload. Every value is a component token with a semantic fallback from\nsrc/tokens/tokens.css (CLAUDE.md section 4); system colors appear only as token values inside\nthe forced-colors block. Logical properties only.\n\nLayout and states follow direction B, \"panel\" (file-upload.visual.md; spec decision K). Parts are\nstyled in Stage 6."
         }
       ],
       "exports": [
@@ -9194,55 +9214,18 @@
             },
             {
               "kind": "field",
-              "name": "required",
+              "name": "selectionFormatter",
               "type": {
-                "text": "boolean"
+                "text": "(count: number, multiple: boolean) => string"
               },
-              "default": "false",
-              "description": "At least one file is needed for the form to submit.",
-              "attribute": "required",
-              "reflects": true
+              "description": "The selection's description, read after the hint (\"No file chosen\", \"2 files chosen\"). Default: the locale's `noFileChosen` and `filesChosen` terms."
             },
             {
               "kind": "field",
-              "name": "label",
-              "type": {
-                "text": "string | undefined"
-              },
-              "default": "undefined",
-              "description": "The visible label as plain text; the `label` slot wins over it.",
-              "attribute": "label"
-            },
-            {
-              "kind": "field",
-              "name": "hideLabel",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Hides the label visually; it stays the accessible name.",
-              "attribute": "hide-label",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "hint",
-              "type": {
-                "text": "string | undefined"
-              },
-              "default": "undefined",
-              "description": "A hint as plain text; the `hint` slot wins over it.",
-              "attribute": "hint"
-            },
-            {
-              "kind": "field",
-              "name": "error",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "description": "A custom error shown under the field; blocks submission until cleared.",
-              "attribute": "error"
+              "name": "localize",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new LocalizeController(this)"
             },
             {
               "kind": "field",
@@ -9259,6 +9242,253 @@
                 "text": "string"
               },
               "description": "`C:\\fakepath\\` and the first file's name, or `''` when none is chosen, as a native file\ninput. Setting `''` clears the files; any other value is ignored."
+            },
+            {
+              "kind": "field",
+              "name": "describedControl",
+              "type": {
+                "text": "HTMLElement | null"
+              },
+              "privacy": "protected",
+              "description": "The trigger carries the field's name, description, and `aria-invalid` (FieldMixin).",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "extraDescription",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "Array<[HTMLElement | null, boolean]>"
+                }
+              },
+              "description": "The selection's description, read between the hint and the error."
+            },
+            {
+              "kind": "method",
+              "name": "formValue",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "FormValue"
+                }
+              },
+              "description": "Each file under `name`, or one empty file when none is chosen, as native (decision G)."
+            },
+            {
+              "kind": "method",
+              "name": "validationTarget",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "HTMLInputElement | null"
+                }
+              },
+              "description": "The hidden native input, given the files and constraints, mirrors native validity."
+            },
+            {
+              "kind": "method",
+              "name": "validationAnchor",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "HTMLElement"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "target",
+                  "type": {
+                    "text": "ValidationTarget"
+                  }
+                }
+              ],
+              "description": "The browser's message points at the trigger: the input is never shown."
+            },
+            {
+              "kind": "method",
+              "name": "selectionText",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "The control must have a value for its form to submit.",
+              "attribute": "required",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "The visible label as plain text; the `label` slot, for markup, wins over it (CLAUDE.md\nsection 6, Labels). It is the slot's fallback content, in the same element.",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "hint",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "The hint as plain text; the `hint` slot, for markup, wins over it (CLAUDE.md section 6,\nHints). It is the slot's fallback content, so it describes the control the same way.",
+              "attribute": "hint"
+            },
+            {
+              "kind": "field",
+              "name": "hideLabel",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Hides the label visually; it stays the control's accessible name.",
+              "attribute": "hide-label",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "error",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "An author's error message: shown, read with the control, and the form won't submit.",
+              "attribute": "error",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "userValidity",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "protected",
+              "default": "false",
+              "description": "Set once the user has committed a change or tried to submit (user-invalid rule)."
+            },
+            {
+              "kind": "field",
+              "name": "authorValidity",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "private",
+              "default": "''",
+              "description": "The author's own `setCustomValidity()` message; `error` wins over it."
+            },
+            {
+              "kind": "field",
+              "name": "hasLabel",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "protected",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "hasHint",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "protected",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "validationSuppressed",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "protected",
+              "description": "No browser message is shown while true (disabled; a text field adds read-only).",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "setCustomValidity",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "message",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "Sets a custom validation message; an `error` attribute, when set, wins."
+            },
+            {
+              "kind": "field",
+              "name": "shownError",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "protected",
+              "description": "The message shown: the author's `error`, or the browser's once user-invalid.",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "syncDescription",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "control",
+                  "type": {
+                    "text": "HTMLElement"
+                  }
+                },
+                {
+                  "name": "error",
+                  "type": {
+                    "text": "HTMLElement | null"
+                  }
+                }
+              ],
+              "description": "The control's description: the hint, then any extra description, then the error, then\nanything else (a tooltip added through the description controller), by element reflection."
+            },
+            {
+              "kind": "field",
+              "name": "handleInvalid",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleSlotChange",
+              "privacy": "protected",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "renderError",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "TemplateResult"
+                }
+              },
+              "description": "The error message: hidden until there is one; its text is set in `updated`."
             },
             {
               "kind": "field",
@@ -9324,65 +9554,6 @@
                 }
               },
               "description": "Like `checkValidity()`, and also shows the browser's validation message."
-            },
-            {
-              "kind": "method",
-              "name": "setCustomValidity",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "message",
-                  "type": {
-                    "text": "string"
-                  }
-                }
-              ],
-              "description": "Sets a custom validation message (`customError`); an empty string clears it."
-            },
-            {
-              "kind": "method",
-              "name": "formValue",
-              "privacy": "protected",
-              "return": {
-                "type": {
-                  "text": "FormValue"
-                }
-              },
-              "description": "What the form submits. Default: nothing."
-            },
-            {
-              "kind": "method",
-              "name": "validationTarget",
-              "privacy": "protected",
-              "return": {
-                "type": {
-                  "text": "ValidationTarget | null"
-                }
-              },
-              "description": "The inner native control to mirror validity from, or `null` for no validation."
-            },
-            {
-              "kind": "method",
-              "name": "validationAnchor",
-              "privacy": "protected",
-              "return": {
-                "type": {
-                  "text": "HTMLElement"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "target",
-                  "type": {
-                    "text": "ValidationTarget"
-                  }
-                }
-              ],
-              "description": "The element the browser's validation message points at: the host itself or any\nshadow-including descendant (`ElementInternals.setValidity()`). Defaults to the\nvalidation target."
             },
             {
               "kind": "method",
@@ -9574,12 +9745,12 @@
               "fieldName": "capture"
             },
             {
+              "name": "required",
               "type": {
                 "text": "boolean"
               },
-              "description": "At least one file is needed for the form to submit.",
-              "name": "required",
               "default": "false",
+              "description": "At least one file is needed for the form to submit.",
               "fieldName": "required"
             },
             {
@@ -9601,39 +9772,37 @@
               "fieldName": "name"
             },
             {
+              "name": "label",
               "type": {
                 "text": "string | undefined"
               },
-              "description": "The visible label as plain text; the `label` slot wins over it.",
-              "name": "label",
-              "default": "undefined",
+              "description": "The visible label as plain text; the `label` slot wins over it, for markup.",
               "fieldName": "label"
             },
             {
+              "name": "hide-label",
               "type": {
                 "text": "boolean"
               },
-              "description": "Hides the label visually; it stays the accessible name.",
-              "name": "hide-label",
               "default": "false",
+              "description": "Hides the label visually; it stays the accessible name.",
               "fieldName": "hideLabel"
             },
             {
+              "name": "hint",
               "type": {
                 "text": "string | undefined"
               },
-              "description": "A hint as plain text; the `hint` slot wins over it.",
-              "name": "hint",
-              "default": "undefined",
+              "description": "A hint as plain text, such as \"PDF or PNG, up to 10 MB each\"; the `hint` slot wins over it.",
               "fieldName": "hint"
             },
             {
+              "name": "error",
               "type": {
                 "text": "string"
               },
-              "description": "A custom error shown under the field; blocks submission until cleared.",
-              "name": "error",
               "default": "''",
+              "description": "A custom error shown under the field; blocks submission until cleared.",
               "fieldName": "error"
             }
           ],
@@ -10247,17 +10416,6 @@
             },
             {
               "kind": "field",
-              "name": "required",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "The field must have a value for its form to submit.",
-              "attribute": "required",
-              "reflects": true
-            },
-            {
-              "kind": "field",
               "name": "placeholder",
               "type": {
                 "text": "string"
@@ -10277,84 +10435,6 @@
               "description": "Autofill hint (`email`, `name`, `current-password`, ...).",
               "attribute": "autocomplete",
               "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "label",
-              "type": {
-                "text": "string | undefined"
-              },
-              "description": "The visible label as plain text; the `label` slot, for markup, wins over it (CLAUDE.md\nsection 6, Labels). It is the slot's fallback content, in the same `<label>`.",
-              "attribute": "label"
-            },
-            {
-              "kind": "field",
-              "name": "hint",
-              "type": {
-                "text": "string | undefined"
-              },
-              "description": "The hint as plain text; the `hint` slot, for markup, wins over it (CLAUDE.md section 6,\nHints). It is the slot's fallback content, so it describes the control the same way.",
-              "attribute": "hint"
-            },
-            {
-              "kind": "field",
-              "name": "hideLabel",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Hides the label visually; it stays the field's accessible name.",
-              "attribute": "hide-label",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "error",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "description": "An author's error message: shown, read with the field, and the form won't submit.",
-              "attribute": "error",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "userValidity",
-              "type": {
-                "text": "boolean"
-              },
-              "privacy": "protected",
-              "default": "false",
-              "description": "Set once the user has committed a change or tried to submit (user-invalid rule)."
-            },
-            {
-              "kind": "field",
-              "name": "authorValidity",
-              "type": {
-                "text": "string"
-              },
-              "privacy": "private",
-              "default": "''",
-              "description": "The author's own `setCustomValidity()` message; `error` wins over it."
-            },
-            {
-              "kind": "field",
-              "name": "hasLabel",
-              "type": {
-                "text": "boolean"
-              },
-              "privacy": "protected",
-              "default": "false"
-            },
-            {
-              "kind": "field",
-              "name": "hasHint",
-              "type": {
-                "text": "boolean"
-              },
-              "privacy": "protected",
-              "default": "false"
             },
             {
               "kind": "field",
@@ -10395,79 +10475,23 @@
               "readonly": true
             },
             {
-              "kind": "method",
-              "name": "extraDescription",
-              "privacy": "protected",
-              "return": {
-                "type": {
-                  "text": "Array<[HTMLElement | null, boolean]>"
-                }
-              },
-              "description": "Description elements read between the hint and the error, each with whether it is shown\nnow (Textarea's count). Every listed element is the component's own, so it is removed when\nnot shown; others (a tooltip's) are kept."
-            },
-            {
-              "kind": "method",
-              "name": "setCustomValidity",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "message",
-                  "type": {
-                    "text": "string"
-                  }
-                }
-              ],
-              "description": "Sets a custom validation message; an `error` attribute, when set, wins."
-            },
-            {
               "kind": "field",
-              "name": "shownError",
+              "name": "describedControl",
               "type": {
-                "text": "string"
+                "text": "HTMLElement | null"
               },
               "privacy": "protected",
-              "description": "The message shown under the field: the author's `error`, or the browser's once user-invalid.",
-              "readonly": true
-            },
-            {
-              "kind": "method",
-              "name": "syncDescription",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "input",
-                  "type": {
-                    "text": "HTMLInputElement | HTMLTextAreaElement"
-                  }
-                },
-                {
-                  "name": "error",
-                  "type": {
-                    "text": "HTMLElement | null"
-                  }
-                }
-              ],
-              "description": "The field's description: the hint, then any extra description (Textarea's count), then\nthe error, then anything else (a tooltip added through the description controller), by\nelement reflection."
-            },
-            {
-              "kind": "field",
-              "name": "handleInvalid",
-              "privacy": "private",
+              "description": "The native field carries the name, description, and `aria-invalid`.",
               "readonly": true
             },
             {
               "kind": "field",
-              "name": "handleSlotChange",
+              "name": "validationSuppressed",
+              "type": {
+                "text": "boolean"
+              },
               "privacy": "protected",
+              "description": "A read-only field isn't validated, so it shows no browser message.",
               "readonly": true
             },
             {
@@ -10513,6 +10537,171 @@
               "privacy": "protected",
               "readonly": true,
               "description": "A field button keeps focus in the field (it is not a Tab stop either)."
+            },
+            {
+              "kind": "field",
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "The control must have a value for its form to submit.",
+              "attribute": "required",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "The visible label as plain text; the `label` slot, for markup, wins over it (CLAUDE.md\nsection 6, Labels). It is the slot's fallback content, in the same element.",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "hint",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "The hint as plain text; the `hint` slot, for markup, wins over it (CLAUDE.md section 6,\nHints). It is the slot's fallback content, so it describes the control the same way.",
+              "attribute": "hint"
+            },
+            {
+              "kind": "field",
+              "name": "hideLabel",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Hides the label visually; it stays the control's accessible name.",
+              "attribute": "hide-label",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "error",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "An author's error message: shown, read with the control, and the form won't submit.",
+              "attribute": "error",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "userValidity",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "protected",
+              "default": "false",
+              "description": "Set once the user has committed a change or tried to submit (user-invalid rule)."
+            },
+            {
+              "kind": "field",
+              "name": "authorValidity",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "private",
+              "default": "''",
+              "description": "The author's own `setCustomValidity()` message; `error` wins over it."
+            },
+            {
+              "kind": "field",
+              "name": "hasLabel",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "protected",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "hasHint",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "protected",
+              "default": "false"
+            },
+            {
+              "kind": "method",
+              "name": "extraDescription",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "Array<[HTMLElement | null, boolean]>"
+                }
+              },
+              "description": "Description elements read between the hint and the error, each with whether it is shown\nnow (Textarea's count). Every listed element is the component's own, so it is removed when\nnot shown; others (a tooltip's) are kept."
+            },
+            {
+              "kind": "method",
+              "name": "setCustomValidity",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "message",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "Sets a custom validation message; an `error` attribute, when set, wins."
+            },
+            {
+              "kind": "field",
+              "name": "shownError",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "protected",
+              "description": "The message shown: the author's `error`, or the browser's once user-invalid.",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "syncDescription",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "control",
+                  "type": {
+                    "text": "HTMLElement"
+                  }
+                },
+                {
+                  "name": "error",
+                  "type": {
+                    "text": "HTMLElement | null"
+                  }
+                }
+              ],
+              "description": "The control's description: the hint, then any extra description, then the error, then\nanything else (a tooltip added through the description controller), by element reflection."
+            },
+            {
+              "kind": "field",
+              "name": "handleInvalid",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleSlotChange",
+              "privacy": "protected",
+              "readonly": true
             },
             {
               "kind": "method",
@@ -19993,17 +20182,6 @@
             },
             {
               "kind": "field",
-              "name": "required",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "The field must have a value for its form to submit.",
-              "attribute": "required",
-              "reflects": true
-            },
-            {
-              "kind": "field",
               "name": "placeholder",
               "type": {
                 "text": "string"
@@ -20023,84 +20201,6 @@
               "description": "Autofill hint (`email`, `name`, `current-password`, ...).",
               "attribute": "autocomplete",
               "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "label",
-              "type": {
-                "text": "string | undefined"
-              },
-              "description": "The visible label as plain text; the `label` slot, for markup, wins over it (CLAUDE.md\nsection 6, Labels). It is the slot's fallback content, in the same `<label>`.",
-              "attribute": "label"
-            },
-            {
-              "kind": "field",
-              "name": "hint",
-              "type": {
-                "text": "string | undefined"
-              },
-              "description": "The hint as plain text; the `hint` slot, for markup, wins over it (CLAUDE.md section 6,\nHints). It is the slot's fallback content, so it describes the control the same way.",
-              "attribute": "hint"
-            },
-            {
-              "kind": "field",
-              "name": "hideLabel",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Hides the label visually; it stays the field's accessible name.",
-              "attribute": "hide-label",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "error",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "description": "An author's error message: shown, read with the field, and the form won't submit.",
-              "attribute": "error",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "userValidity",
-              "type": {
-                "text": "boolean"
-              },
-              "privacy": "protected",
-              "default": "false",
-              "description": "Set once the user has committed a change or tried to submit (user-invalid rule)."
-            },
-            {
-              "kind": "field",
-              "name": "authorValidity",
-              "type": {
-                "text": "string"
-              },
-              "privacy": "private",
-              "default": "''",
-              "description": "The author's own `setCustomValidity()` message; `error` wins over it."
-            },
-            {
-              "kind": "field",
-              "name": "hasLabel",
-              "type": {
-                "text": "boolean"
-              },
-              "privacy": "protected",
-              "default": "false"
-            },
-            {
-              "kind": "field",
-              "name": "hasHint",
-              "type": {
-                "text": "boolean"
-              },
-              "privacy": "protected",
-              "default": "false"
             },
             {
               "kind": "field",
@@ -20141,79 +20241,23 @@
               "readonly": true
             },
             {
-              "kind": "method",
-              "name": "extraDescription",
-              "privacy": "protected",
-              "return": {
-                "type": {
-                  "text": "Array<[HTMLElement | null, boolean]>"
-                }
-              },
-              "description": "Description elements read between the hint and the error, each with whether it is shown\nnow (Textarea's count). Every listed element is the component's own, so it is removed when\nnot shown; others (a tooltip's) are kept."
-            },
-            {
-              "kind": "method",
-              "name": "setCustomValidity",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "message",
-                  "type": {
-                    "text": "string"
-                  }
-                }
-              ],
-              "description": "Sets a custom validation message; an `error` attribute, when set, wins."
-            },
-            {
               "kind": "field",
-              "name": "shownError",
+              "name": "describedControl",
               "type": {
-                "text": "string"
+                "text": "HTMLElement | null"
               },
               "privacy": "protected",
-              "description": "The message shown under the field: the author's `error`, or the browser's once user-invalid.",
-              "readonly": true
-            },
-            {
-              "kind": "method",
-              "name": "syncDescription",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "input",
-                  "type": {
-                    "text": "HTMLInputElement | HTMLTextAreaElement"
-                  }
-                },
-                {
-                  "name": "error",
-                  "type": {
-                    "text": "HTMLElement | null"
-                  }
-                }
-              ],
-              "description": "The field's description: the hint, then any extra description (Textarea's count), then\nthe error, then anything else (a tooltip added through the description controller), by\nelement reflection."
-            },
-            {
-              "kind": "field",
-              "name": "handleInvalid",
-              "privacy": "private",
+              "description": "The native field carries the name, description, and `aria-invalid`.",
               "readonly": true
             },
             {
               "kind": "field",
-              "name": "handleSlotChange",
+              "name": "validationSuppressed",
+              "type": {
+                "text": "boolean"
+              },
               "privacy": "protected",
+              "description": "A read-only field isn't validated, so it shows no browser message.",
               "readonly": true
             },
             {
@@ -20259,6 +20303,171 @@
               "privacy": "protected",
               "readonly": true,
               "description": "A field button keeps focus in the field (it is not a Tab stop either)."
+            },
+            {
+              "kind": "field",
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "The control must have a value for its form to submit.",
+              "attribute": "required",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "The visible label as plain text; the `label` slot, for markup, wins over it (CLAUDE.md\nsection 6, Labels). It is the slot's fallback content, in the same element.",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "hint",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "The hint as plain text; the `hint` slot, for markup, wins over it (CLAUDE.md section 6,\nHints). It is the slot's fallback content, so it describes the control the same way.",
+              "attribute": "hint"
+            },
+            {
+              "kind": "field",
+              "name": "hideLabel",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Hides the label visually; it stays the control's accessible name.",
+              "attribute": "hide-label",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "error",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "An author's error message: shown, read with the control, and the form won't submit.",
+              "attribute": "error",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "userValidity",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "protected",
+              "default": "false",
+              "description": "Set once the user has committed a change or tried to submit (user-invalid rule)."
+            },
+            {
+              "kind": "field",
+              "name": "authorValidity",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "private",
+              "default": "''",
+              "description": "The author's own `setCustomValidity()` message; `error` wins over it."
+            },
+            {
+              "kind": "field",
+              "name": "hasLabel",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "protected",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "hasHint",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "protected",
+              "default": "false"
+            },
+            {
+              "kind": "method",
+              "name": "extraDescription",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "Array<[HTMLElement | null, boolean]>"
+                }
+              },
+              "description": "Description elements read between the hint and the error, each with whether it is shown\nnow (Textarea's count). Every listed element is the component's own, so it is removed when\nnot shown; others (a tooltip's) are kept."
+            },
+            {
+              "kind": "method",
+              "name": "setCustomValidity",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "message",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "Sets a custom validation message; an `error` attribute, when set, wins."
+            },
+            {
+              "kind": "field",
+              "name": "shownError",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "protected",
+              "description": "The message shown: the author's `error`, or the browser's once user-invalid.",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "syncDescription",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "control",
+                  "type": {
+                    "text": "HTMLElement"
+                  }
+                },
+                {
+                  "name": "error",
+                  "type": {
+                    "text": "HTMLElement | null"
+                  }
+                }
+              ],
+              "description": "The control's description: the hint, then any extra description, then the error, then\nanything else (a tooltip added through the description controller), by element reflection."
+            },
+            {
+              "kind": "field",
+              "name": "handleInvalid",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleSlotChange",
+              "privacy": "protected",
+              "readonly": true
             },
             {
               "kind": "method",
@@ -23247,17 +23456,6 @@
             },
             {
               "kind": "field",
-              "name": "required",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "The field must have a value for its form to submit.",
-              "attribute": "required",
-              "reflects": true
-            },
-            {
-              "kind": "field",
               "name": "placeholder",
               "type": {
                 "text": "string"
@@ -23277,84 +23475,6 @@
               "description": "Autofill hint (`email`, `name`, `current-password`, ...).",
               "attribute": "autocomplete",
               "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "label",
-              "type": {
-                "text": "string | undefined"
-              },
-              "description": "The visible label as plain text; the `label` slot, for markup, wins over it (CLAUDE.md\nsection 6, Labels). It is the slot's fallback content, in the same `<label>`.",
-              "attribute": "label"
-            },
-            {
-              "kind": "field",
-              "name": "hint",
-              "type": {
-                "text": "string | undefined"
-              },
-              "description": "The hint as plain text; the `hint` slot, for markup, wins over it (CLAUDE.md section 6,\nHints). It is the slot's fallback content, so it describes the control the same way.",
-              "attribute": "hint"
-            },
-            {
-              "kind": "field",
-              "name": "hideLabel",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Hides the label visually; it stays the field's accessible name.",
-              "attribute": "hide-label",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "error",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "description": "An author's error message: shown, read with the field, and the form won't submit.",
-              "attribute": "error",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "userValidity",
-              "type": {
-                "text": "boolean"
-              },
-              "privacy": "protected",
-              "default": "false",
-              "description": "Set once the user has committed a change or tried to submit (user-invalid rule)."
-            },
-            {
-              "kind": "field",
-              "name": "authorValidity",
-              "type": {
-                "text": "string"
-              },
-              "privacy": "private",
-              "default": "''",
-              "description": "The author's own `setCustomValidity()` message; `error` wins over it."
-            },
-            {
-              "kind": "field",
-              "name": "hasLabel",
-              "type": {
-                "text": "boolean"
-              },
-              "privacy": "protected",
-              "default": "false"
-            },
-            {
-              "kind": "field",
-              "name": "hasHint",
-              "type": {
-                "text": "boolean"
-              },
-              "privacy": "protected",
-              "default": "false"
             },
             {
               "kind": "field",
@@ -23395,68 +23515,23 @@
               "readonly": true
             },
             {
-              "kind": "method",
-              "name": "setCustomValidity",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "message",
-                  "type": {
-                    "text": "string"
-                  }
-                }
-              ],
-              "description": "Sets a custom validation message; an `error` attribute, when set, wins."
-            },
-            {
               "kind": "field",
-              "name": "shownError",
+              "name": "describedControl",
               "type": {
-                "text": "string"
+                "text": "HTMLElement | null"
               },
               "privacy": "protected",
-              "description": "The message shown under the field: the author's `error`, or the browser's once user-invalid.",
-              "readonly": true
-            },
-            {
-              "kind": "method",
-              "name": "syncDescription",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "input",
-                  "type": {
-                    "text": "HTMLInputElement | HTMLTextAreaElement"
-                  }
-                },
-                {
-                  "name": "error",
-                  "type": {
-                    "text": "HTMLElement | null"
-                  }
-                }
-              ],
-              "description": "The field's description: the hint, then any extra description (Textarea's count), then\nthe error, then anything else (a tooltip added through the description controller), by\nelement reflection."
-            },
-            {
-              "kind": "field",
-              "name": "handleInvalid",
-              "privacy": "private",
+              "description": "The native field carries the name, description, and `aria-invalid`.",
               "readonly": true
             },
             {
               "kind": "field",
-              "name": "handleSlotChange",
+              "name": "validationSuppressed",
+              "type": {
+                "text": "boolean"
+              },
               "privacy": "protected",
+              "description": "A read-only field isn't validated, so it shows no browser message.",
               "readonly": true
             },
             {
@@ -23502,6 +23577,160 @@
               "privacy": "protected",
               "readonly": true,
               "description": "A field button keeps focus in the field (it is not a Tab stop either)."
+            },
+            {
+              "kind": "field",
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "The control must have a value for its form to submit.",
+              "attribute": "required",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "The visible label as plain text; the `label` slot, for markup, wins over it (CLAUDE.md\nsection 6, Labels). It is the slot's fallback content, in the same element.",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "hint",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "The hint as plain text; the `hint` slot, for markup, wins over it (CLAUDE.md section 6,\nHints). It is the slot's fallback content, so it describes the control the same way.",
+              "attribute": "hint"
+            },
+            {
+              "kind": "field",
+              "name": "hideLabel",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Hides the label visually; it stays the control's accessible name.",
+              "attribute": "hide-label",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "error",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "An author's error message: shown, read with the control, and the form won't submit.",
+              "attribute": "error",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "userValidity",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "protected",
+              "default": "false",
+              "description": "Set once the user has committed a change or tried to submit (user-invalid rule)."
+            },
+            {
+              "kind": "field",
+              "name": "authorValidity",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "private",
+              "default": "''",
+              "description": "The author's own `setCustomValidity()` message; `error` wins over it."
+            },
+            {
+              "kind": "field",
+              "name": "hasLabel",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "protected",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "hasHint",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "protected",
+              "default": "false"
+            },
+            {
+              "kind": "method",
+              "name": "setCustomValidity",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "message",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "Sets a custom validation message; an `error` attribute, when set, wins."
+            },
+            {
+              "kind": "field",
+              "name": "shownError",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "protected",
+              "description": "The message shown: the author's `error`, or the browser's once user-invalid.",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "syncDescription",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "control",
+                  "type": {
+                    "text": "HTMLElement"
+                  }
+                },
+                {
+                  "name": "error",
+                  "type": {
+                    "text": "HTMLElement | null"
+                  }
+                }
+              ],
+              "description": "The control's description: the hint, then any extra description, then the error, then\nanything else (a tooltip added through the description controller), by element reflection."
+            },
+            {
+              "kind": "field",
+              "name": "handleInvalid",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleSlotChange",
+              "privacy": "protected",
+              "readonly": true
             },
             {
               "kind": "method",

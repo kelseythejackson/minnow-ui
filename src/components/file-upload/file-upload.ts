@@ -1,6 +1,10 @@
-import { LitElement, html, type ComplexAttributeConverter } from 'lit';
+import { LitElement, html, nothing, svg, type ComplexAttributeConverter } from 'lit';
+import type { PropertyValues } from 'lit';
 import { customElement, property } from 'lit/decorators.js';
-import { FormControlMixin } from '../../internal/form-control.js';
+import { descriptionTarget } from '../../internal/describedby-controller.js';
+import { FieldMixin } from '../../internal/field.js';
+import { FormControlMixin, type FormValue } from '../../internal/form-control.js';
+import { LocalizeController } from '../../internal/localize.js';
 import { styles } from './file-upload.styles.js';
 
 /** Why a file wasn't added (decision E). */
@@ -37,8 +41,46 @@ const captureConverter: ComplexAttributeConverter<MinnowFileUploadCapture | unde
   toAttribute: (value: MinnowFileUploadCapture | undefined) => value ?? null,
 };
 
+/**
+ * The selection's description in place of the locale's `noFileChosen` and `filesChosen` terms:
+ * the number of files chosen and whether `multiple` is set.
+ */
+export type MinnowFileUploadSelectionFormatter = (count: number, multiple: boolean) => string;
+
 /** An empty `FileList`, as a native file input holds before a choice. */
 const emptyFiles = (): FileList => new DataTransfer().files;
+
+/** What a native file input submits when no file is chosen (decision G). */
+const emptyFile = (): File => new File([], '', { type: 'application/octet-stream' });
+
+/** The file's extension in capitals for its tile ("PDF"), or `''` when it has none. */
+const extensionOf = (name: string): string => {
+  const dot = name.lastIndexOf('.');
+  return dot > 0 && dot < name.length - 1 ? name.slice(dot + 1).toUpperCase() : '';
+};
+
+/** Decimal units (1 MB = 1,000,000 bytes), as macOS and the SI (spec, flagged risks). */
+const SIZE_UNITS = ['byte', 'kilobyte', 'megabyte', 'gigabyte', 'terabyte'] as const;
+
+/** A size in the element's language: "512 bytes", "2.4 MB". */
+const formatSize = (bytes: number, lang: string): string => {
+  let unit = 0;
+  let value = bytes;
+  while (value >= 1000 && unit < SIZE_UNITS.length - 1) {
+    value /= 1000;
+    unit += 1;
+  }
+  return new Intl.NumberFormat(lang, {
+    style: 'unit',
+    unit: SIZE_UNITS[unit],
+    unitDisplay: unit === 0 ? 'long' : 'short',
+    maximumFractionDigits: unit === 0 ? 0 : 1,
+  }).format(value);
+};
+
+const uploadIcon = svg`<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4"/><path d="m7.5 8.5 4.5-4.5 4.5 4.5"/><path d="M4.5 14.5v3.25c0 1.24 1 2.25 2.25 2.25h10.5c1.24 0 2.25-1 2.25-2.25V14.5"/></svg>`;
+
+const removeIcon = svg`<svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="m4.5 4.5 7 7"/><path d="m11.5 4.5-7 7"/></svg>`;
 
 /**
  * Chooses files for a form: a labelled "Choose files" button in a bordered panel that also takes
@@ -117,13 +159,15 @@ const emptyFiles = (): FileList => new DataTransfer().files;
  * @cssprop --minnow-file-upload-file-size-font-size - The size text's size (also `-line-height`, `-font-weight`, `-letter-spacing`). Falls back to `--minnow-type-caption-font-size`.
  * @cssprop --minnow-file-upload-rejection-bg - A refused file's row. Falls back to `--minnow-color-danger-bg`.
  *
+ * @prop {(count: number, multiple: boolean) => string} selectionFormatter - The selection's description, read after the hint ("No file chosen", "2 files chosen"). Default: the locale's `noFileChosen` and `filesChosen` terms.
+ *
  * @fires {Event} input - The user added (picked or dropped) or removed files. Bubbles and is composed.
  * @fires {Event} change - Right after `input`. Bubbles; not composed, as native.
  * @fires {Event} cancel - The user closed the picker without choosing.
  * @fires {CustomEvent<MinnowFileUploadRejectEventDetail>} minnow-reject - A pick or drop had files that weren't added; `detail.rejected` lists each with its reason. After `input` and `change` when other files were added.
  */
 @customElement('minnow-file-upload')
-export class MinnowFileUpload extends FormControlMixin(LitElement) {
+export class MinnowFileUpload extends FieldMixin(FormControlMixin(LitElement)) {
   static override styles = styles;
 
   /** Focus goes to "Choose files": one tab stop, no host `tabindex`. */
@@ -152,20 +196,13 @@ export class MinnowFileUpload extends FormControlMixin(LitElement) {
   @property({ reflect: true, converter: captureConverter })
   capture: MinnowFileUploadCapture | undefined = undefined;
 
-  /** At least one file is needed for the form to submit. */
-  @property({ type: Boolean, reflect: true }) required = false;
+  /**
+   * The selection's description in place of the locale's `noFileChosen` ("No file chosen") and
+   * `filesChosen` ("2 files chosen") terms. `undefined` until set.
+   */
+  @property({ attribute: false }) selectionFormatter?: MinnowFileUploadSelectionFormatter;
 
-  /** The visible label as plain text; the `label` slot wins over it. */
-  @property() label: string | undefined = undefined;
-
-  /** Hides the label visually; it stays the accessible name. */
-  @property({ attribute: 'hide-label', type: Boolean, reflect: true }) hideLabel = false;
-
-  /** A hint as plain text; the `hint` slot wins over it. */
-  @property() hint: string | undefined = undefined;
-
-  /** A custom error shown under the field; blocks submission until cleared. */
-  @property() error = '';
+  private readonly localize = new LocalizeController(this);
 
   /**
    * The chosen files. Set it with a `FileList` (for example a `DataTransfer`'s `files`); setting
@@ -194,8 +231,153 @@ export class MinnowFileUpload extends FormControlMixin(LitElement) {
     this.files = emptyFiles();
   }
 
+  // `required`, `label`, `hint`, `hide-label`, and `error` come from FieldMixin (decision D).
+
+  /** The trigger carries the field's name, description, and `aria-invalid` (FieldMixin). */
+  protected override get describedControl(): HTMLElement | null {
+    return this.renderRoot.querySelector<HTMLElement>('[part="button"]');
+  }
+
+  /** @internal Description target for `<minnow-tooltip>`: the trigger. */
+  [descriptionTarget](): Element | null {
+    return this.describedControl;
+  }
+
+  /** The selection's description, read between the hint and the error. */
+  protected override extraDescription(): Array<[HTMLElement | null, boolean]> {
+    return [[this.renderRoot.querySelector<HTMLElement>('[data-selection]'), true]];
+  }
+
+  /** Each file under `name`, or one empty file when none is chosen, as native (decision G). */
+  protected override formValue(): FormValue {
+    if (!this.name) return { value: null };
+    const data = new FormData();
+    const files = this.chosen.length ? [...this.chosen] : [emptyFile()];
+    for (const file of files) data.append(this.name, file);
+    return { value: data, state: data };
+  }
+
+  /** The hidden native input, given the files and constraints, mirrors native validity. */
+  protected override validationTarget(): HTMLInputElement | null {
+    const input = this.renderRoot.querySelector<HTMLInputElement>('[part="input"]');
+    if (!input) return null;
+    if (input.files !== this.chosen) input.files = this.chosen;
+    input.required = this.required;
+    input.disabled = this.isDisabled;
+    return input;
+  }
+
+  /** The browser's message points at the trigger: the input is never shown. */
+  protected override validationAnchor(): HTMLElement {
+    return this.describedControl ?? this;
+  }
+
+  /** @internal Form reset: no files, as a native file input. */
+  override formResetCallback(): void {
+    super.formResetCallback();
+    this.files = emptyFiles();
+  }
+
+  /** @internal Restores the files the browser kept for this field (back and forward cache). */
+  override formStateRestoreCallback(state: File | string | FormData | null): void {
+    if (!(state instanceof FormData)) return;
+    const transfer = new DataTransfer();
+    for (const entry of state.values()) {
+      if (entry instanceof File && entry.name !== '') transfer.items.add(entry);
+    }
+    this.files = transfer.files;
+  }
+
+  protected override updated(changed: PropertyValues<this>): void {
+    super.updated(changed);
+    this.setCustomState('has-files', this.chosen.length > 0);
+  }
+
+  private selectionText(): string {
+    const count = this.chosen.length;
+    if (this.selectionFormatter) return this.selectionFormatter(count, this.multiple);
+    return count
+      ? this.localize.term('filesChosen', count)
+      : this.localize.term('noFileChosen', this.multiple);
+  }
+
   override render() {
-    return html`<div part="base"></div>`;
+    const disabled = this.isDisabled;
+    const files = [...this.chosen];
+    const hasFiles = files.length > 0;
+    const lang = this.localize.lang;
+    const buttonText =
+      hasFiles && !this.multiple
+        ? this.localize.term('replaceFile')
+        : this.localize.term('chooseFiles', this.multiple);
+    // The trigger comes first among the focusable elements, so delegated focus reaches it
+    // (CLAUDE.md 5, delegated focus). The selection text is `hidden`: read only through the
+    // trigger's description, never twice in browse mode (a hidden element referenced directly
+    // still gives its text).
+    return html`<div part="base">
+      <span part="label" id="label" ?hidden=${!this.hasLabel && !this.label}>
+        <slot name="label" @slotchange=${this.handleSlotChange}>${this.label ?? ''}</slot>
+      </span>
+      <div part="drop-zone">
+        <span part="icon" aria-hidden="true">${uploadIcon}</span>
+        <span part="drop-text">
+          ${
+            hasFiles
+              ? this.localize.term('filesChosen', files.length)
+              : html`<slot name="drop-text"
+                  >${this.localize.term('dropFiles', this.multiple)}</slot
+                >`
+          }
+        </span>
+        <div part="hint" ?hidden=${!this.hasHint}>
+          <slot name="hint" @slotchange=${this.handleSlotChange}>${this.hint ?? ''}</slot>
+        </div>
+        <button
+          part="button"
+          type="button"
+          aria-labelledby="label button-text"
+          ?disabled=${disabled}
+        >
+          <span id="button-text"><slot name="button">${buttonText}</slot></span>
+        </button>
+        ${
+          hasFiles
+            ? html`<ul part="list" aria-label=${this.localize.term('chosenFiles')}>
+                ${files.map(
+                  (file) =>
+                    html`<li part="item">
+                      <span part="file-type" aria-hidden="true">${extensionOf(file.name)}</span>
+                      <span part="file-name">${file.name}</span>
+                      <span part="file-size">${formatSize(file.size, lang)}</span>
+                      <button
+                        part="remove"
+                        type="button"
+                        aria-label=${this.localize.term('removeFile', file.name)}
+                        ?disabled=${disabled}
+                      >
+                        <span aria-hidden="true">${removeIcon}</span>
+                      </button>
+                    </li>`,
+                )}
+              </ul>`
+            : nothing
+        }
+      </div>
+      ${this.renderError()}
+      <span data-selection hidden>${this.selectionText()}</span>
+      <div part="status" role="status"></div>
+      <input
+        part="input"
+        type="file"
+        tabindex="-1"
+        hidden
+        accept=${this.accept || nothing}
+        capture=${this.capture ?? nothing}
+        ?multiple=${this.multiple}
+        ?required=${this.required}
+        ?disabled=${disabled}
+      />
+    </div>`;
   }
 }
 

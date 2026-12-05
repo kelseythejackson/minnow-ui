@@ -1,9 +1,8 @@
 # `minnow-file-upload` specification
 
 **Status:** Approved 2026-12-05 (Stage 2); visual direction B approved 2026-12-05 (decision K,
-`file-upload.visual.md`); Stage 3 (scaffold) done 2026-12-05; Stage 4 (semantics) next.
-**Scaffold note:** `label`, `hide-label`, `hint`, and `error` are declared on the class for now;
-Stage 4 moves them into the shared `FieldMixin` extracted from `TextFieldMixin` (decision D).
+`file-upload.visual.md`); Stage 3 (scaffold) done 2026-12-05; Stage 4 (semantics) done
+2026-12-05 (see "Stage 4 results"); Stage 5 (keyboard, picking, dropping, removing) next.
 **Approval:** Kelsey Jackson, 2026-12-05, in chat: "Approve as drafted" (decisions A–J, each the
 recommended option). Decision K (visual direction B and the API changes it brings): Kelsey
 Jackson, 2026-12-05, in chat: "Go with B".
@@ -134,22 +133,23 @@ The first four are behaviour a native input can't give at all; that's the case f
 | Not one native file input but a native `<button>`, list, and a hidden native input                          | A visible native input can't remove one file, add to its selection, or show a list (the gap above)                                                      | Measured; decision B                                       |
 | The inner input's own `input` event is stopped at the shadow root; the host dispatches `input` and `change` | The host's files are not the inner input's (an added pick keeps the earlier files), so passing the inner event through would report the wrong selection | CLAUDE.md section 6, native-shaped form events; decision F |
 | Files outside `accept` are refused                                                                          | Native treats `accept` as a picker hint only (measured). Refusing matches what authors expect from `accept`                                             | Measured; decision E                                       |
+| No `aria-required` on the trigger (amended in Stage 4, 2026-12-05)                                          | ARIA doesn't allow it on a `button` (axe `aria-allowed-attr`); a native required file input exposes no required state in Chromium either (measured)     | Stage 4 results                                            |
 | No APG pattern                                                                                              | None exists                                                                                                                                             | APG pattern list                                           |
 
 ## Roles, states, and properties
 
-| Item                | Value(s)                                                                                        | Set on                                                                               | Driven by                               | Requirement                                                |
-| ------------------- | ----------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ | --------------------------------------- | ---------------------------------------------------------- |
-| Trigger role        | `button`                                                                                        | Shadow native `<button part="button">`                                               | Always                                  | APG Button                                                 |
-| Trigger name        | The field's label, then the button text: "Photo, Choose file"                                   | `aria-labelledby` on the shadow button (label `<span>`, button text)                 | `label` attribute / slot, `button` slot | Native file input names the button by its label (measured) |
-| Trigger description | Hint, then the selection ("No file chosen", "2 files chosen"), then the error, then a tooltip's | `aria-describedby` on the shadow button (same tree), plus the description controller | `hint`, `files`, `error`                | Mirrors native's value text                                |
-| Required            | `aria-required="true"`                                                                          | Shadow button                                                                        | `required`                              | A button can't be natively required                        |
-| Invalid             | `aria-invalid="true"` once user-invalid                                                         | Shadow button                                                                        | Input's user-invalid rule               | Input's text field                                         |
-| Disabled            | `disabled`                                                                                      | Shadow button and every remove button                                                | `disabled` or a disabled `<fieldset>`   | Native                                                     |
-| File list           | `list` / `listitem` (native `<ul>` / `<li>`), named "Chosen files" by `aria-label`              | Shadow `<ul part="list">`                                                            | Shown while `files.length > 0`          | Native                                                     |
-| Remove control      | `button`, named "Remove report.pdf"                                                             | Shadow `<button part="remove">` per item                                             | One per file                            | APG Button                                                 |
-| Status              | `role="status"` (polite, atomic), empty from the first render                                   | Shadow `<div part="status">`, visually hidden                                        | Adds, removals, refusals                | Copy Button's rule                                         |
-| Drop area           | No role (presentational container)                                                              | Shadow `<div part="drop-zone">`                                                      | Always rendered                         | Not a widget (decision C)                                  |
+| Item                | Value(s)                                                                                        | Set on                                                                               | Driven by                               | Requirement                                                                                                                                                                                                                                                                                                |
+| ------------------- | ----------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ | --------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Trigger role        | `button`                                                                                        | Shadow native `<button part="button">`                                               | Always                                  | APG Button                                                                                                                                                                                                                                                                                                 |
+| Trigger name        | The field's label, then the button text: "Photo, Choose file"                                   | `aria-labelledby` on the shadow button (label `<span>`, button text)                 | `label` attribute / slot, `button` slot | Native file input names the button by its label (measured)                                                                                                                                                                                                                                                 |
+| Trigger description | Hint, then the selection ("No file chosen", "2 files chosen"), then the error, then a tooltip's | `aria-describedby` on the shadow button (same tree), plus the description controller | `hint`, `files`, `error`                | Mirrors native's value text                                                                                                                                                                                                                                                                                |
+| Required            | Not exposed: no `aria-required` (amended in Stage 4, 2026-12-05)                                | —                                                                                    | `required`                              | ARIA doesn't allow `aria-required` on a `button` (axe `aria-allowed-attr`), and Chromium exposes no required state on a native `<input type="file" required>` either, only `invalid` from page load (measured via CDP); the error after a submit attempt says a file is needed, and authors mark the label |
+| Invalid             | `aria-invalid="true"` once user-invalid                                                         | Shadow button                                                                        | Input's user-invalid rule               | Input's text field                                                                                                                                                                                                                                                                                         |
+| Disabled            | `disabled`                                                                                      | Shadow button and every remove button                                                | `disabled` or a disabled `<fieldset>`   | Native                                                                                                                                                                                                                                                                                                     |
+| File list           | `list` / `listitem` (native `<ul>` / `<li>`), named "Chosen files" by `aria-label`              | Shadow `<ul part="list">`                                                            | Shown while `files.length > 0`          | Native                                                                                                                                                                                                                                                                                                     |
+| Remove control      | `button`, named "Remove report.pdf"                                                             | Shadow `<button part="remove">` per item                                             | One per file                            | APG Button                                                                                                                                                                                                                                                                                                 |
+| Status              | `role="status"` (polite, atomic), empty from the first render                                   | Shadow `<div part="status">`, visually hidden                                        | Adds, removals, refusals                | Copy Button's rule                                                                                                                                                                                                                                                                                         |
+| Drop area           | No role (presentational container)                                                              | Shadow `<div part="drop-zone">`                                                      | Always rendered                         | Not a widget (decision C)                                                                                                                                                                                                                                                                                  |
 
 Nothing is written as `role` or `aria-*` on the host.
 
@@ -369,7 +369,7 @@ these tokens, not an attribute; it never shrinks the button or the remove target
 | `dropFiles: (multiple) => string`               | "Drop a file here" / "Drop files here"                                                                   | Status line while empty                               | `drop-text` slot     |
 | `dropToAdd: (count?) => string`                 | "Drop to add 3 files" / "Drop to add files" (count unknown)                                              | Status line while dragging over                       | none                 |
 | `replaceFile`                                   | "Replace file"                                                                                           | Trigger text without `multiple` once a file is chosen | `button` slot        |
-| `noFileChosen`                                  | "No file chosen"                                                                                         | Selection description                                 | `selectionFormatter` |
+| `noFileChosen: (multiple) => string`            | "No file chosen" / "No files chosen"                                                                     | Selection description                                 | `selectionFormatter` |
 | `filesChosen: (count) => string`                | "1 file chosen" / "3 files chosen"                                                                       | Selection description; status line with files chosen  | `selectionFormatter` |
 | `chosenFiles`                                   | "Chosen files"                                                                                           | The list's name                                       | none (structural)    |
 | `removeFile: (name) => string`                  | "Remove report.pdf"                                                                                      | Remove button names                                   | none                 |
@@ -518,6 +518,58 @@ alternatives are kept for the record.
 Complete and measured where it matters; the open **verify** items (the picker and user activation
 in the stopped-click path, folder drops, the `cancel` event in WebKit, history restore) are
 Stage 9 checks that don't change the API, and decisions A–J need a reviewer.
+
+## Stage 4 results
+
+Done 2026-12-05. `required`, `label`, `hint`, `hide-label`, and `error`, the user-invalid rule,
+the error message, and the description order now live in `FieldMixin` (`src/internal/field.ts`,
+decision D), which `TextFieldMixin` builds on; Input, Textarea, Spinbutton, and Combobox (and the
+suites around them) passed unchanged in all three engines after the move (671 tests). File Upload
+renders the structure in "Semantics placement decision"; picking, dropping, removing, and the status
+announcements come in Stage 5.
+
+**Chromium's accessibility tree, via CDP** (`Accessibility.getFullAXTree`; the component bundled
+with esbuild into a Playwright page; generic, ignored, and text nodes omitted):
+
+```text
+main
+  button "Photo Choose file" desc="PNG, up to 5 MB No file chosen" invalid=false   (required)
+  status live=polite atomic=true
+  button "Attachments Choose files" desc="2 files chosen Add at least one file" invalid=true
+  list "Chosen files"
+    listitem
+      button "Remove report.pdf"
+    listitem
+      button "Remove photo.png"
+  status live=polite atomic=true
+  button "Docs Choose files" desc="1 file chosen" disabled=true
+  list "Chosen files"
+    listitem
+      button "Remove notes.txt" disabled=true
+  status live=polite atomic=true
+  button "Photo Choose file" desc="No file chosen"                                 (hide-label)
+  status live=polite atomic=true
+```
+
+- The upload icon and the extension tiles aren't in the tree (`aria-hidden`). The drop zone has no
+  role.
+- The selection text is a `hidden` element read only through the trigger's description (Chromium
+  reads a directly referenced hidden element), so browse mode doesn't read it twice.
+- **Amended:** no `aria-required`. axe refused it on the button, and a native
+  `<label>Photo <input type="file" required></label>` measured in Chromium exposes `button "Photo"
+invalid=true` with no required state (and invalid from page load, which Minnow avoids). A needed
+  file is announced through the error after a submit attempt; the docs will tell authors to mark
+  the label.
+- Firefox and WebKit trees are Stage 9 checks (CLAUDE.md section 5, All (testing)); their DOM,
+  description elements, and axe results are tested.
+
+**Tests (19 new):** the trigger's name from the label attribute and slot, the button slot, "Choose
+files" / "Replace file", hide-label; the description order (hint, selection, error, a tooltip's),
+the selection formatter; required and user-invalid after a submit attempt; the list, items, remove
+names, extension tiles, and `:state(has-files)`; sizes in the element's language in decimal units;
+the status line; the empty status region; the hidden native input's constraints and files; disabled
+itself and through a fieldset; nothing on the host; the submitted entries (one empty file, as
+native) and form reset; axe in every state.
 
 ## Screen reader results
 

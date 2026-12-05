@@ -48,6 +48,18 @@ export interface MinnowTranslationTerms {
     afterLabel: string,
   ) => string;
   loading: string;
+  chooseFiles: (multiple: boolean) => string;
+  replaceFile: string;
+  dropFiles: (multiple: boolean) => string;
+  dropToAdd: (count?: number) => string;
+  noFileChosen: (multiple: boolean) => string;
+  filesChosen: (count: number) => string;
+  chosenFiles: string;
+  removeFile: (name: string) => string;
+  filesAdded: (count: number) => string;
+  fileRemoved: (name: string) => string;
+  fileAlreadyChosen: (name: string) => string;
+  fileRejected: (name: string, reason: 'type' | 'size' | 'count', limit: string) => string;
 }
 
 /** A translation: its language tag and name, and any terms (the rest fall back). */
@@ -96,6 +108,28 @@ const ENGLISH: MinnowTranslation & MinnowTranslationTerms = {
   comparisonValue: (before, after, beforeLabel, afterLabel) =>
     `${beforeLabel} ${before}%, ${afterLabel} ${after}%`,
   loading: 'Loading',
+  chooseFiles: (multiple) => (multiple ? 'Choose files' : 'Choose file'),
+  replaceFile: 'Replace file',
+  dropFiles: (multiple) => (multiple ? 'Drop files here' : 'Drop a file here'),
+  dropToAdd: (count) =>
+    count === undefined
+      ? 'Drop to add files'
+      : count === 1
+        ? 'Drop to add 1 file'
+        : `Drop to add ${count} files`,
+  noFileChosen: (multiple) => (multiple ? 'No files chosen' : 'No file chosen'),
+  filesChosen: (count) => (count === 1 ? '1 file chosen' : `${count} files chosen`),
+  chosenFiles: 'Chosen files',
+  removeFile: (name) => `Remove ${name}`,
+  filesAdded: (count) => (count === 1 ? '1 file added' : `${count} files added`),
+  fileRemoved: (name) => `${name} removed`,
+  fileAlreadyChosen: (name) => `${name} is already chosen`,
+  fileRejected: (name, reason, limit) =>
+    reason === 'type'
+      ? `${name} wasn't added: not an accepted file type`
+      : reason === 'size'
+        ? `${name} wasn't added: larger than ${limit}`
+        : `${name} wasn't added: no more than ${limit} files`,
 };
 
 /** What a page shares, however many copies of Minnow it loads (decision E). */
