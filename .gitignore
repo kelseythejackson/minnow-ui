@@ -11,3 +11,5 @@ site/src/content/docs/contribute/
 site/src/content/docs/design-system/
 site/src/content/docs/utilities/
 site/src/data/generated/
+# Local assistant skill (kept out of the repository).
+.claude/skills/component-spec-audit/

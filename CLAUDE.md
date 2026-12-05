@@ -75,6 +75,7 @@ src/
     <name>.styles.ts     # css`` only
     <name>.test.ts       # unit, keyboard, axe tests
     <name>.spec.md       # stage 1–2 output: APG research + API contract
+    <name>.visual.md     # stage 2b output: visual mockup spec; Figma "<Component> – spec mockup" page
     <name>.docs.md       # usage, examples, a11y notes
   internal/              # shared controllers and mixins (not exported)
   utilities/             # layout.css, style.css, utilities.docs.md, utilities.test.ts
@@ -332,8 +333,18 @@ Replace `<name>` with the component and `<pattern>` with the APG pattern URL.
   per section 6; decide semantics placement per section 3.3.
 - Done: API table added to `<name>.spec.md` and approved by a human reviewer before coding.
 
+**Stage 2b — Visual mockup**
+- Input: approved API, `src/tokens/tokens.css`.
+- Actions: write `<name>.visual.md` from `docs/templates/component.visual.md` (assumptions,
+  style guide with token values, every state, breakpoints and variants, wireframe, computed
+  contrast, focus, targets, theming hooks); build the "<Component> – spec mockup" page in the
+  Minnow UI Figma file. Values come from `tokens.css`, not Figma. A new token or behaviour the
+  drawing needs is an open item amending the spec, not adopted silently.
+- Done: every state drawn in both themes and the narrow layout; open items approved by a human
+  reviewer. Components built before 2026-12-05 need none retroactively.
+
 **Stage 3 — Scaffold**
-- Input: approved API.
+- Input: approved API and visual spec.
 - Actions: create the folder per section 2; class with typed properties, empty render,
   registration, JSDoc stubs, one smoke test.
 - Done: element registers, renders, type-checks, smoke test passes.
@@ -385,6 +396,7 @@ Replace `<name>` with the component and `<pattern>` with the APG pattern URL.
 A component is done when all 10 stages meet their criteria and this checklist passes:
 
 - [ ] Spec links the APG pattern; deviations are listed with reasons
+- [ ] Visual spec approved; the built styles match it, or differences are recorded in it
 - [ ] Semantics follow the placement rule; no unnecessary ARIA
 - [ ] Every APG key is implemented and tested
 - [ ] Focus is visible, never lost, and restored where required

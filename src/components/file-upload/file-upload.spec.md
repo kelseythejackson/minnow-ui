@@ -1,0 +1,497 @@
+# `minnow-file-upload` specification
+
+**Status:** Approved 2026-12-05 (Stage 2); Stage 3 (scaffold) next
+**Approval:** Kelsey Jackson, 2026-12-05, in chat: "Approve as drafted" (decisions A–J, each the
+recommended option).
+**Requested:** 2026-12-05 (`/component-spec-audit file-upload`). Backlog row 45 (CLAUDE.md
+section 9): "File choice with drop, list, and validity; a native-element exception (section 1)".
+CLAUDE.md section 1 lists File Upload as an exception to "don't re-implement a native element" on
+one condition: **this Stage 1 must name the gap it fills over a native `<input type="file">`, or
+the component is dropped.** The section "The gap over a native file input" answers that; Stage 2
+decides (decision A).
+
+## Assumptions
+
+- WCAG 2.2 AA; last 2 versions of Chrome, Edge, Firefox, Safari (macOS and iOS); Lit 3.3 with
+  shadow DOM (CLAUDE.md section 2).
+- The component **chooses** files and submits them with its form. It does not send them anywhere
+  itself: uploading to a server, retries, and per-file progress belong to the page (decision H).
+- Items marked **measured** were run on 2026-12-05 with Playwright 1.65 in Chromium, Firefox, and
+  WebKit (scripts: the session scratchpad, `file-probe.mjs` and `file-probe2.mjs`). Playwright
+  intercepts the file chooser, so whether a picker opens **without** user activation could not be
+  measured: those rows are **verify** (Stage 9).
+- Read: CLAUDE.md, `docs/backlog.md`, `docs/templates/component.spec.md`, `textarea.spec.md`,
+  `progress.spec.md`, `src/internal/form-associated.ts`, `form-control.ts`, `text-field.ts`,
+  `localize.ts`, `src/tokens/tokens.css`.
+
+## Summary
+
+|                 |                                                                                                                               |
+| --------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| Element         | `minnow-file-upload` (no sub-elements)                                                                                        |
+| Class           | `MinnowFileUpload`                                                                                                            |
+| APG pattern     | None: parts follow [Button](https://www.w3.org/WAI/ARIA/apg/patterns/button/), a native list, and Copy Button's status region |
+| Native element  | `<input type="file">` (HTML calls it the File Upload state); the gap is below                                                 |
+| Form-associated | Yes                                                                                                                           |
+| Open contract   | No                                                                                                                            |
+
+**Purpose.** A form field for choosing one or more files: a labelled "Choose files" button, an
+area files can be dropped on, the list of chosen files with a way to remove each one, limits on
+type, size, and count that are checked as files arrive, and the same label, hint, error, and
+validity as every other Minnow field.
+
+**Use cases**
+
+- An attachment field in a support form (several files, each removable before sending).
+- A profile photo (one image, `accept="image/*"`, a size limit).
+- A document upload step where the page sends each file itself on `change` and shows its own
+  progress (`<minnow-progress>`), reading `files`.
+
+**Non-goals**
+
+- Sending files (no `action` URL, no request building, no retry). The page reads `files` or the
+  form's `FormData`.
+- Image previews, cropping, or editing (decision I).
+- Choosing folders (`webkitdirectory`) in this version (Considered and left out).
+- A drop target for the whole page.
+
+## APG pattern link
+
+- Pattern: none. The [APG patterns](https://www.w3.org/WAI/ARIA/apg/patterns/) have no file
+  input; a native `<input type="file">` is the control.
+- What this component follows instead (CLAUDE.md 3.1, as Card and Comparison): the
+  [Button](https://www.w3.org/WAI/ARIA/apg/patterns/button/) pattern for "Choose files" and each
+  "Remove" control (native `<button>`s), a native `<ul>` for the chosen files, Copy Button's status
+  live-region rule for announcements, and Input's label, hint, and error.
+- What it doesn't do: no roving focus in the file list (each remove button is a Tab stop, as a
+  list of native buttons is); no keyboard "drop" (the button is the keyboard and single-pointer way
+  to add files, WCAG 2.1.1 and 2.5.7).
+
+## What exists (measured, and in Minnow)
+
+- **A native file input already has** the button role (Chromium: `button "Photo"` with
+  `value=cat.png` once chosen, named by its `<label>`; **measured**), a picker opened by click,
+  `required` (`valueMissing`, with the browser's own message: "Please select a file." in Chromium
+  and Firefox, "Select a file" in WebKit; **measured**), `accept`, `multiple`, `capture`,
+  `webkitdirectory`, a `files` property settable from a `DataTransfer` (**measured** in all three),
+  and form submission.
+- **`accept` is a hint, not a check (measured):** a `text/plain` file set on
+  `<input required accept="image/png">` leaves it valid in all three engines. The picker's "All
+  files" option and drops bypass it too (**verify** for drops; synthetic drops don't run the
+  native default action).
+- **An empty native file input still submits (measured):** `FormData` holds
+  `photo = File(name="", type="application/octet-stream", size=0)` in all three engines. A
+  form-associated host whose value is `null` submits nothing (**measured**).
+- **A form-associated host can submit several files (measured):** `setFormValue(formData)` with
+  two `File`s under one name gives two entries in the form's `FormData` in all three engines; a
+  single `File` value gives one.
+- **Events (measured):** from a shadow file input, `input` is composed and reaches the document;
+  `change` is not composed and stops at the shadow root (as CLAUDE.md section 5 records for
+  Checkbox).
+- **Opening the picker from a shadow root (measured, with Playwright's interception):** a shadow
+  `<button>` whose click calls the hidden input's `click()` opened the chooser, and so did an
+  external `<label for>` on a host that forwards host-targeted clicks, in all three engines.
+- **Keyboard (measured):** a native file input is one Tab stop in Chromium and Firefox. In WebKit
+  (Safari defaults) it is not a Tab stop at all, like a button (CLAUDE.md section 5, Button row).
+  Space and Enter opened the chooser in Chromium and WebKit; in headless Firefox neither did
+  (**verify** in Stage 9).
+- **Drops are testable (measured):** a synthetic `DragEvent` carrying a script-built
+  `DataTransfer` (`new DataTransfer()`, `items.add(file)`) reaches `dragover` and `drop` listeners
+  inside a shadow root with `types` = `Files` and the file, in all three engines, both from
+  `dispatchEvent` and from Playwright's `dispatchEvent('drop', { dataTransfer })`.
+- **Platform features (measured):** `showPicker()`, `webkitdirectory`, `::file-selector-button`,
+  the `DataTransfer` constructor, and `ElementInternals.states` exist in all three engines;
+  `capture` is not a reflected property in desktop engines (it is honoured on mobile, **verify**).
+- **In Minnow already:** form association and validity (`FormAssociatedMixin`,
+  `FormControlMixin`, with Select's hidden-native-control pattern: `validationTarget()` and
+  `validationAnchor()`); the label, hint, error, and user-invalid rules (`TextFieldMixin`); Button's
+  styles and activation rule (`button.styles.ts`, `src/internal/activation.ts`); Copy Button's
+  status region; the locale registry; Progress for pages that show upload progress.
+
+## The gap over a native file input
+
+| Gap                            | Native                                                                                           | What Minnow adds                                                                                                                          |
+| ------------------------------ | ------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| Removing one file              | Impossible: the only way to drop one file is to clear the field and pick again                   | A list of chosen files with a "Remove <name>" button each, and focus kept after removal                                                   |
+| Adding more files              | A second pick replaces the first                                                                 | With `multiple`, a second pick or drop adds to the list (duplicates skipped)                                                              |
+| A drop area that says so       | Drops onto the small input work in some engines (**verify**); nothing tells people they can drop | A visible drop area with its own text and a drag-over state                                                                               |
+| Limits checked as files arrive | `accept` isn't enforced (measured); no size or count limit                                       | `accept`, `max-file-size`, and `max-files` checked on pick and drop; files that fail are not added, and the reason is shown and announced |
+| Text in the page's language    | "Choose File" / "No file chosen" come from the browser's language, not the page's                | Locale terms, with per-element overrides                                                                                                  |
+| Label, hint, error wired up    | Authors write the label, hint, error, and `aria-describedby` by hand                             | Input's: the same `label`, `hint`, `error`, and user-invalid timing as every Minnow field                                                 |
+| A consistent look              | `::file-selector-button` styles the button only; the file name text and layout differ by engine  | Button's look for the trigger, tokens for the area and the list                                                                           |
+| Announcements                  | A pick or drop changes nothing that a screen reader reads until focus returns to the input       | A polite status: "2 files added", "report.pdf removed", "notes.txt wasn't added: not an accepted file type"                               |
+
+The first four are behaviour a native input can't give at all; that's the case for building it.
+
+## Deviations
+
+| Deviation                                                                                                   | Reason                                                                                                                                                  | Source / evidence                                          |
+| ----------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- |
+| Not one native file input but a native `<button>`, list, and a hidden native input                          | A visible native input can't remove one file, add to its selection, or show a list (the gap above)                                                      | Measured; decision B                                       |
+| The inner input's own `input` event is stopped at the shadow root; the host dispatches `input` and `change` | The host's files are not the inner input's (an added pick keeps the earlier files), so passing the inner event through would report the wrong selection | CLAUDE.md section 6, native-shaped form events; decision F |
+| Files outside `accept` are refused                                                                          | Native treats `accept` as a picker hint only (measured). Refusing matches what authors expect from `accept`                                             | Measured; decision E                                       |
+| No APG pattern                                                                                              | None exists                                                                                                                                             | APG pattern list                                           |
+
+## Roles, states, and properties
+
+| Item                | Value(s)                                                                                        | Set on                                                                               | Driven by                               | Requirement                                                |
+| ------------------- | ----------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ | --------------------------------------- | ---------------------------------------------------------- |
+| Trigger role        | `button`                                                                                        | Shadow native `<button part="button">`                                               | Always                                  | APG Button                                                 |
+| Trigger name        | The field's label, then the button text: "Photo, Choose file"                                   | `aria-labelledby` on the shadow button (label `<span>`, button text)                 | `label` attribute / slot, `button` slot | Native file input names the button by its label (measured) |
+| Trigger description | Hint, then the selection ("No file chosen", "2 files chosen"), then the error, then a tooltip's | `aria-describedby` on the shadow button (same tree), plus the description controller | `hint`, `files`, `error`                | Mirrors native's value text                                |
+| Required            | `aria-required="true"`                                                                          | Shadow button                                                                        | `required`                              | A button can't be natively required                        |
+| Invalid             | `aria-invalid="true"` once user-invalid                                                         | Shadow button                                                                        | Input's user-invalid rule               | Input's text field                                         |
+| Disabled            | `disabled`                                                                                      | Shadow button and every remove button                                                | `disabled` or a disabled `<fieldset>`   | Native                                                     |
+| File list           | `list` / `listitem` (native `<ul>` / `<li>`), named "Chosen files" by `aria-label`              | Shadow `<ul part="list">`                                                            | Shown while `files.length > 0`          | Native                                                     |
+| Remove control      | `button`, named "Remove report.pdf"                                                             | Shadow `<button part="remove">` per item                                             | One per file                            | APG Button                                                 |
+| Status              | `role="status"` (polite, atomic), empty from the first render                                   | Shadow `<div part="status">`, visually hidden                                        | Adds, removals, refusals                | Copy Button's rule                                         |
+| Drop area           | No role (presentational container)                                                              | Shadow `<div part="drop-zone">`                                                      | Always rendered                         | Not a widget (decision C)                                  |
+
+Nothing is written as `role` or `aria-*` on the host.
+
+## Keyboard
+
+There's no APG keyboard table; these are the native button keys, all provided by the shadow
+`<button>`s. Minnow adds no keys.
+
+| Key                             | Action                                                  | Provided natively?      | Test                                                                                      |
+| ------------------------------- | ------------------------------------------------------- | ----------------------- | ----------------------------------------------------------------------------------------- |
+| Tab / Shift + Tab               | Moves through "Choose files", then each "Remove" button | Yes                     | Tab order with three files; parity with native buttons in WebKit                          |
+| Enter / Space on "Choose files" | Opens the picker                                        | Yes (button activation) | The hidden input's `click()` runs once (stubbed in unit tests); picker opening in Stage 9 |
+| Enter / Space on "Remove"       | Removes that file and moves focus (Focus rules)         | Yes                     | Removal and the focus target for first, middle, last, only                                |
+| Escape in the picker            | Closes the picker; the host dispatches `cancel`         | Yes (OS picker)         | Stage 9 (the picker can't be driven in tests)                                             |
+
+## Focus rules
+
+- Focusable elements: the "Choose files" button (one Tab stop) and each "Remove" button.
+  `delegatesFocus: true`; "Choose files" is first in the shadow root's DOM order, so `focus()` and a
+  `<label for>` land on it (CLAUDE.md section 5, delegated focus).
+- After the picker closes: focus stays on "Choose files" (the platform returns it; **verify** per
+  engine in Stage 9).
+- After a drop: focus doesn't move (the user's pointer action didn't involve focus).
+- After removing a file: the next file's "Remove" button; else the previous one's; else "Choose
+  files" (Tag's planned rule; CLAUDE.md 3.5, focus is never lost). Focus is moved in `updated()`
+  after the list re-renders.
+- A click on the drop area outside the buttons and the list opens the picker and focuses "Choose
+  files", as a click on a native `<label>` opens its file input (decision C).
+- Disabled while focused: native button behaviour (CLAUDE.md 3.5 exception).
+- Indicator: Button's `:focus-visible` ring, 3:1, on every button.
+
+## Flagged risks
+
+| Source (section 5 row or "new")          | Difficulty                                                                                                                                                                                                         | Mitigation                                                                                                                                                                                                                                                                         | Status                    |
+| ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------- |
+| All (IDREFs)                             | Label, hint, selection text, error, and status must name or describe the shadow button                                                                                                                             | All in the same shadow root (IDs); a tooltip through the description controller with a `[descriptionTarget]()` hook returning the button                                                                                                                                           | Planned                   |
+| All (testing)                            | The tree can't be read in Firefox and WebKit; Playwright intercepts the picker                                                                                                                                     | CDP in Chromium for name, role, description; stub the hidden input's `click()` / `showPicker()` in unit tests; drops with synthetic `DragEvent`s (measured to work); picker opening and real OS drags in Stage 9                                                                   | Planned                   |
+| All form-associated                      | `formDisabledCallback` arrives before `disabled` reflects                                                                                                                                                          | `FormAssociatedMixin` (computed in `willUpdate`)                                                                                                                                                                                                                                   | Shared code               |
+| Select (hidden native control)           | Validity and its localized message need a native control                                                                                                                                                           | Hidden `<input type="file" required? multiple?>` as `validationTarget()`, its `files` set from a `DataTransfer` built from the host's files before each sync (measured settable); `validationAnchor()` returns "Choose files"                                                      | Planned                   |
+| Button (activation)                      | `preventDefault()` on `click` must cancel opening the picker; `el.click()` and `<label for>` must act                                                                                                              | `actAfterClick()` from `src/internal/activation.ts` calls the hidden input's `click()`; a capture listener forwards host-targeted clicks to "Choose files" (Checkbox's rule; measured to open the chooser with Playwright)                                                         | Planned                   |
+| new: user activation                     | Browsers open a file picker only with transient user activation. `actAfterClick()` runs from a `window` listener in the same task (fine) or, for a stopped click, from a timer (may be past the activation window) | Same task in the normal path; Stage 9 checks the stopped-click path in Safari and Firefox. If refused, the picker doesn't open and nothing else breaks (documented, as Copy Button's late write)                                                                                   | **verify**                |
+| Button (Safari Tab order)                | WebKit leaves buttons, and a native file input (measured), out of the Tab order by default                                                                                                                         | Match native; tests compare with a native file input in the same engine; docs note the Safari setting                                                                                                                                                                              | Planned                   |
+| Checkbox, Switch (`change` not composed) | Measured again here for the file input                                                                                                                                                                             | Stop the inner `input` at the shadow root; the host dispatches `input` (composed) then `change` (not composed) after each user change                                                                                                                                              | Planned                   |
+| All (slotted content)                    | `slotchange` after the first render                                                                                                                                                                                | Read `label`, `hint`, `button`, `drop-text` slot content in `willUpdate` (TextFieldMixin already does for label and hint)                                                                                                                                                          | Shared code               |
+| Copy Button (live region)                | A status region must exist before its text changes; a repeated message may not be re-announced                                                                                                                     | Render `role="status"` empty; clear, then set one frame later; a `statusTick` test hook as Combobox                                                                                                                                                                                | Planned                   |
+| new: drag-over state                     | `dragenter` / `dragleave` fire for every child crossed, so a naive flag flickers; a drop outside any target makes the browser open the file in the tab                                                             | Count enters and leaves (or check `relatedTarget` containment); `:state(dragover)` only while `types` includes `Files`; `dragover` and `drop` are cancelled on the drop area only (never the page's), including while disabled, so a file dropped on a disabled field isn't opened | Planned                   |
+| new: what a drop holds                   | A dropped folder arrives as a `File` with no type that can't be read; text or links arrive with no files                                                                                                           | Ignore drops whose `types` lacks `Files`; refuse entries whose `webkitGetAsEntry()` is a directory (reason `type`)                                                                                                                                                                 | **verify** in each engine |
+| new: `accept` matching                   | `accept` mixes extensions (`.pdf`) and MIME types with wildcards (`image/*`); some files have an empty `type`                                                                                                      | Match as HTML describes for the picker: an extension token matches the name case-insensitively, `type/*` the MIME prefix, an exact MIME the type; a file with no type passes only on an extension match                                                                            | Planned (unit tests)      |
+| new: an empty submission                 | A native empty file input submits an empty `File` (measured)                                                                                                                                                       | Decision G                                                                                                                                                                                                                                                                         | Open                      |
+| All (delegated focus)                    | `delegatesFocus` focuses the first focusable shadow element                                                                                                                                                        | "Choose files" first in DOM order; the list after it                                                                                                                                                                                                                               | Planned                   |
+| Forced colors                            | A dashed border and a drag-over background must survive                                                                                                                                                            | `CanvasText` dashed border, `Highlight` border while dragging over (a border change, not only a colour fill); `box-shadow: none` set directly                                                                                                                                      | Planned                   |
+| new: shared field code                   | `TextFieldMixin` brings `readonly`, `placeholder`, `autocomplete`, and Enter submission, which mean nothing for files (a native file input ignores `readonly`)                                                     | Decision D: extract the label / hint / error / user-invalid part into a `FieldMixin` that `TextFieldMixin` builds on; internal only, no public API change for Input and the rest                                                                                                   | Open                      |
+| new: page language for sizes             | Sizes ("2.4 MB") must follow the element's language                                                                                                                                                                | `Intl.NumberFormat(languageOf(this), { style: 'unit', unit: 'megabyte', … })`, decimal units (1 MB = 1,000,000 bytes, as macOS and the SI); documented                                                                                                                             | Planned                   |
+
+## Semantics placement decision
+
+- Branch: native elements in the shadow root (CLAUDE.md 3.3, first branch): a `<button>` for the
+  trigger, a `<ul>` of `<li>` each with a `<button>` to remove it, a `role="status"` region, and a
+  hidden `<input type="file">` used for its picker and its validity.
+- Why: each part has a native element with the right semantics; a visible native file input can't
+  do the job (the gap), and a host role (`ElementInternals`) has no role to give: the control is a
+  button plus a list, not one widget.
+- Accessible name: the trigger's `aria-labelledby` points at the label `<span>` (the `label`
+  slot, whose fallback is the `label` attribute) and the button's own text, so it reads "Photo,
+  Choose file", as Chromium names a native file input by its label (measured). An external
+  `<label for>` focuses and activates it (host forwarding) but does not name it, as Checkbox and
+  Select (until Reference Target ships).
+- Cross-tree relationships: none inside the component (everything in one shadow root). A
+  `<minnow-tooltip>` describes the trigger through the description controller (outward reference,
+  allowed).
+
+## API
+
+### Properties and attributes
+
+| Property                                                          | Attribute       | Type                                   | Default     | Reflects | Native equivalent     | Description                                                                                                                        |
+| ----------------------------------------------------------------- | --------------- | -------------------------------------- | ----------- | -------- | --------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| `files`                                                           | —               | `FileList`                             | empty       | n/a      | `input.files`         | The chosen files. Settable with a `FileList` (from a `DataTransfer`); setting it checks nothing and fires nothing, as native       |
+| `value`                                                           | —               | `string`                               | `''`        | n/a      | `input.value`         | `C:\fakepath\<first file's name>`, or `''`; setting `''` clears, any other value is ignored (native)                               |
+| `accept`                                                          | `accept`        | `string`                               | `''`        | Yes      | `accept`              | File types allowed: extensions and MIME types, comma-separated. Passed to the picker and **checked** on pick and drop (decision E) |
+| `multiple`                                                        | `multiple`      | `boolean`                              | `false`     | Yes      | `multiple`            | More than one file; a later pick or drop adds to the list                                                                          |
+| `maxFileSize`                                                     | `max-file-size` | `number \| undefined`                  | `undefined` | No       | none                  | Largest file, in bytes; larger files are refused                                                                                   |
+| `maxFiles`                                                        | `max-files`     | `number \| undefined`                  | `undefined` | No       | none                  | Most files when `multiple`; files past it are refused. Ignored without `multiple` (the limit is 1)                                 |
+| `capture`                                                         | `capture`       | `'user' \| 'environment' \| undefined` | `undefined` | Yes      | `capture`             | On phones, open the camera (front or back) instead of the file picker. Passed to the hidden input                                  |
+| `required`                                                        | `required`      | `boolean`                              | `false`     | Yes      | `required`            | At least one file is needed for the form to submit                                                                                 |
+| `disabled`                                                        | `disabled`      | `boolean`                              | `false`     | Yes      | `disabled`            | Shared (`FormAssociatedMixin`): no picking, dropping, or removing                                                                  |
+| `name`                                                            | `name`          | `string`                               | `''`        | Yes      | `name`                | Shared: the form field name for every file                                                                                         |
+| `label`                                                           | `label`         | `string \| undefined`                  | `undefined` | No       | `<label>`             | Shared (section 6, Labels): the visible label; the `label` slot wins                                                               |
+| `hideLabel`                                                       | `hide-label`    | `boolean`                              | `false`     | Yes      | none                  | Shared: hides the label; it stays in the name                                                                                      |
+| `hint`                                                            | `hint`          | `string \| undefined`                  | `undefined` | No       | none                  | Shared (section 6, Hints): e.g. "PDF or Word, up to 10 MB"; the `hint` slot wins                                                   |
+| `error`                                                           | `error`         | `string`                               | `''`        | No       | `setCustomValidity()` | Shared: a custom error shown under the field that blocks submission                                                                |
+| `form`, `labels`, `validity`, `validationMessage`, `willValidate` | —               | read-only                              | —           | n/a      | same                  | Shared (`FormControlMixin`)                                                                                                        |
+
+Number attributes are read with `type: Number`; a negative, zero, or non-numeric `max-file-size`
+or `max-files` reads as unset. Reflected properties start `undefined` (CLAUDE.md section 5,
+reflected properties).
+
+### Methods
+
+| Method                                                       | Signature                  | Returns | Fires events? | Description                                                                                            |
+| ------------------------------------------------------------ | -------------------------- | ------- | ------------- | ------------------------------------------------------------------------------------------------------ |
+| `focus()`                                                    | `(options?: FocusOptions)` | `void`  | no            | Focuses "Choose files" (`delegatesFocus`)                                                              |
+| `showPicker()`                                               | `() => void`               | `void`  | no            | Opens the picker, as `input.showPicker()`; throws `NotAllowedError` without user activation, as native |
+| `checkValidity()`, `reportValidity()`, `setCustomValidity()` | native signatures          |         | `invalid`     | Shared                                                                                                 |
+
+### Events
+
+Native events: the inner input's `input` is stopped at the shadow root (decision F); `click`,
+`focus`, `blur`, and `keydown` from the buttons pass through.
+
+| Event           | Type / detail                                    | Bubbles | Composed | Cancelable | Fired when                                                                                       |
+| --------------- | ------------------------------------------------ | ------- | -------- | ---------- | ------------------------------------------------------------------------------------------------ |
+| `input`         | `Event`                                          | yes     | yes      | no         | After the user adds (pick or drop) or removes files, before `change`                             |
+| `change`        | `Event`                                          | yes     | no       | no         | Right after `input`                                                                              |
+| `cancel`        | `Event`                                          | yes     | no       | no         | The user closed the picker without choosing (native `cancel` on a file input, re-dispatched)     |
+| `minnow-reject` | `CustomEvent<MinnowFileUploadRejectEventDetail>` | yes     | yes      | no         | A pick or drop had files that weren't added; fired after `input` / `change` if others were added |
+
+```ts
+export const FILE_REJECT_REASONS = ['type', 'size', 'count'] as const;
+export type MinnowFileRejectReason = (typeof FILE_REJECT_REASONS)[number];
+
+export interface MinnowFileUploadRejectEventDetail {
+  /** Each file that wasn't added, and why. */
+  rejected: Array<{ file: File; reason: MinnowFileRejectReason }>;
+}
+
+declare global {
+  interface HTMLElementEventMap {
+    'minnow-reject': CustomEvent<MinnowFileUploadRejectEventDetail>;
+  }
+}
+```
+
+No event fires for `files` set from code, `form.reset()`, or a duplicate skipped on add (it's not
+a refusal; the status says "already chosen", decision E).
+
+### Slots
+
+| Slot        | Expected content                               | Fallback                                                            | Empty behaviour                                               |
+| ----------- | ---------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------- |
+| `label`     | The label, for markup                          | The `label` attribute                                               | No label row (a name is still required; dev warning as Input) |
+| `hint`      | The hint, for markup                           | The `hint` attribute                                                | Hidden                                                        |
+| `button`    | The trigger's text (an icon may sit beside it) | Term `chooseFiles(multiple)`: "Choose file" / "Choose files"        | Fallback shown                                                |
+| `drop-text` | The drop area's text                           | Term `dropFiles(multiple)`: "or drop it here" / "or drop them here" | Fallback shown                                                |
+
+No default slot: there's no primary content beyond these.
+
+### Parts
+
+| Part         | Element               | Description                                                                                                  |
+| ------------ | --------------------- | ------------------------------------------------------------------------------------------------------------ |
+| `base`       | `<div>`               | Root: label, hint, drop area, list, error                                                                    |
+| `label`      | `<span>`              | Wraps the `label` slot                                                                                       |
+| `hint`       | `<div>`               | Wraps the `hint` slot                                                                                        |
+| `drop-zone`  | `<div>`               | The drop area holding the button and drop text                                                               |
+| `button`     | `<button>`            | "Choose files" (Button's styles)                                                                             |
+| `drop-text`  | `<span>`              | Wraps the `drop-text` slot                                                                                   |
+| `list`       | `<ul>`                | The chosen files; absent while empty                                                                         |
+| `item`       | `<li>`                | One file                                                                                                     |
+| `file-name`  | `<span>`              | The file's name (wraps anywhere, long names don't overflow)                                                  |
+| `file-size`  | `<span>`              | The formatted size                                                                                           |
+| `remove`     | `<button>`            | Removes the file                                                                                             |
+| `rejections` | `<ul>`                | Files refused by the last pick or drop, with reasons; cleared on the next change                             |
+| `error`      | `<div>`               | Shared error (icon and text)                                                                                 |
+| `status`     | `<div role="status">` | The live region, visually hidden                                                                             |
+| `input`      | `<input type="file">` | The hidden native input (picker and validity); exposed so tests and authors can see it, never styled visible |
+
+### Custom states and host selectors
+
+| Selector                                | When it matches                            | Use            |
+| --------------------------------------- | ------------------------------------------ | -------------- |
+| `:host([disabled])`, `:state(disabled)` | Disabled itself or by a fieldset           | Disabled look  |
+| `:state(dragover)`                      | Files are being dragged over the drop area | Drag-over look |
+| `:state(has-files)`                     | `files.length > 0`                         | Author layout  |
+| `:state(user-invalid)`                  | Shared user-invalid rule                   | Error look     |
+
+### Tokens
+
+| Component token                                                                      | Semantic fallback                     | Used for                                                                                              | Forced-colors value |
+| ------------------------------------------------------------------------------------ | ------------------------------------- | ----------------------------------------------------------------------------------------------------- | ------------------- |
+| `--minnow-file-upload-zone-bg`                                                       | `--minnow-color-surface`              | Drop area background                                                                                  | `Canvas`            |
+| `--minnow-file-upload-zone-bg-dragover`                                              | `--minnow-color-selected-bg`          | Background while dragging over                                                                        | `Canvas`            |
+| `--minnow-file-upload-zone-border-color`                                             | `--minnow-color-border`               | Dashed border (3:1 against the page)                                                                  | `CanvasText`        |
+| `--minnow-file-upload-zone-border-color-dragover`                                    | `--minnow-color-action-bg`            | Border while dragging over                                                                            | `Highlight`         |
+| `--minnow-file-upload-zone-border-width`                                             | `--minnow-border-width`               | Border; doubles (`--minnow-border-width-strong`) while dragging over, so the state isn't colour alone | —                   |
+| `--minnow-file-upload-zone-border-style`                                             | `dashed` (a keyword, not a raw value) | Border style                                                                                          | —                   |
+| `--minnow-file-upload-zone-radius`                                                   | `--minnow-radius-box`                 | Drop area corners                                                                                     | —                   |
+| `--minnow-file-upload-zone-padding`                                                  | `--minnow-space-5`                    | Drop area padding                                                                                     | —                   |
+| `--minnow-file-upload-gap`                                                           | `--minnow-space-2`                    | Space between rows                                                                                    | —                   |
+| `--minnow-file-upload-item-bg`                                                       | `--minnow-color-surface-raised`       | File row background                                                                                   | `Canvas`            |
+| `--minnow-file-upload-item-border-color`                                             | `--minnow-color-border-subtle`        | File row border                                                                                       | `CanvasText`        |
+| `--minnow-file-upload-item-padding`                                                  | `--minnow-space-2`                    | File row padding                                                                                      | —                   |
+| `--minnow-file-upload-file-size-color`                                               | `--minnow-color-text-subtle`          | Size text                                                                                             | `CanvasText`        |
+| `--minnow-file-upload-file-size-font-size` (and line height, weight, letter spacing) | `--minnow-type-body-sm-*`             | Size text (section 4, secondary text roles)                                                           | —                   |
+| `--minnow-file-upload-drop-text-color`                                               | `--minnow-color-text-subtle`          | Drop text                                                                                             | `CanvasText`        |
+
+The trigger reads Button's tokens; the label, hint, and error read the shared field tokens; the
+remove button is a 24×24 minimum (`--minnow-size-control-xs`, **verify** its value meets 24px).
+
+### Built-in text
+
+| Term                                            | English                                                                                                  | Used for                   | Override             |
+| ----------------------------------------------- | -------------------------------------------------------------------------------------------------------- | -------------------------- | -------------------- |
+| `chooseFiles: (multiple) => string`             | "Choose file" / "Choose files"                                                                           | Trigger text               | `button` slot        |
+| `dropFiles: (multiple) => string`               | "or drop it here" / "or drop them here"                                                                  | Drop text                  | `drop-text` slot     |
+| `noFileChosen`                                  | "No file chosen"                                                                                         | Selection description      | `selectionFormatter` |
+| `filesChosen: (count) => string`                | "1 file chosen" / "3 files chosen"                                                                       | Selection description      | `selectionFormatter` |
+| `chosenFiles`                                   | "Chosen files"                                                                                           | The list's name            | none (structural)    |
+| `removeFile: (name) => string`                  | "Remove report.pdf"                                                                                      | Remove button names        | none                 |
+| `filesAdded: (count) => string`                 | "1 file added" / "3 files added"                                                                         | Status                     | `statusFormatter`    |
+| `fileRemoved: (name) => string`                 | "report.pdf removed"                                                                                     | Status                     | `statusFormatter`    |
+| `fileAlreadyChosen: (name) => string`           | "report.pdf is already chosen"                                                                           | Status                     | `statusFormatter`    |
+| `fileRejected: (name, reason, limit) => string` | "notes.txt wasn't added: not an accepted file type" / "…: larger than 10 MB" / "…: no more than 3 files" | Rejections list and status | `rejectionFormatter` |
+
+The formatter properties read `undefined` until set; their JSDoc names the term and the English
+(CLAUDE.md section 6, Built-in text). Sizes use `Intl.NumberFormat`, not a term.
+
+### Form behavior
+
+- Form-associated: yes (`FormControlMixin`).
+- Value submitted: a `FormData` with each file under `name`, in list order. With no files:
+  decision G (recommended: one empty `File` named `""`, `application/octet-stream`, as native,
+  measured).
+- Validity: from the hidden native input (`required` → `valueMissing`, the browser's localized
+  message), its `files` set from the host's files before each sync; plus `error` /
+  `setCustomValidity()` (`customError`). `validationAnchor()` is "Choose files". Limits never make
+  it invalid, because refused files never get in; `files` set from code aren't checked (native).
+- User-invalid timing: shared rule, set after the user's first change or a submit attempt.
+- `formDisabledCallback`: shared (fieldset state computed in `willUpdate`).
+- `formResetCallback`: clears the files and the rejections, fires nothing.
+- `formStateRestoreCallback`: no restore. The state passed to `setFormValue()` is `null`, so the
+  browser has nothing to restore; native file inputs aren't restored on history navigation either
+  (**verify**).
+- Implicit submission: none. A file input doesn't block or trigger it, and the field has no text
+  entry.
+
+## Lifecycle and reactivity
+
+- Shadow root: open, `delegatesFocus: true` ("Choose files" first in DOM order).
+- Constructor: `attachInternals()` (mixin), host `click` capture listener for forwarding; nothing
+  read.
+- `connectedCallback`: nothing beyond the mixins. Drag listeners live on the shadow drop area, so
+  there are no `window` or `document` listeners to release except `actAfterClick()`'s one-time
+  listener (shared code releases it).
+- `disconnectedCallback`: reset the drag-over counter and state; cancel the status frame.
+- Attribute changes: `multiple` turning off with several files keeps them (as native keeps
+  `files`) but the next add replaces; `accept`, `max-*` changes don't re-check chosen files
+  (decision E). Derived state (selection text, `:state(has-files)`) in `willUpdate`.
+- Slot changes: label, hint, button, and drop-text content read from light-DOM children in
+  `willUpdate`; `slotchange` only requests an update.
+- Object URLs: none (no previews), so nothing to revoke.
+
+## Theming, right-to-left, and motion
+
+- Theming: tokens above; Button's tokens and `::part(button)`; `::part(item)`, `::part(remove)`.
+  A button-only look is `::part(drop-zone)` with no border and padding and `::part(drop-text)
+{ display: none }` (docs recipe; decision C).
+- Variants: none (the shared vocabulary's axes don't fit; the field variants
+  `outlined | filled | underlined` describe text fields).
+- Right-to-left: logical properties; the remove button sits at the inline end; the remove icon
+  (×) doesn't mirror.
+- Reduced motion: the drag-over change is a colour and border change with the field's short
+  transition, zeroed by the motion tokens.
+- Forced colors: system colors above; the drag-over state changes border width as well as colour.
+
+## Browser support and progressive enhancement
+
+- Platform features: form-associated custom elements, `ElementInternals.states`, the
+  `DataTransfer` constructor, settable `input.files`, `showPicker()` (all measured present in the
+  three engines); `HTMLInputElement` `cancel` event (**verify** in WebKit).
+- Before definition: the host is empty (no light-DOM fallback). The docs show `mn-defined`, and
+  recommend a native `<input type="file">` inside a plain form where the page must work without
+  JavaScript.
+- Without JavaScript: nothing; this is a script-built control. (A light-DOM fallback input slot
+  was considered: decision B's alternative.)
+- Known engine differences: Safari's Tab order (match native); headless Firefox's Space / Enter on
+  a native file input (Stage 9); the picker's own UI and its "All files" option differ by OS and
+  are not Minnow's.
+
+## Considered and left out
+
+| Feature                            | Why not                                                                                                                                                                     |
+| ---------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Uploading (`action`, request hook) | Every page sends files its own way (auth, chunking, signed URLs); a built-in request is the largest API and the most likely to be wrong. The page reads `files` on `change` |
+| Per-file status and progress       | Belongs with uploading; the docs show a page-built list with `<minnow-progress>`. A later minor could add a status per file (decision H)                                    |
+| Image previews / thumbnails        | Object URLs to create and revoke, large images to decode, and names for each preview; a docs recipe instead (decision I)                                                    |
+| Folder choice (`webkitdirectory`)  | Dropped folders need entry traversal (`webkitGetAsEntry`), and the list becomes a tree; its own Stage 1 later                                                               |
+| Paste to add files                 | Not native on a file input; a paste listener on a button is unexpected. **verify** demand                                                                                   |
+| A whole-page drop target           | Non-goal (page layout); the page can forward drops by setting `files`                                                                                                       |
+
+## Reviewer decisions
+
+Approved as drafted on 2026-12-05: each decision below is decided as its recommendation; the
+alternatives are kept for the record.
+
+1. **A. Build it?** Recommendation: build it, for the four things a native input can't do
+   (remove one file, add to a selection, a drop area, limits checked on arrival). Alternative: drop
+   it and document a native `<input type="file">` styled with `::file-selector-button` and Button's
+   tokens.
+2. **B. Structure.** Recommendation: a shadow `<button>`, list, and hidden native input (above).
+   Alternative: wrap an author's light-DOM `<input type="file">` (Link's and Table's model), which
+   works without JavaScript and keeps the native control, but then the selection lives in the
+   author's input, which can't hold an appended or reduced selection without rewriting its
+   `files` from script.
+3. **C. The drop area.** Recommendation: always present around the button, with drop text; a
+   click on its empty area opens the picker (as a `<label>`); a button-only look through parts
+   (docs recipe). Alternative: a boolean attribute that renders the button alone (a second layout
+   to test and document).
+4. **D. Shared code.** Recommendation: extract `FieldMixin` (label, hint, error, user-invalid,
+   description wiring) from `TextFieldMixin`, which then builds on it; no public change to Input,
+   Spinbutton, Combobox, or Textarea. Alternative: use `TextFieldMixin` and accept `readonly`,
+   `placeholder`, and `autocomplete` attributes that do nothing (an audit would flag them).
+5. **E. Limits.** Recommendation: check `accept`, `max-file-size`, and `max-files` on pick and drop;
+   refuse whole files that fail (never add them), list them in `[part=rejections]` until the next
+   change, announce them, and fire `minnow-reject`. With `multiple`, a second pick adds; a file with
+   the same name, size, and `lastModified` as a chosen one is skipped (announced, not a refusal).
+   Without `multiple`, a new pick replaces; dropping several files refuses them all (reason
+   `count`). Changing a limit later doesn't re-check chosen files. Alternative: add every file and
+   make the field invalid until the user removes the bad ones (more like native validity, but a
+   form can't submit while one bad file sits among good ones).
+6. **F. Events.** Recommendation: native-shaped `input` / `change` on the host (section 6),
+   `cancel` re-dispatched, `minnow-reject` for refusals; the inner input's `input` stopped.
+   Alternative: also a `minnow-add` / `minnow-remove` pair with the files in `detail` (the page can
+   diff `files` today; add them later if asked, a minor change).
+7. **G. Empty submission.** Recommendation: submit one empty `File` as native does (measured in all
+   three engines), so a server that expects the field sees it. Alternative: submit nothing (simpler).
+8. **H. Uploading and progress.** Recommendation: out of scope; the docs show uploading on
+   `change` with `<minnow-progress>`. Alternative: a per-file `status` API now (`setFileStatus(file,
+{ progress, error })`), which fixes a model before any page has used the component.
+9. **I. Previews.** Recommendation: left out, docs recipe. Alternative: an `image-preview` attribute
+   with object URLs managed by the component.
+10. **J. Name.** Recommendation: keep `minnow-file-upload`, the backlog's and docs site's name and
+    HTML's own name for the state ("File Upload state"), although it doesn't upload. Alternative:
+    `minnow-file-input` (closer to what it does), renaming the backlog row and site entry before any
+    code exists.
+
+## Spec readiness: 8/10
+
+Complete and measured where it matters; the open **verify** items (the picker and user activation
+in the stopped-click path, folder drops, the `cancel` event in WebKit, history restore) are
+Stage 9 checks that don't change the API, and decisions A–J need a reviewer.
+
+## Screen reader results
+
+(Stage 9: filled in by a person running the matrix.)
+
+## Cross-browser results
+
+(Stage 9.)

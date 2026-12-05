@@ -54,7 +54,7 @@ section 9 is unchanged and wins until the two are reconciled (see "Follow-ups").
 | Avatar             | Not started (added 2026-12-01 from the competitive review)                                                       |
 | Icon               | Not started (added 2026-12-01 from the competitive review)                                                       |
 | Pagination         | Not started (added 2026-12-01 from the competitive review)                                                       |
-| File Upload        | Not started (added 2026-12-01 from the competitive review)                                                       |
+| File Upload        | Stage 2 approved 2026-12-05 (`file-upload.spec.md`, decisions A–J); Stage 3 next                                 |
 | Command Palette    | Not started (added 2026-12-01 from the competitive review)                                                       |
 | Date Picker        | Not started (added 2026-12-01 from the competitive review)                                                       |
 | Data Grid          | Not started (added 2026-12-01 from the competitive review)                                                       |
