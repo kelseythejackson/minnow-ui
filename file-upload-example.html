@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>File Upload test page</title>
+    <link rel="stylesheet" href="/src/tokens/tokens.css" />
+    <link rel="stylesheet" href="/src/utilities/layout.css" />
+    <link rel="stylesheet" href="/src/utilities/style.css" />
+    <style>
+      body {
+        font-family: system-ui, sans-serif;
+        line-height: 1.5;
+        margin: 0;
+        padding: 1rem;
+        color: var(--minnow-color-text);
+        background: var(--minnow-color-surface);
+      }
+      main {
+        max-inline-size: 48rem;
+        margin-inline: auto;
+      }
+      .stage9-example {
+        margin-block: 2rem;
+        padding-block-start: 1rem;
+        border-block-start: 1px solid var(--minnow-color-border-subtle);
+      }
+      .stage9-label {
+        font-size: 1.25rem;
+        margin: 0 0 0.75rem;
+      }
+    </style>
+    <script type="importmap">
+      {
+        "imports": {
+          "lit": "/node_modules/lit/index.js",
+          "lit/": "/node_modules/lit/",
+          "lit-html": "/node_modules/lit-html/lit-html.js",
+          "lit-html/": "/node_modules/lit-html/",
+          "lit-element/": "/node_modules/lit-element/",
+          "@lit/reactive-element": "/node_modules/@lit/reactive-element/reactive-element.js",
+          "@lit/reactive-element/": "/node_modules/@lit/reactive-element/"
+        }
+      }
+    </script>
+    <script type="module" src="/dist/index.js"></script>
+  </head>
+  <body>
+    <main>
+      <h1>File Upload test page</h1>
+      <p>
+        Stage 9 test page, generated from
+        <code>src/components/file-upload/file-upload.docs.md</code>. Scenarios and steps:
+        <code>src/components/file-upload/file-upload.spec.md</code>, "Screen reader results".
+      </p>
+      <p>
+        <label
+          >Theme
+          <select id="stage9-theme">
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+          </select></label
+        >
+      </p>
+      <script>
+        document
+          .querySelector('#stage9-theme')
+          .addEventListener('change', (e) =>
+            document.documentElement.setAttribute('data-minnow-theme', e.target.value),
+          );
+      </script>
+      <p><input aria-label="Start here" /></p>
+      <section class="stage9-example" aria-labelledby="ex-default">
+        <h2 class="stage9-label" id="ex-default">Example: default</h2>
+        <div class="mn-stack mn-width--full">
+          <minnow-file-upload
+            name="photo"
+            label="Profile photo"
+            hint="A square PNG or JPG works best."
+            accept="image/png,image/jpeg"
+          ></minnow-file-upload>
+        </div>
+      </section>
+      <section class="stage9-example" aria-labelledby="ex-limits">
+        <h2 class="stage9-label" id="ex-limits">Example: limits</h2>
+        <div class="mn-stack mn-width--full">
+          <minnow-file-upload
+            id="limits-upload"
+            name="documents"
+            label="Documents"
+            hint="PDF or PNG, up to 10 MB each, 3 files at most."
+            accept=".pdf,.png"
+            max-file-size="10000000"
+            max-files="3"
+            multiple
+          ></minnow-file-upload>
+          <p id="limits-log" class="mn-text--sm"></p>
+        </div>
+
+        <script>
+          document.querySelector('#limits-upload').addEventListener('minnow-reject', (event) => {
+            const reasons = event.detail.rejected.map(
+              ({ file, reason }) => `${file.name} (${reason})`,
+            );
+            document.querySelector('#limits-log').textContent = `Not added: ${reasons.join(', ')}`;
+          });
+        </script>
+      </section>
+      <section class="stage9-example" aria-labelledby="ex-required">
+        <h2 class="stage9-label" id="ex-required">Example: required</h2>
+        <form class="mn-stack mn-width--full" id="cv-form" novalidate>
+          <minnow-file-upload
+            class="mn-width--full"
+            name="cv"
+            label="Your CV"
+            accept=".pdf"
+            required
+          ></minnow-file-upload>
+          <minnow-button type="submit" variant="primary">Apply</minnow-button>
+          <p id="cv-status" role="status"></p>
+        </form>
+
+        <script>
+          const cvForm = document.querySelector('#cv-form');
+          cvForm.addEventListener('submit', (event) => {
+            event.preventDefault();
+            if (!cvForm.reportValidity()) return;
+            document.querySelector('#cv-status').textContent = 'Application sent.';
+          });
+        </script>
+      </section>
+      <section class="stage9-example" aria-labelledby="ex-error">
+        <h2 class="stage9-label" id="ex-error">Example: error</h2>
+        <div class="mn-stack mn-width--full">
+          <minnow-file-upload
+            name="receipt"
+            label="Receipt"
+            error="That file couldn't be read. Try a PDF or a photo."
+          ></minnow-file-upload>
+        </div>
+      </section>
+      <section class="stage9-example" aria-labelledby="ex-uploading">
+        <h2 class="stage9-label" id="ex-uploading">Example: uploading</h2>
+        <div class="mn-stack mn-width--full">
+          <minnow-file-upload
+            id="instant-upload"
+            label="Photos"
+            multiple
+            accept="image/*"
+          ></minnow-file-upload>
+          <minnow-progress
+            id="instant-progress"
+            label="Uploading"
+            max="100"
+            hidden
+          ></minnow-progress>
+        </div>
+
+        <script>
+          const instant = document.querySelector('#instant-upload');
+          const progress = document.querySelector('#instant-progress');
+          instant.addEventListener('change', () => {
+            // Replace this with fetch() or XMLHttpRequest and its upload progress events.
+            progress.hidden = false;
+            progress.value = 0;
+            const timer = setInterval(() => {
+              progress.value = Math.min(100, progress.value + 20);
+              if (progress.value === 100) {
+                clearInterval(timer);
+                progress.label = 'Uploaded';
+              }
+            }, 300);
+          });
+        </script>
+      </section>
+      <section class="stage9-example" aria-labelledby="ex-previews">
+        <h2 class="stage9-label" id="ex-previews">Example: previews</h2>
+        <div class="mn-stack mn-width--full">
+          <minnow-file-upload
+            id="preview-upload"
+            label="Photos"
+            multiple
+            accept="image/*"
+          ></minnow-file-upload>
+          <div id="previews" class="mn-cluster mn-gap--2"></div>
+        </div>
+
+        <script>
+          const previewUpload = document.querySelector('#preview-upload');
+          const previews = document.querySelector('#previews');
+          let urls = [];
+          previewUpload.addEventListener('change', () => {
+            urls.forEach((url) => URL.revokeObjectURL(url));
+            urls = [...previewUpload.files].map((file) => URL.createObjectURL(file));
+            previews.replaceChildren(
+              ...urls.map((url) => {
+                const img = document.createElement('img');
+                img.src = url;
+                img.alt = '';
+                img.width = 64;
+                img.height = 64;
+                img.style.objectFit = 'cover';
+                return img;
+              }),
+            );
+          });
+        </script>
+      </section>
+      <section class="stage9-example" aria-labelledby="ex-words">
+        <h2 class="stage9-label" id="ex-words">Example: words</h2>
+        <div class="mn-stack mn-width--full">
+          <minnow-file-upload id="words-upload" label="Evidence" multiple accept=".pdf">
+            <span slot="button">Add evidence</span>
+            <span slot="drop-text">Drag PDFs here</span>
+          </minnow-file-upload>
+        </div>
+
+        <script>
+          const words = document.querySelector('#words-upload');
+          words.statusFormatter = (status) =>
+            status.kind === 'added'
+              ? `${status.count} piece${status.count === 1 ? '' : 's'} of evidence added`
+              : status.kind === 'removed'
+                ? `${status.name} taken out`
+                : `${status.name} is already attached`;
+          words.rejectionFormatter = (file, reason) =>
+            reason === 'type' ? `${file.name}: only PDFs, please` : `${file.name} wasn't added`;
+        </script>
+      </section>
+      <section class="stage9-example" aria-labelledby="ex-disabled">
+        <h2 class="stage9-label" id="ex-disabled">Example: disabled</h2>
+        <div class="mn-stack mn-width--full">
+          <minnow-file-upload
+            id="disabled-upload"
+            label="Signed contract"
+            disabled
+          ></minnow-file-upload>
+        </div>
+
+        <script>
+          const signed = new DataTransfer();
+          signed.items.add(new File(['%PDF'], 'contract-signed.pdf', { type: 'application/pdf' }));
+          document.querySelector('#disabled-upload').files = signed.files;
+        </script>
+      </section>
+      <section class="stage9-example" aria-labelledby="ex-narrow">
+        <h2 class="stage9-label" id="ex-narrow">Example: narrow</h2>
+        <div class="mn-stack" style="max-inline-size: 20rem">
+          <minnow-file-upload
+            label="Receipts"
+            hint="Photos or PDFs, up to 10 MB."
+            accept="image/*,.pdf"
+            multiple
+          ></minnow-file-upload>
+        </div>
+      </section>
+      <section class="stage9-example" aria-labelledby="ex-button-only">
+        <h2 class="stage9-label" id="ex-button-only">Example: button-only</h2>
+        <style>
+          .button-only::part(drop-zone) {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--minnow-space-2);
+            border: none;
+            background: none;
+          }
+          .button-only::part(icon),
+          .button-only::part(drop-text) {
+            display: none;
+          }
+          .button-only::part(list) {
+            flex-basis: 100%;
+          }
+        </style>
+        <div class="mn-stack mn-width--full">
+          <minnow-file-upload
+            class="button-only"
+            label="Logo"
+            accept="image/svg+xml,.svg"
+          ></minnow-file-upload>
+        </div>
+      </section>
+      <section class="stage9-example" aria-labelledby="ex-rtl">
+        <h2 class="stage9-label" id="ex-rtl">Example: rtl</h2>
+        <div class="mn-stack mn-width--full" dir="rtl" lang="ar">
+          <minnow-file-upload label="المرفقات" multiple></minnow-file-upload>
+        </div>
+      </section>
+      <section class="stage9-example" aria-labelledby="ex-theming">
+        <h2 class="stage9-label" id="ex-theming">Example: theming</h2>
+        <style>
+          .lilac-upload {
+            /* Each color has a light and a dark value; light-dark() follows the page's theme. */
+            --lilac-accent: light-dark(#5b3cc4, #b9a4ff);
+            --lilac-on-accent: light-dark(#ffffff, #1b1433);
+
+            /* The panel: a dashed 2px violet edge, round corners, a lilac fill */
+            --minnow-file-upload-zone-bg: light-dark(#f1ecff, #221a3d);
+            --minnow-file-upload-zone-bg-dragover: light-dark(#e2d8ff, #2e2352);
+            --minnow-file-upload-zone-border-color: light-dark(#7c5ce0, #9b82f0);
+            --minnow-file-upload-zone-border-color-hover: var(--lilac-accent);
+            --minnow-file-upload-zone-border-color-dragover: var(--lilac-accent);
+            --minnow-file-upload-zone-border-width: var(--minnow-border-width-strong);
+            --minnow-file-upload-zone-border-style: dashed;
+            --minnow-file-upload-zone-radius: 1.25rem;
+
+            /* The icon, the file rows, and their type tiles */
+            --minnow-file-upload-icon-bg: light-dark(#7c5ce0, #b9a4ff);
+            --minnow-file-upload-icon-color: var(--lilac-on-accent);
+            --minnow-file-upload-item-divider-color: light-dark(#dcd2fa, #3a2f63);
+            --minnow-file-upload-type-bg: light-dark(#e2d8ff, #3a2f63);
+            --minnow-file-upload-type-color: light-dark(#4a2fa8, #d9ceff);
+            --minnow-file-upload-file-size-color: light-dark(#5c5280, #b3a9d6);
+
+            /* "Choose files" reads Button's tokens: a pill in the accent color */
+            --minnow-button-bg: var(--lilac-accent);
+            --minnow-button-bg-hover: light-dark(#4a2fa8, #cbbaff);
+            --minnow-button-bg-active: light-dark(#3d2590, #ddd0ff);
+            --minnow-button-fg: var(--lilac-on-accent);
+            --minnow-button-radius: var(--minnow-radius-full);
+            --minnow-button-focus-ring-color: var(--lilac-accent);
+          }
+
+          /* The tiles' corners have no token, so they're styled through parts. */
+          .lilac-upload::part(icon),
+          .lilac-upload::part(file-type) {
+            border-radius: var(--minnow-radius-full);
+          }
+        </style>
+        <div class="mn-stack mn-width--full">
+          <minnow-file-upload
+            class="lilac-upload"
+            label="Attachments"
+            hint="PDF or PNG, up to 10 MB each."
+            multiple
+          ></minnow-file-upload>
+        </div>
+      </section>
+      <section class="stage9-example" aria-labelledby="ex-native">
+        <h2 class="stage9-label" id="ex-native">Baseline: a native file input</h2>
+        <form id="native-form">
+          <label for="native-input">Native documents</label>
+          <p id="native-hint">PDF or PNG, up to 10 MB each.</p>
+          <input
+            id="native-input"
+            type="file"
+            name="native"
+            accept=".pdf,.png"
+            multiple
+            required
+            aria-describedby="native-hint"
+          />
+          <button type="submit">Send native</button>
+        </form>
+        <script>
+          document
+            .querySelector('#native-form')
+            .addEventListener('submit', (e) => e.preventDefault());
+        </script>
+      </section>
+      <p><input aria-label="End here" /></p>
+    </main>
+  </body>
+</html>

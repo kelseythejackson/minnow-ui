@@ -5,7 +5,9 @@
 2026-12-05 (see "Stage 4 results"); Stage 5 (keyboard and focus) done 2026-12-05 (see "Stage 5
 results"); Stage 6 (styling) done 2026-12-05 (see "Stage 6 results"); Stage 7 (tests) done 2026-12-05 (see
 "Stage 7 results"); Stage 8 (documentation) done 2026-12-05 (see "Stage 8 results"); Stage 9
-(cross-browser and screen readers) next.
+(cross-browser and screen readers): automated pre-pass done 2026-12-05 (see "Stage 9 automated
+pre-pass"), test page and scripts written; the manual browser pass and screen reader matrix are
+waiting for a person.
 **Approval:** Kelsey Jackson, 2026-12-05, in chat: "Approve as drafted" (decisions A–J, each the
 recommended option). Decision K (visual direction B and the API changes it brings): Kelsey
 Jackson, 2026-12-05, in chat: "Go with B".
@@ -702,11 +704,200 @@ Done 2026-12-05.
   console errors: the limits example logs and lists a rejected file, the words example announces
   its own text, the upload reaches 100% and reads "Uploaded", the preview shows an image, and the
   disabled and button-only examples hold the files set by script.
+- Later the same day: every example fills the example frame (`mn-width--full`; the "required"
+  field also needs it, as the site's example forms centre their children), and "Theming with
+  tokens" became the Lilac theme (chosen from five iterations on the Figma page "File Upload –
+  theming explorations"): a dashed 2px edge, round corners, and a pill button from tokens, with
+  light and dark values through `light-dark()`, and the tiles' corners through `::part()`. Its
+  contrast was measured on the built site in both themes (panel edge 4.7:1 and 5.9:1 against the
+  page; every text pair 4.7:1 or more).
+
+## Stage 9 automated pre-pass
+
+Run 2026-12-05 by the build agent on `file-upload-example.html` with Playwright 1.65 in Chromium,
+Firefox, and WebKit (a temporary script; the page served from the repository root). It doesn't
+replace the manual pass below: Playwright drives a file chooser without showing the OS picker,
+can't cancel one, can't drag from the desktop, and its forced-colors emulation doesn't force
+colors.
+
+| Check                                                                         | Chromium                         | Firefox                        | WebKit                                                                                       |
+| ----------------------------------------------------------------------------- | -------------------------------- | ------------------------------ | -------------------------------------------------------------------------------------------- |
+| 12 examples render, light and dark, no console errors                         | Pass                             | Pass                           | Pass                                                                                         |
+| Enter, Space, and a click on "Choose files" open the file chooser             | Pass (single without `multiple`) | Pass                           | Pass                                                                                         |
+| Picking a file: listed, "Replace file", status "1 file added"                 | Pass                             | Pass                           | Pass                                                                                         |
+| A `.txt` in "limits": refused, listed with its reason, `minnow-reject` logged | Pass                             | Pass                           | Pass                                                                                         |
+| Submitting "required" empty: user-invalid, focused, the engine's message      | Pass ("Please select a file.")   | Pass ("Please select a file.") | Pass ("Select a file")                                                                       |
+| Enter on "Remove a.pdf" of two: one left, focus on "Remove b.pdf"             | Pass                             | Pass                           | Pass                                                                                         |
+| Tab from "Start here": one stop per enabled field, disabled skipped           | Pass (11 fields, then native)    | Pass                           | No buttons are Tab stops, as for the native file input and native buttons (Safari's default) |
+| Reduced motion: the panel's transition is 0s                                  | Pass                             | Pass                           | Pass                                                                                         |
+| 320px wide: nothing overflows; the button moves under the status line         | Pass                             | Pass                           | Pass                                                                                         |
+| 640px wide (200% zoom of 1280): nothing overflows                             | Pass                             | Pass                           | Pass                                                                                         |
+
+Chromium's tree (CDP): each "Choose files" is a `button` named "<label> Choose file(s)" (or the
+`button` slot's text, "Evidence Add evidence") and described by the hint, then the selection ("No
+file chosen", "1 file chosen"), then the error; invalid only once user-invalid or with `error`;
+the disabled one `disabled`, not focusable; the chosen files a `list` named "Chosen files", the
+refused files an unnamed `list`; remove buttons "Remove <file name>"; each field's status region
+a polite, atomic `status`, empty until something changes. The native baseline is a `button` named
+"Native documents", described by its hint, and invalid from page load (the HTML-AAM difference
+noted in Stage 4).
 
 ## Screen reader results
 
-(Stage 9: filled in by a person running the matrix.)
+<!-- Stage 9, CLAUDE.md 3.7. Steps and expected results written 2026-12-05 by the build agent,
+which cannot run screen readers. Every "Actual" and "Result" cell is for the human tester. -->
+
+### Test page
+
+1. `npm install && npm run build`.
+2. `file-upload-example.html` in the repository root was generated on 2026-12-05 from the twelve
+   examples in `file-upload.docs.md`, in order (script: `gen-file-upload-page.py` in the session
+   scratchpad), plus a native `<input type="file" multiple required>` baseline with a label and a
+   hint. Each example has an `<h2>` label; "Start here" and "End here" fields give Tab fixed ends;
+   a Theme menu at the top switches light and dark. The automated pre-pass above ran on it.
+3. `python3 -m http.server 8000` from the repository root; open
+   `http://localhost:8000/file-upload-example.html` (on iOS, the computer's LAN address).
+4. Keep a few files at hand: a small PNG, two small PDFs, a `.txt` file, and a `.doc` file.
+5. Reload the page before each pairing.
+
+### How to read "Expected"
+
+"Must convey" lists what the screen reader has to communicate; record exactly what is spoken. A
+row passes when the name, role, description, and state are conveyed and each status is spoken
+once. Extra or wrong includes:
+
+- the upload icon or the file-type tile ("PDF") read as its own item
+- the hidden native input found while browsing, or read as a second "Choose files"
+- "required" announced (the button can't carry it; a native file input doesn't expose it either,
+  Stage 4)
+- a status spoken twice, or not at all
+- the status line ("No files chosen") read twice in a row: once as text, once as the description
+
+### Scenarios (same for every pairing)
+
+| #   | Element (example)                                             | Must convey                                                                                                                                          |
+| --- | ------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| S1  | "default": move to "Choose file"                              | "Profile photo, Choose file", button; description "A square PNG or JPG works best. No file chosen"                                                   |
+| S2  | "default": activate it; pick the PNG                          | The OS picker opens; after picking, "1 file added" is spoken; focus is back on the button, now "Profile photo, Replace file"                         |
+| S3  | "default": activate it; cancel the picker (Escape)            | Focus returns to the button; nothing is announced; the file from S2 is still listed                                                                  |
+| S4  | "default": read the example from its heading (browsing)       | Label, "1 file chosen", the hint, the button, a list "Chosen files" with one item: the file name, its size, "Remove <name>" button. No icon, no tile |
+| S5  | "limits": pick the `.txt`                                     | "notes.txt wasn't added: not an accepted file type" spoken; browsing finds it under the panel; the log text below changes (not spoken)               |
+| S6  | "limits": pick both PDFs, then the same two again             | "2 files added"; then "a.pdf is already chosen. b.pdf is already chosen" (or the equivalent); nothing is added                                       |
+| S7  | "limits": move to "Remove a.pdf"; activate it                 | "a.pdf removed" spoken; focus on "Remove b.pdf", which is read                                                                                       |
+| S8  | "limits": activate "Remove b.pdf" (the last one)              | "b.pdf removed"; focus on "Choose files", read with "No files chosen"                                                                                |
+| S9  | "required": activate "Apply" with no file                     | Focus moves to "Your CV, Choose file", read as invalid, with "Please select a file." (WebKit: "Select a file") in the description                    |
+| S10 | "error": move to "Choose file"                                | "Receipt, Choose file", button, invalid; description "No file chosen. That file couldn't be read. Try a PDF or a photo."                             |
+| S11 | "disabled": browse to it                                      | "Signed contract, Choose file", button, dimmed or unavailable; "contract-signed.pdf" in the list; Tab doesn't stop on it                             |
+| S12 | "words": move to it; pick the `.doc`, then a PDF              | "Evidence, Add evidence", button, "No files chosen"; then "<name>.doc: only PDFs, please"; then "1 piece of evidence added"                          |
+| S13 | "uploading": pick the PNG                                     | "1 file added"; the progress bar below is found and read (its own announcements belong to Progress's results)                                        |
+| S14 | "rtl": move to the button                                     | "المرفقات" (Arabic voice if installed), "Choose files" in English                                                                                    |
+| S15 | "theming": move to the button                                 | "Attachments, Choose files", button, "PDF or PNG, up to 10 MB each. No files chosen" (the Lilac theme changes nothing read)                          |
+| S16 | Baseline: move to the native input; activate it; pick the PNG | Record exactly what is said; S1, S2, and S4 should convey the same things                                                                            |
+| S17 | Tab from "Start here" to "End here" (no files chosen)         | Eleven "Choose" buttons (the disabled one skipped), "Apply", the native input, "Send native" (Safari: only with "Press Tab to highlight each item")  |
+
+### NVDA + Firefox (Windows)
+
+Steps: start NVDA; open the test page in Firefox. `Tab` moves between buttons; in browse mode, `H`
+moves to each example's heading and `Down Arrow` reads on. `Enter` or `Space` activates; the
+Windows file dialog takes over until it closes.
+
+| #   | Steps                                                        | Actual announcement | Result |
+| --- | ------------------------------------------------------------ | ------------------- | ------ |
+| S1  | Click "Start here"; `Tab`                                    |                     |        |
+| S2  | `Enter`; pick the PNG; `Enter` in the dialog                 |                     |        |
+| S3  | `Enter`; `Escape` in the dialog                              |                     |        |
+| S4  | Browse mode: `H` to "Example: default"; `Down Arrow` through |                     |        |
+| S5  | `Tab` to "Documents"; `Enter`; pick the `.txt`               |                     |        |
+| S6  | `Enter`; pick both PDFs; repeat                              |                     |        |
+| S7  | `Tab` to "Remove a.pdf"; `Enter`                             |                     |        |
+| S8  | `Enter` on "Remove b.pdf"                                    |                     |        |
+| S9  | `Tab` to "Apply"; `Enter`                                    |                     |        |
+| S10 | `Tab` to "Receipt"                                           |                     |        |
+| S11 | Browse mode: `H` to "Example: disabled"; `Down Arrow`        |                     |        |
+| S12 | `Tab` to "Evidence"; pick the `.doc`; then a PDF             |                     |        |
+| S13 | `Tab` to the first "Photos"; pick the PNG                    |                     |        |
+| S14 | `Tab` to the Arabic field                                    |                     |        |
+| S15 | `Tab` to "Attachments"                                       |                     |        |
+| S16 | `Tab` to "Native documents"; `Enter`; pick the PNG           |                     |        |
+| S17 | Reload; click "Start here"; `Tab` repeatedly to "End here"   |                     |        |
+
+Versions tested: NVDA \_\_\_, Firefox \_\_\_, Windows \_\_\_
+
+### VoiceOver + Safari (macOS)
+
+Steps: turn on VoiceOver (`Cmd+F5`); open the test page in Safari. Turn on Safari's "Press Tab to
+highlight each item on a webpage" (CLAUDE.md section 5, Button row). `VO` = `Control+Option`;
+`VO+Space` activates. The macOS open panel takes over until it closes.
+
+| #   | Steps                                                      | Actual announcement | Result |
+| --- | ---------------------------------------------------------- | ------------------- | ------ |
+| S1  | Click "Start here"; `Tab`                                  |                     |        |
+| S2  | `VO+Space`; pick the PNG; `Return`                         |                     |        |
+| S3  | `VO+Space`; `Escape`                                       |                     |        |
+| S4  | `VO+Right Arrow` from "Example: default" through it        |                     |        |
+| S5  | `Tab` to "Documents"; `VO+Space`; pick the `.txt`          |                     |        |
+| S6  | `VO+Space`; pick both PDFs; repeat                         |                     |        |
+| S7  | `Tab` to "Remove a.pdf"; `VO+Space`                        |                     |        |
+| S8  | `VO+Space` on "Remove b.pdf"                               |                     |        |
+| S9  | `Tab` to "Apply"; `VO+Space`                               |                     |        |
+| S10 | `Tab` to "Receipt"                                         |                     |        |
+| S11 | `VO+Right Arrow` through "Example: disabled"               |                     |        |
+| S12 | `Tab` to "Evidence"; pick the `.doc`; then a PDF           |                     |        |
+| S13 | `Tab` to the first "Photos"; pick the PNG                  |                     |        |
+| S14 | `Tab` to the Arabic field                                  |                     |        |
+| S15 | `Tab` to "Attachments"                                     |                     |        |
+| S16 | `Tab` to "Native documents"; `VO+Space`; pick the PNG      |                     |        |
+| S17 | Reload; click "Start here"; `Tab` repeatedly to "End here" |                     |        |
+
+Versions tested: macOS \_\_\_, Safari \_\_\_
+
+### VoiceOver + Safari (iOS)
+
+Steps: turn on VoiceOver; open the test page in Safari. Swipe right to move; double-tap to
+activate. iOS offers Photo Library, Take Photo, and Choose File; pick from Files where the
+scenario needs a PDF or `.txt` (put them in Files first). There is no Tab: S17 is "n/a". On touch,
+the empty status line reads "No files chosen" instead of "Drop files here".
+
+| #   | Steps                                                 | Actual announcement | Result |
+| --- | ----------------------------------------------------- | ------------------- | ------ |
+| S1  | Swipe to "Choose file" in "default"                   |                     |        |
+| S2  | Double-tap; Photo Library; pick a photo               |                     |        |
+| S3  | Double-tap; dismiss the menu (two-finger scrub)       |                     |        |
+| S4  | Swipe from "Example: default" through it              |                     |        |
+| S5  | "Documents": double-tap; Choose File; pick the `.txt` |                     |        |
+| S6  | Pick both PDFs; repeat                                |                     |        |
+| S7  | Swipe to "Remove a.pdf"; double-tap                   |                     |        |
+| S8  | Double-tap "Remove b.pdf"                             |                     |        |
+| S9  | Swipe to "Apply"; double-tap                          |                     |        |
+| S10 | Swipe to "Receipt"                                    |                     |        |
+| S11 | Swipe through "Example: disabled"                     |                     |        |
+| S12 | "Evidence": pick the `.doc`; then a PDF               |                     |        |
+| S13 | First "Photos": pick a photo                          |                     |        |
+| S14 | Swipe to the Arabic field                             |                     |        |
+| S15 | Swipe to "Attachments"                                |                     |        |
+| S16 | Swipe to "Native documents"; double-tap; pick a photo |                     |        |
+| S17 | n/a on touch (record "n/a")                           |                     |        |
+
+Versions tested: iOS \_\_\_, device \_\_\_
 
 ## Cross-browser results
 
-(Stage 9.)
+<!-- Stage 9 manual pass. Pass / fail / defect link, with notes. Same test page as above. -->
+
+| Check              | How to check                                                                                                                                                                                                                                    | Chrome | Edge | Firefox | Safari (macOS) | Safari (iOS) |
+| ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------ | ---- | ------- | -------------- | ------------ |
+| Rendering          | Every example: label, panel with icon tile, status line and hint, "Choose files" at the inline end (under the status line in "narrow"); the same in every browser; light and dark (Theme menu)                                                  |        |      |         |                |              |
+| Picker             | Click, `Enter`, and `Space` open the OS picker, filtered by `accept` ("default": images only); one file without `multiple`; `Escape` cancels and focus returns; picking adds the files                                                          |        |      |         |                |              |
+| Drag from desktop  | Drag two files over "limits": the panel takes the selected fill and a thick edge and says "Drop to add 2 files" (Safari may say "Drop to add files"); dropping adds them; dropping on the page outside a field doesn't open the file in the tab |        |      |         |                | n/a          |
+| Folder drop        | Drag a folder onto "limits": it is refused and listed as "not an accepted file type"; no files from inside it are added                                                                                                                         |        |      |         |                | n/a          |
+| Disabled drop      | Drag a file onto "disabled": nothing changes, and the browser doesn't open the file                                                                                                                                                             |        |      |         |                | n/a          |
+| Remove             | Removing a middle file focuses the next remove button; the last one focuses "Choose files"; nothing jumps                                                                                                                                       |        |      |         |                |              |
+| Required and error | "Apply" with no file: red thick edge, error with an icon, the browser's own message; picking a PDF clears it                                                                                                                                    |        |      |         |                |              |
+| Touch              | iOS: the empty status line says "No files chosen"; the picker offers Photo Library, Take Photo, Choose File. Others: "n/a"                                                                                                                      | n/a    | n/a  | n/a     | n/a            |              |
+| Focus ring         | Tabbing to "Choose files" and a remove button draws a ring with a gap, on light and dark (Safari: with "Press Tab to highlight each item" on)                                                                                                   |        |      |         |                |              |
+| Reduced motion     | With "Reduce motion" on (OS setting), hover and drag-over colors change at once                                                                                                                                                                 |        |      |         |                |              |
+| Forced colors      | Windows: Settings, Accessibility, Contrast themes, pick one. Panel edge, icon, tiles, buttons, focus ring, error, and the drag-over edge visible in system colors. Others: "n/a"                                                                |        |      |         |                |              |
+| 200% zoom / reflow | Zoom to 200%, and separately narrow the window to 320 CSS px: the button moves under the status line, long names wrap, nothing overflows sideways                                                                                               |        |      |         |                |              |
+| Autofill           | n/a: browsers don't autofill file inputs                                                                                                                                                                                                        | n/a    | n/a  | n/a     | n/a            | n/a          |
+
+Defects and workarounds: <list, or "none">
