@@ -2053,8 +2053,8 @@
         {
           "kind": "variable",
           "name": "styles",
-          "default": "css` :host { display: inline-block; --_minnow-button-tone-bg: var(--minnow-color-neutral-solid-bg); --_minnow-button-tone-bg-hover: var(--minnow-color-neutral-solid-bg-hover); --_minnow-button-tone-bg-pressed: var(--minnow-color-neutral-solid-bg-pressed); --_minnow-button-tone-fg: var(--minnow-color-neutral-solid-fg); --_minnow-button-size-block: var(--minnow-size-control-min); --_minnow-button-size-padding-inline: var(--minnow-space-4); --_minnow-button-size-padding-block: var(--minnow-space-1); --_minnow-button-size-gap: var(--minnow-space-2); /* initial at m: the var() below is then invalid, so font-size inherits the page's. */ --_minnow-button-size-font-size: initial; } :host([variant='primary']) { --_minnow-button-tone-bg: var(--minnow-color-action-bg); --_minnow-button-tone-bg-hover: var(--minnow-color-action-bg-hover); --_minnow-button-tone-bg-pressed: var(--minnow-color-action-bg-pressed); --_minnow-button-tone-fg: var(--minnow-color-action-fg); } :host([variant='success']) { --_minnow-button-tone-bg: var(--minnow-color-success-solid-bg); --_minnow-button-tone-bg-hover: var(--minnow-color-success-solid-bg-hover); --_minnow-button-tone-bg-pressed: var(--minnow-color-success-solid-bg-pressed); --_minnow-button-tone-fg: var(--minnow-color-success-solid-fg); } :host([variant='warning']) { --_minnow-button-tone-bg: var(--minnow-color-warning-solid-bg); --_minnow-button-tone-bg-hover: var(--minnow-color-warning-solid-bg-hover); --_minnow-button-tone-bg-pressed: var(--minnow-color-warning-solid-bg-pressed); --_minnow-button-tone-fg: var(--minnow-color-warning-solid-fg); } :host([variant='danger']) { --_minnow-button-tone-bg: var(--minnow-color-danger-solid-bg); --_minnow-button-tone-bg-hover: var(--minnow-color-danger-solid-bg-hover); --_minnow-button-tone-bg-pressed: var(--minnow-color-danger-solid-bg-pressed); --_minnow-button-tone-fg: var(--minnow-color-danger-solid-fg); } :host([size='xs']) { --_minnow-button-size-block: var(--minnow-size-control-xs); --_minnow-button-size-padding-inline: var(--minnow-space-2); /* 12px text at a 1.25 line height and a 1px border leave no room for padding in 24px. */ --_minnow-button-size-padding-block: var(--minnow-space-0); --_minnow-button-size-gap: var(--minnow-space-1); --_minnow-button-size-font-size: var(--minnow-font-size-xs); } :host([size='s']), :host([size='small']) { --_minnow-button-size-block: var(--minnow-size-control-sm); --_minnow-button-size-padding-inline: var(--minnow-space-3); --_minnow-button-size-gap: var(--minnow-space-1); --_minnow-button-size-font-size: var(--minnow-font-size-sm); } :host([size='l']), :host([size='large']) { --_minnow-button-size-block: var(--minnow-size-control-lg); --_minnow-button-size-padding-inline: var(--minnow-space-5); --_minnow-button-size-font-size: var(--minnow-font-size-lg); } :host([size='xl']) { --_minnow-button-size-block: var(--minnow-size-control-xl); --_minnow-button-size-padding-inline: var(--minnow-space-6); --_minnow-button-size-gap: var(--minnow-space-3); --_minnow-button-size-font-size: var(--minnow-font-size-xl); } :host([hidden]) { display: none; } [part='base'] { display: inline-flex; align-items: center; justify-content: center; gap: var(--minnow-button-gap, var(--_minnow-button-size-gap)); box-sizing: border-box; min-inline-size: var(--minnow-button-min-size, var(--_minnow-button-size-block)); min-block-size: var(--minnow-button-min-size, var(--_minnow-button-size-block)); margin: var(--minnow-space-0); padding-block: var(--minnow-button-padding-block, var(--_minnow-button-size-padding-block)); padding-inline: var(--minnow-button-padding-inline, var(--_minnow-button-size-padding-inline)); border-width: var(--minnow-button-border-width, var(--minnow-border-width)); border-style: solid; border-color: var(--minnow-button-border-color, transparent); border-radius: var(--minnow-button-radius, var(--minnow-radius-button)); background-color: var(--minnow-button-bg, var(--_minnow-button-tone-bg)); box-shadow: var(--minnow-button-shadow, none); color: var(--minnow-button-fg, var(--_minnow-button-tone-fg)); font: inherit; font-size: var(--minnow-button-font-size, var(--_minnow-button-size-font-size)); line-height: var(--minnow-button-line-height, var(--minnow-type-label-md-line-height)); font-weight: var(--minnow-button-font-weight, var(--minnow-font-weight-medium)); letter-spacing: inherit; text-align: center; cursor: pointer; transition-property: background-color, border-color, color, box-shadow; transition-duration: var(--minnow-motion-duration-short); transition-timing-function: var(--minnow-motion-easing); } [part='start'], [part='label'], [part='end'] { display: inline-flex; align-items: center; } [part='start'][hidden], [part='end'][hidden] { display: none; } /* Pill: fully rounded ends, whatever the radius token says (the attribute is the explicit request). */ :host([pill]) [part='base'] { border-radius: var(--minnow-radius-full); } /* Hover only on devices that hover, so touch does not leave a sticky hover color. */ @media (hover: hover) { [part='base']:hover { background-color: var(--minnow-button-bg-hover, var(--_minnow-button-tone-bg-hover)); } } [part='base']:active { background-color: var(--minnow-button-bg-active, var(--_minnow-button-tone-bg-pressed)); box-shadow: var(--minnow-button-shadow-active, none); } /* Pressed toggle: the pressed background and an inner ring (the border, which every button has at the same width, so nothing moves), so state is not color alone. */ :host([toggle][pressed]) [part='base'] { border-color: var(--minnow-button-border-color-pressed, var(--_minnow-button-tone-fg)); background-color: var(--minnow-button-bg-pressed, var(--_minnow-button-tone-bg-pressed)); box-shadow: var(--minnow-button-shadow-active, none); } /* Focus: replace the UA ring only where a visible replacement is drawn (CLAUDE.md 3.5). */ [part='base']:focus-visible { outline-style: solid; outline-width: var(--minnow-button-focus-ring-width, var(--minnow-focus-ring-width)); outline-color: var(--minnow-button-focus-ring-color, var(--minnow-focus-ring-color)); outline-offset: var(--minnow-button-focus-ring-offset, var(--minnow-focus-ring-offset)); } [part='base']:focus:not(:focus-visible) { outline-style: none; } /* Disabled: own attribute or a disabled ancestor (the inner button carries both). */ [part='base']:disabled { background-color: var(--minnow-button-bg-disabled, var(--minnow-color-disabled-bg)); color: var(--minnow-button-fg-disabled, var(--minnow-color-disabled-fg)); box-shadow: none; cursor: not-allowed; } /* * Forced colors: the native button already gets ButtonText / ButtonFace. Give it a visible * edge, show pressed with Highlight, and use GrayText for disabled. System colors are set only * as token values (CLAUDE.md section 4). The key shadow is removed directly, not through a * token an author can override (CLAUDE.md section 5, Forced colors row). */ @media (forced-colors: active) { :host { --minnow-button-border-color: ButtonBorder; --minnow-button-fg-disabled: GrayText; } [part='base'], :host([toggle][pressed]) [part='base'] { box-shadow: none; } :host([toggle][pressed]) { --minnow-button-bg-pressed: Highlight; --minnow-button-fg: HighlightText; } } `",
-          "description": "Styles for minnow-button. Every value is a component token with a semantic fallback from\nsrc/tokens/tokens.css (CLAUDE.md section 4); system colors appear only as token values\ninside the forced-colors block. Logical properties only.\n\nVariants (decision 11): each sets private `--_minnow-button-tone-*` properties to its solid\ntone tokens (default: neutral, the dark button; primary: the action color; success, warning,\ndanger: the status hues), so the component tokens (`--minnow-button-bg`, ...) still win.\n\nSizes (decision 12): each sets private `--_minnow-button-size-*` properties (block size, inline\nand block padding, gap, font size). `m` (the default) is 40px and inherits the page's font size;\n`small`, `medium`, and `large` are the same as `s`, `m`, and `l`. `xs` is the 24px target floor.\nThe text's line height is the label role's (`--minnow-type-label-md-line-height`, 1.25), not\nthe page's, as a native button resets it: an inherited body line height (1.65 on the docs site)\nmade `xs` 30px and `s` 33px. `xs` has no block padding, so its 12px text fits in 24px.\n\nShape: flat, with no shadow by default (`--minnow-button-shadow` and\n`--minnow-button-shadow-active` are hooks for themes that want one). Hover, pressed, and\ndisabled each change the background, and a pressed toggle also turns its border into an inner\nring, so state is not color alone. The minimum block size is\n`--minnow-size-control-min` (40px), so a button lines up with text fields and selects.\n\nMotion: background, border, text colors, and the shadow ease over\n`--minnow-motion-duration-short`. The motion tokens are 0s under prefers-reduced-motion\n(src/tokens/tokens.css)."
+          "default": "css` :host { display: inline-block; --_minnow-button-tone-bg: var(--minnow-color-neutral-solid-bg); --_minnow-button-tone-bg-hover: var(--minnow-color-neutral-solid-bg-hover); --_minnow-button-tone-bg-pressed: var(--minnow-color-neutral-solid-bg-pressed); --_minnow-button-tone-fg: var(--minnow-color-neutral-solid-fg); --_minnow-button-size-block: var(--minnow-size-control-min); --_minnow-button-size-padding-inline: var(--minnow-space-4); --_minnow-button-size-padding-block: var(--minnow-space-1); --_minnow-button-size-gap: var(--minnow-space-2); /* initial at m: the var() below is then invalid, so font-size inherits the page's. */ --_minnow-button-size-font-size: initial; } :host([variant='primary']) { --_minnow-button-tone-bg: var(--minnow-color-action-bg); --_minnow-button-tone-bg-hover: var(--minnow-color-action-bg-hover); --_minnow-button-tone-bg-pressed: var(--minnow-color-action-bg-pressed); --_minnow-button-tone-fg: var(--minnow-color-action-fg); } :host([variant='success']) { --_minnow-button-tone-bg: var(--minnow-color-success-solid-bg); --_minnow-button-tone-bg-hover: var(--minnow-color-success-solid-bg-hover); --_minnow-button-tone-bg-pressed: var(--minnow-color-success-solid-bg-pressed); --_minnow-button-tone-fg: var(--minnow-color-success-solid-fg); } :host([variant='warning']) { --_minnow-button-tone-bg: var(--minnow-color-warning-solid-bg); --_minnow-button-tone-bg-hover: var(--minnow-color-warning-solid-bg-hover); --_minnow-button-tone-bg-pressed: var(--minnow-color-warning-solid-bg-pressed); --_minnow-button-tone-fg: var(--minnow-color-warning-solid-fg); } :host([variant='danger']) { --_minnow-button-tone-bg: var(--minnow-color-danger-solid-bg); --_minnow-button-tone-bg-hover: var(--minnow-color-danger-solid-bg-hover); --_minnow-button-tone-bg-pressed: var(--minnow-color-danger-solid-bg-pressed); --_minnow-button-tone-fg: var(--minnow-color-danger-solid-fg); } :host([size='xs']) { --_minnow-button-size-block: var(--minnow-size-control-xs); --_minnow-button-size-padding-inline: var(--minnow-space-2); /* 12px text at a 1.25 line height and a 1px border leave no room for padding in 24px. */ --_minnow-button-size-padding-block: var(--minnow-space-0); --_minnow-button-size-gap: var(--minnow-space-1); --_minnow-button-size-font-size: var(--minnow-font-size-xs); } :host([size='s']), :host([size='small']) { --_minnow-button-size-block: var(--minnow-size-control-sm); --_minnow-button-size-padding-inline: var(--minnow-space-3); --_minnow-button-size-gap: var(--minnow-space-1); --_minnow-button-size-font-size: var(--minnow-font-size-sm); } :host([size='l']), :host([size='large']) { --_minnow-button-size-block: var(--minnow-size-control-lg); --_minnow-button-size-padding-inline: var(--minnow-space-5); --_minnow-button-size-font-size: var(--minnow-font-size-lg); } :host([size='xl']) { --_minnow-button-size-block: var(--minnow-size-control-xl); --_minnow-button-size-padding-inline: var(--minnow-space-6); --_minnow-button-size-gap: var(--minnow-space-3); --_minnow-button-size-font-size: var(--minnow-font-size-xl); } :host([hidden]) { display: none; } [part='base'] { display: inline-flex; align-items: center; justify-content: center; gap: var(--minnow-button-gap, var(--_minnow-button-size-gap)); box-sizing: border-box; min-inline-size: var(--minnow-button-min-size, var(--_minnow-button-size-block)); min-block-size: var(--minnow-button-min-size, var(--_minnow-button-size-block)); margin: var(--minnow-space-0); padding-block: var(--minnow-button-padding-block, var(--_minnow-button-size-padding-block)); padding-inline: var(--minnow-button-padding-inline, var(--_minnow-button-size-padding-inline)); border-width: var(--minnow-button-border-width, var(--minnow-border-width)); border-style: solid; border-color: var(--minnow-button-border-color, transparent); border-radius: var(--minnow-button-radius, var(--minnow-radius-button)); background-color: var(--minnow-button-bg, var(--_minnow-button-tone-bg)); box-shadow: var(--minnow-button-shadow, none); color: var(--minnow-button-fg, var(--_minnow-button-tone-fg)); font: inherit; font-size: var(--minnow-button-font-size, var(--_minnow-button-size-font-size)); line-height: var(--minnow-button-line-height, var(--minnow-type-label-md-line-height)); font-weight: var(--minnow-button-font-weight, var(--minnow-font-weight-medium)); letter-spacing: inherit; text-align: center; cursor: pointer; transition-property: background-color, border-color, color, box-shadow; transition-duration: var(--minnow-motion-duration-short); transition-timing-function: var(--minnow-motion-easing); } [part='start'], [part='label'], [part='end'] { display: inline-flex; align-items: center; } [part='start'][hidden], [part='end'][hidden] { display: none; } /* Pill: fully rounded ends, whatever the radius token says (the attribute is the explicit request). */ :host([pill]) [part='base'] { border-radius: var(--minnow-radius-full); } /* Hover only on devices that hover, so touch does not leave a sticky hover color. */ @media (hover: hover) { [part='base']:hover { background-color: var(--minnow-button-bg-hover, var(--_minnow-button-tone-bg-hover)); } } [part='base']:active { background-color: var(--minnow-button-bg-active, var(--_minnow-button-tone-bg-pressed)); box-shadow: var(--minnow-button-shadow-active, none); } /* Pressed toggle: the pressed background and an inner ring (the border, which every button has at the same width, so nothing moves), so state is not color alone. */ :host([toggle][pressed]) [part='base'] { border-color: var(--minnow-button-border-color-pressed, var(--_minnow-button-tone-fg)); background-color: var(--minnow-button-bg-pressed, var(--_minnow-button-tone-bg-pressed)); box-shadow: var(--minnow-button-shadow-active, none); } /* Focus: replace the UA ring only where a visible replacement is drawn (CLAUDE.md 3.5). */ [part='base']:focus-visible { outline-style: solid; outline-width: var(--minnow-button-focus-ring-width, var(--minnow-focus-ring-width)); outline-color: var(--minnow-button-focus-ring-color, var(--minnow-focus-ring-color)); outline-offset: var(--minnow-button-focus-ring-offset, var(--minnow-focus-ring-offset)); } [part='base']:focus:not(:focus-visible) { outline-style: none; } /* Disabled: own attribute or a disabled ancestor (the inner button carries both). The second selector outranks the pressed rule above (0,4,0), so a disabled pressed toggle looks disabled instead of showing the pressed fill under disabled text (1.19:1, found in the 2026-12-05 audit). It keeps its inner ring, in the disabled text color, so pressed still shows. */ [part='base']:disabled, :host([toggle][pressed]) [part='base']:disabled { background-color: var(--minnow-button-bg-disabled, var(--minnow-color-disabled-bg)); color: var(--minnow-button-fg-disabled, var(--minnow-color-disabled-fg)); box-shadow: none; cursor: not-allowed; } :host([toggle][pressed]) [part='base']:disabled { border-color: var(--minnow-button-fg-disabled, var(--minnow-color-disabled-fg)); } /* * Forced colors: the native button already gets ButtonText / ButtonFace. Give it a visible * edge, show pressed with Highlight, and use GrayText on ButtonFace for disabled (a disabled * pressed toggle too, with a GrayText ring, not Highlight). System colors are set only * as token values (CLAUDE.md section 4). The key shadow is removed directly, not through a * token an author can override (CLAUDE.md section 5, Forced colors row). */ @media (forced-colors: active) { :host { --minnow-button-border-color: ButtonBorder; --minnow-button-bg-disabled: ButtonFace; --minnow-button-fg-disabled: GrayText; } [part='base'], :host([toggle][pressed]) [part='base'] { box-shadow: none; } :host([toggle][pressed]) { --minnow-button-bg-pressed: Highlight; --minnow-button-fg: HighlightText; } } `",
+          "description": "Styles for minnow-button. Every value is a component token with a semantic fallback from\nsrc/tokens/tokens.css (CLAUDE.md section 4); system colors appear only as token values\ninside the forced-colors block. Logical properties only.\n\nVariants (decision 11): each sets private `--_minnow-button-tone-*` properties to its solid\ntone tokens (default: neutral, the dark button; primary: the action color; success, warning,\ndanger: the status hues), so the component tokens (`--minnow-button-bg`, ...) still win.\n\nSizes (decision 12): each sets private `--_minnow-button-size-*` properties (block size, inline\nand block padding, gap, font size). `m` (the default) is 40px and inherits the page's font size;\n`small`, `medium`, and `large` are the same as `s`, `m`, and `l`. `xs` is the 24px target floor.\nThe text's line height is the label role's (`--minnow-type-label-md-line-height`, 1.25), not\nthe page's, as a native button resets it: an inherited body line height (1.65 on the docs site)\nmade `xs` 30px and `s` 33px. `xs` has no block padding, so its 12px text fits in 24px.\n\nShape: flat, with no shadow by default (`--minnow-button-shadow` and\n`--minnow-button-shadow-active` are hooks for themes that want one). Hover, pressed, and\ndisabled each change the background, and a pressed toggle also turns its border into an inner\nring, so state is not color alone. The minimum block size comes from the size\n(`--minnow-size-control-min`, 40px, at `m`), so a default button lines up with text fields.\n\nMotion: background, border, text colors, and the shadow ease over\n`--minnow-motion-duration-short`. The motion tokens are 0s under prefers-reduced-motion\n(src/tokens/tokens.css)."
         }
       ],
       "exports": [
@@ -2234,12 +2234,20 @@
             },
             {
               "kind": "field",
+              "name": "typeValue",
+              "type": {
+                "text": "MinnowButtonType"
+              },
+              "privacy": "private",
+              "default": "'button'"
+            },
+            {
+              "kind": "field",
               "name": "type",
               "type": {
                 "text": "MinnowButtonType"
               },
-              "default": "'button'",
-              "description": "What a click does in a form. Defaults to `'button'`, unlike native `<button>`.",
+              "description": "What a click does in a form. Defaults to `'button'`, unlike native `<button>`. As natively, the\nvalue ignores case (`SUBMIT` is `submit`) and an unknown value reads as the default.",
               "attribute": "type",
               "reflects": true
             },
@@ -2511,8 +2519,7 @@
               "type": {
                 "text": "MinnowButtonType"
               },
-              "default": "'button'",
-              "description": "What a click does in a form. Defaults to `'button'`, unlike native `<button>`.",
+              "description": "What a click does in a form. Defaults to `'button'`, unlike native `<button>`. As natively, the\nvalue ignores case (`SUBMIT` is `submit`) and an unknown value reads as the default.",
               "fieldName": "type"
             },
             {
@@ -3299,72 +3306,11 @@
             },
             {
               "kind": "field",
-              "name": "stopped",
-              "type": {
-                "text": "boolean"
-              },
+              "name": "rotation",
               "privacy": "private",
-              "default": "false",
-              "description": "The user (or `pause()`) stopped rotation; starts true under reduced motion."
-            },
-            {
-              "kind": "field",
-              "name": "forced",
-              "type": {
-                "text": "boolean"
-              },
-              "privacy": "private",
-              "default": "false",
-              "description": "The user (or `play()`) started rotation: focus and hover no longer pause it (APG)."
-            },
-            {
-              "kind": "field",
-              "name": "focusStopped",
-              "type": {
-                "text": "boolean"
-              },
-              "privacy": "private",
-              "default": "false",
-              "description": "Keyboard focus entered the carousel: stopped until the rotation button starts it again."
-            },
-            {
-              "kind": "field",
-              "name": "hovered",
-              "type": {
-                "text": "boolean"
-              },
-              "privacy": "private",
-              "default": "false",
-              "description": "The mouse is over the carousel."
-            },
-            {
-              "kind": "field",
-              "name": "pageHidden",
-              "type": {
-                "text": "boolean"
-              },
-              "privacy": "private",
-              "default": "false",
-              "description": "The page is hidden."
-            },
-            {
-              "kind": "field",
-              "name": "rotationStarted",
-              "type": {
-                "text": "boolean"
-              },
-              "privacy": "private",
-              "default": "false",
-              "description": "Set once rotation has been decided at the first connection (reduced motion)."
-            },
-            {
-              "kind": "field",
-              "name": "timer",
-              "type": {
-                "text": "ReturnType<typeof setTimeout> | undefined"
-              },
-              "privacy": "private",
-              "default": "undefined"
+              "readonly": true,
+              "default": "new RotationController(this, { canRotate: () => this.slides.length > 1, advance: () => this.advanceRotation(), focus: 'stop', })",
+              "description": "Rotation (decision D), shared with Random Content in `src/internal/rotation.ts`: focus entering\nstops it until the rotation button (or `play()`) starts it again; hover and a hidden page\npause it; it starts stopped under reduced motion."
             },
             {
               "kind": "field",
@@ -3397,24 +3343,14 @@
             },
             {
               "kind": "method",
-              "name": "syncTimer",
+              "name": "advanceRotation",
               "privacy": "private",
               "return": {
                 "type": {
                   "text": "void"
                 }
               },
-              "description": "Restarts the timer for the shown slide while playing; stops it otherwise."
-            },
-            {
-              "kind": "method",
-              "name": "clearTimer",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
+              "description": "One rotation step: the next slide, `minnow-select` with `cause: 'rotation'`."
             },
             {
               "kind": "field",
@@ -3426,24 +3362,6 @@
             {
               "kind": "field",
               "name": "handleFocusin",
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "handlePointerenter",
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "handlePointerleave",
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "handleVisibility",
               "privacy": "private",
               "readonly": true
             },
@@ -3760,6 +3678,14 @@
           "name": "MinnowCarouselSlide",
           "declaration": {
             "name": "MinnowCarouselSlide",
+            "module": "src/components/carousel/carousel.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "rotationTick",
+          "declaration": {
+            "name": "rotationTick",
             "module": "src/components/carousel/carousel.ts"
           }
         },
@@ -5887,7 +5813,7 @@
                 "text": "string"
               },
               "default": "''",
-              "description": "Form field name.",
+              "description": "Form field name. `useDefault`: the empty default is not reflected, so the host gets no\n`name=\"\"` nobody wrote (CLAUDE.md section 5, reflected properties).",
               "attribute": "name",
               "reflects": true
             },
@@ -9972,7 +9898,7 @@
                 "text": "string"
               },
               "default": "''",
-              "description": "Form field name.",
+              "description": "Form field name. `useDefault`: the empty default is not reflected, so the host gets no\n`name=\"\"` nobody wrote (CLAUDE.md section 5, reflected properties).",
               "attribute": "name",
               "reflects": true
             },
@@ -11223,7 +11149,7 @@
                 "text": "string"
               },
               "default": "''",
-              "description": "Form field name.",
+              "description": "Form field name. `useDefault`: the empty default is not reflected, so the host gets no\n`name=\"\"` nobody wrote (CLAUDE.md section 5, reflected properties).",
               "attribute": "name",
               "reflects": true
             },
@@ -13170,7 +13096,7 @@
                 "text": "MinnowButtonVariant"
               },
               "default": "'default'",
-              "description": "The button's appearance, as on `<minnow-button>` (decision O): `default` (dark), `primary`,\n`success`, `warning`, or `danger`. The menu looks the same in each. An unknown value shows\n`default` and warns.",
+              "description": "The button's appearance, as on `<minnow-button>` (decision O): `default` (dark), `primary`,\n`success`, `warning`, or `danger`. The menu looks the same in each. An unknown value shows\n`default` and warns. The default is not reflected (`useDefault`), so the host gets no\n`variant` or `size` attribute nobody wrote (CLAUDE.md section 5, reflected properties).",
               "attribute": "variant",
               "reflects": true
             },
@@ -13581,7 +13507,7 @@
               "type": {
                 "text": "MinnowButtonVariant"
               },
-              "description": "The button's appearance, as on `<minnow-button>` (decision O): `default` (dark), `primary`,\n`success`, `warning`, or `danger`. The menu looks the same in each. An unknown value shows\n`default` and warns.",
+              "description": "The button's appearance, as on `<minnow-button>` (decision O): `default` (dark), `primary`,\n`success`, `warning`, or `danger`. The menu looks the same in each. An unknown value shows\n`default` and warns. The default is not reflected (`useDefault`), so the host gets no\n`variant` or `size` attribute nobody wrote (CLAUDE.md section 5, reflected properties).",
               "name": "variant",
               "default": "'default'",
               "fieldName": "variant"
@@ -16190,7 +16116,7 @@
                 "text": "string"
               },
               "default": "''",
-              "description": "Form field name.",
+              "description": "Form field name. `useDefault`: the empty default is not reflected, so the host gets no\n`name=\"\"` nobody wrote (CLAUDE.md section 5, reflected properties).",
               "attribute": "name",
               "reflects": true
             },
@@ -17507,7 +17433,7 @@
                 "text": "string"
               },
               "default": "''",
-              "description": "Form field name.",
+              "description": "Form field name. `useDefault`: the empty default is not reflected, so the host gets no\n`name=\"\"` nobody wrote (CLAUDE.md section 5, reflected properties).",
               "attribute": "name",
               "reflects": true
             },
@@ -17813,6 +17739,649 @@
           "declaration": {
             "name": "MinnowRadio",
             "module": "src/components/radio-group/radio.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/random-content/random-content.styles.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "styles",
+          "default": "css` :host { display: contents; --_minnow-random-content-animation-duration: var( --minnow-random-content-animation-duration, var(--minnow-motion-duration-medium) ); --_minnow-random-content-animation-easing: var( --minnow-random-content-animation-easing, var(--minnow-motion-easing) ); --_minnow-random-content-animation-distance: var( --minnow-random-content-animation-distance, var(--minnow-space-2) ); } :host([hidden]) { display: none; } [part='base'] { display: contents; } `",
+          "description": "Styles for minnow-random-content (random-content.visual.md).\n\nThe component draws nothing but the entrance animation: the host and `base` are\n`display: contents` in every state (decision I), so the chosen items lay themselves out in the\npage's own layout. With `autoplay`, the pause control is the page's own element (decision N).\n\nThe entrance animation is played from script (Web Animations), so it reads its values from the\nprivate properties below: each component token falling back to its semantic token. Reduced\nmotion zeroes `--minnow-motion-duration-medium` (src/tokens/tokens.css), so nothing enters; the\nscript also checks `prefers-reduced-motion`. Nothing else is drawn, so there is nothing to\nchange in forced colors."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "styles",
+          "declaration": {
+            "name": "styles",
+            "module": "src/components/random-content/random-content.styles.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/random-content/random-content.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "RANDOM_CONTENT_MODES",
+          "type": {
+            "text": "['unique', 'random', 'sequence']"
+          },
+          "default": "['unique', 'random', 'sequence']",
+          "description": "How the next set is chosen (random-content.spec.md, Modes)."
+        },
+        {
+          "kind": "variable",
+          "name": "RANDOM_CONTENT_ANIMATIONS",
+          "type": {
+            "text": "[\n  'none',\n  'fade',\n  'fade-up',\n  'fade-down',\n  'fade-start',\n  'fade-end',\n]"
+          },
+          "default": "[ 'none', 'fade', 'fade-up', 'fade-down', 'fade-start', 'fade-end', ]",
+          "description": "How newly shown items enter after a change. `start` / `end` follow the writing direction."
+        },
+        {
+          "kind": "function",
+          "name": "resetRandomContentWarnings",
+          "return": {
+            "type": {
+              "text": "void"
+            }
+          },
+          "description": "Forgets the once-per-page warnings. Tests only."
+        },
+        {
+          "kind": "class",
+          "description": "Shows one or more of its children, chosen at random, and optionally moves to another set on a\ntimer. Unchosen children aren't rendered, so they are out of the accessibility tree and the\nTab order, and nothing is written onto the author's elements. There is no WAI-ARIA APG pattern;\nrotation follows Carousel's rules (random-content.spec.md).\n\nWith `autoplay`, the page must provide a visible control, next to the element, that calls\n`pause()` and `play()` (WCAG 2.2.2; decision N).",
+          "name": "MinnowRandomContent",
+          "cssProperties": [
+            {
+              "description": "Entrance animation length; 0s skips it. Falls back to `--minnow-motion-duration-medium`.",
+              "name": "--minnow-random-content-animation-duration"
+            },
+            {
+              "description": "Entrance animation easing. Falls back to `--minnow-motion-easing`.",
+              "name": "--minnow-random-content-animation-easing"
+            },
+            {
+              "description": "How far a directional animation travels. Falls back to `--minnow-space-2`.",
+              "name": "--minnow-random-content-animation-distance"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "Root, around the slot that holds the chosen items; `display: contents`.",
+              "name": "base"
+            }
+          ],
+          "slots": [
+            {
+              "description": "Two or more interchangeable items. Only the chosen ones are rendered.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "shadowRootOptions",
+              "type": {
+                "text": "ShadowRootInit"
+              },
+              "static": true,
+              "default": "{ ...LitElement.shadowRootOptions, slotAssignment: 'manual', }",
+              "description": "Chosen items are assigned to the slot by script, so the author's elements get no attribute."
+            },
+            {
+              "kind": "field",
+              "name": "count",
+              "type": {
+                "text": "number"
+              },
+              "default": "1",
+              "description": "How many items are shown at once, clamped to [1, `items.length`].",
+              "attribute": "count"
+            },
+            {
+              "kind": "field",
+              "name": "mode",
+              "type": {
+                "text": "MinnowRandomContentMode"
+              },
+              "default": "'unique'",
+              "description": "How the next set is chosen. An unknown value reads as `unique` and warns once per page.",
+              "attribute": "mode",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "autoplay",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Moves to the next set every `interval`. The page must provide a pause control (decision N).",
+              "attribute": "autoplay",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "interval",
+              "type": {
+                "text": "number"
+              },
+              "default": "6000",
+              "description": "Milliseconds per set while rotating; at least 2000.",
+              "attribute": "interval"
+            },
+            {
+              "kind": "field",
+              "name": "animation",
+              "type": {
+                "text": "MinnowRandomContentAnimation"
+              },
+              "default": "'none'",
+              "description": "How newly shown items enter after a change. Not on the first choice; none under reduced motion.",
+              "attribute": "animation",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "selectedIndex",
+              "type": {
+                "text": "number"
+              },
+              "description": "Index of the set's first item among `items`; `-1` until chosen or with no items. Setting it\nshows that item and, with `count` above 1, the items after it, wrapping (they still show in\ndocument order). An out-of-range value is ignored with one warning per page. Not reflected.",
+              "attribute": "selected-index"
+            },
+            {
+              "kind": "field",
+              "name": "random",
+              "type": {
+                "text": "() => number"
+              },
+              "description": "The function used to choose, returning a number in [0, 1). For seeded tests and screenshots."
+            },
+            {
+              "kind": "field",
+              "name": "internals",
+              "type": {
+                "text": "ElementInternals"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "childObserver",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new MutationObserver(() => this.requestUpdate())",
+              "description": "Children added or removed: re-check the shown set (manual slots get no `slotchange` for them)."
+            },
+            {
+              "kind": "field",
+              "name": "shown",
+              "type": {
+                "text": "Element[]"
+              },
+              "privacy": "private",
+              "default": "[]",
+              "description": "The shown items in set order: a window's start first, a random set in document order."
+            },
+            {
+              "kind": "field",
+              "name": "lastStart",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "private",
+              "default": "0",
+              "description": "Index of the set's first item at the last change, so `sequence` can continue after a removal."
+            },
+            {
+              "kind": "field",
+              "name": "chosen",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false",
+              "description": "Set once the first choice is made; the choice is kept on reconnection (spec, Lifecycle)."
+            },
+            {
+              "kind": "field",
+              "name": "requestedIndex",
+              "type": {
+                "text": "number | undefined"
+              },
+              "privacy": "private",
+              "description": "A `selected-index` given before the first choice."
+            },
+            {
+              "kind": "field",
+              "name": "initialPending",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false",
+              "description": "The first choice is waiting for its `minnow-select` (`cause: 'initial'`, decision J2)."
+            },
+            {
+              "kind": "field",
+              "name": "rotation",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new RotationController(this, { canRotate: () => { const items = eligibleItems(this); return this.chosen && items.length > this.sizeFor(items); }, advance: () => this.advanceRotation(), focus: 'pause', })",
+              "description": "Rotation (decision M, Carousel's timing rules): focus inside and hover pause it and it resumes\nwhen they end; a hidden page pauses it; it starts paused under reduced motion. The page's own\ncontrol calls `pause()` and `play()` (decision N)."
+            },
+            {
+              "kind": "field",
+              "name": "focusedItem",
+              "type": {
+                "text": "Element | null"
+              },
+              "privacy": "private",
+              "default": "null",
+              "description": "The item that last had focus, to move focus on if a change hides or removes it (decision C)."
+            },
+            {
+              "kind": "field",
+              "name": "refocus",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false",
+              "description": "Set in `willUpdate` when the item holding focus is about to stop being shown."
+            },
+            {
+              "kind": "field",
+              "name": "shownOnce",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false",
+              "description": "Set after the first choice is on screen; later changes play the entrance animation."
+            },
+            {
+              "kind": "field",
+              "name": "running",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new Set<Animation>()",
+              "description": "Entrance animations still running (`:state(entering)`)."
+            },
+            {
+              "kind": "field",
+              "name": "playing",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Rotating right now (false while paused by focus, hover, `pause()`, reduced motion, or a hidden page).",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "items",
+              "type": {
+                "text": "Element[]"
+              },
+              "description": "The eligible children, in document order: element children except `<template>`, `<script>`, and `<style>`.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "selectedItems",
+              "type": {
+                "text": "Element[]"
+              },
+              "description": "The shown items, in document order.",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "next",
+              "return": {
+                "type": {
+                  "text": "Element[]"
+                }
+              },
+              "description": "Shows the next set by `mode` and returns the newly shown items, in document order. Does\nnothing before the first choice. Fires nothing."
+            },
+            {
+              "kind": "method",
+              "name": "play",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Starts or resumes rotation (with `autoplay`); overrides hover and focus pausing until `pause()`. Fires nothing."
+            },
+            {
+              "kind": "method",
+              "name": "pause",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Stops rotation until `play()`. Fires nothing."
+            },
+            {
+              "kind": "method",
+              "name": "advanceRotation",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "One rotation step: the next set by `mode`, then `minnow-select` with `cause: 'rotation'`."
+            },
+            {
+              "kind": "field",
+              "name": "handleFocusin",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "focusIncoming",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Focus after a change hid the focused item (decision C, amended 2026-12-06): the first\nfocusable element of the shown items; if they have none, the first shown item itself, with a\n`tabindex=\"-1\"` that Minnow writes and removes again on `blur`. Not the host: it is\n`display: contents`, which can't take focus in Chromium, Firefox, or WebKit (measured)."
+            },
+            {
+              "kind": "method",
+              "name": "playEntrance",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "items",
+                  "type": {
+                    "text": "Element[]"
+                  }
+                }
+              ],
+              "description": "The entrance animation (spec, Entrance animation): Web Animations on each newly shown item, so\nnothing is written onto it. One keyframe at offset 0, `opacity: 0` (and a `translate` for the\ndirectional values), animating to the item's own values. Skipped for `none`, under reduced\nmotion, and when the duration token computes to 0s or is missing. An inline item gets the\nplain fade (`translate` does nothing on an inline box)."
+            },
+            {
+              "kind": "method",
+              "name": "sizeFor",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "number"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "items",
+                  "type": {
+                    "text": "Element[]"
+                  }
+                }
+              ],
+              "description": "`count` as a whole number in [1, items.length]; anything that isn't a number reads as 1."
+            },
+            {
+              "kind": "method",
+              "name": "setShown",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "set",
+                  "type": {
+                    "text": "Element[]"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "chooseFirst",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "items",
+                  "type": {
+                    "text": "Element[]"
+                  }
+                }
+              ],
+              "description": "The first choice: a `selected-index` wins, then `mode` (spec, Lifecycle)."
+            },
+            {
+              "kind": "method",
+              "name": "refill",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "Element[]"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "items",
+                  "type": {
+                    "text": "Element[]"
+                  }
+                },
+                {
+                  "name": "kept",
+                  "type": {
+                    "text": "Element[]"
+                  }
+                }
+              ],
+              "description": "A new set after shown items were removed: keep the rest, and fill up to `count` by `mode`."
+            },
+            {
+              "kind": "method",
+              "name": "randomSet",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "Element[]"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "items",
+                  "type": {
+                    "text": "Element[]"
+                  }
+                },
+                {
+                  "name": "size",
+                  "type": {
+                    "text": "number"
+                  }
+                },
+                {
+                  "name": "keep",
+                  "type": {
+                    "text": "Element[]"
+                  }
+                },
+                {
+                  "name": "avoid",
+                  "type": {
+                    "text": "Element[] | null"
+                  }
+                }
+              ],
+              "description": "`size` distinct items at random, in document order, always including `keep`. With `avoid`\n(`unique` mode), never exactly that set when another one exists: one item is swapped out."
+            },
+            {
+              "kind": "method",
+              "name": "pick",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "number"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "n",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ],
+              "description": "A whole number in [0, n) from `random`, clamped in case it returns 1 or out of range."
+            }
+          ],
+          "events": [
+            {
+              "type": {
+                "text": "CustomEvent<MinnowRandomContentSelectEventDetail>"
+              },
+              "description": "The first choice is shown (`cause: 'initial'`, once), or automatic rotation shows a new set (`cause: 'rotation'`). `detail: { items, index, cause }`.",
+              "name": "minnow-select"
+            }
+          ],
+          "attributes": [
+            {
+              "type": {
+                "text": "number"
+              },
+              "description": "How many items are shown at once, clamped to [1, `items.length`].",
+              "name": "count",
+              "default": "1",
+              "fieldName": "count"
+            },
+            {
+              "type": {
+                "text": "MinnowRandomContentMode"
+              },
+              "description": "How the next set is chosen. An unknown value reads as `unique` and warns once per page.",
+              "name": "mode",
+              "default": "'unique'",
+              "fieldName": "mode"
+            },
+            {
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Moves to the next set every `interval`. The page must provide a pause control (decision N).",
+              "name": "autoplay",
+              "default": "false",
+              "fieldName": "autoplay"
+            },
+            {
+              "type": {
+                "text": "number"
+              },
+              "description": "Milliseconds per set while rotating; at least 2000.",
+              "name": "interval",
+              "default": "6000",
+              "fieldName": "interval"
+            },
+            {
+              "type": {
+                "text": "MinnowRandomContentAnimation"
+              },
+              "description": "How newly shown items enter after a change. Not on the first choice; none under reduced motion.",
+              "name": "animation",
+              "default": "'none'",
+              "fieldName": "animation"
+            },
+            {
+              "type": {
+                "text": "number"
+              },
+              "description": "Index of the set's first item among `items`; `-1` until chosen or with no items. Setting it\nshows that item and, with `count` above 1, the items after it, wrapping (they still show in\ndocument order). An out-of-range value is ignored with one warning per page. Not reflected.",
+              "name": "selected-index",
+              "fieldName": "selectedIndex"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "summary": "Random Content. Spec: src/components/random-content/random-content.spec.md",
+          "tagName": "minnow-random-content",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "rotationTick",
+          "declaration": {
+            "name": "rotationTick",
+            "module": "src/components/random-content/random-content.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "RANDOM_CONTENT_MODES",
+          "declaration": {
+            "name": "RANDOM_CONTENT_MODES",
+            "module": "src/components/random-content/random-content.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "RANDOM_CONTENT_ANIMATIONS",
+          "declaration": {
+            "name": "RANDOM_CONTENT_ANIMATIONS",
+            "module": "src/components/random-content/random-content.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "resetRandomContentWarnings",
+          "declaration": {
+            "name": "resetRandomContentWarnings",
+            "module": "src/components/random-content/random-content.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "MinnowRandomContent",
+          "declaration": {
+            "name": "MinnowRandomContent",
+            "module": "src/components/random-content/random-content.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "minnow-random-content",
+          "declaration": {
+            "name": "MinnowRandomContent",
+            "module": "src/components/random-content/random-content.ts"
           }
         }
       ]
@@ -19684,7 +20253,7 @@
                 "text": "string"
               },
               "default": "''",
-              "description": "Form field name.",
+              "description": "Form field name. `useDefault`: the empty default is not reflected, so the host gets no\n`name=\"\"` nobody wrote (CLAUDE.md section 5, reflected properties).",
               "attribute": "name",
               "reflects": true
             },
@@ -20989,7 +21558,7 @@
                 "text": "string"
               },
               "default": "''",
-              "description": "Form field name.",
+              "description": "Form field name. `useDefault`: the empty default is not reflected, so the host gets no\n`name=\"\"` nobody wrote (CLAUDE.md section 5, reflected properties).",
               "attribute": "name",
               "reflects": true
             },
@@ -24252,7 +24821,7 @@
                 "text": "string"
               },
               "default": "''",
-              "description": "Form field name.",
+              "description": "Form field name. `useDefault`: the empty default is not reflected, so the host gets no\n`name=\"\"` nobody wrote (CLAUDE.md section 5, reflected properties).",
               "attribute": "name",
               "reflects": true
             },
@@ -29273,6 +29842,54 @@
           "declaration": {
             "name": "MinnowFileUploadRejectionFormatter",
             "module": "./components/file-upload/file-upload.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "MinnowRandomContent",
+          "declaration": {
+            "name": "MinnowRandomContent",
+            "module": "./components/random-content/random-content.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "RANDOM_CONTENT_MODES",
+          "declaration": {
+            "name": "RANDOM_CONTENT_MODES",
+            "module": "./components/random-content/random-content.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "RANDOM_CONTENT_ANIMATIONS",
+          "declaration": {
+            "name": "RANDOM_CONTENT_ANIMATIONS",
+            "module": "./components/random-content/random-content.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "MinnowRandomContentMode",
+          "declaration": {
+            "name": "MinnowRandomContentMode",
+            "module": "./components/random-content/random-content.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "MinnowRandomContentAnimation",
+          "declaration": {
+            "name": "MinnowRandomContentAnimation",
+            "module": "./components/random-content/random-content.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "MinnowRandomContentSelectEventDetail",
+          "declaration": {
+            "name": "MinnowRandomContentSelectEventDetail",
+            "module": "./components/random-content/random-content.js"
           }
         },
         {

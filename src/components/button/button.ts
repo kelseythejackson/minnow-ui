@@ -1,4 +1,4 @@
-import { LitElement, html, nothing } from 'lit';
+import { LitElement, html, nothing, type ComplexAttributeConverter } from 'lit';
 import { customElement, property, state } from 'lit/decorators.js';
 import { FormAssociatedMixin } from '../../internal/form-associated.js';
 import { resetForm, submitForm } from '../../internal/form-actions.js';
@@ -9,6 +9,24 @@ import { styles } from './button.styles.js';
 
 /** Values accepted by `MinnowButton.type`. */
 export type MinnowButtonType = 'submit' | 'reset' | 'button';
+
+const BUTTON_TYPES: readonly string[] = ['submit', 'reset', 'button'];
+
+/**
+ * `type` as native HTML reads its enumerated attribute: case-insensitive, and an unknown or
+ * missing value reads as the default (`'button'` here, decision 1).
+ */
+function normalizeType(value: string | null | undefined): MinnowButtonType {
+  const lower = value?.toLowerCase();
+  return lower !== undefined && BUTTON_TYPES.includes(lower)
+    ? (lower as MinnowButtonType)
+    : 'button';
+}
+
+const typeConverter: ComplexAttributeConverter<MinnowButtonType> = {
+  fromAttribute: (value: string | null): MinnowButtonType => normalizeType(value),
+  toAttribute: (value: MinnowButtonType): string => value,
+};
 
 import {
   BUTTON_SIZES,
@@ -93,11 +111,26 @@ export class MinnowButton extends FormAssociatedMixin(LitElement) {
   @state() private hasStart = false;
   @state() private hasEnd = false;
 
-  /** What a click does in a form. Defaults to `'button'`, unlike native `<button>`. */
-  @property({ reflect: true }) type: MinnowButtonType = 'button';
+  // `useDefault`: the defaults of `type`, `value`, `variant`, and `size` are not reflected, so
+  // the host gets no attributes nobody wrote and an author's value is never rewritten (CLAUDE.md
+  // section 5, reflected properties; section 6, variants: the default is unattributed). Removing
+  // the attribute restores the default.
+  private typeValue: MinnowButtonType = 'button';
+
+  /**
+   * What a click does in a form. Defaults to `'button'`, unlike native `<button>`. As natively, the
+   * value ignores case (`SUBMIT` is `submit`) and an unknown value reads as the default.
+   */
+  @property({ reflect: true, useDefault: true, converter: typeConverter })
+  get type(): MinnowButtonType {
+    return this.typeValue;
+  }
+  set type(value: MinnowButtonType) {
+    this.typeValue = normalizeType(value);
+  }
 
   /** Value sent with `name` when this button submits the form. */
-  @property({ reflect: true }) value = '';
+  @property({ reflect: true, useDefault: true }) value = '';
 
   /** Accessible name when the visible content is not enough, e.g. icon-only buttons. */
   @property() label?: string;
@@ -115,6 +148,7 @@ export class MinnowButton extends FormAssociatedMixin(LitElement) {
    */
   @property({
     reflect: true,
+    useDefault: true,
     converter: variantConverter('minnow-button', BUTTON_VARIANTS, 'default'),
   })
   variant: MinnowButtonVariant = 'default';
@@ -126,6 +160,7 @@ export class MinnowButton extends FormAssociatedMixin(LitElement) {
    */
   @property({
     reflect: true,
+    useDefault: true,
     converter: variantConverter('minnow-button', BUTTON_SIZES, 'm', 'size'),
   })
   size: MinnowButtonSize = 'm';

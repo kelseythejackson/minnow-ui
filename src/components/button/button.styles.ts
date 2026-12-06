@@ -19,8 +19,8 @@ import { css } from 'lit';
  * Shape: flat, with no shadow by default (`--minnow-button-shadow` and
  * `--minnow-button-shadow-active` are hooks for themes that want one). Hover, pressed, and
  * disabled each change the background, and a pressed toggle also turns its border into an inner
- * ring, so state is not color alone. The minimum block size is
- * `--minnow-size-control-min` (40px), so a button lines up with text fields and selects.
+ * ring, so state is not color alone. The minimum block size comes from the size
+ * (`--minnow-size-control-min`, 40px, at `m`), so a default button lines up with text fields.
  *
  * Motion: background, border, text colors, and the shadow ease over
  * `--minnow-motion-duration-short`. The motion tokens are 0s under prefers-reduced-motion
@@ -184,23 +184,33 @@ export const styles = css`
     outline-style: none;
   }
 
-  /* Disabled: own attribute or a disabled ancestor (the inner button carries both). */
-  [part='base']:disabled {
+  /* Disabled: own attribute or a disabled ancestor (the inner button carries both). The second
+     selector outranks the pressed rule above (0,4,0), so a disabled pressed toggle looks disabled
+     instead of showing the pressed fill under disabled text (1.19:1, found in the 2026-12-05
+     audit). It keeps its inner ring, in the disabled text color, so pressed still shows. */
+  [part='base']:disabled,
+  :host([toggle][pressed]) [part='base']:disabled {
     background-color: var(--minnow-button-bg-disabled, var(--minnow-color-disabled-bg));
     color: var(--minnow-button-fg-disabled, var(--minnow-color-disabled-fg));
     box-shadow: none;
     cursor: not-allowed;
   }
 
+  :host([toggle][pressed]) [part='base']:disabled {
+    border-color: var(--minnow-button-fg-disabled, var(--minnow-color-disabled-fg));
+  }
+
   /*
    * Forced colors: the native button already gets ButtonText / ButtonFace. Give it a visible
-   * edge, show pressed with Highlight, and use GrayText for disabled. System colors are set only
+   * edge, show pressed with Highlight, and use GrayText on ButtonFace for disabled (a disabled
+ * pressed toggle too, with a GrayText ring, not Highlight). System colors are set only
    * as token values (CLAUDE.md section 4). The key shadow is removed directly, not through a
    * token an author can override (CLAUDE.md section 5, Forced colors row).
    */
   @media (forced-colors: active) {
     :host {
       --minnow-button-border-color: ButtonBorder;
+      --minnow-button-bg-disabled: ButtonFace;
       --minnow-button-fg-disabled: GrayText;
     }
 

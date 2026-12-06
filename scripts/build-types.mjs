@@ -26,6 +26,8 @@ const BUILT_IN = new Set([
   'CustomEvent',
   'Element',
   'Event',
+  'File',
+  'FileList',
   'HTMLAnchorElement',
   'HTMLElement',
   'HTMLFormElement',

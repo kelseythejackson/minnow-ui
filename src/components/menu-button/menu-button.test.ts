@@ -924,7 +924,7 @@ describe('minnow-menu-button styling', () => {
 
   it('variant: the same tones as <minnow-button>, 4.5:1 text; the menu looks the same in each', async () => {
     const { el } = await menuFixture();
-    await expect(el.getAttribute('variant')).to.equal('default');
+    await expect([el.variant, el.getAttribute('variant')].join()).to.equal('default,');
     const menuBg = getComputedStyle(part(el, 'menu')!).backgroundColor;
     const seen: string[] = [];
     for (const [variant, token] of [
@@ -974,6 +974,26 @@ describe('minnow-menu-button styling', () => {
     await expect(warnings.every((w) => w.includes('minnow-menu-button'))).to.equal(true);
   });
 
+  it("writes no default variant, size, or item type onto the hosts; keeps an author's value", async () => {
+    const { el, items } = await menuFixture();
+    await expect(
+      [el.hasAttribute('variant'), el.hasAttribute('size'), el.variant, el.size].join(),
+    ).to.equal('false,false,default,m');
+    const normal = items.find((i) => i.type === 'normal')!;
+    await expect(normal.hasAttribute('type')).to.equal(false);
+    const warn = console.warn;
+    console.warn = () => {};
+    try {
+      const { el: authored } = await menuFixture('variant="ghost" size="huge"');
+      await expect(
+        [authored.getAttribute('variant'), authored.getAttribute('size')].join(),
+      ).to.equal('ghost,huge');
+      await expect([authored.variant, authored.size].join()).to.equal('default,m');
+    } finally {
+      console.warn = warn;
+    }
+  });
+
   it('size: block size, padding, text, and chevron per step; aliases match; items keep their size', async () => {
     const { el } = await menuFixture('open');
     const item = el.querySelector('minnow-menu-item')!;
@@ -986,7 +1006,7 @@ describe('minnow-menu-button styling', () => {
       return `${s.minBlockSize} ${s.paddingInlineStart} ${s.fontSize} ${chevron}`;
     };
     const pageFont = getComputedStyle(el).fontSize;
-    await expect(el.getAttribute('size')).to.equal('m');
+    await expect([el.size, el.getAttribute('size')].join()).to.equal('m,');
     const rows = [];
     for (const size of ['xs', 's', 'm', 'l', 'xl']) rows.push(`${size} ${await measure(size)}`);
     await expect(rows).to.deep.equal([

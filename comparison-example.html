@@ -50,9 +50,8 @@
       <h1>Comparison test page</h1>
       <p>
         Stage 9 test page, generated from
-        <code>src/components/comparison/comparison.docs.md</code>. Scenarios and
-        steps: <code>src/components/comparison/comparison.spec.md</code>, "Screen
-        reader results".
+        <code>src/components/comparison/comparison.docs.md</code>. Scenarios and steps:
+        <code>src/components/comparison/comparison.spec.md</code>, "Screen reader results".
       </p>
       <p><input aria-label="Start here" /></p>
       <div class="stage9-example">
@@ -126,7 +125,12 @@
       </div>
       <div class="stage9-example">
         <h2 class="stage9-label">Example: vertical</h2>
-        <minnow-comparison orientation="vertical" position="40" before-label="Night" after-label="Day">
+        <minnow-comparison
+          orientation="vertical"
+          position="40"
+          before-label="Night"
+          after-label="Day"
+        >
           <svg
             slot="before"
             role="img"
@@ -187,7 +191,8 @@
 
         <script>
           const tuned = document.querySelector('#tuned-comparison');
-          tuned.valueFormatter = (position) => `${position}% original, ${100 - position}% corrected`;
+          tuned.valueFormatter = (position) =>
+            `${position}% original, ${100 - position}% corrected`;
           tuned.addEventListener('change', () => {
             document.querySelector('#tuned-position').textContent =
               `Showing ${tuned.position}% of the original`;

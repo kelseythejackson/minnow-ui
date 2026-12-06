@@ -902,6 +902,26 @@ export const components = [
     ],
     preview: null,
   },
+  {
+    name: 'random-content',
+    title: 'Random Content',
+    group: 'Content',
+    summary: 'One or more of its children, chosen at random, with optional timed rotation.',
+    pattern: {
+      name: 'None (rotation follows Carousel)',
+      url: 'https://www.w3.org/WAI/ARIA/apg/patterns/carousel/',
+    },
+    native: 'None; the chosen children are assigned to a slot, the rest are not rendered',
+    forms: 'None; minnow-select reports the first choice and each rotation step',
+    keys: [[['Tab'], 'Through the shown items’ controls only; the others are skipped']],
+    semantics: [
+      ['Role', 'None of its own; each item keeps its own semantics'],
+      ['Unshown items', 'Not in the accessibility tree, the Tab order, or find-in-page'],
+      ['Rotation', 'Pauses for focus and the mouse, starts paused for reduced motion'],
+      ['Pause control', 'Your page’s own button, next to the element (WCAG 2.2.2)'],
+    ],
+    preview: null,
+  },
 ];
 
 /** Planned components, in build order (docs/backlog.md, "Build order"). */

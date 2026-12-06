@@ -3,6 +3,15 @@ import { expect, fixture } from '@open-wc/testing';
 import { emulateMedia, sendKeys, sendMouse } from '@web/test-runner-commands';
 import { MinnowCard } from './card.js';
 
+// Plain buttons the tests use as filler content. WebKit on Linux draws a native button in a
+// dark color scheme as white on #c0c0c0 (1.81:1), which fails axe in the dark-theme tests;
+// macOS WebKit, Chromium, and Firefox don't (CLAUDE.md section 5, "All (testing, Linux)").
+const FILLER_BUTTONS = `button {
+  color: var(--minnow-color-text, CanvasText);
+  background: var(--minnow-color-surface, Canvas);
+  border: 1px solid currentColor;
+}`;
+
 /** The host's ElementInternals, where the optional article role lives (private in the class). */
 function internalsOf(el: MinnowCard): ElementInternals {
   return (el as unknown as { internals: ElementInternals }).internals;
@@ -609,6 +618,7 @@ describe('minnow-card', () => {
         recipe.textContent = `
           .linked [slot='heading'] a::after { content: ''; position: absolute; inset: 0; }
           .linked > :not([slot='heading'], [slot='media']) { position: relative; z-index: 1; }
+          ${FILLER_BUTTONS}
         `;
         wrapper.prepend(recipe);
         for (const c of wrapper.querySelectorAll('minnow-card')) await settle(c);

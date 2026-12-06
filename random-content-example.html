@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Random Content test page</title>
+    <link rel="stylesheet" href="/src/tokens/tokens.css" />
+    <link rel="stylesheet" href="/src/utilities/layout.css" />
+    <link rel="stylesheet" href="/src/utilities/style.css" />
+    <style>
+      body {
+        font-family: system-ui, sans-serif;
+        line-height: 1.5;
+        margin: 0;
+        padding: 1rem;
+        color: var(--minnow-color-text);
+        background: var(--minnow-color-surface);
+      }
+      main {
+        max-inline-size: 48rem;
+        margin-inline: auto;
+      }
+      .stage9-example {
+        margin-block: 2rem;
+        padding-block-start: 1rem;
+        border-block-start: 1px solid var(--minnow-color-border-subtle);
+      }
+      .stage9-label {
+        font-size: 1.25rem;
+        margin: 0 0 0.75rem;
+      }
+    </style>
+    <script type="importmap">
+      {
+        "imports": {
+          "lit": "/node_modules/lit/index.js",
+          "lit/": "/node_modules/lit/",
+          "lit-html": "/node_modules/lit-html/lit-html.js",
+          "lit-html/": "/node_modules/lit-html/",
+          "lit-element/": "/node_modules/lit-element/",
+          "@lit/reactive-element": "/node_modules/@lit/reactive-element/reactive-element.js",
+          "@lit/reactive-element/": "/node_modules/@lit/reactive-element/"
+        }
+      }
+    </script>
+    <script type="module" src="/dist/index.js"></script>
+  </head>
+  <body>
+    <main>
+      <h1>Random Content test page</h1>
+      <p>
+        Stage 9 test page, generated from
+        <code>src/components/random-content/random-content.docs.md</code> (twelve examples, in
+        order), plus five test sections (T1–T5). Scenarios and steps:
+        <code>src/components/random-content/random-content.spec.md</code>, "Screen reader results".
+      </p>
+      <p><input aria-label="Start here" /></p>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: default</h2>
+        <aside
+          aria-labelledby="tip-heading"
+          class="mn-stack mn-border mn-rounded--md"
+          style="padding: 1rem 1.5rem"
+        >
+          <h3 id="tip-heading">Did you know?</h3>
+          <minnow-random-content>
+            <p>Press Tab to move to the next link or button, and Shift + Tab to move back.</p>
+            <p>Space scrolls the page down; Shift + Space scrolls it up.</p>
+            <p>Control + F (Command + F on a Mac) finds words on the page.</p>
+            <p>Control + plus (Command + plus) zooms in; Control + 0 resets the zoom.</p>
+          </minnow-random-content>
+        </aside>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: count</h2>
+        <ul
+          class="mn-cluster mn-gap--2"
+          style="list-style: none; padding: 0; margin: 0"
+          aria-label="Featured makers"
+        >
+          <minnow-random-content count="3">
+            <li class="mn-border mn-rounded--md" style="padding: 0.5rem 1rem">Fern Pottery</li>
+            <li class="mn-border mn-rounded--md" style="padding: 0.5rem 1rem">Larch Joinery</li>
+            <li class="mn-border mn-rounded--md" style="padding: 0.5rem 1rem">Moss Textiles</li>
+            <li class="mn-border mn-rounded--md" style="padding: 0.5rem 1rem">Birch Bindery</li>
+            <li class="mn-border mn-rounded--md" style="padding: 0.5rem 1rem">Alder Glass</li>
+            <li class="mn-border mn-rounded--md" style="padding: 0.5rem 1rem">Rowan Leather</li>
+          </minnow-random-content>
+        </ul>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: inline</h2>
+        <p>
+          Today's featured color is
+          <minnow-random-content
+            ><strong>teal</strong><strong>coral</strong
+            ><strong>ochre</strong></minnow-random-content
+          >.
+        </p>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: sequence</h2>
+        <div class="mn-stack mn-gap--2">
+          <div role="status" class="mn-border mn-rounded--md" style="padding: 1rem 1.5rem">
+            <minnow-random-content id="facts" mode="sequence">
+              <p style="margin: 0">Octopuses have three hearts.</p>
+              <p style="margin: 0">A group of flamingos is called a flamboyance.</p>
+              <p style="margin: 0">Honey found in ancient tombs can still be eaten.</p>
+            </minnow-random-content>
+          </div>
+          <minnow-button id="facts-next">Show another fact</minnow-button>
+        </div>
+        <script>
+          document.querySelector('#facts-next').addEventListener('click', () => {
+            document.querySelector('#facts').next();
+          });
+        </script>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: animation</h2>
+        <div class="mn-stack mn-gap--3">
+          <minnow-select id="anim-choice" label="Animation" value="fade-up">
+            <minnow-option value="fade">fade</minnow-option>
+            <minnow-option value="fade-up">fade-up</minnow-option>
+            <minnow-option value="fade-down">fade-down</minnow-option>
+            <minnow-option value="fade-start">fade-start</minnow-option>
+            <minnow-option value="fade-end">fade-end</minnow-option>
+            <minnow-option value="none">none</minnow-option>
+          </minnow-select>
+          <div class="mn-border mn-rounded--md" style="padding: 1rem 1.5rem; overflow: hidden">
+            <minnow-random-content id="anim" animation="fade-up">
+              <p style="margin: 0">“Simplicity is the ultimate sophistication.”</p>
+              <p style="margin: 0">“Less, but better.”</p>
+              <p style="margin: 0">“Make it work, make it right, make it fast.”</p>
+            </minnow-random-content>
+          </div>
+          <minnow-button id="anim-next">Show another quote</minnow-button>
+        </div>
+        <script>
+          {
+            const quotes = document.querySelector('#anim');
+            document.querySelector('#anim-choice').addEventListener('change', (event) => {
+              quotes.animation = event.target.value;
+            });
+            document.querySelector('#anim-next').addEventListener('click', () => quotes.next());
+          }
+        </script>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: autoplay</h2>
+        <div class="mn-stack mn-gap--2">
+          <div class="mn-border mn-rounded--md" style="padding: 1rem 1.5rem; min-block-size: 3lh">
+            <minnow-random-content id="news" autoplay mode="sequence" animation="fade">
+              <p style="margin: 0"><strong>New:</strong> hand-thrown mugs from local makers.</p>
+              <p style="margin: 0"><strong>This week:</strong> 20% off garden tools.</p>
+              <p style="margin: 0"><strong>Always:</strong> free returns for thirty days.</p>
+            </minnow-random-content>
+          </div>
+          <minnow-button id="news-toggle">Pause</minnow-button>
+        </div>
+        <script>
+          {
+            const news = document.querySelector('#news');
+            const toggle = document.querySelector('#news-toggle');
+            customElements.whenDefined('minnow-random-content').then(async () => {
+              await news.updateComplete;
+              // Starts "Play" for people who prefer reduced motion.
+              let on = news.playing;
+              toggle.textContent = on ? 'Pause' : 'Play';
+              toggle.addEventListener('click', () => {
+                on = !on;
+                if (on) news.play();
+                else news.pause();
+                toggle.textContent = on ? 'Pause' : 'Play';
+              });
+            });
+          }
+        </script>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: selected-index</h2>
+        <minnow-random-content selected-index="2">
+          <p>Good morning.</p>
+          <p>Good afternoon.</p>
+          <p>Good evening.</p>
+        </minnow-random-content>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: events</h2>
+        <minnow-random-content id="greeting">
+          <p>Hello!</p>
+          <p>Hi there!</p>
+          <p>Welcome back!</p>
+        </minnow-random-content>
+        <p id="greeting-log">Waiting for the choice…</p>
+        <script>
+          {
+            const greeting = document.querySelector('#greeting');
+            const log = document.querySelector('#greeting-log');
+            let seen = false;
+            greeting.addEventListener('minnow-select', (event) => {
+              seen = true;
+              const { items, index, cause } = event.detail;
+              log.textContent = `${cause}: item ${index}, “${items[0].textContent}”`;
+            });
+            // For listeners added late (a framework mounting after the element is defined):
+            customElements.whenDefined('minnow-random-content').then(async () => {
+              await greeting.updateComplete;
+              if (!seen) log.textContent = `Showing item ${greeting.selectedIndex}`;
+            });
+          }
+        </script>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: no-js</h2>
+        <style>
+          minnow-random-content:not(:defined) > :not(:first-child) {
+            display: none;
+          }
+        </style>
+        <minnow-random-content>
+          <p>First item: shown before the script loads, and without JavaScript.</p>
+          <p>Second item.</p>
+          <p>Third item.</p>
+        </minnow-random-content>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: empty</h2>
+        <style>
+          .maybe-quote:has(minnow-random-content:state(empty)) {
+            display: none;
+          }
+        </style>
+        <p>The box below is hidden, because its element has no items.</p>
+        <blockquote class="maybe-quote mn-border mn-rounded--md" style="padding: 1rem 1.5rem">
+          <minnow-random-content></minnow-random-content>
+        </blockquote>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: rtl</h2>
+        <div dir="rtl" lang="ar" class="mn-stack mn-gap--2">
+          <div class="mn-border mn-rounded--md" style="padding: 1rem 1.5rem; overflow: hidden">
+            <minnow-random-content id="rtl-tips" animation="fade-start" mode="sequence">
+              <p style="margin: 0">اضغط Tab للانتقال إلى الرابط التالي.</p>
+              <p style="margin: 0">اضغط مسافة لتمرير الصفحة إلى الأسفل.</p>
+              <p style="margin: 0">اضغط Control + F للبحث في الصفحة.</p>
+            </minnow-random-content>
+          </div>
+          <minnow-button id="rtl-next">نصيحة أخرى</minnow-button>
+        </div>
+        <script>
+          document.querySelector('#rtl-next').addEventListener('click', () => {
+            document.querySelector('#rtl-tips').next();
+          });
+        </script>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">Example: theming-tokens</h2>
+        <style>
+          .slow-quotes {
+            --minnow-random-content-animation-duration: 600ms;
+            --minnow-random-content-animation-distance: var(--minnow-space-6);
+            --minnow-random-content-animation-easing: cubic-bezier(0.2, 0.8, 0.2, 1);
+          }
+        </style>
+        <div class="mn-stack mn-gap--2">
+          <div class="mn-border mn-rounded--md" style="padding: 1rem 1.5rem; overflow: hidden">
+            <minnow-random-content
+              id="slow"
+              class="slow-quotes"
+              animation="fade-up"
+              mode="sequence"
+            >
+              <p style="margin: 0">“Well begun is half done.”</p>
+              <p style="margin: 0">“Little by little, one travels far.”</p>
+              <p style="margin: 0">“Measure twice, cut once.”</p>
+            </minnow-random-content>
+          </div>
+          <minnow-button id="slow-next">Show another</minnow-button>
+        </div>
+        <script>
+          document.querySelector('#slow-next').addEventListener('click', () => {
+            document.querySelector('#slow').next();
+          });
+        </script>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">T1: rotating links (focus pauses rotation)</h2>
+        <p>Rotates every 3 seconds. Tab to the link: rotation pauses while focus is in it.</p>
+        <minnow-random-content id="t1" autoplay interval="3000" mode="sequence">
+          <p><a href="#t1-a">Read the alpha guide</a></p>
+          <p><a href="#t1-b">Read the bravo guide</a></p>
+          <p><a href="#t1-c">Read the charlie guide</a></p>
+        </minnow-random-content>
+        <button type="button" id="t1-toggle">Pause</button>
+        <script>
+          {
+            const el = document.querySelector('#t1');
+            const toggle = document.querySelector('#t1-toggle');
+            customElements.whenDefined('minnow-random-content').then(async () => {
+              await el.updateComplete;
+              let on = el.playing;
+              toggle.textContent = on ? 'Pause' : 'Play';
+              toggle.addEventListener('click', () => {
+                on = !on;
+                if (on) el.play();
+                else el.pause();
+                toggle.textContent = on ? 'Pause' : 'Play';
+              });
+            });
+          }
+        </script>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">T2: focus moves to the new item's link (decision C)</h2>
+        <p>
+          Press the link. Three seconds later the item changes from code, and focus moves to the new
+          link.
+        </p>
+        <minnow-random-content id="t2" mode="sequence">
+          <p><a href="#t2" id="t2-a">Delta: press me, then wait</a></p>
+          <p><a href="#t2" id="t2-b">Echo: focus landed here</a></p>
+        </minnow-random-content>
+        <script>
+          document.querySelector('#t2-a').addEventListener('click', (event) => {
+            event.preventDefault();
+            setTimeout(() => document.querySelector('#t2').next(), 3000);
+          });
+        </script>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">T3: focus moves to the new item itself (decision C, amended)</h2>
+        <p>
+          Press the link. Three seconds later the item changes to one with no link, and focus moves
+          to it.
+        </p>
+        <minnow-random-content id="t3" mode="sequence">
+          <p><a href="#t3" id="t3-a">Foxtrot: press me, then wait</a></p>
+          <p>Golf: this paragraph has focus now.</p>
+        </minnow-random-content>
+        <script>
+          document.querySelector('#t3-a').addEventListener('click', (event) => {
+            event.preventDefault();
+            setTimeout(() => document.querySelector('#t3').next(), 3000);
+          });
+        </script>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">T4: unshown links, words, and lazy images</h2>
+        <p>
+          Only "Hotel" shows. The others' links, words, and lazy images must not be reachable or
+          loaded.
+        </p>
+        <p>
+          The items are inserted after the element is defined (the order the docs recommend), so the
+          unshown lazy images must not load: check the network panel for
+          <code>random-content-should-not-load.png</code>.
+        </p>
+        <div id="t4-slot"></div>
+        <template id="t4-template">
+          <minnow-random-content selected-index="0">
+            <figure>
+              <img
+                loading="lazy"
+                width="160"
+                height="90"
+                alt="Hotel: a blue square"
+                src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 9'%3E%3Crect width='16' height='9' fill='%233a6ea5'/%3E%3C/svg%3E"
+              />
+              <figcaption><a href="#t4-hotel">Hotel link</a> quokkahotel</figcaption>
+            </figure>
+            <figure>
+              <img
+                loading="lazy"
+                width="160"
+                height="90"
+                alt="India: should never load"
+                src="/random-content-should-not-load.png?india"
+              />
+              <figcaption><a href="#t4-india">India link</a> quokkaindia</figcaption>
+            </figure>
+            <figure>
+              <img
+                loading="lazy"
+                width="160"
+                height="90"
+                alt="Juliet: should never load"
+                src="/random-content-should-not-load.png?juliet"
+              />
+              <figcaption><a href="#t4-juliet">Juliet link</a> quokkajuliet</figcaption>
+            </figure>
+          </minnow-random-content>
+        </template>
+        <script>
+          customElements.whenDefined('minnow-random-content').then(() => {
+            document
+              .querySelector('#t4-slot')
+              .append(document.querySelector('#t4-template').content.cloneNode(true));
+          });
+        </script>
+      </div>
+      <div class="stage9-example">
+        <h2 class="stage9-label">T5: baseline, a native paragraph with the same text</h2>
+        <p>Today's featured color is <strong>coral</strong>.</p>
+      </div>
+      <p><input aria-label="End here" /></p>
+    </main>
+  </body>
+</html>

@@ -62,8 +62,11 @@ export function FormAssociatedMixin<T extends Constructor<LitElement>>(
     /** Disables the control: removes it from the tab order and blocks activation. */
     @property({ type: Boolean, reflect: true }) disabled = false;
 
-    /** Form field name. */
-    @property({ reflect: true }) name = '';
+    /**
+     * Form field name. `useDefault`: the empty default is not reflected, so the host gets no
+     * `name=""` nobody wrote (CLAUDE.md section 5, reflected properties).
+     */
+    @property({ reflect: true, useDefault: true }) name = '';
 
     override connectedCallback(): void {
       super.connectedCallback();

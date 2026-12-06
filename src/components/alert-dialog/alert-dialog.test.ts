@@ -6,6 +6,21 @@ import { MinnowAlertDialog } from './alert-dialog.js';
 import '../dialog/dialog.js';
 import '../button/button.js';
 
+// Plain buttons the tests use as filler content. WebKit on Linux draws a native button in a
+// dark color scheme as white on #c0c0c0 (1.81:1), which fails axe in the dark-theme tests;
+// macOS WebKit, Chromium, and Firefox don't (CLAUDE.md section 5, "All (testing, Linux)").
+const FILLER_BUTTONS = `button {
+  color: var(--minnow-color-text, CanvasText);
+  background: var(--minnow-color-surface, Canvas);
+  border: 1px solid currentColor;
+}`;
+
+function fillerButtonStyle(): HTMLStyleElement {
+  const style = document.createElement('style');
+  style.textContent = FILLER_BUTTONS;
+  return style;
+}
+
 const nativeDialog = (el: Element) => el.shadowRoot!.querySelector('dialog')!;
 
 /** Lit renders, then the top layer changes: a frame later. */
@@ -570,6 +585,7 @@ describe('minnow-alert-dialog axe, more variants', () => {
       ['', `<h2 slot="heading">Terms changed</h2><p>${long}</p><button slot="footer">OK</button>`],
     ]) {
       const { wrapper, el } = await openAlertDialog(attrs, content);
+      wrapper.append(fillerButtonStyle());
       await expect(wrapper).to.be.accessible();
       el.hide();
       await settle(el);
