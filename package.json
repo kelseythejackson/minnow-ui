@@ -176,6 +176,10 @@
       "types": "./dist/components/link/link.d.ts",
       "default": "./dist/components/link/link.js"
     },
+    "./random-content": {
+      "types": "./dist/components/random-content/random-content.d.ts",
+      "default": "./dist/components/random-content/random-content.js"
+    },
     "./tokens.css": "./src/tokens/tokens.css",
     "./utilities/layout.css": "./src/utilities/layout.css",
     "./utilities/style.css": "./src/utilities/style.css",

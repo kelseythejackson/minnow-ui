@@ -1,7 +1,8 @@
 import { LitElement, html, nothing, svg } from 'lit';
 import type { PropertyValues } from 'lit';
-import { customElement, property, state } from 'lit/decorators.js';
+import { customElement, property } from 'lit/decorators.js';
 import { LocalizeController } from '../../internal/localize.js';
+import { RotationController, rotationTick } from '../../internal/rotation.js';
 import { deepActiveElement } from '../../internal/roving-tabindex.js';
 import { MinnowCarouselSlide, SLIDE_CHANGE_EVENT, slideState } from './carousel-slide.js';
 import { styles } from './carousel.styles.js';
@@ -54,14 +55,10 @@ function dispatchSelect(host: HTMLElement, detail: MinnowCarouselSelectEventDeta
 }
 
 /**
- * @internal
- * Package-internal hook (not public API) for tests: advances rotation as the timer would, so tests
- * needn't wait for `interval`.
+ * Package-internal test hook, re-exported from the shared rotation code (`src/internal/rotation.ts`,
+ * random-content.spec.md decision M).
  */
-export const rotationTick = Symbol('minnow.rotationTick');
-
-/** The shortest interval allowed between automatic slide changes (decision D). */
-const MIN_INTERVAL = 2000;
+export { rotationTick };
 
 /** Dispatches `minnow-toggle` (the user started or stopped rotation). A module function, as above. */
 function dispatchToggle(host: HTMLElement, pressed: boolean): void {
@@ -201,27 +198,16 @@ export class MinnowCarousel extends LitElement {
   /** Slides that took the carousel's state, so ones that leave get their own back. */
   private managed = new Set<MinnowCarouselSlide>();
 
-  // ---- Rotation state (decision D) ----
-
-  /** The user (or `pause()`) stopped rotation; starts true under reduced motion. */
-  @state() private stopped = false;
-
-  /** The user (or `play()`) started rotation: focus and hover no longer pause it (APG). */
-  @state() private forced = false;
-
-  /** Keyboard focus entered the carousel: stopped until the rotation button starts it again. */
-  @state() private focusStopped = false;
-
-  /** The mouse is over the carousel. */
-  @state() private hovered = false;
-
-  /** The page is hidden. */
-  @state() private pageHidden = false;
-
-  /** Set once rotation has been decided at the first connection (reduced motion). */
-  private rotationStarted = false;
-
-  private timer: ReturnType<typeof setTimeout> | undefined = undefined;
+  /**
+   * Rotation (decision D), shared with Random Content in `src/internal/rotation.ts`: focus entering
+   * stops it until the rotation button (or `play()`) starts it again; hover and a hidden page
+   * pause it; it starts stopped under reduced motion.
+   */
+  private readonly rotation = new RotationController(this, {
+    canRotate: () => this.slides.length > 1,
+    advance: () => this.advanceRotation(),
+    focus: 'stop',
+  });
 
   /** The slide that last had focus, to move focus on if it's hidden or removed (decision M). */
   private focusedSlide: MinnowCarouselSlide | null = null;
@@ -233,56 +219,30 @@ export class MinnowCarousel extends LitElement {
     this.observer.observe(this, { childList: true });
     this.addEventListener(SLIDE_CHANGE_EVENT, this.handleSlideChange);
     this.addEventListener('focusin', this.handleFocusin);
-    this.addEventListener('pointerenter', this.handlePointerenter);
-    this.addEventListener('pointerleave', this.handlePointerleave);
-    document.addEventListener('visibilitychange', this.handleVisibility);
-    this.pageHidden = document.hidden;
-    if (!this.rotationStarted) {
-      this.rotationStarted = true;
-      // Starts paused when the user prefers reduced motion (APG examples).
-      this.stopped = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    }
   }
 
   override disconnectedCallback(): void {
     super.disconnectedCallback();
     this.observer.disconnect();
-    document.removeEventListener('visibilitychange', this.handleVisibility);
-    this.clearTimer();
   }
 
   /** Whether rotation is on: `autoplay`, not stopped by the user or focus (hover pauses only). */
   private get rotationOn(): boolean {
-    return this.autoplay && !this.stopped && (this.forced || !this.focusStopped);
+    return this.rotation.on;
   }
 
   /** Rotating right now: on, and not paused by hover or a hidden page; more than one slide. */
   get playing(): boolean {
-    return (
-      this.rotationOn &&
-      (this.forced || !this.hovered) &&
-      !this.pageHidden &&
-      this.isConnected &&
-      this.slides.length > 1
-    );
+    return this.rotation.playing;
   }
 
-  /** Restarts the timer for the shown slide while playing; stops it otherwise. */
-  private syncTimer(): void {
-    this.clearTimer();
-    if (!this.playing) return;
-    const interval = Math.max(MIN_INTERVAL, Number.isFinite(this.interval) ? this.interval : 0);
-    this.timer = setTimeout(() => this[rotationTick](), interval);
-  }
-
-  private clearTimer(): void {
-    if (this.timer !== undefined) clearTimeout(this.timer);
-    this.timer = undefined;
-  }
-
-  /** @internal The timer's tick: the next slide, `minnow-select` with `cause: 'rotation'`. */
+  /** @internal Advances rotation as the timer would (tests). */
   [rotationTick](): void {
-    if (!this.playing) return;
+    this.rotation.tick();
+  }
+
+  /** One rotation step: the next slide, `minnow-select` with `cause: 'rotation'`. */
+  private advanceRotation(): void {
     this.goTo(this.index + 1);
     const index = this.index;
     const slide = this.slides[index];
@@ -299,22 +259,9 @@ export class MinnowCarousel extends LitElement {
   };
 
   private readonly handleFocusin = (event: FocusEvent): void => {
-    // Keyboard (or any) focus entering stops rotation until the button starts it (decision D).
-    if (!this.forced) this.focusStopped = true;
+    // Focus entering stops rotation (the rotation controller); here, remember the slide.
     const slide = this.slides.find((s) => event.composedPath().includes(s));
     this.focusedSlide = slide ?? null;
-  };
-
-  private readonly handlePointerenter = (event: PointerEvent): void => {
-    if (event.pointerType !== 'touch') this.hovered = true;
-  };
-
-  private readonly handlePointerleave = (): void => {
-    this.hovered = false;
-  };
-
-  private readonly handleVisibility = (): void => {
-    this.pageHidden = document.hidden;
   };
 
   private readonly handleSlideChange = (): void => {
@@ -362,7 +309,6 @@ export class MinnowCarousel extends LitElement {
       (this.roleDescription ?? this.localize.term('carousel')) || null;
     this.syncName();
     this.syncSlides();
-    this.syncTimer();
     if (this.refocus) {
       this.refocus = false;
       this.focusedSlide = null;
@@ -439,15 +385,12 @@ export class MinnowCarousel extends LitElement {
 
   /** Starts rotation as the rotation button does (focus and hover no longer pause it), without events. */
   play(): void {
-    this.stopped = false;
-    this.forced = true;
-    this.focusStopped = false;
+    this.rotation.play();
   }
 
   /** Stops rotation as the rotation button does, without events. */
   pause(): void {
-    this.stopped = true;
-    this.forced = false;
+    this.rotation.pause();
   }
 
   /** The picker's keys (Tabs): Left / Right (wrapping, swapped in right-to-left), Home / End. */

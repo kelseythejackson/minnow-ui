@@ -249,7 +249,11 @@ focused), as Tabs. No other keys.
 
 - Rotates only with `autoplay`; starts paused under `prefers-reduced-motion: reduce`.
 - Pauses while the mouse hovers over the carousel (resumes when it leaves), while the page is
-  hidden (`visibilitychange`), and while disconnected.
+  hidden (`visibilitychange`), and while disconnected. Since 2026-12-06 the timer and pausing are
+  shared with Random Content (`src/internal/rotation.ts`), and hovering starts on a `pointermove`
+  over the carousel, not `pointerenter`, so content scrolled under a pointer that isn't moving
+  doesn't pause it (random-content.spec.md, "Fix after Stage 8"; patch changeset
+  `rotation-hover.md`).
 - Stops when keyboard focus enters the carousel, and stays stopped until the user presses the
   rotation button (the pattern's rule; the tabs example).
 - Pressing the rotation button to start overrides focus and hover until it is pressed again.

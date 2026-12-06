@@ -140,6 +140,14 @@ export {
   type MinnowFileUploadRejectionFormatter,
 } from './components/file-upload/file-upload.js';
 export {
+  MinnowRandomContent,
+  RANDOM_CONTENT_MODES,
+  RANDOM_CONTENT_ANIMATIONS,
+  type MinnowRandomContentMode,
+  type MinnowRandomContentAnimation,
+  type MinnowRandomContentSelectEventDetail,
+} from './components/random-content/random-content.js';
+export {
   registerTranslation,
   type MinnowTranslation,
   type MinnowTranslationTerms,

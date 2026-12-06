@@ -228,6 +228,17 @@ export const illustrations = {
     ],
     onKey: ['<path d="M64 16l3 3 3-3"/>'],
   },
+  'random-content': {
+    shapes: ['<rect x="14" y="14" width="40" height="52" rx="6"/>'],
+    key: ['<rect x="66" y="14" width="40" height="52" rx="6"/>'],
+    lines: [
+      '<path d="M22 30h24"/>',
+      '<path d="M22 40h18"/>',
+      '<path d="M74 30h24"/>',
+      '<path d="M74 40h18"/>',
+    ],
+    onKey: ['<circle cx="86" cy="54" r="4"/>'],
+  },
   carousel: {
     shapes: ['<rect x="22" y="14" width="76" height="44" rx="6"/>'],
     key: ['<circle cx="54" cy="70" r="4"/>'],
