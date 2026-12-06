@@ -144,7 +144,7 @@ describe('minnow-button', () => {
       await expect(base(el).hasAttribute('aria-label')).to.equal(false);
     });
 
-    it('Description: not in this version, so nothing is set on the inner button', async () => {
+    it('Description: nothing is set on the inner button until something describes it', async () => {
       const el = await fixture<MinnowButton>(html`<minnow-button>Save</minnow-button>`);
       await expect(base(el).hasAttribute('aria-describedby')).to.equal(false);
       const described = (base(el) as Element & { ariaDescribedByElements?: Element[] | null })
@@ -307,6 +307,49 @@ describe('minnow-button', () => {
       }
       el.setAttribute('type', 'submit');
       await expect(el.type).to.equal('submit');
+    });
+
+    it('type ignores case and reads an unknown value as "button", as native does', async () => {
+      const el = await fixture<MinnowButton>(
+        html`<minnow-button type="SUBMIT">Act</minnow-button>`,
+      );
+      await expect(el.type).to.equal('submit');
+      await expect(el.getAttribute('type')).to.equal('SUBMIT');
+      el.setAttribute('type', 'bogus');
+      await expect(el.type).to.equal('button');
+      el.type = 'Reset' as MinnowButton['type'];
+      await expect(el.type).to.equal('reset');
+
+      const form = await fixture<HTMLFormElement>(
+        html`<form><minnow-button type="Submit">Go</minnow-button></form>`,
+      );
+      const result = captureSubmit(form);
+      const button = form.querySelector<MinnowButton>('minnow-button')!;
+      await button.updateComplete;
+      button.click();
+      await expect(result.submits).to.equal(1);
+    });
+
+    it("writes no default attributes onto the host and keeps the author's values", async () => {
+      const el = await fixture<MinnowButton>(html`<minnow-button>Act</minnow-button>`);
+      await expect(el.getAttributeNames().join()).to.equal('');
+      await expect([el.type, el.name, el.value, el.variant, el.size].join()).to.equal(
+        'button,,,default,m',
+      );
+
+      const warn = console.warn;
+      console.warn = () => {};
+      try {
+        const authored = await fixture<MinnowButton>(
+          html`<minnow-button variant="ghost" size="huge">Act</minnow-button>`,
+        );
+        await expect(
+          [authored.getAttribute('variant'), authored.getAttribute('size')].join(),
+        ).to.equal('ghost,huge');
+        await expect([authored.variant, authored.size].join()).to.equal('default,m');
+      } finally {
+        console.warn = warn;
+      }
     });
 
     it('disabled defaults to false and reflects', async () => {
@@ -919,9 +962,24 @@ describe('minnow-button', () => {
       await expect(contrast(s.color, s.backgroundColor) >= 4.5).to.equal(true);
     });
 
+    it('disabled pressed toggle looks disabled and keeps its ring in the disabled text color', async () => {
+      const el = await fixture<MinnowButton>(
+        html`<minnow-button toggle pressed disabled>Bold</minnow-button>`,
+      );
+      const s = styleOf(el);
+      await expect(s.backgroundColor).to.equal(resolveColor('var(--minnow-color-disabled-bg)'));
+      await expect(s.color).to.equal(resolveColor('var(--minnow-color-disabled-fg)'));
+      await expect(s.borderTopColor).to.equal(s.color);
+      await expect(contrast(s.color, s.backgroundColor) >= 4.5).to.equal(true);
+      // The same toggle enabled shows the pressed fill: the two states differ.
+      el.disabled = false;
+      await el.updateComplete;
+      await expect(styleOf(el).backgroundColor).to.equal('rgb(83, 92, 88)');
+    });
+
     it('variant: default is dark, primary the action color, the rest their solid tones; 4.5:1 text', async () => {
       const el = await fixture<MinnowButton>(html`<minnow-button>Save</minnow-button>`);
-      await expect(el.getAttribute('variant')).to.equal('default');
+      await expect([el.variant, el.getAttribute('variant')].join()).to.equal('default,');
       const seen: string[] = [];
       for (const [variant, token] of [
         ['default', 'neutral-solid'],
@@ -981,7 +1039,7 @@ describe('minnow-button', () => {
         return `${s.minBlockSize} ${s.paddingInlineStart} ${s.fontSize}`;
       };
       const pageFont = getComputedStyle(el).fontSize;
-      await expect(el.getAttribute('size')).to.equal('m');
+      await expect([el.size, el.getAttribute('size')].join()).to.equal('m,');
       const rows = [];
       for (const size of ['xs', 's', 'm', 'l', 'xl']) rows.push(`${size} ${await measure(size)}`);
       await expect(rows).to.deep.equal([
@@ -1038,6 +1096,8 @@ describe('minnow-button', () => {
         console.warn = warn;
       }
       await expect(`${el.size} ${styleOf(el).minBlockSize}`).to.equal('m 40px');
+      // The author's attribute is left as written (CLAUDE.md section 5, reflected properties).
+      await expect(el.getAttribute('size')).to.equal('huge');
     });
 
     it('disabled uses the disabled tokens', async () => {
@@ -1099,7 +1159,7 @@ describe('minnow-button', () => {
       await expect(x('start') > x('end')).to.equal(true);
     });
 
-    it('has no motion, so reduced motion needs no override', async () => {
+    it('eases colors over the motion token, which reduced motion makes 0s', async () => {
       await emulateMedia({ reducedMotion: 'reduce' });
       const el = await fixture<MinnowButton>(html`<minnow-button>Save</minnow-button>`);
       const s = styleOf(el);
@@ -1131,6 +1191,20 @@ describe('minnow-button', () => {
       it('shows disabled text in GrayText', async () => {
         const el = await fixture<MinnowButton>(html`<minnow-button disabled>Save</minnow-button>`);
         await expect(styleOf(el).color).to.equal(resolveColor('GrayText'));
+      });
+
+      it('shows a disabled pressed toggle in GrayText on ButtonFace with a GrayText ring', async () => {
+        const el = await fixture<MinnowButton>(
+          html`<minnow-button toggle pressed disabled>Bold</minnow-button>`,
+        );
+        const s = styleOf(el);
+        await expect(
+          [
+            s.color === resolveColor('GrayText'),
+            s.borderTopColor === resolveColor('GrayText'),
+            s.backgroundColor === resolveColor('ButtonFace'),
+          ].join(),
+        ).to.equal('true,true,true');
       });
     });
   });

@@ -80,7 +80,7 @@ export class MinnowMenuItem extends LitElement {
   private readonly internals: ElementInternals = this.attachInternals();
 
   /** The kind of item: `normal` (an action), `checkbox`, or `radio`. Reflects. */
-  @property({ reflect: true }) type: MinnowMenuItemType = 'normal';
+  @property({ reflect: true, useDefault: true }) type: MinnowMenuItemType = 'normal';
 
   /** Checkbox and radio items: whether it is checked. Setting it in code fires nothing. Reflects. */
   @property({ type: Boolean, reflect: true }) checked = false;

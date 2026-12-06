@@ -543,6 +543,14 @@ section 7). It runs the section 8 checklist early, to find gaps before the revie
 **Also open for the reviewer to accept:** the Stage 6 token-table departures (menu height,
 focus colors, nine extra tokens); the shared popup's side choice (Stage 8).
 
+## Fixes from the 2026-12-05 Button audit
+
+Behavior fix, no API change: `variant` and `size` on `minnow-menu-button`, and `type` on
+`minnow-menu-item`, no longer reflect their defaults (Lit's `useDefault`). A menu button no longer
+gets `variant="default" size="m"`, a normal item no longer gets `type="normal"`, and an unknown
+`variant` or `size` stays as the author wrote it (tested; CLAUDE.md section 5, reflected
+properties).
+
 ## Screen reader results
 
 <!-- Stage 9, CLAUDE.md 3.7. Steps and expected results written 2026-11-29 by the build agent,

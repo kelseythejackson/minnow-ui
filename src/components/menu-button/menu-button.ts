@@ -122,10 +122,12 @@ export class MinnowMenuButton extends OpenContractMixin(LitElement) {
   /**
    * The button's appearance, as on `<minnow-button>` (decision O): `default` (dark), `primary`,
    * `success`, `warning`, or `danger`. The menu looks the same in each. An unknown value shows
-   * `default` and warns.
+   * `default` and warns. The default is not reflected (`useDefault`), so the host gets no
+   * `variant` or `size` attribute nobody wrote (CLAUDE.md section 5, reflected properties).
    */
   @property({
     reflect: true,
+    useDefault: true,
     converter: variantConverter('minnow-menu-button', BUTTON_VARIANTS, 'default'),
   })
   variant: MinnowButtonVariant = 'default';
@@ -137,6 +139,7 @@ export class MinnowMenuButton extends OpenContractMixin(LitElement) {
    */
   @property({
     reflect: true,
+    useDefault: true,
     converter: variantConverter('minnow-menu-button', BUTTON_SIZES, 'm', 'size'),
   })
   size: MinnowButtonSize = 'm';
