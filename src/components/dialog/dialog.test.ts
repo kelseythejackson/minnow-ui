@@ -6,6 +6,21 @@ import { MinnowDialog } from './dialog.js';
 import '../button/button.js';
 import '../select/select.js';
 
+// Plain buttons the tests use as filler content. WebKit on Linux draws a native button in a
+// dark color scheme as white on #c0c0c0 (1.81:1), which fails axe in the dark-theme tests;
+// macOS WebKit, Chromium, and Firefox don't (CLAUDE.md section 5, "All (testing, Linux)").
+const FILLER_BUTTONS = `button {
+  color: var(--minnow-color-text, CanvasText);
+  background: var(--minnow-color-surface, Canvas);
+  border: 1px solid currentColor;
+}`;
+
+function fillerButtonStyle(): HTMLStyleElement {
+  const style = document.createElement('style');
+  style.textContent = FILLER_BUTTONS;
+  return style;
+}
+
 describe('minnow-dialog (scaffold)', () => {
   it('registers, renders, and has the approved defaults', async () => {
     const el = await fixture<MinnowDialog>(html`
@@ -867,6 +882,7 @@ describe('minnow-dialog axe, more variants', () => {
     const variants = ['data-minnow-theme="dark"', 'dir="rtl" lang="ar"'];
     for (const attrs of variants) {
       const { wrapper, el } = await openDialog(attrs);
+      wrapper.append(fillerButtonStyle());
       await expect(wrapper).to.be.accessible();
       el.hide();
       await settle(el);

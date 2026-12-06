@@ -106,7 +106,9 @@ const FRUIT = (attrs = '') => `<minnow-combobox name="fruit" ${attrs}>
 </minnow-combobox>`;
 
 describe('minnow-combobox axe', () => {
-  it('passes axe: closed, open with an active option, groups, both, disabled, required and user-invalid, restrict-invalid, hide-label, label attribute', async () => {
+  it('passes axe: closed, open with an active option, groups, both, disabled, required and user-invalid, restrict-invalid, hide-label, label attribute', async function () {
+    // About 3s in WebKit on Linux (CI), over mocha's 2s default.
+    this.timeout(10000);
     const cases: [string, () => Promise<MinnowCombobox>, (el: MinnowCombobox) => Promise<void>][] =
       [
         ['closed', () => combobox(FRUIT()), async () => {}],

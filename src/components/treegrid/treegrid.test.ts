@@ -927,8 +927,9 @@ describe('minnow-treegrid styling', () => {
     await settle(el);
     const base = el.shadowRoot!.querySelector<HTMLElement>('[part="base"]')!;
     const cell = el.rows[0].cells[0];
+    // scrollWidth is a whole number and the box may not be (WebKit on Linux: 110.66 and 111).
     await expect(
-      `${base.scrollWidth > base.clientWidth} ${cell.getBoundingClientRect().width >= cell.scrollWidth}`,
+      `${base.scrollWidth > base.clientWidth} ${Math.ceil(cell.getBoundingClientRect().width) >= cell.scrollWidth}`,
     ).to.equal('true true');
     await expect(document.documentElement.scrollWidth <= innerWidth).to.equal(true);
   });
