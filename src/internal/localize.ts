@@ -64,6 +64,10 @@ export interface MinnowTranslationTerms {
   removeTag: (label: string) => string;
   /** A tag group's status after the user removes a tag, given the tag's text. */
   tagRemoved: (label: string) => string;
+  /** A toast region's name, given its hotkey (`''` when off; toast.spec.md, Built-in text). */
+  notifications: (hotkey: string) => string;
+  /** A toast's close button name, given the toast's heading, else its message. */
+  closeToast: (text: string) => string;
 }
 
 /** A translation: its language tag and name, and any terms (the rest fall back). */
@@ -136,6 +140,8 @@ const ENGLISH: MinnowTranslation & MinnowTranslationTerms = {
         : `${name} wasn't added: no more than ${limit} files`,
   removeTag: (label) => `Remove ${label}`,
   tagRemoved: (label) => `${label} removed`,
+  notifications: (hotkey) => (hotkey ? `Notifications (${hotkey})` : 'Notifications'),
+  closeToast: (text) => `Close: ${text}`,
 };
 
 /** What a page shares, however many copies of Minnow it loads (decision E). */

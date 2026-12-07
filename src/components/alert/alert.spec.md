@@ -333,6 +333,12 @@ section 7). It runs the section 8 checklist early, to find gaps before the revie
 **Also open for the reviewer to accept:** `1lh` for the icon's box (Stage 6); a moved alert is
 announced again (Stage 7, documented).
 
+## Found later (2026-12-07, Toast Stage 4)
+
+The reveal (decision D) now lives in `src/internal/live-reveal.ts` (`LiveRevealController`) and
+the four icons in `src/internal/tone-icons.ts`, both shared with `minnow-toast`. No behavior or
+API change; Alert's tests pass unchanged.
+
 ## Screen reader results
 
 <!-- Stage 9, CLAUDE.md 3.7. Steps and expected results written 2026-11-29 by the build agent,

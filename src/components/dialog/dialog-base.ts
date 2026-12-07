@@ -1,6 +1,7 @@
 import { LitElement, html, nothing } from 'lit';
 import type { PropertyValues } from 'lit';
 import { property, state } from 'lit/decorators.js';
+import { enterModalLayer, leaveModalLayer } from '../../internal/modal-layer.js';
 import { LocalizeController } from '../../internal/localize.js';
 import { OpenContractMixin, type MinnowOpenEventDetail } from '../../internal/open-contract.js';
 import { styles } from './dialog.styles.js';
@@ -132,6 +133,7 @@ export class MinnowDialogBase extends OpenContractMixin(LitElement) {
     super.disconnectedCallback();
     this.removeEventListener('submit', this.handleSubmit);
     this.resizeObserver?.disconnect();
+    leaveModalLayer(this);
     // A dialog removed from the document must leave the top layer; `open` stays true, so it
     // opens modally again if the host is put back.
     if (this.dialog?.open) {
@@ -150,6 +152,10 @@ export class MinnowDialogBase extends OpenContractMixin(LitElement) {
       this.observeBody();
       this.focusInitial();
     } else if (!this.open && dialog.open) dialog.close();
+    // A page's toast region joins the topmost modal dialog through the `toasts` slot, or its
+    // toasts would be inert (toast.spec.md decision E).
+    if (dialog.open) enterModalLayer(this);
+    else leaveModalLayer(this);
   }
 
   /** Observes the body and every element slotted into it, then measures. */
@@ -384,6 +390,7 @@ export class MinnowDialogBase extends OpenContractMixin(LitElement) {
         <div part="footer" ?hidden=${!this.hasFooter}>
           <slot name="footer" @slotchange=${this.handleSlotChange}></slot>
         </div>
+        <slot name="toasts"></slot>
       </dialog>
     `;
   }

@@ -624,6 +624,35 @@ export const components = [
     preview: null,
   },
   {
+    name: 'toast',
+    title: 'Toast',
+    group: 'Feedback',
+    summary:
+      'Short notifications in one region, announced without moving focus, with time to read them that people can extend.',
+    pattern: {
+      name: 'None; announced as in the Alert pattern',
+      url: 'https://www.w3.org/WAI/ARIA/apg/patterns/alert/',
+    },
+    native: 'None; a native popover region, with native <button>s for the close and action buttons',
+    forms: 'None',
+    keys: [
+      [['F8'], 'From anywhere: focuses the newest toast’s first button (the hotkey attribute)'],
+      [['Escape'], 'In a toast: closes it; focus goes to the next toast, else back where it was'],
+      [['Tab'], 'Through the toasts’ buttons in order, then out of the region'],
+    ],
+    semantics: [
+      ['Region', 'A landmark named “Notifications (F8)”, only while a toast is shown'],
+      ['Live region', 'status (polite) around the heading and message, or alert when assertive'],
+      [
+        'Timing',
+        'At least 5 seconds; paused for hover, focus, and a hidden page; never with actions',
+      ],
+      ['Close button', 'A native <button>, named “Close: ” and the heading or message'],
+      ['In a dialog', 'Moves into the open modal dialog, so its toasts stay usable'],
+    ],
+    preview: null,
+  },
+  {
     name: 'meter',
     title: 'Meter',
     group: 'Feedback',
@@ -961,13 +990,6 @@ export const planned = [
     pattern: 'Disclosure (a non-modal panel)',
     url: 'https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/',
     note: 'A panel anchored to its trigger, closed by Escape or a click outside',
-  },
-  {
-    name: 'toast',
-    title: 'Toast',
-    pattern: 'Alert',
-    url: 'https://www.w3.org/WAI/ARIA/apg/patterns/alert/',
-    note: 'Short notifications in one region, with timing people can extend or stop',
   },
   {
     name: 'drawer',

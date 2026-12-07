@@ -455,6 +455,9 @@
   /* Dialogs: the default width of a modal dialog (it never outgrows the viewport) */
   --minnow-size-dialog: var(--minnow-scale-size-512);
 
+  /* Toasts: the width of a toast above the narrow layout (it never outgrows the viewport) */
+  --minnow-size-toast: var(--minnow-scale-size-384);
+
   /* Meters: the shortest a meter's bar gets when nothing gives it a width (a native <meter> has a
      built-in width; a drawn bar doesn't) */
   --minnow-size-meter: var(--minnow-scale-size-160);

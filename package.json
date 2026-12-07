@@ -184,6 +184,10 @@
       "types": "./dist/components/tag/tag.d.ts",
       "default": "./dist/components/tag/tag.js"
     },
+    "./toast": {
+      "types": "./dist/components/toast/toast.d.ts",
+      "default": "./dist/components/toast/toast.js"
+    },
     "./tokens.css": "./src/tokens/tokens.css",
     "./utilities/layout.css": "./src/utilities/layout.css",
     "./utilities/style.css": "./src/utilities/style.css",

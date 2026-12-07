@@ -124,6 +124,8 @@ Approved as drafted on 2026-12-01: each decision below is the recommended option
   | `fileRejected`      | `(name, reason, limit) => …` ("notes.txt wasn't added: not an accepted file type") | File Upload (added 2026-12-05) |
   | `removeTag`         | `(label) => …` ("Remove Apples")                                                   | Tag (added 2026-12-06)         |
   | `tagRemoved`        | `(label) => …` ("Apples removed")                                                  | Tag (added 2026-12-06)         |
+  | `notifications`     | `(hotkey) => …` ("Notifications (F8)")                                             | Toast (added 2026-12-07)       |
+  | `closeToast`        | `(text) => …` ("Close: Message sent")                                              | Toast (added 2026-12-07)       |
 
   Functions take the numbers or words they need, so a translation can handle plurals and word
   order (`Intl.PluralRules` is available to them).

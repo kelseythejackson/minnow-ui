@@ -1630,23 +1630,11 @@
             },
             {
               "kind": "field",
-              "name": "concealed",
-              "type": {
-                "text": "boolean"
-              },
+              "name": "revealer",
               "privacy": "private",
-              "default": "false",
-              "description": "The content is hidden for one frame, then shown, so screen readers announce it: revealing\ncontent inside an existing live region is announced; inserting a filled one generally isn't\n(decision D)."
-            },
-            {
-              "kind": "field",
-              "name": "revealId",
-              "type": {
-                "text": "number"
-              },
-              "privacy": "private",
-              "default": "0",
-              "description": "Increments with each reveal, so an older pending frame doesn't end a newer one."
+              "readonly": true,
+              "default": "new LiveRevealController(this)",
+              "description": "The content is hidden for one frame, then shown, so screen readers announce it: revealing\ncontent inside an existing live region is announced; inserting a filled one generally isn't\n(decision D; shared with Toast in `src/internal/live-reveal.ts`)."
             },
             {
               "kind": "method",
@@ -25833,6 +25821,1351 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/components/toast/toast-item.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "toastQueued",
+          "description": "On a toast: the region says whether it waits behind `max` (`:state(queued)`)."
+        },
+        {
+          "kind": "variable",
+          "name": "toastPaused",
+          "description": "On a toast: the region's pause state (hover over it, focus inside it, page hidden)."
+        },
+        {
+          "kind": "variable",
+          "name": "toastShown",
+          "description": "On a toast: whether it is shown (open and not queued)."
+        },
+        {
+          "kind": "variable",
+          "name": "toastRemoveOnClose",
+          "description": "On a toast: set by `region.toast()`, so the toast removes itself once it has closed."
+        },
+        {
+          "kind": "variable",
+          "name": "toastChanged",
+          "description": "On a region: a toast in it opened or closed, so the region recomputes which toasts show."
+        },
+        {
+          "kind": "variable",
+          "name": "toastHotkeyOrigin",
+          "description": "On a region: where focus was before the hotkey moved it into the region, if anywhere."
+        },
+        {
+          "kind": "variable",
+          "name": "toastTimeout"
+        },
+        {
+          "kind": "function",
+          "name": "isToastItem",
+          "return": {
+            "type": {
+              "text": "node is ToastItem"
+            }
+          },
+          "parameters": [
+            {
+              "name": "node",
+              "type": {
+                "text": "unknown"
+              }
+            }
+          ]
+        },
+        {
+          "kind": "function",
+          "name": "isToastRegionItem",
+          "return": {
+            "type": {
+              "text": "node is ToastRegionItem"
+            }
+          },
+          "parameters": [
+            {
+              "name": "node",
+              "type": {
+                "text": "unknown"
+              }
+            }
+          ]
+        },
+        {
+          "kind": "variable",
+          "name": "regionMove",
+          "type": {
+            "text": "object"
+          },
+          "default": "{ active: false }",
+          "description": "Set while a region moves itself into or out of a modal dialog (decision E). Where\n`moveBefore()` is missing (WebKit), the move disconnects and reconnects the toasts, which must\nnot take that for a new toast and announce it again."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "toastQueued",
+          "declaration": {
+            "name": "toastQueued",
+            "module": "src/components/toast/toast-item.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "toastPaused",
+          "declaration": {
+            "name": "toastPaused",
+            "module": "src/components/toast/toast-item.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "toastShown",
+          "declaration": {
+            "name": "toastShown",
+            "module": "src/components/toast/toast-item.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "toastRemoveOnClose",
+          "declaration": {
+            "name": "toastRemoveOnClose",
+            "module": "src/components/toast/toast-item.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "toastChanged",
+          "declaration": {
+            "name": "toastChanged",
+            "module": "src/components/toast/toast-item.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "toastHotkeyOrigin",
+          "declaration": {
+            "name": "toastHotkeyOrigin",
+            "module": "src/components/toast/toast-item.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "toastTimeout",
+          "declaration": {
+            "name": "toastTimeout",
+            "module": "src/components/toast/toast-item.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "isToastItem",
+          "declaration": {
+            "name": "isToastItem",
+            "module": "src/components/toast/toast-item.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "isToastRegionItem",
+          "declaration": {
+            "name": "isToastRegionItem",
+            "module": "src/components/toast/toast-item.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "regionMove",
+          "declaration": {
+            "name": "regionMove",
+            "module": "src/components/toast/toast-item.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/toast/toast-region.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "TOAST_PLACEMENTS",
+          "type": {
+            "text": "[\n  'top-start',\n  'top-center',\n  'top-end',\n  'bottom-start',\n  'bottom-center',\n  'bottom-end',\n]"
+          },
+          "default": "[ 'top-start', 'top-center', 'top-end', 'bottom-start', 'bottom-center', 'bottom-end', ]",
+          "description": "Where the region sits (toast.spec.md, API). Logical: `end` follows the direction."
+        },
+        {
+          "kind": "class",
+          "description": "The page's one place for toasts: a named region in the top layer that stacks them, shows at most\n`max` at a time, and pauses every timer while the pointer or focus is inside it. Its hotkey (F8)\nfocuses the newest toast. Inside a modal dialog's `toasts` slot it keeps toasts usable\n(toast.spec.md, decision E). There is no WAI-ARIA APG pattern for toasts (toast.spec.md,\nDeviations).",
+          "name": "MinnowToastRegion",
+          "cssProperties": [
+            {
+              "description": "Toast width. Falls back to `--minnow-size-toast` (24rem), never more than the viewport minus the insets; below 40em the region spans the width.",
+              "name": "--minnow-toast-inline-size"
+            },
+            {
+              "description": "Between toasts. Falls back to `--minnow-space-2`.",
+              "name": "--minnow-toast-region-gap"
+            },
+            {
+              "description": "Distance from the viewport edges. Falls back to `--minnow-space-4`.",
+              "name": "--minnow-toast-region-inset"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The region and stack.",
+              "name": "base"
+            }
+          ],
+          "slots": [
+            {
+              "description": "`minnow-toast` elements.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "internals",
+              "type": {
+                "text": "ElementInternals"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "localize",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new LocalizeController(this)"
+            },
+            {
+              "kind": "field",
+              "name": "base",
+              "type": {
+                "text": "HTMLElement | null"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "shownCount",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "private",
+              "default": "0",
+              "description": "How many toasts are shown (open and not queued); the popover is open while it is above 0."
+            },
+            {
+              "kind": "field",
+              "name": "layer",
+              "type": {
+                "text": "Element | null"
+              },
+              "privacy": "private",
+              "default": "null",
+              "description": "While the region is in a modal dialog: the dialog, and a marker where it came from."
+            },
+            {
+              "kind": "field",
+              "name": "home",
+              "type": {
+                "text": "{ marker: Comment; slot: string | null } | null"
+              },
+              "privacy": "private",
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "moving",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false",
+              "description": "Set during the region's own moves, so disconnecting doesn't reset it."
+            },
+            {
+              "kind": "field",
+              "name": "unsubscribe",
+              "type": {
+                "text": "(() => void) | null"
+              },
+              "privacy": "private",
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "hotkeyOrigin",
+              "type": {
+                "text": "Element | null"
+              },
+              "privacy": "private",
+              "default": "null",
+              "description": "Where focus was when the hotkey moved it into the region (toast.spec.md, Focus rules)."
+            },
+            {
+              "kind": "field",
+              "name": "pauses",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new PauseController({ onChange: () => this.syncPaused() })",
+              "description": "Hover over the region, focus inside it, and a hidden page pause every toast's timer."
+            },
+            {
+              "kind": "field",
+              "name": "hotkeyListening",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "lastFocused",
+              "type": {
+                "text": "HTMLElement | null"
+              },
+              "privacy": "private",
+              "default": "null",
+              "description": "The element last focused inside the region, until focus lands somewhere else on the page.\nA dialog closing hands focus back to its invoker; when that is a toast's action inside the\nclosing dialog, the action can't take it, and WebKit leaves focus on the body without a\n`focusout` (CLAUDE.md section 5, Tag row). The move back puts focus on it again (decision E).\nWhile the region is in an open modal dialog, focus reaches the body only by that dialog\nclosing."
+            },
+            {
+              "kind": "field",
+              "name": "refocus",
+              "type": {
+                "text": "HTMLElement | null"
+              },
+              "privacy": "private",
+              "default": "null",
+              "description": "Focus to put back once the popover is shown again after a move."
+            },
+            {
+              "kind": "field",
+              "name": "flipped",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false",
+              "description": "Drawn at the other block edge, because at its own the region would entirely cover the\nelement that has focus (WCAG 2.4.11; Stage 9 amendment S1). `:state(flipped)`."
+            },
+            {
+              "kind": "field",
+              "name": "coverFrame",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "private",
+              "default": "0",
+              "description": "The pending frame for the cover check, and whether its listeners are attached."
+            },
+            {
+              "kind": "field",
+              "name": "coverWatching",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "coverResize",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new ResizeObserver(() => this.scheduleCoverCheck())"
+            },
+            {
+              "kind": "field",
+              "name": "handleFocusin",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleDocumentFocusin",
+              "privacy": "private",
+              "readonly": true,
+              "description": "Focus landing outside the region forgets `lastFocused`."
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "The region's name, overriding the `notifications` term. `undefined` until set.",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "placement",
+              "type": {
+                "text": "MinnowToastPlacement"
+              },
+              "default": "'bottom-end'",
+              "description": "The corner or edge.",
+              "attribute": "placement",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "max",
+              "type": {
+                "text": "number"
+              },
+              "default": "3",
+              "description": "How many toasts show at once.",
+              "attribute": "max"
+            },
+            {
+              "kind": "field",
+              "name": "hotkey",
+              "type": {
+                "text": "string"
+              },
+              "default": "'F8'",
+              "description": "The key that focuses the newest toast; `\"\"` turns it off.",
+              "attribute": "hotkey"
+            },
+            {
+              "kind": "method",
+              "name": "activeHotkey",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              },
+              "description": "The hotkey in use: `hotkey`, or `''` when it is off or a character key, which would fire while\nsomeone types (WCAG 2.1.4; logs one warning per page)."
+            },
+            {
+              "kind": "field",
+              "name": "handleHotkey",
+              "privacy": "private",
+              "readonly": true,
+              "description": "The hotkey focuses the newest shown toast (the last in DOM order) and remembers where focus\nwas. Nothing when no toast is shown or a modifier is held (toast.spec.md, Keyboard)."
+            },
+            {
+              "kind": "method",
+              "name": "syncPaused",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Passes the region's pause state to its toasts."
+            },
+            {
+              "kind": "field",
+              "name": "handleLayerChange",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "watchCover",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "on",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ],
+              "description": "While toasts are shown, re-checks whether the region covers the focused element when focus\nmoves, the page scrolls or resizes, or the stack changes size."
+            },
+            {
+              "kind": "field",
+              "name": "scheduleCoverCheck",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "shouldFlip",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "description": "Whether the region belongs at the other block edge: at its own edge it would entirely cover\nthe visible part of the element that has focus, and at the other it wouldn't (WCAG 2.4.11).\nThe insets are the same at both edges, so the other position is the mirror image of this\none. While focus is inside the region it stays where it is, so a focused toast never jumps."
+            },
+            {
+              "kind": "method",
+              "name": "syncToasts",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Marks the open toasts after the first `max` (in DOM order) as queued."
+            },
+            {
+              "kind": "method",
+              "name": "syncPopover",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Shows the popover while a toast is shown, so an empty region has no landmark (decision B)."
+            },
+            {
+              "kind": "method",
+              "name": "placeInLayer",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Moves the region into the topmost modal dialog, or back to where the page put it. Outside an\nopen modal dialog, even a top-layer popover is inert (toast.spec.md decision E, measured)."
+            },
+            {
+              "kind": "method",
+              "name": "move",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "parent",
+                  "type": {
+                    "text": "Node"
+                  }
+                },
+                {
+                  "name": "before",
+                  "type": {
+                    "text": "Node | null"
+                  }
+                }
+              ],
+              "description": "Moves the region with `moveBefore()` where it exists (keeps focus), else inserts it and puts\nback focus that was inside it (WebKit; Table's rule, CLAUDE.md section 5)."
+            },
+            {
+              "kind": "method",
+              "name": "toast",
+              "return": {
+                "type": {
+                  "text": "MinnowToast"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "message",
+                  "type": {
+                    "text": "string"
+                  }
+                },
+                {
+                  "name": "options",
+                  "default": "{}",
+                  "type": {
+                    "text": "MinnowToastOptions"
+                  }
+                }
+              ],
+              "description": "Creates a text toast, appends it, and shows it; it is removed when it closes. For markup or\nactions, append a `minnow-toast` and call `show()`."
+            },
+            {
+              "kind": "method",
+              "name": "regionName",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              },
+              "description": "The region's accessible name."
+            }
+          ],
+          "attributes": [
+            {
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "The region's name, overriding the `notifications` term. `undefined` until set.",
+              "name": "label",
+              "fieldName": "label"
+            },
+            {
+              "type": {
+                "text": "MinnowToastPlacement"
+              },
+              "description": "The corner or edge.",
+              "name": "placement",
+              "default": "'bottom-end'",
+              "fieldName": "placement"
+            },
+            {
+              "type": {
+                "text": "number"
+              },
+              "description": "How many toasts show at once.",
+              "name": "max",
+              "default": "3",
+              "fieldName": "max"
+            },
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "The key that focuses the newest toast; `\"\"` turns it off.",
+              "name": "hotkey",
+              "default": "'F8'",
+              "fieldName": "hotkey"
+            }
+          ],
+          "cssStates": [
+            {
+              "description": "Moved into a modal dialog, so its toasts stay usable there.",
+              "name": "in-dialog"
+            },
+            {
+              "description": "Drawn at the other edge (top for a bottom placement, and the reverse), because at its own it would entirely cover the element that has focus.",
+              "name": "flipped"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "summary": "Toast region. Spec: src/components/toast/toast.spec.md",
+          "tagName": "minnow-toast-region",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "TOAST_PLACEMENTS",
+          "declaration": {
+            "name": "TOAST_PLACEMENTS",
+            "module": "src/components/toast/toast-region.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "MinnowToastRegion",
+          "declaration": {
+            "name": "MinnowToastRegion",
+            "module": "src/components/toast/toast-region.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "minnow-toast-region",
+          "declaration": {
+            "name": "MinnowToastRegion",
+            "module": "src/components/toast/toast-region.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/toast/toast.styles.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "styles",
+          "default": "css` :host { --_minnow-toast-tone-bg: var(--minnow-color-surface-raised); --_minnow-toast-tone-fg: var(--minnow-color-text); --_minnow-toast-tone-border: var(--minnow-color-border); --_minnow-toast-tone-icon: var(--minnow-color-text); display: block; transition-property: opacity, translate, display; transition-duration: var(--minnow-toast-motion-duration, var(--minnow-motion-duration-medium)); transition-timing-function: var(--minnow-motion-easing); transition-behavior: allow-discrete; } :host(:not([open])), :host(:state(queued)), :host([hidden]) { display: none; opacity: 0; } @starting-style { :host([open]) { opacity: 0; translate: 0 var(--_minnow-toast-enter-offset, var(--minnow-space-4)); } } :host([variant='info']) { --_minnow-toast-tone-bg: var(--minnow-color-info-bg); --_minnow-toast-tone-fg: var(--minnow-color-info-fg); --_minnow-toast-tone-border: var(--minnow-color-info-border); --_minnow-toast-tone-icon: var(--minnow-color-info-icon); } :host([variant='success']) { --_minnow-toast-tone-bg: var(--minnow-color-success-bg); --_minnow-toast-tone-fg: var(--minnow-color-success-fg); --_minnow-toast-tone-border: var(--minnow-color-success-border); --_minnow-toast-tone-icon: var(--minnow-color-success-icon); } :host([variant='warning']) { --_minnow-toast-tone-bg: var(--minnow-color-warning-bg); --_minnow-toast-tone-fg: var(--minnow-color-warning-fg); --_minnow-toast-tone-border: var(--minnow-color-warning-border); --_minnow-toast-tone-icon: var(--minnow-color-warning-icon); } :host([variant='danger']) { --_minnow-toast-tone-bg: var(--minnow-color-danger-bg); --_minnow-toast-tone-fg: var(--minnow-color-danger-fg); --_minnow-toast-tone-border: var(--minnow-color-danger-border); --_minnow-toast-tone-icon: var(--minnow-color-danger-icon); } [part='base'] { --_minnow-toast-bg: var(--minnow-toast-bg, var(--_minnow-toast-tone-bg)); --_minnow-toast-fg: var(--minnow-toast-fg, var(--_minnow-toast-tone-fg)); --_minnow-toast-gap: var(--minnow-toast-gap, var(--minnow-space-3)); display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: 'message close' 'actions .'; align-items: start; column-gap: var(--_minnow-toast-gap); box-sizing: border-box; padding: var(--minnow-toast-padding, var(--minnow-space-4)); border: var(--minnow-border-width) solid var(--minnow-toast-border-color, var(--_minnow-toast-tone-border)); border-radius: var(--minnow-toast-radius, var(--minnow-radius-panel)); background-color: var(--_minnow-toast-bg); color: var(--_minnow-toast-fg); box-shadow: var(--minnow-toast-shadow, var(--minnow-shadow-raised)); } [part='base'][data-icon] { grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: 'icon message close' '. actions .'; } /* The first line is the heading's when there is one. */ [part='base'][data-heading] [part='icon'], [part='base'][data-heading] [part='close'] { line-height: var(--minnow-toast-heading-line-height, var(--minnow-type-label-md-line-height)); } [part='icon'] { grid-area: icon; display: inline-grid; place-items: center; block-size: 1lh; color: var(--minnow-toast-icon-color, var(--_minnow-toast-tone-icon)); } [part='icon'] svg, [part='icon'] ::slotted(svg) { display: block; inline-size: var(--minnow-control-size); block-size: var(--minnow-control-size); } [part='message'] { grid-area: message; display: flex; flex-direction: column; gap: var(--minnow-space-1); min-inline-size: var(--minnow-space-0); /* A long word wraps instead of widening the toast (reflow, WCAG 1.4.10). */ overflow-wrap: anywhere; } [part='heading'] { font-size: var(--minnow-toast-heading-font-size, var(--minnow-type-label-md-font-size)); line-height: var(--minnow-toast-heading-line-height, var(--minnow-type-label-md-line-height)); font-weight: var(--minnow-toast-heading-font-weight, var(--minnow-type-label-md-font-weight)); letter-spacing: var( --minnow-toast-heading-letter-spacing, var(--minnow-type-label-md-letter-spacing) ); } [part='actions'] { grid-area: actions; display: flex; flex-wrap: wrap; align-items: center; gap: var(--minnow-space-2); margin-block-start: var(--_minnow-toast-gap); } [part='close'] { --_minnow-toast-close-size: max( var(--minnow-toast-close-size, var(--minnow-target-size-min)), var(--minnow-target-size-min) ); grid-area: close; display: inline-grid; place-items: center; box-sizing: border-box; inline-size: var(--_minnow-toast-close-size); block-size: var(--_minnow-toast-close-size); /* Centred on the first line; pulled into the inline-end padding (visual spec, assumption 6). */ margin-block-start: calc((1lh - var(--_minnow-toast-close-size)) / 2); margin-inline-end: calc(-1 * var(--minnow-space-1)); padding: 0; border: 0; border-radius: var(--minnow-radius-button); background-color: transparent; color: var(--minnow-toast-close-color, var(--_minnow-toast-fg)); font: inherit; line-height: inherit; cursor: pointer; appearance: none; transition-property: background-color, color; transition-duration: var(--minnow-motion-duration-short); transition-timing-function: var(--minnow-motion-easing); } [part='close'] svg { display: block; inline-size: var(--minnow-control-size); block-size: var(--minnow-control-size); } /* Hover only on devices that hover, so touch doesn't leave a sticky fill. */ @media (hover: hover) { [part='close']:hover { background-color: var(--minnow-toast-close-bg-hover, var(--_minnow-toast-fg)); color: var(--minnow-toast-close-color-hover, var(--_minnow-toast-bg)); } } [part='close']:active { background-color: var(--minnow-toast-close-bg-hover, var(--_minnow-toast-fg)); color: var(--minnow-toast-close-color-hover, var(--_minnow-toast-bg)); } /* Focus: replace the UA ring only where a visible replacement is drawn (CLAUDE.md 3.5). */ [part='close']:focus-visible { outline-style: solid; outline-width: var(--minnow-focus-ring-width); outline-color: var(--minnow-toast-focus-ring-color, var(--minnow-focus-ring-color)); outline-offset: var(--minnow-focus-ring-offset); } [part='close']:focus:not(:focus-visible) { outline-style: none; } [hidden] { display: none; } /* * Forced colors, after the tone blocks: tones collapse to Canvas / CanvasText; the icon shape * carries the tone. The × is ButtonText, its hover Highlight / HighlightText. The shadow is * removed directly, not through a token (CLAUDE.md section 5, Forced colors). */ @media (forced-colors: active) { :host { --minnow-toast-bg: Canvas; --minnow-toast-fg: CanvasText; --minnow-toast-border-color: CanvasText; --minnow-toast-icon-color: CanvasText; --minnow-toast-close-color: ButtonText; --minnow-toast-close-bg-hover: Highlight; --minnow-toast-close-color-hover: HighlightText; } [part='base'] { box-shadow: none; } } `",
+          "description": "Styles for minnow-toast (toast.visual.md). Every value is a component token with a semantic\nfallback from src/tokens/tokens.css (CLAUDE.md section 4); system colors appear only as token\nvalues inside the forced-colors block, and `box-shadow: none` is set directly there. Logical\nproperties only.\n\nLayout: a grid of icon, message, and close button on the first row, the actions under the\nmessage. The icon's box and the close button are centred on the first line of text: both take\nthe first line's line height (the heading's when there is one, else the message's, which\ninherits the page's), so `1lh` is that line (visual spec, assumption 5).\n\nTones: each variant sets private `--_minnow-toast-tone-*` properties to its semantic tone tokens\n(Alert's rule); the component tokens win over them. Neutral (no variant) uses the raised surface.\n\nClose button: transparent with the × in the text color; hover and pressed fill it with the text\ncolor and draw the × in the background (amendment V1, Tag's remove button).\n\nMotion: a shown toast slides in from the region's edge (`--_minnow-toast-enter-offset`, set by\nthe region per placement) and fades in; a closing one fades out, then takes no space. Both run\nover the motion tokens, which reduced motion sets to 0 (amendment V2). Nothing waits for\n`transitionend`."
+        },
+        {
+          "kind": "variable",
+          "name": "regionStyles",
+          "default": "css` :host { display: contents; } :host([hidden]) { display: none; } [part='base'] { --_minnow-toast-region-inset: var(--minnow-toast-region-inset, var(--minnow-space-4)); /* Toasts slide in from the region's edge: up from below at bottom placements. */ --_minnow-toast-enter-offset: var(--minnow-space-4); position: fixed; inset: auto; box-sizing: border-box; inline-size: min( var(--minnow-toast-inline-size, var(--minnow-size-toast)), 100% - 2 * var(--_minnow-toast-region-inset) ); block-size: auto; max-block-size: none; margin: 0; padding: 0; border: 0; overflow: visible; background: transparent; color: inherit; /* Stays in the top layer while its last toast fades out, where the engine supports it. */ transition-property: display, overlay; transition-duration: var(--minnow-toast-motion-duration, var(--minnow-motion-duration-medium)); transition-behavior: allow-discrete; } [part='base']:popover-open { display: flex; flex-direction: column; gap: var(--minnow-toast-region-gap, var(--minnow-space-2)); } [part='base'][data-block='bottom'] { inset-block-end: var(--_minnow-toast-region-inset); } [part='base'][data-block='top'] { --_minnow-toast-enter-offset: calc(-1 * var(--minnow-space-4)); inset-block-start: var(--_minnow-toast-region-inset); } [part='base'][data-inline='start'] { inset-inline-start: var(--_minnow-toast-region-inset); } [part='base'][data-inline='end'] { inset-inline-end: var(--_minnow-toast-region-inset); } [part='base'][data-inline='center'] { inset-inline: 0; margin-inline: auto; } /* Narrow layout: every placement spans the width at its edge. */ @media (width < 40em) { [part='base'][data-inline] { inset-inline: var(--_minnow-toast-region-inset); inline-size: auto; margin-inline: 0; } } `",
+          "description": "`minnow-toast-region`: the host takes no space; its shadow `<section popover>` is the region,\nfixed to a corner or edge of the viewport, `--minnow-toast-region-inset` from it, and as wide as\na toast. Below 40em (the utilities' `sm` breakpoint) it spans the viewport minus the insets at\nthe top or bottom (visual spec, section 4.1). The browser's popover look (border, padding,\nbackground, centring) is reset. The newest toast is last in the DOM and drawn last, so at bottom\nplacements it is nearest the edge."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "styles",
+          "declaration": {
+            "name": "styles",
+            "module": "src/components/toast/toast.styles.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "regionStyles",
+          "declaration": {
+            "name": "regionStyles",
+            "module": "src/components/toast/toast.styles.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/toast/toast.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "TOAST_VARIANTS",
+          "type": {
+            "text": "['info', 'success', 'warning', 'danger']"
+          },
+          "default": "['info', 'success', 'warning', 'danger']",
+          "description": "A toast's tone: color and icon, appearance only (toast.spec.md, API). Unset is neutral."
+        },
+        {
+          "kind": "class",
+          "description": "A short notification in a `<minnow-toast-region>`. Its message is announced through a live\nregion (`status`, or `alert` when `assertive`); it closes after `duration` unless it has actions,\nand its timer pauses while the pointer or focus is in the region or the page is hidden. There is\nno WAI-ARIA APG pattern for toasts (toast.spec.md, Deviations).",
+          "name": "MinnowToast",
+          "cssProperties": [
+            {
+              "description": "Background. Falls back to `--minnow-color-surface-raised`, or the variant's `--minnow-color-<tone>-bg`; `Canvas` in forced colors.",
+              "name": "--minnow-toast-bg"
+            },
+            {
+              "description": "Text. Falls back to `--minnow-color-text`, or the variant's `--minnow-color-<tone>-fg`; `CanvasText` in forced colors.",
+              "name": "--minnow-toast-fg"
+            },
+            {
+              "description": "Edge. Falls back to `--minnow-color-border`, or the variant's `--minnow-color-<tone>-border`; `CanvasText` in forced colors.",
+              "name": "--minnow-toast-border-color"
+            },
+            {
+              "description": "Icon. Falls back to the variant's `--minnow-color-<tone>-icon`; `CanvasText` in forced colors.",
+              "name": "--minnow-toast-icon-color"
+            },
+            {
+              "description": "Corners. Falls back to `--minnow-radius-panel`.",
+              "name": "--minnow-toast-radius"
+            },
+            {
+              "description": "Elevation. Falls back to `--minnow-shadow-raised`; none in forced colors.",
+              "name": "--minnow-toast-shadow"
+            },
+            {
+              "description": "Inner spacing. Falls back to `--minnow-space-4`.",
+              "name": "--minnow-toast-padding"
+            },
+            {
+              "description": "Between the icon, text, and close button, and above the actions. Falls back to `--minnow-space-3`.",
+              "name": "--minnow-toast-gap"
+            },
+            {
+              "description": "Heading size. Falls back to `--minnow-type-label-md-font-size`.",
+              "name": "--minnow-toast-heading-font-size"
+            },
+            {
+              "description": "Heading line height. Falls back to `--minnow-type-label-md-line-height`.",
+              "name": "--minnow-toast-heading-line-height"
+            },
+            {
+              "description": "Heading weight. Falls back to `--minnow-type-label-md-font-weight`.",
+              "name": "--minnow-toast-heading-font-weight"
+            },
+            {
+              "description": "Heading letter spacing. Falls back to `--minnow-type-label-md-letter-spacing`.",
+              "name": "--minnow-toast-heading-letter-spacing"
+            },
+            {
+              "description": "The ×. Falls back to `--minnow-toast-fg`; `ButtonText` in forced colors.",
+              "name": "--minnow-toast-close-color"
+            },
+            {
+              "description": "The close button's fill on hover and press. Falls back to `--minnow-toast-fg`; `Highlight` in forced colors.",
+              "name": "--minnow-toast-close-bg-hover"
+            },
+            {
+              "description": "The × on hover and press. Falls back to `--minnow-toast-bg`; `HighlightText` in forced colors.",
+              "name": "--minnow-toast-close-color-hover"
+            },
+            {
+              "description": "The close button's size. Falls back to `--minnow-target-size-min` (24px), and is never smaller.",
+              "name": "--minnow-toast-close-size"
+            },
+            {
+              "description": "The close button's focus ring. Falls back to `--minnow-focus-ring-color`.",
+              "name": "--minnow-toast-focus-ring-color"
+            },
+            {
+              "description": "Fade and slide in, fade out. Falls back to `--minnow-motion-duration-medium`, which reduced motion sets to 0.",
+              "name": "--minnow-toast-motion-duration"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The box.",
+              "name": "base"
+            },
+            {
+              "description": "The icon.",
+              "name": "icon"
+            },
+            {
+              "description": "The live region: heading and message.",
+              "name": "message"
+            },
+            {
+              "description": "Wraps the `heading` slot; hidden when empty.",
+              "name": "heading"
+            },
+            {
+              "description": "Wraps the default slot.",
+              "name": "content"
+            },
+            {
+              "description": "Wraps the `actions` slot; hidden when empty.",
+              "name": "actions"
+            },
+            {
+              "description": "The close button.",
+              "name": "close"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The message: text and inline markup, no controls.",
+              "name": ""
+            },
+            {
+              "description": "A short title, read before the message.",
+              "name": "heading"
+            },
+            {
+              "description": "One or two buttons, such as Undo. A toast with actions doesn't time out.",
+              "name": "actions"
+            },
+            {
+              "description": "Replaces the tone's icon; give it `aria-hidden=\"true\"`.",
+              "name": "icon"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "internals",
+              "type": {
+                "text": "ElementInternals"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "localize",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new LocalizeController(this)"
+            },
+            {
+              "kind": "field",
+              "name": "hasHeading",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false",
+              "description": "Whether the `heading` slot has content; read from the light DOM in `willUpdate`."
+            },
+            {
+              "kind": "field",
+              "name": "hasActions",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false",
+              "description": "Whether the `actions` slot has content; read from the light DOM in `willUpdate`."
+            },
+            {
+              "kind": "field",
+              "name": "hasIcon",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false",
+              "description": "Whether the `icon` slot has content; read from the light DOM in `willUpdate`."
+            },
+            {
+              "kind": "field",
+              "name": "queued",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false",
+              "description": "Open but waiting behind its region's `max` (`:state(queued)`); set by the region."
+            },
+            {
+              "kind": "field",
+              "name": "revealer",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new LiveRevealController(this)",
+              "description": "Hides the message for one frame when the toast is shown, so it is announced: the live region\nexists before its content appears (decision C, Alert's reveal)."
+            },
+            {
+              "kind": "field",
+              "name": "textObserver",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new MutationObserver(() => this.requestUpdate())",
+              "description": "Keeps the close button's name in step with the text."
+            },
+            {
+              "kind": "field",
+              "name": "regionPaused",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false",
+              "description": "The region's pause state (hover, focus, page hidden), set by the region."
+            },
+            {
+              "kind": "field",
+              "name": "pauses",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new PauseController({ onChange: () => this.syncTimer() })",
+              "description": "Hover and focus on the toast itself, for a toast outside a region (decision D)."
+            },
+            {
+              "kind": "field",
+              "name": "remaining",
+              "type": {
+                "text": "number | undefined"
+              },
+              "privacy": "private",
+              "default": "undefined",
+              "description": "Milliseconds left on the timer; `undefined` while the toast isn't timed."
+            },
+            {
+              "kind": "field",
+              "name": "countdownStart",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "private",
+              "default": "0",
+              "description": "When the running countdown started (`performance.now()`), and its timeout."
+            },
+            {
+              "kind": "field",
+              "name": "countdown",
+              "type": {
+                "text": "ReturnType<typeof setTimeout> | undefined"
+              },
+              "privacy": "private",
+              "default": "undefined"
+            },
+            {
+              "kind": "field",
+              "name": "focusOrigin",
+              "type": {
+                "text": "Element | null"
+              },
+              "privacy": "private",
+              "default": "null",
+              "description": "Where focus came from when it first entered the toast (`focusin`'s `relatedTarget`)."
+            },
+            {
+              "kind": "field",
+              "name": "focusAfterClose",
+              "type": {
+                "text": "(() => void) | null"
+              },
+              "privacy": "private",
+              "default": "null",
+              "description": "Where focus goes after this render, when it was inside the toast as it closed."
+            },
+            {
+              "kind": "field",
+              "name": "open",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Shown. Open contract (CLAUDE.md section 6).",
+              "attribute": "open",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "variant",
+              "type": {
+                "text": "MinnowToastVariant | undefined"
+              },
+              "description": "Tone, appearance only: `info`, `success`, `warning`, `danger`, or `undefined` (neutral).",
+              "attribute": "variant",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "assertive",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Announces with `role=\"alert\"` instead of `status`.",
+              "attribute": "assertive",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "duration",
+              "type": {
+                "text": "number"
+              },
+              "default": "6000",
+              "description": "Milliseconds shown before closing; `0` stays until closed.",
+              "attribute": "duration"
+            },
+            {
+              "kind": "field",
+              "name": "closeFormatter",
+              "type": {
+                "text": "MinnowToastCloseFormatter | undefined"
+              },
+              "description": "Builds the close button's whole name from the toast's text, overriding the `closeToast` term\n(English: \"Close: Message sent\"). `undefined` until set."
+            },
+            {
+              "kind": "method",
+              "name": "show",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Opens the toast; if it is already shown, its message is announced again and its timer starts\nover. No events."
+            },
+            {
+              "kind": "method",
+              "name": "hide",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Closes the toast. No events."
+            },
+            {
+              "kind": "method",
+              "name": "toggle",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "force",
+                  "optional": true,
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ],
+              "description": "Toggles, or sets `open` to `force`. No events. Returns the new state."
+            },
+            {
+              "kind": "method",
+              "name": "focus",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "options",
+                  "optional": true,
+                  "type": {
+                    "text": "FocusOptions"
+                  }
+                }
+              ],
+              "description": "Focuses the toast's first action, else its close button. Nothing while it isn't shown."
+            },
+            {
+              "kind": "method",
+              "name": "closeButton",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "HTMLButtonElement | null"
+                }
+              },
+              "description": "The close button in the shadow root."
+            },
+            {
+              "kind": "method",
+              "name": "requestClose",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "cause",
+                  "type": {
+                    "text": "MinnowToastCloseCause"
+                  }
+                }
+              ],
+              "description": "The user, Escape, or the timer asks to close: `minnow-before-close` (cancelable), then the\nclose, rendered, then `minnow-close`. Cancelled, a timed toast waits a whole `duration` again."
+            },
+            {
+              "kind": "field",
+              "name": "handleCloseClick",
+              "privacy": "private",
+              "readonly": true,
+              "description": "Enter, Space, and clicks reach the close button as a native `click`."
+            },
+            {
+              "kind": "field",
+              "name": "handleKeydown",
+              "privacy": "private",
+              "readonly": true,
+              "description": "Escape inside the toast closes it. Consumed only when it closes, so a modal dialog behind\nstays open; a cancelled close lets it through (toast.spec.md, Keyboard)."
+            },
+            {
+              "kind": "field",
+              "name": "handleFocusin",
+              "privacy": "private",
+              "readonly": true,
+              "description": "Remembers where focus came from when it first enters the toast."
+            },
+            {
+              "kind": "method",
+              "name": "prepareFocusAfterClose",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Called as the toast closes. If focus is inside it, decides where focus goes after the render\nhides it: the next shown toast, else the previous one, else where the hotkey came from, else\nwhere focus came from, else nowhere (the body; toast.spec.md, Focus rules)."
+            },
+            {
+              "kind": "method",
+              "name": "effectiveDuration",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "number"
+                }
+              },
+              "description": "How long the toast stays, or `0` for until closed (decision D)."
+            },
+            {
+              "kind": "method",
+              "name": "isTimed",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "description": "Whether the toast closes by itself: shown, a duration, and no actions (decision D)."
+            },
+            {
+              "kind": "method",
+              "name": "restartTimer",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Starts the timer over with the whole duration."
+            },
+            {
+              "kind": "method",
+              "name": "syncTimer",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Runs or pauses the countdown to match the toast's state and the pause conditions."
+            },
+            {
+              "kind": "method",
+              "name": "stopCountdown",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Stops the countdown, keeping the time left."
+            },
+            {
+              "kind": "field",
+              "name": "handleTimeout",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "announceIfShown",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Starts the reveal for a toast that is shown, so its message is announced. A toast in the\nmarkup while the page loads is shown at once: screen readers don't announce live regions\npresent at load (Alert decision D)."
+            },
+            {
+              "kind": "method",
+              "name": "readText",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              },
+              "description": "The text the close button is named after: the heading when there is one, else the message\n(decision G), whitespace collapsed."
+            },
+            {
+              "kind": "method",
+              "name": "closeName",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              }
+            }
+          ],
+          "events": [
+            {
+              "type": {
+                "text": "CustomEvent<MinnowToastCloseEventDetail>"
+              },
+              "description": "Before the close button, Escape, or the timer closes it. Cancelable: the toast stays open.",
+              "name": "minnow-before-close"
+            },
+            {
+              "type": {
+                "text": "CustomEvent<MinnowToastCloseEventDetail>"
+              },
+              "description": "After it has closed and rendered.",
+              "name": "minnow-close"
+            }
+          ],
+          "attributes": [
+            {
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shown. Open contract (CLAUDE.md section 6).",
+              "name": "open",
+              "default": "false",
+              "fieldName": "open"
+            },
+            {
+              "type": {
+                "text": "MinnowToastVariant | undefined"
+              },
+              "description": "Tone, appearance only: `info`, `success`, `warning`, `danger`, or `undefined` (neutral).",
+              "name": "variant",
+              "fieldName": "variant"
+            },
+            {
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Announces with `role=\"alert\"` instead of `status`.",
+              "name": "assertive",
+              "default": "false",
+              "fieldName": "assertive"
+            },
+            {
+              "type": {
+                "text": "number"
+              },
+              "description": "Milliseconds shown before closing; `0` stays until closed.",
+              "name": "duration",
+              "default": "6000",
+              "fieldName": "duration"
+            }
+          ],
+          "cssStates": [
+            {
+              "description": "Its timer is paused: the pointer or focus is in its region (or in the toast, outside a region), or the page is hidden.",
+              "name": "paused"
+            },
+            {
+              "description": "Open, but waiting behind its region's `max`; not drawn until its turn.",
+              "name": "queued"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "summary": "Toast. Spec: src/components/toast/toast.spec.md",
+          "tagName": "minnow-toast",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "TOAST_VARIANTS",
+          "declaration": {
+            "name": "TOAST_VARIANTS",
+            "module": "src/components/toast/toast.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "MinnowToast",
+          "declaration": {
+            "name": "MinnowToast",
+            "module": "src/components/toast/toast.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "minnow-toast",
+          "declaration": {
+            "name": "MinnowToast",
+            "module": "src/components/toast/toast.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/components/toolbar/toolbar.styles.ts",
       "declarations": [
         {
@@ -30674,6 +32007,86 @@
           "declaration": {
             "name": "MinnowTagGroupStatusFormatter",
             "module": "./components/tag/tag-group.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "MinnowToast",
+          "declaration": {
+            "name": "MinnowToast",
+            "module": "./components/toast/toast.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "TOAST_VARIANTS",
+          "declaration": {
+            "name": "TOAST_VARIANTS",
+            "module": "./components/toast/toast.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "MinnowToastVariant",
+          "declaration": {
+            "name": "MinnowToastVariant",
+            "module": "./components/toast/toast.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "MinnowToastCloseCause",
+          "declaration": {
+            "name": "MinnowToastCloseCause",
+            "module": "./components/toast/toast.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "MinnowToastCloseEventDetail",
+          "declaration": {
+            "name": "MinnowToastCloseEventDetail",
+            "module": "./components/toast/toast.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "MinnowToastCloseFormatter",
+          "declaration": {
+            "name": "MinnowToastCloseFormatter",
+            "module": "./components/toast/toast.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "MinnowToastRegion",
+          "declaration": {
+            "name": "MinnowToastRegion",
+            "module": "./components/toast/toast-region.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "TOAST_PLACEMENTS",
+          "declaration": {
+            "name": "TOAST_PLACEMENTS",
+            "module": "./components/toast/toast-region.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "MinnowToastPlacement",
+          "declaration": {
+            "name": "MinnowToastPlacement",
+            "module": "./components/toast/toast-region.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "MinnowToastOptions",
+          "declaration": {
+            "name": "MinnowToastOptions",
+            "module": "./components/toast/toast-region.js"
           }
         },
         {

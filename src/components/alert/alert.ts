@@ -1,24 +1,15 @@
-import { LitElement, html, svg } from 'lit';
-import type { PropertyValues, SVGTemplateResult } from 'lit';
+import { LitElement, html } from 'lit';
+import type { PropertyValues } from 'lit';
 import { customElement, property, state } from 'lit/decorators.js';
 import { styles } from './alert.styles.js';
 import { resolveVariant, variantConverter } from '../../internal/variant.js';
+import { LiveRevealController } from '../../internal/live-reveal.js';
+import { toneIcon } from '../../internal/tone-icons.js';
 
 /** The alert's tone: color, border, and icon. Visual only (alert.spec.md decision F). */
 export type MinnowAlertVariant = 'info' | 'success' | 'warning' | 'danger';
 
 const VARIANTS: readonly MinnowAlertVariant[] = ['info', 'success', 'warning', 'danger'];
-
-/**
- * Decorative icons, one shape per variant, so the tone isn't shown by color alone (decision G).
- * 16×16, drawn in `currentColor`.
- */
-const ICONS: Record<MinnowAlertVariant, SVGTemplateResult> = {
-  info: svg`<circle cx="8" cy="8" r="6.25" /><path d="M8 7.25v4" /><circle cx="8" cy="4.75" r="0.75" fill="currentColor" stroke="none" />`,
-  success: svg`<circle cx="8" cy="8" r="6.25" /><path d="M5.25 8.25l1.75 1.75 3.75-4" />`,
-  warning: svg`<path d="M8 2.25l6.25 11H1.75z" stroke-linejoin="round" /><path d="M8 6.5v3" /><circle cx="8" cy="11.5" r="0.75" fill="currentColor" stroke="none" />`,
-  danger: svg`<path d="M5.5 1.75h5l3.75 3.75v5l-3.75 3.75h-5L1.75 10.5v-5z" stroke-linejoin="round" /><path d="M6 6l4 4M10 6l-4 4" />`,
-};
 
 /**
  * Sets the host's role: `alert`, or `status` with `polite` (decisions B and C). A module
@@ -78,12 +69,9 @@ export class MinnowAlert extends LitElement {
   /**
    * The content is hidden for one frame, then shown, so screen readers announce it: revealing
    * content inside an existing live region is announced; inserting a filled one generally isn't
-   * (decision D).
+   * (decision D; shared with Toast in `src/internal/live-reveal.ts`).
    */
-  @state() private concealed = false;
-
-  /** Increments with each reveal, so an older pending frame doesn't end a newer one. */
-  private revealId = 0;
+  private readonly revealer = new LiveRevealController(this);
 
   constructor() {
     super();
@@ -98,12 +86,6 @@ export class MinnowAlert extends LitElement {
     if (document.readyState !== 'loading') this.reveal();
   }
 
-  override disconnectedCallback(): void {
-    super.disconnectedCallback();
-    this.revealId++;
-    this.concealed = false;
-  }
-
   /**
    * Makes screen readers read the current content again, for example when the same message
    * happens twice and the text doesn't change (decision E). Hides the content for one frame, then
@@ -114,15 +96,7 @@ export class MinnowAlert extends LitElement {
   }
 
   private reveal(): void {
-    const id = ++this.revealId;
-    this.concealed = true;
-    requestAnimationFrame(() => {
-      // Render the hidden state first, then reveal a frame later (two frames in all), so the
-      // browser sees the content leave and come back.
-      requestAnimationFrame(() => {
-        if (id === this.revealId) this.concealed = false;
-      });
-    });
+    this.revealer.reveal();
   }
 
   protected override willUpdate(changed: PropertyValues<this>): void {
@@ -142,19 +116,9 @@ export class MinnowAlert extends LitElement {
     return html`
       <div part="base">
         <span part="icon" aria-hidden="true">
-          <slot name="icon">
-            <svg
-              viewBox="0 0 16 16"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.5"
-              stroke-linecap="round"
-            >
-              ${ICONS[variant]}
-            </svg>
-          </slot>
+          <slot name="icon">${toneIcon(variant)}</slot>
         </span>
-        <div part="content" ?hidden=${this.concealed}>
+        <div part="content" ?hidden=${this.revealer.concealed}>
           <div part="heading" ?hidden=${!this.hasHeading}>
             <slot name="heading" @slotchange=${this.handleHeadingChange}></slot>
           </div>

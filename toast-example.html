@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Toast test page</title>
+    <link rel="stylesheet" href="/src/tokens/tokens.css" />
+    <link rel="stylesheet" href="/src/utilities/layout.css" />
+    <link rel="stylesheet" href="/src/utilities/style.css" />
+    <style>
+      body {
+        font-family: system-ui, sans-serif;
+        line-height: 1.5;
+        margin: 0;
+        padding: 1rem;
+        color: var(--minnow-color-text);
+        background: var(--minnow-color-surface);
+      }
+      main {
+        max-inline-size: 48rem;
+        margin-inline: auto;
+      }
+      .stage9-example {
+        margin-block: 2rem;
+        padding-block-start: 1rem;
+        border-block-start: 1px solid var(--minnow-color-border-subtle);
+      }
+      .stage9-label {
+        font-size: 1.25rem;
+        margin: 0 0 0.75rem;
+      }
+    </style>
+    <script type="importmap">
+      {
+        "imports": {
+          "lit": "/node_modules/lit/index.js",
+          "lit/": "/node_modules/lit/",
+          "lit-html": "/node_modules/lit-html/lit-html.js",
+          "lit-html/": "/node_modules/lit-html/",
+          "lit-element/": "/node_modules/lit-element/",
+          "@lit/reactive-element": "/node_modules/@lit/reactive-element/reactive-element.js",
+          "@lit/reactive-element/": "/node_modules/@lit/reactive-element/"
+        }
+      }
+    </script>
+    <script type="module" src="/dist/index.js"></script>
+  </head>
+  <body>
+    <main>
+      <h1>Toast test page</h1>
+      <p>
+        Stage 9 test page, generated from
+        <code>src/components/toast/toast.docs.md</code>. Scenarios and steps:
+        <code>src/components/toast/toast.spec.md</code>, "Screen reader results". Each example has
+        its own region; close every toast (or reload) before the next scenario, so F8 goes to the
+        example you're testing.
+      </p>
+      <p class="mn-cluster mn-gap--2">
+        <label
+          >Theme
+          <select id="stage9-theme">
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+          </select></label
+        >
+        <button type="button" id="stage9-clear">Close every toast</button>
+      </p>
+      <script>
+        document
+          .querySelector('#stage9-theme')
+          .addEventListener('change', (e) =>
+            document.documentElement.setAttribute('data-minnow-theme', e.target.value),
+          );
+        document.querySelector('#stage9-clear').addEventListener('click', () => {
+          for (const toast of document.querySelectorAll('minnow-toast')) toast.hide();
+        });
+      </script>
+      <p><input aria-label="Start here" /></p>
+      <section class="stage9-example" aria-labelledby="ex-default">
+        <h2 class="stage9-label" id="ex-default">Example: default</h2>
+        <minnow-button id="save-draft">Save draft</minnow-button>
+        <minnow-toast-region id="draft-toasts"></minnow-toast-region>
+        <script>
+          document.querySelector('#save-draft').addEventListener('click', () => {
+            document.querySelector('#draft-toasts').toast('Draft saved.');
+          });
+        </script>
+      </section>
+      <section class="stage9-example" aria-labelledby="ex-tones">
+        <h2 class="stage9-label" id="ex-tones">Example: tones</h2>
+        <div class="mn-cluster mn-gap--2">
+          <minnow-button data-tone="">Neutral</minnow-button>
+          <minnow-button data-tone="info">Info</minnow-button>
+          <minnow-button data-tone="success">Success</minnow-button>
+          <minnow-button data-tone="warning">Warning</minnow-button>
+          <minnow-button data-tone="danger">Danger</minnow-button>
+        </div>
+        <minnow-toast-region id="tone-toasts" max="5"></minnow-toast-region>
+        <script>
+          {
+            const region = document.querySelector('#tone-toasts');
+            const messages = {
+              '': ['Draft saved.'],
+              info: ['Reload to get the latest changes.', 'New version'],
+              success: ['Your report is ready to download.', 'Export finished'],
+              warning: ['Storage is 90% full.', 'Running out of space'],
+              danger: ["The file couldn't be uploaded. Try again.", 'Upload failed'],
+            };
+            for (const button of document.querySelectorAll('[data-tone]')) {
+              button.addEventListener('click', () => {
+                const [message, heading] = messages[button.dataset.tone];
+                region.toast(message, { variant: button.dataset.tone || undefined, heading });
+              });
+            }
+          }
+        </script>
+      </section>
+      <section class="stage9-example" aria-labelledby="ex-actions">
+        <h2 class="stage9-label" id="ex-actions">Example: actions</h2>
+        <minnow-button id="archive">Archive message</minnow-button>
+        <minnow-toast-region id="undo-toasts"></minnow-toast-region>
+        <script>
+          document.querySelector('#archive').addEventListener('click', () => {
+            const toast = document.createElement('minnow-toast');
+            toast.innerHTML =
+              'Message archived.<minnow-button slot="actions" size="s">Undo</minnow-button>';
+            toast.querySelector('minnow-button').addEventListener('click', async () => {
+              // hide() moves focus on first (to the next toast, else back where it came from).
+              toast.hide();
+              await toast.updateComplete;
+              toast.remove();
+              document.querySelector('#undo-toasts').toast('Message restored.');
+            });
+            // A toast you append stays on the page after it closes: remove it yourself.
+            toast.addEventListener('minnow-close', () => toast.remove());
+            document.querySelector('#undo-toasts').append(toast);
+            toast.show();
+          });
+        </script>
+      </section>
+      <section class="stage9-example" aria-labelledby="ex-assertive">
+        <h2 class="stage9-label" id="ex-assertive">Example: assertive</h2>
+        <minnow-button id="sync">Sync now</minnow-button>
+        <minnow-toast-region id="sync-toasts"></minnow-toast-region>
+        <script>
+          document.querySelector('#sync').addEventListener('click', () => {
+            document.querySelector('#sync-toasts').toast("Couldn't sync. Check your connection.", {
+              variant: 'danger',
+              assertive: true,
+            });
+          });
+        </script>
+      </section>
+      <section class="stage9-example" aria-labelledby="ex-placement">
+        <h2 class="stage9-label" id="ex-placement">Example: placement</h2>
+        <div class="mn-cluster mn-gap--2">
+          <label for="where">Placement</label>
+          <select id="where">
+            <option>top-start</option>
+            <option>top-center</option>
+            <option>top-end</option>
+            <option>bottom-start</option>
+            <option>bottom-center</option>
+            <option selected>bottom-end</option>
+          </select>
+          <minnow-button id="show-placed">Show a toast</minnow-button>
+        </div>
+        <minnow-toast-region id="placed-toasts"></minnow-toast-region>
+        <script>
+          {
+            const region = document.querySelector('#placed-toasts');
+            document.querySelector('#where').addEventListener('change', (event) => {
+              region.placement = event.target.value;
+            });
+            document.querySelector('#show-placed').addEventListener('click', () => {
+              region.toast(`Shown at ${region.placement}.`);
+            });
+          }
+        </script>
+      </section>
+      <section class="stage9-example" aria-labelledby="ex-timing">
+        <h2 class="stage9-label" id="ex-timing">Example: timing</h2>
+        <div class="mn-cluster mn-gap--2">
+          <minnow-button id="many">Show five toasts</minnow-button>
+          <minnow-button id="stays">Show one that stays</minnow-button>
+        </div>
+        <minnow-toast-region id="timed-toasts" max="2"></minnow-toast-region>
+        <script>
+          {
+            const region = document.querySelector('#timed-toasts');
+            document.querySelector('#many').addEventListener('click', () => {
+              for (let i = 1; i <= 5; i++) region.toast(`Upload ${i} of 5 finished.`);
+            });
+            document.querySelector('#stays').addEventListener('click', () => {
+              region.toast('Offline. Changes are saved on this device until you reconnect.', {
+                variant: 'warning',
+                duration: 0,
+              });
+            });
+          }
+        </script>
+      </section>
+      <section class="stage9-example" aria-labelledby="ex-dialog">
+        <h2 class="stage9-label" id="ex-dialog">Example: dialog</h2>
+        <minnow-button id="open-settings">Open settings</minnow-button>
+        <minnow-dialog id="settings" label="Settings">
+          <p>Changes are saved as you make them.</p>
+          <minnow-button id="save-setting">Save a setting</minnow-button>
+        </minnow-dialog>
+        <minnow-toast-region id="dialog-toasts"></minnow-toast-region>
+        <script>
+          document.querySelector('#open-settings').addEventListener('click', () => {
+            document.querySelector('#settings').show();
+          });
+          document.querySelector('#save-setting').addEventListener('click', () => {
+            document
+              .querySelector('#dialog-toasts')
+              .toast('Setting saved.', { variant: 'success' });
+          });
+        </script>
+      </section>
+      <section class="stage9-example" aria-labelledby="ex-events">
+        <h2 class="stage9-label" id="ex-events">Example: events</h2>
+        <minnow-button id="show-logged">Show a toast</minnow-button>
+        <p id="close-log">No toast closed yet.</p>
+        <minnow-toast-region id="logged-toasts"></minnow-toast-region>
+        <script>
+          {
+            const region = document.querySelector('#logged-toasts');
+            region.addEventListener('minnow-close', (event) => {
+              document.querySelector('#close-log').textContent =
+                `Closed by: ${event.detail.cause}.`;
+            });
+            document.querySelector('#show-logged').addEventListener('click', () => {
+              region.toast('Close me with the ×, Escape, or by waiting.');
+            });
+          }
+        </script>
+      </section>
+      <section class="stage9-example" aria-labelledby="ex-words">
+        <h2 class="stage9-label" id="ex-words">Example: words</h2>
+        <minnow-button id="show-worded">Show a toast</minnow-button>
+        <minnow-toast-region id="worded-toasts" label="Order updates (F9)" hotkey="F9">
+        </minnow-toast-region>
+        <script>
+          document.querySelector('#show-worded').addEventListener('click', () => {
+            const toast = document.querySelector('#worded-toasts').toast('Order 1042 has shipped.');
+            toast.closeFormatter = (text) => `Dismiss: ${text}`;
+          });
+        </script>
+      </section>
+      <section class="stage9-example" aria-labelledby="ex-rtl">
+        <h2 class="stage9-label" id="ex-rtl">Example: rtl</h2>
+        <div dir="rtl" lang="ar">
+          <minnow-button id="show-rtl">إظهار إشعار</minnow-button>
+          <minnow-toast-region id="rtl-toasts" placement="bottom-start"></minnow-toast-region>
+        </div>
+        <script>
+          document.querySelector('#show-rtl').addEventListener('click', () => {
+            document.querySelector('#rtl-toasts').toast('تم حفظ المسودة.', { variant: 'success' });
+          });
+        </script>
+      </section>
+      <section class="stage9-example" aria-labelledby="ex-theming-tokens">
+        <h2 class="stage9-label" id="ex-theming-tokens">Example: theming-tokens</h2>
+        <style>
+          .compact-toasts {
+            --minnow-toast-inline-size: 20rem;
+            --minnow-toast-padding: var(--minnow-space-3);
+            --minnow-toast-region-gap: var(--minnow-space-1);
+            --minnow-toast-radius: var(--minnow-radius-box);
+          }
+          .brand-toast {
+            --minnow-toast-bg: var(--minnow-color-action-bg);
+            --minnow-toast-fg: var(--minnow-color-action-fg);
+            --minnow-toast-border-color: var(--minnow-color-action-bg);
+          }
+        </style>
+        <minnow-button id="show-themed">Show themed toasts</minnow-button>
+        <minnow-toast-region id="themed-toasts" class="compact-toasts"></minnow-toast-region>
+        <script>
+          document.querySelector('#show-themed').addEventListener('click', () => {
+            const region = document.querySelector('#themed-toasts');
+            region.toast('Compact.');
+            region.toast('Brand colors.').classList.add('brand-toast');
+          });
+        </script>
+      </section>
+      <section class="stage9-example" aria-labelledby="ex-twice">
+        <h2 class="stage9-label" id="ex-twice">Extra: the same message twice</h2>
+        <minnow-button id="copy-twice">Copy link</minnow-button>
+        <minnow-toast-region id="twice-toasts"></minnow-toast-region>
+        <script>
+          document.querySelector('#copy-twice').addEventListener('click', () => {
+            document.querySelector('#twice-toasts').toast('Link copied.');
+          });
+        </script>
+      </section>
+      <section class="stage9-example" aria-labelledby="ex-native-dialog">
+        <h2 class="stage9-label" id="ex-native-dialog">Extra: a native modal dialog</h2>
+        <button type="button" id="open-native">Open native dialog</button>
+        <dialog id="native-dialog" aria-labelledby="native-dialog-title">
+          <h3 id="native-dialog-title">Profile</h3>
+          <button type="button" id="native-save">Save profile</button>
+          <button type="button" id="native-close">Close</button>
+        </dialog>
+        <minnow-toast-region id="native-toasts"></minnow-toast-region>
+        <script>
+          {
+            const dialog = document.querySelector('#native-dialog');
+            document
+              .querySelector('#open-native')
+              .addEventListener('click', () => dialog.showModal());
+            document.querySelector('#native-close').addEventListener('click', () => dialog.close());
+            document.querySelector('#native-save').addEventListener('click', () => {
+              document
+                .querySelector('#native-toasts')
+                .toast('Profile saved.', { variant: 'success' });
+            });
+          }
+        </script>
+      </section>
+      <section class="stage9-example" aria-labelledby="ex-phone">
+        <h2 class="stage9-label" id="ex-phone">Extra: a field at the bottom of a phone screen</h2>
+        <p>
+          At 320px wide (or on a phone), scroll so the field sits at the bottom of the screen, focus
+          it, then press the button with the keyboard (Tab back, Enter) or tap it.
+        </p>
+        <minnow-button id="phone-show">Show a toast with Undo</minnow-button>
+        <p>
+          <label>Message <input id="phone-field" /></label>
+        </p>
+        <minnow-toast-region id="phone-toasts" placement="bottom-center"></minnow-toast-region>
+        <script>
+          document.querySelector('#phone-show').addEventListener('click', () => {
+            const toast = document.createElement('minnow-toast');
+            toast.innerHTML = 'Message sent.<button slot="actions" type="button">Undo</button>';
+            toast.addEventListener('minnow-close', () => toast.remove());
+            document.querySelector('#phone-toasts').append(toast);
+            toast.show();
+            document.querySelector('#phone-field').focus();
+          });
+        </script>
+      </section>
+      <section class="stage9-example" aria-labelledby="ex-at-load">
+        <h2 class="stage9-label" id="ex-at-load">Extra: a toast in the markup at page load</h2>
+        <p>
+          This region's toast is open in the markup, so it shows as the page loads. It closes after
+          6 seconds unless the pointer or focus is on it.
+        </p>
+        <minnow-toast-region id="load-toasts" placement="top-end">
+          <minnow-toast open variant="info">Welcome back. You have 2 unread messages.</minnow-toast>
+        </minnow-toast-region>
+      </section>
+      <section class="stage9-example" aria-labelledby="ex-baseline">
+        <h2 class="stage9-label" id="ex-baseline">Baseline: a native status region</h2>
+        <button type="button" id="baseline-show">Save draft (native)</button>
+        <div id="baseline-status" role="status"></div>
+        <script>
+          document.querySelector('#baseline-show').addEventListener('click', () => {
+            const status = document.querySelector('#baseline-status');
+            status.textContent = '';
+            requestAnimationFrame(() => (status.textContent = 'Draft saved.'));
+          });
+        </script>
+      </section>
+      <p><input aria-label="End here" /></p>
+    </main>
+  </body>
+</html>
