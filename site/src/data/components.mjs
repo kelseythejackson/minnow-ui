@@ -922,6 +922,35 @@ export const components = [
     ],
     preview: null,
   },
+  {
+    name: 'tag',
+    title: 'Tag',
+    group: 'Content',
+    summary:
+      'A short label for a value, optionally with a remove button; tags sit in a named list that keeps focus in place when one is removed.',
+    pattern: {
+      name: 'None; the Button pattern for the remove control',
+      url: 'https://www.w3.org/WAI/ARIA/apg/patterns/button/',
+    },
+    native: 'A native <button> for each remove control; the group is a list',
+    forms: 'None; minnow-remove tells your page which tag to remove',
+    keys: [
+      [['Tab'], 'Moves through the remove buttons; fixed and disabled tags are skipped'],
+      [['Enter'], 'On a remove button: fires minnow-remove, and focus moves once the tag is gone'],
+      [['Space'], 'The same as Enter'],
+    ],
+    semantics: [
+      ['Role', 'list for the group, listitem for each tag in it; none for a tag on its own'],
+      ['Name', 'The group: its label or aria-labelledby. Remove buttons: “Remove Colour: red”'],
+      ['Disabled', 'The remove button leaves the Tab order, like a native button'],
+      [
+        'Changes',
+        'Focus moves to the next remove button, else the previous, else the group; “Colour: red removed” announced politely',
+      ],
+    ],
+    preview:
+      '<minnow-tag-group label="Filters"><minnow-tag removable>Colour: red</minnow-tag><minnow-tag removable variant="info">Size: M</minnow-tag></minnow-tag-group>',
+  },
 ];
 
 /** Planned components, in build order (docs/backlog.md, "Build order"). */
@@ -953,13 +982,6 @@ export const planned = [
     pattern: 'None (status text)',
     url: 'https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html',
     note: 'A short status or count label that isn’t color alone',
-  },
-  {
-    name: 'tag',
-    title: 'Tag',
-    pattern: 'Button (remove control)',
-    url: 'https://www.w3.org/WAI/ARIA/apg/patterns/button/',
-    note: 'Tags people can remove, with focus kept in place',
   },
   {
     name: 'avatar',

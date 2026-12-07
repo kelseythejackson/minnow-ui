@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tag test page</title>
+    <link rel="stylesheet" href="/src/tokens/tokens.css" />
+    <link rel="stylesheet" href="/src/utilities/layout.css" />
+    <link rel="stylesheet" href="/src/utilities/style.css" />
+    <style>
+      body {
+        font-family: system-ui, sans-serif;
+        line-height: 1.5;
+        margin: 0;
+        padding: 1rem;
+        color: var(--minnow-color-text);
+        background: var(--minnow-color-surface);
+      }
+      main {
+        max-inline-size: 48rem;
+        margin-inline: auto;
+      }
+      .stage9-example {
+        margin-block: 2rem;
+        padding-block-start: 1rem;
+        border-block-start: 1px solid var(--minnow-color-border-subtle);
+      }
+      .stage9-label {
+        font-size: 1.25rem;
+        margin: 0 0 0.75rem;
+      }
+    </style>
+    <script type="importmap">
+      {
+        "imports": {
+          "lit": "/node_modules/lit/index.js",
+          "lit/": "/node_modules/lit/",
+          "lit-html": "/node_modules/lit-html/lit-html.js",
+          "lit-html/": "/node_modules/lit-html/",
+          "lit-element/": "/node_modules/lit-element/",
+          "@lit/reactive-element": "/node_modules/@lit/reactive-element/reactive-element.js",
+          "@lit/reactive-element/": "/node_modules/@lit/reactive-element/"
+        }
+      }
+    </script>
+    <script type="module" src="/dist/index.js"></script>
+  </head>
+  <body>
+    <main>
+      <h1>Tag test page</h1>
+      <p>
+        Stage 9 test page, generated from
+        <code>src/components/tag/tag.docs.md</code>. Scenarios and steps:
+        <code>src/components/tag/tag.spec.md</code>, "Screen reader results". Reload before each
+        pairing: removed tags don't come back.
+      </p>
+      <p>
+        <label
+          >Theme
+          <select id="stage9-theme">
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+          </select></label
+        >
+      </p>
+      <script>
+        document
+          .querySelector('#stage9-theme')
+          .addEventListener('change', (e) =>
+            document.documentElement.setAttribute('data-minnow-theme', e.target.value),
+          );
+      </script>
+      <p><input aria-label="Start here" /></p>
+      <section class="stage9-example" aria-labelledby="ex-default">
+        <h2 class="stage9-label" id="ex-default">Example: default</h2>
+        <div class="mn-stack mn-gap--2">
+          <h3 id="applied" style="margin: 0">Applied filters</h3>
+          <minnow-tag-group id="applied-filter-tags" aria-labelledby="applied">
+            <minnow-tag removable value="colour-red">Colour: red</minnow-tag>
+            <minnow-tag removable value="size-m">Size: M</minnow-tag>
+            <minnow-tag removable value="in-stock">In stock</minnow-tag>
+            <minnow-tag removable value="under-50">Under $50</minnow-tag>
+          </minnow-tag-group>
+        </div>
+        <script>
+          document
+            .querySelector('#applied-filter-tags')
+            .addEventListener('minnow-remove', (event) => event.target.remove());
+        </script>
+      </section>
+      <section class="stage9-example" aria-labelledby="ex-fixed">
+        <h2 class="stage9-label" id="ex-fixed">Example: fixed</h2>
+        <minnow-tag-group label="Keywords">
+          <minnow-tag>Accessibility</minnow-tag>
+          <minnow-tag>Web components</minnow-tag>
+          <minnow-tag>Design systems</minnow-tag>
+        </minnow-tag-group>
+      </section>
+      <section class="stage9-example" aria-labelledby="ex-tones">
+        <h2 class="stage9-label" id="ex-tones">Example: tones</h2>
+        <minnow-tag-group label="Order status">
+          <minnow-tag>Draft</minnow-tag>
+          <minnow-tag variant="info">In review</minnow-tag>
+          <minnow-tag variant="success">Paid</minnow-tag>
+          <minnow-tag variant="warning">Ships late</minnow-tag>
+          <minnow-tag variant="danger">Payment failed</minnow-tag>
+        </minnow-tag-group>
+      </section>
+      <section class="stage9-example" aria-labelledby="ex-icon">
+        <h2 class="stage9-label" id="ex-icon">Example: icon</h2>
+        <minnow-tag-group label="Recipients" id="recipients">
+          <minnow-tag removable value="ana">
+            <svg
+              slot="start"
+              aria-hidden="true"
+              viewBox="0 0 16 16"
+              width="14"
+              height="14"
+              fill="currentColor"
+            >
+              <circle cx="8" cy="5.5" r="3" />
+              <path d="M2.5 14a5.5 5.5 0 0 1 11 0z" />
+            </svg>
+            Ana Lima
+          </minnow-tag>
+          <minnow-tag removable value="sam" variant="info">
+            <svg
+              slot="start"
+              aria-hidden="true"
+              viewBox="0 0 16 16"
+              width="14"
+              height="14"
+              fill="currentColor"
+            >
+              <circle cx="8" cy="5.5" r="3" />
+              <path d="M2.5 14a5.5 5.5 0 0 1 11 0z" />
+            </svg>
+            Sam Okafor
+          </minnow-tag>
+        </minnow-tag-group>
+        <script>
+          document
+            .querySelector('#recipients')
+            .addEventListener('minnow-remove', (event) => event.target.remove());
+        </script>
+      </section>
+      <section class="stage9-example" aria-labelledby="ex-disabled">
+        <h2 class="stage9-label" id="ex-disabled">Example: disabled</h2>
+        <minnow-tag-group label="Team">
+          <minnow-tag removable>Design</minnow-tag>
+          <minnow-tag removable disabled>Owner (can't be removed)</minnow-tag>
+          <minnow-tag removable>Engineering</minnow-tag>
+        </minnow-tag-group>
+      </section>
+      <section class="stage9-example" aria-labelledby="ex-confirm">
+        <h2 class="stage9-label" id="ex-confirm">Example: confirm</h2>
+        <minnow-tag-group label="Saved searches" id="saved">
+          <minnow-tag removable value="1">Red shoes</minnow-tag>
+          <minnow-tag removable value="2">Garden chairs</minnow-tag>
+          <minnow-tag removable value="3">Desk lamps</minnow-tag>
+        </minnow-tag-group>
+        <script>
+          document.querySelector('#saved').addEventListener('minnow-remove', (event) => {
+            const tag = event.target;
+            if (!confirm(`Delete the saved search “${tag.textContent.trim()}”?`)) return;
+            // A pretend server call, half a second long.
+            setTimeout(() => tag.remove(), 500);
+          });
+        </script>
+      </section>
+      <section class="stage9-example" aria-labelledby="ex-words">
+        <h2 class="stage9-label" id="ex-words">Example: words</h2>
+        <minnow-tag-group label="Keywords" id="kw">
+          <minnow-tag removable remove-label="Remove keyword Beta" value="beta">Beta</minnow-tag>
+          <minnow-tag removable remove-label="Remove keyword Release" value="release"
+            >Release</minnow-tag
+          >
+        </minnow-tag-group>
+        <script>
+          {
+            const kw = document.querySelector('#kw');
+            kw.statusFormatter = (label) => `Keyword ${label} removed`;
+            kw.addEventListener('minnow-remove', (event) => event.target.remove());
+          }
+        </script>
+      </section>
+      <section class="stage9-example" aria-labelledby="ex-narrow">
+        <h2 class="stage9-label" id="ex-narrow">Example: narrow</h2>
+        <div style="inline-size: 16rem; max-inline-size: 100%">
+          <minnow-tag-group label="Categories">
+            <minnow-tag removable>Garden tools and outdoor equipment</minnow-tag>
+            <minnow-tag removable>Lighting</minnow-tag>
+            <minnow-tag>Sale</minnow-tag>
+          </minnow-tag-group>
+        </div>
+      </section>
+      <section class="stage9-example" aria-labelledby="ex-rtl">
+        <h2 class="stage9-label" id="ex-rtl">Example: rtl</h2>
+        <div dir="rtl" lang="ar">
+          <minnow-tag-group label="عوامل التصفية">
+            <minnow-tag removable>اللون: أحمر</minnow-tag>
+            <minnow-tag removable variant="info">المقاس: متوسط</minnow-tag>
+          </minnow-tag-group>
+        </div>
+      </section>
+      <section class="stage9-example" aria-labelledby="ex-theming-tokens">
+        <h2 class="stage9-label" id="ex-theming-tokens">Example: theming-tokens</h2>
+        <style>
+          .roomy-tags {
+            --minnow-tag-group-gap: var(--minnow-space-3);
+            --minnow-tag-padding-inline: var(--minnow-space-3);
+            --minnow-tag-radius: var(--minnow-radius-box);
+          }
+          .brand-tag {
+            --minnow-tag-bg: var(--minnow-color-action-bg);
+            --minnow-tag-fg: var(--minnow-color-action-fg);
+            --minnow-tag-border-color: var(--minnow-color-action-bg);
+          }
+        </style>
+        <minnow-tag-group class="roomy-tags" label="Themed">
+          <minnow-tag removable>Roomy</minnow-tag>
+          <minnow-tag removable class="brand-tag">Brand colors</minnow-tag>
+        </minnow-tag-group>
+      </section>
+      <section class="stage9-example" aria-labelledby="ex-standalone">
+        <h2 class="stage9-label" id="ex-standalone">Extra: a tag on its own (no group)</h2>
+        <p>
+          Owner: <minnow-tag removable value="ana" id="solo-tag">Ana Lima</minnow-tag>
+          <minnow-tag>Team lead</minnow-tag>
+        </p>
+        <script>
+          document
+            .querySelector('#solo-tag')
+            .addEventListener('minnow-remove', (e) => e.target.remove());
+        </script>
+      </section>
+      <section class="stage9-example" aria-labelledby="ex-native">
+        <h2 class="stage9-label" id="ex-native">Baseline: a native list with remove buttons</h2>
+        <ul
+          id="native-list"
+          aria-label="Native filters"
+          class="mn-cluster mn-gap--2"
+          style="list-style: none; padding: 0; margin: 0"
+        >
+          <li>Colour: red <button type="button" aria-label="Remove Colour: red">×</button></li>
+          <li>Size: M <button type="button" aria-label="Remove Size: M">×</button></li>
+          <li>In stock <button type="button" aria-label="Remove In stock">×</button></li>
+        </ul>
+        <p id="native-status" role="status" class="mn-visually-hidden"></p>
+        <script>
+          {
+            const list = document.querySelector('#native-list');
+            const status = document.querySelector('#native-status');
+            list.addEventListener('click', (e) => {
+              const button = e.target.closest('button');
+              if (!button) return;
+              const item = button.closest('li');
+              const next = item.nextElementSibling ?? item.previousElementSibling;
+              const label = item.firstChild.textContent.trim();
+              item.remove();
+              if (next) next.querySelector('button').focus();
+              else {
+                list.tabIndex = -1;
+                list.focus();
+              }
+              status.textContent = '';
+              requestAnimationFrame(() => (status.textContent = `${label} removed`));
+            });
+          }
+        </script>
+      </section>
+      <p><input aria-label="End here" /></p>
+    </main>
+  </body>
+</html>

@@ -23741,6 +23741,742 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/components/tag/tag-group.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A named list of `<minnow-tag>` elements that wraps onto as many rows as it needs. When the user\nremoves a tag, the group moves focus to the next tag's remove button, else the previous one's,\nelse itself, and announces the removal. There is no WAI-ARIA APG pattern for tags\n(tag.spec.md, Deviations).",
+          "name": "MinnowTagGroup",
+          "cssProperties": [
+            {
+              "description": "Space between tags, both axes. Falls back to `--minnow-space-2`.",
+              "name": "--minnow-tag-group-gap"
+            },
+            {
+              "description": "The group's focus ring corners, when it takes focus after its last tag is removed. Falls back to `--minnow-radius-box`.",
+              "name": "--minnow-tag-group-radius"
+            },
+            {
+              "description": "The row's minimum height, shared with the tags, so an empty focused group still has a ring with a shape. Falls back to `--minnow-size-control-xs` (24px).",
+              "name": "--minnow-tag-min-block-size"
+            },
+            {
+              "description": "The group's focus ring, shared with the tags' remove buttons. Falls back to `--minnow-focus-ring-color`.",
+              "name": "--minnow-tag-focus-ring-color"
+            },
+            {
+              "description": "Focus ring width. Falls back to `--minnow-focus-ring-width`.",
+              "name": "--minnow-tag-focus-ring-width"
+            },
+            {
+              "description": "Focus ring offset. Falls back to `--minnow-focus-ring-offset`.",
+              "name": "--minnow-tag-focus-ring-offset"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The wrapping row of tags.",
+              "name": "base"
+            }
+          ],
+          "slots": [
+            {
+              "description": "`<minnow-tag>` elements.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "internals",
+              "type": {
+                "text": "ElementInternals"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "localize",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new LocalizeController(this)"
+            },
+            {
+              "kind": "field",
+              "name": "statusText",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "private",
+              "default": "''",
+              "description": "The status region's text: empty, then \"Apples removed\" a frame after a removal."
+            },
+            {
+              "kind": "field",
+              "name": "pending",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new Map<TagItem, PendingRemoval>()",
+              "description": "Tags whose `minnow-remove` fired, until the page removes them (decision E)."
+            },
+            {
+              "kind": "field",
+              "name": "childObserver",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new MutationObserver((records) => this.handleMutations(records))",
+              "description": "Sees tags leave; `focusout` can't be used, as only Chromium fires it on removal."
+            },
+            {
+              "kind": "field",
+              "name": "statusFrame",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "private",
+              "default": "0",
+              "description": "The frame that fills the status, so a newer removal replaces an older message."
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The list's accessible name, not shown.",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "statusFormatter",
+              "type": {
+                "text": "MinnowTagGroupStatusFormatter | undefined"
+              },
+              "description": "Overrides the `tagRemoved` term for this group (\"Apples removed\"). `undefined` until set."
+            },
+            {
+              "kind": "method",
+              "name": "handleRemove",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "Event"
+                  }
+                }
+              ],
+              "description": "Marks a child tag \"removal requested\" (tag.spec.md, Lifecycle)."
+            },
+            {
+              "kind": "method",
+              "name": "handleMutations",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "records",
+                  "type": {
+                    "text": "MutationRecord[]"
+                  }
+                }
+              ],
+              "description": "A tag removed after its `minnow-remove`: focus moves to the next tag's remove button, else the\nprevious one's, else the group, if focus fell to the body; then the removal is announced\n(decisions E and F). A tag moved (still connected) keeps no mark; a tag removed in code with no\nevent is not in `pending`, so nothing happens."
+            },
+            {
+              "kind": "method",
+              "name": "walk",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "Node[]"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "start",
+                  "type": {
+                    "text": "Node | null"
+                  }
+                },
+                {
+                  "name": "direction",
+                  "type": {
+                    "text": "'nextSibling' | 'previousSibling'"
+                  }
+                }
+              ],
+              "description": "The group's children from `start` on, in one direction, if `start` is still one of them."
+            },
+            {
+              "kind": "method",
+              "name": "focusAfterRemoval",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "candidates",
+                  "type": {
+                    "text": "Node[]"
+                  }
+                }
+              ],
+              "description": "Focuses the first candidate's remove button that takes focus, else the group itself."
+            },
+            {
+              "kind": "method",
+              "name": "announce",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "label",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "Empties the status, then fills it a frame later (Copy Button's rule; decision F)."
+            }
+          ],
+          "attributes": [
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "The list's accessible name, not shown.",
+              "name": "label",
+              "default": "''",
+              "fieldName": "label"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "summary": "Tag group. Spec: src/components/tag/tag.spec.md",
+          "tagName": "minnow-tag-group",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "MinnowTagGroup",
+          "declaration": {
+            "name": "MinnowTagGroup",
+            "module": "src/components/tag/tag-group.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "minnow-tag-group",
+          "declaration": {
+            "name": "MinnowTagGroup",
+            "module": "src/components/tag/tag-group.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/tag/tag-item.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "tagItem",
+          "description": "Package-internal contract between `<minnow-tag-group>` and `<minnow-tag>` (not public API;\ntag.spec.md). Card's `feedArticle` is the model.\n\n`tag[tagItem]()` returns the tag's remove button when it can take focus (removable and enabled),\nelse `null`: the group uses it to choose where focus goes after a removal (decision E).\n`tag[tagLabel]()` returns the tag's text, whitespace collapsed, for the group's \"Apples removed\"\nstatus (decision F). The tag\nsets its own `listitem` role from its parent (Stage 4 results). Kept in its own module so the\ngroup needn't import the tag's class (the tag module imports the group to register both)."
+        },
+        {
+          "kind": "variable",
+          "name": "tagLabel"
+        },
+        {
+          "kind": "function",
+          "name": "isTagItem",
+          "return": {
+            "type": {
+              "text": "node is TagItem"
+            }
+          },
+          "parameters": [
+            {
+              "name": "node",
+              "type": {
+                "text": "Node"
+              }
+            }
+          ],
+          "description": "Whether `node` is a `<minnow-tag>` that has upgraded (it has the hook)."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "tagItem",
+          "declaration": {
+            "name": "tagItem",
+            "module": "src/components/tag/tag-item.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "tagLabel",
+          "declaration": {
+            "name": "tagLabel",
+            "module": "src/components/tag/tag-item.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "isTagItem",
+          "declaration": {
+            "name": "isTagItem",
+            "module": "src/components/tag/tag-item.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/tag/tag.styles.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "styles",
+          "default": "css` :host { display: inline-flex; max-inline-size: 100%; vertical-align: middle; --_minnow-tag-tone-bg: var(--minnow-color-surface-raised); --_minnow-tag-tone-fg: var(--minnow-color-text); --_minnow-tag-tone-border: var(--minnow-color-border); } :host([hidden]) { display: none; } :host([variant='info']) { --_minnow-tag-tone-bg: var(--minnow-color-info-bg); --_minnow-tag-tone-fg: var(--minnow-color-info-fg); --_minnow-tag-tone-border: var(--minnow-color-info-border); } :host([variant='success']) { --_minnow-tag-tone-bg: var(--minnow-color-success-bg); --_minnow-tag-tone-fg: var(--minnow-color-success-fg); --_minnow-tag-tone-border: var(--minnow-color-success-border); } :host([variant='warning']) { --_minnow-tag-tone-bg: var(--minnow-color-warning-bg); --_minnow-tag-tone-fg: var(--minnow-color-warning-fg); --_minnow-tag-tone-border: var(--minnow-color-warning-border); } :host([variant='danger']) { --_minnow-tag-tone-bg: var(--minnow-color-danger-bg); --_minnow-tag-tone-fg: var(--minnow-color-danger-fg); --_minnow-tag-tone-border: var(--minnow-color-danger-border); } [part='base'] { --_minnow-tag-bg: var(--minnow-tag-bg, var(--_minnow-tag-tone-bg)); --_minnow-tag-fg: var(--minnow-tag-fg, var(--_minnow-tag-tone-fg)); --_minnow-tag-border-width: var(--minnow-tag-border-width, var(--minnow-border-width)); display: inline-flex; align-items: center; gap: var(--minnow-tag-gap, var(--minnow-space-1)); box-sizing: border-box; min-inline-size: 0; max-inline-size: 100%; min-block-size: var(--minnow-tag-min-block-size, var(--minnow-size-control-xs)); padding-inline: var(--minnow-tag-padding-inline, var(--minnow-space-2)); border: var(--_minnow-tag-border-width) solid var(--minnow-tag-border-color, var(--_minnow-tag-tone-border)); /* Half the minimum height: a pill on one line, a rounded box when the text wraps, so wrapped lines don't run into round ends (Stage 6; radius-full clipped them). */ border-radius: var( --minnow-tag-radius, calc(var(--minnow-tag-min-block-size, var(--minnow-size-control-xs)) / 2) ); background-color: var(--_minnow-tag-bg); color: var(--_minnow-tag-fg); font-size: var(--minnow-tag-font-size, var(--minnow-type-label-sm-font-size)); line-height: var(--minnow-tag-line-height, var(--minnow-type-label-sm-line-height)); font-weight: var(--minnow-tag-font-weight, var(--minnow-type-label-sm-font-weight)); letter-spacing: var(--minnow-tag-letter-spacing, var(--minnow-type-label-sm-letter-spacing)); } :host([removable]) [part='base'] { padding-inline-end: 0; } [part='start'] { display: inline-flex; align-items: center; flex: none; } [part='start'][hidden] { display: none; } /* A label longer than the row wraps inside the tag (reflow, WCAG 1.4.10). */ [part='label'] { min-inline-size: 0; padding-block: calc(var(--minnow-space-1) / 2); overflow-wrap: anywhere; } [part='remove'] { --_minnow-tag-remove-size: max( var(--minnow-tag-remove-size, var(--minnow-size-control-xs)), var(--minnow-size-control-xs) ); display: inline-grid; place-items: center; flex: none; box-sizing: border-box; inline-size: var(--_minnow-tag-remove-size); block-size: var(--_minnow-tag-remove-size); margin-block: calc(-1 * var(--_minnow-tag-border-width)); margin-inline: 0 calc(-1 * var(--_minnow-tag-border-width)); padding: 0; border: 0; border-radius: var(--minnow-tag-remove-radius, var(--minnow-radius-full)); background-color: transparent; color: var(--minnow-tag-remove-color, var(--_minnow-tag-fg)); font: inherit; cursor: pointer; appearance: none; transition-property: background-color, color; transition-duration: var(--minnow-motion-duration-short); transition-timing-function: var(--minnow-motion-easing); } [part='remove-icon'] { inline-size: var(--minnow-size-icon-inline); block-size: var(--minnow-size-icon-inline); } /* Hover only on devices that hover, so touch doesn't leave a sticky fill. */ @media (hover: hover) { [part='remove']:hover:not(:disabled) { background-color: var(--minnow-tag-remove-bg-hover, var(--_minnow-tag-fg)); color: var(--minnow-tag-remove-color-hover, var(--_minnow-tag-bg)); } } [part='remove']:active:not(:disabled) { background-color: var(--minnow-tag-remove-bg-hover, var(--_minnow-tag-fg)); color: var(--minnow-tag-remove-color-hover, var(--_minnow-tag-bg)); } /* Focus: replace the UA ring only where a visible replacement is drawn (CLAUDE.md 3.5). */ [part='remove']:focus-visible { outline-style: solid; outline-width: var(--minnow-tag-focus-ring-width, var(--minnow-focus-ring-width)); outline-color: var(--minnow-tag-focus-ring-color, var(--minnow-focus-ring-color)); outline-offset: var(--minnow-tag-focus-ring-offset, var(--minnow-focus-ring-offset)); } [part='remove']:focus:not(:focus-visible) { outline-style: none; } /* Disabled: the tone is dropped, and the edge takes the disabled text color. */ :host([disabled]) [part='base'] { --_minnow-tag-bg: var(--minnow-tag-disabled-bg, var(--minnow-color-disabled-bg)); --_minnow-tag-fg: var(--minnow-tag-disabled-fg, var(--minnow-color-disabled-fg)); border-color: var(--_minnow-tag-fg); } :host([disabled]) [part='remove'] { color: var(--_minnow-tag-fg); cursor: not-allowed; } /* * Forced colors, after the tone blocks: tones collapse to Canvas / CanvasText with a CanvasText * edge at least the border token's width; the × is ButtonText, its hover Highlight / * HighlightText, and disabled GrayText. System colors are set only as token values (CLAUDE.md * section 4). No shadow is drawn, so there is none to remove. */ @media (forced-colors: active) { :host { --minnow-tag-bg: Canvas; --minnow-tag-fg: CanvasText; --minnow-tag-border-color: CanvasText; --minnow-tag-remove-color: ButtonText; --minnow-tag-remove-bg-hover: Highlight; --minnow-tag-remove-color-hover: HighlightText; --minnow-tag-disabled-bg: Canvas; --minnow-tag-disabled-fg: GrayText; } [part='base'] { --_minnow-tag-border-width: max( var(--minnow-tag-border-width, var(--minnow-border-width)), var(--minnow-border-width) ); } } `",
+          "description": "Styles for `<minnow-tag>` (tag.spec.md, Tokens, with amendments V1–V3; tag.visual.md). Every value\nis a component token with a semantic fallback from src/tokens/tokens.css (CLAUDE.md section 4);\nsystem colors appear only as token values inside the forced-colors block. Logical properties only.\n\nTones (decision H): each `variant` block sets the private `--_minnow-tag-tone-*` properties to\nits status tokens, so the component tokens (`--minnow-tag-bg`, ...) still win. Unset is neutral.\n\nShape: a pill at least 24px tall (its radius half the minimum height, so wrapped text sits in a\nrounded box) (`min-block-size`, so extra text spacing grows it, WCAG 1.4.12)\nwith a 1px edge and no shadow. The text's line height is the label role's, not the page's\n(CLAUDE.md section 5, Button sizes). A removable tag has no inline-end padding: the 24×24 remove\ncircle is its end cap, pulled over the edge by the edge's width so the tag stays 24px tall.\n\nRemove button: transparent with the × in the text color; hover and pressed fill it with the\ntext color and draw the × in the tag's background (amendment V1). The fill eases over\n`--minnow-motion-duration-short`, which is 0s under prefers-reduced-motion."
+        },
+        {
+          "kind": "variable",
+          "name": "groupStyles",
+          "default": "css` :host { display: block; } :host([hidden]) { display: none; } [part='base'] { display: flex; flex-wrap: wrap; align-items: center; gap: var(--minnow-tag-group-gap, var(--minnow-space-2)); min-block-size: var(--minnow-tag-min-block-size, var(--minnow-size-control-xs)); border-radius: var(--minnow-tag-group-radius, var(--minnow-radius-box)); } /* The host takes focus only through its temporary tabindex; the ring is drawn on base. */ :host(:focus) { outline: none; } :host(:focus-visible) [part='base'] { outline-style: solid; outline-width: var(--minnow-tag-focus-ring-width, var(--minnow-focus-ring-width)); outline-color: var(--minnow-tag-focus-ring-color, var(--minnow-focus-ring-color)); outline-offset: var(--minnow-tag-focus-ring-offset, var(--minnow-focus-ring-offset)); } /* The removal status is read, not shown (decision F). 1px is part of the visually-hidden technique, not a theme value (as Copy Button's and File Upload's status). */ .status { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } `",
+          "description": "Styles for `<minnow-tag-group>`: a wrapping row of tags with the group gap on both axes, and the\nvisually hidden status region. When the group takes focus after its last removable tag goes\n(decision E), the shared focus ring is drawn around its `base` with `--minnow-tag-group-radius`;\nan empty `base` keeps the tag's minimum height so the ring has a shape (amendment V3)."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "styles",
+          "declaration": {
+            "name": "styles",
+            "module": "src/components/tag/tag.styles.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "groupStyles",
+          "declaration": {
+            "name": "groupStyles",
+            "module": "src/components/tag/tag.styles.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/tag/tag.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "TAG_VARIANTS",
+          "type": {
+            "text": "['info', 'success', 'warning', 'danger']"
+          },
+          "default": "['info', 'success', 'warning', 'danger']",
+          "description": "A tag's tone. Appearance only (tag.spec.md, decision H). Unset is neutral."
+        },
+        {
+          "kind": "class",
+          "description": "A short label for a value, with an optional remove button. Put tags in a\n`<minnow-tag-group>`, which makes them a named list and moves focus when one is removed. The tag\ndoesn't remove itself: it fires `minnow-remove`, and the page removes it (tag.spec.md,\ndecision B). There is no WAI-ARIA APG pattern for tags (tag.spec.md, Deviations).",
+          "name": "MinnowTag",
+          "cssProperties": [
+            {
+              "description": "Background. Falls back to `--minnow-color-surface-raised`, or the variant's `--minnow-color-<tone>-bg`; `Canvas` in forced colors.",
+              "name": "--minnow-tag-bg"
+            },
+            {
+              "description": "Text and ×. Falls back to `--minnow-color-text`, or the variant's `--minnow-color-<tone>-fg`; `CanvasText` in forced colors.",
+              "name": "--minnow-tag-fg"
+            },
+            {
+              "description": "Edge. Falls back to `--minnow-color-border`, or the variant's `--minnow-color-<tone>-border`; `CanvasText` in forced colors.",
+              "name": "--minnow-tag-border-color"
+            },
+            {
+              "description": "Edge width. Falls back to `--minnow-border-width`.",
+              "name": "--minnow-tag-border-width"
+            },
+            {
+              "description": "Corners. Falls back to half of `--minnow-tag-min-block-size` (12px): a pill on one line, a rounded box when the text wraps.",
+              "name": "--minnow-tag-radius"
+            },
+            {
+              "description": "Minimum height. Falls back to `--minnow-size-control-xs` (24px).",
+              "name": "--minnow-tag-min-block-size"
+            },
+            {
+              "description": "Inline padding. Falls back to `--minnow-space-2`.",
+              "name": "--minnow-tag-padding-inline"
+            },
+            {
+              "description": "Space between the icon, the text, and the remove button. Falls back to `--minnow-space-1`.",
+              "name": "--minnow-tag-gap"
+            },
+            {
+              "description": "Text size. Falls back to `--minnow-type-label-sm-font-size`.",
+              "name": "--minnow-tag-font-size"
+            },
+            {
+              "description": "Text line height. Falls back to `--minnow-type-label-sm-line-height`.",
+              "name": "--minnow-tag-line-height"
+            },
+            {
+              "description": "Text weight. Falls back to `--minnow-type-label-sm-font-weight`.",
+              "name": "--minnow-tag-font-weight"
+            },
+            {
+              "description": "Text letter spacing. Falls back to `--minnow-type-label-sm-letter-spacing`.",
+              "name": "--minnow-tag-letter-spacing"
+            },
+            {
+              "description": "The ×. Falls back to `--minnow-tag-fg`; `ButtonText` in forced colors.",
+              "name": "--minnow-tag-remove-color"
+            },
+            {
+              "description": "The remove button's circle on hover and while pressed. Falls back to `--minnow-tag-fg`; `Highlight` in forced colors.",
+              "name": "--minnow-tag-remove-bg-hover"
+            },
+            {
+              "description": "The × on hover and while pressed. Falls back to `--minnow-tag-bg`; `HighlightText` in forced colors.",
+              "name": "--minnow-tag-remove-color-hover"
+            },
+            {
+              "description": "The remove button's corners. Falls back to `--minnow-radius-full`.",
+              "name": "--minnow-tag-remove-radius"
+            },
+            {
+              "description": "The remove button's size, never below 24px. Falls back to `--minnow-size-control-xs`.",
+              "name": "--minnow-tag-remove-size"
+            },
+            {
+              "description": "Disabled background. Falls back to `--minnow-color-disabled-bg`.",
+              "name": "--minnow-tag-disabled-bg"
+            },
+            {
+              "description": "Disabled text and edge. Falls back to `--minnow-color-disabled-fg`; `GrayText` in forced colors.",
+              "name": "--minnow-tag-disabled-fg"
+            },
+            {
+              "description": "The remove button's focus ring. Falls back to `--minnow-focus-ring-color`.",
+              "name": "--minnow-tag-focus-ring-color"
+            },
+            {
+              "description": "Focus ring width. Falls back to `--minnow-focus-ring-width`.",
+              "name": "--minnow-tag-focus-ring-width"
+            },
+            {
+              "description": "Focus ring offset. Falls back to `--minnow-focus-ring-offset`.",
+              "name": "--minnow-tag-focus-ring-offset"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The tag's box: background, border, radius.",
+              "name": "base"
+            },
+            {
+              "description": "Wrapper of the `start` slot.",
+              "name": "start"
+            },
+            {
+              "description": "Wrapper of the default slot.",
+              "name": "label"
+            },
+            {
+              "description": "The remove button.",
+              "name": "remove"
+            },
+            {
+              "description": "The × inside the remove button.",
+              "name": "remove-icon"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The tag's text: short, plain text with no interactive content.",
+              "name": ""
+            },
+            {
+              "description": "A decorative icon or small avatar before the text.",
+              "name": "start"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "shadowRootOptions",
+              "type": {
+                "text": "ShadowRootInit"
+              },
+              "static": true,
+              "default": "{ ...LitElement.shadowRootOptions, delegatesFocus: true, }"
+            },
+            {
+              "kind": "field",
+              "name": "internals",
+              "type": {
+                "text": "ElementInternals"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "localize",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new LocalizeController(this)"
+            },
+            {
+              "kind": "field",
+              "name": "text",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "private",
+              "default": "''",
+              "description": "The tag's text, for the remove button's name; read from the light DOM in `willUpdate`."
+            },
+            {
+              "kind": "field",
+              "name": "hasStart",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false",
+              "description": "Whether anything is in the `start` slot; read from the light DOM in `willUpdate`."
+            },
+            {
+              "kind": "field",
+              "name": "textObserver",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new MutationObserver(() => this.requestUpdate())",
+              "description": "Keeps the remove button's name in step with the text while removable."
+            },
+            {
+              "kind": "field",
+              "name": "removeButton",
+              "type": {
+                "text": "HTMLButtonElement | null"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "removable",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Shows the remove button.",
+              "attribute": "removable",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Disables the remove button and dims the tag.",
+              "attribute": "disabled",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "variant",
+              "type": {
+                "text": "MinnowTagVariant | undefined"
+              },
+              "description": "Tone, appearance only: `info`, `success`, `warning`, `danger`, or `undefined` (neutral).",
+              "attribute": "variant",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "An identifier for the page, sent in `minnow-remove`'s detail. Not shown or announced.",
+              "attribute": "value"
+            },
+            {
+              "kind": "field",
+              "name": "removeLabel",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "The remove button's whole accessible name for this tag, overriding the `removeTag` term\n(English: \"Remove Apples\"). `undefined` until set.",
+              "attribute": "remove-label"
+            },
+            {
+              "kind": "method",
+              "name": "readText",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              },
+              "description": "The default slot's text: the light-DOM children that aren't in a named slot."
+            },
+            {
+              "kind": "method",
+              "name": "observeText",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Observes the text only while removable and connected (tag.spec.md, Flagged risks)."
+            },
+            {
+              "kind": "field",
+              "name": "handleRemoveClick",
+              "privacy": "private",
+              "readonly": true,
+              "description": "Enter, Space, and clicks reach here as the native button's `click`. `minnow-remove` fires once\nthe click has reached the page's listeners, unless one cancelled it (tag.spec.md, Keyboard;\nCLAUDE.md section 5, Button click row). The page removes the tag (decision B)."
+            },
+            {
+              "kind": "method",
+              "name": "removeName",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              }
+            }
+          ],
+          "events": [
+            {
+              "type": {
+                "text": "CustomEvent<MinnowTagRemoveEventDetail>"
+              },
+              "description": "The user activated the remove button (after `click`, unless `click` was cancelled). Not cancelable: the page removes the tag in response.",
+              "name": "minnow-remove"
+            }
+          ],
+          "attributes": [
+            {
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows the remove button.",
+              "name": "removable",
+              "default": "false",
+              "fieldName": "removable"
+            },
+            {
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables the remove button and dims the tag.",
+              "name": "disabled",
+              "default": "false",
+              "fieldName": "disabled"
+            },
+            {
+              "type": {
+                "text": "MinnowTagVariant | undefined"
+              },
+              "description": "Tone, appearance only: `info`, `success`, `warning`, `danger`, or `undefined` (neutral).",
+              "name": "variant",
+              "fieldName": "variant"
+            },
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "An identifier for the page, sent in `minnow-remove`'s detail. Not shown or announced.",
+              "name": "value",
+              "default": "''",
+              "fieldName": "value"
+            },
+            {
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "The remove button's whole accessible name for this tag, overriding the `removeTag` term\n(English: \"Remove Apples\"). `undefined` until set.",
+              "name": "remove-label",
+              "fieldName": "removeLabel"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "summary": "Tag. Spec: src/components/tag/tag.spec.md",
+          "tagName": "minnow-tag",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "TAG_VARIANTS",
+          "declaration": {
+            "name": "TAG_VARIANTS",
+            "module": "src/components/tag/tag.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "MinnowTag",
+          "declaration": {
+            "name": "MinnowTag",
+            "module": "src/components/tag/tag.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "minnow-tag",
+          "declaration": {
+            "name": "MinnowTag",
+            "module": "src/components/tag/tag.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/components/textarea/textarea.styles.ts",
       "declarations": [
         {
@@ -29890,6 +30626,54 @@
           "declaration": {
             "name": "MinnowRandomContentSelectEventDetail",
             "module": "./components/random-content/random-content.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "MinnowTag",
+          "declaration": {
+            "name": "MinnowTag",
+            "module": "./components/tag/tag.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "TAG_VARIANTS",
+          "declaration": {
+            "name": "TAG_VARIANTS",
+            "module": "./components/tag/tag.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "MinnowTagVariant",
+          "declaration": {
+            "name": "MinnowTagVariant",
+            "module": "./components/tag/tag.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "MinnowTagRemoveEventDetail",
+          "declaration": {
+            "name": "MinnowTagRemoveEventDetail",
+            "module": "./components/tag/tag.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "MinnowTagGroup",
+          "declaration": {
+            "name": "MinnowTagGroup",
+            "module": "./components/tag/tag-group.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "MinnowTagGroupStatusFormatter",
+          "declaration": {
+            "name": "MinnowTagGroupStatusFormatter",
+            "module": "./components/tag/tag-group.js"
           }
         },
         {

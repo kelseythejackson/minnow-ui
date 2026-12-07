@@ -148,6 +148,13 @@ export {
   type MinnowRandomContentSelectEventDetail,
 } from './components/random-content/random-content.js';
 export {
+  MinnowTag,
+  TAG_VARIANTS,
+  type MinnowTagVariant,
+  type MinnowTagRemoveEventDetail,
+} from './components/tag/tag.js';
+export { MinnowTagGroup, type MinnowTagGroupStatusFormatter } from './components/tag/tag-group.js';
+export {
   registerTranslation,
   type MinnowTranslation,
   type MinnowTranslationTerms,

@@ -60,6 +60,10 @@ export interface MinnowTranslationTerms {
   fileRemoved: (name: string) => string;
   fileAlreadyChosen: (name: string) => string;
   fileRejected: (name: string, reason: 'type' | 'size' | 'count', limit: string) => string;
+  /** A tag's remove button name, given the tag's text (tag.spec.md, Built-in text). */
+  removeTag: (label: string) => string;
+  /** A tag group's status after the user removes a tag, given the tag's text. */
+  tagRemoved: (label: string) => string;
 }
 
 /** A translation: its language tag and name, and any terms (the rest fall back). */
@@ -130,6 +134,8 @@ const ENGLISH: MinnowTranslation & MinnowTranslationTerms = {
       : reason === 'size'
         ? `${name} wasn't added: larger than ${limit}`
         : `${name} wasn't added: no more than ${limit} files`,
+  removeTag: (label) => `Remove ${label}`,
+  tagRemoved: (label) => `${label} removed`,
 };
 
 /** What a page shares, however many copies of Minnow it loads (decision E). */
