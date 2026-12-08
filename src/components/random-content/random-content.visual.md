@@ -11,7 +11,7 @@ through Playwright on 2026-12-05, light and dark subtrees).
 
 | #   | Assumption                                                                                                                                                                                                                                                        | Why                                            |
 | --- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------- |
-| 1   | Brand colours are Minnow's "Loft" palette as built in `tokens.css`. No product brand overrides.                                                                                                                                                                   | `docs/decisions.md`                            |
+| 1   | Brand colors are Minnow's "Loft" palette as built in `tokens.css`. No product brand overrides.                                                                                                                                                                    | `docs/decisions.md`                            |
 | 2   | Font: the page's own (components inherit it). The mockup uses **SF Pro**, as every Minnow mockup does.                                                                                                                                                            | CLAUDE.md section 4                            |
 | 3   | Target devices: desktop and tablet with a pointer, phones with touch. The component has no layout of its own to change between them.                                                                                                                              | CLAUDE.md section 2                            |
 | 4   | `tokens.css` wins over the Figma "Default style / 3 Loft" variables where they differ (surface and surface-raised swapped, selected-bg, radius-box, type sizes; recorded in `file-upload.visual.md`). Layers are bound to Loft variables only where values match. | `docs/decisions.md`                            |
@@ -29,9 +29,9 @@ through Playwright on 2026-12-05, light and dark subtrees).
 
 ## 2. Visual style guide
 
-### 2.1 Colour
+### 2.1 Color
 
-The component draws no colour. The mockup's example content uses these page tokens:
+The component draws no color. The mockup's example content uses these page tokens:
 
 | Role                   | Token                                                                                      | Light                                                     | Dark                                                      | Used for                                        |
 | ---------------------- | ------------------------------------------------------------------------------------------ | --------------------------------------------------------- | --------------------------------------------------------- | ----------------------------------------------- |

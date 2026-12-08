@@ -267,7 +267,7 @@ describe('minnow-tabs selection', () => {
     await expect(order.join(' ')).to.equal('select:1:true panel:false,true,false:true');
   });
 
-  it('cancelling minnow-before-select keeps the current tab', async () => {
+  it('canceling minnow-before-select keeps the current tab', async () => {
     const { el, tabs } = await tabsFixture();
     el.addEventListener('minnow-before-select', (e) => e.preventDefault());
     tabs[2].click();
@@ -333,7 +333,7 @@ describe('minnow-tabs selection', () => {
 });
 
 describe('minnow-tabs axe', () => {
-  it('passes horizontal and vertical, with disabled and icon-only tabs and a labelling heading', async () => {
+  it('passes horizontal and vertical, with disabled and icon-only tabs and a labeling heading', async () => {
     const wrapper = await fixture<HTMLDivElement>(html`<div></div>`);
     wrapper.innerHTML = `
       <h2 id="ax-title">Product details</h2>
@@ -441,10 +441,10 @@ describe('minnow-tabs manual activation and Enter / Space', () => {
     await expect(log.join()).to.equal('1:minnow-before-select,1:minnow-select');
   });
 
-  // Asserts that Space's default (scrolling the page) is cancelled. Comparing scrollY isn't
+  // Asserts that Space's default (scrolling the page) is canceled. Comparing scrollY isn't
   // reliable here: showing a different panel changes the layout, and Chromium's scroll
   // anchoring then moves the page on its own.
-  it('Space selects, and its default (scrolling the page) is cancelled', async () => {
+  it('Space selects, and its default (scrolling the page) is canceled', async () => {
     const { el, tabs } = await tabsFixture('label="Product details" activation="manual"');
     let spacePrevented = false;
     el.addEventListener('keydown', (e) => {
@@ -471,7 +471,7 @@ describe('minnow-tabs manual activation and Enter / Space', () => {
     await expect(selectedStates(tabs)).to.equal('false,false,true');
   });
 
-  it('cancelling minnow-before-select during arrows still moves focus', async () => {
+  it('canceling minnow-before-select during arrows still moves focus', async () => {
     const { el, tabs } = await tabsFixture();
     el.addEventListener('minnow-before-select', (e) => e.preventDefault());
     tabs[0].focus();
@@ -933,7 +933,7 @@ describe('minnow-tabs properties, events, and edge cases', () => {
 });
 
 describe('minnow-tabs veto, modifiers, and unknown values', () => {
-  it('cancelling a tab click, on the tab or the document, selects nothing', async () => {
+  it('canceling a tab click, on the tab or the document, selects nothing', async () => {
     const { el, tabs } = await tabsFixture();
     const log = recordSelects(el);
     const cancel = (e: Event) => e.preventDefault();
@@ -965,7 +965,7 @@ describe('minnow-tabs veto, modifiers, and unknown values', () => {
     await expect(log.join()).to.equal('');
   });
 
-  it('a key the page cancelled is left alone', async () => {
+  it('a key the page canceled is left alone', async () => {
     const { el, tabs } = await tabsFixture();
     const log = recordSelects(el);
     tabs[0].focus();

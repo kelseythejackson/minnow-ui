@@ -17,7 +17,7 @@ recommended; recorded in `drawer.spec.md` as amendments V1 and V2).
 
 | #   | Assumption                                                                                                                                                                                                                                               | Why                                                  |
 | --- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------- |
-| 1   | Brand colours are Minnow's "Loft" palette as built in `tokens.css`. No product brand overrides.                                                                                                                                                          | `docs/decisions.md`                                  |
+| 1   | Brand colors are Minnow's "Loft" palette as built in `tokens.css`. No product brand overrides.                                                                                                                                                           | `docs/decisions.md`                                  |
 | 2   | Font: the page's own. The mockup uses **SF Pro**, as every Minnow mockup does.                                                                                                                                                                           | CLAUDE.md section 4                                  |
 | 3   | Target devices: desktop and tablet with a pointer, phones with touch. The panel has one layout; only its size changes on narrow screens (decision E).                                                                                                    | CLAUDE.md section 2                                  |
 | 4   | `tokens.css` wins over the Figma "Default style / 3 Loft" variables where they differ (recorded in `file-upload.visual.md` and `tag.visual.md`). No layers on the mockup page are bound to Loft variables.                                               | `docs/decisions.md`                                  |
@@ -35,11 +35,11 @@ recommended; recorded in `drawer.spec.md` as amendments V1 and V2).
 | Purpose        | A modal panel that slides in from one edge of the viewport and runs its full length: navigation, filters, details, a short form                                                                                                 |
 | Primary users  | Pointer users (a button opens it; the close button, Escape, or a backdrop click with `light-dismiss` closes it), keyboard users (focus moves in, Tab stays in, Escape), screen reader users (a named modal dialog), touch users |
 | Where it lives | Anywhere in the DOM; drawn in the top layer over a dimmed page, flush with the chosen edge                                                                                                                                      |
-| Not            | A centred modal (`minnow-dialog`), a panel beside its trigger (`minnow-popover`), a sidebar that is part of the layout (`mn-*` utilities and `<aside>` / `<nav>`)                                                               |
+| Not            | A centered modal (`minnow-dialog`), a panel beside its trigger (`minnow-popover`), a sidebar that is part of the layout (`mn-*` utilities and `<aside>` / `<nav>`)                                                              |
 
 ## 2. Visual style guide
 
-### 2.1 Colour (semantic tokens, light / dark)
+### 2.1 Color (semantic tokens, light / dark)
 
 | Role                                     | Token                          | Light            | Dark             | Used for                                                                     |
 | ---------------------------------------- | ------------------------------ | ---------------- | ---------------- | ---------------------------------------------------------------------------- |
@@ -76,18 +76,18 @@ The drawer sets no type of its own (as Dialog).
 | Item          | Token                                                        | Value                                                                                | Where                                                          |
 | ------------- | ------------------------------------------------------------ | ------------------------------------------------------------------------------------ | -------------------------------------------------------------- |
 | Inner corners | `--minnow-drawer-radius` → `--minnow-radius-popup`           | 12px                                                                                 | The two corners away from the edge; corners on the edge square |
-| Inner edge    | `--minnow-border-width`, `--minnow-drawer-border-color`      | 1px; colour per open item 1                                                          | The one side facing the page                                   |
+| Inner edge    | `--minnow-border-width`, `--minnow-drawer-border-color`      | 1px; color per open item 1                                                           | The one side facing the page                                   |
 | Shadow        | `--minnow-drawer-shadow` → `--minnow-shadow-raised`          | light `0 1px 2px / 8%, 0 10px 28px / 16%`; dark `0 1px 2px / 40%, 0 10px 28px / 60%` | The panel                                                      |
 | Size          | `--minnow-drawer-size` → `--minnow-size-drawer` (new, 20rem) | 320px; never more than the viewport minus 32px on the drawer's axis                  | Width for `start` / `end`, height for `top` / `bottom`         |
 | Length        | —                                                            | 100% of the edge (`100dvh` for `start` / `end`, `100%` width for `top` / `bottom`)   | The panel                                                      |
 
 Elevation: raised, Minnow's highest (as Dialog). The backdrop separates it from the page in light
-(the panel is 2.56:1 against the dimmed page). In dark, the backdrop is the page's own colour, so
+(the panel is 2.56:1 against the dimmed page). In dark, the backdrop is the page's own color, so
 the panel's shape comes only from the inner-edge line (open item 1).
 
 ### 2.5 Iconography
 
-| Icon      | Where          | Size                                         | Colour                                       |
+| Icon      | Where          | Size                                         | Color                                        |
 | --------- | -------------- | -------------------------------------------- | -------------------------------------------- |
 | Close (×) | `close-button` | 16×16 (`--minnow-control-size`), 1.75 stroke | `currentColor` (`--minnow-drawer-fg` → text) |
 
@@ -98,7 +98,7 @@ Dialog's icon, unchanged (16×16 viewBox, round caps, `aria-hidden`).
 | State                       | Panel (`dialog`)                                                             | Close button                             | Backdrop             | Notes                                                              |
 | --------------------------- | ---------------------------------------------------------------------------- | ---------------------------------------- | -------------------- | ------------------------------------------------------------------ |
 | Closed (default)            | Not drawn                                                                    | —                                        | None                 | `open` absent                                                      |
-| Open                        | Surface, flush with its edge, full length, inner-edge line, raised shadow    | Transparent, 24×24, × in text colour     | Page dimmed          | `:host([open])`                                                    |
+| Open                        | Surface, flush with its edge, full length, inner-edge line, raised shadow    | Transparent, 24×24, × in text color      | Page dimmed          | `:host([open])`                                                    |
 | Hover                       | None of its own                                                              | `surface-hover` fill                     | None                 | `@media (hover: hover)` only                                       |
 | Focus (focus-visible)       | None of its own                                                              | 2px ring, 2px offset, `focus-ring-color` | —                    | Content's controls draw their own rings on the surface             |
 | Focus on the scrolling body | Ring inside the body, offset −2px                                            | —                                        | —                    | Only while it overflows with nothing focusable (Dialog decision K) |
@@ -225,7 +225,7 @@ it the dark drawer has no visible edge: open item 1.
   `--minnow-focus-ring-color`, offset 2px, `:focus-visible` only (Dialog's rule).
 - Scrolling body: the same ring, offset −2px, inside the body.
 - Content's controls draw their own rings on the panel surface (5.48:1 light, 8.54:1 dark).
-- Forced colors: `Highlight` (the browser forces outline colours anyway).
+- Forced colors: `Highlight` (the browser forces outline colors anyway).
 
 ### 6.3 Targets
 
@@ -268,7 +268,7 @@ selectors: `:host([open])`, `:host([placement='…'])`, `:host([no-close-button]
 ## 8. Open items for the reviewer
 
 1. **Inner-edge line by default (approved 2026-12-07; spec amendment V1).** In the
-   dark theme the backdrop is the page's own colour (`#141716` at 65% over `#141716`), so the
+   dark theme the backdrop is the page's own color (`#141716` at 65% over `#141716`), so the
    panel is 1.00:1 against it and the black shadow barely shows: the drawer has no visible edge.
    Recommendation: `--minnow-drawer-border-color` falls back to `--minnow-color-border`, a 1px line
    on the inner edge in both themes (4.15:1 against the dimmed page in dark; in light it is
@@ -281,7 +281,7 @@ selectors: `:host([open])`, `:host([placement='…'])`, `:host([no-close-button]
    screen with empty space). The body scrolls past the cap. Alternative: always exactly the size
    token.
 3. Follow-up, outside Drawer: Dialog has the same dark-theme edge (its panel is also `surface` on
-   a backdrop of the same colour; only its shadow and radius show). If item 1 is approved, offer
+   a backdrop of the same color; only its shadow and radius show). If item 1 is approved, offer
    the same fallback to `--minnow-dialog-border-color` in a Dialog amendment (item 1 approved;
    still to offer).
 4. Follow-up: re-sync the Figma Loft variables from `tokens.css` (assumption 4; also open in the

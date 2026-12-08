@@ -60,7 +60,7 @@ Items marked **verify** were not confirmed by fetching the source or testing for
   events fire for user actions only.
 - **Rule 4:** a close request from Escape or a back gesture is a native `cancel` event, which
   browsers may make non-cancelable without recent user activation, so `minnow-before-close`
-  can't always be honoured for Escape. **verify** per engine with a real Escape (the probe
+  can't always be honored for Escape. **verify** per engine with a real Escape (the probe
   covered only `requestClose()` from script, which was cancelable).
 - **Rule 6:** `show()` opens modally, unlike native `dialog.show()`.
 
@@ -89,10 +89,10 @@ Items marked **verify** were not confirmed by fetching the source or testing for
 
 ## Keyboard
 
-| Key             | Action                                                                                                                              | Provided by                                                               | Test                                                                                          |
-| --------------- | ----------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
-| Tab / Shift+Tab | Moves through the focusable elements inside the dialog (slotted content and the close button), wrapping; never leaves it            | Native modal dialog (**verify** wrapping with slotted content per engine) | Real Tab and Shift+Tab, from the last and first element                                       |
-| Escape          | Closes the dialog (a cancelable `minnow-before-close` where the platform allows). Not when `closedby="none"` is chosen (decision D) | Native `cancel`, mapped by Minnow                                         | Real Escape; cancelling; a Select or Tooltip inside consumes its own Escape first (section 5) |
+| Key             | Action                                                                                                                              | Provided by                                                               | Test                                                                                         |
+| --------------- | ----------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| Tab / Shift+Tab | Moves through the focusable elements inside the dialog (slotted content and the close button), wrapping; never leaves it            | Native modal dialog (**verify** wrapping with slotted content per engine) | Real Tab and Shift+Tab, from the last and first element                                      |
+| Escape          | Closes the dialog (a cancelable `minnow-before-close` where the platform allows). Not when `closedby="none"` is chosen (decision D) | Native `cancel`, mapped by Minnow                                         | Real Escape; canceling; a Select or Tooltip inside consumes its own Escape first (section 5) |
 
 ## Focus rules
 
@@ -167,11 +167,11 @@ Not included: non-modal mode, `alertdialog`, scroll lock, open and close animati
 
 ### Events
 
-| Event                                | Detail                                 | Cancelable                                                             | Fired when                                                                                                                                    |
-| ------------------------------------ | -------------------------------------- | ---------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| `minnow-before-close`                | `{ open: false, returnValue: string }` | Yes, except for an Escape the platform won't let be cancelled (rule 4) | The user is about to close it: Escape, the close button, a backdrop click with `light-dismiss`, a `method="dialog"` form, or `requestClose()` |
-| `minnow-close`                       | `{ open: false, returnValue: string }` | No                                                                     | After it closed and focus was restored                                                                                                        |
-| `minnow-before-open` / `minnow-open` | `{ open: true }`                       | Yes / No                                                               | Not fired in this version: nothing inside the dialog opens it. Authors open it in code from their own button (decision G)                     |
+| Event                                | Detail                                 | Cancelable                                                            | Fired when                                                                                                                                    |
+| ------------------------------------ | -------------------------------------- | --------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| `minnow-before-close`                | `{ open: false, returnValue: string }` | Yes, except for an Escape the platform won't let be canceled (rule 4) | The user is about to close it: Escape, the close button, a backdrop click with `light-dismiss`, a `method="dialog"` form, or `requestClose()` |
+| `minnow-close`                       | `{ open: false, returnValue: string }` | No                                                                    | After it closed and focus was restored                                                                                                        |
+| `minnow-before-open` / `minnow-open` | `{ open: true }`                       | Yes / No                                                              | Not fired in this version: nothing inside the dialog opens it. Authors open it in code from their own button (decision G)                     |
 
 ### Slots
 
@@ -281,7 +281,7 @@ Not included: non-modal mode, `alertdialog`, scroll lock, open and close animati
 - **Escape's `cancel` (rule 4 misfit), in all three engines:**
   - Without a user interaction since the dialog opened (the Escape key doesn't count), `cancel`
     isn't cancelable. Escape always closes, and `minnow-before-close` says `cancelable: false`.
-  - After a click inside the dialog, it is cancelable, and cancelling `minnow-before-close`
+  - After a click inside the dialog, it is cancelable, and canceling `minnow-before-close`
     keeps the dialog open.
   - Both cases are tested.
 - **Slotted content inside a shadow `<dialog>`:** usable (a slotted button takes focus), and the
@@ -329,7 +329,7 @@ inside a dialog being landmarks; and the native `close` event that follows a rem
   and markup, closing from `hide()`, all silent; naming by heading or `label`; the close
   button's name, icon, and removal; the empty footer; slotted content usable and the page inert;
   nothing on the host; one warning when nameless.
-- **Closing:** the close button with its events; cancelling; `requestClose(value)`; Escape with
+- **Closing:** the close button with its events; canceling; `requestClose(value)`; Escape with
   and without prior interaction; backdrop clicks with and without `light-dismiss`; a
   `method="dialog"` form; `formmethod="dialog"` beside a normal submit; removal and re-adding.
 - **axe:** with a heading, with `label`, and without a close button with `light-dismiss`.
@@ -386,7 +386,7 @@ All pass in Chromium, Firefox, and WebKit, twice in a row; the full suite is 715
 - **`--minnow-scale-size-512`** (`32rem`, global tier), and
   **`--minnow-size-dialog: var(--minnow-scale-size-512)`** (semantic).
 - **`--minnow-color-backdrop`**, in all three theme blocks (light, dark, and system-dark), mixed
-  from Ink greys with `color-mix()`, so no raw color sits outside the global tier:
+  from Ink grays with `color-mix()`, so no raw color sits outside the global tier:
   - `color-mix(in srgb, var(--minnow-color-gray-950) 45%, transparent)` in light
   - `75%` in dark, where the page is already dark and needs more dimming to set the dialog apart
 
@@ -468,26 +468,26 @@ and going as content changes while open.
 
 **Test map:**
 
-| Spec row                                           | Tests                                                                                                                              |
-| -------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
-| Role (modal `dialog`)                              | renders a native dialog…; opens modally from open or show()…; opens modally when open is set in markup                             |
-| Name                                               | is named by its slotted heading, or by label; a heading … added while open names the dialog; warns once per page                   |
-| Close button                                       | names the close button by close-label…; the close button closes…; 24px target and ring                                             |
-| Content                                            | keeps slotted content usable…; hides an empty footer; drops an empty header; a … footer added while open shows                     |
-| Modality                                           | keeps … the page outside inert; Tab and Shift+Tab never reach the page behind the dialog                                           |
-| Host semantics                                     | puts nothing on the host (CLAUDE.md 3.3)                                                                                           |
-| Tab / Shift+Tab                                    | Tab and Shift+Tab never reach the page behind (approved native deviation); scrolling body Tab order                                |
-| Escape                                             | Escape closes as a user action…; after a click inside, cancelling Escape keeps it open; stacked dialogs; a Select inside consumes… |
-| Focus on open (decision F)                         | the 8 initial-focus cases; the scrolling body is not the initial focus                                                             |
-| Focus on close                                     | closing returns focus to the invoker; a Minnow button invoker; an invoker in another shadow root; the invoker removed              |
-| Properties (`label`, `close-label`, …)             | registers … approved defaults; reads and reflects its attributes; light-dismiss set while open                                     |
-| Methods (`show`, `hide`, `toggle`, `requestClose`) | opens … from show(), closes from hide(); toggle() and toggle(force); requestClose(value); requestClose() on a closed dialog        |
-| Events                                             | the close button closes…; cancelling minnow-before-close; close event flags; fires no open events                                  |
-| Forms (decision E)                                 | `<form method="dialog">`; `formmethod="dialog"`; `<input type="submit">`                                                           |
-| Dismissal (decision D)                             | a backdrop click closes only with light-dismiss; a click inside never closes                                                       |
-| Removal                                            | closes when removed, and opens modally again when added back                                                                       |
-| Styling (Stage 6)                                  | the 11 styling tests                                                                                                               |
-| axe                                                | open, heading, label, no close button; dark, RTL, form, tall scrolling content                                                     |
+| Spec row                                           | Tests                                                                                                                             |
+| -------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| Role (modal `dialog`)                              | renders a native dialog…; opens modally from open or show()…; opens modally when open is set in markup                            |
+| Name                                               | is named by its slotted heading, or by label; a heading … added while open names the dialog; warns once per page                  |
+| Close button                                       | names the close button by close-label…; the close button closes…; 24px target and ring                                            |
+| Content                                            | keeps slotted content usable…; hides an empty footer; drops an empty header; a … footer added while open shows                    |
+| Modality                                           | keeps … the page outside inert; Tab and Shift+Tab never reach the page behind the dialog                                          |
+| Host semantics                                     | puts nothing on the host (CLAUDE.md 3.3)                                                                                          |
+| Tab / Shift+Tab                                    | Tab and Shift+Tab never reach the page behind (approved native deviation); scrolling body Tab order                               |
+| Escape                                             | Escape closes as a user action…; after a click inside, canceling Escape keeps it open; stacked dialogs; a Select inside consumes… |
+| Focus on open (decision F)                         | the 8 initial-focus cases; the scrolling body is not the initial focus                                                            |
+| Focus on close                                     | closing returns focus to the invoker; a Minnow button invoker; an invoker in another shadow root; the invoker removed             |
+| Properties (`label`, `close-label`, …)             | registers … approved defaults; reads and reflects its attributes; light-dismiss set while open                                    |
+| Methods (`show`, `hide`, `toggle`, `requestClose`) | opens … from show(), closes from hide(); toggle() and toggle(force); requestClose(value); requestClose() on a closed dialog       |
+| Events                                             | the close button closes…; canceling minnow-before-close; close event flags; fires no open events                                  |
+| Forms (decision E)                                 | `<form method="dialog">`; `formmethod="dialog"`; `<input type="submit">`                                                          |
+| Dismissal (decision D)                             | a backdrop click closes only with light-dismiss; a click inside never closes                                                      |
+| Removal                                            | closes when removed, and opens modally again when added back                                                                      |
+| Styling (Stage 6)                                  | the 11 styling tests                                                                                                              |
+| axe                                                | open, heading, label, no close button; dark, RTL, form, tall scrolling content                                                    |
 
 Each test passed twice in Chromium, Firefox, and WebKit. In WebKit, the Tab-order test skips the
 close-button step, since Safari's defaults leave buttons out of the Tab order (CLAUDE.md section
@@ -730,7 +730,7 @@ Approved as drafted on 2026-11-29: each decision below is the recommended option
   - Alternative: lock it from the component, which would need a document-level stylesheet.
 - **I. New semantic tokens.**
   - **Recommended:** add two semantic tokens to `tokens.css`:
-    - `--minnow-color-backdrop`: a translucent Ink grey per theme, the first backdrop color.
+    - `--minnow-color-backdrop`: a translucent Ink gray per theme, the first backdrop color.
     - `--minnow-size-dialog`: `32rem`, the default width.
   - The component uses `min(100% - 2 × --minnow-space-4, --minnow-dialog-inline-size)`, so it
     keeps a margin on narrow screens without a raw value.

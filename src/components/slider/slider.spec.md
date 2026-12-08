@@ -25,7 +25,7 @@ step="5" value="50">` and `delegatesFocus`).
   adjusted by the platform (swipe up and down in VoiceOver on iOS **verify**, Stage 9).
 - What the Color Viewer example adds: the value shown above the thumb "makes it easier for users
   with low vision to see the current value while dragging"; the focus ring is drawn around the
-  thumb and the value; related sliders sit in a labelled `group`; strokes use `currentColor` so
+  thumb and the value; related sliders sit in a labeled `group`; strokes use `currentColor` so
   they stay visible in high contrast.
 - Native element: `<input type="range">`.
 - What the native element already does (**measured** unless noted): the `slider` role with
@@ -303,13 +303,13 @@ Contrast, measured in the browser on the docs site's surface (minimum in bracket
 
 - **Drawing:** the native input with `appearance: none`; track and thumb through
   `::-webkit-slider-*` and `::-moz-range-*`; the fill a gradient on the track that stops at the
-  thumb's centre (`thumb/2 + (100% − thumb) × --_fill`), running to the left in right-to-left
+  thumb's center (`thumb/2 + (100% − thumb) × --_fill`), running to the left in right-to-left
   and upward when vertical. Screenshots in Chromium, Firefox, and WebKit match: horizontal at
   0, 30, and 100; right-to-left; disabled; focused; vertical at 0, 70, and 100.
 - **Found and fixed:** Chromium put a vertical track at the left edge of its 24px box, and a
-  thumb-centring rule written for the wrong axis moved the thumb off it. In a vertical writing
+  thumb-centering rule written for the wrong axis moved the thumb off it. In a vertical writing
   mode the block axis is horizontal, so the horizontal rule already applies; the track is
-  centred with a block-start margin.
+  centered with a block-start margin.
 - **Tests (9 new, 45 in the file):** the contrast pairs above in both themes, plus label, value,
   and hint text at 4.5:1; the input 24px tall and at least 10rem wide in a shrink-to-fit row; the
   fill's place follows the value; the focus ring; disabled colors; vertical size (24 × 160) and
@@ -338,7 +338,7 @@ each engine.
 | Properties and methods | defaults, attributes as numbers, fallbacks; `stepUp` / `stepDown`; `checkValidity`, `setCustomValidity`                                                                  |
 | Events                 | `input` then `change` per key; drag; none for changes in code                                                                                                            |
 | Form                   | `name=value` (the midpoint by default; decimals without noise); nothing without a name or disabled; reset to the attribute or the midpoint; restore, clamped and stepped |
-| axe                    | 9 variants: label slot and attribute, value text and hint, vertical, disabled, adornments, dark, right-to-left, a labelled group of three with formatters                |
+| axe                    | 9 variants: label slot and attribute, value text and hint, vertical, disabled, adornments, dark, right-to-left, a labeled group of three with formatters                 |
 
 **Found and fixed:** `setCustomValidity()` had no effect, because Slider gave the shared form
 code no field to validate (the mixin skips validity without one). Slider now returns its inner
@@ -348,7 +348,7 @@ range from `validationTarget()`, so a custom message blocks submission, as the A
 
 - `slider.docs.md`: usage, "Slider or something else?", nine examples (a slider; range and
   step; words for the value with `valueFormatter`; icons at the ends; reacting to `input`;
-  vertical sliders in a labelled group; disabled; right-to-left; tokens), the API summary,
+  vertical sliders in a labeled group; disabled; right-to-left; tokens), the API summary,
   accessibility notes, known limits, and do and don't.
 - Docs site: the Slider page under Form controls with its keys and semantics from
   `components.mjs`, a new `slider` drawing, and Slider removed from Planned (fifteen planned;
@@ -382,7 +382,7 @@ section 7). It runs the section 8 checklist early, to find gaps before the revie
 | Semantics follow the placement rule; no unnecessary ARIA                            | Met         | Branch A: a native range in the shadow root; `aria-valuetext` only with words, `aria-orientation` only when vertical, `aria-label` only with `label`; nothing on the host. Chromium's tree via CDP matches     |
 | Every APG key is implemented and tested                                             | Met         | All eight APG keys, with real key events in three engines; Page Up / Page Down and Left / Right implemented by Minnow so every engine agrees (Stage 5)                                                         |
 | Focus is visible, never lost, and restored where required                           | Met         | A ring around the slider on `:focus-visible`; one Tab stop where a native range is one (Safari's defaults leave it out, like buttons); nothing is removed while focused                                        |
-| axe passes for every state and variant in Chromium, Firefox, WebKit                 | Met         | 9 axe tests (label slot and attribute, value text and hint, vertical, disabled, adornments, dark, RTL, a labelled group with formatters); axe on the nine docs examples in light and dark: no violations       |
+| axe passes for every state and variant in Chromium, Firefox, WebKit                 | Met         | 9 axe tests (label slot and attribute, value text and hint, vertical, disabled, adornments, dark, RTL, a labeled group with formatters); axe on the nine docs examples in light and dark: no violations        |
 | Screen reader results recorded for the full matrix                                  | **Open**    | Stage 9: the plan and `slider-example.html` are ready; every result cell is empty. The iOS swipe check decides whether the native choice did its job (APG warning)                                             |
 | Only tokens in styles; parts documented; forced colors, RTL, reduced motion checked | Met         | Tokens throughout; the thumb edge falls back to the global `--minnow-scale-border-width-2` (decision K). Nine parts and 18 tokens documented; forced colors, RTL, vertical tested; no motion                   |
 | Works in plain HTML with no framework; form behavior tested                         | Partly      | Form behavior: submit, reset, restore, decimals, custom validity (Stage 7). The plain-HTML test page is run in Stage 9                                                                                         |

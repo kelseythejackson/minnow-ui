@@ -15,33 +15,33 @@ scratchpad, `icon-tokens.mjs`, `icon/sheet.mjs`, `icon/align.mjs`).
 
 | #   | Assumption                                                                                                                                                                                                                                                  | Why                                                |
 | --- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------- |
-| 1   | Brand colours are Minnow's "Loft" palette as built in `tokens.css`. No product brand overrides.                                                                                                                                                             | `docs/decisions.md`                                |
+| 1   | Brand colors are Minnow's "Loft" palette as built in `tokens.css`. No product brand overrides.                                                                                                                                                              | `docs/decisions.md`                                |
 | 2   | Font: the page's own. The mockup uses **SF Pro**; the right-to-left sample uses Noto Sans Arabic.                                                                                                                                                           | CLAUDE.md section 4                                |
 | 3   | Target devices: desktop and tablet with a pointer, phones with touch. An icon has no layout of its own; it takes its size from the text.                                                                                                                    | CLAUDE.md section 2                                |
-| 4   | `tokens.css` wins over the Figma "Default style / 3 Loft" variables where they differ (as in the Avatar and Badge visual specs). The mockup's colours come from `tokens.css` and aren't bound to Loft variables.                                            | `docs/decisions.md`                                |
+| 4   | `tokens.css` wins over the Figma "Default style / 3 Loft" variables where they differ (as in the Avatar and Badge visual specs). The mockup's colors come from `tokens.css` and aren't bound to Loft variables.                                             | `docs/decisions.md`                                |
 | 5   | The built-in drawings start from the ones components draw today (`icon.spec.md`, inventory), redrawn where needed to the house style: 16×16 viewBox, 1.5 stroke, round caps and joins, no fill, `currentColor`.                                             | Spec decision E                                    |
 | 6   | Small marks that must read as dots (the `i` and `!` dots, `more`) and `play` are filled shapes with no stroke, so they don't vanish at 16px.                                                                                                                | Drawn at 16px (row 01)                             |
 | 7   | **`play` and `pause` join the set** (Carousel's rotation button draws them; Random Content's examples need a pause control). 29 names, not 27. approved as amendment V1 (open item 1).                                                                      | Carousel inventory missed in the spec              |
 | 8   | **The field error and Copy Button's error icon use `danger`** (the octagon ×) when they move to the shared set, instead of their own circle with `!`. approved as amendment V2 (open item 2).                                                               | One error shape across Alert, Toast, and fields    |
 | 9   | **One stroke weight, 1.5.** Dialog's and Toast's close and Carousel's chevrons (1.75 today) move to 1.5; Checkbox's and the menu item's check keep 2 (drawn small inside a filled box). approved as amendment V3 (open item 3).                             | House style; heavier checks are a box mark         |
-| 10  | **An icon in text sits at `vertical-align: -0.125em`**, through a new token. Measured: it centres the icon on the capitals at 16px and 32px; `baseline` sits high, `middle` and `text-bottom` sit low. approved as amendment V4 (open item 4).              | Measured, `icon/align.mjs`; the spec left it to 2b |
+| 10  | **An icon in text sits at `vertical-align: -0.125em`**, through a new token. Measured: it centers the icon on the capitals at 16px and 32px; `baseline` sits high, `middle` and `text-bottom` sit low. approved as amendment V4 (open item 4).              | Measured, `icon/align.mjs`; the spec left it to 2b |
 | 11  | The forced-colors sample uses the Windows "High contrast black" palette (Canvas `#000000`, CanvasText and ButtonText `#ffffff`, LinkText `#ffff00`). The earlier "Icon – structure explorations" page (Figma) wasn't used; the approved spec is the source. | Mockup only; `avatar.visual.md` assumption 10      |
 
 ## 1. Component overview
 
 |                |                                                                                                                                                                |
 | -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Purpose        | A small picture in the text's size and colour: decorative unless it has a `label`, mirrored in right-to-left when it points along the line                     |
+| Purpose        | A small picture in the text's size and color: decorative unless it has a `label`, mirrored in right-to-left when it points along the line                      |
 | Primary users  | Everyone scanning controls and messages; screen reader users hear a named icon once and never a decorative one; keyboard and touch users never land on it      |
 | Where it lives | In buttons beside text (`start` / `end` slots), alone in an icon-only button (named by the button), before a status line, in links, list rows, and table cells |
-| Not            | A control (wrap it in `minnow-button` or a link), animated (Progress, Badge), a coloured status chip (Badge, Tag)                                              |
+| Not            | A control (wrap it in `minnow-button` or a link), animated (Progress, Badge), a colored status chip (Badge, Tag)                                               |
 
 ## 2. Visual style guide
 
-### 2.1 Colour (semantic tokens, light / dark)
+### 2.1 Color (semantic tokens, light / dark)
 
-The icon has no colour of its own: it draws in `currentColor`, through `--minnow-icon-color`
-(default `currentColor`). The rows are the colours it takes from where it sits.
+The icon has no color of its own: it draws in `currentColor`, through `--minnow-icon-color`
+(default `currentColor`). The rows are the colors it takes from where it sits.
 
 | Role            | Token                                      | Light                  | Dark                   | Used for                               |
 | --------------- | ------------------------------------------ | ---------------------- | ---------------------- | -------------------------------------- |
@@ -124,17 +124,17 @@ right-to-left (decision G). Drawn in Figma row 01 at 16, 24, and 48px.
 ## 3. Component states
 
 An icon isn't interactive: no hover, focus, active, or disabled of its own. Inside a control it
-takes that control's colour in each state (row 03).
+takes that control's color in each state (row 03).
 
 | State                                  | `base`                     | `svg`                                         | Notes                                                              |
 | -------------------------------------- | -------------------------- | --------------------------------------------- | ------------------------------------------------------------------ |
 | Decorative (default)                   | 1em box, no role           | Drawn, `aria-hidden`                          | No `label`                                                         |
-| Named                                  | Same box, host role `img`  | Same                                          | `:state(labelled)`; looks identical                                |
+| Named                                  | Same box, host role `img`  | Same                                          | `:state(labeled)`; looks identical                                 |
 | Mirrored                               | Same box                   | Flipped with `scale: -1 1`                    | `:state(mirrored)`: right-to-left and directional or `mirror`      |
 | Loading (`src`, library)               | Empty 1em box (space kept) | Absent                                        | `:state(loading)`; no spinner, no placeholder shape                |
 | Error                                  | Empty 1em box              | Absent                                        | `:state(error)`; nothing drawn (a broken-icon glyph would mislead) |
 | Slotted `<svg>`                        | Same box                   | No `svg` part; the author's SVG fills the box | Light DOM, sized by `::slotted(svg)`                               |
-| In a control: hover, pressed, disabled | —                          | The control's text colour                     | Button's tokens; disabled `#5f6764` / `#848b8e`                    |
+| In a control: hover, pressed, disabled | —                          | The control's text color                      | Button's tokens; disabled `#5f6764` / `#848b8e`                    |
 | Hover, focus, active, disabled         | None of its own            | —                                             | The wrapping control's                                             |
 
 Motion: none. Reduced motion changes nothing.
@@ -156,11 +156,11 @@ No breakpoints or container queries.
 | Variant       | What changes                                               | How                                         |
 | ------------- | ---------------------------------------------------------- | ------------------------------------------- |
 | Size          | 12 / 16 / 18 / 24 / 48px drawn; stroke scales with the box | Font size, or `--minnow-icon-size`          |
-| Colour        | Any text colour                                            | `color`, or `--minnow-icon-color`           |
+| Color         | Any text color                                             | `color`, or `--minnow-icon-color`           |
 | Stroke        | Built-ins only                                             | `--minnow-icon-stroke-width`                |
-| Light / dark  | The surrounding text colour                                | `data-minnow-theme`, `prefers-color-scheme` |
+| Light / dark  | The surrounding text color                                 | `data-minnow-theme`, `prefers-color-scheme` |
 | Right-to-left | Directional built-ins and `mirror` flip                    | `:host(:dir(rtl))`                          |
-| Forced colors | `CanvasText` (or the control's forced colour)              | `currentColor`; no rules                    |
+| Forced colors | `CanvasText` (or the control's forced color)               | `currentColor`; no rules                    |
 | 200% zoom     | Doubles with the text                                      | `em`                                        |
 
 ## 5. Wireframe
@@ -184,7 +184,7 @@ Right-to-left
   LTR:  Next  ›        RTL:  ‹  التالي       ← chevron-end mirrors; play ▶ does not
 
 Anatomy
-  :host (inline-block, 1em)  [internals: role img, name from label, when labelled; spec S1]
+  :host (inline-block, 1em)  [internals: role img, name from label, when labeled; spec S1]
    └─ span part="base"
        ├─ svg part="svg" (built-in, src, library)   aria-hidden, focusable=false
        └─ slot (author <svg>, light DOM)
@@ -234,19 +234,19 @@ None of its own: the icon is never focused. A wrapping control draws its ring
 - Right-to-left: row 04; mirrored and unmirrored names side by side.
 - Reflow, zoom, text spacing: sized in `em`, so it follows the text.
 - 1.4.1: the four tone shapes differ (circle i, circle tick, triangle, octagon), so tones aren't
-  told apart by colour alone.
+  told apart by color alone.
 
 ## 7. Theming hooks
 
 | Custom property                      | Fallback                                           | Controls                        |
 | ------------------------------------ | -------------------------------------------------- | ------------------------------- |
 | `--minnow-icon-size`                 | `--minnow-size-icon` (new, approved) → 1em         | Inline and block size           |
-| `--minnow-icon-color`                | `currentColor`                                     | Colour                          |
+| `--minnow-icon-color`                | `currentColor`                                     | Color                           |
 | `--minnow-icon-stroke-width`         | `--minnow-stroke-width-icon` (new, approved) → 1.5 | Built-in stroke                 |
 | `--minnow-icon-vertical-align` (new) | `--minnow-space-icon-baseline` (new) → -0.125em    | Alignment in text (open item 4) |
 
 Parts for `::part()`: `base`, `svg`. States for `:state()`: `mirrored`, `loading`, `error`,
-`labelled`.
+`labeled`.
 
 ## 8. Open items for the reviewer (approved 2026-12-08 as amendments V1–V4)
 
@@ -261,7 +261,7 @@ Parts for `::part()`: `base`, `svg`. States for `:state()`: `mirrored`, `loading
    check keep 2. Alternative: keep each component's current weight.
 4. **Alignment in text.** Recommendation: `vertical-align: var(--minnow-icon-vertical-align,
 var(--minnow-space-icon-baseline))`, a new semantic token `--minnow-space-icon-baseline:
--0.125em` beside `--minnow-space-icon-inline`, and a new component token (measured: centred on
+-0.125em` beside `--minnow-space-icon-inline`, and a new component token (measured: centered on
    the capitals at 16px and 32px). Alternative: `vertical-align: middle` (a keyword, no token;
    measured 1.8px low at 16px).
 5. **Follow-up, not an amendment:** File Upload's drop-zone icon becomes `upload` at 24px; to
@@ -274,19 +274,19 @@ The built styles match this spec; no visual differences. Checked by rendering th
 Chromium (16, 24, and 48px rows, right-to-left, in text, in `minnow-button`) against Figma row 01:
 the drawings match. Tests (`icon.test.ts`, "styling (Stage 6)"), in Chromium, Firefox, and WebKit:
 
-| Check                                                                                                                               | Result                                                                                                   |
-| ----------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
-| Size 1em (12, 16, 24px); drawing fills the box; `--minnow-icon-size` and `--minnow-size-icon`                                       | Pass                                                                                                     |
-| Not squeezed in a narrow flex row                                                                                                   | Pass                                                                                                     |
-| `vertical-align` -0.125em (-2px at 16px); `--minnow-icon-vertical-align` overrides                                                  | Pass                                                                                                     |
-| Loading, failed, and empty icons keep the 1em box                                                                                   | Pass                                                                                                     |
-| Slotted `<svg>` fills the box, whatever its `width` / `height`                                                                      | Pass                                                                                                     |
-| Colour `currentColor`; `--minnow-icon-color` overrides                                                                              | Pass                                                                                                     |
-| Stroke 1.5 for built-ins, `--minnow-icon-stroke-width` overrides; a file keeps its own (3)                                          | Pass                                                                                                     |
-| Right-to-left: the six directional built-ins and `mirror` flip (`scale: -1 1`), `play` and others don't; `:state(mirrored)` follows | Pass                                                                                                     |
-| `[hidden]`                                                                                                                          | Pass                                                                                                     |
-| Forced colors: CanvasText, ButtonText in a button                                                                                   | Pass in Chromium and Firefox; skipped in WebKit (its emulation keeps author colours; Stage 9 on Windows) |
-| No transitions or animations                                                                                                        | Pass                                                                                                     |
+| Check                                                                                                                               | Result                                                                                                  |
+| ----------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| Size 1em (12, 16, 24px); drawing fills the box; `--minnow-icon-size` and `--minnow-size-icon`                                       | Pass                                                                                                    |
+| Not squeezed in a narrow flex row                                                                                                   | Pass                                                                                                    |
+| `vertical-align` -0.125em (-2px at 16px); `--minnow-icon-vertical-align` overrides                                                  | Pass                                                                                                    |
+| Loading, failed, and empty icons keep the 1em box                                                                                   | Pass                                                                                                    |
+| Slotted `<svg>` fills the box, whatever its `width` / `height`                                                                      | Pass                                                                                                    |
+| Color `currentColor`; `--minnow-icon-color` overrides                                                                               | Pass                                                                                                    |
+| Stroke 1.5 for built-ins, `--minnow-icon-stroke-width` overrides; a file keeps its own (3)                                          | Pass                                                                                                    |
+| Right-to-left: the six directional built-ins and `mirror` flip (`scale: -1 1`), `play` and others don't; `:state(mirrored)` follows | Pass                                                                                                    |
+| `[hidden]`                                                                                                                          | Pass                                                                                                    |
+| Forced colors: CanvasText, ButtonText in a button                                                                                   | Pass in Chromium and Firefox; skipped in WebKit (its emulation keeps author colors; Stage 9 on Windows) |
+| No transitions or animations                                                                                                        | Pass                                                                                                    |
 
 Implementation notes (no visual change):
 

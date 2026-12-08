@@ -87,7 +87,7 @@ export const anchoredPopupStyles = css`
   /*
    * Opt-in for list popups (Select; Menu Button and Combobox next), select.spec.md decision P.
    * data-align="start": aligned with the anchor's inline-start edge, growing toward inline-end
-   * (like a native select), instead of centred. Only the block-end side is built (Select).
+   * (like a native select), instead of centered. Only the block-end side is built (Select).
    */
   [popover][data-placement='block-end'][data-align='start'] {
     position-area: self-block-end span-self-inline-end;

@@ -300,7 +300,7 @@ describe('minnow-alert-dialog keyboard and focus rules', () => {
     await expect([String(form.el.open), form.el.returnValue].join()).to.equal('false,discard');
   });
 
-  it('requestClose(value) closes it; a cancelled minnow-before-close keeps it open', async () => {
+  it('requestClose(value) closes it; a canceled minnow-before-close keeps it open', async () => {
     const { el } = await openAlertDialog();
     el.addEventListener('minnow-before-close', (e) => e.preventDefault(), { once: true });
     el.requestClose('discard');

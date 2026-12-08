@@ -428,7 +428,7 @@ export class MinnowSpinbutton extends TextFieldMixin(FormControlMixin(LitElement
    * Chromium steps a focused number field on the mouse wheel, so scrolling the page over it
    * changes the number; Firefox and WebKit scroll (spec, Stage 1). Making the field read-only
    * for this one event stops the step and lets the page scroll in every engine (measured;
-   * cancelling the event would stop the scroll too) (decision H).
+   * canceling the event would stop the scroll too) (decision H).
    */
   private readonly handleWheel = (event: WheelEvent): void => {
     const input = event.currentTarget as HTMLInputElement;

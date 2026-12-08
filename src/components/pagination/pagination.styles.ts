@@ -9,8 +9,8 @@ import { css } from 'lit';
  *   no fill at rest; hover adds the hover surface. Text takes the label role's line height and
  *   weight (amendment V2), so a page's tall line height doesn't grow them. Numbers use tabular
  *   digits, so the row keeps its width as the current page moves.
- * - The current page is filled in the action colour, with a 1px edge and strong weight (decision
- *   F): shown by shape and weight, not colour alone.
+ * - The current page is filled in the action color, with a 1px edge and strong weight (decision
+ *   F): shown by shape and weight, not color alone.
  * - Previous on page 1 and Next on the last page are placeholders with the same box, hidden with
  *   `visibility: hidden`, so nothing moves (decision G).
  * - Layouts (decision I): both are rendered; the summary shows instead of the list below a 33rem
@@ -18,7 +18,7 @@ import { css } from 'lit';
  *   accessibility tree. The list wraps as a last resort (four-digit pages).
  * - Focus: a ring outside the item on `:focus-visible`, kept apart from the current page's fill
  *   by its offset (amendment V3).
- * - Motion: colours ease over `--minnow-pagination-motion-duration` →
+ * - Motion: colors ease over `--minnow-pagination-motion-duration` →
  *   `--minnow-motion-duration-short`, which is 0s under prefers-reduced-motion. Nothing moves.
  */
 export const styles = css`

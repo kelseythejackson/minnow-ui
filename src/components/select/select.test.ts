@@ -20,7 +20,7 @@ async function fruits(attrs = '') {
   const wrapper = await fixture<HTMLDivElement>(html`<div></div>`);
   wrapper.innerHTML = `
     <minnow-select name="fruit" ${attrs}>
-      <span slot="label">Favourite fruit</span>
+      <span slot="label">Favorite fruit</span>
       <minnow-option value="">Choose a fruit</minnow-option>
       <minnow-option value="apple">Apple</minnow-option>
       <minnow-option value="banana" selected>Banana</minnow-option>
@@ -61,7 +61,7 @@ function recordEvents(el: MinnowSelect) {
   return log;
 }
 
-/** Clicks the centre of an element with the real mouse. */
+/** Clicks the center of an element with the real mouse. */
 async function click(target: Element): Promise<void> {
   const r = target.getBoundingClientRect();
   await sendMouse({
@@ -197,7 +197,7 @@ describe('minnow-select', () => {
       await expect(label.getAttribute('part')).to.equal('label');
       const slot = label.querySelector('slot')!;
       await expect(slot.assignedNodes().map((n) => n.textContent)).to.deep.equal([
-        'Favourite fruit',
+        'Favorite fruit',
       ]);
       await expect(trigger.hasAttribute('aria-label')).to.equal(false);
       const byAttribute = await fixture<MinnowSelect>(html`
@@ -256,7 +256,7 @@ describe('minnow-select', () => {
       ]).to.deep.equal(['listbox', false]);
     });
 
-    it('Popup role and name: listbox labelled by the same label, with no tabindex', async () => {
+    it('Popup role and name: listbox labeled by the same label, with no tabindex', async () => {
       const el = await fruits();
       const listbox = part(el, 'listbox');
       await expect([
@@ -809,7 +809,7 @@ describe('minnow-select', () => {
       ]);
     });
 
-    it('cancelling minnow-before-open keeps it closed, and the key does nothing else', async () => {
+    it('canceling minnow-before-open keeps it closed, and the key does nothing else', async () => {
       const { el } = await berries();
       el.addEventListener('minnow-before-open', (e) => e.preventDefault());
       await press(el, 'c');
@@ -818,7 +818,7 @@ describe('minnow-select', () => {
       await expect(el.open).to.equal(false);
     });
 
-    it('cancelling minnow-before-close keeps it open and commits nothing (Enter, Escape)', async () => {
+    it('canceling minnow-before-close keeps it open and commits nothing (Enter, Escape)', async () => {
       const { el } = await berries();
       el.addEventListener('minnow-before-close', (e) => e.preventDefault());
       await press(el, 'ArrowDown', 'End', 'Enter');

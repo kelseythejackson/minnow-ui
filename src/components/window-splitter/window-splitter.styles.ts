@@ -111,7 +111,7 @@ export const styles = css`
     user-select: none;
   }
 
-  /* The visible line, centred across the hit area. */
+  /* The visible line, centered across the hit area. */
   [part='handle'] {
     box-sizing: border-box;
     block-size: 100%;

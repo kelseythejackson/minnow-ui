@@ -286,7 +286,7 @@ describe('minnow-menubar axe', () => {
     await expect(el.parentElement).to.be.accessible();
   });
 
-  it('passes vertical, labelled by a heading, with a disabled item', async () => {
+  it('passes vertical, labeled by a heading, with a disabled item', async () => {
     const el =
       await menubar(`<h2 id="t">Tools</h2><minnow-menubar labelledby="t" orientation="vertical">
       <minnow-menu-item>Shapes</minnow-menu-item>
@@ -503,7 +503,7 @@ describe('minnow-menubar keyboard', () => {
     );
   });
 
-  it('a cancelled minnow-before-open keeps the menu closed and focus where it was', async () => {
+  it('a canceled minnow-before-open keeps the menu closed and focus where it was', async () => {
     await menubar(EDITOR);
     byId('m-file').addEventListener('minnow-before-open', (e) => e.preventDefault());
     byId('file').focus();
@@ -900,7 +900,7 @@ describe('minnow-menubar properties and edges', () => {
     dialog.close();
   });
 
-  it('a menu’s minnow-before-close cancelled by Escape keeps it open', async () => {
+  it('a menu’s minnow-before-close canceled by Escape keeps it open', async () => {
     await menubar(EDITOR);
     byId('m-file').addEventListener('minnow-before-close', (e) => e.preventDefault());
     byId('file').focus();

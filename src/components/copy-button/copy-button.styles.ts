@@ -10,7 +10,7 @@ import { css } from 'lit';
  * Icon-only buttons are square.
  *
  * State (decision 2): the icon's shape shows the result (copy, check, alert), never a color, so
- * it survives greyscale themes and forced colors. The status text is visually hidden; authors
+ * it survives grayscale themes and forced colors. The status text is visually hidden; authors
  * can show it with `::part(status)`.
  *
  * Motion: colors ease, and the success or error icon fades in, over

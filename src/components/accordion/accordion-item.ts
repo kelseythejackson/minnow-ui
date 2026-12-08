@@ -53,7 +53,7 @@ export class MinnowAccordionItem extends MinnowDisclosure {
    * @internal Package-internal, for `MinnowAccordion`. Closes this item because the user opened
    * a sibling in an exclusive accordion. A user action caused it, so `minnow-close` fires once
    * the close has rendered; there is no `minnow-before-close`, because the user's open could
-   * already be cancelled at the sibling's `minnow-before-open` (accordion.spec.md decision C).
+   * already be canceled at the sibling's `minnow-before-open` (accordion.spec.md decision C).
    */
   closeForSibling(): void {
     if (!this.open) return;

@@ -336,7 +336,7 @@ function focused(): string {
   return a ? a.getAttribute('part') || a.id || a.localName : 'none';
 }
 
-/** A form holding `markup`, recording each submit (cancelled). */
+/** A form holding `markup`, recording each submit (canceled). */
 async function inForm(markup: string) {
   const wrapper = await fixture<HTMLDivElement>(html`<div></div>`);
   wrapper.innerHTML = `<form>${markup}</form>`;
@@ -351,8 +351,8 @@ async function inForm(markup: string) {
   return { el, submits, formEl, wrapper };
 }
 
-/** Records whether each keydown on the host was cancelled. */
-function cancelled(el: Element): string[] {
+/** Records whether each keydown on the host was canceled. */
+function canceled(el: Element): string[] {
   const log: string[] = [];
   el.addEventListener('keydown', (e) => {
     // Read after every listener has run.
@@ -368,7 +368,7 @@ describe('minnow-textarea keyboard', () => {
     );
     el.focus();
     el.setSelectionRange(1, 1);
-    const log = cancelled(el);
+    const log = canceled(el);
     await sendKeys({ press: 'Enter' });
     await new Promise((r) => setTimeout(r));
     await expect([JSON.stringify(el.value), submits.length, log.join()].join('|')).to.equal(
@@ -419,13 +419,13 @@ describe('minnow-textarea keyboard', () => {
     );
   });
 
-  it('the arrow keys move the caret between characters and lines (native; not cancelled)', async () => {
+  it('the arrow keys move the caret between characters and lines (native; not canceled)', async () => {
     const el = await field(`<minnow-textarea label="Message"></minnow-textarea>`);
     el.value = 'abc\ndef';
     await el.updateComplete;
     el.focus();
     el.setSelectionRange(5, 5); // after "d"
-    const log = cancelled(el);
+    const log = canceled(el);
     await sendKeys({ press: 'ArrowLeft' });
     const left = el.selectionStart;
     await sendKeys({ press: 'ArrowUp' });
@@ -440,10 +440,10 @@ describe('minnow-textarea keyboard', () => {
     );
   });
 
-  it('Home, End, Page Up, Page Down, and Escape are left to the engine (not cancelled)', async () => {
+  it('Home, End, Page Up, Page Down, and Escape are left to the engine (not canceled)', async () => {
     const el = await field(`<minnow-textarea label="Message" value="abc"></minnow-textarea>`);
     el.focus();
-    const log = cancelled(el);
+    const log = canceled(el);
     for (const key of ['Home', 'End', 'PageUp', 'PageDown', 'Escape'])
       await sendKeys({ press: key });
     await new Promise((r) => setTimeout(r));

@@ -90,7 +90,7 @@ export class MinnowTooltip extends OpenContractMixin(LitElement) {
   private linkedTrigger: Element | null = null;
   private linkedTargets: Element[] = [];
 
-  /** Where the user's pointer and keyboard focus are (spec, behaviour rules B1–B4). */
+  /** Where the user's pointer and keyboard focus are (spec, behavior rules B1–B4). */
   private pointerOnTrigger = false;
   private pointerOnTooltip = false;
   private keyboardFocused = false;
@@ -303,7 +303,7 @@ export class MinnowTooltip extends OpenContractMixin(LitElement) {
 
   /**
    * B5: Escape dismisses from anywhere without moving focus or the pointer, and cannot be
-   * cancelled (decision G). The event is consumed so an enclosing dialog does not also close.
+   * canceled (decision G). The event is consumed so an enclosing dialog does not also close.
    */
   private readonly handleDocumentKeydown = (event: KeyboardEvent): void => {
     if (event.key !== 'Escape' || !this.open) return;

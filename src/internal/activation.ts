@@ -7,7 +7,7 @@
  *   the host; it replaces such a click with a click on the inner button, so the element activates
  *   and page listeners see one click.
  * - `actAfterClick()`: call it from the inner button's `click` listener. It runs the action once
- *   the click has reached the page's listeners, and only if none of them cancelled it, so
+ *   the click has reached the page's listeners, and only if none of them canceled it, so
  *   `preventDefault()` vetoes the action as it does a native submit.
  */
 

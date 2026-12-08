@@ -376,7 +376,7 @@ orientation=horizontal valuemin=0 valuemax=100`, focusable; `slider "Garden" val
   keyboard row (Right / Left, horizontal Up / Down, Home / End, Page Up / Page Down), right-to-
   left, vertical in both directions, the ends, Shift + Arrow, `defaultPrevented` for handled keys
   (no page scroll), `focus()`, the Tab stop, and a click moving the divider.
-- Test setup note: WebKit leaves buttons out of the Tab order too, so the Tab test's neighbours
+- Test setup note: WebKit leaves buttons out of the Tab order too, so the Tab test's neighbors
   are text inputs.
 
 ## Stage 6 results (2026-12-01)
@@ -385,16 +385,16 @@ orientation=horizontal valuemin=0 valuemax=100`, focusable; `slider "Garden" val
   host) with the frame radius; the after version is clipped with `clip-path: inset()` at the
   position, with separate rules for right-to-left (`:host(:dir(rtl))`) and vertical.
 - **Range:** transparent over the frame (`appearance: none`, track and thumb transparent through
-  the engine pseudo-elements, Firefox's progress too). A range puts its thumb's centre at
+  the engine pseudo-elements, Firefox's progress too). A range puts its thumb's center at
   `thumb / 2 + (100% − thumb) × value`, so the input overhangs the frame by half a thumb at each
-  end (clipped by the base) and the thumb's centre falls on the divider at every position: a
+  end (clipped by the base) and the thumb's center falls on the divider at every position: a
   click at 10%, 25%, and 90% along the frame gives exactly 10, 25, and 90, horizontally and
   vertically, in all three engines. The thumb is the handle's width along the track and the whole
   frame across it. `cursor` is `ew-resize` / `ns-resize`; `touch-action` is `pan-y` / `pan-x`, so
   a swipe along the other axis still scrolls the page (touch is a Stage 9 check).
 - **Divider and handle:** a line with a 1px edge each side in a contrasting color (surface line,
   text-color edges: 3:1 against each other, so one shows on any picture); the handle, a 24px
-  circle with the grip, is centred on the line by flexbox, and the grip turns 90° when vertical.
+  circle with the grip, is centered on the line by flexbox, and the grip turns 90° when vertical.
   Neither takes pointer events.
 - **Focus:** the range comes before the divider in the shadow DOM so
   `[part='input']:focus-visible + [part='divider'] [part='handle']` draws the ring on the handle:

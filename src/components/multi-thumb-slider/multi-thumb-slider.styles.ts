@@ -10,11 +10,11 @@ import { css } from 'lit';
  *   the high value minus the gap, so its width is `thumb + (rail − thumb) × --_lo-max`;
  * - the high input starts at the low thumb's limit (the low value plus the gap, `--_up-min`)
  *   and runs to the rail's end.
- * A native thumb's centre is `thumb/2 + (width − thumb) × fraction`, which then equals the same
+ * A native thumb's center is `thumb/2 + (width − thumb) × fraction`, which then equals the same
  * point on the whole rail. The inputs ignore the pointer and only their thumbs take it, so both
  * thumbs can be grabbed; pressing the rail elsewhere is handled by the component.
  *
- * The rail draws the track and the fill between the thumbs' centres; the inputs' own tracks are
+ * The rail draws the track and the fill between the thumbs' centers; the inputs' own tracks are
  * transparent.
  *
  * Layout: the legend is the first row (the label, and the visible values at its end), then the
@@ -169,7 +169,7 @@ export const styles = css`
     cursor: pointer;
   }
 
-  /* The drawn track: an edge, the fill between the thumbs' centres, the unfilled colour. */
+  /* The drawn track: an edge, the fill between the thumbs' centers, the unfilled color. */
   [part='rail']::before {
     content: '';
     position: absolute;
@@ -235,7 +235,7 @@ export const styles = css`
     border: 0;
   }
 
-  /* Thumbs take the pointer; centred on the track (WebKit places them at its top edge). */
+  /* Thumbs take the pointer; centered on the track (WebKit places them at its top edge). */
   [part='lower']::-webkit-slider-thumb,
   [part='upper']::-webkit-slider-thumb {
     box-sizing: border-box;

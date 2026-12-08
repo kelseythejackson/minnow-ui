@@ -36,7 +36,7 @@ export declare class OpenContractInterface {
 
   /**
    * Applies a change requested by the user. Returns `false` if a `minnow-before-*` listener
-   * cancelled it or the state is already `next`. `cancelable: false` makes the before-event
+   * canceled it or the state is already `next`. `cancelable: false` makes the before-event
    * non-cancelable (Tooltip's Escape dismissal, tooltip.spec.md decision G). `afterApply`, if
    * given, runs after the change is applied and rendered and before `minnow-open` /
    * `minnow-close` (Select commits its value there, select.spec.md decision O).

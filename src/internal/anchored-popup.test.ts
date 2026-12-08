@@ -75,17 +75,17 @@ describe('anchored-popup', () => {
     await expect(el.popup.matches(':popover-open')).to.equal(false);
   });
 
-  it('places the popup on each logical side of the source, centred on it', async () => {
+  it('places the popup on each logical side of the source, centered on it', async () => {
     const results: Record<string, boolean> = {};
     for (const placement of ['block-start', 'block-end', 'inline-start', 'inline-end']) {
       const { el, t, p } = await anchored(placement);
-      const centredX = Math.abs(t.left + t.width / 2 - (p.left + p.width / 2)) < 1;
-      const centredY = Math.abs(t.top + t.height / 2 - (p.top + p.height / 2)) < 1;
+      const centeredX = Math.abs(t.left + t.width / 2 - (p.left + p.width / 2)) < 1;
+      const centeredY = Math.abs(t.top + t.height / 2 - (p.top + p.height / 2)) < 1;
       results[placement] = {
-        'block-start': Math.round(t.top - p.bottom) === 0 && centredX,
-        'block-end': Math.round(p.top - t.bottom) === 0 && centredX,
-        'inline-start': Math.round(t.left - p.right) === 0 && centredY,
-        'inline-end': Math.round(p.left - t.right) === 0 && centredY,
+        'block-start': Math.round(t.top - p.bottom) === 0 && centeredX,
+        'block-end': Math.round(p.top - t.bottom) === 0 && centeredX,
+        'inline-start': Math.round(t.left - p.right) === 0 && centeredY,
+        'inline-end': Math.round(p.left - t.right) === 0 && centeredY,
       }[placement]!;
       hideAnchored(el.popup);
     }
@@ -193,7 +193,7 @@ describe('anchored-popup', () => {
       return { el, t: trigger.getBoundingClientRect(), p: el.popup.getBoundingClientRect() };
     }
 
-    it('data-align="start": aligned with the anchor start edge, not centred', async () => {
+    it('data-align="start": aligned with the anchor start edge, not centered', async () => {
       const { t, p } = await list('100px');
       await expect([Math.round(p.top - t.bottom), Math.round(p.left - t.left)]).to.deep.equal([
         0, 0,
@@ -236,7 +236,7 @@ describe('anchored-popup', () => {
       }
     });
 
-    it('a popup without the opt-ins is unchanged: centred, no size rules', async () => {
+    it('a popup without the opt-ins is unchanged: centered, no size rules', async () => {
       const { el, t, p } = await anchored('block-end');
       await expect(Math.abs(t.left + t.width / 2 - (p.left + p.width / 2)) < 1).to.equal(true);
       await expect(getComputedStyle(el.popup).maxHeight).to.equal('none');

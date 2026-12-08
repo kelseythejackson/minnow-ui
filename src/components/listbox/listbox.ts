@@ -693,11 +693,11 @@ export class MinnowListbox extends FormControlMixin(LitElement) {
 
   override render() {
     const disabled = this.isDisabled;
-    const labelled = this.hasLabel || Boolean(this.label);
+    const labeled = this.hasLabel || Boolean(this.label);
     const active = this.activeIndex;
     this.lastActiveIndex = active;
     return html`<div part="base">
-      <label part="label" id="label" ?hidden=${!labelled}
+      <label part="label" id="label" ?hidden=${!labeled}
         ><slot name="label" @slotchange=${this.handleLabelSlotChange}
           >${this.label ?? ''}</slot
         ></label
@@ -706,7 +706,7 @@ export class MinnowListbox extends FormControlMixin(LitElement) {
         part="listbox"
         role="listbox"
         tabindex=${disabled ? nothing : '0'}
-        aria-labelledby=${labelled ? 'label' : nothing}
+        aria-labelledby=${labeled ? 'label' : nothing}
         aria-multiselectable=${this.multiple ? 'true' : nothing}
         aria-activedescendant=${active >= 0 && !disabled ? `option-${active}` : nothing}
         aria-required=${this.required ? 'true' : nothing}

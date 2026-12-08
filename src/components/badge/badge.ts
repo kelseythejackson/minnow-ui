@@ -76,7 +76,7 @@ const READ = 'read';
  * @attr {'info' | 'success' | 'warning' | 'danger'} variant - Tone, appearance only. No attribute is neutral. An unknown value reads as neutral and logs one warning per page. Reflects.
  * @attr {boolean} solid - The tone's solid fill instead of its soft tint. Reflects.
  * @attr {boolean} dot - A small solid circle. The text (or `label`) is read but not shown. Reflects.
- * @attr {boolean} corner - Places the badge on the block-start, inline-end corner of its containing block (give the target `position: relative`), with an outline in the page colour. Takes no pointer events. Reflects.
+ * @attr {boolean} corner - Places the badge on the block-start, inline-end corner of its containing block (give the target `position: relative`), with an outline in the page color. Takes no pointer events. Reflects.
  * @attr {'pulse' | 'bounce'} attention - Draws attention three times (4.5s), then stops. Under reduced motion, a ring fades in and out in place. Setting it again restarts it. Reflects.
  * @attr {number} count - Shows this number, formatted for the page's language, in place of the slotted text. Not a number or negative: unset.
  * @attr {number} max - Above it, the badge shows the overflow text ("99+") and reads the full count, or `label`. Default 99. The overflow text keeps the order of the language its term comes from, so the built-in "99+" is not drawn "+99" on a right-to-left page; text from `overflowFormatter` takes the page's direction.
@@ -234,7 +234,7 @@ export class MinnowBadge extends LitElement {
     ) {
       warned.textless = true;
       console.warn(
-        '<minnow-badge>: a dot has no text. Give it a label or slotted text, so its meaning is not colour alone (WCAG 1.4.1).',
+        '<minnow-badge>: a dot has no text. Give it a label or slotted text, so its meaning is not color alone (WCAG 1.4.1).',
       );
     }
   }

@@ -33,7 +33,7 @@ goes back to the element that opened it.
 
 ### Dialog or something else?
 
-- **Dialog** suits a short task that must be finished or cancelled before going on: confirming
+- **Dialog** suits a short task that must be finished or canceled before going on: confirming
   a destructive action, or filling in a few fields.
 - **[Disclosure](/components/disclosure/)** or **[Accordion](/components/accordion/)** suit
   extra content that can stay on the page.
@@ -264,7 +264,7 @@ In right-to-left text, the close button sits on the left and the footer actions 
 
 ### Keep it open
 
-`minnow-before-close` fires before every close the user asks for, and cancelling it keeps the
+`minnow-before-close` fires before every close the user asks for, and canceling it keeps the
 dialog open, for example while a form has unsaved changes. Browsers let a page cancel Escape only
 after the user has interacted with the dialog, so be ready for Escape to close it anyway; the
 event's `cancelable` is then `false`.

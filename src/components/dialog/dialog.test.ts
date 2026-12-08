@@ -237,7 +237,7 @@ describe('minnow-dialog closing', () => {
     await expect(log.length).to.equal(2); // the native close event adds nothing
   });
 
-  it('cancelling minnow-before-close keeps it open', async () => {
+  it('canceling minnow-before-close keeps it open', async () => {
     const { el } = await openDialog();
     el.addEventListener('minnow-before-close', (e) => e.preventDefault());
     part(el, 'close-button')!.click();
@@ -257,9 +257,9 @@ describe('minnow-dialog closing', () => {
   });
 
   // Open contract rule 4's misfit (dialog.spec.md): the browser lets Escape's cancel be
-  // cancelled only after a real user interaction since the dialog opened; the Escape key itself
+  // canceled only after a real user interaction since the dialog opened; the Escape key itself
   // doesn't count. Without one, Escape always closes and minnow-before-close says so.
-  it('Escape closes as a user action; without prior interaction it cannot be cancelled', async () => {
+  it('Escape closes as a user action; without prior interaction it cannot be canceled', async () => {
     const { wrapper, el } = await openDialog();
     wrapper.querySelector<HTMLButtonElement>('#cancel')!.focus();
     const log = recordCloses(el);
@@ -270,7 +270,7 @@ describe('minnow-dialog closing', () => {
     await expect(log.join()).to.equal('minnow-before-close::false,minnow-close::false');
   });
 
-  it('after a click inside, cancelling Escape keeps it open', async () => {
+  it('after a click inside, canceling Escape keeps it open', async () => {
     const { el } = await openDialog();
     const body = part(el, 'body')!.getBoundingClientRect();
     await sendMouse({ type: 'click', position: [Math.round(body.x + 4), Math.round(body.y + 4)] });

@@ -30,7 +30,7 @@ export const blocksImplicitSubmission = Symbol('minnow.blocksImplicitSubmission'
 
 /**
  * Runs `action` once `event` has reached every listener (a one-time `window` listener), unless a
- * listener cancelled it. When a listener stopped it, the window listener stays and discards the
+ * listener canceled it. When a listener stopped it, the window listener stays and discards the
  * next keydown, so `action` never runs for this one. For keys whose native action a shadow
  * control has to supply itself (Enter's implicit submission), so the page can still prevent it.
  */

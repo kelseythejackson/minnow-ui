@@ -12,18 +12,18 @@ scratchpad, `avatar-tokens.mjs`).
 
 ## Assumptions (confirm)
 
-| #   | Assumption                                                                                                                                                                                                                                                            | Why                                      |
-| --- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------- |
-| 1   | Brand colours are Minnow's "Loft" palette as built in `tokens.css`. No product brand overrides.                                                                                                                                                                       | `docs/decisions.md`                      |
-| 2   | Font: the page's own (components inherit it). The mockup uses **SF Pro**; the right-to-left sample uses Noto Sans Arabic.                                                                                                                                             | CLAUDE.md section 4                      |
-| 3   | Target devices: desktop and tablet with a pointer, phones with touch. An avatar has a fixed size from a token; it has no layout to change.                                                                                                                            | CLAUDE.md section 2                      |
-| 4   | `tokens.css` wins over the Figma "Default style / 3 Loft" variables where they differ (as in `tag.visual.md` and `badge.visual.md`). The mockup's colours come from `tokens.css` and aren't bound to Loft variables.                                                  | `docs/decisions.md`                      |
-| 5   | The photos in the mockup are neutral placeholder images (abstract fills), not real people.                                                                                                                                                                            | Mockup only                              |
-| 6   | The built-in person icon follows the house style (outline, 16×16 viewBox, 1.5 stroke, round caps and joins, `currentColor`): a head circle and shoulders arc.                                                                                                         | `src/internal/text-field.ts` icon style  |
-| 7   | A presence badge is a `minnow-badge dot` with `variant="success"` and `label="Online"`; a count is `minnow-badge` with `count` and `variant="danger" solid`. Both from the approved Badge spec, without `corner`.                                                     | `avatar.spec.md` decision I; Badge spec  |
-| 8   | **The badge slot's wrapper draws a 2px outline in the page colour** around the badge, so a dot separates from a photo of any colour (a green dot on a green photo is otherwise invisible). Drawn with `outline`, not a shadow. **New, needs approval** (open item 1). | Row 03; Badge amendment V2 does the same |
-| 9   | **Initials never go below the caption size (0.75rem, 12px)**: at 24px, 0.4 × size would be 9.6px. **New, needs approval** (open item 2).                                                                                                                              | Row 02; legibility at the smallest size  |
-| 10  | The earlier "Avatar – structure explorations" page (Figma) wasn't used; the approved spec is the source.                                                                                                                                                              | `avatar.spec.md`                         |
+| #   | Assumption                                                                                                                                                                                                                                                          | Why                                      |
+| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------- |
+| 1   | Brand colors are Minnow's "Loft" palette as built in `tokens.css`. No product brand overrides.                                                                                                                                                                      | `docs/decisions.md`                      |
+| 2   | Font: the page's own (components inherit it). The mockup uses **SF Pro**; the right-to-left sample uses Noto Sans Arabic.                                                                                                                                           | CLAUDE.md section 4                      |
+| 3   | Target devices: desktop and tablet with a pointer, phones with touch. An avatar has a fixed size from a token; it has no layout to change.                                                                                                                          | CLAUDE.md section 2                      |
+| 4   | `tokens.css` wins over the Figma "Default style / 3 Loft" variables where they differ (as in `tag.visual.md` and `badge.visual.md`). The mockup's colors come from `tokens.css` and aren't bound to Loft variables.                                                 | `docs/decisions.md`                      |
+| 5   | The photos in the mockup are neutral placeholder images (abstract fills), not real people.                                                                                                                                                                          | Mockup only                              |
+| 6   | The built-in person icon follows the house style (outline, 16×16 viewBox, 1.5 stroke, round caps and joins, `currentColor`): a head circle and shoulders arc.                                                                                                       | `src/internal/text-field.ts` icon style  |
+| 7   | A presence badge is a `minnow-badge dot` with `variant="success"` and `label="Online"`; a count is `minnow-badge` with `count` and `variant="danger" solid`. Both from the approved Badge spec, without `corner`.                                                   | `avatar.spec.md` decision I; Badge spec  |
+| 8   | **The badge slot's wrapper draws a 2px outline in the page color** around the badge, so a dot separates from a photo of any color (a green dot on a green photo is otherwise invisible). Drawn with `outline`, not a shadow. **New, needs approval** (open item 1). | Row 03; Badge amendment V2 does the same |
+| 9   | **Initials never go below the caption size (0.75rem, 12px)**: at 24px, 0.4 × size would be 9.6px. **New, needs approval** (open item 2).                                                                                                                            | Row 02; legibility at the smallest size  |
+| 10  | The earlier "Avatar – structure explorations" page (Figma) wasn't used; the approved spec is the source.                                                                                                                                                            | `avatar.spec.md`                         |
 
 ## 1. Component overview
 
@@ -32,11 +32,11 @@ scratchpad, `avatar-tokens.mjs`).
 | Purpose        | A small round or rounded-square picture of a person or account that always shows something (photo, else initials, else an icon) and is named once                     |
 | Primary users  | Everyone scanning comments, lists, and headers; screen reader users hear its `label` once, or nothing when it's decorative; keyboard and touch users never land on it |
 | Where it lives | Beside a name in comments, lists, and table rows; alone in an account button or link; with a presence dot or unread count                                             |
-| Not            | Anything pressable (wrap it in a link or button), an avatar group (decision K), a colour picked from the name                                                         |
+| Not            | Anything pressable (wrap it in a link or button), an avatar group (decision K), a color picked from the name                                                          |
 
 ## 2. Visual style guide
 
-### 2.1 Colour (semantic tokens, light / dark)
+### 2.1 Color (semantic tokens, light / dark)
 
 | Role                    | Token                                              | Light                 | Dark                  | Used for                                               |
 | ----------------------- | -------------------------------------------------- | --------------------- | --------------------- | ------------------------------------------------------ |
@@ -55,14 +55,14 @@ scratchpad, `avatar-tokens.mjs`).
 | -------- | -------- | --------------------------------------- | -------------------------------------------------------- | ------ | ----------- | -------------- |
 | Initials | Initials | `--minnow-avatar-font-size` / `-weight` | 0.4 × size, at least 0.75rem (open item 2): 16px at 40px | 500    | 1           | normal         |
 
-Weight from `--minnow-type-label-md-font-weight` (500). Line height 1, centred in the shape. Two
+Weight from `--minnow-type-label-md-font-weight` (500). Line height 1, centered in the shape. Two
 letters at 16px in SF Pro are about 22px wide, inside the 40px circle's 28px inscribed square.
 
 ### 2.3 Spacing
 
 | Token                                         | Value     | Where                                                      |
 | --------------------------------------------- | --------- | ---------------------------------------------------------- |
-| —                                             | 0         | No padding: initials and icon are centred in the shape     |
+| —                                             | 0         | No padding: initials and icon are centered in the shape    |
 | 2 × `--minnow-border-width`                   | 2px       | Badge outline (open item 1)                                |
 | `--minnow-space-2`, `--minnow-space-3` (page) | 8px, 12px | Between an avatar and a name beside it (page layout, docs) |
 
@@ -80,7 +80,7 @@ Elevation: none. Flat, no shadow.
 
 ### 2.5 Iconography
 
-| Icon                 | Where       | Size                                     | Colour                                               |
+| Icon                 | Where       | Size                                     | Color                                                |
 | -------------------- | ----------- | ---------------------------------------- | ---------------------------------------------------- |
 | Person (built-in)    | `icon` part | 0.6 × size: 24px at 40px (stroke 2.25px) | `currentColor` (`--minnow-avatar-fg`); `aria-hidden` |
 | Author (`icon` slot) | `icon` part | The same box; the author's icon          | The author's, `currentColor` advised                 |
@@ -98,13 +98,13 @@ link or button, that control's states apply (row 03 draws a focused account butt
 | Loading                        | Neutral fill       | Present, opacity 0             | Fallback shown      | `:state(loading)`                                                                   |
 | Loaded                         | Clips the image    | Opacity 1, `object-fit: cover` | Covered             | `:state(loaded)`; fades in over 120ms                                               |
 | Error (broken image)           | Neutral fill       | Removed                        | Fallback shown      | `:state(error)`; looks like Empty                                                   |
-| Square                         | 6px corners        | Clipped to 6px corners         | Centred             | `shape="square"`                                                                    |
+| Square                         | 6px corners        | Clipped to 6px corners         | Centered            | `shape="square"`                                                                    |
 | With presence dot              | Unchanged          | —                              | —                   | Dot on the edge at block-end, inline-end, 2px page outline                          |
-| With count                     | Unchanged          | —                              | —                   | Count pill centred on the same point                                                |
+| With count                     | Unchanged          | —                              | —                   | Count pill centered on the same point                                               |
 | Decorative                     | Identical to named | —                              | —                   | No visual difference; only the name goes                                            |
 | Hover, focus, active, disabled | None of its own    | —                              | —                   | The wrapping control's                                                              |
 
-A capped count ("99+") centred on the edge covers about half of a 40px avatar's initials (row
+A capped count ("99+") centered on the edge covers about half of a 40px avatar's initials (row
 03). Not an amendment: the docs advise counts on avatars of 40px or more, and a dot otherwise.
 
 Motion: the image fades from opacity 0 to 1 over `--minnow-avatar-motion-duration` →
@@ -140,15 +140,15 @@ No breakpoints or container queries.
 40 × 40, circle (default)          square (6px corners)         sizes (token)
    ╭────╮                          ┌────┐                       ○ 24  ◯ 32  ◯ 40  ◯ 48  ◯ 56
   │ KJ │  part="initials"         │ KJ │
-   ╰────╯  16px / 500, centred     └────┘
+   ╰────╯  16px / 500, centered     └────┘
 
 Load states:  empty → loading (image at opacity 0 over the fallback) → loaded (fade 120ms)
                                                                     ↘ error (image removed, fallback stays)
 
-Badge on the edge (part="badge"), centre at 85.4% / 85.4% of the box on a circle
+Badge on the edge (part="badge"), center at 85.4% / 85.4% of the box on a circle
    ╭────╮
   │ KJ │
-   ╰──(●)   ← 8px dot, 2px page-colour outline (open item 1); in right-to-left: (●)╯ at inline-start
+   ╰──(●)   ← 8px dot, 2px page-color outline (open item 1); in right-to-left: (●)╯ at inline-start
 
 List row (page layout)
   ◯  Kelsey Jackson          ← avatar decorative (no label); name is text; 12px gap
@@ -194,7 +194,7 @@ docs' account button example uses `minnow-button`.
 - Reduced motion: the fade-in is instant.
 - Right-to-left: the badge mirrors to inline-start; initials aren't mirrored.
 - Reflow and text spacing: fixed size, no text that wraps; names beside it are page content.
-- 1.4.1: a presence dot's meaning is Badge's `label`, not its colour.
+- 1.4.1: a presence dot's meaning is Badge's `label`, not its color.
 
 ## 7. Theming hooks
 
@@ -218,17 +218,17 @@ Parts for `::part()`: `base`, `image`, `initials`, `icon`, `badge`. States for `
 
 ## 8. Open items for the reviewer
 
-1. **Badge outline (new tokens).** The `badge` wrapper draws a 2px outline in the page colour
+1. **Badge outline (new tokens).** The `badge` wrapper draws a 2px outline in the page color
    (`--minnow-avatar-badge-outline-color` → `--minnow-color-surface`,
    `--minnow-avatar-badge-outline-width` → 2 × `--minnow-border-width`), with `outline` and a full
-   radius, so the dot or count separates from a photo of any colour; forced colors keep it as
+   radius, so the dot or count separates from a photo of any color; forced colors keep it as
    `Canvas`. Recommendation: adopt (Badge's `corner` does the same, amendment V2). Alternative: no
-   outline; the docs warn about dots on photos of a similar colour.
+   outline; the docs warn about dots on photos of a similar color.
 2. **Initials minimum size (amends the font-size fallback).** `--minnow-avatar-font-size` falls
    back to `max(0.4 × size, --minnow-type-caption-font-size)`, so 24px avatars show 12px initials,
    not 9.6px. Recommendation: adopt. Alternative: keep 0.4 × size at every size.
 3. **Geometry confirmed as drawn, no amendment:** initials 0.4 × size, icon 0.6 × size, badge
-   centred on the shape's edge at 45° (85.4% of the box on a circle; on a square, the corner arc's
+   centered on the shape's edge at 45° (85.4% of the box on a circle; on a square, the corner arc's
    45° point). Recommendation: accept.
 4. Follow-up: re-sync the Figma Loft variables from `tokens.css` (assumption 4; also open in
    `tag.visual.md`, `badge.visual.md`, and `file-upload.visual.md`).

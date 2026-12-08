@@ -75,7 +75,7 @@ enter with a short animation (`animation`). The component draws nothing of its o
 - With `autoplay`: the [Carousel pattern](https://www.w3.org/WAI/ARIA/apg/patterns/carousel/)'s
   rotation rules apply (read for Carousel, 2026-11-30): rotation stops when keyboard focus enters
   and while the mouse hovers; content changes are not announced while rotating. Its rotation
-  control (first focusable, labelled "start" / "stop") is **not built in**: the page provides it
+  control (first focusable, labeled "start" / "stop") is **not built in**: the page provides it
   (decision N, Deviations). The rest of the pattern (slide roles, previous / next, a picker) does
   not apply: there are no slides to step through.
 - Related guidance its items must follow:
@@ -284,7 +284,7 @@ export interface MinnowRandomContentSelectEventDetail {
 | `--minnow-random-content-animation-easing`   | `--minnow-motion-easing`                                    | Entrance animation easing               | —                   |
 | `--minnow-random-content-animation-distance` | `--minnow-space-2`                                          | How far a directional animation travels | —                   |
 
-No colour tokens: the component draws nothing but the entrance animation.
+No color tokens: the component draws nothing but the entrance animation.
 
 ### Form behavior
 
@@ -337,7 +337,7 @@ Carousel's timing rules (decision D) without its button; the timer and pausing c
 - Not announced: no live region (APG's carousel turns its region off while rotating).
 - The docs' recipe for the page's control: a native `<button>` or `<minnow-button>` placed right
   after the element (below the items, in DOM order as well as on screen; never moved with CSS
-  `order`), calling `pause()` / `play()` and labelled "Pause" / "Play" from the page's own
+  `order`), calling `pause()` / `play()` and labeled "Pause" / "Play" from the page's own
   choice. Its starting label comes from `playing` read after `updateComplete` (so it reads "Play"
   under reduced motion); after that the label follows the button's clicks only, since `playing`
   also turns false while hover or focus pauses rotation, and the label must not flip then.
@@ -418,7 +418,7 @@ Carousel's timing rules (decision D) without its button; the timer and pausing c
   none.
 - Keep item heights similar, or reserve space, so the page doesn't shift on each rotation.
 - **With `autoplay`, the page must provide a visible pause control** that calls `pause()` and
-  `play()`, labelled from the page's own choice (see Rotation; WCAG 2.2.2; decision N). Put it
+  `play()`, labeled from the page's own choice (see Rotation; WCAG 2.2.2; decision N). Put it
   next to the element, directly before or after it, with the same order in the DOM as on screen;
   the examples put it after, below the items. After is safe because focus inside the items
   already pauses rotation, and with nothing focusable in them the control is the next Tab stop.
@@ -505,7 +505,7 @@ Carousel's timing rules (decision D) without its button; the timer and pausing c
 14. **N. Rotation control.** Decided 2026-12-05 (Kelsey Jackson): no built-in pause/play button.
     The page puts its own visible control next to the element (amended 2026-12-06: the examples
     put it after the element, below the items, for hierarchy; same order in the DOM as on screen),
-    calling `pause()` / `play()` and labelled from its own choice; the docs make it a requirement whenever `autoplay` is set (WCAG 2.2.2)
+    calling `pause()` / `play()` and labeled from its own choice; the docs make it a requirement whenever `autoplay` is set (WCAG 2.2.2)
     and every autoplay example includes one. Recorded as an exception to CLAUDE.md section 3.6.
     Alternative considered: Carousel's built-in rotation button (rejected: the page owns the
     layout and the control's look).

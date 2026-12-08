@@ -64,15 +64,15 @@ Scripts: the session scratchpad (`table-probe.mjs`, `table-probe2.mjs`).
 
 ## What the platform does (measured)
 
-| Behavior                                                                                  | Chromium                                                                                 | Firefox              | WebKit                                                                                       |
-| ----------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- | -------------------- | -------------------------------------------------------------------------------------------- |
-| `<tr>` written inside a custom element in HTML                                            | dropped by the parser (its cells' text stays)                                            | the same             | the same                                                                                     |
-| Light-DOM rows slotted into a shadow `<table><tbody><slot>` (added by script)             | lay out as rows; columns line up                                                         | the same             | the same                                                                                     |
-| A native `<table>` slotted through a shadow wrapper `<div>`                               | `table` named by its `<caption>`; headers and cells as native                            | **verify** (Stage 9) | **verify** (Stage 9)                                                                         |
-| `display: block` / `display: grid` on a `<table>`                                         | still `table`, rows and cells kept                                                       | **verify** (Stage 9) | **verify** (Stage 9; Safari has dropped table semantics for CSS display changes in the past) |
-| A shadow scroll container (`overflow: auto`) around a wide table                          | a Tab stop (focusable scroller)                                                          | a Tab stop           | not a Tab stop (CLAUDE.md 5, scrolling regions)                                              |
-| A shadow `role="region"` labelled by the light-DOM `<caption>` (`ariaLabelledByElements`) | `region "People"`                                                                        | **verify**           | **verify**                                                                                   |
-| `aria-sort` on a `<th>`                                                                   | not reported by CDP at all (as `aria-current`); assert the attribute, confirm in Stage 9 | —                    | —                                                                                            |
+| Behavior                                                                                 | Chromium                                                                                 | Firefox              | WebKit                                                                                       |
+| ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- | -------------------- | -------------------------------------------------------------------------------------------- |
+| `<tr>` written inside a custom element in HTML                                           | dropped by the parser (its cells' text stays)                                            | the same             | the same                                                                                     |
+| Light-DOM rows slotted into a shadow `<table><tbody><slot>` (added by script)            | lay out as rows; columns line up                                                         | the same             | the same                                                                                     |
+| A native `<table>` slotted through a shadow wrapper `<div>`                              | `table` named by its `<caption>`; headers and cells as native                            | **verify** (Stage 9) | **verify** (Stage 9)                                                                         |
+| `display: block` / `display: grid` on a `<table>`                                        | still `table`, rows and cells kept                                                       | **verify** (Stage 9) | **verify** (Stage 9; Safari has dropped table semantics for CSS display changes in the past) |
+| A shadow scroll container (`overflow: auto`) around a wide table                         | a Tab stop (focusable scroller)                                                          | a Tab stop           | not a Tab stop (CLAUDE.md 5, scrolling regions)                                              |
+| A shadow `role="region"` labeled by the light-DOM `<caption>` (`ariaLabelledByElements`) | `region "People"`                                                                        | **verify**           | **verify**                                                                                   |
+| `aria-sort` on a `<th>`                                                                  | not reported by CDP at all (as `aria-current`); assert the attribute, confirm in Stage 9 | —                    | —                                                                                            |
 
 So:
 
@@ -438,11 +438,11 @@ role="status">`.
     native button's `click`.
   - The first activation sorts ascending, the next toggles, and another column starts
     ascending.
-  - `minnow-before-sort` (cancelable) fires first. If it isn't cancelled, the rows are reordered,
+  - `minnow-before-sort` (cancelable) fires first. If it isn't canceled, the rows are reordered,
     `aria-sort` is set, `minnow-sort` fires, and the status is spoken.
   - Both events are `CustomEvent`s that bubble and are composed, with
     `{ column, header, direction }`.
-  - A cancelled sort changes nothing. The page then calls `sort()`, which also reorders (the
+  - A canceled sort changes nothing. The page then calls `sort()`, which also reorders (the
     sort is stable, so rows already in order stay put) and sets the headers, without events.
 - **Comparison (E):**
   - A cell's value is its `data-sort-value`, else its trimmed text.

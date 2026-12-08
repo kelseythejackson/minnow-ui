@@ -19,7 +19,7 @@ until both are reconciled.
 ## Follow-ups
 
 - Choose a real token source (e.g. Figma Variables or DTCG JSON). The placeholder values were
-  replaced by the "Ink" palette (black, white, true greys) on 2026-11-28, then by "Loft"
+  replaced by the "Ink" palette (black, white, true grays) on 2026-11-28, then by "Loft"
   (green-tinted neutrals, emerald accent) on 2026-12-02, chosen from seven candidates in the
   Minnow UI Figma file (pages "Default style / …", one variable collection each). The Figma
   variables use their own names (`color/field-bg`, `size/control`, …) and include component-level

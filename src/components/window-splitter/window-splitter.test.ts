@@ -105,11 +105,11 @@ describe('minnow-window-splitter semantics', () => {
         sep(el).hasAttribute('aria-label'),
       ].join(),
     ).to.equal('toc-h,false');
-    const labelled = await splitter(
+    const labeled = await splitter(
       `<minnow-window-splitter label="Sidebar">${PANES}</minnow-window-splitter>`,
     );
     await expect(
-      [attr(labelled, 'aria-label'), (sep(labelled).ariaLabelledByElements ?? []).length].join(),
+      [attr(labeled, 'aria-label'), (sep(labeled).ariaLabelledByElements ?? []).length].join(),
     ).to.equal('Sidebar,0');
   });
 
@@ -410,8 +410,8 @@ describe('minnow-window-splitter pointer', () => {
     await resetMouse();
   });
 
-  /** The splitter's centre in viewport pixels. */
-  const centre = (el: MinnowWindowSplitter): [number, number] => {
+  /** The splitter's center in viewport pixels. */
+  const center = (el: MinnowWindowSplitter): [number, number] => {
     const r = sep(el).getBoundingClientRect();
     return [Math.round(r.x + r.width / 2), Math.round(r.y + r.height / 2)];
   };
@@ -447,7 +447,7 @@ describe('minnow-window-splitter pointer', () => {
   it('dragging moves the splitter with the pointer, fires minnow-resize, and focuses it', async () => {
     const el = await sized('label="A" value="25"');
     const events = record(el);
-    const [x, y] = centre(el);
+    const [x, y] = center(el);
     await drag([x, y], [x + 100, y]);
     await el.updateComplete;
     await expect(
@@ -457,7 +457,7 @@ describe('minnow-window-splitter pointer', () => {
 
   it('dragging a horizontal splitter, primary at the bottom', async () => {
     const el = await sized('label="A" value="50" orientation="horizontal" primary-position="end"');
-    const [x, y] = centre(el);
+    const [x, y] = center(el);
     await drag([x, y], [x, y - 50]);
     await el.updateComplete;
     // 200px of travel: 50px up grows the bottom pane by 25%.
@@ -466,21 +466,21 @@ describe('minnow-window-splitter pointer', () => {
 
   it('dragging stops at min and max', async () => {
     const el = await sized('label="A" value="50" min="20" max="70"');
-    const [x, y] = centre(el);
+    const [x, y] = center(el);
     await drag([x, y], [x + 300, y]);
     const high = el.value;
-    await drag(centre(el), [centre(el)[0] - 400, y]);
+    await drag(center(el), [center(el)[0] - 400, y]);
     await expect([high, el.value].join()).to.equal('70,20');
   });
 
   it('a click without a drag collapses, and another restores (WCAG 2.5.7)', async () => {
     const el = await sized('label="A" value="30"');
     const events = record(el);
-    await sendMouse({ type: 'click', position: centre(el) });
+    await sendMouse({ type: 'click', position: center(el) });
     await frames();
     await el.updateComplete;
     const collapsed = `${el.value}${el.collapsed ? 'c' : ''}`;
-    await sendMouse({ type: 'click', position: centre(el) });
+    await sendMouse({ type: 'click', position: center(el) });
     await frames();
     await el.updateComplete;
     await expect([collapsed, el.value, events.join(' ')].join(' | ')).to.equal('0c | 30 | 0c 30');
@@ -488,22 +488,22 @@ describe('minnow-window-splitter pointer', () => {
 
   it('a fixed splitter doesn’t drag; a press toggles', async () => {
     const el = await sized('label="A" value="30" fixed');
-    const [x, y] = centre(el);
+    const [x, y] = center(el);
     await drag([x, y], [x + 100, y]);
     await expect([el.value, el.collapsed].join()).to.equal('0,true');
   });
 
   it('a disabled splitter ignores the pointer', async () => {
     const el = await sized('label="A" value="30" disabled');
-    const [x, y] = centre(el);
+    const [x, y] = center(el);
     await drag([x, y], [x + 100, y]);
-    await sendMouse({ type: 'click', position: centre(el) });
+    await sendMouse({ type: 'click', position: center(el) });
     await expect([el.value, el.collapsed].join()).to.equal('30,false');
   });
 
   it('while dragging, text in the panes isn’t selectable; after, it is', async () => {
     const el = await sized('label="A" value="30"');
-    const [x, y] = centre(el);
+    const [x, y] = center(el);
     await sendMouse({ type: 'move', position: [x, y] });
     await sendMouse({ type: 'down' });
     await sendMouse({ type: 'move', position: [x + 40, y] });
@@ -755,7 +755,7 @@ describe('minnow-window-splitter API (Stage 7)', () => {
     await expect([after, el.hasAttribute('collapsed')].join()).to.equal('true,false');
   });
 
-  it('a pointer cancelled mid-press neither drags nor toggles', async () => {
+  it('a pointer canceled mid-press neither drags nor toggles', async () => {
     const el = await sized('label="A" value="30"');
     const events = record(el);
     const s = sep(el);

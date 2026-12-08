@@ -93,7 +93,7 @@ function isModified(event: MouseEvent): boolean {
  * @attr {string} next-label - Next's name. Default: the locale's `nextPage` term ("Next page").
  * @attr {boolean} quiet - Button mode: no "Page 3 of 20" status after the user changes the page, for pages that move focus to the results themselves.
  *
- * @fires {CustomEvent<MinnowPaginationSelectEventDetail>} minnow-before-select - The user chose a page other than the current one, before anything changes. Cancelable: in link mode, cancelling stops the navigation (a router takes over); in button mode, it keeps `page`. `detail: { page, previousPage, href }`.
+ * @fires {CustomEvent<MinnowPaginationSelectEventDetail>} minnow-before-select - The user chose a page other than the current one, before anything changes. Cancelable: in link mode, canceling stops the navigation (a router takes over); in button mode, it keeps `page`. `detail: { page, previousPage, href }`.
  * @fires {CustomEvent<MinnowPaginationSelectEventDetail>} minnow-select - Button mode: `page` changed and rendered. Link mode: just before the browser follows the link. `detail: { page, previousPage, href }`.
  *
  * @csspart base - The `<nav>` landmark.
@@ -325,7 +325,7 @@ export class MinnowPagination extends LitElement {
 
   /**
    * A click on Previous, Next, or a page. A modified click, a click on the current page, and a
-   * click a page listener cancelled choose nothing; otherwise the choice runs once the click has
+   * click a page listener canceled choose nothing; otherwise the choice runs once the click has
    * reached the page's listeners (`actAfterClick()`, Button's rule).
    */
   private onClick(event: MouseEvent): void {

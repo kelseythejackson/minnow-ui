@@ -98,7 +98,7 @@ typing on replaces it and Enter or leaving the field accepts it. Deleting never 
 
 ```html
 <!-- example: both -->
-<minnow-combobox name="colour" label="Colour" completion="both">
+<minnow-combobox name="color" label="Color" completion="both">
   <minnow-option>Amber</minnow-option>
   <minnow-option>Aqua</minnow-option>
   <minnow-option>Black</minnow-option>
@@ -114,7 +114,7 @@ suggestions. Down Arrow or the button opens it.
 
 ```html
 <!-- example: none -->
-<minnow-combobox name="q" label="Search" completion="none" placeholder="Search the help centre">
+<minnow-combobox name="q" label="Search" completion="none" placeholder="Search the help center">
   <span slot="start" aria-hidden="true">⌕</span>
   <minnow-option-group label="Recent searches">
     <minnow-option>reset password</minnow-option>

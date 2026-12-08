@@ -382,7 +382,7 @@ describe('minnow-disclosure', () => {
       await expect([b.detail, a.detail]).to.deep.equal([{ open: true }, { open: true }]);
     });
 
-    it('cancelling minnow-before-open or minnow-before-close keeps the state, with no after-event', async () => {
+    it('canceling minnow-before-open or minnow-before-close keeps the state, with no after-event', async () => {
       const el = await fixture<MinnowDisclosure>(
         html`<minnow-disclosure><span slot="summary">Details</span>Content</minnow-disclosure>`,
       );
@@ -518,7 +518,7 @@ describe('minnow-disclosure', () => {
       await expect(seen).to.deep.equal(['minnow-before-open', 'minnow-open']);
     });
 
-    it('Rule 4: a before-event listener sees the current state, and cancelling works from the document', async () => {
+    it('Rule 4: a before-event listener sees the current state, and canceling works from the document', async () => {
       const el = await fixture<MinnowDisclosure>(
         html`<minnow-disclosure><span slot="summary">Details</span>Content</minnow-disclosure>`,
       );
@@ -676,7 +676,7 @@ describe('minnow-disclosure', () => {
       ]);
     });
 
-    it('cancelling minnow-before-open during beforematch keeps it closed and hidden', async () => {
+    it('canceling minnow-before-open during beforematch keeps it closed and hidden', async () => {
       const el = await fixture<MinnowDisclosure>(html`
         <minnow-disclosure
           ><span slot="summary">Details</span>
@@ -886,7 +886,7 @@ describe('minnow-disclosure', () => {
       await expect(styleOf(el, 'button').color).to.equal('rgb(1, 2, 3)');
     });
 
-    it('the icon direction shows the state, not colour: inline-end closed, down open', async () => {
+    it('the icon direction shows the state, not color: inline-end closed, down open', async () => {
       const el = await fixture<MinnowDisclosure>(
         html`<minnow-disclosure><span slot="summary">Details</span>Content</minnow-disclosure>`,
       );
@@ -933,7 +933,7 @@ describe('minnow-disclosure', () => {
         html`<minnow-disclosure><span slot="summary">Details</span>Content</minnow-disclosure>`,
       );
       const r = button(el).getBoundingClientRect();
-      // The centre, not a corner: a rounded corner is outside the hit area in Firefox.
+      // The center, not a corner: a rounded corner is outside the hit area in Firefox.
       await sendMouse({
         type: 'move',
         position: [Math.round(r.x + r.width / 2), Math.round(r.y + r.height / 2)],

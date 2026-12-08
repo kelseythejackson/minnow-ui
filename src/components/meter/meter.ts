@@ -125,10 +125,10 @@ export class MinnowMeter extends LitElement {
     // visible value text are aria-hidden: screen readers get the value from the <meter>.
     // Name: aria-labelledby the label slot's wrapper (same tree), like Select; a <label> around
     // the <meter> would add the meter's own value to its name (an embedded range control).
-    const labelled = this.hasLabel || Boolean(this.label);
+    const labeled = this.hasLabel || Boolean(this.label);
     return html`
       <div part="base">
-        <span part="label" id="label" ?hidden=${!labelled}
+        <span part="label" id="label" ?hidden=${!labeled}
           ><slot name="label" @slotchange=${this.handleLabelChange}>${this.label ?? ''}</slot></span
         >
         <meter
@@ -139,7 +139,7 @@ export class MinnowMeter extends LitElement {
           low=${this.low ?? nothing}
           high=${this.high ?? nothing}
           optimum=${this.optimum ?? nothing}
-          aria-labelledby=${labelled ? 'label' : nothing}
+          aria-labelledby=${labeled ? 'label' : nothing}
           aria-valuetext=${this.valueText || nothing}
         ></meter>
         <div part="track" aria-hidden="true">

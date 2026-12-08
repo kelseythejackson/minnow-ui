@@ -329,7 +329,7 @@ describe('minnow-table sorting (decisions D, E)', () => {
     );
   });
 
-  it('cancelling minnow-before-sort changes nothing; the page sorts and calls sort() so the headers follow', async () => {
+  it('canceling minnow-before-sort changes nothing; the page sorts and calls sort() so the headers follow', async () => {
     const el = await table(PEOPLE());
     const before = order(el);
     el.addEventListener('minnow-before-sort', (e) => e.preventDefault(), { once: true });

@@ -6,7 +6,7 @@ import { textFieldStyles } from '../../internal/text-field.styles.js';
  * the shared text field's (`src/internal/text-field.styles.ts`, shared with Input). Its tokens
  * fall back to Input's, then Input's semantic fallbacks (spec, decision L), so a theme for Input
  * covers this field too. Spinbutton adds: the field's width (`--minnow-size-spinbutton`), the
- * engines' spin arrows hidden, the number centred in tabular figures, and the − / + buttons in
+ * engines' spin arrows hidden, the number centered in tabular figures, and the − / + buttons in
  * the text color (unavailable ones in the disabled color). In right-to-left the − button is on
  * the right, at the inline start.
  */

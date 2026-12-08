@@ -505,7 +505,7 @@ export class MinnowRandomContent extends LitElement {
         this.running.delete(animation);
         setState(this.internals, 'entering', this.running.size > 0);
       };
-      // Settles when the animation finishes; rejects (AbortError) when it is cancelled.
+      // Settles when the animation finishes; rejects (AbortError) when it is canceled.
       animation.finished.then(done, done);
     }
     setState(this.internals, 'entering', this.running.size > 0);

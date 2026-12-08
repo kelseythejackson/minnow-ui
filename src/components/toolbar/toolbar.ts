@@ -312,7 +312,7 @@ export class MinnowToolbar extends LitElement {
     if (handle?.keeps) {
       if (handle.keeps(key)) return;
     } else if (event.defaultPrevented || nativeKeeps(item, key)) {
-      // A control without the hook that cancelled the key used it (a custom widget).
+      // A control without the hook that canceled the key used it (a custom widget).
       return;
     }
     const stops = this.stopsOf(items);

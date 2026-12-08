@@ -12,7 +12,7 @@ import { css } from 'lit';
  * built-ins (`base` carries the `directional` class for those). A transform is the one physical
  * rule here, as `docs/theming.md` section 7 prescribes.
  *
- * Forced colors: no rules. The drawing is `currentColor`, which follows the forced text colour
+ * Forced colors: no rules. The drawing is `currentColor`, which follows the forced text color
  * (CanvasText, or ButtonText in a button). Nothing moves, so reduced motion changes nothing.
  */
 export const styles = css`

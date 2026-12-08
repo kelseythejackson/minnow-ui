@@ -376,7 +376,7 @@ export class MinnowIcon extends LitElement {
       this.resolveSource();
     }
     setIconSemantics(this.internals, this.named ? this.label!.trim() : undefined);
-    this.setState('labelled', this.named);
+    this.setState('labeled', this.named);
     this.setState('loading', this.status === 'loading');
     this.setState('error', this.status === 'error');
   }

@@ -108,7 +108,7 @@ one, as in APG's toolbar example.
 </minnow-toolbar>
 ```
 
-### Labelled by a heading
+### Labeled by a heading
 
 ```html
 <!-- example: labelledby -->

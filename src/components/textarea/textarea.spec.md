@@ -333,7 +333,7 @@ the limit. Nothing as `role` / `aria-*` attributes on the host.
 - **Tests:** one per keyboard row, with real key events: Enter (line break, no submit); Enter in
   an Input beside a Textarea (the form submits, the Stage 4 rule); Control / Meta + Enter (nothing);
   Tab and Shift + Tab (focus moves, no tab character); the arrows (caret between characters and
-  lines, not cancelled); Home, End, Page Up, Page Down, and Escape (not cancelled); typing (`input`
+  lines, not canceled); Home, End, Page Up, Page Down, and Escape (not canceled); typing (`input`
   on the host, then a not-composed `change` on leaving); the toolbar. Four focus tests. 41 in
   all, passing in Chromium, Firefox, and WebKit. The full suite passes: 2109 per engine, with
   Firefox's 2 known drag skips.
@@ -437,7 +437,7 @@ Coverage of the spec's tables:
 | Limit (`maxlength`, the count)            | semantics: code units; formatter; language; status region thresholds and delay; properties: typing stops at the limit, repeat announcement; styling: limit color |
 | Enter                                     | keyboard: line break, no submit; Input beside a Textarea submits; Control / Meta + Enter                                                                         |
 | Tab, Shift + Tab                          | keyboard: focus moves, no tab character; focus: one Tab stop                                                                                                     |
-| Arrows                                    | keyboard: caret between characters and lines, not cancelled; toolbar keeps them                                                                                  |
+| Arrows                                    | keyboard: caret between characters and lines, not canceled; toolbar keeps them                                                                                   |
 | Home, End, Page Up, Page Down, Escape     | keyboard: left to the engine                                                                                                                                     |
 | Focus rules                               | focus: first focusable, `focus()`, `<label for>`, click on padding or count, disabled, caret kept                                                                |
 | Events (`input`, `change`)                | keyboard: typing; properties: none from code                                                                                                                     |

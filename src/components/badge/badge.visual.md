@@ -14,15 +14,15 @@ script: the session scratchpad, `badge-tokens.mjs`).
 
 | #   | Assumption                                                                                                                                                                                                                                                                                                        | Why                                                                             |
 | --- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
-| 1   | Brand colours are Minnow's "Loft" palette as built in `tokens.css`. No product brand overrides.                                                                                                                                                                                                                   | `docs/decisions.md`                                                             |
+| 1   | Brand colors are Minnow's "Loft" palette as built in `tokens.css`. No product brand overrides.                                                                                                                                                                                                                    | `docs/decisions.md`                                                             |
 | 2   | Font: the page's own (components inherit it). The mockup uses **SF Pro**; the right-to-left sample uses Noto Sans Arabic (SF Arabic isn't in the file).                                                                                                                                                           | CLAUDE.md section 4                                                             |
 | 3   | Target devices: desktop and tablet with a pointer, phones with touch. A badge has no layout of its own to change; it follows its container.                                                                                                                                                                       | CLAUDE.md section 2                                                             |
-| 4   | `tokens.css` wins over the Figma "Default style / 3 Loft" variables where they differ (recorded in `tag.visual.md`, assumption 4). The mockup's colours are drawn from `tokens.css` and not bound to Loft variables.                                                                                              | `docs/decisions.md`                                                             |
+| 4   | `tokens.css` wins over the Figma "Default style / 3 Loft" variables where they differ (recorded in `tag.visual.md`, assumption 4). The mockup's colors are drawn from `tokens.css` and not bound to Loft variables.                                                                                               | `docs/decisions.md`                                                             |
 | 5   | Info has no solid tone in `tokens.css`, so `solid` and `dot` with `variant="info"` use `--minnow-color-info-border` with `--minnow-color-text-inverse` text (6.43:1 light, 8.34:1 dark), as the spec's token table says.                                                                                          | `badge.spec.md`, Tokens                                                         |
 | 6   | Soft badges have no visible edge (the border stays transparent): their tint is only 1.09–1.25:1 against the page, but the text carries the meaning (6.26:1 or more), and a visible edge is what makes a Tag. A badge reads as a label, a tag as an object.                                                        | Computed contrast, 6.1; `tag.spec.md` amendment V2                              |
 | 7   | **Long text wraps** instead of running out of its container, and the corners are half the one-line height (9.75px) instead of `--minnow-radius-full`, so wrapped text doesn't run into round ends (Tag's built rule). One line still looks like a pill; counts never wrap. **New, needs approval** (open item 1). | WCAG 1.4.10 at 320px; the earlier "Badge – structure explorations" page, row 01 |
-| 8   | **A corner badge draws a 2px outline in the page colour** (`--minnow-color-surface`), so it separates from what it overlaps: danger on a primary button is 1.08:1 (light) and 1.44:1 (dark) without it. **New, needs approval** (open item 2).                                                                    | Computed contrast, 6.1                                                          |
-| 9   | **The attention ring sits 2px outside the badge** (`--minnow-focus-ring-offset`), not on its edge. On its edge it overlaps a solid badge of the same colour and the reduced-motion fade, which doesn't scale, can't be seen. **New, needs approval** (open item 3).                                               | Drawn in row 03                                                                 |
+| 8   | **A corner badge draws a 2px outline in the page color** (`--minnow-color-surface`), so it separates from what it overlaps: danger on a primary button is 1.08:1 (light) and 1.44:1 (dark) without it. **New, needs approval** (open item 2).                                                                     | Computed contrast, 6.1                                                          |
+| 9   | **The attention ring sits 2px outside the badge** (`--minnow-focus-ring-offset`), not on its edge. On its edge it overlaps a solid badge of the same color and the reduced-motion fade, which doesn't scale, can't be seen. **New, needs approval** (open item 3).                                                | Drawn in row 03                                                                 |
 | 10  | The earlier "Badge – structure explorations" page (Figma) used 44px buttons and a hollow ring for "offline". The approved spec supersedes both: Minnow buttons are 40px (`size="m"`), and a dot has one shape, its meaning carried by text.                                                                       | `badge.spec.md`                                                                 |
 
 ## 1. Component overview
@@ -36,7 +36,7 @@ script: the session scratchpad, `badge-tokens.mjs`).
 
 ## 2. Visual style guide
 
-### 2.1 Colour (semantic tokens, light / dark)
+### 2.1 Color (semantic tokens, light / dark)
 
 | Role           | Token                                                        | Light                                                    | Dark                                                     | Used for                           |
 | -------------- | ------------------------------------------------------------ | -------------------------------------------------------- | -------------------------------------------------------- | ---------------------------------- |
@@ -90,7 +90,7 @@ CLAUDE.md section 5).
 
 ### 2.5 Iconography
 
-| Icon   | Where                 | Size                      | Colour                                     |
+| Icon   | Where                 | Size                      | Color                                      |
 | ------ | --------------------- | ------------------------- | ------------------------------------------ |
 | Author | `start` / `end` slots | 0.875em (12.25px) in docs | `currentColor` (badge text); `aria-hidden` |
 
@@ -100,21 +100,21 @@ The component draws no icons of its own.
 
 A badge isn't interactive, so it has no hover, focus, active, or disabled state.
 
-| State                          | `base`                                                                         | `ring`                                                            | Notes                                           |
-| ------------------------------ | ------------------------------------------------------------------------------ | ----------------------------------------------------------------- | ----------------------------------------------- |
-| Default (soft)                 | Tone tint, tone text, transparent edge                                         | —                                                                 | Neutral when no `variant`                       |
-| Solid                          | Solid tone fill, solid text                                                    | —                                                                 | `solid`                                         |
-| Dot                            | 8px circle, solid tone; text visually hidden                                   | —                                                                 | `dot`; the read text is `label` or slotted text |
-| Count                          | Formatted number                                                               | —                                                                 | `count`; tabular digits                         |
-| Capped                         | Overflow text ("99+"), `aria-hidden`; full count or `label` read               | —                                                                 | `:state(capped)`                                |
-| Empty                          | Not rendered (`display: none`)                                                 | —                                                                 | `count` 0 without `show-zero`: `:state(empty)`  |
-| Corner                         | Placed on its containing block's corner, 2px page-colour outline (open item 2) | follows                                                           | `corner`; `pointer-events: none`                |
-| Attention: pulse               | Unchanged                                                                      | 2px outside the badge, scale 1 → 1.6, opacity 0.6 → 0, three runs | `attention="pulse"`                             |
-| Attention: bounce              | Up 4px and back, three runs                                                    | —                                                                 | `attention="bounce"`                            |
-| Reduced motion                 | Doesn't move                                                                   | Fades 0 → 0.8 → 0 at scale 1, three runs                          | Both values                                     |
-| Wrapped (long text)            | Grows taller; corners 9.75px (open item 1)                                     | —                                                                 | Never a count                                   |
-| Hover, focus, active, disabled | None of its own                                                                | —                                                                 | Not interactive                                 |
-| Loading, error                 | None of its own                                                                | —                                                                 | A tone is not a validity state                  |
+| State                          | `base`                                                                        | `ring`                                                            | Notes                                           |
+| ------------------------------ | ----------------------------------------------------------------------------- | ----------------------------------------------------------------- | ----------------------------------------------- |
+| Default (soft)                 | Tone tint, tone text, transparent edge                                        | —                                                                 | Neutral when no `variant`                       |
+| Solid                          | Solid tone fill, solid text                                                   | —                                                                 | `solid`                                         |
+| Dot                            | 8px circle, solid tone; text visually hidden                                  | —                                                                 | `dot`; the read text is `label` or slotted text |
+| Count                          | Formatted number                                                              | —                                                                 | `count`; tabular digits                         |
+| Capped                         | Overflow text ("99+"), `aria-hidden`; full count or `label` read              | —                                                                 | `:state(capped)`                                |
+| Empty                          | Not rendered (`display: none`)                                                | —                                                                 | `count` 0 without `show-zero`: `:state(empty)`  |
+| Corner                         | Placed on its containing block's corner, 2px page-color outline (open item 2) | follows                                                           | `corner`; `pointer-events: none`                |
+| Attention: pulse               | Unchanged                                                                     | 2px outside the badge, scale 1 → 1.6, opacity 0.6 → 0, three runs | `attention="pulse"`                             |
+| Attention: bounce              | Up 4px and back, three runs                                                   | —                                                                 | `attention="bounce"`                            |
+| Reduced motion                 | Doesn't move                                                                  | Fades 0 → 0.8 → 0 at scale 1, three runs                          | Both values                                     |
+| Wrapped (long text)            | Grows taller; corners 9.75px (open item 1)                                    | —                                                                 | Never a count                                   |
+| Hover, focus, active, disabled | None of its own                                                               | —                                                                 | Not interactive                                 |
+| Loading, error                 | None of its own                                                               | —                                                                 | A tone is not a validity state                  |
 
 Motion: `--minnow-motion-duration-loop` (1.5s) × 3 with `--minnow-motion-easing`; bounce comes down
 with `ease-in` and rests for the last third of each run. Reduced motion swaps both for the ring
@@ -136,7 +136,7 @@ No breakpoints or container queries: a badge is inline content with `max-inline-
 
 | Variant                           | What changes                                                                    | How                                                               |
 | --------------------------------- | ------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
-| Neutral                           | Default colours                                                                 | No `variant`                                                      |
+| Neutral                           | Default colors                                                                  | No `variant`                                                      |
 | Info / Success / Warning / Danger | Fill and text                                                                   | `variant`; token-only `:host([variant='…'])` blocks               |
 | Solid                             | The tone's solid pair                                                           | `solid`                                                           |
 | Dot                               | 8px solid circle, text hidden                                                   | `dot`                                                             |
@@ -163,8 +163,8 @@ Count, one character: a circle (19.5 × 19.5)      Capped: shown "99+" aria-hidd
 Dot: ● 8px, text visually hidden
 
 Corner (target has position: relative)
-        ╭──╮   ← centred on the block-start, inline-end corner,
-  ┌─────│3 │       2px page-colour outline (open item 2)
+        ╭──╮   ← centered on the block-start, inline-end corner,
+  ┌─────│3 │       2px page-color outline (open item 2)
   │  🔔 ╰──╯
   │        │
   └────────┘
@@ -245,12 +245,12 @@ Parts for `::part()`: `base`, `ring`. States for `:state()`: `empty`, `capped`.
    the one-line height (9.75px) instead of `--minnow-radius-full`, so one line is still a pill and
    wrapped text has rounded corners. Counts don't wrap. Recommendation: adopt (WCAG 1.4.10 at
    320px). Alternative: never wrap and let long statuses overflow or truncate, which hides text.
-2. **Corner outline (new tokens).** A `corner` badge draws a 2px outline in the page colour
+2. **Corner outline (new tokens).** A `corner` badge draws a 2px outline in the page color
    (`--minnow-badge-corner-outline-color` → `--minnow-color-surface`,
    `--minnow-badge-corner-outline-width` → 2 × `--minnow-border-width`), drawn with `outline`, not
    a shadow, so forced colors keep it. Without it, danger on a primary button is 1.08:1 / 1.44:1.
    Recommendation: adopt. Alternative: no outline, and the docs warn against corner badges on
-   filled controls of a similar colour.
+   filled controls of a similar color.
 3. **Ring offset (new token).** The attention ring sits `--minnow-badge-ring-offset` (→
    `--minnow-focus-ring-offset`, 2px) outside the badge, as a focus ring does, instead of on its
    edge. Recommendation: adopt; on the edge, the reduced-motion fade is invisible on solid badges.

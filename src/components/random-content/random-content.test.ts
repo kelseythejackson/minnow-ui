@@ -616,7 +616,7 @@ describe('minnow-random-content', () => {
     });
 
     it('the docs’ pause-button recipe: starts "Play" under reduced motion, keeps its label through pauses', async () => {
-      // The recipe from the spec (Rotation): a button after the element, labelled from the
+      // The recipe from the spec (Rotation): a button after the element, labeled from the
       // page's own choice; its starting label comes from `playing` after `updateComplete`.
       async function page(): Promise<{ el: MinnowRandomContent; button: HTMLButtonElement }> {
         const el = await rotating();

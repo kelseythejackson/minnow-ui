@@ -29,7 +29,7 @@ open contract rules (E–I) now bind every open-state component. See "Reviewer d
     between buttons and links. These belong to the navigation composite (Escape is needed there
     for WCAG 1.4.13), not to a single disclosure; see Deviations.
   - ARIA-AT candidate reports (unapproved, "lack consensus"; fetched 2026-11-12), must-have
-    behaviours passed. FAQ: JAWS 2025.2 + Chrome 100%, NVDA 2025.2 + Chrome 96%, VoiceOver
+    behaviors passed. FAQ: JAWS 2025.2 + Chrome 100%, NVDA 2025.2 + Chrome 96%, VoiceOver
     macOS 15.6 + Safari 87%. Navigation: JAWS + Chrome 98%, NVDA 2023.3 + Chrome 98%, VoiceOver
     macOS 13.7–14.7 + Safari 85–89%. All for `button[aria-expanded]`; none for
     `details` / `summary`, and none for NVDA + Firefox.
@@ -50,7 +50,7 @@ open contract rules (E–I) now bind every open-state component. See "Reviewer d
     states, UIA Button with the ExpandCollapse pattern, ATK toggle button, and macOS
     `AXDisclosureTriangle` ("disclosure triangle"). `open` sets the expanded state on the
     summary. Any other `summary` is generic.
-  - Keyboard and activation: the summary is focusable and its activation behaviour toggles the
+  - Keyboard and activation: the summary is focusable and its activation behavior toggles the
     parent's `open` attribute; there is no script. The content model of `summary` is phrasing
     content, optionally with heading content.
   - `open` attribute: reflects the state; the user agent sets or removes it when the user
@@ -109,7 +109,7 @@ is a good choice when none of the above matters.
 | ------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------- |
 | No Escape key and no arrow-key navigation between disclosures.                                                                 | Those are in the two navigation-menu examples only, for the navigation composite (several disclosures in a `nav`, with WCAG 1.4.13 needs). The pattern's keyboard section has Enter and Space only. A navigation component would add them on top. | Pattern Keyboard Interaction; navigation examples.              |
 | `aria-controls` is always set (the pattern makes it optional).                                                                 | The controlled container is in the same shadow tree as the button (decision C), so the reference is cheap and always valid; all five examples set it.                                                                                             | Pattern: "Optionally ... aria-controls"; every example sets it. |
-| Closed content uses `hidden="until-found"` so find-in-page can reveal it (decision D), not `display: none` as in the examples. | Keeps the find-in-page behaviour a native `<details>` has. Safari's support is partial (no scroll to the match).                                                                                                                                  | HTML 6.9.2; MDN browser-compat-data 8.1.9.                      |
+| Closed content uses `hidden="until-found"` so find-in-page can reveal it (decision D), not `display: none` as in the examples. | Keeps the find-in-page behavior a native `<details>` has. Safari's support is partial (no scroll to the match).                                                                                                                                   | HTML 6.9.2; MDN browser-compat-data 8.1.9.                      |
 | The card example's "click anywhere on the card" is not built in.                                                               | It needs author-specific rules (which clicks to ignore). Authors can call `toggle()` (decision H) from their own click handler; documented.                                                                                                       | Card example.                                                   |
 
 ## Roles, states, and properties
@@ -235,7 +235,7 @@ marks a rule that does not fit one of them as stated.
      platform's back gesture is a native `cancel` event, and browsers may make it
      non-cancelable: the close watcher's `cancel` is cancelable only when `canPreventClose`, which
      depends on the page's history-action activation (HTML 6.10, read 2026-11-12), so
-     `minnow-before-close` cannot always be honoured for Escape. Dialog must document this.
+     `minnow-before-close` cannot always be honored for Escape. Dialog must document this.
    - Tooltip: fits (rarely used). Select: fits.
 5. **Focus on close.** If focus is inside the content when it closes, move it to the
    documented target: the disclosure's button; the invoker for overlays (CLAUDE.md 3.5).
@@ -259,7 +259,7 @@ breaking change:
 | Header button inside a heading, with a level                                  | Add an optional `heading-level` property (1–6, default none) when Accordion is built; Disclosure renders `<div part="heading" role="heading" aria-level>` around the button in the shadow root | No (new optional property and part) |
 | Coordinate siblings (one open at a time)                                      | Accordion listens for `minnow-before-open` / `minnow-open` from its children and sets `open = false` on the others (no events, rule 3)                                                         | No                                  |
 | Style the header button                                                       | `button` part, public now                                                                                                                                                                      | No                                  |
-| Panel `region` labelled by the header                                         | Optional in the APG. A `region` role on the shadow content container with `aria-labelledby` to the button, both in one tree; added by Accordion if needed                                      | No                                  |
+| Panel `region` labeled by the header                                          | Optional in the APG. A `region` role on the shadow content container with `aria-labelledby` to the button, both in one tree; added by Accordion if needed                                      | No                                  |
 | Header that cannot collapse its open panel (`aria-disabled`, still focusable) | A package-internal hook on Disclosure, not a public `disabled` (decision K)                                                                                                                    | No                                  |
 
 ## Accordion additions (2026-11-29, accordion.spec.md)
@@ -302,11 +302,11 @@ Not included: `disabled` (decision K), `name` grouping (Accordion coordinates; d
 
 ### Events
 
-| Event                                        | Detail type         | Cancelable | Fired when                                                                             |
-| -------------------------------------------- | ------------------- | ---------- | -------------------------------------------------------------------------------------- |
-| `minnow-before-open` / `minnow-before-close` | `{ open: boolean }` | Yes        | Decision G. Before a user action opens / closes it; cancelling keeps the current state |
-| `minnow-open` / `minnow-close`               | `{ open: boolean }` | No         | Decision F. After a user action opened / closed it and the change has rendered         |
-| `click`, `focus`, `blur`, `keydown` (native) | n/a                 | n/a        | Pass through from the shadow button; not re-emitted                                    |
+| Event                                        | Detail type         | Cancelable | Fired when                                                                            |
+| -------------------------------------------- | ------------------- | ---------- | ------------------------------------------------------------------------------------- |
+| `minnow-before-open` / `minnow-before-close` | `{ open: boolean }` | Yes        | Decision G. Before a user action opens / closes it; canceling keeps the current state |
+| `minnow-open` / `minnow-close`               | `{ open: boolean }` | No         | Decision F. After a user action opened / closed it and the change has rendered        |
+| `click`, `focus`, `blur`, `keydown` (native) | n/a                 | n/a        | Pass through from the shadow button; not re-emitted                                   |
 
 No events for `open` set in code or for the methods (rule 3).
 
@@ -343,13 +343,13 @@ No events for `open` set in code or for the methods (rule 3).
 | `--minnow-disclosure-icon-size`         | `--minnow-control-size`        | Icon size                                              |
 | `--minnow-disclosure-content-padding`   | `--minnow-space-2`             | Content padding (block and inline)                     |
 | `--minnow-disclosure-min-size`          | `--minnow-target-size-min`     | Minimum block size of the button (24×24 CSS px target) |
-| `--minnow-disclosure-focus-ring-color`  | `--minnow-focus-ring-color`    | Focus outline colour                                   |
+| `--minnow-disclosure-focus-ring-color`  | `--minnow-focus-ring-color`    | Focus outline color                                    |
 | `--minnow-disclosure-focus-ring-width`  | `--minnow-focus-ring-width`    | Focus outline width                                    |
 | `--minnow-disclosure-focus-ring-offset` | `--minnow-focus-ring-offset`   | Focus outline offset                                   |
 
 No new semantic tokens. State styling: `:host([open])`. Forced colors: the native button
 gets `ButtonText` / `ButtonFace`; the icon uses `currentColor` with `forced-color-adjust: auto`
-(APG example note). The open state is shown by the icon's direction, not by colour. RTL: logical
+(APG example note). The open state is shown by the icon's direction, not by color. RTL: logical
 properties; the closed icon points to inline-end (left in RTL). Motion: only the button's hover
 background eases (0s under `prefers-reduced-motion: reduce`); opening and closing are not
 animated, and any animation added later is removed under reduced motion and forced colors (card
@@ -357,7 +357,7 @@ example).
 
 ### Form behavior
 
-- Form-associated: **no**. A disclosure has no value and no submit behaviour (CLAUDE.md 6).
+- Form-associated: **no**. A disclosure has no value and no submit behavior (CLAUDE.md 6).
   Controls inside the content belong to the page's form as usual (slotted light DOM).
 
 ## Reviewer decisions

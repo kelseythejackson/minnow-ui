@@ -557,7 +557,7 @@ describe('minnow-pagination (keyboard and focus)', () => {
     await expect(focusedName()).to.equal('Next page');
   });
 
-  it('Enter on a link: select, then the browser follows it; cancelling stops it', async () => {
+  it('Enter on a link: select, then the browser follows it; canceling stops it', async () => {
     const start = location.hash;
     const el = await fixture<MinnowPagination>(
       html`<minnow-pagination
@@ -588,7 +588,7 @@ describe('minnow-pagination (keyboard and focus)', () => {
     }
   });
 
-  it('cancelling before-select in button mode keeps the page', async () => {
+  it('canceling before-select in button mode keeps the page', async () => {
     const el = await fixture<MinnowPagination>(
       html`<minnow-pagination page="3" total-pages="20"></minnow-pagination>`,
     );
@@ -600,7 +600,7 @@ describe('minnow-pagination (keyboard and focus)', () => {
     await expect(log.join()).to.equal('before-select:2:3:-');
   });
 
-  it('chooses nothing for the current page, a cancelled click, or a modified click', async () => {
+  it('chooses nothing for the current page, a canceled click, or a modified click', async () => {
     const el = await fixture<MinnowPagination>(
       html`<minnow-pagination page="3" total-pages="20"></minnow-pagination>`,
     );
@@ -726,7 +726,7 @@ describe('minnow-pagination (keyboard and focus)', () => {
       html`<minnow-pagination page="1" total-pages="20"></minnow-pagination>`,
     );
     control(el, 'Page 5')!.focus();
-    el.page = 12; // code, as a router would after cancelling the link
+    el.page = 12; // code, as a router would after canceling the link
     await el.updateComplete;
     await expect(control(el, 'Page 5')).to.equal(undefined);
     await expect(focusedName()).to.equal('Page 12');
@@ -862,7 +862,7 @@ describe('minnow-pagination (styling)', () => {
       await expect(contrast(current.backgroundColor, surface()) >= 3).to.equal(true);
       await expect(contrast(ellipsis.color, surface()) >= 4.5).to.equal(true);
       await expect(contrast(summary.color, surface()) >= 4.5).to.equal(true);
-      // More than colour: weight and an edge.
+      // More than color: weight and an edge.
       await expect(Number(current.fontWeight) > Number(page.fontWeight)).to.equal(true);
       await expect(current.borderInlineStartStyle).to.equal('solid');
       document.body.style.removeProperty('background-color');
@@ -942,7 +942,7 @@ describe('minnow-pagination (styling)', () => {
     await expect(previous.left > next.left).to.equal(true);
   });
 
-  it('eases colours over the motion token, and not at all under reduced motion', async () => {
+  it('eases colors over the motion token, and not at all under reduced motion', async () => {
     const wrapper = await fixture<HTMLDivElement>(
       html`<div><minnow-pagination page="2" total-pages="3"></minnow-pagination></div>`,
     );
@@ -955,7 +955,7 @@ describe('minnow-pagination (styling)', () => {
     await expect(duration()).to.equal('0s');
   });
 
-  it('uses system colours in forced colors', async () => {
+  it('uses system colors in forced colors', async () => {
     const { el } = await styled(
       html`<minnow-pagination page="2" total-pages="3"></minnow-pagination>`,
     );
@@ -1011,13 +1011,13 @@ describe('minnow-pagination (styling)', () => {
         <minnow-pagination page="3" total-pages="9"></minnow-pagination>
       </div>`,
     );
-    const centred = column.querySelector('minnow-pagination')!;
-    await centred.updateComplete;
-    await expect(Math.round(centred.getBoundingClientRect().width)).to.equal(320);
-    await expect(Math.round(part(centred, 'base')!.getBoundingClientRect().height)).to.equal(40);
-    // The summary's colour token (amendment S3).
-    centred.style.setProperty('--minnow-pagination-summary-color', 'rgb(1, 2, 3)');
-    await expect(getComputedStyle(part(centred, 'summary')!).color).to.equal('rgb(1, 2, 3)');
+    const centered = column.querySelector('minnow-pagination')!;
+    await centered.updateComplete;
+    await expect(Math.round(centered.getBoundingClientRect().width)).to.equal(320);
+    await expect(Math.round(part(centered, 'base')!.getBoundingClientRect().height)).to.equal(40);
+    // The summary's color token (amendment S3).
+    centered.style.setProperty('--minnow-pagination-summary-color', 'rgb(1, 2, 3)');
+    await expect(getComputedStyle(part(centered, 'summary')!).color).to.equal('rgb(1, 2, 3)');
     // No horizontal overflow at 320px.
     const phone = await fixture<HTMLDivElement>(
       html`<div style="inline-size: 320px">
@@ -1188,7 +1188,7 @@ describe('minnow-pagination (API coverage)', () => {
     );
     const el = wrapper.querySelector('minnow-pagination')!;
     await el.updateComplete;
-    const centre = (e: Element): [number, number] => {
+    const center = (e: Element): [number, number] => {
       const box = e.getBoundingClientRect();
       return [Math.round(box.x + box.width / 2), Math.round(box.y + box.height / 2)];
     };
@@ -1196,15 +1196,15 @@ describe('minnow-pagination (API coverage)', () => {
     const current = part(el, 'current')!;
     try {
       if (matchMedia('(hover: hover)').matches) {
-        await sendMouse({ type: 'move', position: centre(page) });
+        await sendMouse({ type: 'move', position: center(page) });
         await frames();
         await expect(getComputedStyle(page).backgroundColor).to.equal('rgb(11, 11, 11)');
-        await sendMouse({ type: 'move', position: centre(current) });
+        await sendMouse({ type: 'move', position: center(current) });
         await frames();
         await expect(getComputedStyle(current).backgroundColor).to.equal('rgb(12, 12, 12)');
       }
       // Pressing the current page chooses nothing, so it is safe to press and release.
-      await sendMouse({ type: 'move', position: centre(current) });
+      await sendMouse({ type: 'move', position: center(current) });
       await sendMouse({ type: 'down' });
       await frames();
       await expect(getComputedStyle(current).backgroundColor).to.equal('rgb(13, 13, 13)');
@@ -1374,7 +1374,7 @@ describe('minnow-pagination (API coverage)', () => {
   });
 
   it('passes axe after a user change, with focus on the current page, and with the status filled', async () => {
-    // Motion at 0s: axe measures a colour mid-fade otherwise (CLAUDE.md section 5, All (testing)).
+    // Motion at 0s: axe measures a color mid-fade otherwise (CLAUDE.md section 5, All (testing)).
     const wrapper = await fixture<HTMLDivElement>(
       html`<div style="--minnow-pagination-motion-duration: 0s">
         <minnow-pagination page="19" total-pages="20"></minnow-pagination>

@@ -114,7 +114,7 @@ when you close it, focus moves to the disclosure's button.
 ### Listening to events
 
 `minnow-open` and `minnow-close` fire after the user opens or closes it, once the change is on
-screen. `minnow-before-open` and `minnow-before-close` fire first and can be cancelled. All four
+screen. `minnow-before-open` and `minnow-before-close` fire first and can be canceled. All four
 bubble, cross shadow roots, and have `detail: { open }`.
 
 ```html

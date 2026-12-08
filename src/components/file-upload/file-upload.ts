@@ -143,12 +143,12 @@ const uploadIcon = svg`<svg viewBox="0 0 24 24" width="24" height="24" fill="non
 const removeIcon = svg`<svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="m4.5 4.5 7 7"/><path d="m11.5 4.5-7 7"/></svg>`;
 
 /**
- * Chooses files for a form: a labelled "Choose files" button in a bordered panel that also takes
+ * Chooses files for a form: a labeled "Choose files" button in a bordered panel that also takes
  * dropped files, the chosen files listed with a remove button each, and limits (`accept`,
  * `max-file-size`, `max-files`) checked as files arrive. A native `<button>`, a list, and a hidden
  * native `<input type="file">` in the shadow root; the files are submitted with the form. It
  * doesn't upload anything itself. No APG pattern: it follows the Button pattern, plus a native
- * file input's form behaviour.
+ * file input's form behavior.
  *
  * @summary File Upload. Spec: src/components/file-upload/file-upload.spec.md
  *
@@ -193,7 +193,7 @@ const removeIcon = svg`<svg viewBox="0 0 16 16" width="16" height="16" fill="non
  * @cssstate has-files - At least one file is chosen.
  * @cssstate user-invalid - Invalid after the user changed the files or tried to submit.
  *
- * @cssprop --minnow-file-upload-min-inline-size - The narrowest the element gets when nothing gives it a width (a centred flex column, an inline-block parent); never wider than its container. Falls back to `--minnow-size-file-upload` (20rem).
+ * @cssprop --minnow-file-upload-min-inline-size - The narrowest the element gets when nothing gives it a width (a centered flex column, an inline-block parent); never wider than its container. Falls back to `--minnow-size-file-upload` (20rem).
  * @cssprop --minnow-file-upload-gap - Space between the label, the panel, and the error. Falls back to `--minnow-space-2`.
  * @cssprop --minnow-file-upload-zone-bg - The panel's background. Falls back to `--minnow-color-surface`.
  * @cssprop --minnow-file-upload-zone-bg-dragover - The panel's background while files are dragged over it. Falls back to `--minnow-color-selected-bg`.
@@ -571,7 +571,7 @@ export class MinnowFileUpload extends FieldMixin(FormControlMixin(LitElement)) {
     return this.localize.term('fileRejected', file.name, reason, limit);
   }
 
-  // Dropping. `dragover` and `drop` are cancelled on the panel only, and also while disabled, so
+  // Dropping. `dragover` and `drop` are canceled on the panel only, and also while disabled, so
   // a file dropped on a disabled field isn't opened by the browser (spec, flagged risks).
 
   private readonly handleDragEnter = (event: DragEvent): void => {

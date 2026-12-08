@@ -86,7 +86,7 @@ const STATUSES: readonly MinnowAvatarStatus[] = ['empty', 'loading', 'loaded', '
  * @csspart image - The photo.
  * @csspart initials - The initials.
  * @csspart icon - Wraps the `icon` slot and the built-in icon.
- * @csspart badge - Wraps the `badge` slot, placed on the shape's edge, with an outline in the page colour.
+ * @csspart badge - Wraps the `badge` slot, placed on the shape's edge, with an outline in the page color.
  *
  * @cssprop --minnow-avatar-size - Inline and block size. Falls back to `--minnow-size-avatar` (2.5rem).
  * @cssprop --minnow-avatar-bg - Fill behind the initials and icon. Falls back to `--minnow-color-surface-hover`; `Canvas` in forced colors.

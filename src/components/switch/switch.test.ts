@@ -386,7 +386,7 @@ describe('minnow-switch', () => {
         'PageUp',
         'PageDown',
         'Escape',
-        // Not Backspace: WebKit navigates back on it outside text fields (browser behaviour).
+        // Not Backspace: WebKit navigates back on it outside text fields (browser behavior).
         'Delete',
         'a',
         '1',
@@ -519,7 +519,7 @@ describe('minnow-switch', () => {
       await expect(log).to.deep.equal(['input:true', 'change:true', 'click:true']);
     });
 
-    it('a click cancelled before the host listener does not toggle (decision C)', async () => {
+    it('a click canceled before the host listener does not toggle (decision C)', async () => {
       const el = await fixture<MinnowSwitch>(html`<minnow-switch>Notifications</minnow-switch>`);
       const log = recordEvents(el);
       const cancel = (e: Event) => e.preventDefault();
@@ -535,7 +535,7 @@ describe('minnow-switch', () => {
       await expect(log).to.deep.equal(['click:false', 'click:false']);
     });
 
-    it('a click cancelled after the host listener still toggles (documented limit)', async () => {
+    it('a click canceled after the host listener still toggles (documented limit)', async () => {
       const el = await fixture<MinnowSwitch>(html`<minnow-switch>Notifications</minnow-switch>`);
       el.addEventListener('click', (e) => e.preventDefault());
       el.click();
@@ -1016,7 +1016,7 @@ describe('minnow-switch', () => {
       await expect(contrast(styleOf(el, 'base').color, surface()) >= 4.5).to.equal(true);
     });
 
-    it('on: thumb at inline-end and the track fills, so state is not shown by colour alone', async () => {
+    it('on: thumb at inline-end and the track fills, so state is not shown by color alone', async () => {
       const el = await fixture<MinnowSwitch>(
         html`<minnow-switch checked>Notifications</minnow-switch>`,
       );

@@ -311,7 +311,7 @@ cover.
 
 Keep page numbers at 4.5:1 against the page, the current page's text at 4.5:1 against its fill,
 and the fill at 3:1 against the page. The current page is also shown by weight and an edge, so it
-doesn't rely on colour.
+doesn't rely on color.
 
 ## Keyboard
 
@@ -349,7 +349,7 @@ complete reference. Summary:
 
 Events: `minnow-before-select` (cancelable) and then `minnow-select`, both with
 `detail: { page, previousPage, href }`, bubbling and composed, after a user's choice of another
-page; never for the current page, a modified click, a cancelled `click`, or `page` set in code.
+page; never for the current page, a modified click, a canceled `click`, or `page` set in code.
 No methods and no slots (light-DOM children are a no-script fallback). Parts: `base`, `list`,
 `item`, `page`, `current`, `ellipsis`, `previous`, `next`, `icon`, `summary`, `status`. Custom
 states: `:state(link)`, `:state(first)`, `:state(last)`.
@@ -361,7 +361,7 @@ states: `:state(link)`, `:state(first)`, `:state(last)`.
 - **Each page is named "Page 3"** and shows "3", so it makes sense out of context, in a links list
   or a voice command. Previous and Next are named "Previous page" and "Next page".
 - **The current page** is announced as "current page" (`aria-current="page"`), and shown by a
-  fill, an edge, and bold text, not colour alone. It stays a link or button, so there's no gap in
+  fill, an edge, and bold text, not color alone. It stays a link or button, so there's no gap in
   the Tab order.
 - **The "…" is hidden** from screen readers: the jump in page numbers already says pages are
   skipped.
@@ -373,9 +373,9 @@ states: `:state(link)`, `:state(first)`, `:state(last)`.
 - **Focus is never lost:** if the control that had focus disappears, focus moves to the current
   page.
 - **Targets** are at least 40×40 CSS px, with a focus ring 2px outside on keyboard focus.
-- **Windows Contrast themes:** pages use the system button or link colour, and the current page
+- **Windows Contrast themes:** pages use the system button or link color, and the current page
   the system highlight.
-- **Motion:** only the hover colour eases, and not under reduced motion.
+- **Motion:** only the hover color eases, and not under reduced motion.
 
 ## Known limits
 
@@ -384,7 +384,7 @@ states: `:state(link)`, `:state(first)`, `:state(last)`.
   features you'd add to your own `<a>` (`target`, `download`, a router's link element) aren't
   available; use `minnow-before-select` for a router.
 - **A link click whose propagation a page listener stopped** fires no events, because the browser
-  is already following the link and it can't be cancelled.
+  is already following the link and it can't be canceled.
 - **No "jump to page" field and no page-size picker:** put an [Input](/components/input/) or a
   [Select](/components/select/) next to it.
 - **No disabled state:** with fewer than two pages it shows nothing; remove it while results load

@@ -165,7 +165,7 @@ control's keys alone.
 | `variant`           | `variant`   | `'info' \| 'success' \| 'warning' \| 'danger' \| undefined` | `undefined` (neutral) | yes      | —                 | Tone, appearance only (shared tone vocabulary; Tag's converter: unknown reads as neutral and warns once)                      |
 | `solid`             | `solid`     | `boolean`                                                   | `false`               | yes      | —                 | The tone's solid fill instead of the soft one (decision B)                                                                    |
 | `dot`               | `dot`       | `boolean`                                                   | `false`               | yes      | —                 | A small solid circle; the text is read, not shown (decision C)                                                                |
-| `corner`            | `corner`    | `boolean`                                                   | `false`               | yes      | —                 | Placed on the block-start, inline-end corner of its containing block, centred on it, mirrored in right-to-left (decision L)   |
+| `corner`            | `corner`    | `boolean`                                                   | `false`               | yes      | —                 | Placed on the block-start, inline-end corner of its containing block, centered on it, mirrored in right-to-left (decision L)  |
 | `attention`         | `attention` | `'pulse' \| 'bounce' \| undefined`                          | `undefined`           | yes      | —                 | Pulse or bounce, three runs then stop; restarts when set again or through `replayAttention()` (decisions G, H, K)             |
 | `count`             | `count`     | `number \| undefined`                                       | `undefined`           | no       | —                 | Shows this number, formatted for the locale, in place of the slotted content (decision J)                                     |
 | `max`               | `max`       | `number`                                                    | `99`                  | no       | —                 | Above it, shows the overflow text ("99+") and reads the full count (or `label`)                                               |
@@ -264,7 +264,7 @@ Not form-associated: a badge has no value.
 | #   | Amendment                                                                                                                                                                                                                                    | Why                                                                                     |
 | --- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
 | V1  | Long text wraps inside the badge (`max-inline-size: 100%`); `--minnow-badge-radius` falls back to half the one-line height instead of `--minnow-radius-full`, so one line is a pill and wrapped text has rounded corners. Counts never wrap. | WCAG 1.4.10 at 320px                                                                    |
-| V2  | A `corner` badge draws an outline in the page colour (`--minnow-badge-corner-outline-color` → `--minnow-color-surface`, `-width` → 2 × `--minnow-border-width`), with `outline`, not a shadow, so forced colors keep it.                     | Danger on a primary button is 1.08:1 light, 1.44:1 dark without it; 5.08 / 5.94 with it |
+| V2  | A `corner` badge draws an outline in the page color (`--minnow-badge-corner-outline-color` → `--minnow-color-surface`, `-width` → 2 × `--minnow-border-width`), with `outline`, not a shadow, so forced colors keep it.                      | Danger on a primary button is 1.08:1 light, 1.44:1 dark without it; 5.08 / 5.94 with it |
 | V3  | The attention ring sits `--minnow-badge-ring-offset` (→ `--minnow-focus-ring-offset`, 2px) outside the badge.                                                                                                                                | On the edge, the reduced-motion fade is invisible on a solid badge                      |
 
 ## Lifecycle and reactivity
@@ -376,7 +376,7 @@ size interaction remain to verify.
   (documented in Known limits). Added to CLAUDE.md section 5.
 - **Styles match `badge.visual.md`:** 19.5px tall under `line-height: 2`, one character a 19.5px
   circle, radius 9.75px, 8px dot, ring 4px outside the badge (2px offset plus 2px ring), corner
-  outline 2px in `surface`, corner centred on the corner in both directions; a badge in a
+  outline 2px in `surface`, corner centered on the corner in both directions; a badge in a
   `minnow-button` doesn't change its height. No differences to record.
 - **Not automated:** Firefox and WebKit names, VoiceOver and NVDA reading, a real Windows Contrast
   theme, and Safari's reduced-motion re-evaluation with no badge on the page (Stage 9).

@@ -7,7 +7,7 @@ import { css } from 'lit';
  *
  * State styling uses custom states set through `ElementInternals`: `:state(checked)` and
  * `:state(disabled)` (which also covers `<fieldset disabled>`). On and off differ by more than
- * colour: the thumb sits at inline-start when off and inline-end when on, so it moves to the
+ * color: the thumb sits at inline-start when off and inline-end when on, so it moves to the
  * other side in RTL.
  *
  * Motion: the thumb slides between the ends over `--minnow-motion-duration-medium` (a

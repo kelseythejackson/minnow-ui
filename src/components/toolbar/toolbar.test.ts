@@ -271,7 +271,7 @@ describe('minnow-toolbar roving tabindex', () => {
     await expect(await press('b1', ['ArrowLeft', 'ArrowRight', 'ArrowRight'])).to.equal('b2 b1 b3');
   });
 
-  it('horizontal: Up and Down are left alone (not cancelled)', async () => {
+  it('horizontal: Up and Down are left alone (not canceled)', async () => {
     const el = await toolbar(BUTTONS);
     let prevented = '';
     el.addEventListener('keydown', (e) => (prevented += e.defaultPrevented ? 'y' : 'n'));

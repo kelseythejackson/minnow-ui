@@ -203,7 +203,7 @@ element.
 
 ### Keep it open
 
-`minnow-before-close` fires before every close the user asks for, and cancelling it keeps the
+`minnow-before-close` fires before every close the user asks for, and canceling it keeps the
 drawer open, for example while a form has unsaved changes. Browsers let a page cancel Escape only
 after the user has interacted with the drawer, so be ready for Escape to close it anyway; the
 event's `cancelable` is then `false`.

@@ -453,7 +453,7 @@ describe('minnow-badge', () => {
       await expect(rect(count).height).to.equal(19.5);
     });
 
-    it('soft, solid, and dot colours for each tone in both themes', async () => {
+    it('soft, solid, and dot colors for each tone in both themes', async () => {
       for (const theme of ['light', 'dark']) {
         const [neutral, success, solid, dot, infoSolid] = await badges(
           `<minnow-badge>n</minnow-badge><minnow-badge variant="success">s</minnow-badge><minnow-badge variant="danger" solid>d</minnow-badge><minnow-badge variant="warning" dot>w</minnow-badge><minnow-badge variant="info" solid>i</minnow-badge>`,
@@ -497,15 +497,15 @@ describe('minnow-badge', () => {
       const [ltr, rtl] = [...wrapper.querySelectorAll('minnow-badge')];
       await Promise.all([ltr.updateComplete, rtl.updateComplete]);
       const box = (id: string) => wrapper.querySelector(`#${id}`)!.getBoundingClientRect();
-      const centre = (b: Element) => {
+      const center = (b: Element) => {
         const r = b.getBoundingClientRect();
         return [r.x + r.width / 2, r.y + r.height / 2];
       };
-      const [lx, ly] = centre(ltr);
+      const [lx, ly] = center(ltr);
       await expect(
         `${Math.round(lx - box('ltr').right)} ${Math.round(ly - box('ltr').top)}`,
       ).to.equal('0 0');
-      const [rx, ry] = centre(rtl);
+      const [rx, ry] = center(rtl);
       await expect(
         `${Math.round(rx - box('rtl').left)} ${Math.round(ry - box('rtl').top)}`,
       ).to.equal('0 0');
@@ -564,7 +564,7 @@ describe('minnow-badge', () => {
         const [soft, dot] = await badges(
           `<minnow-badge variant="success" solid>s</minnow-badge><minnow-badge dot variant="danger">d</minnow-badge>`,
         );
-        // WebKit's emulation keeps author colours (CLAUDE.md section 5, forced colors).
+        // WebKit's emulation keeps author colors (CLAUDE.md section 5, forced colors).
         if (styleOf(soft).color !== resolveColor('CanvasText')) this.skip();
         await expect(styleOf(soft).backgroundColor).to.equal(resolveColor('Canvas'));
         await expect(styleOf(soft).borderTopColor).to.equal(resolveColor('CanvasText'));

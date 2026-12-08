@@ -3,7 +3,7 @@
 **Status:** Dropped 2026-12-01 for a guide (decisions approved); the guide and site changes are done; CLAUDE.md diff applied 2026-12-01
 **Approval:** Kelsey Jackson, 2026-12-01, in chat: "Approve as drafted" (decisions A–D, each the
 recommended option).
-**Requested:** 2026-12-01 ("build landmarks"). Backlog row 17: "Labelled landmark regions;
+**Requested:** 2026-12-01 ("build landmarks"). Backlog row 17: "Labeled landmark regions;
 Breadcrumb's nav builds on it". CLAUDE.md section 1 makes Landmarks an exception to "don't
 re-implement a native element", on one condition: **this Stage 1 must name the gap it fills over
 the native elements, or the component is dropped.** The finding below is that **no component-sized

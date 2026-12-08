@@ -21,7 +21,7 @@ import 'minnow/tag'; // registers <minnow-tag> and <minnow-tag-group>
 ```html
 <h2 id="filters-heading">Filters</h2>
 <minnow-tag-group aria-labelledby="filters-heading">
-  <minnow-tag removable value="colour-red">Colour: red</minnow-tag>
+  <minnow-tag removable value="color-red">Color: red</minnow-tag>
   <minnow-tag removable value="size-m">Size: M</minnow-tag>
 </minnow-tag-group>
 <script>
@@ -68,7 +68,7 @@ Every example on this page runs in plain HTML. Set up a test page once, as descr
 ### Applied filters
 
 Press Tab to reach a remove button, then Enter or Space. Focus moves to the next tag's button (or
-the previous one's, after the last), and screen readers hear "Colour: red removed". When the last
+the previous one's, after the last), and screen readers hear "Color: red removed". When the last
 removable tag goes, focus moves to the group itself.
 
 ```html
@@ -76,7 +76,7 @@ removable tag goes, focus moves to the group itself.
 <div class="mn-stack mn-gap--2">
   <h3 id="applied" style="margin: 0">Applied filters</h3>
   <minnow-tag-group id="applied-filter-tags" aria-labelledby="applied">
-    <minnow-tag removable value="colour-red">Colour: red</minnow-tag>
+    <minnow-tag removable value="color-red">Color: red</minnow-tag>
     <minnow-tag removable value="size-m">Size: M</minnow-tag>
     <minnow-tag removable value="in-stock">In stock</minnow-tag>
     <minnow-tag removable value="under-50">Under $50</minnow-tag>
@@ -207,9 +207,9 @@ they've moved elsewhere, focus stays where they put it. The removal is announced
 
 ### Your own words
 
-`remove-label` replaces a tag's whole remove button name ("Remove Colour: red" by default), for
+`remove-label` replaces a tag's whole remove button name ("Remove Color: red" by default), for
 tags whose text alone isn't clear. The group's `statusFormatter` property words the announcement;
-return `undefined` to keep the default ("Colour: red removed"). For another language, register a
+return `undefined` to keep the default ("Color: red removed"). For another language, register a
 translation instead ([Localization](/localization/)).
 
 ```html
@@ -333,12 +333,12 @@ Slot: default (`<minnow-tag>` elements). Part: `base`.
 
 - **A named list:** the group is a list ("Filters, list, 3 items") and each tag in it a list item.
   A tag outside a group has no role of its own.
-- **Remove buttons** are native buttons named "Remove" and the tag's text ("Remove Colour: red"),
+- **Remove buttons** are native buttons named "Remove" and the tag's text ("Remove Color: red"),
   so several buttons are told apart. The × is hidden from screen readers.
 - **Focus is kept:** after a removal your page makes in response to `minnow-remove`, focus moves to
   the next tag's remove button, else the previous one's, else the group. A tag removed by code
   with no `minnow-remove` moves nothing.
-- **The removal is announced** politely ("Colour: red removed"), just after focus moves.
+- **The removal is announced** politely ("Color: red removed"), just after focus moves.
 - **Targets** are 24×24 or larger, with 8px between tags.
 - **Tones** aren't announced and disappear in forced colors: put the meaning in the text.
 - **Motion:** only the remove button's hover color eases, and not under reduced motion.

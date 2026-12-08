@@ -275,9 +275,9 @@ them, so the list doesn't jump as people type. This one matches anywhere in the 
 
 ```html
 <!-- example: custom-filter -->
-<minnow-button id="filter-open">Colours</minnow-button>
+<minnow-button id="filter-open">Colors</minnow-button>
 
-<minnow-command-palette id="filter-palette" label="Colours">
+<minnow-command-palette id="filter-palette" label="Colors">
   <minnow-command-palette-item>Light blue</minnow-command-palette-item>
   <minnow-command-palette-item>Dark blue</minnow-command-palette-item>
   <minnow-command-palette-item>Sea green</minnow-command-palette-item>
@@ -569,7 +569,7 @@ Attributes `label`, `disabled`; slots default and `label`; parts `base`, `label`
   `aria-activedescendant` and scrolled into view. Support varies between screen readers; the
   spec's Stage 9 results record each pairing.
 - **Item names** are every visible part, separated by commas: the name, the description, then
-  the shortcut hint. An icon is not part of it; mark it `aria-hidden` or use an unlabelled Icon.
+  the shortcut hint. An icon is not part of it; mark it `aria-hidden` or use an unlabeled Icon.
 - **Results status:** a second after people stop typing, a polite status says how many results
   there are ("5 results", "No results"), or "Loading" while `loading` is set. Change the words
   with `resultsFormatter`.

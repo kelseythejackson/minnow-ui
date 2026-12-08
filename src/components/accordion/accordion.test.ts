@@ -244,7 +244,7 @@ describe('minnow-accordion exclusive mode', () => {
     await expect(button(items[0]).getAttribute('aria-expanded')).to.equal('false');
   });
 
-  it("leaves the open item alone when the user's open is cancelled", async () => {
+  it("leaves the open item alone when the user's open is canceled", async () => {
     const { el, items } = await accordion('exclusive');
     button(items[0]).click();
     items[1].addEventListener('minnow-before-open', (e) => e.preventDefault());

@@ -336,7 +336,7 @@ close every row, without events. A heading names this one through `labelledby`, 
       <minnow-treegrid-cell>€55k</minnow-treegrid-cell>
     </minnow-treegrid-row>
     <minnow-treegrid-row>
-      <minnow-treegrid-cell row-header>Licences</minnow-treegrid-cell>
+      <minnow-treegrid-cell row-header>Licenses</minnow-treegrid-cell>
       <minnow-treegrid-cell>Engineering</minnow-treegrid-cell>
       <minnow-treegrid-cell>€35k</minnow-treegrid-cell>
     </minnow-treegrid-row>

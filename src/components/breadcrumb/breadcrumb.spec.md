@@ -31,7 +31,7 @@ Items marked **verify** were not confirmed by fetching the source or testing for
 
 | Topic        | APG and MDN                                                                                        |
 | ------------ | -------------------------------------------------------------------------------------------------- |
-| Landmark     | A navigation landmark (`nav`), labelled with `aria-label` or `aria-labelledby`                     |
+| Landmark     | A navigation landmark (`nav`), labeled with `aria-label` or `aria-labelledby`                      |
 | Structure    | An ordered list of links (the example)                                                             |
 | Current page | `aria-current="page"` on the link to the current page; optional when the current item isn't a link |
 | Keyboard     | Not applicable: links are in the Tab order as usual                                                |

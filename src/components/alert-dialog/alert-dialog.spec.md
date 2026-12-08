@@ -199,7 +199,7 @@ Chromium, Firefox, and WebKit. The focused dialog in the Stage 4 CDP run came fr
 | Tab / Shift+Tab      | never reach the page behind (Dialog's approved native behavior)                                                                                    |
 | Escape               | closes as a user action with an empty `returnValue`; focus returns to the opener                                                                   |
 | No light dismiss (C) | a click on the backdrop never closes it                                                                                                            |
-| Close paths          | the close button; a `method="dialog"` form with the submitter's value; `requestClose(value)`, and a cancelled `minnow-before-close`                |
+| Close paths          | the close button; a `method="dialog"` form with the submitter's value; `requestClose(value)`, and a canceled `minnow-before-close`                 |
 | Focus on close       | returns to the opener (Escape, `requestClose`)                                                                                                     |
 
 All pass twice in Chromium, Firefox, and WebKit.
@@ -260,22 +260,22 @@ No defects found.
 
 **Test map:**
 
-| Spec row                       | Tests                                                                                                          |
-| ------------------------------ | -------------------------------------------------------------------------------------------------------------- |
-| Role (`alertdialog`), modality | is a native dialog with role alertdialog, shown modally; keeps the page behind inert                           |
-| Name                           | named by its heading; `label`; a heading added later; the name warning; inserted and opened in one task        |
-| Description                    | described by its message, same tree; the message changing while open                                           |
-| Close button                   | the close button closes it; no close button (axe); focus falls back to it with no other control                |
-| Host semantics                 | puts nothing on the host; `minnow-dialog` keeps no role or description                                         |
-| Tab / Shift+Tab                | never reach the page behind                                                                                    |
-| Escape                         | closes with an empty `returnValue`; stacked on a dialog                                                        |
-| Initial focus (D)              | the four focus cases; the two same-task cases (Stage 6)                                                        |
-| No light dismiss (C)           | a click on the backdrop never closes it; the scaffold's `light-dismiss` attribute does nothing                 |
-| Properties, methods, events    | defaults and reflection; `toggle()`; `requestClose()` open and closed; cancelling; event flags; no open events |
-| Forms                          | a `method="dialog"` form closes it with the submitter's value                                                  |
-| Edge cases                     | removal and re-adding; inside a shadow root                                                                    |
-| Styling (Stage 6)              | the 6 styling tests                                                                                            |
-| axe                            | heading, label, no close button; dark, RTL, form, long message                                                 |
+| Spec row                       | Tests                                                                                                         |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------------- |
+| Role (`alertdialog`), modality | is a native dialog with role alertdialog, shown modally; keeps the page behind inert                          |
+| Name                           | named by its heading; `label`; a heading added later; the name warning; inserted and opened in one task       |
+| Description                    | described by its message, same tree; the message changing while open                                          |
+| Close button                   | the close button closes it; no close button (axe); focus falls back to it with no other control               |
+| Host semantics                 | puts nothing on the host; `minnow-dialog` keeps no role or description                                        |
+| Tab / Shift+Tab                | never reach the page behind                                                                                   |
+| Escape                         | closes with an empty `returnValue`; stacked on a dialog                                                       |
+| Initial focus (D)              | the four focus cases; the two same-task cases (Stage 6)                                                       |
+| No light dismiss (C)           | a click on the backdrop never closes it; the scaffold's `light-dismiss` attribute does nothing                |
+| Properties, methods, events    | defaults and reflection; `toggle()`; `requestClose()` open and closed; canceling; event flags; no open events |
+| Forms                          | a `method="dialog"` form closes it with the submitter's value                                                 |
+| Edge cases                     | removal and re-adding; inside a shadow root                                                                   |
+| Styling (Stage 6)              | the 6 styling tests                                                                                           |
+| axe                            | heading, label, no close button; dark, RTL, form, long message                                                |
 
 All pass three times in Chromium, Firefox, and WebKit; the full suite is 867 in each engine.
 

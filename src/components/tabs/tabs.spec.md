@@ -15,7 +15,7 @@ Items marked **verify** were not confirmed by fetching the source or testing for
   fetched text, so structure comes from each page's attribute table):
   - [Tabs with Automatic Activation](https://www.w3.org/WAI/ARIA/apg/patterns/tabs/examples/tabs-automatic/)
     (updated 12 August 2025):
-    - Markup: a `div` tablist labelled with `aria-labelledby`, and `button` tabs with
+    - Markup: a `div` tablist labeled with `aria-labelledby`, and `button` tabs with
       `aria-selected`, `aria-controls`, and `tabindex="-1"` when unselected.
     - Panels: `div`s with `aria-labelledby` and `tabindex="0"`.
     - Keys: arrows and Home / End move focus and activate; arrows wrap.
@@ -33,20 +33,20 @@ Items marked **verify** were not confirmed by fetching the source or testing for
 
 ### What the pattern says
 
-| Topic                 | APG                                                                                                                                                                      |
-| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Tablist               | Role `tablist`, containing the tabs. Labelled with `aria-labelledby` (a visible label) or `aria-label`. `aria-orientation="vertical"` when vertical (default horizontal) |
-| Tab                   | Role `tab`, inside the tablist ("contained within"; direct child not stated). `aria-selected` `true` on the active tab, `false` on the rest. `aria-controls` its panel   |
-| Tab with a popup menu | `aria-haspopup="menu"` or `true`                                                                                                                                         |
-| Tabpanel              | Role `tabpanel`, `aria-labelledby` its tab. `tabindex="0"` when it has no focusable elements or its first element with content isn't focusable                           |
-| Tab                   | Into the tablist: the active tab. Out of it: the next element in the page's Tab sequence, which is the panel unless the panel's first meaningful content is focusable    |
-| Left / Right Arrow    | Previous / next tab, **wrapping**; optionally activates it. A horizontal tablist doesn't handle Up / Down, so the page still scrolls                                     |
-| Up / Down Arrow       | With `aria-orientation="vertical"`, Down acts as Right and Up as Left                                                                                                    |
-| Home / End            | Optional: first / last tab; optionally activates it                                                                                                                      |
-| Space / Enter         | Activates the focused tab if focus didn't already activate it                                                                                                            |
-| Shift+F10             | Only for a tab with a popup menu                                                                                                                                         |
-| Delete                | Optional, only if tabs can be deleted: delete the tab and panel; focus the following tab, else the preceding one                                                         |
-| Automatic vs manual   | Automatic (activate on focus) is recommended when panels show **without noticeable latency**, typically when their content is already in the page; otherwise manual      |
+| Topic                 | APG                                                                                                                                                                     |
+| --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Tablist               | Role `tablist`, containing the tabs. Labeled with `aria-labelledby` (a visible label) or `aria-label`. `aria-orientation="vertical"` when vertical (default horizontal) |
+| Tab                   | Role `tab`, inside the tablist ("contained within"; direct child not stated). `aria-selected` `true` on the active tab, `false` on the rest. `aria-controls` its panel  |
+| Tab with a popup menu | `aria-haspopup="menu"` or `true`                                                                                                                                        |
+| Tabpanel              | Role `tabpanel`, `aria-labelledby` its tab. `tabindex="0"` when it has no focusable elements or its first element with content isn't focusable                          |
+| Tab                   | Into the tablist: the active tab. Out of it: the next element in the page's Tab sequence, which is the panel unless the panel's first meaningful content is focusable   |
+| Left / Right Arrow    | Previous / next tab, **wrapping**; optionally activates it. A horizontal tablist doesn't handle Up / Down, so the page still scrolls                                    |
+| Up / Down Arrow       | With `aria-orientation="vertical"`, Down acts as Right and Up as Left                                                                                                   |
+| Home / End            | Optional: first / last tab; optionally activates it                                                                                                                     |
+| Space / Enter         | Activates the focused tab if focus didn't already activate it                                                                                                           |
+| Shift+F10             | Only for a tab with a popup menu                                                                                                                                        |
+| Delete                | Optional, only if tabs can be deleted: delete the tab and panel; focus the following tab, else the preceding one                                                        |
+| Automatic vs manual   | Automatic (activate on focus) is recommended when panels show **without noticeable latency**, typically when their content is already in the page; otherwise manual     |
 
 ### Section 5 rows that apply
 
@@ -193,16 +193,16 @@ No properties. Slot: default (the content). Part: `base`.
 
 ### Events (decision B)
 
-| Event                  | Detail                              | Cancelable | Fired when                                                                                                                                                       |
-| ---------------------- | ----------------------------------- | ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `minnow-before-select` | `{ tab: MinnowTab, index: number }` | Yes        | A user action is about to select a tab: a click, Enter / Space, or an arrow / Home / End in automatic mode. Cancelling keeps the current tab (focus still moves) |
-| `minnow-select`        | `{ tab: MinnowTab, index: number }` | No         | After the selection has rendered: the new tab is selected and its panel shown                                                                                    |
+| Event                  | Detail                              | Cancelable | Fired when                                                                                                                                                      |
+| ---------------------- | ----------------------------------- | ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `minnow-before-select` | `{ tab: MinnowTab, index: number }` | Yes        | A user action is about to select a tab: a click, Enter / Space, or an arrow / Home / End in automatic mode. Canceling keeps the current tab (focus still moves) |
+| `minnow-select`        | `{ tab: MinnowTab, index: number }` | No         | After the selection has rendered: the new tab is selected and its panel shown                                                                                   |
 
 Both bubble and are composed, and fire on `minnow-tabs`. Setting `selected` in code fires
 nothing (CLAUDE.md section 6).
 
 Since 2026-12-05 (decision I), a click selects only once it has reached the page's listeners,
-and only if none cancelled it; a stopped click selects nothing. A `keydown` a page cancelled, or
+and only if none canceled it; a stopped click selects nothing. A `keydown` a page canceled, or
 one with a modifier (Shift included), is left alone.
 
 ### Tokens
@@ -338,10 +338,10 @@ not exposed because their panels are `display: none`, which is expected.
   because of axe's blind spot for host roles); only the selected panel shown, and in the Tab
   order; one Tab stop; nothing on any host.
 - **Selection:** the default and multiple-marked rules; code selection silent; a click firing
-  `minnow-before-select` then `minnow-select` after rendering; cancelling; a disabled tab;
+  `minnow-before-select` then `minnow-select` after rendering; canceling; a disabled tab;
   clicking the selected tab; automatic `slot="tab"`; removed selected tabs, and focus following a
   removed focused tab; re-pairing after a reorder; both warnings, once each.
-- **axe:** horizontal and vertical, disabled and icon-only tabs, and a labelling heading.
+- **axe:** horizontal and vertical, disabled and icon-only tabs, and a labeling heading.
 
 All pass in Chromium, Firefox, and WebKit; the full suite is 645 in each engine.
 
@@ -351,19 +351,19 @@ No new component code: Stage 4's keyboard handling and roving controller cover e
 5 adds 8 tests (33 in the file) with real key events (`sendKeys`). They pass in Chromium,
 Firefox, and WebKit, twice in a row; the full suite is 657 in each engine.
 
-| Keyboard row / focus rule            | Test                                                                                                                                                                                               |
-| ------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Right / Left (automatic)             | Move focus and select, wrapping both ways; `minnow-before-select` then `minnow-select`; the Tab stop follows                                                                                       |
-| RTL                                  | Left moves to the next tab, Right to the previous (decision F)                                                                                                                                     |
-| Up / Down                            | Horizontal: not handled, default not prevented (the page scrolls). Vertical: Down / Up move and wrap; Left / Right ignored                                                                         |
-| Home / End                           | First / last tab                                                                                                                                                                                   |
-| Manual activation                    | Arrows move focus only, with no events; Enter selects                                                                                                                                              |
-| Space                                | Selects; its default (scrolling) is cancelled. The test asserts `defaultPrevented`, because showing another panel changes the layout and Chromium's scroll anchoring then moves the page by itself |
-| Disabled tab                         | Arrows reach it without selecting; Enter does nothing; the next arrow selects past it                                                                                                              |
-| Cancelled `minnow-before-select`     | Focus still moves; the selection stays                                                                                                                                                             |
-| Tab / Shift+Tab                      | In at the selected tab, then the panel (`tabindex="0"`), then its content, and the reverse                                                                                                         |
-| Manual mode, leaving and coming back | After arrowing to an unselected tab and leaving, Tab back in lands on the selected tab; one Tab stop                                                                                               |
-| Code selection / `focus()`           | Selecting in code never moves focus; `host.focus()` focuses the tab                                                                                                                                |
+| Keyboard row / focus rule            | Test                                                                                                                                                                                              |
+| ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Right / Left (automatic)             | Move focus and select, wrapping both ways; `minnow-before-select` then `minnow-select`; the Tab stop follows                                                                                      |
+| RTL                                  | Left moves to the next tab, Right to the previous (decision F)                                                                                                                                    |
+| Up / Down                            | Horizontal: not handled, default not prevented (the page scrolls). Vertical: Down / Up move and wrap; Left / Right ignored                                                                        |
+| Home / End                           | First / last tab                                                                                                                                                                                  |
+| Manual activation                    | Arrows move focus only, with no events; Enter selects                                                                                                                                             |
+| Space                                | Selects; its default (scrolling) is canceled. The test asserts `defaultPrevented`, because showing another panel changes the layout and Chromium's scroll anchoring then moves the page by itself |
+| Disabled tab                         | Arrows reach it without selecting; Enter does nothing; the next arrow selects past it                                                                                                             |
+| Canceled `minnow-before-select`      | Focus still moves; the selection stays                                                                                                                                                            |
+| Tab / Shift+Tab                      | In at the selected tab, then the panel (`tabindex="0"`), then its content, and the reverse                                                                                                        |
+| Manual mode, leaving and coming back | After arrowing to an unselected tab and leaving, Tab back in lands on the selected tab; one Tab stop                                                                                              |
+| Code selection / `focus()`           | Selecting in code never moves focus; `host.focus()` focuses the tab                                                                                                                               |
 
 What the Tab comparison saw:
 
@@ -494,14 +494,14 @@ component code changed.
 | `label`, `labelledby`        | Above                                                                                                       |
 | `selectedIndex`              | Default 0, after code, after a click, -1 with no tabs                                                       |
 | `selected`, `disabled` (tab) | Attribute; reflects; code selection silent; disabling the selected tab                                      |
-| `minnow-before-select`       | Detail `{ tab, index }`; bubbles; composed; cancelable; cancelling keeps the tab (click and arrows)         |
+| `minnow-before-select`       | Detail `{ tab, index }`; bubbles; composed; cancelable; canceling keeps the tab (click and arrows)          |
 | `minnow-select`              | After rendering; not cancelable; not for code, for the selected tab, or for a disabled tab                  |
 | Slots and parts              | `tab` and default slots; automatic `slot="tab"`; tab `start` / `end`; parts styled through tokens (Stage 6) |
 | Nested tabs                  | Each coordinates and handles keys for its own tabs only                                                     |
 | Lifecycle                    | Removed and added again; tabs and panels added, removed, reordered                                          |
 | Forms                        | Fields in hidden panels are still in the form's data                                                        |
 
-**axe, every state and variant:** horizontal, vertical, disabled and icon-only tabs, a labelling
+**axe, every state and variant:** horizontal, vertical, disabled and icon-only tabs, a labeling
 heading, the dark theme, right to left, manual activation, and nested tabs.
 
 ## Stage 8 results (2026-11-29)
@@ -548,7 +548,7 @@ section 7). It runs the section 8 checklist early, to find gaps before the revie
 | Semantics follow the placement rule; no unnecessary ARIA                            | Met         | Shadow `role="tablist"` (section 3.3's composite-widget branch; HTML has no tablist). Tabs and panels have host roles through `ElementInternals`. The only ARIA attributes are the tablist's role, `aria-label`, and `aria-orientation` (vertical only). Nothing on any host |
 | Every APG key is implemented and tested                                             | Met         | Arrows (both orientations, RTL), Home / End, Enter / Space, Tab / Shift+Tab, with real key events in three engines (Stage 5). Delete and Shift+F10 are deviations                                                                                                            |
 | Focus is visible, never lost, and restored where required                           | Met (fixed) | Rings on tabs and panels (Stage 6); one Tab stop restored on leaving; focus follows a removed focused tab; the docs cover removing the last tab. A focused tab disabled in place keeps focus and its Tab stop, and the arrows still work (test added after the dry run)      |
-| axe passes for every state and variant in Chromium, Firefox, WebKit                 | Met         | 3 axe tests: horizontal, vertical, disabled, icon-only, labelled by a heading, dark, RTL, manual, nested                                                                                                                                                                     |
+| axe passes for every state and variant in Chromium, Firefox, WebKit                 | Met         | 3 axe tests: horizontal, vertical, disabled, icon-only, labeled by a heading, dark, RTL, manual, nested                                                                                                                                                                      |
 | Screen reader results recorded for the full matrix                                  | **Open**    | Stage 9: the plan and test page are ready; every result cell is empty                                                                                                                                                                                                        |
 | Only tokens in styles; parts documented; forced colors, RTL, reduced motion checked | Met         | No raw px, hex, or percentage values; the five parts across three elements are documented; forced colors under emulation (real Contrast theme in Stage 9)                                                                                                                    |
 | Works in plain HTML with no framework; form behavior tested                         | Partly      | Fields in hidden panels stay in the form's data (Stage 7). The plain-HTML test page is run in Stage 9                                                                                                                                                                        |

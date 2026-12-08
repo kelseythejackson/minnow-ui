@@ -9,7 +9,7 @@ const crumbSlot = (index: number) => `crumb-${index}`;
 
 /**
  * A trail of links to the current page's parent pages. Implements the WAI-ARIA APG Breadcrumb
- * pattern with native elements: a `<nav>` landmark labelled "Breadcrumb" around an ordered list,
+ * pattern with native elements: a `<nav>` landmark labeled "Breadcrumb" around an ordered list,
  * one item per `<minnow-breadcrumb-item>`. The item marked `current`, or else the last one, is
  * the current page. Separators are drawn, never read.
  *

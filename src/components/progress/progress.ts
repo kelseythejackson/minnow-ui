@@ -161,18 +161,18 @@ export class MinnowProgress extends LitElement {
     // hidden, not removed, so it stays in the accessibility tree (measured in Stage 1). No value
     // attribute while indeterminate, so no aria-valuenow (ARIA). Name (decision D): the label
     // slot's wrapper by aria-labelledby (same tree, as Meter), else the `loading` term.
-    const labelled = this.hasLabel || Boolean(this.label);
+    const labeled = this.hasLabel || Boolean(this.label);
     return html`
       <div part="base">
-        <span part="label" id="label" ?hidden=${!labelled}
+        <span part="label" id="label" ?hidden=${!labeled}
           ><slot name="label" @slotchange=${this.handleLabelChange}>${this.label ?? ''}</slot></span
         >
         <progress
           part="native"
           value=${this.indeterminate ? nothing : value}
           max=${max}
-          aria-labelledby=${labelled ? 'label' : nothing}
-          aria-label=${labelled ? nothing : this.localize.term('loading')}
+          aria-labelledby=${labeled ? 'label' : nothing}
+          aria-label=${labeled ? nothing : this.localize.term('loading')}
           aria-valuetext=${this.valueText || nothing}
         ></progress>
         ${this.renderIndicator()}

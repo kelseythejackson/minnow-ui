@@ -23,7 +23,7 @@ const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const isShown = (el: MinnowTooltip) =>
   el.shadowRoot!.querySelector('[part="base"]')!.matches(':popover-open');
 
-/** Moves the real mouse to the centre of an element. */
+/** Moves the real mouse to the center of an element. */
 async function hover(target: Element): Promise<void> {
   const r = target.getBoundingClientRect();
   await sendMouse({
@@ -484,7 +484,7 @@ describe('minnow-tooltip', () => {
     });
   });
 
-  describe('behaviour rules', () => {
+  describe('behavior rules', () => {
     it('B1: hover opens after the hover delay, not before', async () => {
       const { tip, trigger } = await setup();
       tip.hoverDelay = 300;
@@ -720,7 +720,7 @@ describe('minnow-tooltip', () => {
       ]);
     });
 
-    it('Escape fires a non-cancelable minnow-before-close, and cancelling cannot stop it (decision G)', async () => {
+    it('Escape fires a non-cancelable minnow-before-close, and canceling cannot stop it (decision G)', async () => {
       const { tip, trigger } = await setup();
       const log = recordEvents(tip);
       tip.addEventListener('minnow-before-close', (e) => e.preventDefault());
@@ -736,7 +736,7 @@ describe('minnow-tooltip', () => {
       ]);
     });
 
-    it('cancelling minnow-before-close keeps it open for pointer leave and blur', async () => {
+    it('canceling minnow-before-close keeps it open for pointer leave and blur', async () => {
       const { tip, trigger, other } = await setup();
       tip.addEventListener('minnow-before-close', (e) => e.preventDefault());
       await keyboardFocus(trigger);
@@ -745,7 +745,7 @@ describe('minnow-tooltip', () => {
       await expect(tip.open).to.equal(true);
     });
 
-    it('cancelling minnow-before-open keeps it closed', async () => {
+    it('canceling minnow-before-open keeps it closed', async () => {
       const { tip, trigger } = await setup();
       tip.addEventListener('minnow-before-open', (e) => e.preventDefault());
       await keyboardFocus(trigger);
@@ -1051,7 +1051,7 @@ describe('minnow-tooltip', () => {
       expect(contrast(cs.borderTopColor, 'rgb(255, 255, 255)')).to.be.at.least(3);
     });
 
-    it('sits above the trigger by the offset, centred on it (top)', async () => {
+    it('sits above the trigger by the offset, centered on it (top)', async () => {
       const { tip, trigger } = await openTip();
       const [t, b] = [rect(trigger), rect(base(tip))];
       await expect(Math.round(t.top - b.bottom)).to.equal(4);

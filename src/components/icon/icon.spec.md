@@ -110,7 +110,7 @@ House style, where most agree: 16×16 viewBox, stroke 1.5, round caps and joins,
   can be the non-color cue, as the tone icons are), 1.4.11 (a meaningful icon's parts at 3:1), and
   accessible name computation (a named icon inside a button or link becomes part of its name).
 - Native element: inline `<svg>`. With no role, engines expose it inconsistently (Chromium exposed
-  an unlabelled inline `<svg>` as an image with an empty name, **measured**); `aria-hidden="true"`
+  an unlabeled inline `<svg>` as an image with an empty name, **measured**); `aria-hidden="true"`
   hides it everywhere. `<img src="….svg" alt="…">` names it but can't take `currentColor`.
 - Where browsers diverge:
   - Forced colors (**measured**, emulated): inline SVG with `fill: currentColor` follows the forced
@@ -296,7 +296,7 @@ is ignored with one warning.
 | `:state(mirrored)` | Drawn flipped (RTL and `mirror`, or a directional built-in in RTL) | Styling and tests                   |
 | `:state(loading)`  | A `src` or library icon is being fetched                           | Reserve space; optional placeholder |
 | `:state(error)`    | The last `src` or library load failed                              | Author styling                      |
-| `:state(labelled)` | `label` is set (non-blank)                                         | Styling and tests                   |
+| `:state(labeled)`  | `label` is set (non-blank)                                         | Styling and tests                   |
 
 ### Tokens
 
@@ -343,7 +343,7 @@ are (one user each, and the triangle's three states are its own drawing).
 | V1  | `play` and `pause` join the built-in set: 29 names. `play` is a filled triangle and doesn't mirror.                                                                                                           | Carousel draws them today; Random Content's pause-control examples need them                                    |
 | V2  | When they move to the shared set, the field error (`src/internal/field.ts`) and Copy Button's error icon use `danger` (the octagon with ×) instead of a circle with `!`.                                      | One error shape across Alert, Toast, Tag, and fields                                                            |
 | V3  | One stroke weight, 1.5. Dialog's and Toast's close and Carousel's chevrons (1.75 today) move to 1.5 when they migrate; Checkbox's and the menu item's check keep 2 (drawn small inside a filled box).         | House style; Figma row 01                                                                                       |
-| V4  | The host sets `vertical-align: var(--minnow-icon-vertical-align, var(--minnow-space-icon-baseline))`, with a new semantic token `--minnow-space-icon-baseline: -0.125em` beside `--minnow-space-icon-inline`. | Measured in Chromium: centres the icon on the capitals at 16px and 32px; `middle` sits 1.8px low (Figma row 02) |
+| V4  | The host sets `vertical-align: var(--minnow-icon-vertical-align, var(--minnow-space-icon-baseline))`, with a new semantic token `--minnow-space-icon-baseline: -0.125em` beside `--minnow-space-icon-inline`. | Measured in Chromium: centers the icon on the capitals at 16px and 32px; `middle` sits 1.8px low (Figma row 02) |
 
 ## Amendment from Stage 4 (approved 2026-12-08)
 
@@ -478,7 +478,7 @@ public API.
 ## Build results (Stage 7, tests, 2026-12-08)
 
 `icon.test.ts`: 55 tests, passing in Chromium, Firefox, and WebKit (three runs, no flakes; WebKit
-skips the forced-colors test, as its emulation keeps author colours). Added in Stage 7: defaults
+skips the forced-colors test, as its emulation keeps author colors). Added in Stage 7: defaults
 and no attributes written; author attributes kept; `mirror` reflection; removed attributes read
 `undefined`; `src` over `name` with one warning per page, and falling back when `src` is removed;
 the `error` event's shape; the cache (one request per URL, 4xx kept, 5xx and network failures
@@ -510,8 +510,8 @@ properties now use a converter that reads a removed attribute as `undefined`.
 | Cache and latest-wins                               | "cache: …"; "the latest source wins"; "a load cut off by a disconnect …"; "a move after loading …"                                          |
 | Slot                                                | slot tests (wins, untouched, other content ignored, added or removed later, whitespace)                                                     |
 | Parts `base`, `svg`                                 | "parts: base always; …"                                                                                                                     |
-| States `labelled`, `loading`, `error`, `mirrored`   | Stage 4 role tests; `src` tests; Stage 6 right-to-left tests                                                                                |
-| Tokens (four)                                       | Stage 6 size, alignment, colour, and stroke tests                                                                                           |
+| States `labeled`, `loading`, `error`, `mirrored`    | Stage 4 role tests; `src` tests; Stage 6 right-to-left tests                                                                                |
+| Tokens (four)                                       | Stage 6 size, alignment, color, and stroke tests                                                                                            |
 | Right-to-left (decision G)                          | "right-to-left: directional built-ins and mirror flip; …"; "… a name change updates …"                                                      |
 | SVG IDs scoped                                      | "two icons using one gradient id each draw their own"                                                                                       |
 | axe, every state                                    | Stage 4 axe; styled axe in light and dark (decorative, named in four tones, failed, waiting, slotted, in a link, right-to-left, in buttons) |
@@ -527,7 +527,7 @@ Windows Contrast theme (Stage 9).
   the module functions `registerIconLibrary` and `unregisterIconLibrary`. The package-internal
   `[resolveAgain]` member and `resetIconWarnings()` are marked `@internal` and left out.
 - `icon.docs.md`: usage, when to use something else, live examples (the built-in set, decorative
-  or named, in buttons, sizes, colours, stroke, right-to-left, from a file, your own SVG,
+  or named, in buttons, sizes, colors, stroke, right-to-left, from a file, your own SVG,
   following the load, theming), a non-live library example (it needs an import), keyboard, API,
   accessibility notes, known limits (Trusted Types, CORS, before definition, the `:state(mirrored)`
   update), and do and don't.

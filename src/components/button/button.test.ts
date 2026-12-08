@@ -474,7 +474,7 @@ describe('minnow-button', () => {
       await expect(clicks).to.equal(0);
     });
 
-    it('a click cancelled by a page listener neither toggles nor submits (as native)', async () => {
+    it('a click canceled by a page listener neither toggles nor submits (as native)', async () => {
       const form = await fixture<HTMLFormElement>(html`
         <form>
           <minnow-button toggle id="t">Mute</minnow-button>
@@ -495,7 +495,7 @@ describe('minnow-button', () => {
       await expect(`${toggle.pressed} ${toggles} ${submit.submits}`).to.equal('false 0 0');
     });
 
-    it('a cancelled click on an ancestor cancels too; a stopped click still acts', async () => {
+    it('a canceled click on an ancestor cancels too; a stopped click still acts', async () => {
       const wrapper = await fixture<HTMLDivElement>(
         html`<div>
           <minnow-button toggle id="a">A</minnow-button
@@ -539,7 +539,7 @@ describe('minnow-button', () => {
       await expect(submit.entries).to.deep.equal([['action', 'save']]);
     });
 
-    it('el.click() does nothing while disabled, and a cancelled el.click() does nothing', async () => {
+    it('el.click() does nothing while disabled, and a canceled el.click() does nothing', async () => {
       const el = await fixture<MinnowButton>(
         html`<minnow-button toggle disabled>Mute</minnow-button>`,
       );
@@ -615,7 +615,7 @@ describe('minnow-button', () => {
       await expect(frame.contentWindow!.location.search).to.equal('?action=save');
     });
 
-    it('clears the value when the submit event is cancelled', async () => {
+    it('clears the value when the submit event is canceled', async () => {
       const form = await fixture<HTMLFormElement>(html`
         <form><minnow-button type="submit" name="action" value="save">Save</minnow-button></form>
       `);

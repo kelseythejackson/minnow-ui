@@ -255,7 +255,7 @@ describe('minnow-link keyboard and focus', () => {
     await resetMouse();
   });
 
-  /** A wrapped link and a native one, between two fields, with clicks cancelled. */
+  /** A wrapped link and a native one, between two fields, with clicks canceled. */
   async function pair(attrs = '') {
     const el = await link(
       `<input aria-label="before"> <minnow-link ${attrs}><a id="wrapped" href="https://example.com/" target="_blank">Wrapped</a></minnow-link> <a id="native" href="https://example.com/">Native</a> <input aria-label="after">`,

@@ -361,7 +361,7 @@ describe('minnow-menu-button keyboard: the button', () => {
     await expect(focused()).to.equal('delete');
   });
 
-  it('a cancelled minnow-before-open keeps it closed, with focus on the button', async () => {
+  it('a canceled minnow-before-open keeps it closed, with focus on the button', async () => {
     const { el } = await keyFixture();
     el.addEventListener('minnow-before-open', (e) => e.preventDefault());
     await focusButton(el);
@@ -512,7 +512,7 @@ describe('minnow-menu-button keyboard: the menu', () => {
     await expect(log.join()).to.equal('before-close?,close');
   });
 
-  it('a cancelled minnow-before-close keeps it open on Escape', async () => {
+  it('a canceled minnow-before-close keeps it open on Escape', async () => {
     const { el } = await openOn();
     el.addEventListener('minnow-before-close', (e) => e.preventDefault());
     await sendKeys({ press: 'Escape' });

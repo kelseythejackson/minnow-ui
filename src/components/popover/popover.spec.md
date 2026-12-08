@@ -27,7 +27,7 @@
 | Open contract   | Yes                                                                                                                                                                                             |
 
 **Purpose.** A non-modal panel shown next to the button that opens it, above the page, holding
-interactive content (a short form, filters, a colour choice, a set of actions with explanation).
+interactive content (a short form, filters, a color choice, a set of actions with explanation).
 It closes on Escape, a press outside, or focus leaving it, and gives focus back to its trigger.
 
 **Use cases**
@@ -65,7 +65,7 @@ The gap:
 1. **Minnow triggers can't invoke it.** `popovertarget` and `commandfor` do nothing on a shadow
    `<button>` (CLAUDE.md section 5, Button row; recorded limit). A page using `minnow-button` has
    no declarative way to open a native popover, and no `aria-expanded` on it.
-2. **No placement by default.** A native popover is centred in the viewport by the UA style.
+2. **No placement by default.** A native popover is centered in the viewport by the UA style.
    Anchoring needs author CSS, and `anchor-name` is tree-scoped, so it fails across shadow roots
    (CLAUDE.md section 5, Anchored popups). Minnow's anchored popup solves this with
    `showPopover({ source })`, flipping, and the `self-*` keywords (right-to-left).
@@ -168,7 +168,7 @@ Escape closes it, the next closes the popover.
 | Open-state components                         | After-events must follow the render; focus inside on close                                                                                              | `requestOpen()`; detect focus inside in `willUpdate`, focus the trigger in `updated`                                                                                                    | Known pattern                                                                                                                                  |
 | Anchored popups                               | Tree-scoped `anchor-name`; Firefox's RTL mirroring; Firefox/Safari `position-visibility`; WebKit `position-try-order`                                   | `showAnchored(popover, source)` with the trigger's focusable element; `self-*` keywords; engine defects asserted in tests so a fix is noticed                                           | Known                                                                                                                                          |
 | Button                                        | `popovertarget` does nothing on a shadow `<button>`                                                                                                     | The popover attaches itself to the trigger (`for`), so no invoker attribute is needed                                                                                                   | This component's reason                                                                                                                        |
-| Button, Copy Button, Menu Button (activation) | An action run before page listeners can't be cancelled by `preventDefault()` on `click`                                                                 | Toggle through `actAfterClick()` (`src/internal/activation.ts`), from a `click` listener on the trigger                                                                                 | Known pattern                                                                                                                                  |
+| Button, Copy Button, Menu Button (activation) | An action run before page listeners can't be canceled by `preventDefault()` on `click`                                                                  | Toggle through `actAfterClick()` (`src/internal/activation.ts`), from a `click` listener on the trigger                                                                                 | Known pattern                                                                                                                                  |
 | Button (WebKit)                               | Safari doesn't focus buttons on click, so "focus inside / focus left" reads differently                                                                 | Decide focus-leave from `focusout` with a `relatedTarget` check, ignoring a press inside the panel or on the trigger; compare with a native button in the same engine                   | **verify**, Stage 5                                                                                                                            |
 | Toast                                         | A popover outside an open modal dialog is inert                                                                                                         | Docs: place the popover next to its trigger, inside the same dialog; warn once when the trigger is in a modal dialog the popover isn't in                                               | Designed; **verify** Stage 5                                                                                                                   |
 | Select, Tooltip                               | Escape inside a modal dialog; nested Escape consumers                                                                                                   | Document capture `keydown` only while open; stop Escape only if no inner component consumed it (`defaultPrevented`)                                                                     | **verify**, Stage 5                                                                                                                            |
@@ -334,10 +334,10 @@ Heading type: the slotted heading is the author's element and keeps the page's s
 - Forced colors: `Canvas` / `CanvasText` surface and border, `box-shadow: none` set directly.
 - Narrow screens (amendment V1, approved 2026-12-07 by Kelsey Jackson in Stage 2b): the panel's
   width is `min(var(--minnow-popover-max-inline-size), 100vw − 2 × var(--minnow-space-4))`, no new
-  token; when centring would put it past the viewport, a `position-try` fallback aligns it to the
+  token; when centering would put it past the viewport, a `position-try` fallback aligns it to the
   trigger's start, then its end, so it stays 16px inside the screen. Stage 6 tests a trigger at
   each edge of a 320px viewport in Chromium, Firefox, and WebKit. Built (Stage 6) without the
-  fallback: all three engines already shift a centred (`anchor-center`) panel back inside the
+  fallback: all three engines already shift a centered (`anchor-center`) panel back inside the
   viewport, flush with its edge, and insetting the position area's cross axis by
   `--minnow-space-4` keeps it 16px inside (measured; same result as the planned fallback).
 
@@ -359,7 +359,7 @@ Heading type: the slotted heading is the author's element and keeps the page's s
 | -------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
 | Hover or context-menu triggering             | Tooltip owns hover; controls in a hover panel conflict with 1.4.13 and 2.1.1. A context menu is Menu Button's later work                       |
 | An arrow pointing at the trigger             | Its position can't follow a flip without JavaScript positioning; the offset and border make the link clear. Could be added later as a part     |
-| Start / end alignment (twelve placements)    | The foundation centres on the trigger; Select's `data-align="start"` exists for `block-end` only. Add `align` later if asked                   |
+| Start / end alignment (twelve placements)    | The foundation centers on the trigger; Select's `data-align="start"` exists for `block-end` only. Add `align` later if asked                   |
 | Pixel `distance` / `skidding` attributes     | Raw values in attributes; the offset is a token                                                                                                |
 | A built-in close button                      | Escape, the trigger, and a press outside close it; a close control is content (decision K)                                                     |
 | A modal mode                                 | That's Dialog                                                                                                                                  |
@@ -396,7 +396,7 @@ Heading type: the slotted heading is the author's element and keeps the page's s
    (**verify** in Stage 9 before adopting).
 8. **H. One at a time.** _Approved: default (Kelsey Jackson, 2026-12-07)._ Recommendation: opening a popover closes other open popovers that don't
    contain it (nested ones stay), as native `auto`. Alternative: independent popovers.
-9. **I. Placement.** _Approved: default (Kelsey Jackson, 2026-12-07)._ Recommendation: `placement`, four logical sides, default `block-end` (renamed `top | bottom | start | end`, default `bottom`, by amendment P1), centred,
+9. **I. Placement.** _Approved: default (Kelsey Jackson, 2026-12-07)._ Recommendation: `placement`, four logical sides, default `block-end` (renamed `top | bottom | start | end`, default `bottom`, by amendment P1), centered,
    flipping. Alternative: add `align="start | end"` now.
 10. **J. `show()` and focus.** _Approved: default (Kelsey Jackson, 2026-12-07)._ Recommendation: opening from code doesn't move focus (code may open
     it while the user is elsewhere); `focus()` moves it on request. Alternative: `show()` moves
@@ -463,7 +463,7 @@ popover>`, or a `<dialog>` opened with `show()`, it is `modal=false`. The page s
   when the trigger changes, removed on disconnect (closing without events) and written again on
   reconnect, and staying closed without a trigger.
 - **Noticed, not Popover's:** Chromium logs that `position-visibility: anchors-visible` is
-  deprecated in favour of `anchor-visible` (shared `anchored-popup.ts`).
+  deprecated in favor of `anchor-visible` (shared `anchored-popup.ts`).
 
 ## Stage 5 results (2026-12-07)
 
@@ -505,7 +505,7 @@ shared by both.
   `<dialog>` around stays open (both **tested**).
 - **Tests:** 41, all passing in the three engines, three runs in a row; one per keyboard row
   (Enter and Space on native and `minnow-button` triggers, Escape inside, on the trigger, while
-  closed, cancelled, inside a modal dialog, after a Select; Tab and Shift + Tab), plus initial
+  closed, canceled, inside a modal dialog, after a Select; Tab and Shift + Tab), plus initial
   focus (`autofocus`, first field, the panel with a temporary `tabindex`, a `minnow-button`
   inserted in the same task), `minnow-open` after focus moved, return focus, `show()` / `focus()`,
   `hide()` without events, press outside and inside, one at a time with a nested popover, the
@@ -521,10 +521,10 @@ draws them. The scrolling body becomes a Tab stop through `syncScrollStop()`
 (`src/internal/scroll-region.ts`), re-checked by a `ResizeObserver` on the body and the slotted
 content while open.
 
-- **Measured (Playwright, 320px and 1024px, trigger at each edge and centred):** without the
+- **Measured (Playwright, 320px and 1024px, trigger at each edge and centered):** without the
   amendment V1 inset, all three engines put the panel flush with the viewport's edge (x = 0 and
   x = 320). With `inset-inline: var(--minnow-space-4)` on block placements (`inset-block` on
-  inline ones), it is 16 to 304px at 320px in every case, and centred on the trigger where there is
+  inline ones), it is 16 to 304px at 320px in every case, and centered on the trigger where there is
   room. Added to CLAUDE.md section 5 (Popover row).
 - **Values (tested):** light `#f3f4f4` / `#18201c`, dark `#1d2120` / `#e9ebeb`; 1px border,
   12px radius, raised shadow; 16px padding, 8px header gap, heading margins removed; 4px from the
@@ -548,44 +548,44 @@ content while open.
 78 tests (72 cases, two run per placement), all passing in Chromium, Firefox, and WebKit, three
 runs in a row; the full suite passes. Stage 7 added the API tests (`open` attribute, `toggle()`,
 `show()` without events, `for` / `trigger` resolution in a shadow root and for a trigger parsed
-later, `label`, each `placement`, an unknown `placement`), the events' shape, cancelling each close
-cause, disabled triggers, a cancelled open leaving others open, axe for every placement, a nested
+later, `label`, each `placement`, an unknown `placement`), the events' shape, canceling each close
+cause, disabled triggers, a canceled open leaving others open, axe for every placement, a nested
 popover, and the focused panel, and the right-to-left section in a left-to-right page (the Firefox
 defect, asserted).
 
 Every row of the spec's tables maps to at least one test (names as in `popover.test.ts`):
 
-| Spec row                                 | Test(s)                                                                                                                                                                |
-| ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Role: `dialog`                           | "is a non-modal dialog: a <div role="dialog">…"; axe tests                                                                                                             |
-| Accessible name                          | "is named by its heading…", "is named by label…", "prefers the heading…", "has its name on the first render…", "updates the name…", "label: changing it renames…"      |
-| `aria-modal` not set                     | "is a non-modal dialog…"                                                                                                                                               |
-| `aria-expanded` on the trigger           | "writes aria-expanded and aria-controls on a native trigger…", "…on a minnow-button trigger’s inner button", "leaves an aria-expanded the author wrote alone…"         |
-| `aria-controls` on the trigger           | the same, and "keeps aria-controls set by others…", "moves its states when the trigger changes", "removes what it wrote when disconnected…"                            |
-| Top layer while open                     | "open: the attribute opens it…", "toggle(force?)…", "a popover parsed with open…"                                                                                      |
-| Key: Enter / Space on the trigger        | "Enter on a native trigger opens it…", "Space on a minnow-button trigger…", "a disabled trigger doesn’t open it"                                                       |
-| Key: Escape                              | "Escape inside closes it…", "Escape on the trigger closes it; Escape while closed is left alone", "Escape inside a modal dialog…", "a Select inside consumes…"         |
-| Key: Tab / Shift + Tab                   | "Tab past the last field…", "Shift + Tab from the first field to the trigger…", "Tab order out of a panel placed away from its trigger…"                               |
-| Focus: initial (decision E)              | "initial focus: the autofocus element wins…", "initial focus: the panel itself…", "initial focus waits for a minnow-button…", "minnow-open fires after…"               |
-| Focus: `show()` / `focus()` (decision J) | "show() leaves focus where it is…"                                                                                                                                     |
-| Focus: on close                          | "a click on the open trigger closes it…", "Escape inside…", "hide() with focus inside…", "a press outside closes it…"                                                  |
-| Focus: trigger removed                   | "closes when its trigger is removed while open"                                                                                                                        |
-| Indicator                                | "the panel’s own ring…", "caps its height; the body scrolls…"                                                                                                          |
-| `open`                                   | "open: the attribute opens it…", "stays closed without a trigger"                                                                                                      |
-| `for` / `trigger`                        | "for: an ID in the same tree…", "for resolves inside a shadow root…", "a trigger parsed after the popover…"                                                            |
-| `label`                                  | "label: changing it renames the panel", "warns once per page when it has no name"                                                                                      |
-| `placement`                              | "placement=…: reflects and reaches the panel" (×4), "placement: an unknown value…", "<placement>: 4px from the trigger…" (×4), "flips above…", right-to-left tests     |
-| `show()` / `hide()` / `toggle()`         | "show() fires no events", "hide() with focus inside…", "toggle(force?)…"                                                                                               |
-| Events (shape)                           | "events: CustomEvents that bubble and are composed…"                                                                                                                   |
-| Events: cancel (decision F)              | "preventDefault() on the trigger’s click, or on minnow-before-open…", "a cancelled minnow-before-close keeps it open on Escape", "every close cause can be cancelled…" |
-| `cause`                                  | each keyboard and press test records `type:cause`                                                                                                                      |
-| One at a time (decision H)               | "one at a time: a user open closes another…", "one at a time: show() closes another silently", "a cancelled open leaves other popovers open…"                          |
-| Slots `heading` / default                | naming tests; "padding: 16px around the body alone…"                                                                                                                   |
-| Parts `base` / `header` / `body`         | "registers, renders its parts closed…"; styling tests                                                                                                                  |
-| Tokens, themes, motion, forced colors    | Stage 6 tests                                                                                                                                                          |
-| Amendment V1                             | "amendment V1: at 320px…"                                                                                                                                              |
-| Modal-dialog warning (Toast row)         | "warns once when its trigger is in a modal dialog it is not in"                                                                                                        |
-| axe, every state                         | "passes axe closed and open…", "passes axe in every placement, nested, with a scrolling body, and with the panel focused", dark theme and scrolling-body tests         |
+| Spec row                                 | Test(s)                                                                                                                                                              |
+| ---------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Role: `dialog`                           | "is a non-modal dialog: a <div role="dialog">…"; axe tests                                                                                                           |
+| Accessible name                          | "is named by its heading…", "is named by label…", "prefers the heading…", "has its name on the first render…", "updates the name…", "label: changing it renames…"    |
+| `aria-modal` not set                     | "is a non-modal dialog…"                                                                                                                                             |
+| `aria-expanded` on the trigger           | "writes aria-expanded and aria-controls on a native trigger…", "…on a minnow-button trigger’s inner button", "leaves an aria-expanded the author wrote alone…"       |
+| `aria-controls` on the trigger           | the same, and "keeps aria-controls set by others…", "moves its states when the trigger changes", "removes what it wrote when disconnected…"                          |
+| Top layer while open                     | "open: the attribute opens it…", "toggle(force?)…", "a popover parsed with open…"                                                                                    |
+| Key: Enter / Space on the trigger        | "Enter on a native trigger opens it…", "Space on a minnow-button trigger…", "a disabled trigger doesn’t open it"                                                     |
+| Key: Escape                              | "Escape inside closes it…", "Escape on the trigger closes it; Escape while closed is left alone", "Escape inside a modal dialog…", "a Select inside consumes…"       |
+| Key: Tab / Shift + Tab                   | "Tab past the last field…", "Shift + Tab from the first field to the trigger…", "Tab order out of a panel placed away from its trigger…"                             |
+| Focus: initial (decision E)              | "initial focus: the autofocus element wins…", "initial focus: the panel itself…", "initial focus waits for a minnow-button…", "minnow-open fires after…"             |
+| Focus: `show()` / `focus()` (decision J) | "show() leaves focus where it is…"                                                                                                                                   |
+| Focus: on close                          | "a click on the open trigger closes it…", "Escape inside…", "hide() with focus inside…", "a press outside closes it…"                                                |
+| Focus: trigger removed                   | "closes when its trigger is removed while open"                                                                                                                      |
+| Indicator                                | "the panel’s own ring…", "caps its height; the body scrolls…"                                                                                                        |
+| `open`                                   | "open: the attribute opens it…", "stays closed without a trigger"                                                                                                    |
+| `for` / `trigger`                        | "for: an ID in the same tree…", "for resolves inside a shadow root…", "a trigger parsed after the popover…"                                                          |
+| `label`                                  | "label: changing it renames the panel", "warns once per page when it has no name"                                                                                    |
+| `placement`                              | "placement=…: reflects and reaches the panel" (×4), "placement: an unknown value…", "<placement>: 4px from the trigger…" (×4), "flips above…", right-to-left tests   |
+| `show()` / `hide()` / `toggle()`         | "show() fires no events", "hide() with focus inside…", "toggle(force?)…"                                                                                             |
+| Events (shape)                           | "events: CustomEvents that bubble and are composed…"                                                                                                                 |
+| Events: cancel (decision F)              | "preventDefault() on the trigger’s click, or on minnow-before-open…", "a canceled minnow-before-close keeps it open on Escape", "every close cause can be canceled…" |
+| `cause`                                  | each keyboard and press test records `type:cause`                                                                                                                    |
+| One at a time (decision H)               | "one at a time: a user open closes another…", "one at a time: show() closes another silently", "a canceled open leaves other popovers open…"                         |
+| Slots `heading` / default                | naming tests; "padding: 16px around the body alone…"                                                                                                                 |
+| Parts `base` / `header` / `body`         | "registers, renders its parts closed…"; styling tests                                                                                                                |
+| Tokens, themes, motion, forced colors    | Stage 6 tests                                                                                                                                                        |
+| Amendment V1                             | "amendment V1: at 320px…"                                                                                                                                            |
+| Modal-dialog warning (Toast row)         | "warns once when its trigger is in a modal dialog it is not in"                                                                                                      |
+| axe, every state                         | "passes axe closed and open…", "passes axe in every placement, nested, with a scrolling body, and with the panel focused", dark theme and scrolling-body tests       |
 
 Form behavior: not form-associated, so no form tests (spec, Form behavior).
 

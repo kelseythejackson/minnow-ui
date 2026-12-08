@@ -16,16 +16,16 @@ S1–S3" (`pagination.spec.md` amendments S1–S3, section "Build differences" b
 
 | #   | Assumption                                                                                                                                                                                                                                                                                                                                                                             | Why                                                |
 | --- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------- |
-| 1   | Brand colours are Minnow's "Loft" palette as built in `tokens.css`. No product brand overrides.                                                                                                                                                                                                                                                                                        | `docs/decisions.md`                                |
+| 1   | Brand colors are Minnow's "Loft" palette as built in `tokens.css`. No product brand overrides.                                                                                                                                                                                                                                                                                         | `docs/decisions.md`                                |
 | 2   | Font: the page's own (components inherit it). The mockup uses **SF Pro**; the right-to-left sample uses Noto Sans Arabic.                                                                                                                                                                                                                                                              | CLAUDE.md section 4                                |
 | 3   | Target devices: desktop and tablet with a pointer, phones with touch. The layout follows the component's own width (a container query), not the viewport.                                                                                                                                                                                                                              | CLAUDE.md section 2; decision I                    |
-| 4   | `tokens.css` wins over the Figma "Default style / 3 Loft" variables where they differ (recorded in `tag.visual.md`, assumption 4). The mockup's colours are drawn from `tokens.css` and not bound to Loft variables.                                                                                                                                                                   | `docs/decisions.md`                                |
-| 5   | Link mode and button mode look the same. Page links aren't underlined: they sit in a labelled navigation row whose layout, not colour, marks them as controls (WCAG 1.4.1 concerns links in running text). They differ only in forced colors (`LinkText` / `ButtonText`).                                                                                                              | Decision B; WCAG 1.4.1                             |
-| 6   | Items have no fill or border at rest; hover adds the hover surface; the current page is filled in the action colour with strong weight (decision F, open question 7).                                                                                                                                                                                                                  | `pagination.spec.md`                               |
+| 4   | `tokens.css` wins over the Figma "Default style / 3 Loft" variables where they differ (recorded in `tag.visual.md`, assumption 4). The mockup's colors are drawn from `tokens.css` and not bound to Loft variables.                                                                                                                                                                    | `docs/decisions.md`                                |
+| 5   | Link mode and button mode look the same. Page links aren't underlined: they sit in a labeled navigation row whose layout, not color, marks them as controls (WCAG 1.4.1 concerns links in running text). They differ only in forced colors (`LinkText` / `ButtonText`).                                                                                                                | Decision B; WCAG 1.4.1                             |
+| 6   | Items have no fill or border at rest; hover adds the hover surface; the current page is filled in the action color with strong weight (decision F, open question 7).                                                                                                                                                                                                                   | `pagination.spec.md`                               |
 | 7   | Page numbers use tabular digits (`font-variant-numeric: tabular-nums`), so the row doesn't shift width as the current page moves through numbers of the same length.                                                                                                                                                                                                                   | Decision C (fixed item count, controls don't jump) |
 | 8   | **The compact breakpoint is 32rem, not 30rem.** The full row is 480px wide by default (7 pages, Previous, Next; section 4.1), exactly 30rem, so a three-digit page or a wider font overflows into the wrap fallback at 30rem. **New, needs approval** (open item 1).                                                                                                                   | Measured label widths, section 4.1                 |
 | 9   | **Item text takes the label role's line height (1.25) and weight (500)**, through two new tokens, as Button does: inheriting the docs site's 1.65 line height would make 40px items 46px tall. **New, needs approval** (open item 2).                                                                                                                                                  | CLAUDE.md section 5, "Button (sizes)"              |
-| 10  | The focus ring sits 2px outside the item, so against the current page's fill it has a page-coloured gap; the ring itself is 1:1 against that fill (same colour), and 5.48:1 / 8.54:1 against the gap. The spec's Focus rules say "3:1 … against the current page's fill"; that needs rewording (open item 3).                                                                          | Computed contrast, 6.1                             |
+| 10  | The focus ring sits 2px outside the item, so against the current page's fill it has a page-colored gap; the ring itself is 1:1 against that fill (same color), and 5.48:1 / 8.54:1 against the gap. The spec's Focus rules say "3:1 … against the current page's fill"; that needs rewording (open item 3).                                                                            | Computed contrast, 6.1                             |
 | 11  | The earlier "Pagination – structure explorations" page (Figma) drew `current`, `total`, `href-template`, and `siblings`, 44px arrow links, "5 of 20", and an end that becomes plain text. The approved spec supersedes them: `page`, `total-pages`, `href`, `sibling-count`; 40px items (`--minnow-size-control-min`); "Page 3 of 20"; ends hidden with their space kept (decision G). | `pagination.spec.md`, decisions B, G, I            |
 
 ## 1. Component overview
@@ -39,7 +39,7 @@ S1–S3" (`pagination.spec.md` amendments S1–S3, section "Build differences" b
 
 ## 2. Visual style guide
 
-### 2.1 Colour (semantic tokens, light / dark)
+### 2.1 Color (semantic tokens, light / dark)
 
 | Role                    | Token                                        | Light                 | Dark                  | Used for                                     |
 | ----------------------- | -------------------------------------------- | --------------------- | --------------------- | -------------------------------------------- |
@@ -70,7 +70,7 @@ Numbers use tabular digits (assumption 7).
 | ------------------ | ----- | ---------------------------------------------------------------------------- |
 | `--minnow-space-1` | 4px   | Gap between items (`--minnow-pagination-gap`); gap between chevron and label |
 | `--minnow-space-2` | 8px   | Item inline padding (`--minnow-pagination-item-padding-inline`)              |
-| —                  | 0     | Item block padding: the 40px minimum size centres the 20px line              |
+| —                  | 0     | Item block padding: the 40px minimum size centers the 20px line              |
 
 ### 2.4 Radius, borders, shadows, elevation
 
@@ -78,7 +78,7 @@ Numbers use tabular digits (assumption 7).
 | ------------ | --------------------------------------- | ----------------- | ------------------------------------------------------------------------------------ |
 | Item radius  | `--minnow-radius-control`               | 10px (0.625rem)   | `page`, `previous`, `next`; the hover fill and the current fill                      |
 | Item size    | `--minnow-size-control-min`             | 40 × 40px minimum | Every item; long numbers and Previous / Next grow inline                             |
-| Current edge | `--minnow-border-width`                 | 1px, fill colour  | `current`: invisible against its own fill; drawn as `HighlightText` in forced colors |
+| Current edge | `--minnow-border-width`                 | 1px, fill color   | `current`: invisible against its own fill; drawn as `HighlightText` in forced colors |
 | Focus ring   | `--minnow-focus-ring-width` / `-offset` | 2px / 2px outside | Every item                                                                           |
 
 Elevation: none. The row is flat; no shadow (also avoids the forced-colors shadow defect,
@@ -86,7 +86,7 @@ CLAUDE.md section 5).
 
 ### 2.5 Iconography
 
-| Icon            | Where                         | Size                         | Colour                                                   |
+| Icon            | Where                         | Size                         | Color                                                    |
 | --------------- | ----------------------------- | ---------------------------- | -------------------------------------------------------- |
 | `chevron-start` | `previous`, before "Previous" | 16 × 16 (1em), `part="icon"` | `currentColor`; `aria-hidden`; mirrored in right-to-left |
 | `chevron-end`   | `next`, after "Next"          | 16 × 16 (1em), `part="icon"` | `currentColor`; `aria-hidden`; mirrored in right-to-left |
@@ -96,20 +96,20 @@ The ellipsis is the text character "…", not an icon.
 
 ## 3. Component states
 
-| State                 | `page`                              | `current`                                                 | `previous` / `next`                             | `ellipsis`         | Notes                                                      |
-| --------------------- | ----------------------------------- | --------------------------------------------------------- | ----------------------------------------------- | ------------------ | ---------------------------------------------------------- |
-| Default               | Text colour, weight 500, no fill    | Action fill, action-fg text, weight 600                   | Text colour, chevron and label, no fill         | Subtle "…", no box | Current differs by fill shape and weight, not colour alone |
-| Hover                 | Hover surface fill                  | Action hover fill                                         | Hover surface fill                              | —                  | `@media (hover: hover)` only; colour eases 120ms           |
-| Focus (focus-visible) | 2px ring, 2px outside, focus colour | Same ring, with a page-coloured gap between ring and fill | Same ring                                       | Never focused      | Ring only on `:focus-visible`                              |
-| Active (pressed)      | Hover surface fill                  | Action pressed fill                                       | Hover surface fill                              | —                  | No movement                                                |
-| At the ends           | —                                   | —                                                         | `visibility: hidden`: space kept, nothing drawn | —                  | Decision G: Previous on page 1, Next on the last page      |
-| Compact               | Hidden (list `display: none`)       | Hidden                                                    | Shown either side of the summary                | Hidden             | Below the breakpoint, or `compact` (decision I)            |
-| Single page           | Nothing rendered                    | —                                                         | —                                               | —                  | `total-pages` under 2                                      |
-| Disabled              | None of its own                     | —                                                         | —                                               | —                  | No `disabled` in the approved API                          |
-| Loading, error        | None of its own                     | —                                                         | —                                               | —                  | The page owns the results' loading and errors              |
-| Visited (link mode)   | No visited style                    | —                                                         | —                                               | —                  | Every page link would soon look visited                    |
+| State                 | `page`                             | `current`                                                | `previous` / `next`                             | `ellipsis`         | Notes                                                     |
+| --------------------- | ---------------------------------- | -------------------------------------------------------- | ----------------------------------------------- | ------------------ | --------------------------------------------------------- |
+| Default               | Text color, weight 500, no fill    | Action fill, action-fg text, weight 600                  | Text color, chevron and label, no fill          | Subtle "…", no box | Current differs by fill shape and weight, not color alone |
+| Hover                 | Hover surface fill                 | Action hover fill                                        | Hover surface fill                              | —                  | `@media (hover: hover)` only; color eases 120ms           |
+| Focus (focus-visible) | 2px ring, 2px outside, focus color | Same ring, with a page-colored gap between ring and fill | Same ring                                       | Never focused      | Ring only on `:focus-visible`                             |
+| Active (pressed)      | Hover surface fill                 | Action pressed fill                                      | Hover surface fill                              | —                  | No movement                                               |
+| At the ends           | —                                  | —                                                        | `visibility: hidden`: space kept, nothing drawn | —                  | Decision G: Previous on page 1, Next on the last page     |
+| Compact               | Hidden (list `display: none`)      | Hidden                                                   | Shown either side of the summary                | Hidden             | Below the breakpoint, or `compact` (decision I)           |
+| Single page           | Nothing rendered                   | —                                                        | —                                               | —                  | `total-pages` under 2                                     |
+| Disabled              | None of its own                    | —                                                        | —                                               | —                  | No `disabled` in the approved API                         |
+| Loading, error        | None of its own                    | —                                                        | —                                               | —                  | The page owns the results' loading and errors             |
+| Visited (link mode)   | No visited style                   | —                                                        | —                                               | —                  | Every page link would soon look visited                   |
 
-Motion: background colour eases over `--minnow-pagination-motion-duration` (→
+Motion: background color eases over `--minnow-pagination-motion-duration` (→
 `--minnow-motion-duration-short`, 120ms) with `--minnow-motion-easing`; 0s under
 `prefers-reduced-motion`. Nothing moves.
 
@@ -132,7 +132,7 @@ Widths from measured labels at 16px in the system font (assumption 8):
 
 | Context                     | Width        | Layout                                                                                    |
 | --------------------------- | ------------ | ----------------------------------------------------------------------------------------- |
-| Desktop                     | ≥ 1024px     | Full row, at its own width, aligned to the inline start (the page centres it if it wants) |
+| Desktop                     | ≥ 1024px     | Full row, at its own width, aligned to the inline start (the page centers it if it wants) |
 | Tablet                      | 768–1023px   | Full row                                                                                  |
 | Mobile, container ≥ 33rem   | 528px and up | Full row                                                                                  |
 | Mobile, container < 33rem   | 320–527px    | Compact row: Previous, "Page 3 of 20", Next (open item 1)                                 |
@@ -144,7 +144,7 @@ Widths from measured labels at 16px in the system font (assumption 8):
 
 | Variant        | What changes                                                                                                         | How                                                                                                   |
 | -------------- | -------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
-| Light / dark   | Colours (section 2.1)                                                                                                | `data-minnow-theme`, `prefers-color-scheme`                                                           |
+| Light / dark   | Colors (section 2.1)                                                                                                 | `data-minnow-theme`, `prefers-color-scheme`                                                           |
 | Raised surface | Nothing; contrast still passes (6.1)                                                                                 | —                                                                                                     |
 | Link / button  | Nothing visible (assumption 5)                                                                                       | `href` / `hrefFormatter`                                                                              |
 | Compact        | List hidden, summary shown                                                                                           | Container query, or `:host([compact])`                                                                |
@@ -188,7 +188,7 @@ Compact (container under 33rem, or `compact`; amendment S1):
 Focus on the current page:
 
 ```text
- ╔══════╗   2px ring, 2px gap of page colour
+ ╔══════╗   2px ring, 2px gap of page color
  ║┏━━━━┓║
  ║┃ 10 ┃║
  ║┗━━━━┛║
@@ -214,7 +214,7 @@ Focus on the current page:
 | Focus ring against the current fill                       | 1.00:1  | 1.00:1  | Separated by the 2px gap (assumption 10)   |
 | Hover fill against the page                               | 1.20:1  | 1.25:1  | None: hover isn't the only cue of anything |
 
-The current page is shown by fill shape and weight as well as colour (WCAG 1.4.1), and by
+The current page is shown by fill shape and weight as well as color (WCAG 1.4.1), and by
 `aria-current` for screen readers.
 
 ### 6.2 Focus indicator
@@ -222,7 +222,7 @@ The current page is shown by fill shape and weight as well as colour (WCAG 1.4.1
 A 2px outline (`--minnow-pagination-focus-ring-width` → `--minnow-focus-ring-width`) in
 `--minnow-pagination-focus-ring-color` → `--minnow-focus-ring-color`, 2px outside the item
 (`-offset`), following its 10px radius, on `:focus-visible` only. On the current page, the 2px gap
-in the page colour separates ring and fill. Forced colors: `CanvasText`.
+in the page color separates ring and fill. Forced colors: `CanvasText`.
 
 ### 6.3 Targets
 
@@ -283,9 +283,9 @@ Measured in Chromium, Firefox, and WebKit (`pagination.spec.md`, Stage 6 results
 | Default full row | 480px             | 483.5px                                           | Sum of the above                                                                  |
 | Three-digit page | 44.3px            | 46px                                              | Same; a row of all three-digit pages needs 516px (amendment S1: breakpoint 33rem) |
 | Compact row      | 271px             | 264px                                             | Was wider than the 16rem size token (amendment S2: 20rem)                         |
-| Summary colour   | `text-subtle`     | Same, through `--minnow-pagination-summary-color` | Amendment S3                                                                      |
+| Summary color    | `text-subtle`     | Same, through `--minnow-pagination-summary-color` | Amendment S3                                                                      |
 
-Everything else matches sections 2–6: colours in both themes, 40px items, the current page's fill,
+Everything else matches sections 2–6: colors in both themes, 40px items, the current page's fill,
 edge, and weight, the focus ring and its gap, forced colors, right-to-left, and reduced motion.
 
 ## 8. Open items for the reviewer (approved 2026-12-08 as amendments V1–V4)
@@ -299,7 +299,7 @@ edge, and weight, the focus ring and its gap, forced colors, right-to-left, and 
    `--minnow-type-label-md-font-weight` (500), as Button's rule, so a page's tall body line height
    doesn't make items taller than 40px. Recommendation: add both.
 3. **Focus wording (spec fix, no API change).** The spec's Focus rules say the ring is 3:1
-   "against the current page's fill"; it is the same colour (1:1), kept apart by the 2px offset.
+   "against the current page's fill"; it is the same color (1:1), kept apart by the 2px offset.
    Recommendation: reword to "3:1 against the page, and separated from the current page's fill by
    its offset", and keep the offset at least 1px.
 4. **Current-page hover and pressed tokens.** `--minnow-pagination-current-bg-hover` and

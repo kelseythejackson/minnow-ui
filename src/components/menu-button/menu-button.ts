@@ -316,7 +316,7 @@ export class MinnowMenuButton extends OpenContractMixin(LitElement) {
 
   /**
    * A click (pointer, Enter, or Space on the native button) opens, or closes when open, once the
-   * page's `click` listeners have seen it and none cancelled it (decision N).
+   * page's `click` listeners have seen it and none canceled it (decision N).
    */
   private readonly handleButtonClick = (event: MouseEvent): void => {
     actAfterClick(event, () => {
@@ -445,7 +445,7 @@ export class MinnowMenuButton extends OpenContractMixin(LitElement) {
       return;
     }
     // Close and focus the button now, before the item's listeners (decision F); the choice
-    // itself waits until the page's listeners have seen the click, and a cancelled click
+    // itself waits until the page's listeners have seen the click, and a canceled click
     // chooses nothing (decision N).
     chooseAfterClick(this, item, this.items, this, event);
     if (!this.keepOpen) this.close(false);

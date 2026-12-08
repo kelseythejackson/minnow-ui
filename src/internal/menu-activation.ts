@@ -56,8 +56,8 @@ export function dispatchSelect(host: HTMLElement, item: MinnowMenuItem): void {
 /**
  * Chooses `item` once `click` has reached the page's listeners (`actAfterClick()`, CLAUDE.md
  * section 5, Button click row): toggles it if it is a checkbox or radio item (`toggleItem()`
- * with `items` and `scope`), then fires `minnow-select` on `host`. A click a page cancelled with
- * `preventDefault()` chooses nothing, as a cancelled click leaves a native checkbox as it was. A
+ * with `items` and `scope`), then fires `minnow-select` on `host`. A click a page canceled with
+ * `preventDefault()` chooses nothing, as a canceled click leaves a native checkbox as it was. A
  * click whose propagation was stopped is chosen just after it, so `checked` and `minnow-select`
  * always agree. Page `click` listeners on the item read `checked` before it changes.
  */

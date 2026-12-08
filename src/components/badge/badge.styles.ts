@@ -144,8 +144,8 @@ export const styles = css`
     display: none;
   }
 
-  /* Corner (decision L): centred on the containing block's block-start, inline-end corner, outlined
-     in the page colour so it separates from what it overlaps (amendment V2). */
+  /* Corner (decision L): centered on the containing block's block-start, inline-end corner, outlined
+     in the page color so it separates from what it overlaps (amendment V2). */
   :host([corner]) {
     position: absolute;
     inset-block-start: 0;

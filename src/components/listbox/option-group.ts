@@ -19,7 +19,7 @@ function notifyParent(group: MinnowOptionGroup): void {
 }
 
 /**
- * A labelled group of `<minnow-option>` elements in a `<minnow-listbox>` (listbox.spec.md decision
+ * A labeled group of `<minnow-option>` elements in a `<minnow-listbox>` (listbox.spec.md decision
  * G). A data element, like `minnow-option`: the listbox reads it and renders its own group, named
  * by its visible heading, in its shadow root, so this element renders nothing. Shared with
  * Select and Combobox later, so it has no parent name. Mirrors the native `optgroup`.

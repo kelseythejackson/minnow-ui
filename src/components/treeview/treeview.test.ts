@@ -399,7 +399,7 @@ describe('minnow-tree keyboard', () => {
     await expect(events.join(' ')).to.equal('open:fruit activate:apple close:fruit');
   });
 
-  it('a cancelled minnow-before-open keeps the branch closed', async () => {
+  it('a canceled minnow-before-open keeps the branch closed', async () => {
     const el = await tree(BIG());
     await enter(el);
     el.addEventListener('minnow-before-open', (e) => e.preventDefault(), { once: true });

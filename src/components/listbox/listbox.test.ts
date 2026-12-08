@@ -188,7 +188,7 @@ describe('minnow-listbox', () => {
       await expect(part(el, 'option').getAttribute('aria-selected')).to.equal('true');
     });
 
-    it('Group: role group labelled by its visible heading, holding its options', async () => {
+    it('Group: role group labeled by its visible heading, holding its options', async () => {
       const el = await listbox(GROUPED);
       const groups = parts(el, 'group');
       await expect(groups.map((g) => g.getAttribute('role')).join()).to.equal('group,group');

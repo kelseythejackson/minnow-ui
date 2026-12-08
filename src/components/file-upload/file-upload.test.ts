@@ -633,7 +633,7 @@ describe('minnow-file-upload keyboard and focus', () => {
     await expect(names(el)).to.equal('b');
   });
 
-  it('a cancelled click on a remove button removes nothing', async () => {
+  it('a canceled click on a remove button removes nothing', async () => {
     const el = await upload(`<minnow-file-upload label="Docs" multiple></minnow-file-upload>`);
     el.files = fileList('a', 'b');
     await el.updateComplete;
@@ -938,19 +938,19 @@ describe('minnow-file-upload styling', () => {
   });
 
   it('keeps a minimum width in a shrink-to-fit parent, capped by a narrower container', async () => {
-    // Inline-size containment gives the host no width of its own: in a centred flex column (the
+    // Inline-size containment gives the host no width of its own: in a centered flex column (the
     // docs site's example frame) it was 0px wide.
-    const centred = await upload(
+    const centered = await upload(
       `<form style="display: flex; flex-direction: column; align-items: center; inline-size: 40rem">
         <minnow-file-upload label="CV"></minnow-file-upload>
       </form>`,
     );
-    await centred.updateComplete;
-    await expect(centred.getBoundingClientRect().width).to.equal(
+    await centered.updateComplete;
+    await expect(centered.getBoundingClientRect().width).to.equal(
       length('var(--minnow-size-file-upload)'),
     );
-    centred.style.setProperty('--minnow-file-upload-min-inline-size', '300px');
-    await expect(centred.getBoundingClientRect().width).to.equal(300);
+    centered.style.setProperty('--minnow-file-upload-min-inline-size', '300px');
+    await expect(centered.getBoundingClientRect().width).to.equal(300);
 
     const narrow = await upload(
       `<div style="display: flex; flex-direction: column; align-items: center; inline-size: 200px">
@@ -1001,7 +1001,7 @@ describe('minnow-file-upload styling', () => {
     await expect(Math.round(button.width)).to.equal(Math.round(zone.width - 2 * padding - 2));
   });
 
-  it('no hint: the status line centres on the icon', async () => {
+  it('no hint: the status line centers on the icon', async () => {
     const el = await sized(`<minnow-file-upload label="Docs"></minnow-file-upload>`);
     const icon = part(el, 'icon').getBoundingClientRect();
     const text = part(el, 'drop-text').getBoundingClientRect();

@@ -881,10 +881,10 @@ export class MinnowCombobox extends OpenContractMixin(
 
   protected override render() {
     const disabled = this.isDisabled;
-    const labelled = this.hasLabel || Boolean(this.label);
+    const labeled = this.hasLabel || Boolean(this.label);
     const active = this.open && this.activeOption ? this.options.indexOf(this.activeOption) : -1;
     return html`<div part="base">
-      <label part="label" for="input" id="label" ?hidden=${!labelled}>
+      <label part="label" for="input" id="label" ?hidden=${!labeled}>
         <slot name="label" @slotchange=${this.handleSlotChange}>${this.label ?? ''}</slot>
       </label>
       <div part="field" @pointerdown=${this.handleFieldPointerdown}>
@@ -919,7 +919,7 @@ export class MinnowCombobox extends OpenContractMixin(
           aria-controls="listbox"
           aria-expanded=${this.open ? 'true' : 'false'}
           aria-label=${this.buttonLabel || nothing}
-          aria-labelledby=${!this.buttonLabel && labelled ? 'label' : nothing}
+          aria-labelledby=${!this.buttonLabel && labeled ? 'label' : nothing}
           ?disabled=${disabled}
           @pointerdown=${this.keepFocus}
           @click=${this.handleButtonClick}
@@ -943,7 +943,7 @@ export class MinnowCombobox extends OpenContractMixin(
         data-align="start"
         data-match-anchor-width
         data-scroll
-        aria-labelledby=${labelled ? 'label' : nothing}
+        aria-labelledby=${labeled ? 'label' : nothing}
         @pointerdown=${this.handleListboxPointerdown}
         @click=${this.handleListboxClick}
       >

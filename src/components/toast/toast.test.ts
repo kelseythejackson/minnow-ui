@@ -662,7 +662,7 @@ describe('minnow-toast keyboard', () => {
     await expect(dialog.open).to.equal(false);
   });
 
-  it('a cancelled Escape keeps the toast open and focus in place, and lets Escape through', async () => {
+  it('a canceled Escape keeps the toast open and focus in place, and lets Escape through', async () => {
     const wrapper = await page(`<minnow-toast id="one" open>One</minnow-toast>`);
     const one = wrapper.querySelector<MinnowToast>('#one')!;
     one.addEventListener('minnow-before-close', (e) => e.preventDefault());
@@ -764,7 +764,7 @@ describe('minnow-toast close events', () => {
     await expect(openInClose).to.equal(false);
   });
 
-  it('cancelling minnow-before-close, or the click, keeps it open', async () => {
+  it('canceling minnow-before-close, or the click, keeps it open', async () => {
     const wrapper = await page(`<minnow-toast id="one" open>One</minnow-toast>`);
     const one = wrapper.querySelector<MinnowToast>('#one')!;
     one.addEventListener('minnow-before-close', (e) => e.preventDefault(), { once: true });
@@ -858,7 +858,7 @@ describe('minnow-toast timing (decision D)', () => {
     await expect((q[toastTimer]().remaining ?? 0) > 5500).to.equal(true);
   });
 
-  it('a cancelled timeout waits a whole duration again', async () => {
+  it('a canceled timeout waits a whole duration again', async () => {
     const region = await setup(
       `<minnow-toast-region><minnow-toast open duration="7000">T</minnow-toast></minnow-toast-region>`,
     );
@@ -1035,7 +1035,7 @@ describe('minnow-toast styling', () => {
     return item;
   }
 
-  const centre = (r: DOMRect): number => r.top + r.height / 2;
+  const center = (r: DOMRect): number => r.top + r.height / 2;
 
   it("uses each tone's tokens for background, text, border, and icon; neutral the raised surface", async () => {
     for (const v of TOAST_VARIANTS) {
@@ -1096,7 +1096,7 @@ describe('minnow-toast styling', () => {
     ]).to.deep.equal(['rgb(1, 2, 3)', '0px', 'rgb(4, 5, 6)']);
   });
 
-  it('the close button is at least 24×24 and, with the icon, centred on the first line', async () => {
+  it('the close button is at least 24×24 and, with the icon, centered on the first line', async () => {
     for (const markup of [
       '<minnow-toast open variant="info">One line.</minnow-toast>',
       '<minnow-toast open variant="info"><span slot="heading">Heading</span>A message under it that runs on.</minnow-toast>',
@@ -1111,8 +1111,8 @@ describe('minnow-toast styling', () => {
       const line = (hasHeading ? heading : part(el, 'message')!).getBoundingClientRect();
       await expect([
         `${close.width >= 24 && close.height >= 24} ${close.width}x${close.height}`,
-        Math.abs(centre(close) - centre(line)) <= 1,
-        Math.abs(centre(icon) - centre(line)) <= 1,
+        Math.abs(center(close) - center(line)) <= 1,
+        Math.abs(center(icon) - center(line)) <= 1,
       ]).to.deep.equal([`true ${close.width}x${close.height}`, true, true]);
     }
   });
@@ -1159,16 +1159,16 @@ describe('minnow-toast styling', () => {
     ]);
   });
 
-  it('places the region the inset from each edge, and centres it', async () => {
+  it('places the region the inset from each edge, and centers it', async () => {
     // Within half a pixel: Firefox lays the region out at fractional positions.
     const at = (a: number) => Math.abs(a - 16) < 0.5;
-    const centred = (r: DOMRect) => Math.abs(r.left - (innerWidth - r.right)) <= 1;
+    const centered = (r: DOMRect) => Math.abs(r.left - (innerWidth - r.right)) <= 1;
     const expected: Record<string, (r: DOMRect) => boolean> = {
       'top-start': (r) => at(r.top) && at(r.left),
-      'top-center': (r) => at(r.top) && centred(r),
+      'top-center': (r) => at(r.top) && centered(r),
       'top-end': (r) => at(r.top) && at(innerWidth - r.right),
       'bottom-start': (r) => at(innerHeight - r.bottom) && at(r.left),
-      'bottom-center': (r) => at(innerHeight - r.bottom) && centred(r),
+      'bottom-center': (r) => at(innerHeight - r.bottom) && centered(r),
       'bottom-end': (r) => at(innerHeight - r.bottom) && at(innerWidth - r.right),
     };
     for (const p of TOAST_PLACEMENTS) {
@@ -1577,8 +1577,8 @@ describe('minnow-toast-region keeps the focused element visible (amendment S1)',
     return `${part(region, 'base')!.dataset.block}:${region.matches(':state(flipped)')}`;
   };
 
-  /** What is drawn at the centre of the field: itself, or the toast over it. */
-  const atCentre = (el: Element): string => {
+  /** What is drawn at the center of the field: itself, or the toast over it. */
+  const atCenter = (el: Element): string => {
     const r = el.getBoundingClientRect();
     return document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2)?.localName ?? '';
   };
@@ -1590,10 +1590,10 @@ describe('minnow-toast-region keeps the focused element visible (amendment S1)',
       'placement="bottom-center"',
     );
     const low = wrapper.querySelector<HTMLInputElement>('#low')!;
-    await expect(atCentre(low)).to.equal('minnow-toast');
+    await expect(atCenter(low)).to.equal('minnow-toast');
     low.focus();
     await frames();
-    await expect([state(wrapper), atCentre(low)].join()).to.equal('top:true,input');
+    await expect([state(wrapper), atCenter(low)].join()).to.equal('top:true,input');
     wrapper.querySelector<HTMLButtonElement>('#top')!.focus();
     await frames();
     await expect(state(wrapper)).to.equal('bottom:false');

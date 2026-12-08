@@ -41,7 +41,7 @@ export const styles = css`
     display: block;
     container: minnow-file-upload / inline-size;
     /* Inline-size containment gives the host no width of its own, so a shrink-to-fit parent
-       (a centred flex column) made it 0px wide: keep a minimum, capped by the container. */
+       (a centered flex column) made it 0px wide: keep a minimum, capped by the container. */
     min-inline-size: min(
       var(--minnow-file-upload-min-inline-size, var(--minnow-size-file-upload)),
       100%
@@ -253,7 +253,7 @@ export const styles = css`
     overflow-wrap: anywhere;
   }
 
-  /* With no hint, the status line takes both rows and centres on the icon. */
+  /* With no hint, the status line takes both rows and centers on the icon. */
   [part='drop-zone']:has([part='hint'][hidden]) [part='drop-text'] {
     grid-row: 2 / 4;
     align-self: center;

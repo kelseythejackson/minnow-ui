@@ -17,12 +17,12 @@ request the same day.
 
 | #   | Assumption                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     | Why                                              |
 | --- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------ |
-| 1   | Brand colours are Minnow's "Loft" palette as built in `tokens.css`. No product brand overrides.                                                                                                                                                                                                                                                                                                                                                                                                | `docs/decisions.md`                              |
+| 1   | Brand colors are Minnow's "Loft" palette as built in `tokens.css`. No product brand overrides.                                                                                                                                                                                                                                                                                                                                                                                                 | `docs/decisions.md`                              |
 | 2   | Font: the page's own (the message inherits it). The mockup uses **SF Pro**, as every Minnow mockup does.                                                                                                                                                                                                                                                                                                                                                                                       | CLAUDE.md section 4                              |
 | 3   | Target devices: desktop and tablet with a pointer, phones with touch. The narrow layout starts below `40em` (640px), the utilities' `sm` breakpoint, measured on the viewport (the region is fixed to the viewport, so a container query has nothing to measure).                                                                                                                                                                                                                              | `src/utilities/layout.css`; spec "Narrow layout" |
 | 4   | `tokens.css` wins over the Figma "Default style / 3 Loft" variables where they differ (recorded in `file-upload.visual.md` and `tag.visual.md`). Layers are bound to Loft variables only where values match.                                                                                                                                                                                                                                                                                   | `docs/decisions.md`                              |
-| 5   | The toast's layout follows Alert's: icon at the inline start, then the heading and message; the close button at the inline end. **The icon and the close button are centred on the first line of text**: the icon's box is one line tall (`1lh` of that line: 24px for a message line, 20px when the heading comes first), and the close button's 24px box is centred on the same line; actions in a row under the message, aligned with the text's start.                                     | Consistency with `minnow-alert`                  |
-| 6   | The close button follows Dialog's close button (24×24 minimum, 16px × icon, `--minnow-radius-button`, pulled 4px into the inline-end padding; not pulled at the block start, so it stays centred on the first line) except its hover: **the button fills with the toast's text colour and the × takes the toast's background**, as Tag's remove button (Tag V1). Dialog's `--minnow-color-surface-hover` is 1.06–1.13:1 against every toast background. **New, needs approval** (open item 1). | Computed contrast, section 6.1                   |
+| 5   | The toast's layout follows Alert's: icon at the inline start, then the heading and message; the close button at the inline end. **The icon and the close button are centered on the first line of text**: the icon's box is one line tall (`1lh` of that line: 24px for a message line, 20px when the heading comes first), and the close button's 24px box is centered on the same line; actions in a row under the message, aligned with the text's start.                                   | Consistency with `minnow-alert`                  |
+| 6   | The close button follows Dialog's close button (24×24 minimum, 16px × icon, `--minnow-radius-button`, pulled 4px into the inline-end padding; not pulled at the block start, so it stays centered on the first line) except its hover: **the button fills with the toast's text color and the × takes the toast's background**, as Tag's remove button (Tag V1). Dialog's `--minnow-color-surface-hover` is 1.06–1.13:1 against every toast background. **New, needs approval** (open item 1). | Computed contrast, section 6.1                   |
 | 7   | **Reduced motion: toasts appear and leave at once, with no fade.** The spec says the slide becomes an opacity fade, but `tokens.css` sets both motion durations to `0ms` under `prefers-reduced-motion` ("no transitions at all"), and Progress's fade uses the loop duration, which a toast doesn't have. **New, needs approval** (open item 2, amends the spec's text).                                                                                                                      | `tokens.css` reduced-motion block                |
 | 8   | Action buttons in every example are `<minnow-button size="s">` (32px, the default dark variant). The docs recommend that; the toast doesn't style its `actions` slot beyond the gap.                                                                                                                                                                                                                                                                                                           | Author content; spec "Slots"                     |
 | 9   | Neutral toasts have no icon (spec: "none when neutral"). Tones use Alert's four icon shapes at 16px.                                                                                                                                                                                                                                                                                                                                                                                           | `alert.ts` icons                                 |
@@ -40,7 +40,7 @@ request the same day.
 
 ## 2. Visual style guide
 
-### 2.1 Colour (semantic tokens, light / dark)
+### 2.1 Color (semantic tokens, light / dark)
 
 | Role                | Token                                                        | Light                                         | Dark                                          | Used for                                        |
 | ------------------- | ------------------------------------------------------------ | --------------------------------------------- | --------------------------------------------- | ----------------------------------------------- |
@@ -89,37 +89,37 @@ comes from the edge (3.46:1) and the shadow. Forced colors: no shadow (set direc
 
 ### 2.5 Iconography
 
-| Icon      | Where                   | Size                                                                                               | Colour                                                                   |
-| --------- | ----------------------- | -------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
-| Tone icon | `icon` part, first line | 16×16 (`--minnow-control-size`), centred in a box one first-line tall (24px message, 20px heading) | `--minnow-toast-icon-color` → tone icon                                  |
-| ×         | `close` part            | 16×16 in the 24×24 button                                                                          | `--minnow-toast-close-color` (new) → toast text; hover: toast background |
+| Icon      | Where                   | Size                                                                                                | Color                                                                    |
+| --------- | ----------------------- | --------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| Tone icon | `icon` part, first line | 16×16 (`--minnow-control-size`), centered in a box one first-line tall (24px message, 20px heading) | `--minnow-toast-icon-color` → tone icon                                  |
+| ×         | `close` part            | 16×16 in the 24×24 button                                                                           | `--minnow-toast-close-color` (new) → toast text; hover: toast background |
 
 House style: outline, 16×16 viewBox, 1.5 stroke, round caps, `currentColor`, `aria-hidden`. The
 four tone icons are Alert's shapes (circle-i, circle-check, triangle, octagon-×), so the tone is
-never colour alone. The × is Dialog's. Neither mirrors in right-to-left.
+never color alone. The × is Dialog's. Neither mirrors in right-to-left.
 
 ## 3. Component states
 
-| State                 | Toast (`base`)                                                               | Close button (`close`)                                                        | Notes                                                                                                                                      |
-| --------------------- | ---------------------------------------------------------------------------- | ----------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| Default               | Tone background, text, 1px edge, raised shadow                               | Transparent, × in toast text colour                                           | Timed (6s) unless `actions` has content                                                                                                    |
-| Hover (toast)         | Unchanged                                                                    | —                                                                             | Pauses every timer (`:state(paused)`, no visible change, assumption 10)                                                                    |
-| Hover (close)         | Unchanged                                                                    | Filled with the toast's text colour; × in the toast background (assumption 6) | Pointer only (`@media (hover: hover)`)                                                                                                     |
-| Focus (focus-visible) | Unchanged                                                                    | 2px ring, 2px offset, `--minnow-focus-ring-color`, 6px radius                 | The ring stays inside the toast's padding (4px past a button pulled 4px in at the inline end; 1px clear of the padding at the block start) |
-| Active (pressed)      | Unchanged                                                                    | As hover                                                                      |                                                                                                                                            |
-| Disabled              | None of its own                                                              | —                                                                             | A toast has nothing to disable; close it instead                                                                                           |
-| Loading               | None of its own                                                              | —                                                                             | Progress is a non-goal                                                                                                                     |
-| Error                 | `variant="danger"`, usually with `assertive`                                 | —                                                                             | A tone, not a validity state                                                                                                               |
-| With heading          | Heading (label md) above the message, 4px apart                              | —                                                                             | The close button's name uses the heading (decision G)                                                                                      |
-| With actions          | Actions row under the message, 12px below                                    | —                                                                             | Never times out                                                                                                                            |
-| Queued                | Not drawn (`display: none` until its turn)                                   | —                                                                             | `:state(queued)`                                                                                                                           |
-| Entering / leaving    | Slides 16px from the region's edge and fades in, 200ms; leaves fading, 200ms | —                                                                             | Reduced motion: at once (assumption 7)                                                                                                     |
-| Focus moved by F8     | Unchanged                                                                    | Ring on the first action, else the close button                               | Drawn in row 02                                                                                                                            |
+| State                 | Toast (`base`)                                                               | Close button (`close`)                                                       | Notes                                                                                                                                      |
+| --------------------- | ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| Default               | Tone background, text, 1px edge, raised shadow                               | Transparent, × in toast text color                                           | Timed (6s) unless `actions` has content                                                                                                    |
+| Hover (toast)         | Unchanged                                                                    | —                                                                            | Pauses every timer (`:state(paused)`, no visible change, assumption 10)                                                                    |
+| Hover (close)         | Unchanged                                                                    | Filled with the toast's text color; × in the toast background (assumption 6) | Pointer only (`@media (hover: hover)`)                                                                                                     |
+| Focus (focus-visible) | Unchanged                                                                    | 2px ring, 2px offset, `--minnow-focus-ring-color`, 6px radius                | The ring stays inside the toast's padding (4px past a button pulled 4px in at the inline end; 1px clear of the padding at the block start) |
+| Active (pressed)      | Unchanged                                                                    | As hover                                                                     |                                                                                                                                            |
+| Disabled              | None of its own                                                              | —                                                                            | A toast has nothing to disable; close it instead                                                                                           |
+| Loading               | None of its own                                                              | —                                                                            | Progress is a non-goal                                                                                                                     |
+| Error                 | `variant="danger"`, usually with `assertive`                                 | —                                                                            | A tone, not a validity state                                                                                                               |
+| With heading          | Heading (label md) above the message, 4px apart                              | —                                                                            | The close button's name uses the heading (decision G)                                                                                      |
+| With actions          | Actions row under the message, 12px below                                    | —                                                                            | Never times out                                                                                                                            |
+| Queued                | Not drawn (`display: none` until its turn)                                   | —                                                                            | `:state(queued)`                                                                                                                           |
+| Entering / leaving    | Slides 16px from the region's edge and fades in, 200ms; leaves fading, 200ms | —                                                                            | Reduced motion: at once (assumption 7)                                                                                                     |
+| Focus moved by F8     | Unchanged                                                                    | Ring on the first action, else the close button                              | Drawn in row 02                                                                                                                            |
 
 Motion: enter is `translate` on the block axis (from below at bottom placements, from above at
 top) plus `opacity`, over `--minnow-toast-motion-duration` → `--minnow-motion-duration-medium`
 (200ms) with `--minnow-motion-easing` (`cubic-bezier(0.2, 0.9, 0.1, 1)`); leave is `opacity`
-only, same duration, then `display: none`. The close button's colours ease over
+only, same duration, then `display: none`. The close button's colors ease over
 `--minnow-motion-duration-short` (120ms). Under `prefers-reduced-motion` both durations are 0
 (assumption 7).
 
@@ -137,9 +137,9 @@ only, same duration, then `display: none`. The close button's colours ease over
 
 | Variant                           | What changes                                                                                                                                    | How                                                       |
 | --------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- |
-| Neutral                           | Default colours, no icon                                                                                                                        | No `variant`                                              |
+| Neutral                           | Default colors, no icon                                                                                                                         | No `variant`                                              |
 | Info / Success / Warning / Danger | Background, text, edge, icon                                                                                                                    | `variant`; token-only `:host([variant='…'])` blocks       |
-| Placement                         | Corner or edge centre; newest last in the DOM and visually (nearest the edge at bottom placements)                                              | `placement` on the region                                 |
+| Placement                         | Corner or edge center; newest last in the DOM and visually (nearest the edge at bottom placements)                                              | `placement` on the region                                 |
 | Light / dark                      | Token values                                                                                                                                    | `data-minnow-theme`, `prefers-color-scheme`               |
 | Density                           | Padding, gaps, width (close target never below 24px)                                                                                            | Component tokens                                          |
 | Right-to-left                     | Icon at the inline start (right), close at the inline end (left); `*-end` placements on the left                                                | Logical properties and insets                             |
@@ -153,7 +153,7 @@ only, same duration, then `display: none`. The close button's colours ease over
 Toast with icon, heading, message, and actions (384px, inline start → end)
 ╭──────────────────────────────────────────────────╮
 │ 16                                            16 │
-│  (i) 12 Heading text                    12 [×]   │  [×] = part="close", 24×24, centred on the first line, pulled 4px in at the end
+│  (i) 12 Heading text                    12 [×]   │  [×] = part="close", 24×24, centered on the first line, pulled 4px in at the end
 │         4                                        │
 │         Message text wraps here and stays        │
 │         aligned with the heading.                │
@@ -161,7 +161,7 @@ Toast with icon, heading, message, and actions (384px, inline start → end)
 │         [ Undo ] 8 [ View ]                      │  part="actions": minnow-button size="s"
 │ 16                                               │
 ╰──────────────────────────────────────────────────╯
- part="base"   (i) = part="icon", 16px centred on the first line
+ part="base"   (i) = part="icon", 16px centered on the first line
                part="message" (role=status) wraps heading + content
 
 Neutral, message only (no icon)
@@ -200,20 +200,20 @@ Focus on the close button (ring 2px, offset 2px; stays inside the 16px padding)
 
 ### 6.1 Contrast (computed from the token values, WCAG 2.2)
 
-| Pair                                                                     | Light                            | Dark                             | Needs                                   |
-| ------------------------------------------------------------------------ | -------------------------------- | -------------------------------- | --------------------------------------- |
-| Text on toast — neutral                                                  | 15.10                            | 13.60                            | 4.5:1                                   |
-| Text on toast — info / success / warning / danger                        | 7.85 / 7.41 / 7.38 / 6.26        | 9.42 / 9.94 / 9.83 / 7.36        | 4.5:1                                   |
-| Icon on toast — info / success / warning / danger                        | 5.71 / 4.93 / 4.84 / 4.53        | 7.11 / 7.30 / 8.03 / 5.12        | 3:1 (graphic)                           |
-| × on toast (toast text colour)                                           | as text: ≥ 6.26                  | as text: ≥ 7.36                  | 3:1                                     |
-| Close hover fill against toast (text colour on background, assumption 6) | ≥ 6.26                           | ≥ 7.36                           | perceptible                             |
-| × on the hover fill (background on text colour)                          | ≥ 6.26                           | ≥ 7.36                           | 3:1                                     |
-| Close hover with `surface-hover` (Dialog's, not used)                    | 1.06–1.10                        | 1.06–1.13                        | perceptible: fails, hence assumption 6  |
-| Focus ring on toast — neutral / info / success / warning / danger        | 4.98 / 4.87 / 4.93 / 5.02 / 4.89 | 7.70 / 7.29 / 7.30 / 7.22 / 7.36 | 3:1                                     |
-| Toast edge on page — neutral / info / success / warning / danger         | 3.46 / 6.43 / 5.48 / 5.29 / 5.08 | 4.15 / 8.34 / 8.54 / 9.50 / 5.94 | not required; gives the toast its shape |
-| Toast background on page — all                                           | 1.09–1.13                        | 1.11–1.18                        | — (edge and shadow give the shape)      |
-| Action button (Button default) on toast — all                            | 14.45–14.90                      | 12.75–13.60                      | 3:1 (component)                         |
-| Action label on button                                                   | 16.27                            | 15.08                            | 4.5:1                                   |
+| Pair                                                                    | Light                            | Dark                             | Needs                                   |
+| ----------------------------------------------------------------------- | -------------------------------- | -------------------------------- | --------------------------------------- |
+| Text on toast — neutral                                                 | 15.10                            | 13.60                            | 4.5:1                                   |
+| Text on toast — info / success / warning / danger                       | 7.85 / 7.41 / 7.38 / 6.26        | 9.42 / 9.94 / 9.83 / 7.36        | 4.5:1                                   |
+| Icon on toast — info / success / warning / danger                       | 5.71 / 4.93 / 4.84 / 4.53        | 7.11 / 7.30 / 8.03 / 5.12        | 3:1 (graphic)                           |
+| × on toast (toast text color)                                           | as text: ≥ 6.26                  | as text: ≥ 7.36                  | 3:1                                     |
+| Close hover fill against toast (text color on background, assumption 6) | ≥ 6.26                           | ≥ 7.36                           | perceptible                             |
+| × on the hover fill (background on text color)                          | ≥ 6.26                           | ≥ 7.36                           | 3:1                                     |
+| Close hover with `surface-hover` (Dialog's, not used)                   | 1.06–1.10                        | 1.06–1.13                        | perceptible: fails, hence assumption 6  |
+| Focus ring on toast — neutral / info / success / warning / danger       | 4.98 / 4.87 / 4.93 / 5.02 / 4.89 | 7.70 / 7.29 / 7.30 / 7.22 / 7.36 | 3:1                                     |
+| Toast edge on page — neutral / info / success / warning / danger        | 3.46 / 6.43 / 5.48 / 5.29 / 5.08 | 4.15 / 8.34 / 8.54 / 9.50 / 5.94 | not required; gives the toast its shape |
+| Toast background on page — all                                          | 1.09–1.13                        | 1.11–1.18                        | — (edge and shadow give the shape)      |
+| Action button (Button default) on toast — all                           | 14.45–14.90                      | 12.75–13.60                      | 3:1 (component)                         |
+| Action label on button                                                  | 16.27                            | 15.08                            | 4.5:1                                   |
 
 ### 6.2 Focus indicator
 
@@ -222,7 +222,7 @@ Focus on the close button (ring 2px, offset 2px; stays inside the 16px padding)
 - 3:1 or more against every toast background, light and dark (6.1); the ring sits on the toast,
   never on the page.
 - Action buttons draw their own ring (Button's), on the same toast backgrounds.
-- Forced colors: the browser forces the outline colour; the ring still shows.
+- Forced colors: the browser forces the outline color; the ring still shows.
 
 ### 6.3 Targets
 
@@ -280,10 +280,10 @@ Parts for `::part()`: region `base`; toast `base`, `icon`, `message`, `heading`,
    `--minnow-toast-close-bg-hover` → `--minnow-toast-fg`, `--minnow-toast-close-color-hover` →
    `--minnow-toast-bg`, `--minnow-toast-close-size` → `--minnow-target-size-min`, and
    `--minnow-toast-focus-ring-color` → `--minnow-focus-ring-color`: the hover fills the button
-   with the text colour and draws the × in the background (≥ 6.26:1), as Tag's remove button.
+   with the text color and draws the × in the background (≥ 6.26:1), as Tag's remove button.
    Dialog's `surface-hover` is 1.06–1.13:1 on every toast. Forced colors: `Highlight` /
    `HighlightText`. Recommendation: adopt. Alternative: Dialog's `surface-hover` with no new
-   colour tokens, leaving a hover nobody can see on a tone.
+   color tokens, leaving a hover nobody can see on a tone.
 2. **Reduced motion (amends the spec's text).** Toasts appear and leave at once under
    `prefers-reduced-motion`, because `tokens.css` zeroes both motion durations there. The spec
    says "an opacity fade" (Progress's rule), which would need its own non-zero duration token.

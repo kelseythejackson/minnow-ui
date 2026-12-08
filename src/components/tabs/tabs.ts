@@ -160,8 +160,8 @@ export class MinnowTabs extends LitElement {
     const tablist = this.renderRoot.querySelector<HTMLElement>('[part="tablist"]');
     if (tablist) {
       const root = this.getRootNode() as Document | ShadowRoot;
-      const labeller = this.labelledby ? root.getElementById?.(this.labelledby) : null;
-      tablist.ariaLabelledByElements = labeller ? [labeller] : null;
+      const labeler = this.labelledby ? root.getElementById?.(this.labelledby) : null;
+      tablist.ariaLabelledByElements = labeler ? [labeler] : null;
     }
   }
 
@@ -283,7 +283,7 @@ export class MinnowTabs extends LitElement {
   }
 
   /**
-   * Selects once the click has reached the page's listeners, and only if none cancelled it, as
+   * Selects once the click has reached the page's listeners, and only if none canceled it, as
    * Button acts (CLAUDE.md section 5, Button click row). A click whose propagation a page stopped
    * on the tab never reaches this listener, so it selects nothing.
    */

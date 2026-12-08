@@ -103,7 +103,7 @@ page's text, write it as the badge's content and cap it yourself.
 ### Dots
 
 `dot` draws a small solid circle. It shows no text, so give it words to read, as content or
-`label`: a colour alone means nothing to many people (WCAG 1.4.1). A dot with neither logs a
+`label`: a color alone means nothing to many people (WCAG 1.4.1). A dot with neither logs a
 warning.
 
 ```html
@@ -118,8 +118,8 @@ warning.
 
 ### On a corner
 
-`corner` puts the badge on the top inline-end corner of its containing block, centred on it, with
-an outline in the page colour so it stands out from what it overlaps. Give the target
+`corner` puts the badge on the top inline-end corner of its containing block, centered on it, with
+an outline in the page color so it stands out from what it overlaps. Give the target
 `position: relative`, and keep it out of any box that clips (`overflow: hidden`). The badge takes
 no pointer events, so it never gets in the way of the control's own clicks.
 
@@ -252,7 +252,7 @@ The overflow text comes from the `badgeOverflow` term ("99+"). Translate it for 
 <minnow-badge class="brand-badge">Pro</minnow-badge>
 ```
 
-Check that your colours keep text at 4.5:1 and a dot at 3:1 against the page.
+Check that your colors keep text at 4.5:1 and a dot at 3:1 against the page.
 
 ## Keyboard
 
@@ -287,7 +287,7 @@ text), `start` and `end` (decorative icons). Parts: `base`, `ring`. Custom state
   its text is read with the rest ("Inbox 3"), so make it read well there. `label` replaces what's
   read, and the shown text is then hidden from screen readers ("Inbox 125 unread", not
   "Inbox 99+").
-- **Not colour alone:** tones aren't announced, and a dot shows no text. Say the meaning in words,
+- **Not color alone:** tones aren't announced, and a dot shows no text. Say the meaning in words,
   and give every dot a `label` or content.
 - **Contrast:** soft badge text is at least 6.26:1, solid at least 5.08:1, and a dot at least
   4.61:1 against the page, in both themes.
@@ -314,4 +314,4 @@ text), `start` and `end` (decorative icons). Parts: `base`, `ring`. Custom state
 - **Don't** put links or controls inside a badge, or make a badge pressable: use a
   [Button](/components/button/) or a [Tag](/components/tag/).
 - **Don't** use attention motion for every change, or as the only sign of one.
-- **Don't** rely on colour alone to tell statuses apart.
+- **Don't** rely on color alone to tell statuses apart.

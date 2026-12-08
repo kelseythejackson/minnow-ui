@@ -847,7 +847,7 @@ describe('minnow-slider axe, more variants', () => {
     await expect(wrapper).to.be.accessible();
   });
 
-  it('passes with hide-value and a formatter, in a labelled group', async () => {
+  it('passes with hide-value and a formatter, in a labeled group', async () => {
     const wrapper = await fixture<HTMLDivElement>(
       html`<div role="group" aria-label="Color"></div>`,
     );

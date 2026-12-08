@@ -328,11 +328,11 @@ export class MinnowSlider extends FormControlMixin(LitElement) {
     const value = this.value;
     const text = this.currentValueText;
     const vertical = this.orientation === 'vertical';
-    const labelled = this.hasLabel || Boolean(this.label);
+    const labeled = this.hasLabel || Boolean(this.label);
     const shown = text ?? String(value);
     return html`<div part="base">
-      <div part="header" ?hidden=${(!labelled || this.hideLabel) && this.hideValue}>
-        <label part="label" for="input" ?hidden=${!labelled}>
+      <div part="header" ?hidden=${(!labeled || this.hideLabel) && this.hideValue}>
+        <label part="label" for="input" ?hidden=${!labeled}>
           <slot name="label" @slotchange=${this.handleSlotChange}>${this.label ?? ''}</slot>
         </label>
         <output part="value" aria-hidden="true" ?hidden=${this.hideValue}>${shown}</output>

@@ -12,7 +12,7 @@ changes B brings).
 
 | #   | Assumption                                                                                                                                                                                                                                                             | Why                                                                                        |
 | --- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
-| 1   | Brand colours are Minnow's "Loft" palette as built in `tokens.css` (emerald action colour, green-tinted neutrals). No product brand overrides.                                                                                                                         | Decided 2026-12-02 (`docs/decisions.md`)                                                   |
+| 1   | Brand colors are Minnow's "Loft" palette as built in `tokens.css` (emerald action color, green-tinted neutrals). No product brand overrides.                                                                                                                           | Decided 2026-12-02 (`docs/decisions.md`)                                                   |
 | 2   | Font: the page's own (components inherit it; CLAUDE.md section 4). The mockup uses **SF Pro**, as every Minnow mockup does.                                                                                                                                            | `tokens.css` sets no body family                                                           |
 | 3   | Target devices: desktop and tablet with a mouse or trackpad, phones with touch (iOS Safari, Android Chrome).                                                                                                                                                           | CLAUDE.md section 2 browser list                                                           |
 | 4   | **`tokens.css` wins over the Figma "Default style / 3 Loft" variables where they differ**: surface and surface-raised (swapped), selected-bg, radius-box (6px in code, 14px in Figma), and type sizes. Layers are bound to Loft variables only where the values match. | `docs/decisions.md`; the drift is a follow-up (section 8)                                  |
@@ -30,7 +30,7 @@ changes B brings).
 
 ## 2. Visual style guide
 
-### 2.1 Colour (semantic tokens, light / dark)
+### 2.1 Color (semantic tokens, light / dark)
 
 | Role                | Token                                     | Light                 | Dark                  | Used for                                                                |
 | ------------------- | ----------------------------------------- | --------------------- | --------------------- | ----------------------------------------------------------------------- |
@@ -98,7 +98,7 @@ Elevation 0: the panel sits in the page like an Input.
 House style: outline, 16×16 viewBox, 1.5 stroke, round caps and joins, `currentColor`,
 `aria-hidden`.
 
-| Icon             | Where                           | Size                    | Colour                     |
+| Icon             | Where                           | Size                    | Color                      |
 | ---------------- | ------------------------------- | ----------------------- | -------------------------- |
 | Upload           | `[part=icon]`, on the icon tile | 24px (20px compact)     | selected-fg                |
 | Remove (×)       | Remove button                   | 16px glyph, 24px target | text-subtle; text on hover |
@@ -109,19 +109,19 @@ set and is hidden from screen readers (the name already ends with it).
 
 ## 3. Component states
 
-| State                 | Panel (`drop-zone`)                                                                  | Header (icon, status line, button)                              | Rows                                                  | Notes                                                       |
-| --------------------- | ------------------------------------------------------------------------------------ | --------------------------------------------------------------- | ----------------------------------------------------- | ----------------------------------------------------------- |
-| Default, empty        | surface, 1px solid border                                                            | Tile selected-bg; "Drop files here"; hint; button primary       | —                                                     | Touch: "No files chosen" (assumption 5)                     |
-| Default, files chosen | Same                                                                                 | "3 files chosen"                                                | Divider above each; extension tile, name, size, ×     | `:state(has-files)`                                         |
-| Hover                 | Border turns action-bg, as Input's field edge; fill unchanged; pointer cursor        | Button hover: action-bg-hover                                   | Remove hover: surface-hover square                    | A click on the panel opens the picker                       |
-| Focus-visible         | Nothing (not focusable)                                                              | 2px surface gap, then a 2px action-bg ring around the button    | Same ring on the focused remove button                | The gap keeps the ring visible on the emerald button        |
-| Active (pressed)      | —                                                                                    | Shadow flattens; action-bg-pressed                              | Remove pressed                                        |                                                             |
-| Drag-over             | selected-bg fill, **2px** action-bg border                                           | Tile turns surface; status "Drop to add 3 files" in selected-fg | Unchanged                                             | Width and text change, not colour alone; `:state(dragover)` |
-| Disabled              | disabled-bg, border-subtle                                                           | Text disabled-fg; Button disabled                               | Text disabled-fg; remove disabled                     | Drops swallowed                                             |
-| Loading               | **None of its own** (decision H). Before definition, `mn-defined` reserves the space | —                                                               | —                                                     | Upload progress is the page's (recipe)                      |
-| Error (user-invalid)  | **2px** danger-border                                                                | Unchanged                                                       | —                                                     | Error row under the panel; `aria-invalid` on the button     |
-| Rejected files        | Unchanged                                                                            | Unchanged                                                       | danger-bg rows after the files, error icon and reason | Cleared on the next change; announced                       |
-| Single file chosen    | Same                                                                                 | "1 file chosen"; button "Replace file"                          | One row                                               | Without `multiple`                                          |
+| State                 | Panel (`drop-zone`)                                                                  | Header (icon, status line, button)                              | Rows                                                  | Notes                                                      |
+| --------------------- | ------------------------------------------------------------------------------------ | --------------------------------------------------------------- | ----------------------------------------------------- | ---------------------------------------------------------- |
+| Default, empty        | surface, 1px solid border                                                            | Tile selected-bg; "Drop files here"; hint; button primary       | —                                                     | Touch: "No files chosen" (assumption 5)                    |
+| Default, files chosen | Same                                                                                 | "3 files chosen"                                                | Divider above each; extension tile, name, size, ×     | `:state(has-files)`                                        |
+| Hover                 | Border turns action-bg, as Input's field edge; fill unchanged; pointer cursor        | Button hover: action-bg-hover                                   | Remove hover: surface-hover square                    | A click on the panel opens the picker                      |
+| Focus-visible         | Nothing (not focusable)                                                              | 2px surface gap, then a 2px action-bg ring around the button    | Same ring on the focused remove button                | The gap keeps the ring visible on the emerald button       |
+| Active (pressed)      | —                                                                                    | Shadow flattens; action-bg-pressed                              | Remove pressed                                        |                                                            |
+| Drag-over             | selected-bg fill, **2px** action-bg border                                           | Tile turns surface; status "Drop to add 3 files" in selected-fg | Unchanged                                             | Width and text change, not color alone; `:state(dragover)` |
+| Disabled              | disabled-bg, border-subtle                                                           | Text disabled-fg; Button disabled                               | Text disabled-fg; remove disabled                     | Drops swallowed                                            |
+| Loading               | **None of its own** (decision H). Before definition, `mn-defined` reserves the space | —                                                               | —                                                     | Upload progress is the page's (recipe)                     |
+| Error (user-invalid)  | **2px** danger-border                                                                | Unchanged                                                       | —                                                     | Error row under the panel; `aria-invalid` on the button    |
+| Rejected files        | Unchanged                                                                            | Unchanged                                                       | danger-bg rows after the files, error icon and reason | Cleared on the next change; announced                      |
+| Single file chosen    | Same                                                                                 | "1 file chosen"; button "Replace file"                          | One row                                               | Without `multiple`                                         |
 
 Motion: border and fill changes ease over `--minnow-motion-duration-short`, zeroed by reduced
 motion. Nothing moves or scales.
@@ -144,7 +144,7 @@ what tells files apart. Reflow holds at 320px and 400% zoom.
 
 | Variant               | What changes                                                                                                                 | How                                                  |
 | --------------------- | ---------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------- |
-| Light / dark          | Every colour, from the semantic tokens                                                                                       | `data-minnow-theme` or `prefers-color-scheme`        |
+| Light / dark          | Every color, from the semantic tokens                                                                                        | `data-minnow-theme` or `prefers-color-scheme`        |
 | Comfortable / compact | Header 16 → 8 / 12px, tiles 40 → 32px and 32 → 28px, rows 8 → 4px, size beside the name. Button and remove targets unchanged | Component tokens (no attribute; CLAUDE.md section 6) |
 | Single / multiple     | Text only: "Choose file" / "Replace file", "Drop a file here"                                                                | `multiple`                                           |
 | Button only           | No border, padding, icon, or status                                                                                          | Parts recipe (decision C)                            |
@@ -216,7 +216,7 @@ Dividers are decorative: each row's text and remove button identify it.
 ### 6.2 Focus indicator
 
 On `:focus-visible` only, on "Choose files" and each remove button: a 2px gap in the surface
-colour, then a 2px `--minnow-focus-ring-color` ring (an outline with a 2px offset). Forced colors:
+color, then a 2px `--minnow-focus-ring-color` ring (an outline with a 2px offset). Forced colors:
 `Highlight`. The panel isn't focusable.
 
 ### 6.3 Targets
@@ -229,7 +229,7 @@ colour, then a 2px `--minnow-focus-ring-color` ring (an outline with a 2px offse
 
 ### 6.4 Also
 
-- State never by colour alone: drag-over and error change the border width; drag-over changes the
+- State never by color alone: drag-over and error change the border width; drag-over changes the
   text; errors add an icon.
 - Announcements (spec): "2 files added", "site-photo.png removed", refusals, through the status
   region. The status line is visible text, not a live region, so nothing is announced twice.
@@ -262,7 +262,7 @@ breakpoint isn't a token (a custom property can't feed a container query).
   `--minnow-file-upload-error-*` (CLAUDE.md section 4), falling back to body-sm as drawn.
 - A minimum width, `--minnow-file-upload-min-inline-size` → `--minnow-size-file-upload` (20rem),
   capped at the container's width (added 2026-12-05, after the docs site). The host's width
-  container gives it no width of its own, so in a shrink-to-fit parent (a centred flex column)
+  container gives it no width of its own, so in a shrink-to-fit parent (a centered flex column)
   it was 0px wide and the error wrapped one letter per line.
 
 ## 8. Open items

@@ -13,19 +13,19 @@ follow-up.
 
 ## Assumptions (confirm)
 
-| #   | Assumption                                                                                                                                                                                                                                                                                                                                                                                                        | Why                                                 |
-| --- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------- |
-| 1   | Brand colours are Minnow's "Loft" palette as built in `tokens.css`. No product brand overrides.                                                                                                                                                                                                                                                                                                                   | `docs/decisions.md`                                 |
-| 2   | Font: the page's own (components inherit it). The mockup uses **SF Pro**, as every Minnow mockup does.                                                                                                                                                                                                                                                                                                            | CLAUDE.md section 4                                 |
-| 3   | Target devices: desktop and tablet with a pointer, phones with touch. The tag has no layout of its own to change between them; the group wraps.                                                                                                                                                                                                                                                                   | CLAUDE.md section 2                                 |
-| 4   | `tokens.css` wins over the Figma "Default style / 3 Loft" variables where they differ (surface and surface-raised swapped, selected-bg, radius-box, type sizes; recorded in `file-upload.visual.md`). Layers are bound to Loft variables only where values match.                                                                                                                                                 | `docs/decisions.md`                                 |
-| 5   | The spec's "**verify**" border-width token exists: `--minnow-border-width` (1px). No amendment needed.                                                                                                                                                                                                                                                                                                            | `tokens.css` line 336                               |
-| 6   | **Remove button hover and active: the button fills with the tag's text colour and the × takes the tag's background** (an inverted circle), in every tone. The spec's `--minnow-color-surface-hover` is 1.06–1.13:1 against the tag backgrounds, so the hover is almost invisible. **New, needs approval** (open item 1).                                                                                          | Computed contrast, section 6.1                      |
-| 7   | **The neutral tag's edge is `--minnow-color-border`, not `--minnow-color-border-subtle`.** The subtle border is 1.37:1 (light) / 1.40:1 (dark) on the page, so a neutral tag on a white page has almost no shape, while every tone's border is 5:1 or more. **New, needs approval** (open item 2).                                                                                                                | Computed contrast, section 6.1                      |
-| 8   | The × is the house icon style: 16×16 viewBox, 1.5 stroke, round caps, `currentColor`, `aria-hidden`, drawn at `--minnow-size-icon-inline` (0.875em, 12.25px with 14px text) inside the 24×24 button.                                                                                                                                                                                                              | `src/internal/field.ts` icon style                  |
-| 9   | Pressed (active) looks the same as hover; there is no separate pressed token.                                                                                                                                                                                                                                                                                                                                     | A 24px button needs no third state to be understood |
-| 10  | The Figma page draws colours from `tokens.css`; layers are bound to Loft variables only where both modes match (surface-hover, border, border-subtle, focus-ring, danger-\*, info-bg/fg, success-bg, warning-bg/fg). Loft's tone borders, success-fg, disabled colours, dark text, and surfaces drift and are not bound. The right-to-left example uses Noto Sans Arabic (SF Arabic isn't available in the file). | `docs/decisions.md`; follow-up open item 4          |
-| 11  | The earlier "Tag – structure explorations" page (Figma) proposed a 44×44 Remove target and focus going to an "Add skill" button after the last removal. The approved spec supersedes both: a 24×24 target (WCAG 2.5.8) and focus on the group (decision E).                                                                                                                                                       | `tag.spec.md`                                       |
+| #   | Assumption                                                                                                                                                                                                                                                                                                                                                                                                      | Why                                                 |
+| --- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------- |
+| 1   | Brand colors are Minnow's "Loft" palette as built in `tokens.css`. No product brand overrides.                                                                                                                                                                                                                                                                                                                  | `docs/decisions.md`                                 |
+| 2   | Font: the page's own (components inherit it). The mockup uses **SF Pro**, as every Minnow mockup does.                                                                                                                                                                                                                                                                                                          | CLAUDE.md section 4                                 |
+| 3   | Target devices: desktop and tablet with a pointer, phones with touch. The tag has no layout of its own to change between them; the group wraps.                                                                                                                                                                                                                                                                 | CLAUDE.md section 2                                 |
+| 4   | `tokens.css` wins over the Figma "Default style / 3 Loft" variables where they differ (surface and surface-raised swapped, selected-bg, radius-box, type sizes; recorded in `file-upload.visual.md`). Layers are bound to Loft variables only where values match.                                                                                                                                               | `docs/decisions.md`                                 |
+| 5   | The spec's "**verify**" border-width token exists: `--minnow-border-width` (1px). No amendment needed.                                                                                                                                                                                                                                                                                                          | `tokens.css` line 336                               |
+| 6   | **Remove button hover and active: the button fills with the tag's text color and the × takes the tag's background** (an inverted circle), in every tone. The spec's `--minnow-color-surface-hover` is 1.06–1.13:1 against the tag backgrounds, so the hover is almost invisible. **New, needs approval** (open item 1).                                                                                         | Computed contrast, section 6.1                      |
+| 7   | **The neutral tag's edge is `--minnow-color-border`, not `--minnow-color-border-subtle`.** The subtle border is 1.37:1 (light) / 1.40:1 (dark) on the page, so a neutral tag on a white page has almost no shape, while every tone's border is 5:1 or more. **New, needs approval** (open item 2).                                                                                                              | Computed contrast, section 6.1                      |
+| 8   | The × is the house icon style: 16×16 viewBox, 1.5 stroke, round caps, `currentColor`, `aria-hidden`, drawn at `--minnow-size-icon-inline` (0.875em, 12.25px with 14px text) inside the 24×24 button.                                                                                                                                                                                                            | `src/internal/field.ts` icon style                  |
+| 9   | Pressed (active) looks the same as hover; there is no separate pressed token.                                                                                                                                                                                                                                                                                                                                   | A 24px button needs no third state to be understood |
+| 10  | The Figma page draws colors from `tokens.css`; layers are bound to Loft variables only where both modes match (surface-hover, border, border-subtle, focus-ring, danger-\*, info-bg/fg, success-bg, warning-bg/fg). Loft's tone borders, success-fg, disabled colors, dark text, and surfaces drift and are not bound. The right-to-left example uses Noto Sans Arabic (SF Arabic isn't available in the file). | `docs/decisions.md`; follow-up open item 4          |
+| 11  | The earlier "Tag – structure explorations" page (Figma) proposed a 44×44 Remove target and focus going to an "Add skill" button after the last removal. The approved spec supersedes both: a 24×24 target (WCAG 2.5.8) and focus on the group (decision E).                                                                                                                                                     | `tag.spec.md`                                       |
 
 ## 1. Component overview
 
@@ -38,7 +38,7 @@ follow-up.
 
 ## 2. Visual style guide
 
-### 2.1 Colour (semantic tokens, light / dark)
+### 2.1 Color (semantic tokens, light / dark)
 
 | Role                | Token                                                 | Light                             | Dark                              | Used for                                            |
 | ------------------- | ----------------------------------------------------- | --------------------------------- | --------------------------------- | --------------------------------------------------- |
@@ -68,7 +68,7 @@ site) doesn't make it taller than 24px (CLAUDE.md section 5, "Button (sizes)").
 | `--minnow-space-2` | 8px   | Tag inline padding (start, and end when not removable); gap between tags, both axes        |
 | `--minnow-space-1` | 4px   | Gap between `start` icon, text, and remove button                                          |
 | —                  | 0     | Inline-end padding when removable: the 24px button's own circle is the end of the tag      |
-| —                  | 0     | Block padding: `min-block-size` 24px centres one line (17.5px); wrapped lines grow the tag |
+| —                  | 0     | Block padding: `min-block-size` 24px centers one line (17.5px); wrapped lines grow the tag |
 
 ### 2.4 Radius, borders, shadows, elevation
 
@@ -84,7 +84,7 @@ forced-colors shadow defect, CLAUDE.md section 5).
 
 ### 2.5 Iconography
 
-| Icon   | Where                     | Size                        | Colour                                                        |
+| Icon   | Where                     | Size                        | Color                                                         |
 | ------ | ------------------------- | --------------------------- | ------------------------------------------------------------- |
 | ×      | `remove-icon` in `remove` | 0.875em (12.25px) in 24×24  | `--minnow-tag-remove-color` → tag text; hover: tag background |
 | Author | `start` slot              | Author's (docs use 0.875em) | `currentColor` (tag text)                                     |
@@ -94,20 +94,20 @@ mirror in right-to-left.
 
 ## 3. Component states
 
-| State                 | Tag (`base`)                                                                  | Remove button (`remove`)                                               | Notes                                                                                                          |
-| --------------------- | ----------------------------------------------------------------------------- | ---------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
-| Default               | Tone background, text, 1px edge                                               | Transparent circle, × in tag text colour                               | Fixed tags (no `removable`) have no button and 8px end padding                                                 |
-| Hover                 | Unchanged                                                                     | Circle filled with tag text colour; × in tag background (assumption 6) | Pointer only; the tag itself has no hover (it does nothing)                                                    |
-| Focus (focus-visible) | Unchanged                                                                     | 2px ring, 2px offset, `--minnow-focus-ring-color`, round               | The ring reaches 4px past the tag's edge, onto the page                                                        |
-| Active (pressed)      | Unchanged                                                                     | As hover (assumption 9)                                                |                                                                                                                |
-| Disabled              | Disabled background and text; tone dropped; edge `--minnow-color-disabled-fg` | × in disabled text colour; no hover; out of the Tab order (native)     | Not shown by colour alone: the button is gone from Tab and has no hover; text stays 4.7:1                      |
-| Loading               | None of its own                                                               | —                                                                      | A page confirming removal with a server leaves the tag as is                                                   |
-| Error                 | None of its own                                                               | —                                                                      | `variant="danger"` is a tone, not a validity state                                                             |
-| In a group            | No visual change (`:state(in-group)` is a hook for authors)                   | —                                                                      |                                                                                                                |
-| After removal         | Gone (the page removed it); the next tag's button shows the focus ring        | —                                                                      | The group's status region is visually hidden                                                                   |
-| Last tag removed      | —                                                                             | —                                                                      | The group takes focus: its own ring around the whole row (Focus rules, spec decision E); drawn in Figma row 05 |
+| State                 | Tag (`base`)                                                                  | Remove button (`remove`)                                              | Notes                                                                                                          |
+| --------------------- | ----------------------------------------------------------------------------- | --------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| Default               | Tone background, text, 1px edge                                               | Transparent circle, × in tag text color                               | Fixed tags (no `removable`) have no button and 8px end padding                                                 |
+| Hover                 | Unchanged                                                                     | Circle filled with tag text color; × in tag background (assumption 6) | Pointer only; the tag itself has no hover (it does nothing)                                                    |
+| Focus (focus-visible) | Unchanged                                                                     | 2px ring, 2px offset, `--minnow-focus-ring-color`, round              | The ring reaches 4px past the tag's edge, onto the page                                                        |
+| Active (pressed)      | Unchanged                                                                     | As hover (assumption 9)                                               |                                                                                                                |
+| Disabled              | Disabled background and text; tone dropped; edge `--minnow-color-disabled-fg` | × in disabled text color; no hover; out of the Tab order (native)     | Not shown by color alone: the button is gone from Tab and has no hover; text stays 4.7:1                       |
+| Loading               | None of its own                                                               | —                                                                     | A page confirming removal with a server leaves the tag as is                                                   |
+| Error                 | None of its own                                                               | —                                                                     | `variant="danger"` is a tone, not a validity state                                                             |
+| In a group            | No visual change (`:state(in-group)` is a hook for authors)                   | —                                                                     |                                                                                                                |
+| After removal         | Gone (the page removed it); the next tag's button shows the focus ring        | —                                                                     | The group's status region is visually hidden                                                                   |
+| Last tag removed      | —                                                                             | —                                                                     | The group takes focus: its own ring around the whole row (Focus rules, spec decision E); drawn in Figma row 05 |
 
-Motion: the remove button's background and × colour ease over `--minnow-motion-duration-short`
+Motion: the remove button's background and × color ease over `--minnow-motion-duration-short`
 (120ms) with `--minnow-motion-easing`; reduced motion zeroes the duration. Nothing else moves.
 
 The group's ring when it takes focus (last tag removed) uses the same focus ring tokens on the
@@ -122,7 +122,7 @@ the group a temporary `tabindex` but draws no ring for it.
 | ------- | ---------- | --------------------------------------------------------------------------------------------------- |
 | Desktop | ≥ 1024px   | One or two rows of tags; 8px gaps                                                                   |
 | Tablet  | 768–1023px | As desktop; more wrapping                                                                           |
-| Mobile  | 320–767px  | Tags wrap; a tag longer than the row wraps its own text, growing taller, button at the block centre |
+| Mobile  | 320–767px  | Tags wrap; a tag longer than the row wraps its own text, growing taller, button at the block center |
 
 No breakpoints or container queries: the group is `display: flex; flex-wrap: wrap`, and the tag's
 `max-inline-size: 100%` lets its text wrap.
@@ -131,7 +131,7 @@ No breakpoints or container queries: the group is `display: flex; flex-wrap: wra
 
 | Variant                           | What changes                                                                                                                   | How                                                       |
 | --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------- |
-| Neutral                           | Default colours                                                                                                                | No `variant`                                              |
+| Neutral                           | Default colors                                                                                                                 | No `variant`                                              |
 | Info / Success / Warning / Danger | Background, text, edge                                                                                                         | `variant`; token-only `:host([variant='…'])` blocks       |
 | Fixed                             | No remove button; 8px inline-end padding                                                                                       | No `removable`                                            |
 | With icon                         | `start` area before the text                                                                                                   | `start` slot                                              |
@@ -184,7 +184,7 @@ Narrow (320px): a long tag wraps its text
 | --------------------------------------------------------------- | -------------------------------- | -------------------------------- | ----------------------------------------- |
 | Text on tag — neutral                                           | 15.10:1                          | 13.60:1                          | 4.5:1                                     |
 | Text on tag — info / success / warning / danger                 | 7.85 / 7.41 / 7.38 / 6.26        | 9.42 / 9.94 / 9.83 / 7.36        | 4.5:1                                     |
-| × on tag (same colours as the text)                             | as above                         | as above                         | 3:1 (graphic)                             |
+| × on tag (same colors as the text)                              | as above                         | as above                         | 3:1 (graphic)                             |
 | × on hover circle (tag background on tag text, assumption 6)    | as text: ≥ 6.26                  | as text: ≥ 7.36                  | 3:1                                       |
 | Hover circle against tag (tag text on tag background)           | ≥ 6.26                           | ≥ 7.36                           | perceptible                               |
 | Hover circle `surface-hover` against tag (spec as drafted)      | 1.06–1.10                        | 1.06–1.13                        | perceptible: fails, hence assumption 6    |
@@ -205,7 +205,7 @@ having a visible shape, not about a requirement.
   button, through `--minnow-tag-focus-ring-*` falling back to `--minnow-focus-ring-*` (Button's
   rule). Round, following the button's radius.
 - 3:1 or more against every tag background and the page, light and dark (6.1).
-- Forced colors: the outline colour is forced to the system colour by the browser; the ring
+- Forced colors: the outline color is forced to the system color by the browser; the ring
   still shows.
 - The group's ring when it takes focus: the same tokens on its `base` (open item 3).
 
@@ -253,7 +253,7 @@ States for `:state()`: tag `in-group`.
 
 ## 8. Open items for the reviewer
 
-1. **Remove button hover (amends the spec's tokens).** Fill the circle with the tag's text colour
+1. **Remove button hover (amends the spec's tokens).** Fill the circle with the tag's text color
    and draw the × in the tag's background: `--minnow-tag-remove-bg-hover` falls back to
    `--minnow-tag-fg` instead of `--minnow-color-surface-hover`, and a new
    `--minnow-tag-remove-color-hover` falls back to `--minnow-tag-bg`. The drafted hover was

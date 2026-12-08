@@ -9,7 +9,7 @@ Rules:
 - Values come from src/tokens/tokens.css (resolve them in a browser; don't copy from Figma).
   tokens.css wins over the Figma "Default style / 3 Loft" variables where they differ
   (docs/decisions.md); say which differ in the assumptions.
-- Use only tokens the approved spec names. A new token or a behaviour change found while drawing
+- Use only tokens the approved spec names. A new token or a behavior change found while drawing
   is listed under "Open items" as an amendment to the spec, never adopted silently.
 - Logical directions (start / end), never left / right.
 - Every contrast ratio is computed from the token values, light and dark, not estimated.
@@ -26,12 +26,12 @@ resolved in <engine> on <YYYY-MM-DD>).
 
 ## Assumptions (confirm)
 
-<!-- Everything not given: brand colours, font, target devices, token drift, and any behaviour the
-drawing proposes that the approved spec doesn't say. Mark new behaviour "New, needs approval". -->
+<!-- Everything not given: brand colors, font, target devices, token drift, and any behavior the
+drawing proposes that the approved spec doesn't say. Mark new behavior "New, needs approval". -->
 
 | #   | Assumption                                                    | Why                                   |
 | --- | ------------------------------------------------------------- | ------------------------------------- |
-| 1   | Brand colours are the Loft palette as built in `tokens.css`.  | `docs/decisions.md`                   |
+| 1   | Brand colors are the Loft palette as built in `tokens.css`.   | `docs/decisions.md`                   |
 | 2   | Font: the page's own; the mockup uses SF Pro.                 | Components inherit it (CLAUDE.md 4)   |
 | 3   | Target devices: <desktop / tablet with pointer, touch phones> | CLAUDE.md section 2 browser list      |
 | 4   | `tokens.css` wins over Figma Loft where they differ: <list>   | `docs/decisions.md`                   |
@@ -48,7 +48,7 @@ drawing proposes that the approved spec doesn't say. Mark new behaviour "New, ne
 
 ## 2. Visual style guide
 
-### 2.1 Colour (semantic tokens, light / dark)
+### 2.1 Color (semantic tokens, light / dark)
 
 <!-- Only the tokens this component uses, grouped by role: primary, secondary, accent, neutral,
 success, warning, error. Mark roles the component doesn't use "Not used". -->
@@ -87,15 +87,15 @@ Elevation: <level and why>.
 <!-- House style: outline, 16×16 viewBox, 1.5 stroke, round caps and joins, currentColor,
 aria-hidden (src/internal/text-field.ts). -->
 
-| Icon | Where | Size | Colour |
-| ---- | ----- | ---- | ------ |
-|      |       |      |        |
+| Icon | Where | Size | Color |
+| ---- | ----- | ---- | ----- |
+|      |       |      |       |
 
 ## 3. Component states
 
 <!-- Every state: default, hover, focus-visible, active, disabled, loading, error, plus the
 pattern's own (open, selected, drag-over, …). Say "none of its own" where a state doesn't apply,
-and why. A state must not rely on colour alone. -->
+and why. A state must not rely on color alone. -->
 
 | State                 | <part> | <part> | Notes |
 | --------------------- | ------ | ------ | ----- |
@@ -150,7 +150,7 @@ values (CLAUDE.md 6, Variants). Also right-to-left, forced colors, 200% zoom. --
 
 ### 6.2 Focus indicator
 
-<!-- Ring width, offset, colour token, where it's drawn, forced-colors value. 3:1 against every
+<!-- Ring width, offset, color token, where it's drawn, forced-colors value. 3:1 against every
 background it sits on. -->
 
 ### 6.3 Targets
@@ -178,7 +178,7 @@ Parts for `::part()`: <list>. States for `:state()`: <list>.
 
 ## 8. Open items for the reviewer
 
-<!-- Each amendment to the approved spec (new tokens, behaviour from assumption rows marked new),
+<!-- Each amendment to the approved spec (new tokens, behavior from assumption rows marked new),
 each with a recommendation. Follow-ups outside this component (e.g. Figma variable drift) go here
 too, marked as follow-ups. -->
 

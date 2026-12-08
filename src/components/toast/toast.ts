@@ -376,7 +376,7 @@ export class MinnowToast extends LitElement {
 
   /**
    * The user, Escape, or the timer asks to close: `minnow-before-close` (cancelable), then the
-   * close, rendered, then `minnow-close`. Cancelled, a timed toast waits a whole `duration` again.
+   * close, rendered, then `minnow-close`. Canceled, a timed toast waits a whole `duration` again.
    */
   private requestClose(cause: MinnowToastCloseCause): boolean {
     if (!this.open) return false;
@@ -398,7 +398,7 @@ export class MinnowToast extends LitElement {
 
   /**
    * Escape inside the toast closes it. Consumed only when it closes, so a modal dialog behind
-   * stays open; a cancelled close lets it through (toast.spec.md, Keyboard).
+   * stays open; a canceled close lets it through (toast.spec.md, Keyboard).
    */
   private readonly handleKeydown = (event: KeyboardEvent): void => {
     if (event.key !== 'Escape' || event.defaultPrevented || event.isComposing) return;

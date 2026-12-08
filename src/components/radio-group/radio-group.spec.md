@@ -21,7 +21,7 @@ roving `tabindex`). Script: the session scratchpad (`radio-probe.mjs`).
 - Examples: [Roving tabindex](https://www.w3.org/WAI/ARIA/apg/patterns/radio/examples/radio/)
   (read), [aria-activedescendant](https://www.w3.org/WAI/ARIA/apg/patterns/radio/examples/radio-activedescendant/)
   and [Rating](https://www.w3.org/WAI/ARIA/apg/patterns/radio/examples/radio-rating/) (not opened:
-  **verify**). The roving example: a `radiogroup` `div` labelled by `aria-labelledby`, `radio`
+  **verify**). The roving example: a `radiogroup` `div` labeled by `aria-labelledby`, `radio`
   `div`s named by their text, `tabindex="0"` on the checked (or first) radio and `-1` on the others;
   the focus ring and hover background cover the radio and its label; SVG circles with
   `forced-color-adjust: auto` so high contrast recolors them.
@@ -278,7 +278,7 @@ with semantic fallbacks. The circle's corners are `--minnow-radius-full`.
   `createRenderRoot()` returning itself, so it has properties and reflection but renders nothing
   and its content shows where the group assigns it (the API's "no shadow root"). A property change
   notifies the group with a package-internal event (as Select's option); a `MutationObserver` on
-  the group catches added, removed, and re-labelled radios.
+  the group catches added, removed, and re-labeled radios.
 - **Names and descriptions:** each radio is named by its `radio-label` span (`aria-labelledby`), so
   its hint, though inside the `<label>` (a click on it checks the radio), isn't part of the name;
   the hint describes it (`aria-describedby`). The group's hint and error describe the fieldset.
@@ -331,7 +331,7 @@ with semantic fallbacks. The circle's corners are `--minnow-radius-full`.
     without checking it.
 - **Arrows (decision F):** Minnow handles Down / Right (next) and Up / Left (previous) in every
   engine: the next enabled radio, wrapping, focused and then `click()`ed, so it is checked and
-  fires `click`, `input`, `change` as a native arrow does; the key's default is cancelled. Left and
+  fires `click`, `input`, `change` as a native arrow does; the key's default is canceled. Left and
   Right follow the computed direction (Chromium and Firefox's rule, now in WebKit too). With one
   enabled radio they do nothing.
 - **Modifiers:** Control, Alt, and Meta + arrow are left to the engine, so each engine matches its
@@ -368,7 +368,7 @@ with semantic fallbacks. The circle's corners are `--minnow-radius-full`.
   Each row (`part="radio"`) is a grid, the circle in a 24px column and the label beside it, the
   radio's hint under the label; rows are at least 24px tall (WCAG 2.5.8). The circle is the
   native input (`appearance: none`); checked fills it with `--_bg-checked` (Checkbox's checked
-  box color) and shows the dot (`part="indicator"`, `--_indicator`, white by default) centred
+  box color) and shows the dot (`part="indicator"`, `--_indicator`, white by default) centered
   over it. `orientation="horizontal"` makes the radios a wrapping row.
 - **States:** hover (devices that hover) darkens the edge, or the fill when checked; keyboard focus
   draws a ring around the whole row (`:has(:focus-visible)`, APG's example), the circle's own UA
@@ -382,14 +382,14 @@ with semantic fallbacks. The circle's corners are `--minnow-radius-full`.
   reduced motion).
 - **RTL, reflow:** logical properties only; the circle is at the inline start in both directions.
   At 320 CSS px (400% zoom) the horizontal group wraps and long labels wrap beside the circle
-  (screenshot, Chromium). With a two-line label the circle centres on the row, as Checkbox's box
+  (screenshot, Chromium). With a two-line label the circle centers on the row, as Checkbox's box
   does.
 - **`hide-label`:** the legend is taken out of the flow, so it leaves no row; it still names the
   group (CDP: `radiogroup "Billing plan"`).
 - **Screenshots** (light, dark, forced colors; Chromium, Firefox, WebKit; `shot-radio.mjs`): all
   states visible; the checked dot contrasts with the fill; the focus ring wraps the row.
 - **Checks:** 16 style tests added (reset fieldset, circle size, shape, 3:1 edge and 24px rows;
-  checked fill and centred dot with 3:1; token fallback order; hover; focus ring; disabled; layout;
+  checked fill and centered dot with 3:1; token fallback order; hover; focus ring; disabled; layout;
   RTL; hints and error; hide-label; reduced motion and motion; `[hidden]`; forced colors 2); 74
   tests pass in Chromium, Firefox, and WebKit. In forced colors the Highlight focus ring is
   checked in screenshots, not in a test.
@@ -404,7 +404,7 @@ with semantic fallbacks. The circle's corners are `--minnow-radius-full`.
   makes a custom error show; `:state(disabled)`), events (6: a click's `input` composed, then
   `change` bubbling but not composed, from the host; `change` reaches the form; re-clicking the
   checked radio fires only `click`; none for code changes (`value`, a radio's `checked`, reset,
-  restore); a page cancelling `click` keeps the radio unchecked with no `input` or `change`, from
+  restore); a page canceling `click` keeps the radio unchecked with no `input` or `change`, from
   a click or an arrow; a disabled group fires nothing), and 6 more axe runs (required and valid,
   right-to-left, in a disabled fieldset, hint with error, markup in radios, a radio focused by the
   keyboard).
@@ -428,7 +428,7 @@ with semantic fallbacks. The circle's corners are `--minnow-radius-full`.
   - Position in set: "one native radio per minnow-radio, in one shadow group" asserts the one
     shared `name` that groups them; CDP doesn't report it (CLAUDE.md 5): Stage 9.
 - **Keyboard table → tests:** listed in the Keyboard section's Test column (Stage 5), plus the
-  Enter block and "a page cancelling the click…" (arrow).
+  Enter block and "a page canceling the click…" (arrow).
 - **Checks:** 99 Radio Group tests pass in Chromium, Firefox, and WebKit; typecheck, ESLint, and
   Prettier clean. Full suite (31 files): 1512 in Chromium and WebKit, Firefox 1510 plus 2 skipped (the drag skips, CLAUDE.md 5), none failed.
 

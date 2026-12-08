@@ -7,7 +7,7 @@ import { css } from 'lit';
  * properties only.
  *
  * Layout: a grid of icon, message, and close button on the first row, the actions under the
- * message. The icon's box and the close button are centred on the first line of text: both take
+ * message. The icon's box and the close button are centered on the first line of text: both take
  * the first line's line height (the heading's when there is one, else the message's, which
  * inherits the page's), so `1lh` is that line (visual spec, assumption 5).
  *
@@ -166,7 +166,7 @@ export const styles = css`
     box-sizing: border-box;
     inline-size: var(--_minnow-toast-close-size);
     block-size: var(--_minnow-toast-close-size);
-    /* Centred on the first line; pulled into the inline-end padding (visual spec, assumption 6). */
+    /* Centered on the first line; pulled into the inline-end padding (visual spec, assumption 6). */
     margin-block-start: calc((1lh - var(--_minnow-toast-close-size)) / 2);
     margin-inline-end: calc(-1 * var(--minnow-space-1));
     padding: 0;
@@ -245,7 +245,7 @@ export const styles = css`
  * fixed to a corner or edge of the viewport, `--minnow-toast-region-inset` from it, and as wide as
  * a toast. Below 40em (the utilities' `sm` breakpoint) it spans the viewport minus the insets at
  * the top or bottom (visual spec, section 4.1). The browser's popover look (border, padding,
- * background, centring) is reset. The newest toast is last in the DOM and drawn last, so at bottom
+ * background, centering) is reset. The newest toast is last in the DOM and drawn last, so at bottom
  * placements it is nearest the edge.
  */
 export const regionStyles = css`

@@ -83,7 +83,7 @@ describe('open-contract', () => {
     ]);
   });
 
-  it('Rule 4: cancelling the before-event keeps the state and fires no after-event', async () => {
+  it('Rule 4: canceling the before-event keeps the state and fires no after-event', async () => {
     const el = await fixture<OpenContractTest>(html`<open-contract-test></open-contract-test>`);
     const log = recordEvents(el);
     el.addEventListener('minnow-before-open', (e) => e.preventDefault());

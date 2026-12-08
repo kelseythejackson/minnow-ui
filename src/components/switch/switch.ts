@@ -169,7 +169,7 @@ export class MinnowSwitch extends CheckedStateMixin(LitElement) {
 
   /**
    * Activation (spec, decision C): pointer clicks, an external `<label for>`, `host.click()`,
-   * and Space / Enter (which dispatch `click`) all arrive here. A click cancelled before this
+   * and Space / Enter (which dispatch `click`) all arrive here. A click canceled before this
    * listener does not toggle. The mixin's capture listener already stops clicks while disabled.
    */
   private readonly handleClick = (event: MouseEvent): void => {

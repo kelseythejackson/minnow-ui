@@ -335,7 +335,7 @@ reach listeners while the switch is disabled.
   to assistive technology as invalid until the user has toggled it or tried to submit.
 - **Event order:** your `click` listeners on the switch run after `input` and `change`. On a
   native checkbox, `click` comes first.
-- **Cancelling a click:** calling `preventDefault()` on `click` stops the toggle only from a
+- **Canceling a click:** calling `preventDefault()` on `click` stops the toggle only from a
   listener that runs before the switch's own, such as a capture listener on an ancestor. A
   `click` listener on the switch itself runs too late to cancel it.
 - **`change` does not cross shadow roots**, like a native checkbox's `change`. Inside another

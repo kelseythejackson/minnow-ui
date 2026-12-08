@@ -141,31 +141,31 @@ The parts follow the Link and Button patterns; the component adds no keys.
   `willUpdate` before the render, focused in `updated` (the open-state components rule in
   CLAUDE.md section 5).
 - Indicator: `:focus-visible` ring from `--minnow-pagination-focus-ring-*`, 3:1 against the
-  page, and separated from the current page's fill (the same colour) by its offset, which stays at
+  page, and separated from the current page's fill (the same color) by its offset, which stays at
   least 1px (amendment V3).
 
 ## Flagged risks
 
-| Source (section 5 row or "new")                  | Difficulty                                                                                                                   | Mitigation                                                                                                                                                                                           | Status   |
-| ------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- |
-| All (IDREFs across shadow boundaries)            | None used: every name is text inside its own element, the status is self-contained                                           | No references                                                                                                                                                                                        | Designed |
-| All (testing)                                    | CDP doesn't report `aria-current`                                                                                            | Assert the attribute in the DOM; confirm "current page" in Stage 9                                                                                                                                   | Known    |
-| Link (shadow links)                              | Shadow `<a>`s aren't in `document.links` and aren't links without JavaScript (measured for Link and Breadcrumb)              | Decision B: accepted; the author's light-DOM children are a no-script fallback that the defined element hides                                                                                        | Accepted |
-| Button (Safari defaults)                         | Safari's defaults leave links (Option + Tab) and buttons out of the Tab order                                                | Match native; tests compare with native links and buttons in the same engine; docs note the setting                                                                                                  | Known    |
-| Button, Copy Button, Menu Button (activation)    | In button mode, an action run in the button's own `click` listener can't be cancelled by the page's `click.preventDefault()` | Run the change through `actAfterClick()` (`src/internal/activation.ts`), as Tabs does                                                                                                                | Designed |
-| new: link-mode cancel                            | A router must stop navigation and know which page was chosen; the click's target is the shadow `<a>`                         | `minnow-before-select` fires from the link's `click` (unmodified, primary button only) with `{ page, href }`; cancelling it calls `preventDefault()` on the click. A cancelled `click` fires nothing | Designed |
-| new: modified clicks                             | Ctrl / Command / Shift + click and middle click open new tabs or windows                                                     | No events and no cancel for them: the browser does its default                                                                                                                                       | Designed |
-| Copy Button (live regions)                       | A status in a shadow root may not be announced by every screen reader; the same text twice may be read once                  | Render the empty `role="status"` from the start; clear, then set one frame later; confirm in Stage 9                                                                                                 | Known    |
-| new: focus on re-render                          | Keyed items keep focus as they move; a removed item drops focus to `<body>`                                                  | `repeat()` keyed by page number; the focus rule above                                                                                                                                                | Designed |
-| All (inline-size containers)                     | A host that is its own size container collapses to 0 in a shrink-to-fit parent                                               | `min-inline-size: min(var(--minnow-pagination-min-inline-size, …), 100%)`; tested in a centred flex column, as File Upload                                                                           | Designed |
-| new: long page numbers                           | Four-digit page numbers widen the items, so the full layout may overflow above the compact breakpoint                        | Items size to content (`min-inline-size` from a token); the list wraps as a last resort, so nothing overflows (WCAG 1.4.10)                                                                          | Designed |
-| Badge (RTL text direction)                       | "Page 3 of 20" built from a term in one language on a page in another direction                                              | `LocalizeController.termDirection()` for built-in terms, the page's direction for formatter text, as Badge                                                                                           | Designed |
-| new: numbers by locale                           | Page numbers in Arabic or Persian pages                                                                                      | `Intl.NumberFormat(lang)` for visible numbers and names, as Badge                                                                                                                                    | Designed |
-| Forced colors                                    | The current page must not be shown by fill alone; WebKit keeps a token-supplied `box-shadow`                                 | Current page: a border and strong weight as well as the fill; `Highlight` / `HighlightText` in forced colors; `box-shadow: none` set directly                                                        | Designed |
-| Forced colors (Tree view row)                    | Chromium paints a Canvas backplate behind text on an author's `Highlight` background                                         | `forced-color-adjust: none` on the current item, tested where the property exists                                                                                                                    | Designed |
-| All (event typing)                               | `minnow-before-select` / `minnow-select` are already declared by Tabs                                                        | Export `MinnowPaginationSelectEventDetail` only; tests cast through `unknown`                                                                                                                        | Designed |
-| All (reflected properties)                       | `page` and the counts have numeric defaults                                                                                  | Not reflected; `useDefault: true` where a default exists, so no attribute is written                                                                                                                 | Designed |
-| All (slotted content), All (child upgrade order) | Not applicable: no slots are rendered and no children are read                                                               | n/a                                                                                                                                                                                                  | n/a      |
+| Source (section 5 row or "new")                  | Difficulty                                                                                                                  | Mitigation                                                                                                                                                                                         | Status   |
+| ------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- |
+| All (IDREFs across shadow boundaries)            | None used: every name is text inside its own element, the status is self-contained                                          | No references                                                                                                                                                                                      | Designed |
+| All (testing)                                    | CDP doesn't report `aria-current`                                                                                           | Assert the attribute in the DOM; confirm "current page" in Stage 9                                                                                                                                 | Known    |
+| Link (shadow links)                              | Shadow `<a>`s aren't in `document.links` and aren't links without JavaScript (measured for Link and Breadcrumb)             | Decision B: accepted; the author's light-DOM children are a no-script fallback that the defined element hides                                                                                      | Accepted |
+| Button (Safari defaults)                         | Safari's defaults leave links (Option + Tab) and buttons out of the Tab order                                               | Match native; tests compare with native links and buttons in the same engine; docs note the setting                                                                                                | Known    |
+| Button, Copy Button, Menu Button (activation)    | In button mode, an action run in the button's own `click` listener can't be canceled by the page's `click.preventDefault()` | Run the change through `actAfterClick()` (`src/internal/activation.ts`), as Tabs does                                                                                                              | Designed |
+| new: link-mode cancel                            | A router must stop navigation and know which page was chosen; the click's target is the shadow `<a>`                        | `minnow-before-select` fires from the link's `click` (unmodified, primary button only) with `{ page, href }`; canceling it calls `preventDefault()` on the click. A canceled `click` fires nothing | Designed |
+| new: modified clicks                             | Ctrl / Command / Shift + click and middle click open new tabs or windows                                                    | No events and no cancel for them: the browser does its default                                                                                                                                     | Designed |
+| Copy Button (live regions)                       | A status in a shadow root may not be announced by every screen reader; the same text twice may be read once                 | Render the empty `role="status"` from the start; clear, then set one frame later; confirm in Stage 9                                                                                               | Known    |
+| new: focus on re-render                          | Keyed items keep focus as they move; a removed item drops focus to `<body>`                                                 | `repeat()` keyed by page number; the focus rule above                                                                                                                                              | Designed |
+| All (inline-size containers)                     | A host that is its own size container collapses to 0 in a shrink-to-fit parent                                              | `min-inline-size: min(var(--minnow-pagination-min-inline-size, …), 100%)`; tested in a centered flex column, as File Upload                                                                        | Designed |
+| new: long page numbers                           | Four-digit page numbers widen the items, so the full layout may overflow above the compact breakpoint                       | Items size to content (`min-inline-size` from a token); the list wraps as a last resort, so nothing overflows (WCAG 1.4.10)                                                                        | Designed |
+| Badge (RTL text direction)                       | "Page 3 of 20" built from a term in one language on a page in another direction                                             | `LocalizeController.termDirection()` for built-in terms, the page's direction for formatter text, as Badge                                                                                         | Designed |
+| new: numbers by locale                           | Page numbers in Arabic or Persian pages                                                                                     | `Intl.NumberFormat(lang)` for visible numbers and names, as Badge                                                                                                                                  | Designed |
+| Forced colors                                    | The current page must not be shown by fill alone; WebKit keeps a token-supplied `box-shadow`                                | Current page: a border and strong weight as well as the fill; `Highlight` / `HighlightText` in forced colors; `box-shadow: none` set directly                                                      | Designed |
+| Forced colors (Tree view row)                    | Chromium paints a Canvas backplate behind text on an author's `Highlight` background                                        | `forced-color-adjust: none` on the current item, tested where the property exists                                                                                                                  | Designed |
+| All (event typing)                               | `minnow-before-select` / `minnow-select` are already declared by Tabs                                                       | Export `MinnowPaginationSelectEventDetail` only; tests cast through `unknown`                                                                                                                      | Designed |
+| All (reflected properties)                       | `page` and the counts have numeric defaults                                                                                 | Not reflected; `useDefault: true` where a default exists, so no attribute is written                                                                                                               | Designed |
+| All (slotted content), All (child upgrade order) | Not applicable: no slots are rendered and no children are read                                                              | n/a                                                                                                                                                                                                | n/a      |
 
 ## Semantics placement decision
 
@@ -234,12 +234,12 @@ warning, and the property keeps the author's value.
 Native events that pass through: `click`, `focus`, `blur`, `keydown` from the shadow links and
 buttons (composed). Not re-emitted.
 
-| Event                  | Type / detail                                    | Bubbles | Composed | Cancelable | Fired when                                                                                                                                                                                                    |
-| ---------------------- | ------------------------------------------------ | ------- | -------- | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `minnow-before-select` | `CustomEvent<MinnowPaginationSelectEventDetail>` | Yes     | Yes      | Yes        | The user chose a page other than the current one (Previous, Next, or a page), before anything changes. Link mode: cancelling stops the navigation (a router takes over). Button mode: cancelling keeps `page` |
-| `minnow-select`        | `CustomEvent<MinnowPaginationSelectEventDetail>` | Yes     | Yes      | No         | Button mode: `page` changed and rendered. Link mode: just before the browser follows the link (nothing on the page has changed; the next page load sets `page`)                                               |
+| Event                  | Type / detail                                    | Bubbles | Composed | Cancelable | Fired when                                                                                                                                                                                                  |
+| ---------------------- | ------------------------------------------------ | ------- | -------- | ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `minnow-before-select` | `CustomEvent<MinnowPaginationSelectEventDetail>` | Yes     | Yes      | Yes        | The user chose a page other than the current one (Previous, Next, or a page), before anything changes. Link mode: canceling stops the navigation (a router takes over). Button mode: canceling keeps `page` |
+| `minnow-select`        | `CustomEvent<MinnowPaginationSelectEventDetail>` | Yes     | Yes      | No         | Button mode: `page` changed and rendered. Link mode: just before the browser follows the link (nothing on the page has changed; the next page load sets `page`)                                             |
 
-Neither fires for the current page, for a modified or middle click, for a cancelled `click`, or
+Neither fires for the current page, for a modified or middle click, for a canceled `click`, or
 when `page` is set in code. Order on a user choice: `click` (page listeners) → `minnow-before-select`
 → change → `minnow-select`, as Tabs.
 
@@ -317,7 +317,7 @@ no-script fallback (decision B). The docs pair this with the `mn-defined` utilit
 
 Type: item text inherits the page's font (CLAUDE.md section 4); the compact summary reads
 `--minnow-pagination-summary-font-size` → `--minnow-type-label-md-font-size` (and line height),
-and its colour `--minnow-pagination-summary-color` → `--minnow-color-text-subtle` (amendment S3).
+and its color `--minnow-pagination-summary-color` → `--minnow-color-text-subtle` (amendment S3).
 Exact fallbacks are settled in Stage 2b.
 
 ### Form behavior
@@ -383,7 +383,7 @@ S1–S3, approved in chat ("Approve S1–S3").
 | --- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
 | V1  | The compact breakpoint is 32rem, not 30rem (decision I, open question 5).                                                                                                                      | The default full row measures 480px (30rem) exactly, so three-digit pages would wrap just above 30rem |
 | V2  | Item text takes `--minnow-pagination-line-height` → `--minnow-type-label-md-line-height` (1.25) and `--minnow-pagination-font-weight` → `--minnow-type-label-md-font-weight` (500), as Button. | The docs site's 1.65 line height made 40px items 46px (CLAUDE.md section 5, "Button (sizes)")         |
-| V3  | The focus ring is 3:1 against the page and separated from the current page's fill by its offset (at least 1px); Focus rules reworded.                                                          | The ring and the current fill share a colour (1:1)                                                    |
+| V3  | The focus ring is 3:1 against the page and separated from the current page's fill by its offset (at least 1px); Focus rules reworded.                                                          | The ring and the current fill share a color (1:1)                                                     |
 | V4  | `--minnow-pagination-current-bg-hover` → `--minnow-color-action-bg-hover` and `--minnow-pagination-current-bg-pressed` → `--minnow-color-action-bg-pressed`.                                   | A theme that changes the current fill can change its hover and pressed fills too                      |
 | S1  | The compact breakpoint is 33rem, not 32rem (amends V1).                                                                                                                                        | A row of three-digit pages measured 516px, more than 32rem (Stage 6)                                  |
 | S2  | `--minnow-size-pagination` is 20rem (`--minnow-scale-size-320`), not 16rem.                                                                                                                    | The compact row measured 264px, wider than 16rem, so it wrapped in a shrink-to-fit parent (Stage 6)   |
@@ -394,7 +394,7 @@ S1–S3, approved in chat ("Approve S1–S3").
 - Shadow root: open; `delegatesFocus`: no (several stops, none the main one; open question 6).
 - Constructor: `attachInternals()` (for custom states) and the `LocalizeController`; no reads.
 - `connectedCallback`: nothing beyond Lit's. No children are read.
-- `disconnectedCallback`: the status's pending frame cancelled. No window or document listeners.
+- `disconnectedCallback`: the status's pending frame canceled. No window or document listeners.
 - Attribute changes: the shown range is derived in `willUpdate` from `page`, `totalPages`,
   `siblingCount`, `boundaryCount`; focus-loss is detected there too.
 - Children added or removed: ignored (fallback only).
@@ -437,7 +437,7 @@ S1–S3, approved in chat ("Approve S1–S3").
 ## Open questions for the reviewer (resolved 2026-12-08: each as recommended)
 
 1. **Link and button modes in one element (decision B).** Recommendation: yes, chosen by `href`
-   / `hrefFormatter`. Alternative: links only, with routers cancelling `minnow-before-select`
+   / `hrefFormatter`. Alternative: links only, with routers canceling `minnow-before-select`
    (button-only uses would then point at fake URLs).
 2. **Previous and Next at the ends (decision G).** Recommendation: hidden with space kept.
    Alternative: disabled and shown.
@@ -545,15 +545,15 @@ choices on decisions B, D, G, H, and I.
 - **Choosing a page:** one `click` listener on the `<nav>`; each control carries `data-page`.
   A click on the current page, a modified click (Control, Meta, Shift, Alt) or a non-primary
   button chooses nothing; otherwise the choice runs through `actAfterClick()` (Button's rule),
-  so page `click` listeners run first and a cancelled `click` chooses nothing. Then:
-  - **Button mode:** cancelable `minnow-before-select`; if not cancelled, `page` is set, the
+  so page `click` listeners run first and a canceled `click` chooses nothing. Then:
+  - **Button mode:** cancelable `minnow-before-select`; if not canceled, `page` is set, the
     render is flushed with `performUpdate()`, and `minnow-select` fires once it has rendered.
     A click whose propagation a page stopped still chooses, just after dispatch, as natively.
-  - **Link mode:** cancelable `minnow-before-select`; cancelling it calls `preventDefault()` on
+  - **Link mode:** cancelable `minnow-before-select`; canceling it calls `preventDefault()` on
     the click, so the browser doesn't follow the link (a router takes over). Otherwise
     `minnow-select` fires and the browser follows the link; `page` isn't changed (the next page
     load sets it). A stopped click settles after the browser has started following the link,
-    which can no longer be cancelled, so it chooses nothing, as a native link (added to
+    which can no longer be canceled, so it chooses nothing, as a native link (added to
     CLAUDE.md section 5, Button click row).
   - Detail `{ page, previousPage, href }`; `href` is the link's URL in link mode, `undefined` in
     button mode. Setting `page` in code fires nothing.
@@ -561,7 +561,7 @@ choices on decisions B, D, G, H, and I.
   a frame later with the summary text ("Page 4 of 20", or `summaryFormatter`'s), so the same text
   twice is still announced (Copy Button's rule). `quiet` and link mode announce nothing. A `page`
   set in code clears an earlier status, so a stale "Page 4 of 20" isn't left for screen readers to
-  find. The pending frame is cancelled on disconnect.
+  find. The pending frame is canceled on disconnect.
 - **Focus:** the focused control is noted in `willUpdate`; if the render removed it (Next on
   reaching the last page, Previous on reaching page 1, a page leaving the shown range, a change of
   mode), `updated` focuses the current page. Pages are keyed by number, so a page that stays in
@@ -570,13 +570,13 @@ choices on decisions B, D, G, H, and I.
 - **Keyboard:** no keys of its own (the parts follow the Link and Button patterns). Tests use real
   key presses: Tab and Shift + Tab give the same order as the same native controls (Previous,
   pages, Next) in the same engine; Enter and Space on a page button; Enter on a link follows it
-  (a hash URL in the test) and, with `minnow-before-select` cancelled, doesn't.
+  (a hash URL in the test) and, with `minnow-before-select` canceled, doesn't.
 - **WebKit:** with Safari's defaults neither the component's links and buttons nor the native
   reference controls are Tab stops in Playwright's WebKit, so the Tab test passes there without
   showing the order. Option + Tab and the "Press Tab to highlight each item" setting are Stage 9
   checks.
 - **Tests (35):** 20 from Stages 3–4 and 15 for Stage 5: Tab order; Enter and Space; Enter on a
-  link and its cancellation; cancelling in button mode; current page, cancelled click, and
+  link and its cancellation; canceling in button mode; current page, canceled click, and
   modified clicks choose nothing; a stopped click still chooses; page `click` listeners run
   first; nothing fires for code; the status, its repeat, its clearing, and its formatter;
   `quiet`; focus when Next and Previous stop being controls; focus when the focused page leaves
@@ -600,7 +600,7 @@ choices on decisions B, D, G, H, and I.
 - **Measured** (Chromium, Firefox, WebKit, page line height 1.65 and 2): every item 40px tall;
   Previous 100px, Next 70.5px, the default full row 483.5px (the visual spec estimated 98.3,
   69.7, and 480 from canvas widths); three-digit items 46px (estimated 44.3); the compact row
-  264px (estimated 271). Light and dark colours match visual spec 2.1; computed contrast in tests
+  264px (estimated 271). Light and dark colors match visual spec 2.1; computed contrast in tests
   matches 6.1 (page text ≥ 4.5:1, current text ≥ 4.5:1, current fill ≥ 3:1, ellipsis and summary
   ≥ 4.5:1, ring ≥ 3:1).
 - **Forced colors (Chromium emulation, screenshots):** pages `ButtonText` (link mode `LinkText`),
@@ -608,29 +608,29 @@ choices on decisions B, D, G, H, and I.
   `forced-color-adjust: none`, ring and ellipsis `CanvasText`. A real Windows Contrast theme is a
   Stage 9 check.
 - **Right-to-left:** Previous at the right, both chevrons flipped (`scaleX(-1)`), pages running
-  right to left. **Reduced motion:** colour transitions 0.12s, 0s under reduced motion (the
+  right to left. **Reduced motion:** color transitions 0.12s, 0s under reduced motion (the
   motion token). **Reflow and zoom:** compact below 32rem (at 200% zoom on a 1280px screen the
   row is 640 CSS px, full); four-digit pages show compact at 320px with nothing overflowing.
 - **Tests (45):** 35 from Stages 3–5 and 10 for styling: item sizes under `line-height: 2`;
-  placeholder size; contrast in both themes and the non-colour cues; the focus ring on keyboard
-  focus only; hover fills; right-to-left; reduced motion; forced colors (tokens, system colours,
+  placeholder size; contrast in both themes and the non-color cues; the focus ring on keyboard
+  focus only; hover fills; right-to-left; reduced motion; forced colors (tokens, system colors,
   `forced-color-adjust` where supported, `LinkText` in link mode); the 32rem switch, the minimum
-  width in a centred column, and no overflow at 320px; axe in both themes. Pass in all three
+  width in a centered column, and no overflow at 320px; axe in both themes. Pass in all three
   engines (three runs); typecheck, ESLint, Prettier, build, and the manifest pass.
 
 - **Amendments S1–S3 applied (2026-12-08):** the container query is `inline-size < 33rem`;
   `--minnow-size-pagination` is `--minnow-scale-size-320` (20rem); the summary reads
   `--minnow-pagination-summary-color` (JSDoc `@cssprop` added, manifest regenerated). Measured
   after: "998 of 999" stays on one line at 33rem, and the compact row stays on one line in a
-  centred column (320px). Tests (45) updated and extended for each.
+  centered column (320px). Tests (45) updated and extended for each.
 
 ### Open items from Stage 6 (approved 2026-12-08 as amendments S1–S3)
 
 | #   | Finding                                                                                                                                                                                                     | Recommendation                                                                                                                                              |
 | --- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | S1  | A row whose shown pages all have three digits ("998 of 999": 1 … 995 996 997 998 999) is 516px, so at 32rem to 32.25rem it wraps onto two lines. Mixed rows ("100 of 250", 504px; "500 of 999", 510px) fit. | Compact breakpoint 33rem (528px), amending V1. Alternative: keep 32rem and accept the wrap, which the visual spec already allows as a last resort.          |
-| S2  | `--minnow-size-pagination` (16rem, 256px) is narrower than the compact row (264px), so in a shrink-to-fit parent (a centred flex column) Next wraps under Previous.                                         | `--minnow-scale-size-320` (20rem), the next scale step. Alternative: 16rem, with docs telling authors to give the element a width in shrink-to-fit layouts. |
-| S3  | No summary colour token was approved; the summary reads `--minnow-color-text-subtle` directly (visual spec 2.1), and `::part(summary)` restyles it.                                                         | Add `--minnow-pagination-summary-color` → `--minnow-color-text-subtle`, matching `-summary-font-size`. Alternative: leave it to `::part(summary)`.          |
+| S2  | `--minnow-size-pagination` (16rem, 256px) is narrower than the compact row (264px), so in a shrink-to-fit parent (a centered flex column) Next wraps under Previous.                                        | `--minnow-scale-size-320` (20rem), the next scale step. Alternative: 16rem, with docs telling authors to give the element a width in shrink-to-fit layouts. |
+| S3  | No summary color token was approved; the summary reads `--minnow-color-text-subtle` directly (visual spec 2.1), and `::part(summary)` restyles it.                                                          | Add `--minnow-pagination-summary-color` → `--minnow-color-text-subtle`, matching `-summary-font-size`. Alternative: leave it to `::part(summary)`.          |
 
 ## Stage 7 results (2026-12-08)
 
@@ -679,15 +679,15 @@ it is left for Toast.
   `compact`; `previousLabel` / `nextLabel`; `pageFormatter`; `summaryFormatter` (summary and
   status); `quiet`.
 - **Events:** order and detail in both modes, cancellation in both modes, what chooses nothing
-  (current page, cancelled, modified, and middle clicks, code), a stopped click, page listeners
+  (current page, canceled, modified, and middle clicks, code), a stopped click, page listeners
   first, and the flags (bubbling and composed; only `minnow-before-select` cancelable;
   `CustomEvent`).
 - **Focus rules:** focus kept on a page that stays; moved to the current page when Next or
   Previous stops being a control, when the focused page leaves the range, and when the mode
   changes; not taken when it was elsewhere; the host isn't focusable.
 - **Parts:** all 11 present and no others; `::part()` styling from outside.
-- **Tokens:** every documented custom property applied (sizes, padding, radius, colours, fills,
-  edge, weights, line height, summary size and colour, motion, focus ring, hover, pressed, and the
+- **Tokens:** every documented custom property applied (sizes, padding, radius, colors, fills,
+  edge, weights, line height, summary size and color, motion, focus ring, hover, pressed, and the
   minimum width capped at the container).
 - **States:** `:state(link)`, `:state(first)`, `:state(last)`.
 - **Lifecycle:** a pending status dropped on disconnect.

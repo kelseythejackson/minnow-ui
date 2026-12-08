@@ -69,7 +69,7 @@ describe('minnow-icon', () => {
       const el = await fixture<MinnowIcon>(html`<minnow-icon name="check"></minnow-icon>`);
       await expect(internalsOf(el).role).to.equal(null);
       await expect(internalsOf(el).ariaLabel).to.equal(null);
-      await expect(el.matches(':state(labelled)')).to.equal(false);
+      await expect(el.matches(':state(labeled)')).to.equal(false);
     });
 
     it('Role (named): img, named by label, on the host through ElementInternals', async () => {
@@ -78,7 +78,7 @@ describe('minnow-icon', () => {
       );
       await expect(internalsOf(el).role).to.equal('img');
       await expect(internalsOf(el).ariaLabel).to.equal('Warning');
-      await expect(el.matches(':state(labelled)')).to.equal(true);
+      await expect(el.matches(':state(labeled)')).to.equal(true);
     });
 
     it('Name: whitespace is trimmed, and a blank label is decorative', async () => {
@@ -763,7 +763,7 @@ describe('minnow-icon', () => {
       await expect(box(el.querySelector('svg')!)).to.equal('16x16');
     });
 
-    it('colour: currentColor, or --minnow-icon-color', async () => {
+    it('color: currentColor, or --minnow-icon-color', async () => {
       const [a, b] = await icons(
         `<minnow-icon name="check"></minnow-icon>
          <minnow-icon name="check" style="--minnow-icon-color: rgb(0, 0, 255)"></minnow-icon>`,
@@ -815,7 +815,7 @@ describe('minnow-icon', () => {
       await expect(el.matches(':state(mirrored)')).to.equal(true);
     });
 
-    it('honours hidden', async () => {
+    it('honors hidden', async () => {
       const [el] = await icons(`<minnow-icon name="check" hidden></minnow-icon>`);
       await expect(getComputedStyle(el).display).to.equal('none');
     });
@@ -828,7 +828,7 @@ describe('minnow-icon', () => {
          <button><minnow-icon name="close"></minnow-icon> Close</button>`,
         'color: rgb(200, 0, 0)',
       );
-      // WebKit's emulation keeps author colours (CLAUDE.md section 5, forced colors).
+      // WebKit's emulation keeps author colors (CLAUDE.md section 5, forced colors).
       if (getComputedStyle(svgPart(a)!).stroke !== resolveColor('CanvasText')) this.skip();
       await expect(getComputedStyle(svgPart(b)!).stroke).to.equal(
         resolveColor('ButtonText', b.parentElement!),
@@ -836,7 +836,7 @@ describe('minnow-icon', () => {
     });
 
     for (const theme of ['light', 'dark']) {
-      it(`axe, styled, ${theme}: every state, in context colours, right-to-left`, async function () {
+      it(`axe, styled, ${theme}: every state, in context colors, right-to-left`, async function () {
         this.timeout(10000);
         let els: MinnowIcon[] = [];
         await warnings(async () => {

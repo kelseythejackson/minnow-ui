@@ -579,7 +579,7 @@ describe('minnow-avatar', () => {
       return computed;
     }
 
-    /** WCAG contrast of two computed `rgb()` colours. */
+    /** WCAG contrast of two computed `rgb()` colors. */
     function contrast(a: string, b: string): number {
       const lum = (c: string) => {
         const [r, g, bl] = c
@@ -672,8 +672,8 @@ describe('minnow-avatar', () => {
       await expect(el.getBoundingClientRect().width).to.equal(64);
     });
 
-    /** The badge wrapper's centre, relative to the avatar's box. */
-    const badgeCentre = (el: MinnowAvatar): string => {
+    /** The badge wrapper's center, relative to the avatar's box. */
+    const badgeCenter = (el: MinnowAvatar): string => {
       const a = el.getBoundingClientRect();
       const b = part(el, 'badge')!.getBoundingClientRect();
       const x = b.left + b.width / 2 - a.left;
@@ -682,17 +682,17 @@ describe('minnow-avatar', () => {
     };
     const DOT = '<minnow-badge slot="badge" dot variant="success" label="Online"></minnow-badge>';
 
-    it("the badge is centred on the shape's edge at 45° (amendment V3), mirrored in right-to-left", async () => {
+    it("the badge is centered on the shape's edge at 45° (amendment V3), mirrored in right-to-left", async () => {
       const [circle, square] = await avatars(
         `<minnow-avatar label="A">${DOT}</minnow-avatar><minnow-avatar label="B" shape="square">${DOT}</minnow-avatar>`,
       );
       const [rtl] = await avatars(`<minnow-avatar label="A">${DOT}</minnow-avatar>`, 'dir="rtl"');
-      await expect(badgeCentre(circle)).to.equal('34,34');
-      await expect(badgeCentre(square)).to.equal('38,38');
-      await expect(badgeCentre(rtl)).to.equal('6,34');
+      await expect(badgeCenter(circle)).to.equal('34,34');
+      await expect(badgeCenter(square)).to.equal('38,38');
+      await expect(badgeCenter(rtl)).to.equal('6,34');
     });
 
-    it('the badge has a 2px outline in the page colour (amendment V1)', async () => {
+    it('the badge has a 2px outline in the page color (amendment V1)', async () => {
       const [el] = await avatars(
         `<minnow-avatar label="A">${DOT}</minnow-avatar>`,
         'data-minnow-theme="dark"',
@@ -714,7 +714,7 @@ describe('minnow-avatar', () => {
       await emulateMedia({ forcedColors: 'active' }).catch(() => undefined);
       if (!matchMedia('(forced-colors: active)').matches) this.skip();
       const [el] = await avatars(`<minnow-avatar label="Kelsey Jackson">${DOT}</minnow-avatar>`);
-      // WebKit's emulation keeps author colours (CLAUDE.md section 5, forced colors).
+      // WebKit's emulation keeps author colors (CLAUDE.md section 5, forced colors).
       if (styleOf(el, 'initials').color !== resolveColor('CanvasText')) this.skip();
       await expect(styleOf(el).backgroundColor).to.equal(resolveColor('Canvas'));
       await expect(styleOf(el).outlineColor).to.equal(resolveColor('CanvasText'));

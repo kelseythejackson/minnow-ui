@@ -266,7 +266,7 @@ complete reference. Summary:
 | `minnow-copy`       | `{ value: string }`  | The text is on the clipboard, after a click, Enter, or Space.       |
 | `minnow-copy-error` | `{ error: unknown }` | Copying failed: nothing to copy, no clipboard, or the write failed. |
 
-Both bubble, cross shadow roots, and can't be cancelled. The native `click` passes through
+Both bubble, cross shadow roots, and can't be canceled. The native `click` passes through
 once. As on a native button, `preventDefault()` on `click` cancels the copy, and `el.click()` or
 an external `<label for>` copies. Page `click` listeners run before the copy starts.
 
@@ -315,7 +315,7 @@ an external `<label for>` copies. Page `click` listeners run before the copy sta
 - **The name never changes.** Screen readers hear the result from a status message instead
   ("Copied", or your `copied-label`), and focus stays on the button.
 - **The result is shown by shape, not color:** a check or an alert icon, so it works in
-  greyscale themes and Windows Contrast themes.
+  grayscale themes and Windows Contrast themes.
 - **Disabled buttons leave the Tab order.** If a focused copy button becomes disabled, browsers
   may move focus to the page body, as they do for a native button. Move focus to a sensible
   place before disabling a focused button.

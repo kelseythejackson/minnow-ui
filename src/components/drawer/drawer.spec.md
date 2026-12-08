@@ -104,10 +104,10 @@ return); only its position, size, and motion differ.
 
 ## Keyboard
 
-| Key             | Action                                                                                                                  | Provided natively?                  | Test                                                                               |
-| --------------- | ----------------------------------------------------------------------------------------------------------------------- | ----------------------------------- | ---------------------------------------------------------------------------------- |
-| Tab / Shift+Tab | Moves through the drawer's focusable elements (close button, slotted content, a scrolling body); never reaches the page | Yes (native modal)                  | Real Tab and Shift+Tab from the last and first element, at each `placement`        |
-| Escape          | Closes it: cancelable `minnow-before-close`, then `minnow-close`; focus returns to the invoker                          | Native `cancel`, mapped by the base | Real Escape; cancelling; a Select inside consumes its own Escape first (section 5) |
+| Key             | Action                                                                                                                  | Provided natively?                  | Test                                                                              |
+| --------------- | ----------------------------------------------------------------------------------------------------------------------- | ----------------------------------- | --------------------------------------------------------------------------------- |
+| Tab / Shift+Tab | Moves through the drawer's focusable elements (close button, slotted content, a scrolling body); never reaches the page | Yes (native modal)                  | Real Tab and Shift+Tab from the last and first element, at each `placement`       |
+| Escape          | Closes it: cancelable `minnow-before-close`, then `minnow-close`; focus returns to the invoker                          | Native `cancel`, mapped by the base | Real Escape; canceling; a Select inside consumes its own Escape first (section 5) |
 
 No extra keys. Arrow keys are not used to close a drawer (no APG basis).
 
@@ -198,12 +198,12 @@ through a mixin isn't worth a third file.
 ### Events
 
 Native events that pass through: `click`, `focusin` / `focusout`, `keydown`, `submit` (a
-`method="dialog"` submit is cancelled by the base, as natively).
+`method="dialog"` submit is canceled by the base, as natively).
 
-| Event                 | Type / detail                                                              | Bubbles | Composed | Cancelable                                               | Fired when                                                                                                                                 |
-| --------------------- | -------------------------------------------------------------------------- | ------- | -------- | -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| `minnow-before-close` | `CustomEvent<MinnowDialogCloseEventDetail>` `{ open: false, returnValue }` | Yes     | Yes      | Yes, except an Escape the browser won't let be cancelled | The user is about to close it: Escape, the close button, a backdrop click with `light-dismiss`, a `method="dialog"` form, `requestClose()` |
-| `minnow-close`        | `CustomEvent<MinnowDialogCloseEventDetail>` `{ open: false, returnValue }` | Yes     | Yes      | No                                                       | After it closed and focus was restored; doesn't wait for closing motion                                                                    |
+| Event                 | Type / detail                                                              | Bubbles | Composed | Cancelable                                              | Fired when                                                                                                                                 |
+| --------------------- | -------------------------------------------------------------------------- | ------- | -------- | ------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| `minnow-before-close` | `CustomEvent<MinnowDialogCloseEventDetail>` `{ open: false, returnValue }` | Yes     | Yes      | Yes, except an Escape the browser won't let be canceled | The user is about to close it: Escape, the close button, a backdrop click with `light-dismiss`, a `method="dialog"` form, `requestClose()` |
+| `minnow-close`        | `CustomEvent<MinnowDialogCloseEventDetail>` `{ open: false, returnValue }` | Yes     | Yes      | No                                                      | After it closed and focus was restored; doesn't wait for closing motion                                                                    |
 
 No `minnow-before-open` / `minnow-open`: opened from code only (Dialog decision G). The event
 names and detail type are Dialog's; Drawer re-exports `MinnowDialogCloseEventDetail` and declares
@@ -338,7 +338,7 @@ Approved 2026-12-07: B as the reviewer amended it, every other decision as recom
    `MinnowDialogBase` as Alert Dialog does, with no non-modal mode. Alternative: a `modal`
    attribute now (measured to work with `show()` and `closedby`), which would make Drawer differ
    from Dialog; or a `placement` attribute on `minnow-dialog` instead of a new element, which
-   mixes edge layout and motion into Dialog's centred box.
+   mixes edge layout and motion into Dialog's centered box.
 2. **B. `placement`.** **Decided by the reviewer (Kelsey Jackson, 2026-12-07, in chat):**
    `start | end | top | bottom`, default `end`, reflecting, through `variantConverter` with
    `useDefault: true`. `start` / `end` are the inline edges and follow the writing direction;
@@ -381,7 +381,7 @@ items 1 and 2.
 
 - **V1 (2026-12-07): inner-edge line by default.** `--minnow-drawer-border-color` falls back to
   `--minnow-color-border` (was transparent): a 1px line on the edge facing the page, in both
-  themes. In the dark theme the backdrop is the page's own colour, so the panel is 1.00:1 against
+  themes. In the dark theme the backdrop is the page's own color, so the panel is 1.00:1 against
   it and had no visible edge; the line is 4.15:1 there. No new token; forced colors still use
   `CanvasText`.
 - **V2 (2026-12-07): `top` / `bottom` height (clarifies decision E).** A `top` or `bottom` drawer
@@ -461,7 +461,7 @@ runs in a row, with Dialog's and Alert Dialog's suites unchanged: 119 per engine
 | Keyboard table / focus rule  | Test                                                                                                                            |
 | ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
 | Tab / Shift+Tab              | "Tab and Shift+Tab never reach the page behind, at every placement" (real keys)                                                 |
-| Escape                       | "Escape closes as a user action, and focus returns to the opener, at every placement"; "after a click inside, cancelling…"      |
+| Escape                       | "Escape closes as a user action, and focus returns to the opener, at every placement"; "after a click inside, canceling…"       |
 | Escape with a Select inside  | "a Select inside consumes the first Escape; the second closes the drawer"                                                       |
 | On open                      | "initial focus": body before footer, `autofocus` wins, footer, close button; each at every placement                            |
 | On close                     | close button, Escape, backdrop (`light-dismiss`), `method="dialog"` form: focus back on the opener; a Minnow button invoker too |
@@ -526,7 +526,7 @@ proposed section 5 change (decision I) adds a Drawer row and clarifies the Toast
 **Tests added** ("properties, events, and edge cases"; 57 tests in `drawer.test.ts`, passing in
 Chromium, Firefox, and WebKit twice in a row): every attribute read and reflected (`label` and
 `close-label` don't reflect, as Dialog), `open` in markup, `show()` / `hide()` / `toggle()` /
-`toggle(force)` silent, `requestClose()` while closed, a cancelled then completed
+`toggle(force)` silent, `requestClose()` while closed, a canceled then completed
 `requestClose(value)`, no open events even from a user click, the close events' bubbling,
 composition, and cancelability, `light-dismiss` set while open, empty footer and header, a
 heading and footer added while open, placement changed while open (no slide), the invoker
@@ -554,8 +554,8 @@ known foreground-drag skips, CLAUDE.md section 5), WebKit 2790 passed; none fail
 axe: every placement, `label`, `no-close-button`, `light-dismiss`, right to left, closed (Stage
 4); dark theme, right to left at the bottom, a form, tall scrolling content (Stage 6).
 
-- **Dropped:** a test that Escape closes even when `minnow-before-close` is cancelled, with no
-  prior interaction. Whether the browser lets that Escape be cancelled depends on the page's
+- **Dropped:** a test that Escape closes even when `minnow-before-close` is canceled, with no
+  prior interaction. Whether the browser lets that Escape be canceled depends on the page's
   user-activation history, so the result changed with the tests before it. It tests a browser
   rule, not Drawer; the cancel path after an interaction is tested.
 

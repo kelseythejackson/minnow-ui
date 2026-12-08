@@ -438,7 +438,7 @@ export class MinnowTable extends LitElement {
 
   /**
    * While the container scrolls with nothing focusable inside, it is a Tab stop and a region named
-   * like the table (decision H): by its caption, else its `aria-label`, else its labelling
+   * like the table (decision H): by its caption, else its `aria-label`, else its labeling
    * elements. Otherwise it is a plain container.
    */
   private syncScroller(): void {

@@ -25,7 +25,7 @@ interface PendingRemoval {
   /** Its text when the event fired, for the status. */
   label: string;
   /** The group's other children after and before it then, nearest first: the fallback when the
-   *  mutation record's own neighbours have gone too (several tags removed at once). */
+   *  mutation record's own neighbors have gone too (several tags removed at once). */
   after: Element[];
   before: Element[];
 }
@@ -116,7 +116,7 @@ export class MinnowTagGroup extends LitElement {
     const tag = event.target;
     if (!(tag instanceof Node) || !isTagItem(tag)) return;
     // A page listener on the tag itself may already have removed it; the event's path still shows
-    // it was this group's child, and the mutation record has its neighbours.
+    // it was this group's child, and the mutation record has its neighbors.
     const path = event.composedPath();
     const between = path.slice(path.indexOf(tag) + 1, path.indexOf(this));
     const child =
@@ -128,7 +128,7 @@ export class MinnowTagGroup extends LitElement {
         ));
     if (!child) return;
     const children = [...this.children];
-    const index = children.indexOf(tag); // -1 when already removed: no fallback neighbours
+    const index = children.indexOf(tag); // -1 when already removed: no fallback neighbors
     this.pending.set(tag, {
       label: tag[tagLabel](),
       after: index < 0 ? [] : children.slice(index + 1),

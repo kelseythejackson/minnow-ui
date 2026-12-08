@@ -21,7 +21,7 @@ import 'minnow/select'; // registers <minnow-select> and <minnow-option>
 ```
 
 ```html
-<minnow-select name="fruit" label="Favourite fruit">
+<minnow-select name="fruit" label="Favorite fruit">
   <minnow-option value="apple">Apple</minnow-option>
   <minnow-option value="banana" selected>Banana</minnow-option>
   <minnow-option value="cherry">Cherry</minnow-option>
@@ -299,14 +299,14 @@ complete reference. Summary:
 
 ### Events
 
-| Event                 | Type                       | Fired when                                                                                                                              |
-| --------------------- | -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
-| `input`               | `Event`, bubbles, composed | The user committed a different option.                                                                                                  |
-| `change`              | `Event`, bubbles           | After `input`. Not composed, like a native `change`.                                                                                    |
-| `minnow-before-open`  | `CustomEvent`, `{ open }`  | The user is about to open the list. Cancelable.                                                                                         |
-| `minnow-before-close` | `CustomEvent`, `{ open }`  | The user is about to close it. Cancelable, except when focus is leaving (Tab or clicking elsewhere); a cancelled close commits nothing. |
-| `minnow-open`         | `CustomEvent`, `{ open }`  | The list is open, with the active option in view.                                                                                       |
-| `minnow-close`        | `CustomEvent`, `{ open }`  | The list is closed; after `input` and `change` when the value changed.                                                                  |
+| Event                 | Type                       | Fired when                                                                                                                             |
+| --------------------- | -------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| `input`               | `Event`, bubbles, composed | The user committed a different option.                                                                                                 |
+| `change`              | `Event`, bubbles           | After `input`. Not composed, like a native `change`.                                                                                   |
+| `minnow-before-open`  | `CustomEvent`, `{ open }`  | The user is about to open the list. Cancelable.                                                                                        |
+| `minnow-before-close` | `CustomEvent`, `{ open }`  | The user is about to close it. Cancelable, except when focus is leaving (Tab or clicking elsewhere); a canceled close commits nothing. |
+| `minnow-open`         | `CustomEvent`, `{ open }`  | The list is open, with the active option in view.                                                                                      |
+| `minnow-close`        | `CustomEvent`, `{ open }`  | The list is closed; after `input` and `change` when the value changed.                                                                 |
 
 None of them fire for changes made in code, or when the user chooses the option that is already
 selected. Native `click`, `focus`, `blur`, and `keydown` pass through from the combobox.

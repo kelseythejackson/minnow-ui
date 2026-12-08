@@ -11,7 +11,7 @@ import { textFieldStyles } from '../../internal/text-field.styles.js';
  * Box: Dialog's box, read through `--minnow-command-palette-*` tokens that fall back to Dialog's,
  * so a Dialog theme carries over (spec, Tokens). Its edge falls back to `--minnow-color-border`,
  * not Dialog's `transparent` (amendment V1). It sits a fixed distance from the viewport's top,
- * not centred, so only its bottom edge moves as results change (spec risk "dialog height
+ * not centered, so only its bottom edge moves as results change (spec risk "dialog height
  * jumping"); Dialog's height cap keeps it inside the viewport.
  *
  * Inside (amendment V2): `--minnow-command-palette-padding` around the field, the list, and the
@@ -280,7 +280,7 @@ export const commandPaletteStyles = [tokens, textFieldStyles, own];
 /**
  * Styles for minnow-command-palette-item: Combobox's option (visual spec, assumption 5) with the
  * item's slots. At least 24px tall; the `start` icon, then the name with the description under
- * it, then the `end` hint at the inline end, vertically centred. Active: a tinted background, the
+ * it, then the `end` hint at the inline end, vertically centered. Active: a tinted background, the
  * selected text color, and a bar at the inline-start edge (not color alone). Hover (on devices
  * that hover) outlines an enabled item in the field's edge color without moving the active item.
  * Disabled items use the disabled color. Filtered-out items leave the layout and the tree.

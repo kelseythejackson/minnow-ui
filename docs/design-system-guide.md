@@ -359,7 +359,7 @@ Some quick calls:
 | Need                                           | Answer                                                                                                                                    |
 | ---------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
 | A "danger" button                              | Variant (tokens), section 3.2                                                                                                             |
-| A labelled text field with help text           | `<minnow-input>` with a `label` slot and a `hint` attribute. For sign-in forms, a native `<input>` until autofill into Input is confirmed |
+| A labeled text field with help text            | `<minnow-input>` with a `label` slot and a `hint` attribute. For sign-in forms, a native `<input>` until autofill into Input is confirmed |
 | A settings section with a heading and switches | Pattern (section 4.1)                                                                                                                     |
 | An empty state with an illustration and action | Pattern, or a Card. Arrangement only                                                                                                      |
 | Tabs, a modal dialog, a menu button            | Minnow's Tabs, Dialog, and Menu Button                                                                                                    |

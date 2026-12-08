@@ -458,7 +458,7 @@ describe('minnow-checkbox', () => {
       await expect(counts).to.deep.equal({ click: 1, input: 1, change: 1 });
     });
 
-    it('cancelling click reverts the toggle, natively, with no input or change', async () => {
+    it('canceling click reverts the toggle, natively, with no input or change', async () => {
       const el = await fixture<MinnowCheckbox>(html`<minnow-checkbox>Agree</minnow-checkbox>`);
       const counts = countEvents(el);
       el.addEventListener('click', (e) => e.preventDefault());
@@ -522,7 +522,7 @@ describe('minnow-checkbox', () => {
       ]);
     });
 
-    it('a cancelled click restores checked and indeterminate on the host', async () => {
+    it('a canceled click restores checked and indeterminate on the host', async () => {
       const el = await fixture<MinnowCheckbox>(
         html`<minnow-checkbox indeterminate>Agree</minnow-checkbox>`,
       );

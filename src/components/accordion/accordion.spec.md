@@ -206,7 +206,7 @@ they bubble through the accordion (`minnow-before-open`, `minnow-open`, `minnow-
 
 - **Exclusive close (decision C, recommended):** the item that closes because another opened
   fires `minnow-close`, since a user action caused it. It fires no `minnow-before-close`: the
-  user's open can already be cancelled at the opening item's `minnow-before-open`.
+  user's open can already be canceled at the opening item's `minnow-before-open`.
 - Code changes fire nothing, including the exclusive close they cause.
 
 ### Slots
@@ -347,7 +347,7 @@ Firefox and WebKit trees are Stage 9 checks.
 - **Regions:** opt-in, named by the button, and an author's `region` kept.
 - **Hosts:** nothing on either.
 - **Exclusive mode:** several open when not exclusive; a user's open closes the other, with the
-  event order above; a cancelled open leaves it; closing the only open item; code changes,
+  event order above; a canceled open leaves it; closing the only open item; code changes,
   silently, with the newest winning; first open kept from markup and when `exclusive` turns on;
   nested accordions; focus moves to the closed item's button when code closes it with focus
   inside.
@@ -477,18 +477,18 @@ scroll) and Tab / Shift+Tab (equal to native markup in each engine); see Stage 5
 
 **API → tests**
 
-| Item             | Tests                                                                                                                                     |
-| ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| `headingLevel`   | Default 3, attribute, property, invalid values, an item's own wins                                                                        |
-| `exclusive`      | Reflects; user opens close the other with events; cancelled opens; code, methods, markup, and turning it on are silent; nested accordions |
-| `regions`        | Reflects; opt-in; undoes only its own                                                                                                     |
-| Code changes     | Setting the accordion's properties fires nothing                                                                                          |
-| Item events      | Bubble through the accordion in order; the sibling's `minnow-close` has `{ open: false }`, bubbles, composed, not cancelable              |
-| Item methods     | `show()`, `toggle()`, `hide()` in an exclusive accordion, silent                                                                          |
-| Find-in-page     | A reveal in an exclusive accordion opens the match and closes the other, with events                                                      |
-| Lifecycle        | Items and the accordion removed and added again keep working                                                                              |
-| Parts and tokens | `base`; four tokens win over fallbacks; item defaults overridable (Stage 6)                                                               |
-| Forms            | A control inside a panel is in the page form's data                                                                                       |
+| Item             | Tests                                                                                                                                    |
+| ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| `headingLevel`   | Default 3, attribute, property, invalid values, an item's own wins                                                                       |
+| `exclusive`      | Reflects; user opens close the other with events; canceled opens; code, methods, markup, and turning it on are silent; nested accordions |
+| `regions`        | Reflects; opt-in; undoes only its own                                                                                                    |
+| Code changes     | Setting the accordion's properties fires nothing                                                                                         |
+| Item events      | Bubble through the accordion in order; the sibling's `minnow-close` has `{ open: false }`, bubbles, composed, not cancelable             |
+| Item methods     | `show()`, `toggle()`, `hide()` in an exclusive accordion, silent                                                                         |
+| Find-in-page     | A reveal in an exclusive accordion opens the match and closes the other, with events                                                     |
+| Lifecycle        | Items and the accordion removed and added again keep working                                                                             |
+| Parts and tokens | `base`; four tokens win over fallbacks; item defaults overridable (Stage 6)                                                              |
+| Forms            | A control inside a panel is in the page form's data                                                                                      |
 
 **axe, every state and variant:** closed, open, exclusive, regions, nested, the dark theme,
 right to left, heading levels 2–4, a standalone disclosure with a heading and region, and an item
@@ -647,7 +647,7 @@ screen readers and versions, so record what is actually spoken. A row passes whe
 | S6  | "What's new" (Open from the start)                               | Heading level 3; button; expanded                                                                                                                                                              |
 | S7  | "Pay by bank transfer" (One open at a time), activate            | "Expanded"; then move back to "Pay by card": collapsed. Only one of the three is expanded                                                                                                      |
 | S8  | "Billing address" (Region panels)                                | Heading level 3, button, expanded; the panel is a region named "Billing address" (in the landmarks list too); the heading "Street" (level 4) is inside it                                      |
-| S9  | "Shipping address" (A form in sections)                          | While collapsed, Tab from "Email" goes to the "Shipping address" header, not to "Street". Activate it; Tab then reaches "Street" and "City", labelled                                          |
+| S9  | "Shipping address" (A form in sections)                          | While collapsed, Tab from "Email" goes to the "Shipping address" header, not to "Street". Activate it; Tab then reaches "Street" and "City", labeled                                           |
 | S10 | "Password" (Nested)                                              | Heading level 4; button; collapsed. Inside the open "Account" section                                                                                                                          |
 | S11 | Arabic headers (Right-to-left)                                   | Names "الشحن" and "الإرجاع" (in Arabic, if an Arabic voice is installed); "الشحن" expanded                                                                                                     |
 | S12 | Find in page ("Two years", Sections)                             | With "Warranty" collapsed, the browser's find (Ctrl+F / Cmd+F) for "Two years" opens it and shows the match; returning to the header announces expanded. Record if the browser doesn't find it |
@@ -812,7 +812,7 @@ the API.
 | P3  | Defaults               | **Accordion: `end`. Standalone disclosure: `start`, unchanged.** A full-width accordion header reads title first, then the state at the edge. A disclosure button sizes to its content, so the icon at its start stays next to the text, like a native `<details>` marker, and the docs site's "Code" bars don't change   | `end` for both, which changes every standalone disclosure too; or keep `start` for both, which doesn't do what was asked                                  |
 | P4  | Icon shapes at the end | **Unchanged:** closed points to inline-end, open points down, in both placements. One rule for the state, no new paths, and the Stage 9 scripts' wording still holds                                                                                                                                                      | At the end: down when closed and up when open, a common pattern for end chevrons. Needs a fourth path and per-placement rules                             |
 | P5  | How it's drawn         | **CSS only.** The `icon` part keeps its place in the shadow DOM (it is `aria-hidden`, so order isn't read); `:host([icon-placement='end'])` gives it `order: 1` and the `summary` part `flex: 1`, so the icon sits at the button's end however short the title is. Logical properties throughout, so it mirrors in RTL    | Render the icon before or after the summary from the template (two DOM orders to test)                                                                    |
-| P6  | Unknown values         | **Read as the default and warn once per page per element**, as `variant` does. `src/internal/variant.ts`'s warning helper is generalised to name the attribute                                                                                                                                                            | Ignore silently                                                                                                                                           |
+| P6  | Unknown values         | **Read as the default and warn once per page per element**, as `variant` does. `src/internal/variant.ts`'s warning helper is generalized to name the attribute                                                                                                                                                            | Ignore silently                                                                                                                                           |
 | P7  | Changelog              | **Minor (`0.x`), with a note:** every existing accordion moves its icon to the end. Authors who want the current look set `icon-placement="start"`. CLAUDE.md section 8 asks for a changelog entry for a visible change to the API's behavior                                                                             | Default `start` for one release with a console note, then `end` (section 6's two-step rule for renaming values; not needed for a new attribute's default) |
 
 Also, if approved:

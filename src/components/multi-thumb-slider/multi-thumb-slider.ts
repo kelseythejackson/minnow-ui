@@ -419,7 +419,7 @@ export class MinnowMultiThumbSlider extends FormControlMixin(LitElement) {
     changed: boolean;
   } | null = null;
 
-  /** Geometry of the rail for pointer math: where a thumb's centre is for each value. */
+  /** Geometry of the rail for pointer math: where a thumb's center is for each value. */
   private railGeometry(): { start: number; travel: number; thumb: number; rtl: boolean } | null {
     const rail = this.rail;
     const sizer = this.renderRoot?.querySelector<HTMLElement>('.thumb-size');
@@ -446,8 +446,8 @@ export class MinnowMultiThumbSlider extends FormControlMixin(LitElement) {
     if (!g) return false;
     const [lo, hi] = this.pair;
     const pos = g.rtl ? g.start - clientX : clientX - g.start;
-    const centre = (v: number) => g.thumb / 2 + g.travel * fraction(v, this.bounds);
-    return Math.abs(pos - centre(lo)) <= g.thumb / 2 && Math.abs(pos - centre(hi)) <= g.thumb / 2;
+    const center = (v: number) => g.thumb / 2 + g.travel * fraction(v, this.bounds);
+    return Math.abs(pos - center(lo)) <= g.thumb / 2 && Math.abs(pos - center(hi)) <= g.thumb / 2;
   }
 
   /**

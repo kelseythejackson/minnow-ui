@@ -81,7 +81,7 @@ function dispatchRemove(tag: HTMLElement, value: string): void {
  * @attr {string} value - An identifier for the page, sent in `minnow-remove`'s detail. Not shown or announced.
  * @attr {string} remove-label - The remove button's whole accessible name, overriding the `removeTag` term ("Remove Apples") for this tag.
  *
- * @fires {CustomEvent<MinnowTagRemoveEventDetail>} minnow-remove - The user activated the remove button (after `click`, unless `click` was cancelled). Not cancelable: the page removes the tag in response.
+ * @fires {CustomEvent<MinnowTagRemoveEventDetail>} minnow-remove - The user activated the remove button (after `click`, unless `click` was canceled). Not cancelable: the page removes the tag in response.
  *
  * @slot - The tag's text: short, plain text with no interactive content.
  * @slot start - A decorative icon or small avatar before the text.
@@ -221,7 +221,7 @@ export class MinnowTag extends LitElement {
 
   /**
    * Enter, Space, and clicks reach here as the native button's `click`. `minnow-remove` fires once
-   * the click has reached the page's listeners, unless one cancelled it (tag.spec.md, Keyboard;
+   * the click has reached the page's listeners, unless one canceled it (tag.spec.md, Keyboard;
    * CLAUDE.md section 5, Button click row). The page removes the tag (decision B).
    */
   private readonly handleRemoveClick = (event: MouseEvent): void => {

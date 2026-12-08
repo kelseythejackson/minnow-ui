@@ -11,20 +11,20 @@ on 2026-12-07, `[data-minnow-theme='light']` and `[data-minnow-theme='dark']` su
 
 ## Assumptions (confirm)
 
-| #   | Assumption                                                                                                                                                                                                                                                                                                                                                                                                                                                              | Why                                                |
-| --- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------- |
-| 1   | Brand colours are Minnow's "Loft" palette as built in `tokens.css`. No product brand overrides.                                                                                                                                                                                                                                                                                                                                                                         | `docs/decisions.md`                                |
-| 2   | Font: the page's own (the content inherits it). The mockup uses **SF Pro**, as every Minnow mockup does.                                                                                                                                                                                                                                                                                                                                                                | CLAUDE.md section 4                                |
-| 3   | Target devices: desktop and tablet with a pointer, phones with touch. The panel has no layout of its own to switch; on narrow screens only its width changes (open item 1).                                                                                                                                                                                                                                                                                             | CLAUDE.md section 2                                |
-| 4   | `tokens.css` wins over the Figma "Default style / 3 Loft" variables where they differ (surface and surface-raised swapped, radius and type sizes; recorded in `file-upload.visual.md` and `tag.visual.md`). No layers on the mockup page are bound to Loft variables: every colour is drawn from `tokens.css` values.                                                                                                                                                   | `docs/decisions.md`                                |
-| 5   | The heading is the author's element and keeps its level and size; the `header` part removes only the browser's margins, as Dialog does (`[part='header'] ::slotted(*) { margin: 0 }`). The mockup draws an `<h2>` the page has styled at 1.125rem / 600 / 1.4, for illustration only.                                                                                                                                                                                   | Spec, Tokens ("Heading type"); Dialog styles       |
-| 6   | Triggers in every example are `<minnow-button>` (default variant, size `m`, 40px) with no chevron. A chevron is the author's choice (an icon in the button's `end` slot); the popover draws nothing on its trigger.                                                                                                                                                                                                                                                     | Spec: the trigger is the author's element          |
-| 7   | Content in the examples: a filter panel (three `minnow-checkbox` and a `minnow-button` Done), a share panel (`minnow-input` and `minnow-copy-button`), and a toggletip (a sentence and a link). Those components' own visuals are unchanged.                                                                                                                                                                                                                            | Spec use cases                                     |
-| 8   | Reduced motion: the panel appears and leaves at once. `--minnow-motion-duration-short` resolves to `0s` under `prefers-reduced-motion: reduce` (measured), so the fade token (`--minnow-popover-motion-duration` → it) needs no extra rule. Matches the spec's "Theming, right-to-left, and motion" text.                                                                                                                                                               | `tokens.css`, measured                             |
-| 9   | When the panel itself takes focus (decision E, nothing focusable inside), its ring is drawn **outside** the panel, 2px wide with a 2px offset, following the 12px radius, so it sits on the page (or whatever is under the panel), never on the content.                                                                                                                                                                                                                | Spec, Focus rules; Dialog's close-button ring rule |
-| 10  | When the body scrolls with nothing focusable in it, it becomes a Tab stop (`scroll-region.ts`); its ring is drawn **inside** the body (offset −2px), so it doesn't overlap the panel's edge or the header.                                                                                                                                                                                                                                                              | Spec, Flagged risks (scrolling regions)            |
-| 11  | No visual for "flipped" beyond the panel being on the other side; the `:state(flipped)` hook stays **verify** in the spec and changes nothing by default.                                                                                                                                                                                                                                                                                                               | Spec, Custom states                                |
-| 12  | The earlier "Popover – structure explorations" page (Figma) proposed `popover="auto"`, end alignment, a chevron drawn by the popover, a toggletip read through a status region, a hover card, a bottom sheet on phones, and 44×44 targets. The approved spec supersedes them: `manual` (decision D), centred placement (I), the trigger left as the author drew it (G), a named dialog for toggletips (C), no hover opening (non-goals), and Button's own target sizes. | `popover.spec.md`, decisions C, D, G, I            |
+| #   | Assumption                                                                                                                                                                                                                                                                                                                                                                                                                                                               | Why                                                |
+| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------- |
+| 1   | Brand colors are Minnow's "Loft" palette as built in `tokens.css`. No product brand overrides.                                                                                                                                                                                                                                                                                                                                                                           | `docs/decisions.md`                                |
+| 2   | Font: the page's own (the content inherits it). The mockup uses **SF Pro**, as every Minnow mockup does.                                                                                                                                                                                                                                                                                                                                                                 | CLAUDE.md section 4                                |
+| 3   | Target devices: desktop and tablet with a pointer, phones with touch. The panel has no layout of its own to switch; on narrow screens only its width changes (open item 1).                                                                                                                                                                                                                                                                                              | CLAUDE.md section 2                                |
+| 4   | `tokens.css` wins over the Figma "Default style / 3 Loft" variables where they differ (surface and surface-raised swapped, radius and type sizes; recorded in `file-upload.visual.md` and `tag.visual.md`). No layers on the mockup page are bound to Loft variables: every color is drawn from `tokens.css` values.                                                                                                                                                     | `docs/decisions.md`                                |
+| 5   | The heading is the author's element and keeps its level and size; the `header` part removes only the browser's margins, as Dialog does (`[part='header'] ::slotted(*) { margin: 0 }`). The mockup draws an `<h2>` the page has styled at 1.125rem / 600 / 1.4, for illustration only.                                                                                                                                                                                    | Spec, Tokens ("Heading type"); Dialog styles       |
+| 6   | Triggers in every example are `<minnow-button>` (default variant, size `m`, 40px) with no chevron. A chevron is the author's choice (an icon in the button's `end` slot); the popover draws nothing on its trigger.                                                                                                                                                                                                                                                      | Spec: the trigger is the author's element          |
+| 7   | Content in the examples: a filter panel (three `minnow-checkbox` and a `minnow-button` Done), a share panel (`minnow-input` and `minnow-copy-button`), and a toggletip (a sentence and a link). Those components' own visuals are unchanged.                                                                                                                                                                                                                             | Spec use cases                                     |
+| 8   | Reduced motion: the panel appears and leaves at once. `--minnow-motion-duration-short` resolves to `0s` under `prefers-reduced-motion: reduce` (measured), so the fade token (`--minnow-popover-motion-duration` → it) needs no extra rule. Matches the spec's "Theming, right-to-left, and motion" text.                                                                                                                                                                | `tokens.css`, measured                             |
+| 9   | When the panel itself takes focus (decision E, nothing focusable inside), its ring is drawn **outside** the panel, 2px wide with a 2px offset, following the 12px radius, so it sits on the page (or whatever is under the panel), never on the content.                                                                                                                                                                                                                 | Spec, Focus rules; Dialog's close-button ring rule |
+| 10  | When the body scrolls with nothing focusable in it, it becomes a Tab stop (`scroll-region.ts`); its ring is drawn **inside** the body (offset −2px), so it doesn't overlap the panel's edge or the header.                                                                                                                                                                                                                                                               | Spec, Flagged risks (scrolling regions)            |
+| 11  | No visual for "flipped" beyond the panel being on the other side; the `:state(flipped)` hook stays **verify** in the spec and changes nothing by default.                                                                                                                                                                                                                                                                                                                | Spec, Custom states                                |
+| 12  | The earlier "Popover – structure explorations" page (Figma) proposed `popover="auto"`, end alignment, a chevron drawn by the popover, a toggletip read through a status region, a hover card, a bottom sheet on phones, and 44×44 targets. The approved spec supersedes them: `manual` (decision D), centered placement (I), the trigger left as the author drew it (G), a named dialog for toggletips (C), no hover opening (non-goals), and Button's own target sizes. | `popover.spec.md`, decisions C, D, G, I            |
 
 ## 1. Component overview
 
@@ -37,7 +37,7 @@ on 2026-12-07, `[data-minnow-theme='light']` and `[data-minnow-theme='dark']` su
 
 ## 2. Visual style guide
 
-### 2.1 Colour (semantic tokens, light / dark)
+### 2.1 Color (semantic tokens, light / dark)
 
 | Role                                     | Token                           | Light     | Dark      | Used for                                            |
 | ---------------------------------------- | ------------------------------- | --------- | --------- | --------------------------------------------------- |
@@ -89,23 +89,23 @@ A chevron on the trigger is the author's (assumption 6).
 
 ## 3. Component states
 
-| State                       | Panel (`base`)                                                                             | Trigger (author's)                            | Notes                                                                                   |
-| --------------------------- | ------------------------------------------------------------------------------------------ | --------------------------------------------- | --------------------------------------------------------------------------------------- |
-| Closed (default)            | Not drawn (`popover` hidden)                                                               | Button's own default                          | `aria-expanded="false"`                                                                 |
-| Open                        | Surface, 1px border, raised shadow, 4px from the trigger on the chosen side, centred on it | Button's own default; no pressed look         | `aria-expanded="true"`; `:host([open])`                                                 |
-| Hover                       | None of its own                                                                            | Button's own                                  | Hover inside the panel changes nothing; the content's controls draw their own           |
-| Focus inside (on a control) | Unchanged                                                                                  | Unchanged                                     | The control draws its own ring on the surface (6.1)                                     |
-| Focus on the panel          | 2px ring, 2px outside, `--minnow-popover-focus-ring-color`, 12px radius                    | —                                             | Only when nothing inside can take focus (decision E; assumption 9)                      |
-| Focus on the scrolling body | Ring inside the body, offset −2px                                                          | —                                             | Only while it overflows and holds nothing focusable (assumption 10)                     |
-| Active (pressed)            | None of its own                                                                            | Button's own                                  |                                                                                         |
-| Disabled                    | None of its own                                                                            | Button's own (disabled trigger can't open it) | A popover has nothing to disable                                                        |
-| Loading                     | None of its own                                                                            | —                                             | Content may hold a `minnow-progress`                                                    |
-| Error                       | None of its own                                                                            | —                                             | Content's controls show their own errors                                                |
-| With heading                | `header` above `body`, 8px apart                                                           | —                                             | Named by the heading                                                                    |
-| Without heading             | `header` hidden; the body alone, 16px padding                                              | —                                             | Named by `label`                                                                        |
-| Scrolling                   | Height capped at 20rem or the space available; `body` scrolls, `header` stays              | —                                             |                                                                                         |
-| Flipped                     | Drawn on the opposite side, same 4px offset                                                | —                                             | No other change (assumption 11)                                                         |
-| Opening / closing           | Fades in and out (opacity), 120ms                                                          | —                                             | Reduced motion: at once (assumption 8). Firefox: no fade on close (spec, Flagged risks) |
+| State                       | Panel (`base`)                                                                              | Trigger (author's)                            | Notes                                                                                   |
+| --------------------------- | ------------------------------------------------------------------------------------------- | --------------------------------------------- | --------------------------------------------------------------------------------------- |
+| Closed (default)            | Not drawn (`popover` hidden)                                                                | Button's own default                          | `aria-expanded="false"`                                                                 |
+| Open                        | Surface, 1px border, raised shadow, 4px from the trigger on the chosen side, centered on it | Button's own default; no pressed look         | `aria-expanded="true"`; `:host([open])`                                                 |
+| Hover                       | None of its own                                                                             | Button's own                                  | Hover inside the panel changes nothing; the content's controls draw their own           |
+| Focus inside (on a control) | Unchanged                                                                                   | Unchanged                                     | The control draws its own ring on the surface (6.1)                                     |
+| Focus on the panel          | 2px ring, 2px outside, `--minnow-popover-focus-ring-color`, 12px radius                     | —                                             | Only when nothing inside can take focus (decision E; assumption 9)                      |
+| Focus on the scrolling body | Ring inside the body, offset −2px                                                           | —                                             | Only while it overflows and holds nothing focusable (assumption 10)                     |
+| Active (pressed)            | None of its own                                                                             | Button's own                                  |                                                                                         |
+| Disabled                    | None of its own                                                                             | Button's own (disabled trigger can't open it) | A popover has nothing to disable                                                        |
+| Loading                     | None of its own                                                                             | —                                             | Content may hold a `minnow-progress`                                                    |
+| Error                       | None of its own                                                                             | —                                             | Content's controls show their own errors                                                |
+| With heading                | `header` above `body`, 8px apart                                                            | —                                             | Named by the heading                                                                    |
+| Without heading             | `header` hidden; the body alone, 16px padding                                               | —                                             | Named by `label`                                                                        |
+| Scrolling                   | Height capped at 20rem or the space available; `body` scrolls, `header` stays               | —                                             |                                                                                         |
+| Flipped                     | Drawn on the opposite side, same 4px offset                                                 | —                                             | No other change (assumption 11)                                                         |
+| Opening / closing           | Fades in and out (opacity), 120ms                                                           | —                                             | Reduced motion: at once (assumption 8). Firefox: no fade on close (spec, Flagged risks) |
 
 Motion: `opacity` 0 → 1 over `--minnow-popover-motion-duration` → `--minnow-motion-duration-short`
 (120ms) with `--minnow-motion-easing` (`cubic-bezier(0.2, 0.9, 0.1, 1)`), and the reverse on close
@@ -118,7 +118,7 @@ once). No movement. Under `prefers-reduced-motion` the duration is `0s`.
 
 | Context | Width      | Layout                                                                                                                 |
 | ------- | ---------- | ---------------------------------------------------------------------------------------------------------------------- |
-| Desktop | ≥ 1024px   | Up to 320px wide, centred on the trigger on the chosen side; flips when there's no room                                |
+| Desktop | ≥ 1024px   | Up to 320px wide, centered on the trigger on the chosen side; flips when there's no room                               |
 | Tablet  | 640–1023px | As desktop                                                                                                             |
 | Mobile  | < 640px    | As desktop down to 352px; below that, never wider than the viewport minus 16px each side, kept on screen (open item 1) |
 
@@ -150,7 +150,7 @@ Filter panel, placement="bottom" (default), with heading
   │                    [ Done ] │
   │ 16                          │
   ╰─────────────────────────────╯
-   part="base": <div role="dialog" popover> (amendment C1), 1px border, 12px radius, raised shadow; centred on the trigger
+   part="base": <div role="dialog" popover> (amendment C1), 1px border, 12px radius, raised shadow; centered on the trigger
 
 Toggletip, no heading (label="About delivery"), placement="top"
   ╭───────────────────────────────────────╮
@@ -177,7 +177,7 @@ Flipped: placement="bottom" near the bottom of the viewport
 
 Narrow (320px viewport), open item 1
 │16╭────────────────────────────╮16│   width: min(20rem, 100vw − 32px) = 288px
-│  │ Share link                 │  │   kept inside the viewport, not centred off-screen
+│  │ Share link                 │  │   kept inside the viewport, not centered off-screen
 │  │ [https://…        ] [Copy] │  │
 │  ╰────────────────────────────╯  │
 │              [ Share ]           │
@@ -208,7 +208,7 @@ The spec left border contrast to this stage (item 12): it passes in both themes,
   `--minnow-popover-focus-ring-color` → `--minnow-focus-ring-color`, `outline-offset: 2px`,
   following the 12px radius; it sits on the page (5.48:1 / 8.54:1). `:focus-visible` only.
 - The scrolling body: the same ring, `outline-offset: -2px`, inside the body (assumption 10).
-- Forced colors: `Highlight`; the browser forces outline colours anyway.
+- Forced colors: `Highlight`; the browser forces outline colors anyway.
 
 ### 6.3 Targets
 
@@ -255,27 +255,27 @@ No tokens added by the drawing. Parts for `::part()`: `base`, `header`, `body`. 
 
 ## 8. Open items for the reviewer
 
-1. **Narrow screens (approved 2026-12-07 as amendment V1; amends the spec's sizing text).** A 320px panel centred
-   on a trigger near the screen's edge can run off it: centring (`justify-self: anchor-center`)
+1. **Narrow screens (approved 2026-12-07 as amendment V1; amends the spec's sizing text).** A 320px panel centered
+   on a trigger near the screen's edge can run off it: centering (`justify-self: anchor-center`)
    isn't guaranteed to stay inside the viewport (**verify** per engine in Stage 6), and at a 320px
    viewport the 20rem cap is the whole screen. Recommendation: cap the width at
    `min(var(--minnow-popover-max-inline-size), 100vw − 2 × var(--minnow-space-4))`, no new token,
    and add a position-try fallback that aligns the panel to the trigger's start, then its end,
-   when centring would overflow; Stage 6 tests a trigger at each edge of a 320px viewport in all
-   three engines. Alternative: centring only, and the docs tell authors to keep popovers away from
+   when centering would overflow; Stage 6 tests a trigger at each edge of a 320px viewport in all
+   three engines. Alternative: centering only, and the docs tell authors to keep popovers away from
    screen edges.
 2. Follow-up: re-sync the Figma Loft variables from `tokens.css` (assumption 4; also open in
    `file-upload.visual.md`, `random-content.visual.md`, `tag.visual.md`, and `toast.visual.md`).
 
 ## Build results (Stage 6, 2026-12-07)
 
-The built styles match this spec: colours, border, radius, shadow, padding, gap, offset, width
+The built styles match this spec: colors, border, radius, shadow, padding, gap, offset, width
 and height caps, both focus rings, the fade, reduced motion, and forced colors (tested in
 Chromium, Firefox, and WebKit; screenshots in light, dark, and at 320px compared with the Figma
 page). Differences:
 
 - **Amendment V1** is built without the position-try fallback in open item 1: the engines shift a
-  centred panel back inside the viewport themselves, and an inset of `--minnow-space-4` on the
+  centered panel back inside the viewport themselves, and an inset of `--minnow-space-4` on the
   position area's cross axis keeps it 16px from the edge, as drawn (measured in all three engines).
 - **`:state(flipped)`** (assumption 11) is dropped; nothing drew it.
 - **Panel element:** a `<div role="dialog">` (spec amendment C1), which looks the same.

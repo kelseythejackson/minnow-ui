@@ -160,7 +160,7 @@ describe('minnow-command-palette semantics (Stage 4)', () => {
     await expect(el.shadowRoot!.querySelector('[part="close-button"]')).to.equal(null);
   });
 
-  it('renders a combobox field that controls the list and is labelled', async () => {
+  it('renders a combobox field that controls the list and is labeled', async () => {
     const { el } = await openPalette();
     const input = part(el, 'input') as HTMLInputElement;
     const label = part(el, 'label') as HTMLLabelElement;
@@ -554,7 +554,7 @@ describe('minnow-command-palette keyboard (Stage 5)', () => {
     await expect(log.filter((l) => !l.startsWith('search')).join()).to.equal('');
   });
 
-  it('Enter: a cancelled minnow-before-close keeps it open, and the item is still chosen (decision F)', async () => {
+  it('Enter: a canceled minnow-before-close keeps it open, and the item is still chosen (decision F)', async () => {
     const { el } = await openFromInvoker();
     const log = recordEvents(el);
     el.addEventListener('minnow-before-close', (e) => e.preventDefault(), { once: true });
@@ -737,8 +737,8 @@ describe('minnow-command-palette filtering and status (Stage 5)', () => {
 });
 
 describe('minnow-command-palette pointer (Stage 5)', () => {
-  /** Clicks the centre of an element. */
-  async function clickCentre(target: Element): Promise<void> {
+  /** Clicks the center of an element. */
+  async function clickCenter(target: Element): Promise<void> {
     const r = target.getBoundingClientRect();
     await sendMouse({
       type: 'click',
@@ -751,7 +751,7 @@ describe('minnow-command-palette pointer (Stage 5)', () => {
   it('a click on an enabled item chooses it, as Enter does', async () => {
     const { el } = await openFromInvoker();
     const log = recordEvents(el);
-    await clickCentre(el.querySelector('#theme')!);
+    await clickCenter(el.querySelector('#theme')!);
     await settle(el);
     await expect(log.join()).to.equal(
       'before-close:Switch theme,close:Switch theme:invoker,select:Switch theme:theme:invoker:false',
@@ -761,18 +761,18 @@ describe('minnow-command-palette pointer (Stage 5)', () => {
   it('a click on a disabled item does nothing, and focus stays in the field', async () => {
     const { el } = await openFromInvoker();
     const log = recordEvents(el);
-    await clickCentre(el.querySelector('#save')!);
+    await clickCenter(el.querySelector('#save')!);
     await settle(el);
     await expect(el.open).to.equal(true);
     await expect(log.join()).to.equal('');
     await expect(focused()).to.equal('input');
   });
 
-  it('a click the page cancelled chooses nothing', async () => {
+  it('a click the page canceled chooses nothing', async () => {
     const { el } = await openFromInvoker();
     const log = recordEvents(el);
     el.querySelector('#theme')!.addEventListener('click', (e) => e.preventDefault());
-    await clickCentre(el.querySelector('#theme')!);
+    await clickCenter(el.querySelector('#theme')!);
     await settle(el);
     await expect(el.open).to.equal(true);
     await expect(log.join()).to.equal('');
@@ -974,7 +974,7 @@ describe('minnow-command-palette styling (Stage 6)', () => {
     ).to.equal(true);
   });
 
-  it('empty: the list takes no space; the message is centred and subtle', async () => {
+  it('empty: the list takes no space; the message is centered and subtle', async () => {
     const { el } = await openFromInvoker();
     await sendKeys({ type: 'zz' });
     await el.updateComplete;
@@ -1085,7 +1085,7 @@ describe('minnow-command-palette properties and attributes (Stage 7)', () => {
     group.disabled = true;
     group.label = 'Docs';
     item.disabled = true;
-    item.keywords = 'colour';
+    item.keywords = 'color';
     item.keyshortcuts = 'Control+T';
     await el.updateComplete;
     await group.updateComplete;
@@ -1236,7 +1236,7 @@ describe('minnow-command-palette methods (Stage 7)', () => {
     await expect(log.join()).to.equal('');
   });
 
-  it('requestClose(value) closes as a user action; cancelled, it stays open', async () => {
+  it('requestClose(value) closes as a user action; canceled, it stays open', async () => {
     const { el } = await openFromInvoker();
     const log = recordEvents(el);
     el.addEventListener('minnow-before-close', (e) => e.preventDefault(), { once: true });

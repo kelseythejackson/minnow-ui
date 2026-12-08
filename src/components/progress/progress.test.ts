@@ -161,7 +161,7 @@ describe('minnow-progress semantics', () => {
     ).to.equal('Loading,false,true');
   });
 
-  it('the locale names an unlabelled progress bar; label overrides it', async () => {
+  it('the locale names an unlabeled progress bar; label overrides it', async () => {
     document.documentElement.lang = 'fr';
     const { registerTranslation } = await import('../../internal/localize.js');
     registerTranslation({ $code: 'fr', $name: 'Français', loading: 'Chargement' });
@@ -566,7 +566,7 @@ describe('minnow-progress, more cases', () => {
     ).to.equal('0,false,Attr');
   });
 
-  it('a slotted label added to an unlabelled progress bar replaces "Loading"', async () => {
+  it('a slotted label added to an unlabeled progress bar replaces "Loading"', async () => {
     const el = await progress('<minnow-progress></minnow-progress>');
     const span = document.createElement('span');
     span.slot = 'label';

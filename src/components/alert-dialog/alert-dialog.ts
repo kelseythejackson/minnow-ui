@@ -17,7 +17,7 @@ import { MinnowDialogBase } from '../dialog/dialog-base.js';
  * @slot - The message. Describes the alert dialog.
  * @slot footer - The responses, such as Cancel and Delete. Put the least destructive first.
  *
- * @fires {CustomEvent<MinnowOpenEventDetail>} minnow-before-close - The user is about to close it (Escape, the close button, a `method="dialog"` form, or `requestClose()`). Cancelable, except for an Escape the browser won't let be cancelled. `detail: { open: false, returnValue }`.
+ * @fires {CustomEvent<MinnowOpenEventDetail>} minnow-before-close - The user is about to close it (Escape, the close button, a `method="dialog"` form, or `requestClose()`). Cancelable, except for an Escape the browser won't let be canceled. `detail: { open: false, returnValue }`.
  * @fires {CustomEvent<MinnowDialogCloseEventDetail>} minnow-close - The user closed it, and focus was restored. `detail: { open: false, returnValue }`.
  *
  * @csspart dialog - The native `<dialog>` box.

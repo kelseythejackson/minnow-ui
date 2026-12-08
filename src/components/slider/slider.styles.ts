@@ -7,7 +7,7 @@ import { css } from 'lit';
  *
  * The slider is a native `<input type="range">` with `appearance: none`; its track and thumb
  * are drawn through the engines' pseudo-elements (`::-webkit-slider-*`, `::-moz-range-*`). The
- * fill is a gradient on the track that stops at the thumb's centre: the input sets `--_fill`
+ * fill is a gradient on the track that stops at the thumb's center: the input sets `--_fill`
  * (0 to 1, the value's place in the range) and the stop is `thumb/2 + (100% − thumb) × fill`.
  *
  * Layout: a header row (label, and the visible value at its end), then the track row
@@ -126,7 +126,7 @@ export const styles = css`
     -webkit-appearance: none;
   }
 
-  /* Track: an edge, the fill up to the thumb's centre, then the unfilled colour. */
+  /* Track: an edge, the fill up to the thumb's center, then the unfilled color. */
   [part='input']::-webkit-slider-runnable-track {
     box-sizing: border-box;
     block-size: var(--_track);
@@ -151,7 +151,7 @@ export const styles = css`
     );
   }
 
-  /* Thumb: centred on the track (WebKit places it at the track's top edge). */
+  /* Thumb: centered on the track (WebKit places it at the track's top edge). */
   [part='input']::-webkit-slider-thumb {
     box-sizing: border-box;
     inline-size: var(--_thumb);
@@ -188,8 +188,8 @@ export const styles = css`
     block-size: var(--minnow-slider-min-size, var(--minnow-target-size-min));
   }
 
-  /* In a vertical writing mode the block axis is horizontal: the thumb's centring margin above
-     still applies, and Chromium puts the track at the block start, so centre it in the 24px box. */
+  /* In a vertical writing mode the block axis is horizontal: the thumb's centering margin above
+     still applies, and Chromium puts the track at the block start, so center it in the 24px box. */
   :host([orientation='vertical']) [part='input']::-webkit-slider-runnable-track {
     margin-block-start: calc(
       (var(--minnow-slider-min-size, var(--minnow-target-size-min)) - var(--_track)) / 2

@@ -37,7 +37,7 @@ CDP, two custom listboxes: (1) role `listbox` on a host through `ElementInternal
     are selected. Plain arrows move focus without changing selection; the example says it differs
     from a native `<select multiple>` on purpose. Focus and selection are drawn independently.
   - [Listbox with Grouped Options](https://www.w3.org/WAI/ARIA/apg/patterns/listbox/examples/listbox-grouped/):
-    single selection; `group` elements labelled by their visible heading, each holding options;
+    single selection; `group` elements labeled by their visible heading, each holding options;
     the same keys and scrolling as the scrollable example.
 - All three examples use `aria-activedescendant`; the pattern also allows roving focus on the
   options.
@@ -127,7 +127,7 @@ listbox does not submit on Enter (**verify** per engine; Stage 5 measures it).
 | Source (section 5 row or "new")             | Difficulty                                                                                                                                                                                                                                                                                                                                                     | Mitigation (Stage 2 decides)                                                                                                                                                                                                                                        |
 | ------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Combobox, Select (option model)             | Select mirrors text-only `minnow-option` data into shadow options (decision B). A standalone listbox could instead use the light-DOM options themselves: `ariaActiveDescendantElement` exists in all three engines (**measured**), and Chromium resolves it from a shadow listbox to a slotted light-DOM option with an internals `option` role (**measured**) | (a) mirror like Select, text only, sharing Select's listbox code; (b) slotted `minnow-option`s as the options (internals role through a package-internal hook, so they stay data in Select), allowing icons; Combobox follows whichever. Changing later is breaking |
-| new: name from a visible label              | A listbox doesn't take its name from content; a host role can't be labelled by a shadow `<label>` (a reference into a shadow tree); Chromium names a shadow listbox from a shadow `aria-labelledby` (**measured**)                                                                                                                                             | Composite branch of CLAUDE.md 3.3 (a shadow `role="listbox"` with the label slot beside it), as Select's combobox; or a host role named by `label` only                                                                                                             |
+| new: name from a visible label              | A listbox doesn't take its name from content; a host role can't be labeled by a shadow `<label>` (a reference into a shadow tree); Chromium names a shadow listbox from a shadow `aria-labelledby` (**measured**)                                                                                                                                              | Composite branch of CLAUDE.md 3.3 (a shadow `role="listbox"` with the label slot beside it), as Select's combobox; or a host role named by `label` only                                                                                                             |
 | All (testing)                               | `ariaSnapshot` doesn't see internals roles; CDP doesn't report the active descendant's target name (returned a related node with no text, **measured**)                                                                                                                                                                                                        | Assert the reflected element in the DOM; CDP for name, role, selected, multiselectable; Stage 9 for announcements                                                                                                                                                   |
 | new: native multi-select keys differ        | Authors and users may expect their platform's native keys (Shift + click, Meta / Control + click; plain arrows replacing the selection)                                                                                                                                                                                                                        | Keys: APG's recommended model (the rearrangeable example) in every engine; pointer: native's Shift + click range and Meta (macOS) / Control + click toggle; or a plain click toggles in multiple mode. Stage 2                                                      |
 | new: selection follows focus (single)       | APG warns it can hurt where selecting does work (each selection loads something); native single listboxes do it (**measured**)                                                                                                                                                                                                                                 | Follows focus by default (native and the examples), with an option to require Space / Enter; Stage 2                                                                                                                                                                |
@@ -200,7 +200,7 @@ Approved as drafted on 2026-11-30: each decision below is the recommended option
 - **F. State attribute.** **`aria-selected` in both modes**, `true` or `false` on every enabled
   option (native, Select, the rearrangeable example), not `aria-checked`.
 - **G. Groups.** **`<minnow-option-group label="…">` in this build**, mirrored into a shadow
-  `role="group"` labelled by its visible heading (the grouped example). It is shared, so it has no
+  `role="group"` labeled by its visible heading (the grouped example). It is shared, so it has no
   parent name (CLAUDE.md section 2 exception, as `minnow-option`). Select can take groups later
   without a breaking change. Alternative: no groups in this build.
 - **H. Orientation.** **Vertical only in this build.** APG has no horizontal example, and adding
@@ -339,7 +339,7 @@ the check sits at inline-start. Nothing animates.
 - Shadow (composite branch, CLAUDE.md 3.3): `<label part="label">`, then
   `<div part="listbox" role="listbox" tabindex="0" aria-labelledby aria-multiselectable
 aria-activedescendant aria-required aria-invalid aria-disabled>`, holding `role="group"`
-  elements (labelled by their heading's ID) and `role="option"` elements with `aria-selected` and
+  elements (labeled by their heading's ID) and `role="option"` elements with `aria-selected` and
   `aria-disabled`. Every ID is in the same shadow tree.
 - Host: form-associated, with no role. `delegatesFocus`, so `focus()` and a `<label for>` reach
   the listbox. The listbox is the only focusable shadow element (CLAUDE.md 5, delegated focus).
@@ -399,7 +399,7 @@ anchor for ranges is the most recently selected option, by key or click.
   - The listbox renders a shadow `<div part="listbox" role="listbox">`. Inside it, each
     `minnow-option` becomes a `<div part="option" role="option" id="option-N">`, named by its
     text.
-  - Each `minnow-option-group` becomes a `<div part="group" role="group">`, labelled by its
+  - Each `minnow-option-group` becomes a `<div part="group" role="group">`, labeled by its
     `<div part="group-label">` heading.
   - Options and groups appear in tree order.
   - Every ID is in the one shadow root.
@@ -611,7 +611,7 @@ forced,rtl}.png`, plus zoomed forced-colors shots. Each shows a single listbox w
 | Multiple selection | "Multiple selection: aria-multiselectable…"                                               |
 | Option             | "Option: one shadow option per minnow-option…"                                            |
 | Selected           | "Selected: aria-selected true or false…"; "selected: the selected tokens…"                |
-| Group              | "Group: role group labelled by its visible heading…"; "keys cross group boundaries…"      |
+| Group              | "Group: role group labeled by its visible heading…"; "keys cross group boundaries…"       |
 | Active option      | "Active option: aria-activedescendant…"; the keyboard tests (they read it after each key) |
 | Orientation        | "Orientation: no aria-orientation…"                                                       |
 | Set size, position | Not used: every option is rendered (the Roles table says so); nothing to test             |

@@ -13,7 +13,7 @@ WebKit, against the docs server's build: a `<div role="toolbar">` holding a `min
 `minnow-checkbox`, `minnow-switch`, `minnow-radio-group`, `minnow-menu-button`,
 `minnow-spinbutton`, `minnow-select`, `minnow-slider`, `minnow-input`, and a native link, each
 with `tabindex="-1"`; then real Tab and arrow, Home, and End keys on each, recording which keys
-reach the toolbar and whether the control cancelled them. Script: the session scratchpad
+reach the toolbar and whether the control canceled them. Script: the session scratchpad
 (`toolbar-probe.mjs`).
 
 ## APG pattern link
@@ -111,23 +111,23 @@ spin button's Page keys, Escape for a tooltip or a menu).
   radios then take part as usual), not `0`.
 - **Switch rewrites its own `tabindex` to `0`** on every render and toggle (it manages its host's
   focusability), so a toolbar's `-1` doesn't stay. Switch needs a way to let a parent manage it.
-- **Which keys each control already takes** (cancelled when the keydown reaches the toolbar; same
+- **Which keys each control already takes** (canceled when the keydown reaches the toolbar; same
   in all three engines):
 
-  | Control     | Left | Right | Up  | Down | Home | End | Note                                                       |
-  | ----------- | ---- | ----- | --- | ---- | ---- | --- | ---------------------------------------------------------- |
-  | Button      |      |       |     |      |      |     |                                                            |
-  | Checkbox    |      |       |     |      |      |     |                                                            |
-  | Switch      |      |       |     |      |      |     |                                                            |
-  | Radio Group | ✓    | ✓     | ✓   | ✓    |      |     | its own arrows (moves and checks); needs a toolbar mode    |
-  | Menu Button |      |       | ✓   | ✓    |      |     | opens the menu; inside the open menu, its own keys         |
-  | Spinbutton  | *    | *     | *   | *    | *    | *   | native field: caret keys and Up / Down step, not cancelled |
-  | Select      |      |       | ✓   | ✓    | ✓    | ✓   | opens / moves in the list                                  |
-  | Slider      | ✓    | ✓     |     |      |      |     | Up / Down not cancelled but used by the native range       |
-  | Input       | *    | *     |     |      | *    | *   | caret keys, used natively, not cancelled                   |
-  | Link        |      |       |     |      |      |     |                                                            |
+  | Control     | Left | Right | Up  | Down | Home | End | Note                                                      |
+  | ----------- | ---- | ----- | --- | ---- | ---- | --- | --------------------------------------------------------- |
+  | Button      |      |       |     |      |      |     |                                                           |
+  | Checkbox    |      |       |     |      |      |     |                                                           |
+  | Switch      |      |       |     |      |      |     |                                                           |
+  | Radio Group | ✓    | ✓     | ✓   | ✓    |      |     | its own arrows (moves and checks); needs a toolbar mode   |
+  | Menu Button |      |       | ✓   | ✓    |      |     | opens the menu; inside the open menu, its own keys        |
+  | Spinbutton  | *    | *     | *   | *    | *    | *   | native field: caret keys and Up / Down step, not canceled |
+  | Select      |      |       | ✓   | ✓    | ✓    | ✓   | opens / moves in the list                                 |
+  | Slider      | ✓    | ✓     |     |      |      |     | Up / Down not canceled but used by the native range       |
+  | Input       | *    | *     |     |      | *    | *   | caret keys, used natively, not canceled                   |
+  | Link        |      |       |     |      |      |     |                                                           |
 
-  `*`: the native field uses the key without cancelling it, so a toolbar can't tell from
+  `*`: the native field uses the key without canceling it, so a toolbar can't tell from
   `defaultPrevented` that the key was used. A toolbar must know which items are text fields (by
   role or by element) rather than rely on `defaultPrevented` alone.
 
@@ -144,7 +144,7 @@ spin button's Page keys, Escape for a tooltip or a menu).
 | new: Switch rewrites its `tabindex`                           | A parent's roving `-1` is overwritten (**measured**)                                                                                                                | A package-internal hook on Switch (as Breadcrumb's `setImpliedCurrent`, Card's `feedArticle`) so a toolbar manages its focusability                                                        | Done (toolbar hook; Stage 5, tested)                                                                  |
 | new: Radio Group in a toolbar                                 | Radio Group takes all four arrows and checks as it moves (**measured**); APG wants Left / Right left to the toolbar and Up / Down to move without checking          | Radio Group decision H: a package-internal toolbar mode set by the toolbar. Whether the radios are toolbar items one by one (APG's example) or the group is one item is a Stage 2 decision | Done (decision C; toolbar mode; Stage 5, tested)                                                      |
 | new: menus                                                    | Left / Right from an open menu's item would move toolbar focus (Menu Button doesn't cancel them)                                                                    | Ignore arrow keys that come from an open menu (or from any popup inside an item)                                                                                                           | Done (Menu Button and Select keep keys while open; tested)                                            |
-| new: text fields and sliders                                  | Input and Spinbutton use Left / Right / Home / End without cancelling them; Slider cancels Left / Right (**measured**)                                              | Leave the keys a text field or slider uses to it (APG: such a control last); document; Stage 2 decides whether Left at a field's start leaves the field                                    | Done (decision E; tested per control)                                                                 |
+| new: text fields and sliders                                  | Input and Spinbutton use Left / Right / Home / End without canceling them; Slider cancels Left / Right (**measured**)                                               | Leave the keys a text field or slider uses to it (APG: such a control last); document; Stage 2 decides whether Left at a field's start leaves the field                                    | Done (decision E; tested per control)                                                                 |
 | Button, button-based widgets (WebKit)                         | Safari's defaults leave buttons out of the Tab order (**measured** with a `minnow-button` stop)                                                                     | Match native (as every Minnow button); tests compare with a native button; docs note the Safari setting                                                                                    | Done (Tab tests compare with a native button; docs note the Safari setting)                           |
 | All (child upgrade order), All (slotted content)              | Items inserted with the toolbar upgrade later; `slotchange` runs after the first render                                                                             | `customElements.upgrade(this)` in `connectedCallback`; find items in `willUpdate` and a `MutationObserver` (items appear, disappear, or change `disabled`)                                 | Done (`customElements.upgrade`, `whenDefined`, `MutationObserver`; tested)                            |
 | All (testing)                                                 | CDP and axe on an internals `toolbar` role                                                                                                                          | CDP in Stage 4; axe's `getRole` reads internals roles (section 5)                                                                                                                          | Done (CDP in Stage 4; axe 7 runs)                                                                     |
@@ -313,8 +313,8 @@ Left / Right are left to the control (a slider adjusts; a radio group moves betw
   focuses the stop.
 - **Keys** (decisions D, E, J): the orientation's pair (Left / Right following the direction, or
   Up / Down) moves to the next or previous stop, wrapping; Home and End go to the first and last;
-  cancelled when handled. Keys with Shift, Control, Alt, or Meta are left alone. The focused item
-  decides first: its hook's `keeps()`, or for controls without one, a key it already cancelled
+  canceled when handled. Keys with Shift, Control, Alt, or Meta are left alone. The focused item
+  decides first: its hook's `keeps()`, or for controls without one, a key it already canceled
   (a custom widget) or a native control's own use (a text field's caret away from its edges, a
   range's Left / Right / Home / End, every key in a select, text area, or editable region; number
   fields, checkboxes, radios, and buttons use none).
@@ -322,7 +322,7 @@ Left / Right are left to the control (a slider adjusts; a radio group moves betw
   - **Switch:** stops writing its own `tabindex="0"` while in a toolbar; the toolbar sets `0` or
     `-1`, and a disabled switch still has none. Leaving restores its own behavior.
   - **Radio Group** (decision C, Radio Group decision H): each enabled radio is a stop; in a
-    toolbar, the toolbar's pair of arrows is only cancelled by the group (a native radio would move
+    toolbar, the toolbar's pair of arrows is only canceled by the group (a native radio would move
     and check) and handled by the toolbar; the other pair moves focus between the radios without
     checking, wrapping; Enter checks the focused radio (instead of submitting); Space checks
     natively. The roving `tabindex` goes on the radios (`-1` each, or none for the stop), never on
@@ -343,7 +343,7 @@ Left / Right are left to the control (a slider adjusts; a radio group moves betw
 - **Tests:** 29 added (roving 13, with Minnow controls 16): items found at any depth and not
   inside others; one stop; Tab in and out with focus memory (where buttons are Tab stops; Safari's
   defaults skip them, as native); Right / Left wrapping; Home / End; right-to-left; horizontal
-  leaves Up / Down uncancelled; vertical; modifiers; disabled skipped and a disabled stop moving
+  leaves Up / Down uncanceled; vertical; modifiers; disabled skipped and a disabled stop moving
   on; `focus()`; a removed focused control; controls added and leaving (own `tabindex` back);
   separators; Switch; Radio Group (through each radio, Up / Down without checking, Space and Enter
   with `input` and `change`, the radios' roving `tabindex`, its own keys back outside); Menu Button
@@ -361,7 +361,7 @@ Left / Right are left to the control (a slider adjusts; a radio group moves betw
   `border-color` (`--minnow-color-border`), `border-width` (`--minnow-border-width`; also the
   separators' line), `radius` (`--minnow-radius-box`), `separator-color`
   (`--minnow-color-border`). All seven are the approved list; JSDoc `@cssprop` for each.
-- **Look:** `base` is a wrapping flex row, items centred, with the gap, padding, border, corners,
+- **Look:** `base` is a wrapping flex row, items centered, with the gap, padding, border, corners,
   and background; vertical is a column whose items stretch (so a separator spans it). Controls keep
   their own sizes and focus rings; the container has no focus style.
 - **Separators:** a `role="separator"` child is drawn as a line by its border (so forced colors

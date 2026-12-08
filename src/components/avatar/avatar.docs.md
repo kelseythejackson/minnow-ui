@@ -155,7 +155,7 @@ initials never go below 12px.
 ### Presence and counts
 
 Put a [Badge](/components/badge/) in the `badge` slot. The avatar places it on the shape's edge,
-with an outline in the page colour so it stands out from the photo. Write it without `corner`,
+with an outline in the page color so it stands out from the photo. Write it without `corner`,
 and give a dot words with `label`. The badge is read after the avatar's name ("Ana Silva, Online").
 
 ```html
@@ -274,7 +274,7 @@ custom states for CSS (`minnow-avatar:state(error)`).
 ### A group of people
 
 There's no group element: a row of avatars is a list, and an overlap is a few lines of CSS. Name
-each person, end with a "+3" avatar for the rest, and draw a ring in the page colour so the
+each person, end with a "+3" avatar for the rest, and draw a ring in the page color so the
 overlapping circles stay apart.
 
 ```html
@@ -332,7 +332,7 @@ the other side in right-to-left.
 
 ### Theming with tokens
 
-To give each person a colour, set `--minnow-avatar-bg` and `--minnow-avatar-fg` per avatar, and
+To give each person a color, set `--minnow-avatar-bg` and `--minnow-avatar-fg` per avatar, and
 check that the initials keep 4.5:1 against the fill.
 
 ```html
@@ -389,11 +389,11 @@ states: `:state(empty)`, `:state(loading)`, `:state(loaded)`, `:state(error)`.
   ("Profile: Ana Silva"); a button with a written name and a decorative avatar reads only the
   written name.
 - **Badges are read after the name** ("Ana Silva, Online"). Give every dot a `label`, so the
-  meaning isn't colour alone.
+  meaning isn't color alone.
 - **Contrast:** initials are at least 12.02:1 against the fill, in both themes. A presence dot is
   at least 4.58:1 against the fill and 5.48:1 against the page.
-- **Forced colors:** the fill becomes the window colour with a visible edge; photos keep their
-  colours.
+- **Forced colors:** the fill becomes the window color with a visible edge; photos keep their
+  colors.
 - **Motion:** the photo's fade-in is instant with reduced motion.
 
 ## Known limits
@@ -415,5 +415,5 @@ states: `:state(empty)`, `:state(loading)`, `:state(loaded)`, `:state(error)`.
 - **Do** write a link's or icon button's avatar `label` to read as the control's name.
 - **Do** set `--minnow-avatar-size: 1.5em` for an avatar inside a button.
 - **Don't** make the avatar itself pressable with a click listener: wrap it in a link or button.
-- **Don't** use colour to tell people apart without their names or initials.
+- **Don't** use color to tell people apart without their names or initials.
 - **Don't** put a count on an avatar smaller than 40px.

@@ -146,7 +146,7 @@ bar` in the sibling structure), in all three engines: one listener on the menuba
 - No native element is a menubar or menu, so CLAUDE.md 3.3's second branch: roles and states on
   the hosts through `ElementInternals` (as `minnow-menu-item` already does): `menubar` on
   `minnow-menubar`, `menu` on each submenu element, the item roles on `minnow-menu-item`.
-- Parent items link to their submenu with `ariaControlsElements`, and each submenu is labelled by
+- Parent items link to their submenu with `ariaControlsElements`, and each submenu is labeled by
   its parent item with `ariaLabelledByElements` (siblings in the same tree, as Tabs' tab and panel).
 - Nothing on any host as `role` / `aria-*` attributes.
 
@@ -254,7 +254,7 @@ parent item, `--minnow-color-surface-hover`).
 
 - `minnow-menubar`: `internals.role = 'menubar'`, `ariaOrientation = 'vertical'` only when
   vertical, the name from `label` or `labelledby` (element reflection).
-- `minnow-menu`: `internals.role = 'menu'`, labelled by its parent item
+- `minnow-menu`: `internals.role = 'menu'`, labeled by its parent item
   (`ariaLabelledByElements`) unless `label` is set (`ariaLabel`); `popover="manual"` on the host.
 - Parent items: `ariaHasPopup = 'menu'`, `ariaExpanded`, `ariaControlsElements = [menu]` on the
   item's internals, through a package-internal hook on `minnow-menu-item` (as Card's
@@ -325,7 +325,7 @@ recent"` (parent, expanded) and `menu "Open recent"` › `menuitem "Report.pdf"`
   the others in its group or menu), `dispatchSelect()`, and `selectAfterClick()` (`minnow-select`
   from a one-time `window` listener, after every page `click` listener). Amended 2026-12-05
   (menu-button.spec.md decision N): `chooseAfterClick()` replaces `selectAfterClick()`; the toggle
-  and `minnow-select` wait for the page's listeners, a cancelled click chooses nothing, and a
+  and `minnow-select` wait for the page's listeners, a canceled click chooses nothing, and a
   stopped click is chosen just after it. Menu Button now uses it
   instead of its own copies; its 67 tests pass unchanged.
 - **Menu** (`minnow-menu`): a package-internal `[menuControl](next, { cancelable, quiet })` for
@@ -362,7 +362,7 @@ recent"` (parent, expanded) and `menu "Open recent"` › `menuitem "Report.pdf"`
   `tabindex="-1"`; focus leaving the menubar closes every menu (not cancelable); `focus()` focuses
   the stop.
 - **Tests:** 29 added (keyboard 22, pointer 7), covering every row of the Keyboard table, the
-  events (user actions only; a cancelled `minnow-before-open`), the activation order, checkbox and
+  events (user actions only; a canceled `minnow-before-open`), the activation order, checkbox and
   radio items, disabled items, right-to-left, vertical, modifiers, and the focus rule.
 - **Checks:** 45 Menubar tests pass in Chromium, Firefox, and WebKit (host-role items with
   `tabindex="0"` are Tab stops in WebKit, as Switch); the full suite passes (1621 in Chromium and
@@ -407,9 +407,9 @@ recent"` (parent, expanded) and `menu "Open recent"` › `menuitem "Report.pdf"`
 
 - **Added (18):** properties and edges (14: defaults and which attributes reflect; `toggle(force)`
   and the `open` attribute; `closeAll()` without events; `focus()`; hidden items left out;
-  `minnow-select`'s detail; a stopped click stops `minnow-select` (since 2026-12-05: still chooses; a cancelled click chooses nothing); a parent item's click fires none;
+  `minnow-select`'s detail; a stopped click stops `minnow-select` (since 2026-12-05: still chooses; a canceled click chooses nothing); a parent item's click fires none;
   focus leaving closes every menu; pressing a separator keeps focus; Escape inside a modal dialog
-  closes the menu, not the dialog; a cancelled `minnow-before-close` keeps the menu open on Escape;
+  closes the menu, not the dialog; a canceled `minnow-before-close` keeps the menu open on Escape;
   activation closes menus even when a listener cancels; a menu with no item before it still opens
   and takes `label`) and 4 axe runs (focus in an open submenu; checkbox and radio items in a group;
   right-to-left with a menu open; a disabled parent item).

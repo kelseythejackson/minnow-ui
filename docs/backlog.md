@@ -172,7 +172,7 @@ them, so they can be built whenever there is capacity.
 | 11  | Alert              | Nothing                                                               | Live-region announcements                                                                                       | Alert Dialog, Carousel                                                     |
 | 12  | Alert Dialog       | Dialog, Alert                                                         | `alertdialog` role, message as the description                                                                  | Nothing (leaf)                                                             |
 | 13  | Link               | Nothing                                                               | Link semantics with a consistent visited, focus, and current-page style                                         | Breadcrumb (soft)                                                          |
-| 14  | Landmarks          | Nothing                                                               | Labelled landmark regions                                                                                       | Breadcrumb (soft)                                                          |
+| 14  | Landmarks          | Nothing                                                               | Labeled landmark regions                                                                                        | Breadcrumb (soft)                                                          |
 | 15  | Breadcrumb         | Link, Landmarks (soft)                                                | `nav` landmark with `aria-current="page"`; separators hidden from screen readers                                | Nothing (leaf)                                                             |
 | 16  | Meter              | Nothing                                                               | Read-only range value (`aria-valuenow`, `aria-valuetext`)                                                       | Slider (soft)                                                              |
 | 17  | Slider             | Checkbox's form control                                               | Range value model and keys; pointer dragging                                                                    | Multi-Thumb Slider, Spinbutton, Window Splitter                            |
@@ -245,7 +245,7 @@ rebase the others to avoid conflicts there.
   `src/internal/` and `tokens.css`) so Select is not held up, and let Tooltip adopt it later.
 - **The open contract is decided in Disclosure but used by six components.** Decided
   2026-11-12 (Disclosure decisions E–I), with each rule checked against a modal dialog, a hover
-  tooltip, and a select listbox. Dialog's two misfits (Escape cannot always be cancelled;
+  tooltip, and a select listbox. Dialog's two misfits (Escape cannot always be canceled;
   `show()` is modal) are recorded in `disclosure.spec.md` for Dialog's spec.
 - **Focus when a focused control becomes disabled** (Button audit H1, Checkbox decision G):
   decided 2026-11-12 in Switch decision G, for every control: match the native control, and the

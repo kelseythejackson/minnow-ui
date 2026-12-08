@@ -352,7 +352,7 @@ function recordEvents(el: MinnowPopover): string[] {
   return log;
 }
 
-/** Presses the real mouse at the centre of an element. */
+/** Presses the real mouse at the center of an element. */
 async function pressAt(target: Element): Promise<void> {
   const r = target.getBoundingClientRect();
   await sendMouse({
@@ -496,7 +496,7 @@ describe('minnow-popover keyboard and focus (Stage 5)', () => {
     await expect(prevented).to.equal(false);
   });
 
-  it('a cancelled minnow-before-close keeps it open on Escape', async () => {
+  it('a canceled minnow-before-close keeps it open on Escape', async () => {
     const { el, trigger } = await setup();
     trigger.click();
     el.addEventListener('minnow-before-close', (e) => e.preventDefault());
@@ -939,7 +939,7 @@ describe('minnow-popover API (Stage 7)', () => {
     ]);
   });
 
-  it('every close cause can be cancelled: trigger, outside, focus (decision F)', async () => {
+  it('every close cause can be canceled: trigger, outside, focus (decision F)', async () => {
     const { wrapper, el, trigger } = await setup();
     let causes: string[] = [];
     el.addEventListener('minnow-before-close', (e) => {
@@ -984,7 +984,7 @@ describe('minnow-popover API (Stage 7)', () => {
     await expect(el.open).to.equal(false);
   });
 
-  it('a cancelled open leaves other popovers open (decision H runs only once it opens)', async () => {
+  it('a canceled open leaves other popovers open (decision H runs only once it opens)', async () => {
     const wrapper = await fixture<HTMLDivElement>(
       html`<div>
         <button id="ca">A</button><minnow-popover id="cpa" for="ca" label="A">a</minnow-popover>
@@ -1178,7 +1178,7 @@ describe('minnow-popover styling (Stage 6)', () => {
   });
 
   for (const placement of ['bottom', 'top', 'end', 'start']) {
-    it(`${placement}: 4px from the trigger, centred on it`, async () => {
+    it(`${placement}: 4px from the trigger, centered on it`, async () => {
       const { el, trigger } = await openAt({ placement, top: '250px', start: '360px' });
       const [t, b] = [rect(trigger), rect(part(el, 'base'))];
       const gap = {
@@ -1226,7 +1226,7 @@ describe('minnow-popover styling (Stage 6)', () => {
     }
   });
 
-  it('amendment V1: at 320px the panel stays 16px inside the viewport with the trigger at either edge, or centred', async () => {
+  it('amendment V1: at 320px the panel stays 16px inside the viewport with the trigger at either edge, or centered', async () => {
     await setViewport({ width: 320, height: 640 });
     const long = `<p>${'A sentence that wraps to the full width of the panel. '.repeat(3)}</p>`;
     for (const at of [{ start: '0px' }, { end: '0px' }, { start: '120px' }]) {

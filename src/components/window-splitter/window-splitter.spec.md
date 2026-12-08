@@ -54,17 +54,17 @@ Script: the session scratchpad (`sep-probe.mjs`).
 
 ## Roles, states, and properties
 
-| Item        | Value(s)                                       | Set on (Stage 2) | Driven by                                  | APG requirement                  |
-| ----------- | ---------------------------------------------- | ---------------- | ------------------------------------------ | -------------------------------- |
-| Role        | `separator` (focusable, so a widget)           | the splitter     | constant                                   | "role separator"                 |
-| Value       | the primary pane's size                        | the splitter     | a value property (range model)             | `aria-valuenow`                  |
-| Minimum     | the smallest primary pane (often 0, collapsed) | the splitter     | `min`                                      | `aria-valuemin`                  |
-| Maximum     | the largest primary pane                       | the splitter     | `max`                                      | `aria-valuemax`                  |
-| Value text  | words ("30%", "250 pixels", "Collapsed")       | the splitter     | a formatter, as Slider (Stage 2)           | not in APG; ARIA allows it       |
-| Orientation | `vertical` (panes side by side) / `horizontal` | the splitter     | an orientation property                    | implied by the keys              |
-| Name        | the primary pane's name                        | the splitter     | labelled by the pane's heading, or a label | `aria-labelledby` / `aria-label` |
-| Controls    | the primary pane                               | the splitter     | element reflection                         | `aria-controls`                  |
-| Disabled    | not adjustable                                 | the splitter     | `disabled` (Stage 2)                       | not in APG                       |
+| Item        | Value(s)                                       | Set on (Stage 2) | Driven by                                 | APG requirement                  |
+| ----------- | ---------------------------------------------- | ---------------- | ----------------------------------------- | -------------------------------- |
+| Role        | `separator` (focusable, so a widget)           | the splitter     | constant                                  | "role separator"                 |
+| Value       | the primary pane's size                        | the splitter     | a value property (range model)            | `aria-valuenow`                  |
+| Minimum     | the smallest primary pane (often 0, collapsed) | the splitter     | `min`                                     | `aria-valuemin`                  |
+| Maximum     | the largest primary pane                       | the splitter     | `max`                                     | `aria-valuemax`                  |
+| Value text  | words ("30%", "250 pixels", "Collapsed")       | the splitter     | a formatter, as Slider (Stage 2)          | not in APG; ARIA allows it       |
+| Orientation | `vertical` (panes side by side) / `horizontal` | the splitter     | an orientation property                   | implied by the keys              |
+| Name        | the primary pane's name                        | the splitter     | labeled by the pane's heading, or a label | `aria-labelledby` / `aria-label` |
+| Controls    | the primary pane                               | the splitter     | element reflection                        | `aria-controls`                  |
+| Disabled    | not adjustable                                 | the splitter     | `disabled` (Stage 2)                      | not in APG                       |
 
 ## Keyboard
 
@@ -319,7 +319,7 @@ focus-ring-color,focus-ring-width}`, each with a semantic fallback, documented w
   orientations, the line, and the focus ring with the active line after Tab; the engines draw it
   the same.
 - **Tests (9 new, 49 in the file, passing in Chromium, Firefox, and WebKit):** the 24px hit area
-  and the centred 1px line in both orientations; contrast in light and dark; the keyboard focus
+  and the centered 1px line in both orientations; contrast in light and dark; the keyboard focus
   ring and active line; hover and drag colors; disabled; cursors; tokens; forced colors; axe in
   dark. The full suite passes.
 
@@ -339,7 +339,7 @@ background tab).
 | Controls                | the slotted primary pane, also after it changes                                                                                                                                   |
 | Disabled                | no Tab stop, `aria-disabled`, keys and pointer ignored, the disabled line                                                                                                         |
 | Keyboard (each row)     | Stage 5 table, plus `step`                                                                                                                                                        |
-| Pointer                 | Stage 5 list, plus a cancelled press doing nothing                                                                                                                                |
+| Pointer                 | Stage 5 list, plus a canceled press doing nothing                                                                                                                                 |
 | Collapse and focus      | Enter, a click, and code; the pane hidden and inert; focus moved to the splitter only when it was in the pane; `collapsed` reflects                                               |
 | Events                  | `minnow-resize` from the host, bubbling and composed, not cancelable, with `{ value, collapsed }`; none for changes in code                                                       |
 | Nesting                 | keys on an inner splitter don't move the outer one                                                                                                                                |

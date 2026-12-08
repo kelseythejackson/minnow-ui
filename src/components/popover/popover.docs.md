@@ -148,7 +148,7 @@ alone and warns in the console.
 
 `placement` picks the side of the trigger: `bottom` (the default), `top`, `start`, or `end`
 (before or after it in the reading direction, so `end` is on the left in right-to-left text). The panel
-is centred on the trigger and moves to the other side when there's no room.
+is centered on the trigger and moves to the other side when there's no room.
 
 ```html
 <!-- example: placement -->
@@ -200,7 +200,7 @@ press outside, or another popover opening), or `focus` (focus moved away).
 
 ### Keeping it open for one cause
 
-Every close can be cancelled. This panel ignores presses outside, so people can copy text from
+Every close can be canceled. This panel ignores presses outside, so people can copy text from
 the page into it, but still closes on Escape, its button, and focus leaving.
 
 ```html

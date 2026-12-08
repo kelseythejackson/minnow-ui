@@ -15,7 +15,7 @@ import { css } from 'lit';
  * visible on Canvas. No shadows anywhere (CLAUDE.md section 5, forced colors).
  *
  * Geometry (amendment V3): initials 0.4 × the size, never below the caption size (amendment V2);
- * the icon 0.6 × the size; the badge centred on the shape's edge at 45°.
+ * the icon 0.6 × the size; the badge centered on the shape's edge at 45°.
  */
 export const styles = css`
   :host {
@@ -97,9 +97,9 @@ export const styles = css`
     opacity: 1;
   }
 
-  /* The badge's centre sits on the shape's edge at 45° (amendment V3): 14.64% in from the end
+  /* The badge's center sits on the shape's edge at 45° (amendment V3): 14.64% in from the end
      edges of a circle's box; on a square, the corner arc's 45° point (0.2929 × the radius in).
-     An outline in the page colour separates it from the photo (amendment V1). */
+     An outline in the page color separates it from the photo (amendment V1). */
   [part='badge'] {
     position: absolute;
     inset-block-end: calc(var(--_minnow-avatar-size) * 0.1464);

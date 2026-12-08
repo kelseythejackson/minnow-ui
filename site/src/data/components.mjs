@@ -1052,15 +1052,15 @@ export const components = [
     ],
     semantics: [
       ['Role', 'list for the group, listitem for each tag in it; none for a tag on its own'],
-      ['Name', 'The group: its label or aria-labelledby. Remove buttons: “Remove Colour: red”'],
+      ['Name', 'The group: its label or aria-labelledby. Remove buttons: “Remove Color: red”'],
       ['Disabled', 'The remove button leaves the Tab order, like a native button'],
       [
         'Changes',
-        'Focus moves to the next remove button, else the previous, else the group; “Colour: red removed” announced politely',
+        'Focus moves to the next remove button, else the previous, else the group; “Color: red removed” announced politely',
       ],
     ],
     preview:
-      '<minnow-tag-group label="Filters"><minnow-tag removable>Colour: red</minnow-tag><minnow-tag removable variant="info">Size: M</minnow-tag></minnow-tag-group>',
+      '<minnow-tag-group label="Filters"><minnow-tag removable>Color: red</minnow-tag><minnow-tag removable variant="info">Size: M</minnow-tag></minnow-tag-group>',
   },
   {
     name: 'badge',
@@ -1069,7 +1069,7 @@ export const components = [
     summary:
       'A small label for a count or a short status, in the shared tones, read as part of whatever it sits in.',
     pattern: {
-      name: 'None (status text that isn’t colour alone)',
+      name: 'None (status text that isn’t color alone)',
       url: 'https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html',
     },
     native: 'None; a <span> is the baseline',
@@ -1111,7 +1111,7 @@ export const components = [
     title: 'Icon',
     group: 'Content',
     summary:
-      'A small picture in the text’s size and colour: built in, from a file or a library, or your own SVG; decorative unless named.',
+      'A small picture in the text’s size and color: built in, from a file or a library, or your own SVG; decorative unless named.',
     pattern: {
       name: 'None (decorative or named images)',
       url: 'https://www.w3.org/WAI/tutorials/images/decorative/',
@@ -1151,7 +1151,7 @@ export const components = [
     semantics: [
       ['Landmark', 'navigation, named “Pagination” (or label), around a list of pages'],
       ['Names', '“Page 3”, “Previous page”, “Next page”; the visible text is part of each'],
-      ['Current page', 'aria-current="page", still a link or button; not shown by colour alone'],
+      ['Current page', 'aria-current="page", still a link or button; not shown by color alone'],
       ['Gaps and ends', 'The “…” is hidden; Previous on page 1 and Next on the last aren’t there'],
       [
         'Changes',

@@ -393,7 +393,7 @@ was and `minnow-select` doesn't fire. The menu still closes. If a listener stops
 propagation, the choice still happens, a moment after the click.
 
 Opening and closing fire `minnow-before-open`, `minnow-open`, `minnow-before-close`, and
-`minnow-close`, for user actions only. Cancelling `minnow-before-close` keeps the menu open for
+`minnow-close`, for user actions only. Canceling `minnow-before-close` keeps the menu open for
 Escape or a click on the button, but not when an item is chosen or focus leaves.
 
 ## API

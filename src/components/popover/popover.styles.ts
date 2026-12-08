@@ -76,7 +76,7 @@ export const styles = css`
   }
 
   /*
-   * Amendment V1: the panel is centred on the trigger, and the engines shift a centred panel
+   * Amendment V1: the panel is centered on the trigger, and the engines shift a centered panel
    * that would cross the viewport's edge back inside it (anchor-center). Insetting the cross axis
    * of the position area by the page margin keeps it that far from the edge.
    */

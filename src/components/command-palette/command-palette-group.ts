@@ -17,7 +17,7 @@ function setGroupRole(internals: ElementInternals): void {
 export const paletteGroupState = Symbol('minnow.commandPaletteGroupState');
 
 /**
- * A labelled group of `<minnow-command-palette-item>` elements in a `<minnow-command-palette>`
+ * A labeled group of `<minnow-command-palette-item>` elements in a `<minnow-command-palette>`
  * (command-palette.spec.md). Stays in the light DOM, as its items do, with the `group` role in its
  * own `ElementInternals`, named by its heading.
  *

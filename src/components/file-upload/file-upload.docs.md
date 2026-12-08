@@ -1,6 +1,6 @@
 # File Upload
 
-`<minnow-file-upload>` lets people choose files for a form: a labelled "Choose files" button in a
+`<minnow-file-upload>` lets people choose files for a form: a labeled "Choose files" button in a
 panel that also takes dropped files, with the chosen files listed underneath, each with its own
 remove button. The files go with the form when it's submitted, as with a native
 `<input type="file">`; the component doesn't upload anything itself.

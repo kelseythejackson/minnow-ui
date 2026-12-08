@@ -692,7 +692,7 @@ forced,rtl}.png`, `treegrid-*-cellfocus.png`, and `treegrid-chromium-narrow.png`
   - reflection (the treegrid's `selection`; the row's `open`, `selected`, `disabled`, `branch`,
     `busy`, and `header`; the cell's `row-header`; `label` and `labelledby` not reflected);
   - the event shapes, including the cancelable before-events;
-  - a cancelled `minnow-before-open` (keys and the chevron) keeping the row closed;
+  - a canceled `minnow-before-open` (keys and the chevron) keeping the row closed;
   - lazy children end to end: a `branch` row opens with its event, the page sets `busy` and adds
     a row, the row is reachable at level 2, and `aria-busy` clears;
   - Right on an open, still-empty branch moving into its first cell, and Left on a root leaf

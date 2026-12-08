@@ -206,7 +206,7 @@ Shared by Menu Button now and Menubar later, so it has no parent name, like `min
 
 Order for an item activated with Enter or a click (decision F): `minnow-before-close`
 (not cancelable), the menu hides and the button is focused, `minnow-close`, then the item's
-`click` reaches the page's listeners, then, unless one of them cancelled it, the item's `checked`
+`click` reaches the page's listeners, then, unless one of them canceled it, the item's `checked`
 changes and `minnow-select` fires (decision N).
 
 ### Slots
@@ -349,7 +349,7 @@ disabled. All pass in Chromium, Firefox, and WebKit; the full suite is 750 in ea
   click is stopped, like a disabled native control. Otherwise it closes (not cancelable) and
   focuses the button **before** the item's own listeners run. The choice waits for the page
   (decision N, amended 2026-12-05): from a one-time `window` listener, unless the click was
-  cancelled, it toggles a checkbox item, or checks a radio item and unchecks the others in its
+  canceled, it toggles a checkbox item, or checks a radio item and unchecks the others in its
   group (or the menu, with no group), then fires `minnow-select`.
 - **Dismissal** (decision G): a capture `pointerdown` on the document while open closes the
   menu on a press outside, not cancelably, leaving focus where the press puts it; `focusout`
@@ -387,7 +387,7 @@ disabled. All pass in Chromium, Firefox, and WebKit; the full suite is 750 in ea
 
 | Row                     | Tests                                                                                                                                                                                              |
 | ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Enter, Space (button)   | Enter opens…; Space opens…; a cancelled `minnow-before-open`                                                                                                                                       |
+| Enter, Space (button)   | Enter opens…; Space opens…; a canceled `minnow-before-open`                                                                                                                                        |
 | Down / Up (button)      | Down Arrow opens on the first item, Up Arrow on the last                                                                                                                                           |
 | Enter (item)            | Enter activates an item…; Enter on a checkbox item toggles it and closes                                                                                                                           |
 | Space (checkbox, radio) | Space toggles a checkbox item and checks a radio item without closing                                                                                                                              |
@@ -395,7 +395,7 @@ disabled. All pass in Chromium, Firefox, and WebKit; the full suite is 750 in ea
 | Down / Up (item)        | Down and Up move through items, wrapping, including disabled ones…                                                                                                                                 |
 | Home / End              | Home and End go to the first and last item                                                                                                                                                         |
 | Printable characters    | printable characters move to the next item starting with them…                                                                                                                                     |
-| Escape                  | Escape closes, focuses the button, and is consumed; a cancelled `minnow-before-close`; inside a modal dialog                                                                                       |
+| Escape                  | Escape closes, focuses the button, and is consumed; a canceled `minnow-before-close`; inside a modal dialog                                                                                        |
 | Tab / Shift+Tab         | Tab closes (not cancelably) and moves on from the button; Shift+Tab moves back                                                                                                                     |
 | Right / Left            | Right and Left do nothing                                                                                                                                                                          |
 | Focus rules             | a click opens…; clicking an item…; a click outside…; pressing on a separator…; `hide()` with focus on an item…; decision F with a dialog; disabled does nothing; radio exclusivity without a group |
@@ -448,7 +448,7 @@ position, width, and token override; 4.5:1 item text, normal and focused, light 
 focus colors and a bar at 3:1 or more; disabled dimming; 24px targets, the separator, the group
 heading; label alignment and the hint at the inline end; the height default and its token; RTL
 alignment and the bar at the inline start; reduced motion; forced colors. Two test fixes: the
-separator test now presses the group heading (the 1px `<hr>`'s rounded centre landed on the next
+separator test now presses the group heading (the 1px `<hr>`'s rounded center landed on the next
 item), and the file registers `minnow-button` for the comparison. All pass twice in Chromium,
 Firefox, and WebKit; the full suite is 788 in each engine.
 
@@ -492,7 +492,7 @@ No defects found.
 | Focus rules                                | the Stage 5 map, plus focus moved away in code; `toggle()` doesn't move focus                                              |
 | Properties (`open`, `disabled`, `label`)   | approved defaults; reflection; opens from markup, never while disabled; `toggle()`; label changes                          |
 | Item properties                            | defaults and reflection; `type` / `checked` / `disabled` updates; `value` and `checked` in `minnow-select`; `keyshortcuts` |
-| Events                                     | event flags; the activation order; cancelling open and close; `minnow-select` detail; stopped and cancelled clicks         |
+| Events                                     | event flags; the activation order; canceling open and close; `minnow-select` detail; stopped and canceled clicks           |
 | Edge cases                                 | items added or hidden while open; code radio checks; removal while open; inside a shadow root; a tooltip                   |
 | Styling (Stage 6)                          | the 12 styling tests                                                                                                       |
 | axe                                        | closed, open, icon-only, disabled; dark, RTL, hints, unnamed group, inside a dialog                                        |
@@ -783,7 +783,7 @@ Approved as drafted on 2026-11-29: each decision below is the recommended option
     they open the menu.
   - The button opens or closes only if the page didn't cancel its `click`.
   - An item's choice (its `checked` change and `minnow-select`) waits until the page's listeners
-    have seen the click, and a cancelled click chooses nothing, as a cancelled click leaves a
+    have seen the click, and a canceled click chooses nothing, as a canceled click leaves a
     native checkbox as it was. The menu still closes and focuses the button first (decision F).
     A stopped click is chosen just after it, so `checked` and `minnow-select` always agree.
     Shared with Menubar in `chooseAfterClick()` (`src/internal/menu-activation.ts`).

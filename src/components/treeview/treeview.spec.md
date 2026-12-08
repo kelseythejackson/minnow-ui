@@ -28,7 +28,7 @@ Firefox and WebKit. Script: the session scratchpad (`tree-probe.mjs`).
     warns this can hurt; multiple selection never follows focus.
 - Examples (read 2026-11-30, last updated 12 August 2025):
   - [File directory, computed properties (1a)](https://www.w3.org/WAI/ARIA/apg/patterns/treeview/examples/treeview-1a/):
-    - `ul role="tree"` labelled by a heading, `li role="treeitem"`, and a nested
+    - `ul role="tree"` labeled by a heading, `li role="treeitem"`, and a nested
       `ul role="group"` in each parent;
     - `aria-expanded` on parents only;
     - roving tabindex, starting on the first node;
@@ -176,7 +176,7 @@ Approved as drafted on 2026-11-30: each decision below is the recommended option
   branch.**
   - Right and Left open and close.
   - A click on the chevron toggles.
-  - `*` opens every closed sibling, each through its own events (a cancelled one stays closed).
+  - `*` opens every closed sibling, each through its own events (a canceled one stays closed).
   - Focus inside a closing branch moves to its parent.
 - **F. Selection.** **`selection="none"` (the default), `"single"`, or `"multiple"` on the tree.**
   - **Single:** Enter, Space, or a click selects, and selection doesn't follow focus (APG's
@@ -439,7 +439,7 @@ role="group">` around the child slot, `hidden` while closed.
 - **Branches (E):**
   - User opening and closing go through a package-internal hook, `treeItemRequestOpen`, which
     calls the item's `requestOpen()`. So `minnow-before-open` / `minnow-before-close` are
-    cancelable, and `minnow-open` / `minnow-close` bubble from the item. A cancelled open keeps
+    cancelable, and `minnow-open` / `minnow-close` bubble from the item. A canceled open keeps
     the branch closed (tested).
   - A branch closing with focus inside gives focus to its item, detected in `willUpdate` before
     the group is hidden (the open-state rule in CLAUDE.md section 5). This covers keys and code
@@ -695,7 +695,7 @@ Extra or wrong includes:
 
 Open questions this pass settles:
 
-- whether Firefox and WebKit honour the declared level, position, and set size through the shadow
+- whether Firefox and WebKit honor the declared level, position, and set size through the shadow
   `group`;
 - whether `aria-busy` is announced;
 - whether Right / Left should swap in right-to-left (Minnow keeps Right = open; record what each

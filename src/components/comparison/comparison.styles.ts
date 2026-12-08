@@ -11,16 +11,16 @@ import { css } from 'lit';
  * `inset()` has no logical form, so right-to-left and vertical have their own rules.
  *
  * Range: the native `<input type="range">` covers the frame, transparent, so a press anywhere
- * moves the divider there and drags it. A range puts its thumb's centre at
+ * moves the divider there and drags it. A range puts its thumb's center at
  * `thumb / 2 + (100% − thumb) × value`, so the input overhangs the frame by half a thumb at each
- * end (clipped by the base): the thumb's centre then falls exactly on the divider at every
+ * end (clipped by the base): the thumb's center then falls exactly on the divider at every
  * position. The thumb is the handle's width along the track and the frame's whole length across
  * it, so touch can grab it anywhere on the line. A vertical range runs top to bottom
  * (`vertical-lr`, `direction: ltr`) in either text direction. `touch-action` leaves the other
  * axis to the page, so a swipe across the divider still scrolls.
  *
  * Divider: a line `--_line` wide with an edge on each side in a contrasting color, so it shows on
- * light and dark pictures (WCAG 1.4.11); the handle sits on it, centred by flexbox (an item wider
+ * light and dark pictures (WCAG 1.4.11); the handle sits on it, centered by flexbox (an item wider
  * than its line overflows both sides equally). Neither takes pointer events.
  *
  * Focus: the range has `:focus-visible`; the ring is drawn on the handle (the range is invisible),
@@ -215,7 +215,7 @@ export const styles = css`
     background: transparent;
   }
 
-  /* The divider: a line with a contrasting edge each side, the handle centred on it. */
+  /* The divider: a line with a contrasting edge each side, the handle centered on it. */
   [part='divider'] {
     position: absolute;
     z-index: 1;

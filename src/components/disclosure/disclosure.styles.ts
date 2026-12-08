@@ -5,7 +5,7 @@ import { css } from 'lit';
  * src/tokens/tokens.css (CLAUDE.md section 4). Logical properties only.
  *
  * State styling uses `:host([open])` (open contract rule 1: `open` reflects). The state is
- * shown by the icon's direction, not by colour: closed points to inline-end (right in LTR, left
+ * shown by the icon's direction, not by color: closed points to inline-end (right in LTR, left
  * in RTL), open points down. The three shapes are separate paths, so no transform is needed.
  *
  * Closed content: `hidden="until-found"` (set in the template) gives `content-visibility:

@@ -333,7 +333,7 @@ describe('minnow-drawer keyboard (Stage 5)', () => {
     }
   });
 
-  it('after a click inside, cancelling minnow-before-close keeps it open on Escape', async () => {
+  it('after a click inside, canceling minnow-before-close keeps it open on Escape', async () => {
     const { el } = await openDrawer();
     const body = el.shadowRoot!.querySelector('[part="body"]')!.getBoundingClientRect();
     await sendMouse({ type: 'click', position: [Math.round(body.x + 4), Math.round(body.y + 4)] });
@@ -899,7 +899,7 @@ describe('minnow-drawer properties, events, and edge cases (Stage 7)', () => {
     await expect([log.join(), el.returnValue].join('|')).to.equal('|');
   });
 
-  it('requestClose(value) closes as a user action; a cancelled minnow-before-close keeps it open', async () => {
+  it('requestClose(value) closes as a user action; a canceled minnow-before-close keeps it open', async () => {
     const { el } = await openDrawer();
     const log = recordCloses(el);
     el.addEventListener('minnow-before-close', (e) => e.preventDefault(), { once: true });

@@ -1,6 +1,6 @@
 /*
  * Docs site styles. The site wears Minnow's own Ink palette and type, so the docs show what the
- * components look like. Starlight's color scale is mapped onto Minnow's global greys; live
+ * components look like. Starlight's color scale is mapped onto Minnow's global grays; live
  * examples sit on Minnow's semantic surface tokens, which Head.astro switches to the dark theme
  * with the site (`data-minnow-theme`).
  *
@@ -107,7 +107,7 @@ kbd {
 }
 
 /* ---------- Illustrations (offset fill) ---------- */
-/* Site-level, not library tokens: they fall back to Minnow's greys and follow the site theme. */
+/* Site-level, not library tokens: they fall back to Minnow's grays and follow the site theme. */
 :root {
   --docs-illustration-ink: var(--minnow-color-text);
   --docs-illustration-fill: var(--minnow-color-gray-100);

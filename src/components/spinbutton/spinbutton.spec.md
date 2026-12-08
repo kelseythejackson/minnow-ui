@@ -24,7 +24,7 @@ text typed, a mouse wheel over the focused field. Script: the session scratchpad
 - Example read: [Quantity Spin Button](https://www.w3.org/WAI/ARIA/apg/patterns/spinbutton/examples/quantity-spinbutton/)
   (adults 1–8, kids 0–8, animals 0–12, in a `fieldset` "Guests"). What it shows:
   - an `<input type="text" role="spinbutton" inputmode="numeric">` with `aria-valuenow`,
-    `aria-valuemin`, `aria-valuemax`, labelled by a `<label for>`; `autocomplete="off"`,
+    `aria-valuemin`, `aria-valuemax`, labeled by a `<label for>`; `autocomplete="off"`,
     `spellcheck="false"`;
   - "−" and "+" buttons around it, named by `title` ("Remove adult", "Add adult"),
     `tabindex="-1"` (redundant for keyboard users, but reachable by touch and voice
@@ -354,7 +354,7 @@ as Copy Button); with focus in the field nothing is announced there.
 
 **Mouse wheel (decision H), measured** with Playwright's real wheel in all three engines: making
 the focused field read-only for that one event keeps Chromium from stepping and lets the page
-scroll everywhere; cancelling the wheel event would stop the scroll too. The tests check the guard
+scroll everywhere; canceling the wheel event would stop the scroll too. The tests check the guard
 with a synthetic wheel (the test runner has no wheel): read-only during the event, restored after,
 a read-only field left read-only, an unfocused field left alone.
 
@@ -373,7 +373,7 @@ drag tests skipped.
 - **Spinbutton's own:** the field is `--minnow-spinbutton-inline-size` wide, falling back to a new
   global `--minnow-size-spinbutton` (10rem, in `tokens.css` and the theming guide), never wider
   than its container, while the label and hint keep the full width; the engines' spin arrows are
-  hidden; the number is centred in tabular figures; the − / + buttons use the text color
+  hidden; the number is centered in tabular figures; the − / + buttons use the text color
   (`--minnow-spinbutton-button-fg`) and, when unavailable (`aria-disabled` at a limit or
   read-only), the disabled color; ButtonText in forced colors. In right-to-left the − button sits
   at the inline start, on the right. No motion beyond the shared edge-color ease.
@@ -610,7 +610,7 @@ Versions tested: iOS \_\_\_, device \_\_\_
 
 | Check              | How to check                                                                                                                                                                                                       | Chrome | Edge | Firefox | Safari (macOS) | Safari (iOS) |
 | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------ | ---- | ------- | -------------- | ------------ |
-| Rendering          | Each field 10rem wide with − at the start and + at the end, the number centred, no engine spin arrows; same look as Input's field; light and dark themes                                                           |        |      |         |                |              |
+| Rendering          | Each field 10rem wide with − at the start and + at the end, the number centered, no engine spin arrows; same look as Input's field; light and dark themes                                                          |        |      |         |                |              |
 | Buttons            | Clicking − and + steps once; focus stays in (or moves to) the field; at a limit the button looks unavailable and does nothing; hover background on devices that hover                                              |        |      |         |                |              |
 | Keys               | Up / Down a step; Page Up / Page Down a tenth of the range ("Parcel weight": `page-step` 5); Home / End to the limits; in "Length of stay" (no maximum) End moves the caret instead; a key at a limit does nothing |        |      |         |                |              |
 | Mouse wheel        | Click into "Quantity", then scroll the page with the wheel over it: the page scrolls and the number doesn't change (Chrome changed it before Minnow's guard)                                                       |        |      |         |                |              |

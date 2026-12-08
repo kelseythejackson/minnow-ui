@@ -307,9 +307,9 @@ relationships ([source](https://www.w3.org/WAI/ARIA/apg/patterns/tabs/)).
 it renders in the header's shadow root (Branch A). Its panel is in the light DOM, an ancestor
 tree, so `button.ariaControlsElements = [panel]` is in scope.
 
-The reverse link (panel `role="region"` labelled by the button) points into a shadow root and
+The reverse link (panel `role="region"` labeled by the button) points into a shadow root and
 is out of scope. APG marks the `region` role and its label as optional, so the default is to
-omit them. If a product needs regions, the candidate is labelling the panel with the header
+omit them. If a product needs regions, the candidate is labeling the panel with the header
 _host_; whether name computation follows that into the host's shadow content is unverified,
 so it must be tested in every engine and screen reader first (**verify**).
 

@@ -442,7 +442,7 @@ describe('minnow-comparison styling', () => {
   const hostColor = (el: MinnowComparison, name: string) =>
     resolve(getComputedStyle(el).getPropertyValue(name).trim());
 
-  /** The centre of the divider line, as a fraction of the frame along its axis. */
+  /** The center of the divider line, as a fraction of the frame along its axis. */
   const dividerAt = (el: MinnowComparison, vertical = false) => {
     const base = part(el, 'base').getBoundingClientRect();
     const line = part(el, 'divider').getBoundingClientRect();
@@ -479,7 +479,7 @@ describe('minnow-comparison styling', () => {
     await expect(['inset(30% 0 0 0)', 'inset(30% 0 0)'].includes(clip)).to.equal(true);
   });
 
-  it('a press on the divider leaves it where it is (the thumb is centred on the line)', async () => {
+  it('a press on the divider leaves it where it is (the thumb is centered on the line)', async () => {
     for (const markup of [
       `<minnow-comparison position="70">${versions}</minnow-comparison>`,
       `<minnow-comparison orientation="vertical" position="70">${versions}</minnow-comparison>`,

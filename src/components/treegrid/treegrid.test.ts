@@ -1004,7 +1004,7 @@ describe('minnow-treegrid properties, variants, and edges (Stage 7)', () => {
     );
   });
 
-  it('a cancelled minnow-before-open keeps the row closed and focus where it was', async () => {
+  it('a canceled minnow-before-open keeps the row closed and focus where it was', async () => {
     const el = await treegrid(MAIL());
     el.addEventListener('minnow-before-open', (e) => e.preventDefault());
     await settle(el);

@@ -33,7 +33,7 @@ and, in Chromium through CDP, a custom element with the internals role `region`,
     the slide picker is a tablist (one Tab stop, the Tabs pattern's keys); slides are `tabpanel`.
   - Both: rotation starts paused when the user prefers reduced motion; hover pauses it, and it
     resumes when the mouse leaves; the rotation button is always visible, first in the reading
-    order, and labelled by what it will do ("Stop automatic slide show" / "Start automatic slide
+    order, and labeled by what it will do ("Stop automatic slide show" / "Start automatic slide
     show"), with no pressed state; once the user starts rotation with the button, focus and hover
     no longer pause it until the button stops it; an option turns automatic rotation off entirely
     (no rotation button). Previous, next, and the rotation button don't move focus when used.
@@ -55,7 +55,7 @@ and, in Chromium through CDP, a custom element with the internals role `region`,
 | Rotation stays stopped after focus leaves, until the rotation button    | The pattern's text and the tabs example; the buttons example restarts when focus leaves                                                      | Decision D                                             |
 | No swipe and no scroll-snap track                                       | Only the shown slide is rendered, so hidden slides are out of the accessibility tree and Tab order as APG asks; touch users have the buttons | Decision E                                             |
 | `minnow-select` also fires for automatic rotation (`cause: 'rotation'`) | Rotation is the carousel's own action, not a code change; pages can follow what is shown                                                     | Decision G (section 6 says events fire on user action) |
-| A tabpanel slide is named like its tab, not labelled by it              | Its tab is in the carousel's shadow root, which a light-DOM slide can't reference                                                            | Semantics (CLAUDE.md 3.3, IDREFs)                      |
+| A tabpanel slide is named like its tab, not labeled by it               | Its tab is in the carousel's shadow root, which a light-DOM slide can't reference                                                            | Semantics (CLAUDE.md 3.3, IDREFs)                      |
 
 ## Roles, states, and properties
 
@@ -66,7 +66,7 @@ and, in Chromium through CDP, a custom element with the internals role `region`,
 | Rotation control       | a native button (recommended), named by what it will do ("Stop / Start automatic slide show"); no pressed state               | Required when it rotates automatically; first in the Tab order and reading order |
 | Previous / next        | native buttons, named "Previous slide" / "Next slide"                                                                         | Required                                                                         |
 | Slide (basic, grouped) | role `group`, `aria-roledescription="slide"`, named by a visible label or `aria-label`; "3 of 10" when there's no unique name | Required                                                                         |
-| Slide (tabbed)         | role `tabpanel` (no role description), labelled by its tab                                                                    | Tabs pattern                                                                     |
+| Slide (tabbed)         | role `tabpanel` (no role description), labeled by its tab                                                                     | Tabs pattern                                                                     |
 | Slides' container      | `aria-live` `off` while rotating, `polite` while not; `aria-atomic="false"`                                                   | Optional; both examples                                                          |
 | Picker (tabbed)        | `tablist` named "Choose slide to display" (or similar); each `tab` named like its slide ("Slide 3", or its name)              | Tabs pattern                                                                     |
 | Picker (grouped)       | `group` named like the tablist; each button named like its slide                                                              | APG                                                                              |
@@ -235,7 +235,7 @@ styles and `--minnow-button-*` tokens (as Menu Button, decision F).
   playing, `polite` otherwise.
 - Slides: `internals.role` `group` with `ariaRoleDescription` "slide", or `tabpanel` (no role
   description) with the tabbed picker, named by `labelledby`, `label`, or "3 of 5" (internals).
-  A tabpanel can't be labelled by a tab in the carousel's shadow root (a reference into a shadow
+  A tabpanel can't be labeled by a tab in the carousel's shadow root (a reference into a shadow
   tree), so it gets the same name as its tab.
 
 ### Keyboard (APG)
@@ -378,9 +378,9 @@ show"`, `button "Previous slide"`, `button "Next slide"`, `generic` (`live=polit
   starting slide; `minnow-select`'s slide; a hidden page pausing and resuming rotation; no
   slides; a slide's new label renaming it and its tab; switching the picker on and off; turning
   `autoplay` off; picker keys with a modifier; a removed slide without focus) and 4 axe runs
-  (autoplay with tabs; right-to-left; a slide labelled by its heading; stopped with a tab focused).
+  (autoplay with tabs; right-to-left; a slide labeled by its heading; stopped with a tab focused).
 - **Axe, every state and variant** (8 runs): basic, autoplay, tabs, group, autoplay with tabs,
-  right-to-left, a heading-labelled slide, stopped (the polite live region) with a tab focused.
+  right-to-left, a heading-labeled slide, stopped (the polite live region) with a tab focused.
 - **Role/state table → tests:** Carousel and name: "the host: region…", "group…", "labelledby
   names it…", "role-description localizes…"; rotation control: "autoplay: a rotation button
   first…", "the rotation button stops and starts rotation…"; previous / next: "controls: native
@@ -433,7 +433,7 @@ gives the same file twice, and lists only the two public events (not the interna
 | Semantics follow the placement rule; no unnecessary ARIA                            | Met         | No native carousel: role, role description, and name on the host through `ElementInternals`; native buttons in the shadow root; the tab picker in the shadow root (composite branch) controlling light-DOM slides by element reflection; slides' roles through their own internals; nothing on any host (tested). Chromium's tree via CDP matches APG |
 | Every APG key is implemented and tested                                             | Met         | Tab order (rotation first), Enter / Space on the buttons with focus staying, the picker's Tabs keys (Left / Right wrapping and swapped in RTL, Home / End), with real key events in three engines                                                                                                                                                     |
 | Focus is visible, never lost, and restored where required                           | Met         | Button's focus ring on the buttons and dots; a slide hidden or removed with focus inside moves focus to the next button (tested); buttons never move focus                                                                                                                                                                                            |
-| axe passes for every state and variant in Chromium, Firefox, WebKit                 | Met         | 8 axe runs in three engines (basic, autoplay, tabs, group, autoplay with tabs, RTL, a heading-labelled slide, stopped with a tab focused)                                                                                                                                                                                                             |
+| axe passes for every state and variant in Chromium, Firefox, WebKit                 | Met         | 8 axe runs in three engines (basic, autoplay, tabs, group, autoplay with tabs, RTL, a heading-labeled slide, stopped with a tab focused)                                                                                                                                                                                                              |
 | Screen reader results recorded for the full matrix                                  | **Open**    | Stage 9: the plan and `carousel-example.html` are ready; every result cell is empty. Settles whether slides shown inside the shadow live region are announced                                                                                                                                                                                         |
 | Only tokens in styles; parts documented; forced colors, RTL, reduced motion checked | Met         | 5 `--minnow-carousel-*` tokens and Button's `--minnow-button-*`; 8 parts on the carousel, 1 on the slide; forced colors, RTL (mirrored chevrons, swapped keys), and reduced motion (no fade, rotation starts stopped) tested                                                                                                                          |
 | Works in plain HTML with no framework; form behavior tested                         | Partly      | Not form-associated (no value). The plain-HTML test page is run in Stage 9                                                                                                                                                                                                                                                                            |

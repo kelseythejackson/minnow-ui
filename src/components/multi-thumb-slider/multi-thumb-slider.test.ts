@@ -577,7 +577,7 @@ describe('minnow-multi-thumb-slider keyboard', () => {
   });
 });
 
-/** Where a value's thumb centre is on the rail, in viewport pixels. */
+/** Where a value's thumb center is on the rail, in viewport pixels. */
 function thumbPoint(el: MinnowMultiThumbSlider, value: number): [number, number] {
   const rail = part(el, 'rail').getBoundingClientRect();
   const thumb = el.shadowRoot!.querySelector('.thumb-size')!.getBoundingClientRect().width;

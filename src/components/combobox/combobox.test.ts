@@ -239,7 +239,7 @@ describe('minnow-combobox roles, states, and properties table', () => {
     await expect(input.hasAttribute('aria-activedescendant')).to.equal(false);
   });
 
-  it('Listbox: role listbox, labelled by the same label', async () => {
+  it('Listbox: role listbox, labeled by the same label', async () => {
     const el = await combobox(FRUIT());
     const lb = part(el, 'listbox');
     await expect(`${lb.getAttribute('role')} ${lb.getAttribute('aria-labelledby')}`).to.equal(
@@ -832,7 +832,7 @@ describe('minnow-combobox focus, pointer, and events', () => {
     );
   });
 
-  it('open contract: typing fires before-open and open; cancelling keeps it closed; Escape’s close is cancelable', async () => {
+  it('open contract: typing fires before-open and open; canceling keeps it closed; Escape’s close is cancelable', async () => {
     const el = await combobox(LIST());
     await focusField(el);
     let cancelOpen = true;

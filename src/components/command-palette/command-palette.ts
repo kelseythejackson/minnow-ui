@@ -143,7 +143,7 @@ function isDisabled(item: MinnowCommandPaletteItem): boolean {
  *
  * @fires {CustomEvent<MinnowCommandPaletteSelectEventDetail>} minnow-select - The person chose an item (Enter or a click), after the palette closed and focus returned. Dispatched on the item; bubbles through the palette. `detail: { item, value }`.
  * @fires {CustomEvent<MinnowCommandPaletteSearchEventDetail>} minnow-search - The person changed the text, after the list was filtered; not during IME composition. `detail: { query }`.
- * @fires {CustomEvent<MinnowDialogCloseEventDetail>} minnow-before-close - The person is about to close it (Escape, a backdrop click, choosing an item, or `requestClose()`). Cancelable, except for an Escape the browser won't let be cancelled; cancelling keeps it open. `detail: { open: false, returnValue }`, the chosen item's `value` when an item was chosen.
+ * @fires {CustomEvent<MinnowDialogCloseEventDetail>} minnow-before-close - The person is about to close it (Escape, a backdrop click, choosing an item, or `requestClose()`). Cancelable, except for an Escape the browser won't let be canceled; canceling keeps it open. `detail: { open: false, returnValue }`, the chosen item's `value` when an item was chosen.
  * @fires {CustomEvent<MinnowDialogCloseEventDetail>} minnow-close - It closed and focus was restored. `detail: { open: false, returnValue }`.
  *
  * @csspart dialog - The native `<dialog>`: the modal box.
@@ -429,7 +429,7 @@ export class MinnowCommandPalette extends MinnowDialogBase {
 
   /**
    * Chooses an item (decision F): a cancelable `minnow-before-close` with the item's value, the
-   * close and focus's return, then `minnow-select` on the item. Cancelling the close keeps the
+   * close and focus's return, then `minnow-select` on the item. Canceling the close keeps the
    * palette open, and the item is still chosen.
    */
   private choose(item: MinnowCommandPaletteItem): void {
@@ -444,7 +444,7 @@ export class MinnowCommandPalette extends MinnowDialogBase {
     if (event.button === 0) event.preventDefault();
   };
 
-  /** A click on an enabled item chooses it, unless the page cancelled the click. */
+  /** A click on an enabled item chooses it, unless the page canceled the click. */
   private readonly handleClick = (event: MouseEvent): void => {
     const item = event
       .composedPath()

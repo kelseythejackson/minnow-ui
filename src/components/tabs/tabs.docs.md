@@ -237,12 +237,12 @@ tab's edge (`--minnow-tab-indicator-color`) keeps 3:1 against the track (`--minn
 ### Listening for changes
 
 `minnow-select` fires after the user selects a tab and its panel is shown;
-`minnow-before-select` fires before, and cancelling it keeps the current tab. Selecting in code
+`minnow-before-select` fires before, and canceling it keeps the current tab. Selecting in code
 (setting a tab's `selected`) fires neither.
 
-You can also veto a selection by cancelling the tab's `click` (`event.preventDefault()`), as on
+You can also veto a selection by canceling the tab's `click` (`event.preventDefault()`), as on
 a [Button](/components/button/); a page `click` listener on the tab still reads the old
-`selected`. A cancelled key (`keydown`) is left to whoever cancelled it: the tabs don't move or
+`selected`. A canceled key (`keydown`) is left to whoever canceled it: the tabs don't move or
 select.
 
 ```js

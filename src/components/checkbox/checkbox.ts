@@ -114,7 +114,7 @@ export class MinnowCheckbox extends CheckedStateMixin(LitElement) {
   /**
    * Once rendered, the inner input is the source of truth unless code has set a value it has
    * not received yet. So during a click, every listener (even a capture listener on the
-   * document) sees the toggled state, and a cancelled click reverts it, as natively.
+   * document) sees the toggled state, and a canceled click reverts it, as natively.
    * (`indeterminate` is not reset on form reset: native.)
    */
   protected override liveChecked(): boolean | null {

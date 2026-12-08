@@ -40,12 +40,12 @@ control); Combobox multi-select may use it later (soft).
 | Open contract   | No                                                                                                                                                                        |
 
 **Purpose.** A short label for a value, with an optional "Remove" button. Tags sit in a group
-that is a labelled list, so a screen reader hears how many there are. When the user removes a
+that is a labeled list, so a screen reader hears how many there are. When the user removes a
 tag, focus goes to a predictable place instead of the page body, and the removal is announced.
 
 **Use cases**
 
-- Applied filters above search results ("Size: M ×", "Colour: red ×"), each removable.
+- Applied filters above search results ("Size: M ×", "Color: red ×"), each removable.
 - Keywords or categories on a record, some removable and some fixed.
 - Recipients or assignees chosen elsewhere on the page.
 - Later: the chosen values inside Combobox's multi-select (soft dependency, `docs/backlog.md`).
@@ -78,7 +78,7 @@ tag, focus goes to a predictable place instead of the page body, and the removal
     by the time `disconnectedCallback` and a `MutationObserver` callback run (**measured**). So
     the group can't rely on `focusout` to learn that a focused tag went away.
   - Safari's defaults leave buttons out of the Tab order and don't focus them on click (CLAUDE.md
-    section 5, "Button, button-based widgets"); the remove buttons follow native behaviour there.
+    section 5, "Button, button-based widgets"); the remove buttons follow native behavior there.
 
 ## Deviations
 
@@ -108,12 +108,12 @@ There's no APG pattern to deviate from. What the component deliberately does not
 
 ## Keyboard
 
-| Key                                                | Action                                                                                  | Provided natively? | Test                                                                                             |
-| -------------------------------------------------- | --------------------------------------------------------------------------------------- | ------------------ | ------------------------------------------------------------------------------------------------ |
-| Tab / Shift + Tab                                  | Moves to the next / previous remove button; non-removable and disabled tags are skipped | Yes                | Tab through a group of removable, fixed, and disabled tags; parity with native buttons in WebKit |
-| Enter on a remove button                           | Fires `minnow-remove`; once the page removes the tag, focus moves (Focus rules)         | Yes (`click`)      | Event fired once; focus target for first, middle, last, and only tag                             |
-| Space on a remove button                           | As Enter                                                                                | Yes (`click`)      | As Enter                                                                                         |
-| Any key on a remove button, page cancelled `click` | Nothing                                                                                 | —                  | `preventDefault()` on `click` fires no `minnow-remove`                                           |
+| Key                                               | Action                                                                                  | Provided natively? | Test                                                                                             |
+| ------------------------------------------------- | --------------------------------------------------------------------------------------- | ------------------ | ------------------------------------------------------------------------------------------------ |
+| Tab / Shift + Tab                                 | Moves to the next / previous remove button; non-removable and disabled tags are skipped | Yes                | Tab through a group of removable, fixed, and disabled tags; parity with native buttons in WebKit |
+| Enter on a remove button                          | Fires `minnow-remove`; once the page removes the tag, focus moves (Focus rules)         | Yes (`click`)      | Event fired once; focus target for first, middle, last, and only tag                             |
+| Space on a remove button                          | As Enter                                                                                | Yes (`click`)      | As Enter                                                                                         |
+| Any key on a remove button, page canceled `click` | Nothing                                                                                 | —                  | `preventDefault()` on `click` fires no `minnow-remove`                                           |
 
 ## Focus rules
 
@@ -121,7 +121,7 @@ There's no APG pattern to deviate from. What the component deliberately does not
   `delegatesFocus: true`, so `tag.focus()` reaches its button; a tag that isn't removable has
   nothing to focus, and `focus()` does nothing (as a `<span>`).
 - Tab order: one stop per remove button, in DOM order. The group itself isn't a Tab stop.
-- On activation: nothing moves until the page removes the tag. If the page doesn't (it cancelled,
+- On activation: nothing moves until the page removes the tag. If the page doesn't (it canceled,
   or confirms first), focus stays on the button.
 - After a tag is removed following its `minnow-remove`, and focus was on it or is now on
   `<body>` (decision E):
@@ -132,13 +132,13 @@ There's no APG pattern to deviate from. What the component deliberately does not
      group draws the focus ring around its `base` while it has focus, and an empty group's `base`
      keeps `--minnow-tag-min-block-size` so the ring has a shape (amendment V3).
 - The group finds out from its own `MutationObserver` (`childList`): the record's
-  `previousSibling` / `nextSibling` give the neighbours at the moment of removal, walking on past
+  `previousSibling` / `nextSibling` give the neighbors at the moment of removal, walking on past
   nodes that are also gone. It can't use `focusout`, which only Chromium fires (**measured**).
 - A tag removed in code with no `minnow-remove` before it: nothing moves and nothing is announced
   (events and side effects follow user actions only, CLAUDE.md section 6). If focus was in it,
   the page moves it (documented, as CLAUDE.md 3.5's "disabled while focused" exception).
 - A standalone tag (no group): the page moves focus; the docs say to put tags in a group.
-- Disabled while focused: native button behaviour (CLAUDE.md 3.5 exception).
+- Disabled while focused: native button behavior (CLAUDE.md 3.5 exception).
 - Indicator: Button's `:focus-visible` ring (`--minnow-focus-ring-*`), 3:1 against the tag's
   background in every tone, light and dark (checked in Stage 2b).
 
@@ -152,7 +152,7 @@ There's no APG pattern to deviate from. What the component deliberately does not
 | new: list semantics across the shadow boundary  | A shadow `<ul>` with a slot fails axe's `list` rule; a shadow `role="list"` with a slot fails `aria-required-children`; the host `list` role passes; Chromium's tree is right in all three (**measured**) | Host `list` role through `ElementInternals` (placement decision). The status region then sits inside the list in Chromium's tree (`status` child of `list`, **measured**): Stage 4 checks the item count each screen reader gives ("list, 3 items"), Stage 9 confirms (decision C) | Measured; risk open     |
 | All (slotted content)                           | The remove button's name uses the tag's text, which must be right at first paint and follow later text changes                                                                                            | Read the light-DOM text in `willUpdate`; a `MutationObserver` (`characterData`, `childList`, `subtree`) on the tag only requests an update, created only while `removable`                                                                                                         | Planned                 |
 | All (child upgrade order)                       | A group inserted with its tags connects before they upgrade                                                                                                                                               | Each tag sets its own `listitem` role from its parent in `connectedCallback`, so upgrade order doesn't matter (Stage 4 results)                                                                                                                                                    | Planned                 |
-| Button (activation)                             | An action run in the inner button's own listener can't be cancelled by the page                                                                                                                           | Fire `minnow-remove` through `actAfterClick()` (`src/internal/activation.ts`), so `preventDefault()` on `click` cancels it                                                                                                                                                         | Planned                 |
+| Button (activation)                             | An action run in the inner button's own listener can't be canceled by the page                                                                                                                            | Fire `minnow-remove` through `actAfterClick()` (`src/internal/activation.ts`), so `preventDefault()` on `click` cancels it                                                                                                                                                         | Planned                 |
 | Button, button-based widgets (Safari Tab order) | Safari's defaults skip buttons in the Tab order and don't focus them on click                                                                                                                             | Match native; tests compare with a native button in the same engine; docs note the Safari setting                                                                                                                                                                                  | Known                   |
 | All (delegated focus)                           | `delegatesFocus` focuses the first focusable shadow element                                                                                                                                               | The remove button is the only focusable element in the tag's shadow root                                                                                                                                                                                                           | Planned                 |
 | Copy Button (live region)                       | A status in a shadow root may not be announced everywhere; the same message twice may be read once                                                                                                        | Render the region empty; clear it, then set it a frame later (Copy Button's rule); Stage 9 records the announcements                                                                                                                                                               | Planned                 |
@@ -164,7 +164,7 @@ There's no APG pattern to deviate from. What the component deliberately does not
 
 ## Semantics placement decision
 
-- **Tag:** no native element. The tag host has no role on its own (a labelled `<span>`'s
+- **Tag:** no native element. The tag host has no role on its own (a labeled `<span>`'s
   semantics), and `listitem` through `internals.role` while its parent is a `minnow-tag-group` (set by the
   tag on connect, Stage 4 results), so a standalone tag never has a `listitem` role without a list. The remove control is a
   native `<button>` in the tag's shadow root (branch A for that part).
@@ -219,9 +219,9 @@ with no event and no focus move).
 
 Native events that pass through from the remove button: `click`, `focus`, `blur`, `keydown`.
 
-| Event           | Type / detail                                        | Bubbles | Composed | Cancelable | Fired when                                                                                                                      |
-| --------------- | ---------------------------------------------------- | ------- | -------- | ---------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| `minnow-remove` | `CustomEvent<MinnowTagRemoveEventDetail>` on the tag | yes     | yes      | no         | The user activates an enabled remove button, after `click` (unless `click` was cancelled). The page removes the tag in response |
+| Event           | Type / detail                                        | Bubbles | Composed | Cancelable | Fired when                                                                                                                     |
+| --------------- | ---------------------------------------------------- | ------- | -------- | ---------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| `minnow-remove` | `CustomEvent<MinnowTagRemoveEventDetail>` on the tag | yes     | yes      | no         | The user activates an enabled remove button, after `click` (unless `click` was canceled). The page removes the tag in response |
 
 ```ts
 export interface MinnowTagRemoveEventDetail {
@@ -374,7 +374,7 @@ merge into one (Open question 6).
 2. **Decision B: who removes the tag.** Recommendation: the tag fires `minnow-remove` (not
    cancelable) and the page removes it; plain HTML needs one line
    (`group.addEventListener('minnow-remove', (e) => e.target.remove())`), shown in the docs.
-   Alternative: the tag removes itself unless a cancelable `minnow-before-remove` is cancelled,
+   Alternative: the tag removes itself unless a cancelable `minnow-before-remove` is canceled,
    which works in plain HTML with no script but makes every React, Vue, or Angular user cancel
    it to avoid breaking their next render.
 3. **Decision C: where the list role lives.** Recommendation: on the group host through
@@ -411,7 +411,7 @@ merge into one (Open question 6).
 Found while drawing the visual spec (`tag.visual.md`, open items 1–3). Approval: Kelsey Jackson,
 2026-12-06, in chat: "Approve 1–3".
 
-- **V1. Remove button hover and active.** The circle fills with the tag's text colour and the ×
+- **V1. Remove button hover and active.** The circle fills with the tag's text color and the ×
   takes the tag's background: `--minnow-tag-remove-bg-hover` falls back to `--minnow-tag-fg`
   (was `--minnow-color-surface-hover`, 1.06–1.13:1 against the tags), and the new
   `--minnow-tag-remove-color-hover` falls back to `--minnow-tag-bg` (6.26:1 or more, light; 7.36:1
@@ -471,7 +471,7 @@ session scratchpad, `tag-ax.mjs`):
 main
   list "Filters"                         (aria-labelledby on the host, to an <h2>)
     listitem
-      button "Remove Colour: red"
+      button "Remove Color: red"
     listitem
       button "Remove Size: M" [disabled]
     listitem                             (a fixed tag: its text only)
@@ -520,7 +520,7 @@ later (decision F). Every row of the Keyboard table and every Focus rule has a t
 
 - **Tag:** the remove button's `click` listener calls `actAfterClick()`, which fires
   `minnow-remove` (`detail: { value }`, bubbling, composed, not cancelable) once the click has
-  reached the page's listeners, unless one cancelled it. Enter and Space reach it as the native
+  reached the page's listeners, unless one canceled it. Enter and Space reach it as the native
   button's `click`. A module-level `dispatchRemove()` keeps the event in the manifest from `@fires`.
 - **Group:** its own `minnow-remove` listener (registered in the constructor, so before a page
   listener on the group) marks the tag pending, with its text (the package-internal `tagLabel`
@@ -531,7 +531,7 @@ later (decision F). Every row of the Keyboard table and every Focus rule has a t
 
 **Refinements to the approved text** (no API change), for the reviewer:
 
-1. **Neighbours.** The Focus rules said to walk on from the mutation record's siblings past nodes
+1. **Neighbors.** The Focus rules said to walk on from the mutation record's siblings past nodes
    that are also gone, but a removed node has no siblings to walk from. The group tries the
    record's next siblings (walked live while they're still its children), then the children that
    were after the tag when its event fired, then the same before it. This covers several tags
@@ -549,18 +549,18 @@ later (decision F). Every row of the Keyboard table and every Focus rule has a t
 **Tests (15 new, 35 in all, passing in Chromium, Firefox, and WebKit):**
 
 - Click: `minnow-remove` once, after page `click` listeners, with the value, bubbling, composed,
-  not cancelable; the tag stays until the page removes it. A cancelled `click` fires nothing.
+  not cancelable; the tag stays until the page removes it. A canceled `click` fires nothing.
 - Enter and Space each fire it once. A disabled tag fires nothing.
 - `focus()` reaches the remove button; on a fixed tag it does nothing.
 - Tab and Shift + Tab: one stop per enabled remove button, fixed and disabled tags skipped. This
   test runs only where a native button is a Tab stop, so it returns early in Playwright's WebKit
   (Safari's defaults, CLAUDE.md section 5).
-- Focus after removal: first, middle, and last tag; fixed, disabled, and hidden neighbours skipped;
+- Focus after removal: first, middle, and last tag; fixed, disabled, and hidden neighbors skipped;
   the only removable tag sends focus to the group, whose `tabindex` goes on `blur`; a page
   listener on the tag itself; a later removal (focus still on the button moves; focus moved on
   stays, and it is still announced); a tag removed in code with no event, and a tag moved rather
   than removed, move and announce nothing.
-- Status: empty until a removal, then "Colour: red removed" (text collapsed); `statusFormatter`;
+- Status: empty until a removal, then "Color: red removed" (text collapsed); `statusFormatter`;
   a newer removal replaces the message.
 
 Not asserted: that the status is emptied before it is filled. The frame passes before
@@ -675,16 +675,16 @@ real Windows Contrast theme.
 
 **Coverage: Keyboard**
 
-| Row                             | Tests                                                                                                                  |
-| ------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| Tab / Shift + Tab               | "Tab and Shift+Tab: one stop per enabled remove button…" (returns early in Playwright's WebKit, Safari's defaults)     |
-| Enter                           | "Enter and Space on the remove button each fire minnow-remove once"; every focus-after-removal test (removal by Enter) |
-| Space                           | "Enter and Space…"                                                                                                     |
-| Any key, page cancelled `click` | "A cancelled click fires no minnow-remove"                                                                             |
+| Row                            | Tests                                                                                                                  |
+| ------------------------------ | ---------------------------------------------------------------------------------------------------------------------- |
+| Tab / Shift + Tab              | "Tab and Shift+Tab: one stop per enabled remove button…" (returns early in Playwright's WebKit, Safari's defaults)     |
+| Enter                          | "Enter and Space on the remove button each fire minnow-remove once"; every focus-after-removal test (removal by Enter) |
+| Space                          | "Enter and Space…"                                                                                                     |
+| Any key, page canceled `click` | "A canceled click fires no minnow-remove"                                                                              |
 
 **Coverage: Focus rules, API, and styling**
 
-- Focus rules: first, middle, last, and only tag; fixed, disabled, and hidden neighbours; the
+- Focus rules: first, middle, last, and only tag; fixed, disabled, and hidden neighbors; the
   group's temporary `tabindex`; a later removal; removal in code; a moved tag; a listener on the
   tag; `focus()`; the focus ring on the button and on the group.
 - `minnow-remove`: shape (bubbles, composed, not cancelable), order after `click`, detail value.
@@ -709,8 +709,8 @@ real Windows Contrast theme.
   Solid, Vue, Svelte, and editor data list both elements and `minnow-remove`).
 - **Checked in the built site** (Chromium, the Browser pane): every example renders (10 groups),
   no duplicate IDs (the first example's group was renamed from `applied-filters`, which clashed
-  with its heading's anchor), no console errors. Enter on "Remove Colour: red" removed it, moved
-  focus to "Remove Size: M" with the ring showing, and set the status to "Colour: red removed".
+  with its heading's anchor), no console errors. Enter on "Remove Color: red" removed it, moved
+  focus to "Remove Size: M" with the ring showing, and set the status to "Color: red removed".
   Light, dark, narrow, and right-to-left examples looked right.
 
 ## Screen reader results
@@ -745,7 +745,7 @@ or wrong includes:
 - a tone read as a color ("green"), or a decorative `start` icon read
 - after a removal: the "… removed" status not spoken, spoken twice, or the new focus not read
   (record the order: status first or focus first)
-- the status text ("Colour: red removed") read twice in a row while browsing later (once is
+- the status text ("Color: red removed") read twice in a row while browsing later (once is
   expected: it stays in the hidden region until the next removal, as in the native baseline)
 
 ### Scenarios (same for every pairing)
@@ -753,8 +753,8 @@ or wrong includes:
 | #   | Element (example)                                                | Must convey                                                                                                                                                                                                                       |
 | --- | ---------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | S1  | "default": browse into the group from its heading                | "Applied filters", list, **4 items**; each item's text, then "Remove <text>", button. Record the count spoken                                                                                                                     |
-| S2  | "default": Tab to the first remove button                        | "Remove Colour: red", button (and, if the reader says so, in list "Applied filters")                                                                                                                                              |
-| S3  | "default": Enter on "Remove Colour: red"                         | "Colour: red removed" spoken; focus on "Remove Size: M", which is read. Record both and their order                                                                                                                               |
+| S2  | "default": Tab to the first remove button                        | "Remove Color: red", button (and, if the reader says so, in list "Applied filters")                                                                                                                                               |
+| S3  | "default": Enter on "Remove Color: red"                          | "Color: red removed" spoken; focus on "Remove Size: M", which is read. Record both and their order                                                                                                                                |
 | S4  | "default": Space on "Remove Size: M"                             | "Size: M removed"; focus on "Remove In stock"                                                                                                                                                                                     |
 | S5  | "default": Tab to "Remove Under $50" (the last); Enter           | "Under $50 removed"; focus back on "Remove In stock" (the previous one)                                                                                                                                                           |
 | S6  | "default": Enter on "Remove In stock" (the only one left)        | "In stock removed"; focus on the group, read as "Applied filters", list (0 items or empty). Then Tab moves on to "Remove Ana Lima" ("icon"), the next remove button (Chromium, **measured**)                                      |
@@ -768,7 +768,7 @@ or wrong includes:
 | S14 | "rtl": browse it; Tab to a button                                | List "عوامل التصفية" (Arabic voice if installed), 2 items; button "Remove اللون: أحمر" (English "Remove": no Arabic translation is registered)                                                                                    |
 | S15 | "theming-tokens": browse it                                      | "Themed", list, 2 items; nothing read differs from S1's tags                                                                                                                                                                      |
 | S16 | Extra, tag on its own: browse; Enter on "Remove Ana Lima"        | "Owner:", "Ana Lima", "Remove Ana Lima", button, **not** in a list; "Team lead" as text. After Enter the tag goes; nothing is announced; record where focus lands (expected: the page)                                            |
-| S17 | Baseline, native list: browse it; Enter on "Remove Colour: red"  | Record exactly what is said. S1 and S3 should convey the same things (count, names, status, new focus)                                                                                                                            |
+| S17 | Baseline, native list: browse it; Enter on "Remove Color: red"   | Record exactly what is said. S1 and S3 should convey the same things (count, names, status, new focus)                                                                                                                            |
 | S18 | Tab from "Start here" to "End here" (after a reload)             | Only remove buttons stop, in order, disabled ones skipped (Safari: only with "Press Tab to highlight each item" on). Record the count: 23 stops (20 tag buttons, then the baseline's 3), then "End here" (Chromium, **measured**) |
 | S19 | Elements list / rotor                                            | Each remove button once, with its name ("Remove Ana Lima" twice: "icon" and the extra section); the named lists ("Applied filters", "Keywords", …) in the lists view                                                              |
 
@@ -781,7 +781,7 @@ to focus mode on a button); `Enter` or `Space` activates. `Insert` is the NVDA k
 | #   | Steps                                                                 | Actual announcement | Result |
 | --- | --------------------------------------------------------------------- | ------------------- | ------ |
 | S1  | `H` to "Example: default"; `L` into the list; `Down Arrow` through it |                     |        |
-| S2  | `Tab` to "Remove Colour: red"                                         |                     |        |
+| S2  | `Tab` to "Remove Color: red"                                          |                     |        |
 | S3  | `Enter`                                                               |                     |        |
 | S4  | `Space`                                                               |                     |        |
 | S5  | `Tab` to "Remove Under $50"; `Enter`                                  |                     |        |
@@ -812,7 +812,7 @@ highlight each item on a webpage" (Settings, Advanced), as the remove buttons ar
 | #   | Steps                                                                | Actual announcement | Result |
 | --- | -------------------------------------------------------------------- | ------------------- | ------ |
 | S1  | `VO+Command+H` to "Example: default"; `VO+Right Arrow` through       |                     |        |
-| S2  | `Tab` to "Remove Colour: red"                                        |                     |        |
+| S2  | `Tab` to "Remove Color: red"                                         |                     |        |
 | S3  | `Return` (also `VO+Space` after a reload)                            |                     |        |
 | S4  | `Space`                                                              |                     |        |
 | S5  | `Tab` to "Remove Under $50"; `Return`                                |                     |        |
@@ -842,7 +842,7 @@ Headings and Form Controls. There is no Tab: S18 is "n/a"; "Tab away" in S12 is 
 | #   | Steps                                                          | Actual announcement | Result |
 | --- | -------------------------------------------------------------- | ------------------- | ------ |
 | S1  | Rotor to Headings, "Example: default"; swipe right through     |                     |        |
-| S2  | Swipe to "Remove Colour: red"                                  |                     |        |
+| S2  | Swipe to "Remove Color: red"                                   |                     |        |
 | S3  | Double-tap                                                     |                     |        |
 | S4  | Double-tap the focused "Remove Size: M"                        |                     |        |
 | S5  | Swipe to "Remove Under $50"; double-tap                        |                     |        |
@@ -857,7 +857,7 @@ Headings and Form Controls. There is no Tab: S18 is "n/a"; "Tab away" in S12 is 
 | S14 | Swipe through "Example: rtl"                                   |                     |        |
 | S15 | Swipe through "Example: theming-tokens"                        |                     |        |
 | S16 | Swipe through "Extra: a tag on its own"; double-tap "Remove"   |                     |        |
-| S17 | Swipe through "Baseline"; double-tap "Remove Colour: red"      |                     |        |
+| S17 | Swipe through "Baseline"; double-tap "Remove Color: red"       |                     |        |
 | S18 | n/a on touch (record "n/a")                                    |                     |        |
 | S19 | Rotor to "Form Controls"; swipe down through them              |                     |        |
 
@@ -870,14 +870,14 @@ each browser's version under the table. -->
 
 | Check              | How to check                                                                                                                                                                                                                   | Chrome | Edge | Firefox | Safari (macOS) | Safari (iOS) |
 | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------ | ---- | ------- | -------------- | ------------ |
-| Rendering          | Every example: pill-shaped tags 24px tall, text centred, × circle at the end; tones tinted; "disabled" dimmed; the same in every browser, light and dark (Theme menu)                                                          |        |      |         |                |              |
+| Rendering          | Every example: pill-shaped tags 24px tall, text centered, × circle at the end; tones tinted; "disabled" dimmed; the same in every browser, light and dark (Theme menu)                                                         |        |      |         |                |              |
 | Tab order          | S18: only remove buttons stop, disabled skipped. Safari: none with default settings, all with "Press Tab to highlight each item" on (as a native button)                                                                       |        |      |         |                |              |
 | Remove and focus   | "default": removing the first, middle, and last tag, then the only one, puts focus where S3–S6 say, with the ring showing after a key press; nothing on the page jumps                                                         |        |      |         |                |              |
 | Click to remove    | Click a × with the mouse: the tag goes; focus goes to the next ×, without a ring (it shows only after a key)                                                                                                                   |        |      |         |                |              |
 | Delayed removal    | "confirm" (S11, S12): focus waits on the button; after OK it moves only if you haven't moved it                                                                                                                                |        |      |         |                |              |
 | Hover              | Pointing at a × fills its circle with the text color and turns the × the tag's color; not on "disabled"; no hover stays behind after a tap on iOS                                                                              |        |      |         |                |              |
 | Focus ring         | Tab to a ×: a ring with a gap around the circle, visible on every tone, light and dark; after S6, a ring around the whole (empty) group                                                                                        |        |      |         |                |              |
-| Touch target       | iOS: each × is easy to hit without hitting its neighbour (24×24, 8px apart). Others: "n/a"                                                                                                                                     |        |      |         |                |              |
+| Touch target       | iOS: each × is easy to hit without hitting its neighbor (24×24, 8px apart). Others: "n/a"                                                                                                                                      |        |      |         |                |              |
 | Right-to-left      | "rtl": the × at the left end, not mirrored; tags flow from the right                                                                                                                                                           |        |      |         |                |              |
 | Reduced motion     | With "Reduce motion" on (OS setting), the hover fill changes at once                                                                                                                                                           |        |      |         |                |              |
 | Forced colors      | Windows: Settings, Accessibility, Contrast themes, pick one. Tag edges, text, and × in system colors; hover in the Highlight color with the × readable; disabled tags in the gray-text color; focus rings shown. Others: "n/a" |        |      |         |                |              |

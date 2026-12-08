@@ -109,7 +109,7 @@ describe('minnow-carousel semantics', () => {
     await expect(state(s3)).to.equal('group:slide:null:s3-title');
   });
 
-  it('slideLabelFormatter names unlabelled slides', async () => {
+  it('slideLabelFormatter names unlabeled slides', async () => {
     const el = await carousel(THREE);
     el.slideLabelFormatter = (n, total) => `Diapositiva ${n} de ${total}`;
     await el.updateComplete;
@@ -751,7 +751,7 @@ describe('minnow-carousel axe, more states', () => {
     ['autoplay with tabs', AUTO.replace('autoplay', 'autoplay picker="tabs"')],
     ['right-to-left', `<div dir="rtl">${TABS}</div>`],
     [
-      'labelled by a heading inside a slide',
+      'labeled by a heading inside a slide',
       THREE.replace(
         '<minnow-carousel-slide id="s1" label="Spring sale">',
         '<minnow-carousel-slide id="s1" labelledby="h1"><h3 id="h1">Spring</h3>',

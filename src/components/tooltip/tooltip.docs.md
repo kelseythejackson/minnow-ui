@@ -193,7 +193,7 @@ that the border, or the background if there is no border, meets 3:1 against the 
 
 `minnow-open` and `minnow-close` fire when a hover, keyboard focus, pointer leave, blur, or
 Escape opens or closes the tooltip, once the change is on screen. They can fire often, so keep
-listeners light. `minnow-before-open` and `minnow-before-close` fire first and can be cancelled,
+listeners light. `minnow-before-open` and `minnow-before-close` fire first and can be canceled,
 except a `minnow-before-close` caused by Escape: WCAG 1.4.13 requires that Escape always works.
 
 ```html

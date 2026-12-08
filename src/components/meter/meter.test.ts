@@ -89,13 +89,13 @@ describe('minnow-meter semantics', () => {
     await expect(native(slotted).getAttribute('aria-labelledby')).to.equal('label');
     await expect(part(slotted, 'label')!.id).to.equal('label');
     await expect(part(slotted, 'label')!.hidden).to.equal(false);
-    const labelled = await meter('<minnow-meter value="0.5" label="Battery"></minnow-meter>');
+    const labeled = await meter('<minnow-meter value="0.5" label="Battery"></minnow-meter>');
     await expect(
       [
-        native(labelled).getAttribute('aria-labelledby'),
-        native(labelled).hasAttribute('aria-label'),
-        part(labelled, 'label')!.hidden,
-        part(labelled, 'label')!.textContent?.trim(),
+        native(labeled).getAttribute('aria-labelledby'),
+        native(labeled).hasAttribute('aria-label'),
+        part(labeled, 'label')!.hidden,
+        part(labeled, 'label')!.textContent?.trim(),
       ].join(),
     ).to.equal('label,false,false,Battery');
   });

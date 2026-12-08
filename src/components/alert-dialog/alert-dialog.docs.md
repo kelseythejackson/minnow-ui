@@ -268,7 +268,7 @@ Methods: `show()`, `hide()`, and `toggle(force?)` open and close it without even
 `requestClose(returnValue?)` closes it as the user would.
 
 Events: `minnow-before-close` (cancelable, except for an Escape the browser won't let be
-cancelled) and `minnow-close`, with `detail: { open: false, returnValue }`. Opening fires none.
+canceled) and `minnow-close`, with `detail: { open: false, returnValue }`. Opening fires none.
 
 | Slot      | Description                                         |
 | --------- | --------------------------------------------------- |

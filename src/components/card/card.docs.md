@@ -190,7 +190,7 @@ with their position, and take focus with a ring (`--minnow-card-focus-ring-*` to
 <!-- example: article -->
 <minnow-card article>
   <h3 slot="heading">Release notes: Ink</h3>
-  <p>A black, white, and grey palette for every component, with a dark theme.</p>
+  <p>A black, white, and gray palette for every component, with a dark theme.</p>
   <p><time datetime="2026-11-28">28 November 2026</time></p>
 </minnow-card>
 ```

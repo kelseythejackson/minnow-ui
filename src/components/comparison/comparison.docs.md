@@ -112,7 +112,7 @@ also what screen readers hear for the value.
   <svg
     slot="before"
     role="img"
-    aria-label="Before: a faded grey photo of a hillside"
+    aria-label="Before: a faded gray photo of a hillside"
     viewBox="0 0 320 180"
     width="1280"
     height="720"

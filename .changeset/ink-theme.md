@@ -4,7 +4,7 @@
 
 Give the components a finished default look and make them easier to theme.
 
-- **Ink palette:** the default token values are now black, white, and true greys (contrast for
+- **Ink palette:** the default token values are now black, white, and true grays (contrast for
   every pair is in the `src/tokens/tokens.css` header). Token names are unchanged. The
   `--minnow-color-blue-*` scale is kept but no longer used by any semantic token.
 - **Dark theme:** set `data-minnow-theme="dark"`, `"light"`, or `"system"` on any element to

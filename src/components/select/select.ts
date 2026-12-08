@@ -370,13 +370,13 @@ export class MinnowSelect extends OpenContractMixin(FormControlMixin(LitElement)
     return pageIndex(options.length, (i) => options[i].disabled, from, step);
   }
 
-  /** Opens with `index` active, as a user action. Returns false if cancelled or disabled. */
+  /** Opens with `index` active, as a user action. Returns false if canceled or disabled. */
   private openAt(index: number): boolean {
     if (this.isDisabled) return false;
     this.activeIndex = index;
     const opened = this.requestOpen(true);
     if (!opened) {
-      // Open contract rule 4: a cancelled open also skips the key's other effect.
+      // Open contract rule 4: a canceled open also skips the key's other effect.
       this.activeIndex = -1;
       this.typeAhead.reset();
     }
@@ -387,7 +387,7 @@ export class MinnowSelect extends OpenContractMixin(FormControlMixin(LitElement)
    * Commits option `index` and closes (spec, Keyboard; decision O). `minnow-before-close` is
    * not cancelable when focus is leaving (Tab, focus loss). The value changes, `input` and
    * `change` fire only if it is a different, enabled option (decision G), then `minnow-close`.
-   * A cancelled close commits nothing.
+   * A canceled close commits nothing.
    */
   private commit(index: number, leaving: boolean): void {
     this.requestOpen(false, !leaving, () => {
@@ -537,10 +537,10 @@ export class MinnowSelect extends OpenContractMixin(FormControlMixin(LitElement)
     const selectedIndex = this.selectedIndex;
     const active = this.open ? this.activeIndex : -1;
     const disabled = this.isDisabled;
-    const labelled = this.hasLabel || Boolean(this.label);
+    const labeled = this.hasLabel || Boolean(this.label);
     return html`
       <div part="base">
-        <label part="label" id="label" ?hidden=${!labelled} @click=${this.handleLabelClick}
+        <label part="label" id="label" ?hidden=${!labeled} @click=${this.handleLabelClick}
           ><slot name="label" @slotchange=${this.handleLabelSlotChange}
             >${this.label ?? ''}</slot
           ></label
@@ -550,7 +550,7 @@ export class MinnowSelect extends OpenContractMixin(FormControlMixin(LitElement)
           id="trigger"
           role="combobox"
           tabindex=${disabled ? nothing : '0'}
-          aria-labelledby=${labelled ? 'label' : nothing}
+          aria-labelledby=${labeled ? 'label' : nothing}
           aria-controls="listbox"
           aria-expanded=${this.open ? 'true' : 'false'}
           aria-haspopup="listbox"
@@ -578,7 +578,7 @@ export class MinnowSelect extends OpenContractMixin(FormControlMixin(LitElement)
           data-match-anchor-width
           data-scroll
           @mousedown=${this.handleListboxMousedown}
-          aria-labelledby=${labelled ? 'label' : nothing}
+          aria-labelledby=${labeled ? 'label' : nothing}
         >
           ${options.map((option, i) => {
             const parts = [

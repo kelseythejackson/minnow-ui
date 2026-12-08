@@ -1,6 +1,6 @@
 # Icon
 
-`<minnow-icon>` draws one small picture in the size and colour of the text around it: one of
+`<minnow-icon>` draws one small picture in the size and color of the text around it: one of
 Minnow's 29 built-in icons, an SVG file, an icon from a library you register, or your own inline
 `<svg>`. It is decorative and hidden from screen readers unless you give it a `label`, and the
 icons that point along the line (chevrons, arrows, "external") turn round in right-to-left.
@@ -31,7 +31,7 @@ The button's text names it, so the icon has no `label` and isn't read.
   status next to a message.
 - **An inline `<svg aria-hidden="true">`** for a one-off drawing that needs none of Icon's sizing,
   mirroring, or library loading.
-- **[Badge](/components/badge/)** for a coloured status chip, and **[Progress](/components/progress/)**
+- **[Badge](/components/badge/)** for a colored status chip, and **[Progress](/components/progress/)**
   for a spinner. Icons never move.
 
 ### Plain HTML setup
@@ -44,7 +44,7 @@ Every example on this page runs in plain HTML. Set up a test page once, as descr
 ### The built-in set
 
 Set `name` to one of these. Each is drawn on a 16 × 16 grid with a 1.5 stroke, round ends, and the
-text colour. ↔ marks the six that mirror in right-to-left.
+text color. ↔ marks the six that mirror in right-to-left.
 
 ```html
 <!-- example: the-built-in-set -->
@@ -150,16 +150,16 @@ An icon is 1em square: the size of the text it sits in. Change the text size, or
 </p>
 ```
 
-It sits on the text's line centred on the capitals (`--minnow-icon-vertical-align`, -0.125em).
+It sits on the text's line centered on the capitals (`--minnow-icon-vertical-align`, -0.125em).
 Keep a named icon at 16px or larger; the caption size is for decorative icons.
 
-### Colours
+### Colors
 
-The icon draws in the text colour. Set `color` on it, or `--minnow-icon-color`. The tone colours
+The icon draws in the text color. Set `color` on it, or `--minnow-icon-color`. The tone colors
 are tokens: `--minnow-color-info-icon`, `-success-icon`, `-warning-icon`, and `-danger-icon`.
 
 ```html
-<!-- example: colours -->
+<!-- example: colors -->
 <p class="mn-cluster">
   <minnow-icon
     name="info"
@@ -184,7 +184,7 @@ are tokens: `--minnow-color-info-icon`, `-success-icon`, `-warning-icon`, and `-
 </p>
 ```
 
-Each tone has its own shape, so the four aren't told apart by colour alone. A named icon needs
+Each tone has its own shape, so the four aren't told apart by color alone. A named icon needs
 3:1 contrast against what's behind it; the tone tokens meet it on the page and on their own tone
 backgrounds.
 
@@ -229,16 +229,16 @@ direction.
 
 `src` loads an SVG file. The file is fetched, cleaned (scripts, event handlers, styles, and links
 out of the file are removed), and drawn inline, so `currentColor` in the file follows the text
-colour. A file is fetched once per page, however many icons use it.
+color. A file is fetched once per page, however many icons use it.
 
 ```html
 <!-- example: from-a-file -->
 <p>
   <minnow-icon
     src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linejoin='round'%3E%3Cpath d='M8 1.5l1.9 4.1 4.5.5-3.4 3 1 4.4L8 11.3l-4 2.2 1-4.4-3.4-3 4.5-.5z'/%3E%3C/svg%3E"
-    label="Favourite"
+    label="Favorite"
   ></minnow-icon>
-  Favourite
+  Favorite
 </p>
 ```
 
@@ -303,7 +303,7 @@ native `<img>` (they don't bubble). Built-in icons are drawn at once and fire no
 
 ```html
 <!-- example: following-the-load -->
-<minnow-icon id="watched" label="Favourite"></minnow-icon>
+<minnow-icon id="watched" label="Favorite"></minnow-icon>
 <minnow-button id="good-file">Load a file</minnow-button>
 <minnow-button id="bad-file">Load a broken file</minnow-button>
 <p id="icon-status" role="status">Nothing loaded</p>
@@ -360,7 +360,7 @@ complete reference. Summary:
 Module functions: `registerIconLibrary(name, { resolve, mutate? })`,
 `unregisterIconLibrary(name)`, and `ICON_NAMES`. Events: `load` and `error` (`Event`, not
 bubbling, as native). Slot: the default slot, for one `<svg>`. Parts: `base`, `svg`. Custom
-states: `:state(labelled)`, `:state(loading)`, `:state(error)`, `:state(mirrored)`.
+states: `:state(labeled)`, `:state(loading)`, `:state(error)`, `:state(mirrored)`.
 
 ## Accessibility notes
 
@@ -371,10 +371,10 @@ states: `:state(labelled)`, `:state(loading)`, `:state(error)`, `:state(mirrored
 - **In a control:** a button or link is named by its own text or label. An icon alone in it can
   name it with `label`, but naming the control is clearer.
 - **Your own SVG** needs `aria-hidden="true"`, or it is read as a second image with no name.
-- **Colour alone:** the tone icons have different shapes, so they still differ without colour.
-- **Contrast:** the icon is the text colour, so it matches the text's contrast. Check your own
-  colours at 3:1 for a named icon.
-- **Forced colors:** the icon takes the system text colour (the button text colour in a button).
+- **Color alone:** the tone icons have different shapes, so they still differ without color.
+- **Contrast:** the icon is the text color, so it matches the text's contrast. Check your own
+  colors at 3:1 for a named icon.
+- **Forced colors:** the icon takes the system text color (the button text color in a button).
 - **Motion:** none.
 
 ## Known limits
@@ -398,6 +398,6 @@ states: `:state(labelled)`, `:state(loading)`, `:state(error)`, `:state(mirrored
 - **Do** use `chevron-start` / `chevron-end` and `arrow-start` / `arrow-end` for "back" and "next",
   so they point the right way in every language.
 - **Don't** put a click listener on an icon: wrap it in a button or a link.
-- **Don't** use colour as the only difference between two icons.
+- **Don't** use color as the only difference between two icons.
 - **Don't** set `--minnow-icon-size` in pixels inside text that readers can enlarge; keep it in
   `em` so the icon grows with the text.

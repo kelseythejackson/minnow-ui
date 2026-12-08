@@ -165,14 +165,14 @@ describe('minnow-tag semantics', () => {
   });
 
   it('renders a remove button only when removable, named from the text', async () => {
-    const el = await fixture<MinnowTag>(html`<minnow-tag> Colour: red </minnow-tag>`);
+    const el = await fixture<MinnowTag>(html`<minnow-tag> Color: red </minnow-tag>`);
     await expect(removeButton(el) === null).to.equal(true);
 
     el.removable = true;
     await el.updateComplete;
     const button = removeButton(el)!;
     await expect(button.type).to.equal('button');
-    await expect(button.getAttribute('aria-label')).to.equal('Remove Colour: red');
+    await expect(button.getAttribute('aria-label')).to.equal('Remove Color: red');
     await expect(button.disabled).to.equal(false);
     // The × is decorative.
     await expect(button.querySelector('svg')!.getAttribute('aria-hidden')).to.equal('true');
@@ -253,7 +253,7 @@ describe('minnow-tag axe', () => {
       'a group named by a heading, with removable, disabled, and fixed tags',
       html`<h2 id="filters">Filters</h2>
         <minnow-tag-group aria-labelledby="filters">
-          <minnow-tag removable>Colour: red</minnow-tag>
+          <minnow-tag removable>Color: red</minnow-tag>
           <minnow-tag removable disabled>Size: M</minnow-tag>
           <minnow-tag>Design</minnow-tag>
         </minnow-tag-group>`,
@@ -361,7 +361,7 @@ describe('minnow-tag removal and keyboard', () => {
     await expect(el.isConnected).to.equal(true); // the page removes it (decision B)
   });
 
-  it('A cancelled click fires no minnow-remove', async () => {
+  it('A canceled click fires no minnow-remove', async () => {
     const el = await fixture<MinnowTag>(html`<minnow-tag removable>Apples</minnow-tag>`);
     let fired = 0;
     el.addEventListener('click', (e) => e.preventDefault());
@@ -438,7 +438,7 @@ describe('minnow-tag-group focus after removal', () => {
     await expect(seen.join()).to.equal('Remove B,Remove D,Remove B');
   });
 
-  it('skips fixed, disabled, and hidden neighbours', async () => {
+  it('skips fixed, disabled, and hidden neighbors', async () => {
     const el = await removableGroup(
       `<minnow-tag removable>A</minnow-tag><minnow-tag>B</minnow-tag><minnow-tag removable disabled>C</minnow-tag><minnow-tag removable hidden>D</minnow-tag><minnow-tag removable>E</minnow-tag><minnow-tag removable>F</minnow-tag>`,
     );
@@ -511,13 +511,13 @@ describe('minnow-tag-group focus after removal', () => {
 describe('minnow-tag-group removal status', () => {
   it('is empty until a removal, then says "<label> removed" (text collapsed) once focus has moved', async () => {
     const el = await removableGroup(
-      `<minnow-tag removable>  Colour:\n  red </minnow-tag><minnow-tag removable>Size: M</minnow-tag>`,
+      `<minnow-tag removable>  Color:\n  red </minnow-tag><minnow-tag removable>Size: M</minnow-tag>`,
     );
     await expect(statusOf(el)).to.equal('');
     await removeWithEnter(tagsOf(el)[0]);
     await expect(focused()).to.equal('Remove Size: M');
     await frames(2);
-    await expect(statusOf(el)).to.equal('Colour: red removed');
+    await expect(statusOf(el)).to.equal('Color: red removed');
   });
 
   it('statusFormatter overrides the term; a newer removal replaces the message', async () => {

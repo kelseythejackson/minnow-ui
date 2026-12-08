@@ -5,7 +5,7 @@ Chromium, Firefox, and WebKit; the Firefox and WebKit accessibility trees and al
 are Stage 9 and not yet done. Stage 7 tests written 2026-11-12. Stage 8 docs 2026-11-12. Stage 9 manual script written 2026-11-12; results not yet recorded
 **Approval:** Kelsey Jackson, 2026-11-12: decisions A–K approved as proposed, one at a time,
 including the two open-contract conflicts (F: hover and focus are user actions; G: Escape
-cannot be cancelled). See "Reviewer decisions".
+cannot be canceled). See "Reviewer decisions".
 
 ## APG pattern link
 
@@ -24,7 +24,7 @@ cannot be cancelled). See "Reviewer decisions".
   `aria-describedby`, Escape, focus stays on the trigger, hover and blur rules), but it is not a
   settled contract, and there is no reference implementation to copy. Where it is silent, this
   spec follows the normative sources: WCAG 2.2 SC 1.4.13 and the ARIA `tooltip` role. Every
-  behaviour rule below names its source. If the APG pattern changes, this spec is reviewed.
+  behavior rule below names its source. If the APG pattern changes, this spec is reviewed.
 - Pattern content (verbatim facts): a tooltip "displays information related to an element when
   the element receives keyboard focus or the mouse hovers over it. It typically appears after a
   small delay and disappears when Escape is pressed or on mouse out. Tooltip widgets do not
@@ -76,7 +76,7 @@ cannot be cancelled). See "Reviewer decisions".
 - **Interest invokers** (`interestfor`, `interest-delay`, `:interest-source`): **Chrome 142
   only**; Firefox and Safari: no. Not usable (they would provide hover and focus triggering and
   delays natively). Revisit when they ship in every target.
-- **What Minnow adds:** keyboard and pointer triggering in every engine, 1.4.13 behaviour,
+- **What Minnow adds:** keyboard and pointer triggering in every engine, 1.4.13 behavior,
   the description relationship across shadow roots (the reason it exists, per CLAUDE.md
   section 5), anchoring and flipping, one-at-a-time, and Minnow's tokens.
 - Where browsers diverge (all **verify**, stage named):
@@ -142,7 +142,7 @@ until the trigger loses and regains focus or hover (otherwise it would reappear 
 - No focus indicator of its own; the trigger's focus ring stays visible (the tooltip is
   offset from the trigger by the offset token so it does not cover the ring).
 
-## Behaviour rules
+## Behavior rules
 
 Each rule maps to WCAG 2.2 SC 1.4.13 (D = Dismissible, H = Hoverable, P = Persistent) or
 says why it is outside it.
@@ -153,7 +153,7 @@ says why it is outside it.
 | B2  | **Opens on keyboard focus**: the trigger's focusable element gains focus and matches `:focus-visible`; after the focus delay (decision D).                                                                                    | Trigger; 2.1.1 parity                                | APG; Understanding 1.4.13                       |
 | B3  | **Hoverable**: the pointer can move from the trigger onto the tooltip and stay there without it closing. Leaving the trigger starts the close delay; entering the tooltip within it cancels the close.                        | H                                                    | 1.4.13; APG ("over the trigger or the tooltip") |
 | B4  | **Closes when both triggers are gone**: closes after the close delay once the pointer has left both trigger and tooltip **and** the trigger does not have keyboard focus; closes on blur once the pointer is not over either. | P                                                    | APG; 1.4.13 Persistent                          |
-| B5  | **Escape dismisses** the open tooltip from anywhere (a document-level `keydown` listener while open), without moving focus or the pointer, and cannot be cancelled (decision G).                                              | D                                                    | APG; 1.4.13 Dismissible                         |
+| B5  | **Escape dismisses** the open tooltip from anywhere (a document-level `keydown` listener while open), without moving focus or the pointer, and cannot be canceled (decision G).                                               | D                                                    | APG; 1.4.13 Dismissible                         |
 | B6  | **Stays until dismissed**: no timeout; it does not close on its own.                                                                                                                                                          | P                                                    | 1.4.13 Persistent                               |
 | B7  | **Scroll**: does not close on scroll. While the trigger is scrolled out of view the tooltip is not shown (`position-visibility: anchors-visible`), and it reappears when the trigger does, if still hovered or focused.       | P ("no longer valid" while the trigger is invisible) | 1.4.13                                          |
 | B8  | **Touch** (decision E): `pointerType` touch never opens it; a tap's focus does not match `:focus-visible`, so focus does not open it either.                                                                                  | Outside (no hover)                                   | Deviations                                      |
@@ -418,7 +418,7 @@ editing:
   attributes.
 - **E. Touch.** _Approved: default._ **No visible tooltip on touch**; the description is still read by screen
   readers, and the docs say tooltips must not hold needed information. Alternative: show on
-  long-press (no platform convention for it; how it interacts with each browser's long-press behaviour would need testing).
+  long-press (no platform convention for it; how it interacts with each browser's long-press behavior would need testing).
 - **F. Contract rules 2–3 (events on hover).** _Approved: default._ **Hover and keyboard focus count as user
   actions, so the events fire (after the delay for hover).** This is how the contract reads,
   but a delayed open is a timer firing after the user's action, so you should confirm it.
@@ -426,7 +426,7 @@ editing:
 - **G. Contract rule 4 vs 1.4.13.** _Approved: default._ **`minnow-before-close` is not cancelable when the close is
   an Escape dismissal; it stays cancelable for pointer leave and blur.** An exception to rule 4,
   recorded in CLAUDE.md section 6 at Stage 10 (diff first). Alternative: keep Escape cancelable
-  and document that cancelling it fails 1.4.13.
+  and document that canceling it fails 1.4.13.
 - **H. Tokens.** _Approved: default._ **Add the two tokens approved in select.spec.md decision J
   (`--minnow-shadow-raised`, `--minnow-popup-max-block-size`) and a new
   `--minnow-popup-max-inline-size` to `tokens.css` in this build.** Alternative: only the two
@@ -632,7 +632,7 @@ scroll box". Run in each desktop browser.
 | Check              | How to check                                                                                                                                                                                                                                                             | Chrome | Edge | Firefox | Safari (macOS) | Safari (iOS) |
 | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------ | ---- | ------- | -------------- | ------------ |
 | Rendering          | Every example's tooltip looks the same: light background, gray border, rounded corners, small shadow, text in the page font. The themed example is dark with white text and wider padding.                                                                               |        |      |         |                |              |
-| Placement          | Placement example: "Above" above, "Below" below, "Before" to the left, "After" to the right (LTR), each centred on its button with a small gap. Scroll a button to the top of the window: its tooltip flips below.                                                       |        |      |         |                |              |
+| Placement          | Placement example: "Above" above, "Below" below, "Before" to the left, "After" to the right (LTR), each centered on its button with a small gap. Scroll a button to the top of the window: its tooltip flips below.                                                      |        |      |         |                |              |
 | Pointer            | W1–W3 above. A disabled button never shows a tooltip (add `disabled` to "Save" in DevTools).                                                                                                                                                                             |        |      |         |                |              |
 | Keyboard           | W4–W5 above. In Safari, with the Tab setting off, `Option+Tab` reaches "Save" and opens its tooltip.                                                                                                                                                                     |        |      |         |                |              |
 | Focus visible      | Keyboard focus on each trigger shows its focus ring, not covered by the tooltip, on every placement.                                                                                                                                                                     |        |      |         |                |              |

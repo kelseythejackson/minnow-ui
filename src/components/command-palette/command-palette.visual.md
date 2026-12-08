@@ -3,8 +3,8 @@
 **Status:** Draft 2026-12-08, before Stage 3 (no code yet). Mockup in Figma: Minnow UI, page
 "Command Palette – spec mockup" (rows 00 local components, 01 states, 02 item states, 03 theme and
 forced colors, 04 narrow and right-to-left, 05 anatomy, then a Summary). Page node `401:2` in file
-`3k4cr3KEEKRXvJGkdKIYk5`. The forced-colors and right-to-left drawings are detached, recoloured or
-mirrored copies (illustrative system colours; Arabic strings in Noto Sans Arabic). The earlier
+`3k4cr3KEEKRXvJGkdKIYk5`. The forced-colors and right-to-left drawings are detached, recolored or
+mirrored copies (illustrative system colors; Arabic strings in Noto Sans Arabic). The earlier
 "Command Palette – structure explorations" page is superseded by the approved spec.
 **Inputs:** the approved API in `command-palette.spec.md` (decisions A–N, approved 2026-12-08),
 Combobox's and Dialog's built styles (`combobox.styles.ts`, `dialog.styles.ts`, which the palette
@@ -16,18 +16,18 @@ recorded in `command-palette.spec.md` as amendments V1–V3). Item 5 applied; it
 
 ## Assumptions (confirm)
 
-| #   | Assumption                                                                                                                                                                                                                                                                           | Why                                                           |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------- |
-| 1   | Brand colours are Minnow's "Loft" palette as built in `tokens.css`. No product brand overrides.                                                                                                                                                                                      | `docs/decisions.md`                                           |
-| 2   | Font: the page's own. The mockup uses **SF Pro**, as every Minnow mockup does.                                                                                                                                                                                                       | CLAUDE.md section 4                                           |
-| 3   | Target devices: desktop and tablet with a keyboard (the main use), phones with touch (opened from a visible button). One layout; only the width changes.                                                                                                                             | Spec use cases; CLAUDE.md section 2                           |
-| 4   | `tokens.css` wins over the Figma "Default style / 3 Loft" variables where they differ (recorded in `file-upload.visual.md`, `tag.visual.md`, `drawer.visual.md`). No layers on the mockup page are bound to Loft variables.                                                          | `docs/decisions.md`                                           |
-| 5   | The field is Combobox's field (the shared text field: 1px `border` edge, `radius-control`, 40px tall, 16px text) without the Open button; the list items are Combobox's options (padding, active background and bar, hover outline, group headings) with the item slots added.       | Spec decisions B, C; "Tokens" (fallbacks to Input / Combobox) |
-| 6   | The field always has focus while the palette is open, so its focus ring is always drawn. It isn't hidden: the caret alone isn't a reliable focus indicator (WCAG 2.4.7).                                                                                                             | CLAUDE.md 3.5                                                 |
-| 7   | Inside the box: 12px (`--minnow-space-3`) padding around the field, the list, and the footer; the list is separated from the field by the padding only, and the footer by a 1px `border-subtle` line. **New, needs approval** as a token: see open item 2.                           | Keeps the field's ring clear of the box edge                  |
-| 8   | Items: the `start` icon (16px), then the name with its description under it, then the `end` shortcut at the inline end, vertically centred. The mockup draws `<kbd>` hints as authors would style them (a `border-subtle` box, 14px subtle text); the palette doesn't style `<kbd>`. | Spec item slots; authors own slotted markup                   |
-| 9   | Loading line: 3px (`--minnow-indicator-width`), `action-bg`, the width of the list, sliding over `--minnow-motion-duration-loop` (1.5s); under reduced motion it pulses in opacity instead (Progress's rule).                                                                        | Spec decision H; `progress.visual.md` rule                    |
-| 10  | The examples: an app's "Commands" palette (groups Files and View, icons, descriptions, shortcuts, one disabled item), a "go to page" palette with server results (loading), and no matches.                                                                                          | Spec use cases                                                |
+| #   | Assumption                                                                                                                                                                                                                                                                            | Why                                                           |
+| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
+| 1   | Brand colors are Minnow's "Loft" palette as built in `tokens.css`. No product brand overrides.                                                                                                                                                                                        | `docs/decisions.md`                                           |
+| 2   | Font: the page's own. The mockup uses **SF Pro**, as every Minnow mockup does.                                                                                                                                                                                                        | CLAUDE.md section 4                                           |
+| 3   | Target devices: desktop and tablet with a keyboard (the main use), phones with touch (opened from a visible button). One layout; only the width changes.                                                                                                                              | Spec use cases; CLAUDE.md section 2                           |
+| 4   | `tokens.css` wins over the Figma "Default style / 3 Loft" variables where they differ (recorded in `file-upload.visual.md`, `tag.visual.md`, `drawer.visual.md`). No layers on the mockup page are bound to Loft variables.                                                           | `docs/decisions.md`                                           |
+| 5   | The field is Combobox's field (the shared text field: 1px `border` edge, `radius-control`, 40px tall, 16px text) without the Open button; the list items are Combobox's options (padding, active background and bar, hover outline, group headings) with the item slots added.        | Spec decisions B, C; "Tokens" (fallbacks to Input / Combobox) |
+| 6   | The field always has focus while the palette is open, so its focus ring is always drawn. It isn't hidden: the caret alone isn't a reliable focus indicator (WCAG 2.4.7).                                                                                                              | CLAUDE.md 3.5                                                 |
+| 7   | Inside the box: 12px (`--minnow-space-3`) padding around the field, the list, and the footer; the list is separated from the field by the padding only, and the footer by a 1px `border-subtle` line. **New, needs approval** as a token: see open item 2.                            | Keeps the field's ring clear of the box edge                  |
+| 8   | Items: the `start` icon (16px), then the name with its description under it, then the `end` shortcut at the inline end, vertically centered. The mockup draws `<kbd>` hints as authors would style them (a `border-subtle` box, 14px subtle text); the palette doesn't style `<kbd>`. | Spec item slots; authors own slotted markup                   |
+| 9   | Loading line: 3px (`--minnow-indicator-width`), `action-bg`, the width of the list, sliding over `--minnow-motion-duration-loop` (1.5s); under reduced motion it pulses in opacity instead (Progress's rule).                                                                         | Spec decision H; `progress.visual.md` rule                    |
+| 10  | The examples: an app's "Commands" palette (groups Files and View, icons, descriptions, shortcuts, one disabled item), a "go to page" palette with server results (loading), and no matches.                                                                                           | Spec use cases                                                |
 
 ## 1. Component overview
 
@@ -35,12 +35,12 @@ recorded in `command-palette.spec.md` as amendments V1–V3). Item 5 applied; it
 | -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Purpose        | A modal search field over a filtered list of commands; Enter or a click runs the highlighted one                                                                                                                                   |
 | Primary users  | Keyboard users (opened by the page's shortcut, typing, arrows, Enter, Escape), screen reader users (a named modal dialog with a combobox and a results status), pointer and touch users (a visible button opens it; click an item) |
-| Where it lives | Anywhere in the DOM; drawn in the top layer over a dimmed page, centred on the inline axis, a fixed distance from the top                                                                                                          |
+| Where it lives | Anywhere in the DOM; drawn in the top layer over a dimmed page, centered on the inline axis, a fixed distance from the top                                                                                                         |
 | Not            | A form field (`minnow-combobox`, `minnow-select`), a menu from a button (`minnow-menu-button`), a site search that submits (`minnow-input type="search"`)                                                                          |
 
 ## 2. Visual style guide
 
-### 2.1 Colour (semantic tokens, light / dark)
+### 2.1 Color (semantic tokens, light / dark)
 
 | Role                            | Token                                | Light                 | Dark                  | Used for                                                                       |
 | ------------------------------- | ------------------------------------ | --------------------- | --------------------- | ------------------------------------------------------------------------------ |
@@ -97,7 +97,7 @@ change (the top is fixed, spec "dialog height jumping").
 
 ### 2.5 Iconography
 
-| Icon                  | Where              | Size                            | Colour                                         |
+| Icon                  | Where              | Size                            | Color                                          |
 | --------------------- | ------------------ | ------------------------------- | ---------------------------------------------- |
 | Search (author's)     | Field `start` slot | 16×16 (`--minnow-control-size`) | `currentColor` (subtle in the mockup)          |
 | Item icons (author's) | Item `start` slot  | 16×16                           | `currentColor` (text; selected-fg when active) |
@@ -112,13 +112,13 @@ set has no search icon; see open item 4.
 | Closed (default)      | Not drawn                          | —                                        | —                                                                                                    | `open` absent                                   |
 | Open, empty field     | Surface, edge, raised, page dimmed | Placeholder "Search commands…", ring     | Every item, groups with headings; first enabled item active                                          | Decision I: the query is cleared on open        |
 | Typing (filtered)     | Shrinks or grows from the bottom   | Typed text, ring                         | Matches only; groups with no match hidden; first match active                                        |                                                 |
-| Active item           | —                                  | —                                        | `selected-bg`, `selected-fg` name, 3px `action-bg` bar at the inline start; description stays subtle | Not colour alone: the bar                       |
+| Active item           | —                                  | —                                        | `selected-bg`, `selected-fg` name, 3px `action-bg` bar at the inline start; description stays subtle | Not color alone: the bar                        |
 | Hover (item)          | —                                  | —                                        | 1px `border` outline, inset; active item doesn't move                                                | `@media (hover: hover)`                         |
 | Focus (focus-visible) | —                                  | 2px ring, 2px offset, `focus-ring-color` | Items never take focus                                                                               | Always drawn while open (assumption 6)          |
 | Active (pressed)      | —                                  | —                                        | As hover; the palette closes on release (click)                                                      |                                                 |
 | Disabled item         | —                                  | —                                        | `disabled-fg` name, icon, and hint; skipped by arrows                                                | Also through a disabled group                   |
 | Loading               | —                                  | —                                        | Loading line under the field; current items stay as they are                                         | `loading`; `aria-busy` on the list              |
-| No results            | —                                  | —                                        | `empty` slot: "No results", centred, subtle, 24px block padding                                      | Not while `loading`                             |
+| No results            | —                                  | —                                        | `empty` slot: "No results", centered, subtle, 24px block padding                                     | Not while `loading`                             |
 | Error                 | None of its own                    | —                                        | —                                                                                                    | A page shows a failed fetch in the `empty` slot |
 | Scrolling list        | Field and footer stay              | —                                        | List scrolls; the active item is scrolled into view                                                  | List isn't a Tab stop (spec risk)               |
 | With / without footer | Footer under the list / none       | —                                        | —                                                                                                    | `footer` slot                                   |
@@ -136,11 +136,11 @@ Items don't animate when filtered. The field's edge eases over `--minnow-motion-
 
 No breakpoints of its own: width `min(100% − 32px, 32rem)`, as Dialog.
 
-| Context | Width      | Layout                                                                                                                                                                                    |
-| ------- | ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Desktop | ≥ 1024px   | 512px box, 32px from the top, centred on the inline axis                                                                                                                                  |
-| Tablet  | 640–1023px | As desktop                                                                                                                                                                                |
-| Mobile  | < 640px    | As desktop down to a 544px viewport; below that the box is the viewport minus 32px (288px at 320px). Long names and descriptions wrap; the `end` hint stays vertically centred on the row |
+| Context | Width      | Layout                                                                                                                                                                                     |
+| ------- | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Desktop | ≥ 1024px   | 512px box, 32px from the top, centered on the inline axis                                                                                                                                  |
+| Tablet  | 640–1023px | As desktop                                                                                                                                                                                 |
+| Mobile  | < 640px    | As desktop down to a 544px viewport; below that the box is the viewport minus 32px (288px at 320px). Long names and descriptions wrap; the `end` hint stays vertically centered on the row |
 
 On a phone the on-screen keyboard takes the lower half; the list's cap (320px) and the box's
 `100dvh − 48px` cap keep the field in view, and the list scrolls.
@@ -225,7 +225,7 @@ Right-to-left: icon and bar at the inline start (right), hints at the inline end
 | Description, hint, placeholder, group heading, empty, footer (`text-subtle` on `surface`) | 6.91  | 7.75  | 4.5:1                                      |
 | Active item name (`selected-fg` on `selected-bg`)                                         | 7.19  | 8.79  | 4.5:1                                      |
 | Active item description (`text-subtle` on `selected-bg`)                                  | 6.02  | 5.86  | 4.5:1                                      |
-| Active bar (`action-bg` on `selected-bg`)                                                 | 4.78  | 6.45  | 3:1 (marks the state; not colour alone)    |
+| Active bar (`action-bg` on `selected-bg`)                                                 | 4.78  | 6.45  | 3:1 (marks the state; not color alone)     |
 | Disabled item (`disabled-fg` on `surface`)                                                | 5.82  | 5.21  | — (exempt; still readable)                 |
 | Field edge (`border` on `surface`)                                                        | 3.46  | 4.15  | 3:1 (component)                            |
 | Hover outline (`border` on `surface`)                                                     | 3.46  | 4.15  | — (hover isn't required to meet it)        |
@@ -242,7 +242,7 @@ Right-to-left: icon and bar at the inline start (right), hints at the inline end
   focus: always while open (assumption 6). 5.48:1 light, 8.54:1 dark on the box.
 - The active item is not focus (DOM focus stays in the field); it's shown by the tint and bar.
 - Slotted footer controls draw their own rings.
-- Forced colors: `Highlight` ring (the browser's forced outline colour).
+- Forced colors: `Highlight` ring (the browser's forced outline color).
 
 ### 6.3 Targets
 
@@ -299,8 +299,8 @@ Parts for `::part()`: `dialog`, `base`, `label`, `field`, `start`, `input`, `lis
 2. **Box padding token (approved 2026-12-08; spec amendment V2).** The spec names no padding for the box; the mockup
    uses 12px (`--minnow-space-3`) around the field, list, and footer (Dialog's 24px wastes width
    around a list). Recommendation: add `--minnow-command-palette-padding` → `--minnow-space-3`.
-3. **Description and hint colour token (approved 2026-12-08; spec amendment V3).** The spec gives descriptions a size
-   token but no colour; the `end` hint shares it. Recommendation: add
+3. **Description and hint color token (approved 2026-12-08; spec amendment V3).** The spec gives descriptions a size
+   token but no color; the `end` hint shares it. Recommendation: add
    `--minnow-command-palette-item-description-fg` → `--minnow-color-text-subtle`, used by the
    `description` and `end` parts; on the active item they stay subtle (6.02:1 / 5.86:1).
 4. **Search icon (follow-up, outside this component).** The palette draws no icon, but every

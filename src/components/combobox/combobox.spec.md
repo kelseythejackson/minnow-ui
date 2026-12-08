@@ -408,7 +408,7 @@ aria-activedescendant aria-describedby="hint error" aria-required aria-invalid>`
   `button-label`, with `aria-controls` and `aria-expanded`. Its chevron is `aria-hidden`, and a
   press keeps focus in the field.
 - **List:**
-  - `<div role="listbox" popover="manual">`, labelled by the same label and placed by
+  - `<div role="listbox" popover="manual">`, labeled by the same label and placed by
     `anchored-popup.ts` with Select's list rules. It shows in the top layer while `open`.
   - Only matching options are mirrored, as `role="option"` with same-tree IDs (`option-N`, by
     place in `options`). `aria-selected="true"` is on the active option only, and
@@ -458,7 +458,7 @@ aria-activedescendant aria-describedby="hint error" aria-required aria-invalid>`
 - **Typing (B, C, H):**
   - The typed text filters the list.
   - With matches the list opens: a cancelable `minnow-before-open`, then `minnow-open`. A
-    cancelled open keeps it closed.
+    canceled open keeps it closed.
   - With no matches, or once the field is emptied, it closes.
   - In `list` mode nothing is active. With `auto-select` (and always in `both`) the first
     enabled match is highlighted automatically.
@@ -500,7 +500,7 @@ aria-activedescendant aria-describedby="hint error" aria-required aria-invalid>`
   - The close isn't cancelable when focus is leaving.
 - **Pointer:**
   - A click on an enabled option accepts it, and focus stays in the field (the list's
-    `pointerdown` is cancelled). A disabled option does nothing.
+    `pointerdown` is canceled). A disabled option does nothing.
   - The Open button toggles the list and focuses the field. After an accepted option, it shows
     every option (the field's text would otherwise filter to that one).
 - **Results status (J):**
@@ -592,7 +592,7 @@ forced,rtl}.png`. Each shows an open, filtered list with groups, an active optio
 | Expanded          | "Expanded: aria-expanded follows open…"; the keyboard tests (they read `open` after each key)                     |
 | Autocomplete      | "Autocomplete: aria-autocomplete follows completion…"                                                             |
 | Active option     | "Active option: aria-activedescendant…"; the keyboard tests (they read it after each key)                         |
-| Listbox           | "Listbox: role listbox, labelled by the same label"                                                               |
+| Listbox           | "Listbox: role listbox, labeled by the same label"                                                                |
 | Option            | "Option: one shadow option per matching minnow-option…"; "Selected: aria-selected true on the active option only" |
 | Group             | "Group: role group named by its heading…"; "Down and Up cross group boundaries…"                                  |
 | Required, invalid | "Required and invalid…"; the `restrict` and form tests                                                            |
@@ -669,7 +669,7 @@ Checks run:
 | Spec links the APG pattern; deviations listed with reasons                          | Partly      | APG Combobox pattern and its three editable examples; the native datalist measurements; decisions A–R. Four refinements made during the build aren't in the approved text, and are recorded with reasons for the reviewer: `selectedOption` also matches an option with exactly the field's text that wasn't accepted (Stage 4); `minnow-close` comes after a choice's `input`, `change`, and `minnow-select` (Stage 5, as Select); Escape on an open list stops propagation, while clearing only prevents the default (Stage 5); options arriving after typing open the list (Stage 8). The results status (decision J) goes beyond APG's examples, as approved |
 | Semantics follow the placement rule; no unnecessary ARIA                            | Met         | A native `<input>` with the combobox role, the Open button, the listbox, groups, options, and the status, all in one shadow root (composite branch of 3.3), with same-tree IDs and `aria-activedescendant`; nothing on the host (tested). Chromium's tree via CDP matches APG                                                                                                                                                                                                                                                                                                                                                                                    |
 | Every APG key is implemented and tested                                             | Met         | Every cell of the keyboard summary (Down / Up, Alt + Down / Up, Enter, Escape, typing and editing, the caret keys, Tab) with real key events in three engines, including inside a modal `<dialog>` and a toolbar                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
-| Focus is visible, never lost, and restored where required                           | Met         | The field's focus ring (shared text field); focus stays in the field through every key and click (the list's and the button's presses are cancelled); disabling a focused field drops focus as native (CLAUDE.md 3.5 exception)                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| Focus is visible, never lost, and restored where required                           | Met         | The field's focus ring (shared text field); focus stays in the field through every key and click (the list's and the button's presses are canceled); disabling a focused field drops focus as native (CLAUDE.md 3.5 exception)                                                                                                                                                                                                                                                                                                                                                                                                                                   |
 | axe passes for every state and variant in Chromium, Firefox, WebKit                 | Met         | 9 axe runs in three engines: closed, open with an active option, groups open, `both`, disabled, required and user-invalid, `restrict` invalid, hide-label, a label attribute with a hint                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
 | Screen reader results recorded for the full matrix                                  | **Open**    | Stage 9: the plan and `combobox-example.html` are ready, and every result cell is empty. The pass settles `aria-activedescendant` from the shadow input, the shadow status, inline completion, group names, and touch                                                                                                                                                                                                                                                                                                                                                                                                                                            |
 | Only tokens in styles; parts documented; forced colors, RTL, reduced motion checked | Met         | 36 `--minnow-combobox-*` tokens (the field's falling back to Input's), all documented and matching the styles; 15 parts; forced colors, RTL, and reduced motion tested                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
@@ -794,7 +794,7 @@ Steps: start NVDA; open the test page in Firefox. NVDA should switch to focus mo
 | S4  | `Down Arrow`; `Enter`                                   |                     |        |
 | S5  | `Escape`; `Escape`                                      |                     |        |
 | S6  | `Tab` to "Language"; type `fr`; `Tab`                   |                     |        |
-| S7  | `Tab` to "Colour"; type `b`; `Enter`                    |                     |        |
+| S7  | `Tab` to "Color"; type `b`; `Enter`                     |                     |        |
 | S8  | `Tab` to "Search"; `Down Arrow`                         |                     |        |
 | S9  | `Tab` to "Airport"; type `y`; wait; `Down Arrow`        |                     |        |
 | S10 | `Control+A`, `Delete`; type `m`; wait; `Down Arrow`     |                     |        |
@@ -820,7 +820,7 @@ Steps: turn on VoiceOver (`Cmd+F5`); open the test page in Safari. `VO` = `Contr
 | S4  | `Down Arrow`; `Return`                                  |                     |        |
 | S5  | `Escape`; `Escape`                                      |                     |        |
 | S6  | `Tab` to "Language"; type `fr`; `Tab`                   |                     |        |
-| S7  | `Tab` to "Colour"; type `b`; `Return`                   |                     |        |
+| S7  | `Tab` to "Color"; type `b`; `Return`                    |                     |        |
 | S8  | `Tab` to "Search"; `Down Arrow`                         |                     |        |
 | S9  | `Tab` to "Airport"; type `y`; wait; `Down Arrow`        |                     |        |
 | S10 | `Cmd+A`, `Delete`; type `m`; wait; `Down Arrow`         |                     |        |
@@ -846,7 +846,7 @@ Steps: turn on VoiceOver; open the test page in Safari. Swipe right to move, dou
 | S4  | Double-tap "United States"                                          |                     |        |
 | S5  | n/a (no Escape key): record "n/a"                                   |                     |        |
 | S6  | Type `fr` in "Language"; tap outside the field                      |                     |        |
-| S7  | Type `b` in "Colour"; tap the keyboard's return key                 |                     |        |
+| S7  | Type `b` in "Color"; tap the keyboard's return key                  |                     |        |
 | S8  | Double-tap the "Search" chevron; swipe into the list                |                     |        |
 | S9  | Type `y` in "Airport"; wait; swipe into the list                    |                     |        |
 | S10 | Clear the field; type `m`; wait; swipe to the option                |                     |        |

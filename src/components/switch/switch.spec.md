@@ -16,7 +16,7 @@ changed to the alternative (extract the shared checked state now). See "Reviewer
     default); `click` toggles. Visible "On" / "Off" text next to the graphic is
     `aria-hidden="true"` ("element states are not permitted in accessible names").
   - [Switch Example Using HTML Button](https://www.w3.org/WAI/ARIA/apg/patterns/switch/examples/switch-button/):
-    `button type="button" role="switch" aria-checked`, in a `div role="group"` labelled by an
+    `button type="button" role="switch" aria-checked`, in a `div role="group"` labeled by an
     `h3`. No key handler: the native button turns Space and Enter into `click`, which toggles.
     The SVG graphic uses `currentcolor` with `forced-color-adjust: auto` for high contrast.
   - [Switch Example Using HTML Checkbox Input](https://www.w3.org/WAI/ARIA/apg/patterns/switch/examples/switch-checkbox/):
@@ -25,7 +25,7 @@ changed to the alternative (extract the shared checked state now). See "Reviewer
     styled sibling. Keyboard table: Tab and **Space only** (no Enter; nothing is scripted
     except a focus class).
   - ARIA-AT candidate reports embedded in the first two examples (unapproved, "lack consensus";
-    fetched 2026-11-12), must-have behaviours passed: `div` example: JAWS + Chrome 100%,
+    fetched 2026-11-12), must-have behaviors passed: `div` example: JAWS + Chrome 100%,
     NVDA 2025.2 + Chrome 94%, VoiceOver macOS 26 + Safari 89%. `button` example: JAWS + Chrome
     100%, NVDA 2025.1.2 + Chrome 94%, VoiceOver macOS 15.5 + Safari 78%. The checkbox-input
     example has no report. No report covers NVDA + Firefox, which is in Minnow's matrix.
@@ -77,7 +77,7 @@ Decision A (approved): role and states on the host.
 | Role              | `switch`                                     | Host, `internals.role` (set once, in the constructor) | Always                                                                                                                                                                             | Role `switch`                                                               |
 | Accessible name   | Text                                         | Host                                                  | Default-slot content (name from content); `label` → `internals.ariaLabel`; an external `<label for>` (host is labelable); an author's `aria-label` / `aria-labelledby` on the host | Visible text content, `aria-labelledby` to a visible label, or `aria-label` |
 | Checked           | `aria-checked` `"true"` / `"false"`          | Host, `internals.ariaChecked`                         | `checked` property                                                                                                                                                                 | `true` when on, `false` when off                                            |
-| Disabled          | `aria-disabled="true"`; not focusable        | Host, `internals.ariaDisabled`; host `tabindex`       | `disabled` property, or `<fieldset disabled>` (shared mixin)                                                                                                                       | Not in the pattern; native-control behaviour                                |
+| Disabled          | `aria-disabled="true"`; not focusable        | Host, `internals.ariaDisabled`; host `tabindex`       | `disabled` property, or `<fieldset disabled>` (shared mixin)                                                                                                                       | Not in the pattern; native-control behavior                                 |
 | Required          | `aria-required="true"`                       | Host, `internals.ariaRequired`                        | `required` property                                                                                                                                                                | Not in the pattern                                                          |
 | Invalid           | `aria-invalid="true"` only once user-invalid | Host, `internals.ariaInvalid`; validity on the host   | `required` and off, or `setCustomValidity()`; exposed after the user has toggled it or a submit was attempted (HTML-AAM rule for native controls, as in Select)                    | Not in the pattern                                                          |
 | Hidden state text | `aria-hidden="true"`                         | Any decorative shadow content (track, thumb)          | Always                                                                                                                                                                             | Examples: state text is not part of the name                                |
@@ -93,7 +93,7 @@ Decision A (approved): role and states on the host.
 | Space | Toggles `checked`: on `keyup`, after `keydown` prevented the page scroll; dispatches `click` on the host, which toggles (decision C) | No                                        | Real Space press: off → on → off; `input` then `change` fire once each; page does not scroll; disabled does nothing |
 | Enter | Toggles, like Space, on `keydown` (decision B). Never submits the form                                                               | No                                        | Real Enter press toggles; no form submission; disabled does nothing                                                 |
 
-Space activates on `keyup` and Enter on `keydown`, as native buttons do (Space can be cancelled by
+Space activates on `keyup` and Enter on `keydown`, as native buttons do (Space can be canceled by
 moving away before release; Enter repeats while held only if the key repeats, which is
 suppressed: repeated `keydown` events with `event.repeat` are ignored). Modifier combinations
 (Ctrl, Alt, Meta) do nothing. No other keys.
@@ -109,7 +109,7 @@ suppressed: repeated `keydown` events with `event.repeat` are ignored). Modifier
   matches a native checkbox in Chromium and Firefox. **WebKit differs** (decided 2026-11-12,
   Kelsey Jackson: accept and document): it focuses any `tabindex` element on click, so the
   switch is focused where a native checkbox is not; the same applies to `<label for>`.
-- External `<label for>`: activation dispatches `click` on the host (it is the labelled
+- External `<label for>`: activation dispatches `click` on the host (it is the labeled
   control), which toggles it; focus follows the engine's rule for labels (parity test).
 - On activation: focus stays on the switch.
 - Disabled while focused (decision G, approved policy for every control): match the native
@@ -133,10 +133,10 @@ suppressed: repeated `keydown` events with `event.repeat` are ignored). Modifier
 | Checkbox, Switch                                                | Clicks aimed at the host never reach an inner control; label text clicks reach the host twice                                                                                                       | Does not apply with the role on the host: the host is the control, and the shadow root has no `<label>`. Applies again if decision A picks the shadow checkbox                                                                                                                                                                                                   | Not applicable (decision A) |
 | Checkbox                                                        | Host state stale during a click; Enter submits in Firefox; external label does not name                                                                                                             | Checkbox rows; they apply only if decision A picks the shadow checkbox                                                                                                                                                                                                                                                                                           | Not applicable (decision A) |
 | Button, button-based widgets                                    | WebKit's default Tab order skips buttons                                                                                                                                                            | Not a button. A host with `tabindex="0"` is in the Tab order in every engine; Stage 5 records whether that differs from a native checkbox in Safari                                                                                                                                                                                                              | Stage 5 measures            |
-| New                                                             | Nothing is native: focusability, Space and Enter, disabled focus removal, forced-colours rendering, validation, and the `click` / `input` / `change` sequence are all Minnow's                      | Decisions A–D and H; Stage 5 tests every key and event in all three engines; Stage 6 forced-colours tests                                                                                                                                                                                                                                                        | Designed                    |
-| New                                                             | `click` cancellation: on a native checkbox, cancelling `click` in any listener reverts the toggle. Minnow toggles in the host's own `click` listener (decision C)                                   | The host's listener toggles only if the event is not already cancelled (capture listeners above). A bubbling listener that cancels later does not revert it; documented. Stage 5 test                                                                                                                                                                            | Decided (C); Stage 5 tests  |
+| New                                                             | Nothing is native: focusability, Space and Enter, disabled focus removal, forced-colors rendering, validation, and the `click` / `input` / `change` sequence are all Minnow's                       | Decisions A–D and H; Stage 5 tests every key and event in all three engines; Stage 6 forced-colors tests                                                                                                                                                                                                                                                         | Designed                    |
+| New                                                             | `click` cancellation: on a native checkbox, canceling `click` in any listener reverts the toggle. Minnow toggles in the host's own `click` listener (decision C)                                    | The host's listener toggles only if the event is not already canceled (capture listeners above). A bubbling listener that cancels later does not revert it; documented. Stage 5 test                                                                                                                                                                             | Decided (C); Stage 5 tests  |
 | New                                                             | `FormControlMixin.syncFormState()` passes the native control as the validation anchor. Switch has no visible native control, so a hidden one would anchor the browser's message somewhere invisible | Decision D: a hidden native checkbox supplies validity and the localized message; a backward-compatible `validationAnchor()` hook (the same hook Select decision F approved) lets Switch anchor the message to the host (`setValidity()` accepts the element itself or any shadow-including descendant, and defaults to the element; HTML spec, read 2026-11-12) | Decided (D)                 |
-| New                                                             | Forced colours: browsers do not apply system colours to an ARIA role, so the track and thumb could vanish                                                                                           | Track border `ButtonText`, thumb `ButtonText` fill; state shown by thumb position, not colour; `Highlight` fill when on. Stage 6 forced-colours tests in all three engines; Windows check in Stage 9                                                                                                                                                             | Designed                    |
+| New                                                             | Forced colors: browsers do not apply system colors to an ARIA role, so the track and thumb could vanish                                                                                             | Track border `ButtonText`, thumb `ButtonText` fill; state shown by thumb position, not color; `Highlight` fill when on. Stage 6 forced-colors tests in all three engines; Windows check in Stage 9                                                                                                                                                               | Designed                    |
 | New                                                             | Decision E moves Checkbox onto shared checked-state code in the Switch PR, so a Switch change can break Checkbox                                                                                    | Checkbox's full test suite must pass unchanged in all three engines, with no assertion changed; its public API and manifest entry must be identical (compared as for Button's move onto `FormAssociatedMixin`)                                                                                                                                                   | Decided (E)                 |
 | New (Stage 4)                                                   | Chromium exposes a form-associated host as invalid from the start when its validity is invalid, before any interaction (HTML-AAM forbids this for native controls)                                  | Set `internals.ariaInvalid` to `'false'` explicitly until the switch is user-invalid. Measured in Chromium's tree via CDP                                                                                                                                                                                                                                        | Fixed; tested               |
 | New (Stage 4)                                                   | Playwright's `ariaSnapshot` ignores roles set through `ElementInternals`: the switches do not appear in any engine's snapshot                                                                       | Chromium's real tree via CDP (correct name, role, states, description); Firefox and WebKit trees in Stage 9                                                                                                                                                                                                                                                      | Known (testing)             |
@@ -167,7 +167,7 @@ Kelsey Jackson), with the Switch, "All (testing)", and two "Checkbox, Switch" ro
   | External `<label for>`      | Names and activates the switch (host is labelable and is the switch); verify per screen reader                                                                         | Activates but does not name (Checkbox's known gap, CLAUDE.md section 5)                                                      |
   | Author `aria-*` on the host | Works: `aria-describedby`, `aria-labelledby`, `aria-label` apply to the switch itself                                                                                  | Not forwarded; axe reports the inner input unnamed (measured for Checkbox)                                                   |
   | Description                 | Works today through the author's `aria-describedby`                                                                                                                    | Deferred to the Tooltip controller, like Checkbox                                                                            |
-  | Forced colours              | No native help; all custom (tokens)                                                                                                                                    | `appearance: none` input, so also custom; Checkbox's approach reused                                                         |
+  | Forced colors               | No native help; all custom (tokens)                                                                                                                                    | `appearance: none` input, so also custom; Checkbox's approach reused                                                         |
   | Screen reader support       | `role="switch"` has ARIA-AT candidate data (up to 100% JAWS, 94% NVDA + Chrome, 78–89% VoiceOver); role from `ElementInternals` must be checked in Stage 4/9           | No ARIA-AT data for this variant                                                                                             |
   | CLAUDE.md                   | Matches section 5 and the backlog ("first host-role control")                                                                                                          | Conflicts with the section 5 Switch row; that row would change (diff first)                                                  |
 
@@ -192,7 +192,7 @@ Kelsey Jackson), with the Switch, "All (testing)", and two "Checkbox, Switch" ro
   - Enter `keydown` (decision B), not `event.repeat`: `preventDefault()` (no implicit form
     submission), dispatch `click`.
 - **Activation (decision C):** the host listens for its own `click`. If the event is not
-  cancelled and the switch is not disabled, it flips `checked` (marking it dirty), then
+  canceled and the switch is not disabled, it flips `checked` (marking it dirty), then
   dispatches `input` and `change` (decision H). The mixin's capture-phase listener already
   stops every `click` while disabled. Pointer clicks, keyboard activation, `<label for>`, and
   `host.click()` all take this one path.
@@ -230,13 +230,13 @@ WebKit-only native `switch` attribute.
 
 ### Events
 
-| Event                                           | Detail type    | Cancelable | Fired when                                                                                                                                                                                   |
-| ----------------------------------------------- | -------------- | ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `click`                                         | n/a            | Yes        | Native for pointer clicks and `<label for>`; dispatched by Minnow for Space and Enter (decision C). Cancelling it before the host's listener stops the toggle. Not dispatched while disabled |
-| `input`                                         | none (`Event`) | No         | Decision H. After each user toggle, before `change`: `new Event('input', { bubbles: true, composed: true })`, matching native                                                                |
-| `change`                                        | none (`Event`) | No         | Decision H. After `input`: `new Event('change', { bubbles: true })` (not composed), matching Checkbox                                                                                        |
-| `focus` / `blur` / `keydown` / `keyup` (native) | n/a            | n/a        | Fired on the host itself; not re-emitted                                                                                                                                                     |
-| `invalid` (native)                              | n/a            | Yes        | Fired on the host by the platform when validation fails                                                                                                                                      |
+| Event                                           | Detail type    | Cancelable | Fired when                                                                                                                                                                                  |
+| ----------------------------------------------- | -------------- | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `click`                                         | n/a            | Yes        | Native for pointer clicks and `<label for>`; dispatched by Minnow for Space and Enter (decision C). Canceling it before the host's listener stops the toggle. Not dispatched while disabled |
+| `input`                                         | none (`Event`) | No         | Decision H. After each user toggle, before `change`: `new Event('input', { bubbles: true, composed: true })`, matching native                                                               |
+| `change`                                        | none (`Event`) | No         | Decision H. After `input`: `new Event('change', { bubbles: true })` (not composed), matching Checkbox                                                                                       |
+| `focus` / `blur` / `keydown` / `keyup` (native) | n/a            | n/a        | Fired on the host itself; not re-emitted                                                                                                                                                    |
+| `invalid` (native)                              | n/a            | Yes        | Fired on the host by the platform when validation fails                                                                                                                                     |
 
 No event for programmatic changes to `checked` (CLAUDE.md 6; also native).
 
@@ -284,13 +284,13 @@ The hidden native checkbox used for validation (decision D) is not structural an
 | `--minnow-switch-fg-disabled`            | `--minnow-color-disabled-fg`     | Label text, track border, and thumb when disabled                                                 |
 | `--minnow-switch-gap`                    | `--minnow-space-2`               | Space between track and label                                                                     |
 | `--minnow-switch-min-size`               | `--minnow-target-size-min`       | Minimum block and inline size of `base` (24×24 CSS px target)                                     |
-| `--minnow-switch-focus-ring-color`       | `--minnow-focus-ring-color`      | Focus outline colour                                                                              |
+| `--minnow-switch-focus-ring-color`       | `--minnow-focus-ring-color`      | Focus outline color                                                                               |
 | `--minnow-switch-focus-ring-width`       | `--minnow-focus-ring-width`      | Focus outline width                                                                               |
 | `--minnow-switch-focus-ring-offset`      | `--minnow-focus-ring-offset`     | Focus outline offset                                                                              |
 
 No new semantic tokens. State styling: `:host(:state(checked))`, `:host(:state(disabled))`
 (shared mixin), `:host(:focus-visible)`, and `[part='base']:hover`. State is never shown by
-colour alone: the thumb moves.
+color alone: the thumb moves.
 
 Forced colors (`@media (forced-colors: active)`): track border `ButtonText`; thumb fill
 `ButtonText`; track fill `Canvas` when off and `Highlight` when on, with the thumb in
@@ -367,7 +367,7 @@ checked-state module (E) are built in Stage 3.
 - **A. Placement.** _Approved: default._ **Role and states on the host through `ElementInternals` (Branch B), as the
   CLAUDE.md section 5 Switch row says.** Wins on naming (external `<label for>` and author
   `aria-*` attributes apply to the switch itself, and descriptions work now) at the cost of
-  writing focus, keys, events, and forced-colours rendering. Alternative: a shadow
+  writing focus, keys, events, and forced-colors rendering. Alternative: a shadow
   `<input type="checkbox" role="switch">` reusing nearly all of Checkbox, with Checkbox's
   naming gaps; this conflicts with the section 5 row, which would then change (diff first).
 - **B. Enter.** _Approved: default._ **Enter toggles**, as the pattern allows ("Enter (Optional)") and the `div` and
@@ -376,7 +376,7 @@ checked-state module (E) are built in Stage 3.
 - **C. Activation model.** _Approved: default._ **Space (on `keyup`) and Enter (on `keydown`) dispatch `click` on the
   host; the host's own `click` listener toggles.** One path for pointer, keyboard, label, and
   `host.click()`, and author `click` listeners see keyboard activation, as on native controls.
-  Limit: a `click` cancelled by a bubbling listener after the host's does not revert the toggle
+  Limit: a `click` canceled by a bubbling listener after the host's does not revert the toggle
   (documented). Alternative: toggle directly in `keydown` as the `div` example does, with no
   `click` for keyboard activation.
 - **D. Validation.** _Approved: default._ **A hidden native checkbox as `validationTarget()`, plus the new

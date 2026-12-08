@@ -267,7 +267,7 @@ export class MinnowDialogBase extends OpenContractMixin(LitElement) {
   /**
    * A close the user asked for: the close button, `requestClose()`, a `method="dialog"` form,
    * Escape, or a backdrop click. `cancelable` is false only when the browser's own `cancel`
-   * event can't be cancelled (open contract misfit, rule 4).
+   * event can't be canceled (open contract misfit, rule 4).
    */
   private userClose(returnValue: string, cancelable: boolean): void {
     if (!this.open) return;
@@ -285,7 +285,7 @@ export class MinnowDialogBase extends OpenContractMixin(LitElement) {
     // Take over the close, so it runs through the same path as every other user close.
     if (event.cancelable) event.preventDefault();
     this.userClose('', event.cancelable);
-    // The browser wouldn't let the close be cancelled: it closes the dialog itself, and
+    // The browser wouldn't let the close be canceled: it closes the dialog itself, and
     // handleClose keeps `open` in step if a listener tried to keep it open.
   };
 

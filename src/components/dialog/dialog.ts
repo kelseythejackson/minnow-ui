@@ -16,7 +16,7 @@ export type { MinnowDialogCloseEventDetail } from './dialog-base.js';
  * @slot - The body. Scrolls when tall.
  * @slot footer - Actions, such as Cancel and Save.
  *
- * @fires {CustomEvent<MinnowOpenEventDetail>} minnow-before-close - The user is about to close it (Escape, the close button, a backdrop click with `light-dismiss`, a `method="dialog"` form, or `requestClose()`). Cancelable, except for an Escape the browser won't let be cancelled. `detail: { open: false, returnValue }`.
+ * @fires {CustomEvent<MinnowOpenEventDetail>} minnow-before-close - The user is about to close it (Escape, the close button, a backdrop click with `light-dismiss`, a `method="dialog"` form, or `requestClose()`). Cancelable, except for an Escape the browser won't let be canceled. `detail: { open: false, returnValue }`.
  * @fires {CustomEvent<MinnowDialogCloseEventDetail>} minnow-close - The user closed it, and focus was restored. `detail: { open: false, returnValue }`.
  *
  * @csspart dialog - The native `<dialog>` box.

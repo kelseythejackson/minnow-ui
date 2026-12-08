@@ -227,7 +227,7 @@ describe('minnow-radio-group semantics', () => {
     await expect(states(el)).to.equal('Small:-d');
   });
 
-  it('radios added, removed, relabelled, or changed later are shown', async () => {
+  it('radios added, removed, relabeled, or changed later are shown', async () => {
     const el = await group(SIZES);
     const extra = document.createElement('minnow-radio');
     extra.value = 'xl';
@@ -484,7 +484,7 @@ async function radioTabbable(): Promise<boolean> {
   return tabbable;
 }
 
-const FOUR = `<minnow-radio-group name="c" label="Colour">
+const FOUR = `<minnow-radio-group name="c" label="Color">
   <minnow-radio value="r">Red</minnow-radio>
   <minnow-radio value="g" disabled>Green</minnow-radio>
   <minnow-radio value="b">Blue</minnow-radio>
@@ -837,7 +837,7 @@ describe('minnow-radio-group styling', () => {
     ).to.equal(true);
     const dot = nth(el, 'indicator', 1).getBoundingClientRect();
     const circle = nth(el, 'control', 1).getBoundingClientRect();
-    // Centred over the circle.
+    // Centered over the circle.
     await expect(Math.abs(dot.x + dot.width / 2 - (circle.x + circle.width / 2)) < 1).to.equal(
       true,
     );
@@ -1223,7 +1223,7 @@ describe('minnow-radio-group events', () => {
     await expect(events.join()).to.equal('');
   });
 
-  it('a page cancelling the click keeps the radio unchecked and fires no input or change', async () => {
+  it('a page canceling the click keeps the radio unchecked and fires no input or change', async () => {
     const el = await group(SIZES);
     el.addEventListener('click', (e) => e.preventDefault());
     const events: string[] = [];
