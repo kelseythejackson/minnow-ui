@@ -192,6 +192,14 @@
       "types": "./dist/components/icon/icon.d.ts",
       "default": "./dist/components/icon/icon.js"
     },
+    "./pagination": {
+      "types": "./dist/components/pagination/pagination.d.ts",
+      "default": "./dist/components/pagination/pagination.js"
+    },
+    "./command-palette": {
+      "types": "./dist/components/command-palette/command-palette.d.ts",
+      "default": "./dist/components/command-palette/command-palette.js"
+    },
     "./tag": {
       "types": "./dist/components/tag/tag.d.ts",
       "default": "./dist/components/tag/tag.js"

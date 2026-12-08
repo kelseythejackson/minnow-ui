@@ -167,3 +167,13 @@ JetBrains can't read. `scripts/build-types.mjs` now reads the exported type alia
 `src/index.ts` with the TypeScript checker and, for each union of string literals (including
 derived ones such as `MinnowFieldVariant`), writes the values into the VS Code data and the union
 into web-types. Found while building field variants (docs/text-field-type-variant.plan.md).
+
+## Later changes (2026-12-08): global types in the imports
+
+`elements.d.ts` imported every capitalized name in a type text from `../index.js` unless it was on
+a hard-coded list of built-ins, so Avatar's `referrerPolicy` (`ReferrerPolicy`, a DOM type)
+became an import the package doesn't have, and every framework check failed. The generator now
+decides from what `src/index.ts` exports, read with the same TypeScript program as the aliased
+unions: an exported name is imported; a type that TypeScript's own libraries declare globally is
+used as is; any other name stops the build with an error naming the element, the member, and the
+type, so a type the package forgets to export is caught there and not in a framework's compiler.

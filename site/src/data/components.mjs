@@ -636,6 +636,35 @@ export const components = [
     preview: null,
   },
   {
+    name: 'command-palette',
+    title: 'Command Palette',
+    group: 'Overlays',
+    summary:
+      'A searchable list of commands in a modal dialog: type a few letters, press Enter, and the command runs.',
+    pattern: {
+      name: 'Combobox, inside Dialog (Modal)',
+      url: 'https://www.w3.org/WAI/ARIA/apg/patterns/combobox/',
+    },
+    native: '<dialog> with showModal(), which it wraps, and an <input> as the combobox',
+    forms: 'None; choosing an item fires minnow-select and sets returnValue',
+    keys: [
+      [['A–Z'], 'Types, narrows the list, and highlights the first match'],
+      [['Down', 'Up'], 'Moves the highlight through the enabled items, wrapping'],
+      [['Enter'], 'Runs the highlighted item; the palette closes and focus returns first'],
+      [['Escape'], 'Closes the palette; focus returns to what opened it'],
+      [['Tab', 'Shift+Tab'], 'Moves to any footer content; never reaches the page behind'],
+      [['Left', 'Right', 'Home', 'End'], 'Move the cursor; the highlight stays'],
+    ],
+    semantics: [
+      ['Role', 'dialog, modal, holding a combobox that controls a listbox of options in groups'],
+      ['Name', 'The label property, or “Command palette”; it names the dialog, field, and list'],
+      ['Items', 'Each an option named by every visible part, comma-separated; shortcut exposed'],
+      ['Active item', 'aria-activedescendant; focus stays in the field; a results status'],
+      ['Page behind', 'Inert: not clickable, focusable, or read while open'],
+    ],
+    preview: null,
+  },
+  {
     name: 'alert',
     title: 'Alert',
     group: 'Feedback',
@@ -1099,24 +1128,43 @@ export const components = [
     preview:
       '<minnow-icon name="info" style="font-size: 1.5rem"></minnow-icon> <minnow-icon name="warning" style="font-size: 1.5rem"></minnow-icon> <minnow-icon name="chevron-end" style="font-size: 1.5rem"></minnow-icon> <minnow-icon name="download" style="font-size: 1.5rem"></minnow-icon>',
   },
+  {
+    name: 'pagination',
+    title: 'Pagination',
+    group: 'Navigation',
+    summary:
+      'Previous, the first, last, and nearby pages, and Next, as links or buttons, with the current page marked and a compact layout for narrow spaces.',
+    pattern: {
+      name: 'None; its parts follow Link and Button, in a navigation landmark',
+      url: 'https://www.w3.org/WAI/ARIA/apg/patterns/link/',
+    },
+    native: '<nav>, <ul>, and native <a> or <button> elements, which it puts together',
+    forms: 'None; links navigate, and buttons set page and fire minnow-select',
+    keys: [
+      [
+        ['Tab'],
+        'Moves through Previous, each page, and Next; the “…” and hidden ends aren’t stops',
+      ],
+      [['Enter'], 'Follows the link, or chooses the page in button mode'],
+      [['Space'], 'Button mode only: chooses the page'],
+    ],
+    semantics: [
+      ['Landmark', 'navigation, named “Pagination” (or label), around a list of pages'],
+      ['Names', '“Page 3”, “Previous page”, “Next page”; the visible text is part of each'],
+      ['Current page', 'aria-current="page", still a link or button; not shown by colour alone'],
+      ['Gaps and ends', 'The “…” is hidden; Previous on page 1 and Next on the last aren’t there'],
+      [
+        'Changes',
+        'Button mode: “Page 3 of 20” announced politely; focus moves to the current page if its control goes',
+      ],
+    ],
+    preview:
+      '<minnow-pagination page="3" total-pages="20" style="inline-size: 32rem"></minnow-pagination>',
+  },
 ];
 
 /** Planned components, in build order (docs/backlog.md, "Build order"). */
 export const planned = [
-  {
-    name: 'pagination',
-    title: 'Pagination',
-    pattern: 'Link, in a navigation landmark',
-    url: 'https://www.w3.org/WAI/ARIA/apg/patterns/link/',
-    note: 'Page links with the current page marked',
-  },
-  {
-    name: 'command-palette',
-    title: 'Command Palette',
-    pattern: 'Combobox, in a modal dialog',
-    url: 'https://www.w3.org/WAI/ARIA/apg/patterns/combobox/',
-    note: 'A searchable list of commands opened from the keyboard',
-  },
   {
     name: 'date-picker',
     title: 'Date Picker',

@@ -1,4 +1,5 @@
 import { LitElement, html, nothing } from 'lit';
+import { startsWithMatch } from '../../internal/word-match.js';
 import type { PropertyValues, TemplateResult } from 'lit';
 import { customElement, property } from 'lit/decorators.js';
 import { LocalizeController } from '../../internal/localize.js';
@@ -68,22 +69,11 @@ function toCompletion(value: unknown): MinnowComboboxCompletion {
 /** Compares ignoring case and accents ("é" matches "E"), in the page's language (decision C). */
 const collator = new Intl.Collator(undefined, { sensitivity: 'base', usage: 'search' });
 
-/** Starts of words: after whitespace or common punctuation. */
-const WORD_START = /(?:^|[\s\-\u2013\u2014(),./&+])(?=\S)/g;
-
 /**
  * The built-in filter (decision C): the option's text, or any word in it, starts with the typed
- * text, ignoring case and accents.
+ * text, ignoring case and accents. Shared with Command Palette (`src/internal/word-match.ts`).
  */
-export function startsWithMatch(optionText: string, typedText: string): boolean {
-  const typed = typedText.trim();
-  if (typed === '') return true;
-  for (const match of optionText.matchAll(WORD_START)) {
-    const start = match.index + match[0].length;
-    if (collator.compare(optionText.slice(start, start + typed.length), typed) === 0) return true;
-  }
-  return false;
-}
+export { startsWithMatch };
 
 /** Disabled by its own `disabled` or by a disabled group around it (as Listbox). */
 function optionDisabled(option: MinnowOption): boolean {

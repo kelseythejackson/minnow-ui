@@ -39,11 +39,45 @@ function dropInternalModules() {
   };
 }
 
+/**
+ * `@omit <name> …` in a class's JSDoc removes members and attributes it inherits but doesn't use
+ * (Command Palette has no close button, so Dialog's `close-label` and `no-close-button` do nothing
+ * there). Names may be attribute or property names. Applied after inheritance is resolved.
+ */
+function omitInherited() {
+  const omitted = new Map();
+  return {
+    name: 'minnow-omit-inherited',
+    analyzePhase({ ts, node, moduleDoc }) {
+      if (!ts.isClassDeclaration(node) || !node.name) return;
+      const names = ts
+        .getJSDocTags(node)
+        .filter((tag) => tag.tagName.text === 'omit')
+        .flatMap((tag) => String(tag.comment ?? '').split(/\s+/))
+        .filter(Boolean);
+      if (names.length) omitted.set(`${moduleDoc.path}#${node.name.text}`, new Set(names));
+    },
+    packageLinkPhase({ customElementsManifest }) {
+      for (const mod of customElementsManifest.modules) {
+        for (const decl of mod.declarations ?? []) {
+          const names = omitted.get(`${mod.path}#${decl.name}`);
+          if (!names) continue;
+          const drop = (item) => names.has(item.name) || names.has(item.fieldName);
+          const attributes = (decl.attributes ?? []).filter(drop);
+          for (const attr of attributes) if (attr.fieldName) names.add(attr.fieldName);
+          decl.attributes = decl.attributes?.filter((item) => !drop(item));
+          decl.members = decl.members?.filter((item) => !drop(item));
+        }
+      }
+    },
+  };
+}
+
 export default {
   globs: ['src/**/*.ts'],
   exclude: ['src/**/*.test.ts'],
   outdir: '.',
   litelement: true,
   packagejson: false,
-  plugins: [dropInternalModules()],
+  plugins: [omitInherited(), dropInternalModules()],
 };

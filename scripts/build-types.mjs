@@ -21,23 +21,36 @@ const out = join(dist, 'types');
 const pkg = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'));
 const manifest = JSON.parse(readFileSync(join(root, 'custom-elements.json'), 'utf8'));
 
-/** Types every declaration can name without an import (DOM and TypeScript built-ins). */
-const BUILT_IN = new Set([
-  'CustomEvent',
-  'Element',
-  'Event',
-  'File',
-  'FileList',
-  'HTMLAnchorElement',
-  'HTMLElement',
-  'HTMLFormElement',
-  'HTMLTableElement',
-  'NodeList',
-  'ValidityState',
-  'Exclude',
-  'Partial',
-  'Record',
-]);
+// The package's own declarations, read once: what `src/index.ts` exports decides which names
+// the typings import, and string-literal aliases list their values (literalValues, below).
+const program = ts.createProgram([join(root, 'src', 'index.ts')], {
+  target: ts.ScriptTarget.ESNext,
+  module: ts.ModuleKind.ESNext,
+  moduleResolution: ts.ModuleResolutionKind.Bundler,
+  experimentalDecorators: true,
+  useDefineForClassFields: false,
+  strict: true,
+  noEmit: true,
+  skipLibCheck: true,
+});
+const checker = program.getTypeChecker();
+const entry = program.getSourceFile(join(root, 'src', 'index.ts'));
+const moduleSymbol = entry && checker.getSymbolAtLocation(entry);
+if (!moduleSymbol) throw new Error('build-types: src/index.ts has no exports');
+const indexExports = checker.getExportsOfModule(moduleSymbol);
+const exportedNames = new Set(indexExports.map((s) => s.name));
+
+/**
+ * True when `name` is a type TypeScript's own libraries declare globally (`HTMLElement`,
+ * `ReferrerPolicy`, `Partial`): the typings name it without an import.
+ */
+const isLibType = (name) => {
+  const symbol = checker.resolveName(name, undefined, ts.SymbolFlags.Type, false);
+  return Boolean(
+    symbol?.declarations?.length &&
+    symbol.declarations.every((d) => program.isSourceFileDefaultLibrary(d.getSourceFile())),
+  );
+};
 
 const elements = manifest.modules
   .flatMap((m) => m.declarations ?? [])
@@ -85,12 +98,20 @@ const elements = manifest.modules
     };
   });
 
-// Every name a type text uses, imported from the package's own declarations.
+// Every name a type text uses: imported when the package exports it, left as is when it is a
+// global type from TypeScript's libraries, and an error otherwise (a type the manifest names but
+// the package doesn't export would break every framework's typings).
 const imported = new Set(elements.map((e) => e.className));
 for (const e of elements) {
   for (const x of [...e.props, ...e.attrs, ...e.events]) {
-    for (const id of x.type.match(/\b[A-Z][A-Za-z0-9]+/g) ?? [])
-      if (!BUILT_IN.has(id)) imported.add(id);
+    for (const id of x.type.match(/\b[A-Z][A-Za-z0-9]+/g) ?? []) {
+      if (exportedNames.has(id)) imported.add(id);
+      else if (!isLibType(id)) {
+        throw new Error(
+          `build-types: ${e.tag}'s ${x.name} uses the type ${id}, which src/index.ts doesn't export and isn't a built-in type`,
+        );
+      }
+    }
   }
 }
 
@@ -310,21 +331,8 @@ for (const [file, text] of Object.entries(files)) writeFileSync(join(out, file),
  * Variants).
  */
 const aliasValues = (() => {
-  const program = ts.createProgram([join(root, 'src', 'index.ts')], {
-    target: ts.ScriptTarget.ESNext,
-    module: ts.ModuleKind.ESNext,
-    moduleResolution: ts.ModuleResolutionKind.Bundler,
-    experimentalDecorators: true,
-    useDefineForClassFields: false,
-    strict: true,
-    noEmit: true,
-    skipLibCheck: true,
-  });
-  const checker = program.getTypeChecker();
-  const entry = program.getSourceFile(join(root, 'src', 'index.ts'));
-  const moduleSymbol = entry && checker.getSymbolAtLocation(entry);
   const map = new Map();
-  for (const exported of moduleSymbol ? checker.getExportsOfModule(moduleSymbol) : []) {
+  for (const exported of indexExports) {
     const symbol =
       exported.flags & ts.SymbolFlags.Alias ? checker.getAliasedSymbol(exported) : exported;
     if (!(symbol.flags & ts.SymbolFlags.TypeAlias)) continue;

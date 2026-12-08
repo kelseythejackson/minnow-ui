@@ -473,6 +473,11 @@
      container gives it no width of its own); never wider than its container */
   --minnow-size-file-upload: var(--minnow-scale-size-320);
 
+  /* Paginations: the narrowest a pagination gets when nothing gives it a width (its width
+     container gives it no width of its own); wide enough for the compact row on one line, and
+     never wider than its container (pagination.spec.md, amendment S2) */
+  --minnow-size-pagination: var(--minnow-scale-size-320);
+
   /* Listboxes: the height of a listbox before it scrolls (about eight options) */
   --minnow-size-listbox: var(--minnow-scale-size-256);
 

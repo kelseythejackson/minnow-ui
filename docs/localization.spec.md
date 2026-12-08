@@ -76,57 +76,68 @@ Approved as drafted on 2026-12-01: each decision below is the recommended option
 - **D. Terms.** **One flat set, named by what they say, shared where components say the same
   thing:**
 
-  | Term                | English                                                                            | Used by                        |
-  | ------------------- | ---------------------------------------------------------------------------------- | ------------------------------ |
-  | `breadcrumb`        | Breadcrumb                                                                         | Breadcrumb                     |
-  | `carousel`          | carousel                                                                           | Carousel (role description)    |
-  | `slide`             | slide                                                                              | Carousel (role description)    |
-  | `previousSlide`     | Previous slide                                                                     | Carousel                       |
-  | `nextSlide`         | Next slide                                                                         | Carousel                       |
-  | `startSlideShow`    | Start automatic slide show                                                         | Carousel                       |
-  | `stopSlideShow`     | Stop automatic slide show                                                          | Carousel                       |
-  | `chooseSlide`       | Choose slide to display                                                            | Carousel                       |
-  | `slideOf`           | `(n, total) => \`${n} of ${total}\``                                               | Carousel                       |
-  | `chooseFromList`    | Choose an option from the list.                                                    | Combobox                       |
-  | `suggestions`       | `(count) => …` ("No suggestions", "1 suggestion", "5 suggestions")                 | Combobox                       |
-  | `copy`              | Copy                                                                               | Copy Button                    |
-  | `copied`            | Copied                                                                             | Copy Button                    |
-  | `copyFailed`        | Couldn't copy                                                                      | Copy Button                    |
-  | `close`             | Close                                                                              | Dialog, Alert Dialog           |
-  | `showPassword`      | Show password                                                                      | Input                          |
-  | `clear`             | Clear                                                                              | Input                          |
-  | `opensInNewTab`     | (opens in a new tab)                                                               | Link                           |
-  | `externalSite`      | (external site)                                                                    | Link                           |
-  | `download`          | (download)                                                                         | Link                           |
-  | `minimum`           | Minimum                                                                            | Multi-Thumb Slider             |
-  | `maximum`           | Maximum                                                                            | Multi-Thumb Slider             |
-  | `increase`          | Increase                                                                           | Spinbutton                     |
-  | `decrease`          | Decrease                                                                           | Spinbutton                     |
-  | `sortedBy`          | `(header, direction) => …` ("Sorted by Age, ascending")                            | Table                          |
-  | `characterCount`    | `(count, max) => …` ("120 of 500 characters")                                      | Textarea (added 2026-12-01)    |
-  | `charactersLeft`    | `(remaining) => …` ("20 characters left", "No characters left")                    | Textarea (added 2026-12-01)    |
-  | `comparisonDivider` | Comparison divider                                                                 | Comparison                     |
-  | `comparisonBefore`  | Before                                                                             | Comparison                     |
-  | `comparisonAfter`   | After                                                                              | Comparison                     |
-  | `comparisonValue`   | `(before, after, beforeLabel, afterLabel) => …` ("Before 60%, After 40%")          | Comparison                     |
-  | `loading`           | Loading                                                                            | Progress (added 2026-12-02)    |
-  | `chooseFiles`       | `(multiple) => …` ("Choose files", "Choose file")                                  | File Upload (added 2026-12-05) |
-  | `replaceFile`       | Replace file                                                                       | File Upload (added 2026-12-05) |
-  | `dropFiles`         | `(multiple) => …` ("Drop files here", "Drop a file here")                          | File Upload (added 2026-12-05) |
-  | `dropToAdd`         | `(count?) => …` ("Drop to add 3 files", "Drop to add files")                       | File Upload (added 2026-12-05) |
-  | `noFileChosen`      | `(multiple) => …` ("No files chosen", "No file chosen")                            | File Upload (added 2026-12-05) |
-  | `filesChosen`       | `(count) => …` ("3 files chosen")                                                  | File Upload (added 2026-12-05) |
-  | `chosenFiles`       | Chosen files                                                                       | File Upload (added 2026-12-05) |
-  | `removeFile`        | `(name) => …` ("Remove report.pdf")                                                | File Upload (added 2026-12-05) |
-  | `filesAdded`        | `(count) => …` ("2 files added")                                                   | File Upload (added 2026-12-05) |
-  | `fileRemoved`       | `(name) => …` ("report.pdf removed")                                               | File Upload (added 2026-12-05) |
-  | `fileAlreadyChosen` | `(name) => …` ("report.pdf is already chosen")                                     | File Upload (added 2026-12-05) |
-  | `fileRejected`      | `(name, reason, limit) => …` ("notes.txt wasn't added: not an accepted file type") | File Upload (added 2026-12-05) |
-  | `removeTag`         | `(label) => …` ("Remove Apples")                                                   | Tag (added 2026-12-06)         |
-  | `tagRemoved`        | `(label) => …` ("Apples removed")                                                  | Tag (added 2026-12-06)         |
-  | `notifications`     | `(hotkey) => …` ("Notifications (F8)")                                             | Toast (added 2026-12-07)       |
-  | `closeToast`        | `(text) => …` ("Close: Message sent")                                              | Toast (added 2026-12-07)       |
-  | `badgeOverflow`     | `(max) => …` ("99+")                                                               | Badge (added 2026-12-07)       |
+  | Term                | English                                                                            | Used by                            |
+  | ------------------- | ---------------------------------------------------------------------------------- | ---------------------------------- |
+  | `breadcrumb`        | Breadcrumb                                                                         | Breadcrumb                         |
+  | `carousel`          | carousel                                                                           | Carousel (role description)        |
+  | `slide`             | slide                                                                              | Carousel (role description)        |
+  | `previousSlide`     | Previous slide                                                                     | Carousel                           |
+  | `nextSlide`         | Next slide                                                                         | Carousel                           |
+  | `startSlideShow`    | Start automatic slide show                                                         | Carousel                           |
+  | `stopSlideShow`     | Stop automatic slide show                                                          | Carousel                           |
+  | `chooseSlide`       | Choose slide to display                                                            | Carousel                           |
+  | `slideOf`           | `(n, total) => \`${n} of ${total}\``                                               | Carousel                           |
+  | `chooseFromList`    | Choose an option from the list.                                                    | Combobox                           |
+  | `suggestions`       | `(count) => …` ("No suggestions", "1 suggestion", "5 suggestions")                 | Combobox                           |
+  | `copy`              | Copy                                                                               | Copy Button                        |
+  | `copied`            | Copied                                                                             | Copy Button                        |
+  | `copyFailed`        | Couldn't copy                                                                      | Copy Button                        |
+  | `close`             | Close                                                                              | Dialog, Alert Dialog               |
+  | `showPassword`      | Show password                                                                      | Input                              |
+  | `clear`             | Clear                                                                              | Input                              |
+  | `opensInNewTab`     | (opens in a new tab)                                                               | Link                               |
+  | `externalSite`      | (external site)                                                                    | Link                               |
+  | `download`          | (download)                                                                         | Link                               |
+  | `minimum`           | Minimum                                                                            | Multi-Thumb Slider                 |
+  | `maximum`           | Maximum                                                                            | Multi-Thumb Slider                 |
+  | `increase`          | Increase                                                                           | Spinbutton                         |
+  | `decrease`          | Decrease                                                                           | Spinbutton                         |
+  | `sortedBy`          | `(header, direction) => …` ("Sorted by Age, ascending")                            | Table                              |
+  | `characterCount`    | `(count, max) => …` ("120 of 500 characters")                                      | Textarea (added 2026-12-01)        |
+  | `charactersLeft`    | `(remaining) => …` ("20 characters left", "No characters left")                    | Textarea (added 2026-12-01)        |
+  | `comparisonDivider` | Comparison divider                                                                 | Comparison                         |
+  | `comparisonBefore`  | Before                                                                             | Comparison                         |
+  | `comparisonAfter`   | After                                                                              | Comparison                         |
+  | `comparisonValue`   | `(before, after, beforeLabel, afterLabel) => …` ("Before 60%, After 40%")          | Comparison                         |
+  | `loading`           | Loading                                                                            | Progress (added 2026-12-02)        |
+  | `chooseFiles`       | `(multiple) => …` ("Choose files", "Choose file")                                  | File Upload (added 2026-12-05)     |
+  | `replaceFile`       | Replace file                                                                       | File Upload (added 2026-12-05)     |
+  | `dropFiles`         | `(multiple) => …` ("Drop files here", "Drop a file here")                          | File Upload (added 2026-12-05)     |
+  | `dropToAdd`         | `(count?) => …` ("Drop to add 3 files", "Drop to add files")                       | File Upload (added 2026-12-05)     |
+  | `noFileChosen`      | `(multiple) => …` ("No files chosen", "No file chosen")                            | File Upload (added 2026-12-05)     |
+  | `filesChosen`       | `(count) => …` ("3 files chosen")                                                  | File Upload (added 2026-12-05)     |
+  | `chosenFiles`       | Chosen files                                                                       | File Upload (added 2026-12-05)     |
+  | `removeFile`        | `(name) => …` ("Remove report.pdf")                                                | File Upload (added 2026-12-05)     |
+  | `filesAdded`        | `(count) => …` ("2 files added")                                                   | File Upload (added 2026-12-05)     |
+  | `fileRemoved`       | `(name) => …` ("report.pdf removed")                                               | File Upload (added 2026-12-05)     |
+  | `fileAlreadyChosen` | `(name) => …` ("report.pdf is already chosen")                                     | File Upload (added 2026-12-05)     |
+  | `fileRejected`      | `(name, reason, limit) => …` ("notes.txt wasn't added: not an accepted file type") | File Upload (added 2026-12-05)     |
+  | `removeTag`         | `(label) => …` ("Remove Apples")                                                   | Tag (added 2026-12-06)             |
+  | `tagRemoved`        | `(label) => …` ("Apples removed")                                                  | Tag (added 2026-12-06)             |
+  | `notifications`     | `(hotkey) => …` ("Notifications (F8)")                                             | Toast (added 2026-12-07)           |
+  | `closeToast`        | `(text) => …` ("Close: Message sent")                                              | Toast (added 2026-12-07)           |
+  | `badgeOverflow`     | `(max) => …` ("99+")                                                               | Badge (added 2026-12-07)           |
+  | `pagination`        | Pagination                                                                         | Pagination (added 2026-12-08)      |
+  | `page`              | `(page) => …` ("Page 3")                                                           | Pagination (added 2026-12-08)      |
+  | `previous`          | Previous                                                                           | Pagination (added 2026-12-08)      |
+  | `next`              | Next                                                                               | Pagination (added 2026-12-08)      |
+  | `previousPage`      | Previous page                                                                      | Pagination (added 2026-12-08)      |
+  | `nextPage`          | Next page                                                                          | Pagination (added 2026-12-08)      |
+  | `pageOf`            | `(page, total) => …` ("Page 3 of 20")                                              | Pagination (added 2026-12-08)      |
+  | `commandPalette`    | Command palette                                                                    | Command Palette (added 2026-12-08) |
+  | `searchCommands`    | Search commands…                                                                   | Command Palette (added 2026-12-08) |
+  | `noResults`         | No results                                                                         | Command Palette (added 2026-12-08) |
+  | `results`           | `(count) => …` ("No results", "1 result", "5 results")                             | Command Palette (added 2026-12-08) |
 
   Functions take the numbers or words they need, so a translation can handle plurals and word
   order (`Intl.PluralRules` is available to them).

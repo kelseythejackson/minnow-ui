@@ -70,6 +70,28 @@ export interface MinnowTranslationTerms {
   closeToast: (text: string) => string;
   /** A capped badge count's shown text, given the formatted maximum (badge.spec.md, decision J). */
   badgeOverflow: (max: string) => string;
+  /** A pagination landmark's name (pagination.spec.md, decision E). */
+  pagination: string;
+  /** A page's name, given its formatted number ("Page 3"). */
+  page: (page: string) => string;
+  /** The visible text of a pagination's Previous control. */
+  previous: string;
+  /** The visible text of a pagination's Next control. */
+  next: string;
+  /** The name of a pagination's Previous control. */
+  previousPage: string;
+  /** The name of a pagination's Next control. */
+  nextPage: string;
+  /** A pagination's compact summary and status, given the formatted page and total. */
+  pageOf: (page: string, total: string) => string;
+  /** A command palette's name when it has no `label` (command-palette.spec.md, decision D). */
+  commandPalette: string;
+  /** A command palette field's placeholder. */
+  searchCommands: string;
+  /** A command palette's empty state when nothing matches. */
+  noResults: string;
+  /** A command palette's results status, given the number of matching items (decision H). */
+  results: (count: number) => string;
 }
 
 /** A translation: its language tag and name, and any terms (the rest fall back). */
@@ -145,6 +167,17 @@ const ENGLISH: MinnowTranslation & MinnowTranslationTerms = {
   notifications: (hotkey) => (hotkey ? `Notifications (${hotkey})` : 'Notifications'),
   closeToast: (text) => `Close: ${text}`,
   badgeOverflow: (max) => `${max}+`,
+  pagination: 'Pagination',
+  page: (page) => `Page ${page}`,
+  previous: 'Previous',
+  next: 'Next',
+  previousPage: 'Previous page',
+  nextPage: 'Next page',
+  pageOf: (page, total) => `Page ${page} of ${total}`,
+  commandPalette: 'Command palette',
+  searchCommands: 'Search commands…',
+  noResults: 'No results',
+  results: (count) => (count === 0 ? 'No results' : count === 1 ? '1 result' : `${count} results`),
 };
 
 /** What a page shares, however many copies of Minnow it loads (decision E). */

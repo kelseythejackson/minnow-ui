@@ -206,6 +206,22 @@ export {
   type MinnowIconLibrary,
 } from './components/icon/icon.js';
 export {
+  MinnowPagination,
+  type MinnowPaginationSelectEventDetail,
+  type MinnowPaginationHrefFormatter,
+  type MinnowPaginationPageFormatter,
+  type MinnowPaginationSummaryFormatter,
+} from './components/pagination/pagination.js';
+export {
+  MinnowCommandPalette,
+  MinnowCommandPaletteItem,
+  MinnowCommandPaletteGroup,
+  type MinnowCommandPaletteFilter,
+  type MinnowCommandPaletteResultsFormatter,
+  type MinnowCommandPaletteSelectEventDetail,
+  type MinnowCommandPaletteSearchEventDetail,
+} from './components/command-palette/command-palette.js';
+export {
   registerTranslation,
   type MinnowTranslation,
   type MinnowTranslationTerms,

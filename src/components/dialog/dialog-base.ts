@@ -67,9 +67,36 @@ export class MinnowDialogBase extends OpenContractMixin(LitElement) {
     return false;
   }
 
+  /**
+   * The element to focus on open, ahead of decision F's search, or `null` for the search. Command
+   * Palette returns its field (command-palette.spec.md, Focus rules).
+   */
+  protected initialFocusTarget(): HTMLElement | null {
+    return null;
+  }
+
   /** Slots searched for the first focusable control on open, in order (decision F). */
   protected get initialFocusSlots(): readonly string[] {
     return ['', 'footer'];
+  }
+
+  /**
+   * How the native dialog is named: `aria-label`, or `aria-labelledby` an element in this shadow
+   * root. Default: `label`, else the `heading` slot's wrapper. Command Palette names it from its
+   * field's label (command-palette.spec.md decision D).
+   */
+  protected get dialogName(): { label?: string; labelledBy?: string } {
+    if (this.label) return { label: this.label };
+    return this.hasHeading ? { labelledBy: 'heading' } : {};
+  }
+
+  /**
+   * What goes inside the native dialog, before the `toasts` slot. Default: the header (heading and
+   * close button), the body, and the footer. A subclass that draws its own content (Command
+   * Palette) keeps the base's `<dialog>`, its close handling, and the toasts slot.
+   */
+  protected renderContent(): unknown {
+    return this.renderSections();
   }
 
   /** The dialog's name when it has no visible heading. */
@@ -171,6 +198,11 @@ export class MinnowDialogBase extends OpenContractMixin(LitElement) {
    * choice). The platform alone would focus the shadow close button before the slotted content.
    */
   private focusInitial(retry = false): void {
+    const target = this.initialFocusTarget();
+    if (target) {
+      target.focus();
+      if (this.focusIsInside(target)) return;
+    }
     const candidates: Element[] = [];
     const auto = this.querySelector('[autofocus]');
     if (auto) candidates.push(auto);
@@ -318,7 +350,8 @@ export class MinnowDialogBase extends OpenContractMixin(LitElement) {
   }
 
   private warnIfNoName(): void {
-    if (warned.has(this.localName) || !this.isConnected || this.label || this.hasHeading) return;
+    const name = this.dialogName;
+    if (warned.has(this.localName) || !this.isConnected || name.label || name.labelledBy) return;
     warned.add(this.localName);
     console.warn(
       `${this.localName}: this dialog has no name.` +
@@ -334,53 +367,60 @@ export class MinnowDialogBase extends OpenContractMixin(LitElement) {
     // The name: the heading slot's wrapper (same shadow root), or `label` when there is no
     // visible heading (spec decision B). closedby: Escape always; the backdrop only when the
     // subclass allows it (Dialog's light-dismiss, decision D).
-    const labelledBy = !this.label && this.hasHeading ? 'heading' : nothing;
+    const name = this.dialogName;
     return html`
       <dialog
         part="dialog"
-        aria-labelledby=${labelledBy}
-        aria-label=${this.label || nothing}
+        aria-labelledby=${name.labelledBy ?? nothing}
+        aria-label=${name.label || nothing}
         aria-describedby=${this.describedByBody ? 'body' : nothing}
         role=${this.dialogRole ?? nothing}
         closedby=${this.closedByValue()}
         @cancel=${this.handleCancel}
         @close=${this.handleClose}
       >
-        <div part="header" ?hidden=${!this.hasHeading && this.noCloseButton}>
-          <div part="heading" id="heading">
-            <slot name="heading" @slotchange=${this.handleSlotChange}></slot>
-          </div>
-          ${
-            this.noCloseButton
-              ? nothing
-              : html`<button
-                  part="close-button"
-                  type="button"
-                  aria-label=${this.closeLabel ?? this.localize.term('close')}
-                  @click=${() => this.userClose('', true)}
-                >
-                  <svg
-                    aria-hidden="true"
-                    viewBox="0 0 16 16"
-                    focusable="false"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.75"
-                    stroke-linecap="round"
-                  >
-                    <path d="M4 4l8 8M12 4l-8 8" />
-                  </svg>
-                </button>`
-          }
-        </div>
-        <div part="body" id="body" tabindex=${this.bodyScrolls ? '0' : nothing}>
-          <slot @slotchange=${this.observeBody}></slot>
-        </div>
-        <div part="footer" ?hidden=${!this.hasFooter}>
-          <slot name="footer" @slotchange=${this.handleSlotChange}></slot>
-        </div>
+        ${this.renderContent()}
         <slot name="toasts"></slot>
       </dialog>
+    `;
+  }
+
+  /** Dialog's own content: the header, the body, and the footer. */
+  private renderSections() {
+    return html`
+      <div part="header" ?hidden=${!this.hasHeading && this.noCloseButton}>
+        <div part="heading" id="heading">
+          <slot name="heading" @slotchange=${this.handleSlotChange}></slot>
+        </div>
+        ${
+          this.noCloseButton
+            ? nothing
+            : html`<button
+                part="close-button"
+                type="button"
+                aria-label=${this.closeLabel ?? this.localize.term('close')}
+                @click=${() => this.userClose('', true)}
+              >
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 16 16"
+                  focusable="false"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.75"
+                  stroke-linecap="round"
+                >
+                  <path d="M4 4l8 8M12 4l-8 8" />
+                </svg>
+              </button>`
+        }
+      </div>
+      <div part="body" id="body" tabindex=${this.bodyScrolls ? '0' : nothing}>
+        <slot @slotchange=${this.observeBody}></slot>
+      </div>
+      <div part="footer" ?hidden=${!this.hasFooter}>
+        <slot name="footer" @slotchange=${this.handleSlotChange}></slot>
+      </div>
     `;
   }
 }

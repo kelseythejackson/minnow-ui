@@ -1042,6 +1042,50 @@
               }
             },
             {
+              "kind": "method",
+              "name": "initialFocusTarget",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "HTMLElement | null"
+                }
+              },
+              "description": "The element to focus on open, ahead of decision F's search, or `null` for the search. Command\nPalette returns its field (command-palette.spec.md, Focus rules).",
+              "inheritedFrom": {
+                "name": "MinnowDialogBase",
+                "module": "src/components/dialog/dialog-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "dialogName",
+              "type": {
+                "text": "{ label?: string; labelledBy?: string }"
+              },
+              "privacy": "protected",
+              "description": "How the native dialog is named: `aria-label`, or `aria-labelledby` an element in this shadow\nroot. Default: `label`, else the `heading` slot's wrapper. Command Palette names it from its\nfield's label (command-palette.spec.md decision D).",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "MinnowDialogBase",
+                "module": "src/components/dialog/dialog-base.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "renderContent",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "unknown"
+                }
+              },
+              "description": "What goes inside the native dialog, before the `toasts` slot. Default: the header (heading and\nclose button), the body, and the footer. A subclass that draws its own content (Command\nPalette) keeps the base's `<dialog>`, its close handling, and the toasts slot.",
+              "inheritedFrom": {
+                "name": "MinnowDialogBase",
+                "module": "src/components/dialog/dialog-base.ts"
+              }
+            },
+            {
               "kind": "field",
               "name": "label",
               "type": {
@@ -1392,6 +1436,16 @@
                   "text": "void"
                 }
               },
+              "inheritedFrom": {
+                "name": "MinnowDialogBase",
+                "module": "src/components/dialog/dialog-base.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "renderSections",
+              "privacy": "private",
+              "description": "Dialog's own content: the header, the body, and the footer.",
               "inheritedFrom": {
                 "name": "MinnowDialogBase",
                 "module": "src/components/dialog/dialog-base.ts"
@@ -5366,30 +5420,6 @@
           "description": "How long typing must pause before the results status speaks (decision J)."
         },
         {
-          "kind": "function",
-          "name": "startsWithMatch",
-          "return": {
-            "type": {
-              "text": "boolean"
-            }
-          },
-          "parameters": [
-            {
-              "name": "optionText",
-              "type": {
-                "text": "string"
-              }
-            },
-            {
-              "name": "typedText",
-              "type": {
-                "text": "string"
-              }
-            }
-          ],
-          "description": "The built-in filter (decision C): the option's text, or any word in it, starts with the typed\ntext, ignoring case and accents."
-        },
-        {
           "kind": "class",
           "description": "A text field with a list of suggestions that filters as the user types. Takes part in forms.\nImplements the WAI-ARIA APG Combobox pattern (editable, with a listbox popup): the native input\nwith the combobox role, its label, the Open button, and the listbox with its options are all in\nthe shadow root, linked by same-tree IDs (combobox.spec.md decision A). The `minnow-option` and\n`minnow-option-group` children are data, mirrored into the list.",
           "name": "MinnowCombobox",
@@ -7083,6 +7113,1659 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/components/command-palette/command-palette-group.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A labelled group of `<minnow-command-palette-item>` elements in a `<minnow-command-palette>`\n(command-palette.spec.md). Stays in the light DOM, as its items do, with the `group` role in its\nown `ElementInternals`, named by its heading.",
+          "name": "MinnowCommandPaletteGroup",
+          "cssParts": [
+            {
+              "description": "The group.",
+              "name": "base"
+            },
+            {
+              "description": "The heading.",
+              "name": "label"
+            }
+          ],
+          "slots": [
+            {
+              "description": "`minnow-command-palette-item` elements.",
+              "name": ""
+            },
+            {
+              "description": "Markup for the heading; wins over the `label` attribute.",
+              "name": "label"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The group's visible heading and accessible name.",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Every item in the group is disabled. Reflects.",
+              "attribute": "disabled",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "internals",
+              "type": {
+                "text": "ElementInternals"
+              },
+              "privacy": "protected",
+              "readonly": true,
+              "description": "Role and name. Named `internals` so axe can read them (CLAUDE.md section 5)."
+            },
+            {
+              "kind": "field",
+              "name": "observer",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new MutationObserver(() => this.syncName())",
+              "description": "A `label` slot's text changes the group's name."
+            },
+            {
+              "kind": "method",
+              "name": "syncName",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "The `label` slot's text, else the `label` attribute."
+            }
+          ],
+          "attributes": [
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "The group's visible heading and accessible name.",
+              "name": "label",
+              "default": "''",
+              "fieldName": "label"
+            },
+            {
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Every item in the group is disabled. Reflects.",
+              "name": "disabled",
+              "default": "false",
+              "fieldName": "disabled"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "summary": "Command palette group. Spec: src/components/command-palette/command-palette.spec.md",
+          "tagName": "minnow-command-palette-group",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "MinnowCommandPaletteGroup",
+          "declaration": {
+            "name": "MinnowCommandPaletteGroup",
+            "module": "src/components/command-palette/command-palette-group.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "minnow-command-palette-group",
+          "declaration": {
+            "name": "MinnowCommandPaletteGroup",
+            "module": "src/components/command-palette/command-palette-group.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/command-palette/command-palette-item.ts",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "itemText",
+          "return": {
+            "type": {
+              "text": "string"
+            }
+          },
+          "parameters": [
+            {
+              "name": "item",
+              "type": {
+                "text": "Element"
+              }
+            }
+          ],
+          "description": "The item's own text: its children outside a named slot, whitespace collapsed."
+        },
+        {
+          "kind": "class",
+          "description": "One command in a `<minnow-command-palette>` (command-palette.spec.md decision C). The item stays\nin the light DOM with the `option` role in its own `ElementInternals`, so it can hold an icon, a\ndescription, and a shortcut hint; the palette's field points at the active item by element\nreflection (`ariaActiveDescendantElement`).\n\nIts name is every visible part, in order, separated by commas: the default slot's text, then the\ndescription, then the `end` hint (\"Open file, Browse the disk, Ctrl O\"; amendment S1). Named from\ncontent, the parts would run together (\"Open file Browse the diskCtrl O\", measured in Chromium);\nnamed from the default slot alone, axe's `label-content-name-mismatch` (WCAG 2.5.3) fails every\nitem with a description or hint (measured in all three engines). `keyshortcuts` sets its\n`aria-keyshortcuts`.",
+          "name": "MinnowCommandPaletteItem",
+          "cssParts": [
+            {
+              "description": "The row.",
+              "name": "base"
+            },
+            {
+              "description": "Wraps the `start` slot.",
+              "name": "start"
+            },
+            {
+              "description": "Wraps the name and the description.",
+              "name": "label"
+            },
+            {
+              "description": "Wraps the `description` slot.",
+              "name": "description"
+            },
+            {
+              "description": "Wraps the `end` slot.",
+              "name": "end"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The command's name.",
+              "name": ""
+            },
+            {
+              "description": "A leading icon.",
+              "name": "start"
+            },
+            {
+              "description": "Secondary text under the name; part of the item's accessible name, after the name.",
+              "name": "description"
+            },
+            {
+              "description": "A visible shortcut hint, usually a `<kbd>`; the last part of the item's accessible name. Set `keyshortcuts` too, so assistive technology knows it is a shortcut.",
+              "name": "end"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "keywords",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Space-separated extra words the filter matches; never shown or announced.",
+              "attribute": "keywords"
+            },
+            {
+              "kind": "field",
+              "name": "keyshortcuts",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "The command's own shortcut, in `aria-keyshortcuts` syntax. Exposed, not bound.",
+              "attribute": "keyshortcuts"
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Shown, skipped by the arrow keys, never chosen. Reflects.",
+              "attribute": "disabled",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "internals",
+              "type": {
+                "text": "ElementInternals"
+              },
+              "privacy": "protected",
+              "readonly": true,
+              "description": "Role, name, and states. Named `internals` so axe can read them (CLAUDE.md section 5)."
+            },
+            {
+              "kind": "field",
+              "name": "paletteState",
+              "type": {
+                "text": "PaletteItemState"
+              },
+              "privacy": "private",
+              "default": "{ active: false, filtered: false, groupDisabled: false }",
+              "description": "Set by the palette (`paletteItemState`)."
+            },
+            {
+              "kind": "field",
+              "name": "observer",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new MutationObserver(() => this.syncText())",
+              "description": "Text changes inside the item change its name and description."
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "The `value` attribute, else the name with whitespace collapsed. Setting it sets the attribute."
+            },
+            {
+              "kind": "field",
+              "name": "effectivelyDisabled",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "description": "Disabled by its own `disabled` or by its group's.",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "syncText",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "The name: the default slot's, the description's, and the `end` hint's text (amendment S1)."
+            },
+            {
+              "kind": "method",
+              "name": "syncStates",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            }
+          ],
+          "attributes": [
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "Identifies the command in `minnow-select` and becomes the palette's `returnValue`. Without it, the name (whitespace collapsed) is the value.",
+              "name": "value"
+            },
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "Space-separated extra words the filter matches; never shown or announced.",
+              "name": "keywords",
+              "default": "''",
+              "fieldName": "keywords"
+            },
+            {
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "The command's own shortcut, in `aria-keyshortcuts` syntax. Exposed, not bound.",
+              "name": "keyshortcuts",
+              "fieldName": "keyshortcuts"
+            },
+            {
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shown, skipped by the arrow keys, never chosen. Reflects.",
+              "name": "disabled",
+              "default": "false",
+              "fieldName": "disabled"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "summary": "Command palette item. Spec: src/components/command-palette/command-palette.spec.md",
+          "tagName": "minnow-command-palette-item",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "itemText",
+          "declaration": {
+            "name": "itemText",
+            "module": "src/components/command-palette/command-palette-item.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "MinnowCommandPaletteItem",
+          "declaration": {
+            "name": "MinnowCommandPaletteItem",
+            "module": "src/components/command-palette/command-palette-item.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "minnow-command-palette-item",
+          "declaration": {
+            "name": "MinnowCommandPaletteItem",
+            "module": "src/components/command-palette/command-palette-item.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/command-palette/command-palette.styles.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "commandPaletteStyles",
+          "type": {
+            "text": "array"
+          },
+          "default": "[tokens, textFieldStyles, own]"
+        },
+        {
+          "kind": "variable",
+          "name": "itemStyles",
+          "default": "css` :host { --_fg-active: var(--minnow-command-palette-item-fg-active, var(--minnow-color-selected-fg)); --_secondary-fg: var( --minnow-command-palette-item-description-fg, var(--minnow-color-text-subtle) ); --_fg-disabled: var(--minnow-input-fg-disabled, var(--minnow-color-disabled-fg)); --_radius: var( --minnow-command-palette-field-radius, var(--minnow-input-radius, var(--minnow-radius-control)) ); --_outline: var( --minnow-command-palette-field-border-color, var(--minnow-input-border-color, var(--minnow-color-border)) ); display: block; } :host([hidden]), :host(:state(filtered)) { display: none; } [part='base'] { position: relative; display: flex; align-items: center; gap: var(--minnow-space-3); box-sizing: border-box; min-block-size: var(--minnow-target-size-min); padding-block: var(--minnow-command-palette-item-padding-block, var(--minnow-space-2)); padding-inline: var(--minnow-command-palette-item-padding-inline, var(--minnow-space-3)); border-radius: var(--_radius); overflow-wrap: anywhere; cursor: pointer; } [part='start'], [part='end'] { display: inline-flex; flex: none; align-items: center; gap: var(--minnow-space-1); } [part='label'] { display: flex; flex: 1 1 auto; flex-direction: column; min-inline-size: var(--minnow-space-0); } [part='description'], [part='end'] { color: var(--_secondary-fg); font-size: var( --minnow-command-palette-item-description-font-size, var(--minnow-type-body-sm-font-size) ); line-height: var( --minnow-command-palette-item-description-line-height, var(--minnow-type-body-sm-line-height) ); } @media (hover: hover) { :host(:not(:state(disabled))) [part='base']:hover { outline-style: solid; outline-width: var(--minnow-border-width); outline-color: var(--_outline); outline-offset: calc(-1 * var(--minnow-border-width)); } } :host(:state(active)) [part='base'] { background-color: var(--minnow-command-palette-item-bg-active, var(--minnow-color-selected-bg)); color: var(--_fg-active); } /* The bar: inset from the item's block edges, rounded, at the inline start. */ :host(:state(active)) [part='base']::before { content: ''; position: absolute; inset-block: var(--minnow-space-2); inset-inline-start: var(--minnow-space-0); inline-size: var(--minnow-command-palette-item-indicator-width, var(--minnow-indicator-width)); border-radius: var(--minnow-radius-full); background-color: var( --minnow-command-palette-item-indicator-color, var(--minnow-color-action-bg) ); } :host(:state(disabled)) { --_secondary-fg: var(--_fg-disabled); } :host(:state(disabled)) [part='base'] { color: var(--_fg-disabled); cursor: default; } @media (forced-colors: active) { :host { --minnow-command-palette-item-bg-active: Highlight; --minnow-command-palette-item-fg-active: HighlightText; --minnow-command-palette-item-indicator-color: HighlightText; --minnow-command-palette-item-description-fg: CanvasText; --_fg-disabled: GrayText; } :host(:state(active)) { --_secondary-fg: HighlightText; } /* Highlight / HighlightText are already system colors; without this, Chromium paints its text backplate (Canvas) behind the text (CLAUDE.md 5, forced colors row). */ :host(:state(active)) [part='base'] { forced-color-adjust: none; } } `",
+          "description": "Styles for minnow-command-palette-item: Combobox's option (visual spec, assumption 5) with the\nitem's slots. At least 24px tall; the `start` icon, then the name with the description under\nit, then the `end` hint at the inline end, vertically centred. Active: a tinted background, the\nselected text color, and a bar at the inline-start edge (not color alone). Hover (on devices\nthat hover) outlines an enabled item in the field's edge color without moving the active item.\nDisabled items use the disabled color. Filtered-out items leave the layout and the tree.\n\nThe item reads the tokens a page sets on the palette (they inherit through the light DOM).\nForced colors: the active row is Highlight with every part in HighlightText, and opts out of\nforced-color adjustment so the text backplate doesn't hide it (Tree view's rule); disabled\nitems GrayText."
+        },
+        {
+          "kind": "variable",
+          "name": "groupStyles",
+          "default": "css` :host { display: block; } :host([hidden]), :host(:state(filtered)) { display: none; } [part='label'] { padding-block: var(--minnow-space-2); padding-inline: var(--minnow-command-palette-item-padding-inline, var(--minnow-space-3)); color: var(--minnow-command-palette-group-label-fg, var(--minnow-color-text-subtle)); font-size: var(--minnow-font-size-sm); font-weight: var(--minnow-font-weight-strong); } @media (forced-colors: active) { :host { --minnow-command-palette-group-label-fg: CanvasText; } } `",
+          "description": "Styles for minnow-command-palette-group: Combobox's group heading (small, strong, subtle) over\nits items. A group whose items are all filtered out hides with its heading (decision G)."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "commandPaletteStyles",
+          "declaration": {
+            "name": "commandPaletteStyles",
+            "module": "src/components/command-palette/command-palette.styles.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "itemStyles",
+          "declaration": {
+            "name": "itemStyles",
+            "module": "src/components/command-palette/command-palette.styles.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "groupStyles",
+          "declaration": {
+            "name": "groupStyles",
+            "module": "src/components/command-palette/command-palette.styles.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/command-palette/command-palette.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "STATUS_DELAY",
+          "type": {
+            "text": "number"
+          },
+          "default": "1000",
+          "description": "How long typing must pause before the results status speaks (Combobox decision J)."
+        },
+        {
+          "kind": "class",
+          "description": "A searchable list of commands in a modal dialog (command-palette.spec.md decision A). Implements\nthe WAI-ARIA APG Combobox pattern (a field with an always-shown listbox) inside the Dialog\n(Modal) pattern, on `<minnow-dialog>`'s base (decision B): the page behind is inert, Escape\ncloses it, and focus returns to the invoker. Opened from code (`show()`), never by a built-in\nhotkey (decision L).\n\nSemantics (decision C, CLAUDE.md 3.3): the dialog, the field (`role=\"combobox\"`), the listbox,\nand the status are in the shadow root; the items and groups stay in the light DOM with their\nroles in their own `ElementInternals`, and the field points at the active item with\n`ariaActiveDescendantElement`.",
+          "name": "MinnowCommandPalette",
+          "cssProperties": [
+            {
+              "description": "Background. Falls back to `--minnow-dialog-bg`, then `--minnow-color-surface`.",
+              "name": "--minnow-command-palette-bg"
+            },
+            {
+              "description": "Text. Falls back to `--minnow-dialog-fg`, then `--minnow-color-text`.",
+              "name": "--minnow-command-palette-fg"
+            },
+            {
+              "description": "Corners. Falls back to `--minnow-dialog-radius`, then `--minnow-radius-popup`.",
+              "name": "--minnow-command-palette-radius"
+            },
+            {
+              "description": "Elevation. Falls back to `--minnow-dialog-shadow`, then `--minnow-shadow-raised`; removed in forced colors.",
+              "name": "--minnow-command-palette-shadow"
+            },
+            {
+              "description": "Border. Falls back to `--minnow-dialog-border-color`, then `--minnow-color-border`; `CanvasText` in forced colors.",
+              "name": "--minnow-command-palette-border-color"
+            },
+            {
+              "description": "The backdrop color. Falls back to `--minnow-dialog-backdrop`, then `--minnow-color-backdrop`.",
+              "name": "--minnow-command-palette-backdrop"
+            },
+            {
+              "description": "Space around the field, the list, and the footer. Falls back to `--minnow-space-3`.",
+              "name": "--minnow-command-palette-padding"
+            },
+            {
+              "description": "Width. Falls back to `--minnow-size-dialog`.",
+              "name": "--minnow-command-palette-inline-size"
+            },
+            {
+              "description": "Distance from the top of the viewport. Falls back to `--minnow-space-8`.",
+              "name": "--minnow-command-palette-offset-block-start"
+            },
+            {
+              "description": "The tallest the list grows before it scrolls. Falls back to `--minnow-popup-max-block-size`.",
+              "name": "--minnow-command-palette-listbox-max-block-size"
+            },
+            {
+              "description": "The field's background. Falls back to `--minnow-input-bg`, then `--minnow-color-surface`. Other field values (padding, height, font size) come from Input's tokens.",
+              "name": "--minnow-command-palette-field-bg"
+            },
+            {
+              "description": "The typed text. Falls back to `--minnow-input-fg`, then `--minnow-color-text`.",
+              "name": "--minnow-command-palette-field-fg"
+            },
+            {
+              "description": "The placeholder. Falls back to `--minnow-input-placeholder-fg`, then `--minnow-color-text-subtle`.",
+              "name": "--minnow-command-palette-field-placeholder-fg"
+            },
+            {
+              "description": "The field's edge, and the outline on a hovered item. Falls back to `--minnow-input-border-color`, then `--minnow-color-border`.",
+              "name": "--minnow-command-palette-field-border-color"
+            },
+            {
+              "description": "The field's edge on hover. Falls back to `--minnow-input-border-color-hover`, then `--minnow-color-action-bg`.",
+              "name": "--minnow-command-palette-field-border-color-hover"
+            },
+            {
+              "description": "The field's corners, and the items'. Falls back to `--minnow-input-radius`, then `--minnow-radius-control`.",
+              "name": "--minnow-command-palette-field-radius"
+            },
+            {
+              "description": "The field's focus ring. Falls back to `--minnow-input-focus-ring-color`, then `--minnow-focus-ring-color`.",
+              "name": "--minnow-command-palette-field-focus-ring-color"
+            },
+            {
+              "description": "Space above and below an item's content. Falls back to `--minnow-space-2`.",
+              "name": "--minnow-command-palette-item-padding-block"
+            },
+            {
+              "description": "Space at an item's and a group heading's inline edges. Falls back to `--minnow-space-3`.",
+              "name": "--minnow-command-palette-item-padding-inline"
+            },
+            {
+              "description": "The active item's bar. Falls back to `--minnow-color-action-bg`; `HighlightText` in forced colors.",
+              "name": "--minnow-command-palette-item-indicator-color"
+            },
+            {
+              "description": "The active item's bar. Falls back to `--minnow-indicator-width`.",
+              "name": "--minnow-command-palette-item-indicator-width"
+            },
+            {
+              "description": "Descriptions and shortcut hints. Falls back to `--minnow-type-body-sm-font-size`.",
+              "name": "--minnow-command-palette-item-description-font-size"
+            },
+            {
+              "description": "Descriptions and shortcut hints. Falls back to `--minnow-type-body-sm-line-height`.",
+              "name": "--minnow-command-palette-item-description-line-height"
+            },
+            {
+              "description": "The active item's background. Falls back to `--minnow-color-selected-bg`.",
+              "name": "--minnow-command-palette-item-bg-active"
+            },
+            {
+              "description": "The active item's text. Falls back to `--minnow-color-selected-fg`.",
+              "name": "--minnow-command-palette-item-fg-active"
+            },
+            {
+              "description": "Description and shortcut hint text. Falls back to `--minnow-color-text-subtle`.",
+              "name": "--minnow-command-palette-item-description-fg"
+            },
+            {
+              "description": "Group headings. Falls back to `--minnow-color-text-subtle`.",
+              "name": "--minnow-command-palette-group-label-fg"
+            },
+            {
+              "description": "The empty state. Falls back to `--minnow-color-text-subtle`.",
+              "name": "--minnow-command-palette-empty-fg"
+            },
+            {
+              "description": "The loading line. Falls back to `--minnow-motion-duration-loop`; fades instead of moving under reduced motion.",
+              "name": "--minnow-command-palette-motion-duration"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The native `<dialog>`: the modal box.",
+              "name": "dialog"
+            },
+            {
+              "description": "Lays out the field, the list, and the footer.",
+              "name": "base"
+            },
+            {
+              "description": "The field's label; visually hidden unless `show-label`.",
+              "name": "label"
+            },
+            {
+              "description": "The bordered field box.",
+              "name": "field"
+            },
+            {
+              "description": "Wraps the `start` slot.",
+              "name": "start"
+            },
+            {
+              "description": "The search field (`role=\"combobox\"`).",
+              "name": "input"
+            },
+            {
+              "description": "The scrolling list.",
+              "name": "listbox"
+            },
+            {
+              "description": "Wraps the `empty` slot.",
+              "name": "empty"
+            },
+            {
+              "description": "The loading line.",
+              "name": "progress"
+            },
+            {
+              "description": "Wraps the `footer` slot.",
+              "name": "footer"
+            },
+            {
+              "description": "The visually hidden results status.",
+              "name": "status"
+            }
+          ],
+          "slots": [
+            {
+              "description": "`minnow-command-palette-item` and `minnow-command-palette-group` elements only.",
+              "name": ""
+            },
+            {
+              "description": "Markup for the label; wins over the `label` attribute.",
+              "name": "label"
+            },
+            {
+              "description": "A leading adornment in the field, such as a search icon.",
+              "name": "start"
+            },
+            {
+              "description": "Shown when nothing matches and it isn't loading. Default: the locale's `noResults` term (\"No results\").",
+              "name": "empty"
+            },
+            {
+              "description": "Hints or links under the list.",
+              "name": "footer"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "label",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Names the dialog, the field, and the list; visible only with `show-label`.\nDefault: the locale's `commandPalette` term (\"Command palette\" in English).",
+              "attribute": "label",
+              "inheritedFrom": {
+                "name": "MinnowDialogBase",
+                "module": "src/components/dialog/dialog-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "showLabel",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Shows the label above the field; it is visually hidden by default. Reflects.",
+              "attribute": "show-label",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "placeholder",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "The field's placeholder; never its name. Default: the `searchCommands` term.",
+              "attribute": "placeholder"
+            },
+            {
+              "kind": "field",
+              "name": "query",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The field's text. Setting it filters, with no events. Cleared on each open unless `keepQuery`.",
+              "attribute": "query"
+            },
+            {
+              "kind": "field",
+              "name": "keepQuery",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Keeps the text and the active item between openings. Reflects.",
+              "attribute": "keep-query",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "loading",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Results are on their way: the list is busy and the status says so. Reflects.",
+              "attribute": "loading",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "filter",
+              "type": {
+                "text": "MinnowCommandPaletteFilter | null | undefined"
+              },
+              "default": "undefined",
+              "description": "Replaces the built-in filter (the name, or a word in it or in `keywords`, starts with the text); `null` shows the items as given, for results from a server."
+            },
+            {
+              "kind": "field",
+              "name": "resultsFormatter",
+              "type": {
+                "text": "MinnowCommandPaletteResultsFormatter | undefined"
+              },
+              "description": "The results status's words. Default: the locale's `results` term (\"1 result\", \"5 results\", \"No results\")."
+            },
+            {
+              "kind": "field",
+              "name": "terms",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new LocalizeController(this)",
+              "description": "Built-in text in the element's language (docs/localization.spec.md)."
+            },
+            {
+              "kind": "field",
+              "name": "active",
+              "type": {
+                "text": "MinnowCommandPaletteItem | null"
+              },
+              "privacy": "private",
+              "default": "null",
+              "description": "The highlighted item, kept while it is still an enabled match."
+            },
+            {
+              "kind": "field",
+              "name": "footerFilled",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false",
+              "description": "Whether the `footer` slot has content, read before each render (CLAUDE.md 5, slotted content)."
+            },
+            {
+              "kind": "field",
+              "name": "startFilled",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false",
+              "description": "Whether the `start` slot has content; read as `footerFilled` is."
+            },
+            {
+              "kind": "field",
+              "name": "statusText",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "private",
+              "default": "''",
+              "description": "The results status's text (rendered into the `status` region)."
+            },
+            {
+              "kind": "field",
+              "name": "statusTimer",
+              "type": {
+                "text": "ReturnType<typeof setTimeout> | undefined"
+              },
+              "privacy": "private",
+              "description": "Pending results status (Combobox decision J's delay)."
+            },
+            {
+              "kind": "field",
+              "name": "composing",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false",
+              "description": "An IME is composing: the query and the list wait for it to end (spec, Input risk)."
+            },
+            {
+              "kind": "field",
+              "name": "observer",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new MutationObserver(() => this.requestUpdate())",
+              "description": "Items, groups, and their text and attributes, which decide the matches, the active item, and\nthe items' names. One observer on the palette covers items inside groups too."
+            },
+            {
+              "kind": "field",
+              "name": "items",
+              "type": {
+                "text": "MinnowCommandPaletteItem[]"
+              },
+              "description": "Every item, in order, groups included. Read-only.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "matchingItems",
+              "type": {
+                "text": "MinnowCommandPaletteItem[]"
+              },
+              "description": "The items shown for the current text. Read-only.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "activeItem",
+              "type": {
+                "text": "MinnowCommandPaletteItem | null"
+              },
+              "description": "The highlighted item. Read-only.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "private",
+              "description": "The palette's name: `label`, else the `commandPalette` term (decision D).",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "dialogName",
+              "type": {
+                "text": "{ label?: string; labelledBy?: string }"
+              },
+              "privacy": "protected",
+              "description": "The dialog is named by the field's label, so slotted label markup names it too (decision D).",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "MinnowDialogBase",
+                "module": "src/components/dialog/dialog-base.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "initialFocusTarget",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "HTMLElement | null"
+                }
+              },
+              "description": "On open, the field, with any kept text selected (spec, Focus rules).",
+              "inheritedFrom": {
+                "name": "MinnowDialogBase",
+                "module": "src/components/dialog/dialog-base.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "focus",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "options",
+                  "optional": true,
+                  "type": {
+                    "text": "FocusOptions"
+                  }
+                }
+              ],
+              "description": "Focuses the field while open (spec, Methods); closed, the palette has nothing to focus."
+            },
+            {
+              "kind": "method",
+              "name": "closedByValue",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "'any' | 'closerequest'"
+                }
+              },
+              "description": "Escape and a backdrop click close it (decision E: light dismiss on).",
+              "inheritedFrom": {
+                "name": "MinnowDialogBase",
+                "module": "src/components/dialog/dialog-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "input",
+              "type": {
+                "text": "HTMLInputElement | null"
+              },
+              "privacy": "private",
+              "description": "The search field in the shadow root.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "navigable",
+              "type": {
+                "text": "MinnowCommandPaletteItem[]"
+              },
+              "privacy": "private",
+              "description": "The enabled items shown now, in order: what the arrows move through.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleInput",
+              "privacy": "private",
+              "readonly": true,
+              "description": "Typing filters; the first enabled match becomes active; then `minnow-search` (decision G)."
+            },
+            {
+              "kind": "field",
+              "name": "handleCompositionStart",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleCompositionEnd",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "applyQuery",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "query",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "The settled text: filter, make the first enabled match active, render, then tell the page."
+            },
+            {
+              "kind": "field",
+              "name": "handleKeyDown",
+              "privacy": "private",
+              "readonly": true,
+              "description": "Down / Up move through the enabled items, wrapping; Enter chooses the active item. Every\nother key is the field's (spec, Keyboard): Escape is the dialog's close request, Tab the\nmodal dialog's, and the caret and editing keys the field's."
+            },
+            {
+              "kind": "method",
+              "name": "move",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "step",
+                  "type": {
+                    "text": "1 | -1"
+                  }
+                }
+              ],
+              "description": "Makes the next or previous enabled item active, wrapping at the ends."
+            },
+            {
+              "kind": "method",
+              "name": "choose",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "item",
+                  "type": {
+                    "text": "MinnowCommandPaletteItem"
+                  }
+                }
+              ],
+              "description": "Chooses an item (decision F): a cancelable `minnow-before-close` with the item's value, the\nclose and focus's return, then `minnow-select` on the item. Cancelling the close keeps the\npalette open, and the item is still chosen."
+            },
+            {
+              "kind": "field",
+              "name": "handlePointerDown",
+              "privacy": "private",
+              "readonly": true,
+              "description": "A press on the list keeps focus in the field (Combobox; spec, Focus rules)."
+            },
+            {
+              "kind": "field",
+              "name": "handleClick",
+              "privacy": "private",
+              "readonly": true,
+              "description": "A click on an enabled item chooses it, unless the page cancelled the click."
+            },
+            {
+              "kind": "method",
+              "name": "setStatus",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "text",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "Sets the status a frame after clearing it, so a repeat is announced (Copy Button's rule)."
+            },
+            {
+              "kind": "field",
+              "name": "resultsText",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "private",
+              "description": "The status's words now: the `loading` term while loading, else the results count.",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "scheduleStatus",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "After typing pauses, says how many items match (Combobox decision J's rule)."
+            },
+            {
+              "kind": "method",
+              "name": "renderContent",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "unknown"
+                }
+              },
+              "description": "What goes inside the base's `<dialog>`: the field, the list, and the footer.",
+              "inheritedFrom": {
+                "name": "MinnowDialogBase",
+                "module": "src/components/dialog/dialog-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "returnValue",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The `value` of the item last chosen, or the value `requestClose()` was given, or `''`.",
+              "inheritedFrom": {
+                "name": "MinnowDialogBase",
+                "module": "src/components/dialog/dialog-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "open",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Whether the content is shown. Reflects to the `open` attribute.",
+              "attribute": "open",
+              "reflects": true
+            },
+            {
+              "kind": "method",
+              "name": "show",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Opens without firing events."
+            },
+            {
+              "kind": "method",
+              "name": "hide",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Closes without firing events."
+            },
+            {
+              "kind": "method",
+              "name": "toggle",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "force",
+                  "optional": true,
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ],
+              "description": "Toggles, or sets to `force` when given, without firing events. Returns the new state."
+            },
+            {
+              "kind": "method",
+              "name": "requestOpen",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "next",
+                  "type": {
+                    "text": "boolean"
+                  }
+                },
+                {
+                  "name": "cancelable",
+                  "default": "true"
+                },
+                {
+                  "name": "afterApply",
+                  "optional": true,
+                  "type": {
+                    "text": "() => void"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "dialogRole",
+              "type": {
+                "text": "string | undefined"
+              },
+              "privacy": "protected",
+              "description": "The native dialog's role when it isn't a plain dialog (`alertdialog`).",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "MinnowDialogBase",
+                "module": "src/components/dialog/dialog-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "describedByBody",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "protected",
+              "description": "Whether the body (the default slot) is the dialog's description (`aria-describedby`).",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "MinnowDialogBase",
+                "module": "src/components/dialog/dialog-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "initialFocusSlots",
+              "type": {
+                "text": "readonly string[]"
+              },
+              "privacy": "protected",
+              "description": "Slots searched for the first focusable control on open, in order (decision F).",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "MinnowDialogBase",
+                "module": "src/components/dialog/dialog-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "localize",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new LocalizeController(this)",
+              "description": "Built-in text in the element's language (docs/localization.spec.md).",
+              "inheritedFrom": {
+                "name": "MinnowDialogBase",
+                "module": "src/components/dialog/dialog-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "hasHeading",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false",
+              "description": "Whether the `heading` and `footer` slots have content.",
+              "inheritedFrom": {
+                "name": "MinnowDialogBase",
+                "module": "src/components/dialog/dialog-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "hasFooter",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false",
+              "inheritedFrom": {
+                "name": "MinnowDialogBase",
+                "module": "src/components/dialog/dialog-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "bodyScrolls",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false",
+              "description": "Whether the body's content overflows it. A scrolling body with nothing focusable inside\ncan't be scrolled from the keyboard (WCAG 2.1.1, axe `scrollable-region-focusable`), so the\nbody joins the Tab order only while it scrolls (spec decision K).",
+              "inheritedFrom": {
+                "name": "MinnowDialogBase",
+                "module": "src/components/dialog/dialog-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "resizeObserver",
+              "privacy": "private",
+              "readonly": true,
+              "description": "Watches the body and its slotted children, whose sizes decide `bodyScrolls`.",
+              "inheritedFrom": {
+                "name": "MinnowDialogBase",
+                "module": "src/components/dialog/dialog-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "closingForRemoval",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false",
+              "description": "Set while the host is being removed, so that close isn't taken for a user close.",
+              "inheritedFrom": {
+                "name": "MinnowDialogBase",
+                "module": "src/components/dialog/dialog-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "dialog",
+              "type": {
+                "text": "HTMLDialogElement | null"
+              },
+              "privacy": "private",
+              "description": "The native dialog in the shadow root.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "MinnowDialogBase",
+                "module": "src/components/dialog/dialog-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "observeBody",
+              "privacy": "private",
+              "readonly": true,
+              "description": "Observes the body and every element slotted into it, then measures.",
+              "inheritedFrom": {
+                "name": "MinnowDialogBase",
+                "module": "src/components/dialog/dialog-base.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "measureBody",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "inheritedFrom": {
+                "name": "MinnowDialogBase",
+                "module": "src/components/dialog/dialog-base.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "focusInitial",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "retry",
+                  "default": "false"
+                }
+              ],
+              "description": "Initial focus (spec decision F): a slotted `autofocus` element, else the first tabbable\ncontent (body, then footer), else the close button, else the dialog (the platform's\nchoice). The platform alone would focus the shadow close button before the slotted content.",
+              "inheritedFrom": {
+                "name": "MinnowDialogBase",
+                "module": "src/components/dialog/dialog-base.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "focusIsInside",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "el",
+                  "type": {
+                    "text": "Element"
+                  }
+                }
+              ],
+              "description": "Whether focus is on `el` or inside it (including its shadow root).",
+              "inheritedFrom": {
+                "name": "MinnowDialogBase",
+                "module": "src/components/dialog/dialog-base.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "requestClose",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "returnValue",
+                  "optional": true,
+                  "type": {
+                    "text": "string"
+                  },
+                  "description": "Becomes `returnValue` and the events' `detail.returnValue`. Default `''`."
+                }
+              ],
+              "description": "Closes the dialog as if the user asked: `minnow-before-close` (cancelable), then\n`minnow-close`. For an author's own Cancel button. Mirrors native `requestClose()`.\nDoes nothing while closed.",
+              "inheritedFrom": {
+                "name": "MinnowDialogBase",
+                "module": "src/components/dialog/dialog-base.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "userClose",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "returnValue",
+                  "type": {
+                    "text": "string"
+                  }
+                },
+                {
+                  "name": "cancelable",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ],
+              "description": "A close the user asked for: the close button, `requestClose()`, a `method=\"dialog\"` form,\nEscape, or a backdrop click. `cancelable` is false only when the browser's own `cancel`\nevent can't be cancelled (open contract misfit, rule 4).",
+              "inheritedFrom": {
+                "name": "MinnowDialogBase",
+                "module": "src/components/dialog/dialog-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "handleCancel",
+              "privacy": "private",
+              "readonly": true,
+              "description": "Escape, or a backdrop click with `light-dismiss`, asks to close: the native `cancel`.",
+              "inheritedFrom": {
+                "name": "MinnowDialogBase",
+                "module": "src/components/dialog/dialog-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "handleClose",
+              "privacy": "private",
+              "readonly": true,
+              "description": "The native `close` event, queued after any close; keeps `open` in step.",
+              "inheritedFrom": {
+                "name": "MinnowDialogBase",
+                "module": "src/components/dialog/dialog-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "handleSubmit",
+              "privacy": "private",
+              "readonly": true,
+              "description": "A slotted `<form method=\"dialog\">` can't reach the shadow <dialog> (its nearest ancestor\ndialog is looked up in its own tree), so the host closes on its behalf, with the\nsubmitter's value as `returnValue`, as a native dialog does (spec decision E).",
+              "inheritedFrom": {
+                "name": "MinnowDialogBase",
+                "module": "src/components/dialog/dialog-base.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "readSlotContent",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Whether the `heading` and `footer` slots have content, read from the light-DOM children\nbefore every render. `slotchange` alone comes too late: it fires after the first render, so\na dialog inserted and opened in the same task rendered its footer `hidden` (its controls\ncouldn't take initial focus) and had no name yet (found in Alert Dialog's Stage 6).",
+              "inheritedFrom": {
+                "name": "MinnowDialogBase",
+                "module": "src/components/dialog/dialog-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "handleSlotChange",
+              "privacy": "private",
+              "readonly": true,
+              "description": "Content added to or removed from a slot later: render again, which re-reads it.",
+              "inheritedFrom": {
+                "name": "MinnowDialogBase",
+                "module": "src/components/dialog/dialog-base.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "scheduleNameCheck",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Checks the name after parsing, or a task after connecting.",
+              "inheritedFrom": {
+                "name": "MinnowDialogBase",
+                "module": "src/components/dialog/dialog-base.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "warnIfNoName",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "inheritedFrom": {
+                "name": "MinnowDialogBase",
+                "module": "src/components/dialog/dialog-base.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "renderSections",
+              "privacy": "private",
+              "description": "Dialog's own content: the header, the body, and the footer.",
+              "inheritedFrom": {
+                "name": "MinnowDialogBase",
+                "module": "src/components/dialog/dialog-base.ts"
+              }
+            }
+          ],
+          "events": [
+            {
+              "type": {
+                "text": "CustomEvent<MinnowCommandPaletteSelectEventDetail>"
+              },
+              "description": "The person chose an item (Enter or a click), after the palette closed and focus returned. Dispatched on the item; bubbles through the palette. `detail: { item, value }`.",
+              "name": "minnow-select"
+            },
+            {
+              "type": {
+                "text": "CustomEvent<MinnowCommandPaletteSearchEventDetail>"
+              },
+              "description": "The person changed the text, after the list was filtered; not during IME composition. `detail: { query }`.",
+              "name": "minnow-search"
+            },
+            {
+              "type": {
+                "text": "CustomEvent<MinnowDialogCloseEventDetail>"
+              },
+              "description": "The person is about to close it (Escape, a backdrop click, choosing an item, or `requestClose()`). Cancelable, except for an Escape the browser won't let be cancelled; cancelling keeps it open. `detail: { open: false, returnValue }`, the chosen item's `value` when an item was chosen.",
+              "name": "minnow-before-close"
+            },
+            {
+              "type": {
+                "text": "CustomEvent<MinnowDialogCloseEventDetail>"
+              },
+              "description": "It closed and focus was restored. `detail: { open: false, returnValue }`.",
+              "name": "minnow-close"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "open",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Whether it is open, always modally. Reflects. Setting it, `show()`, `hide()`, and `toggle()` fire no events.",
+              "fieldName": "open"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Names the dialog, the field, and the list; visible only with `show-label`.\nDefault: the locale's `commandPalette` term (\"Command palette\" in English).",
+              "fieldName": "label",
+              "inheritedFrom": {
+                "name": "MinnowDialogBase",
+                "module": "src/components/dialog/dialog-base.ts"
+              }
+            },
+            {
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows the label above the field; it is visually hidden by default. Reflects.",
+              "name": "show-label",
+              "default": "false",
+              "fieldName": "showLabel"
+            },
+            {
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "The field's placeholder; never its name. Default: the `searchCommands` term.",
+              "name": "placeholder",
+              "fieldName": "placeholder"
+            },
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "The field's text. Setting it filters, with no events. Cleared on each open unless `keepQuery`.",
+              "name": "query",
+              "default": "''",
+              "fieldName": "query"
+            },
+            {
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Keeps the text and the active item between openings. Reflects.",
+              "name": "keep-query",
+              "default": "false",
+              "fieldName": "keepQuery"
+            },
+            {
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Results are on their way: the list is busy and the status says so. Reflects.",
+              "name": "loading",
+              "default": "false",
+              "fieldName": "loading"
+            }
+          ],
+          "superclass": {
+            "name": "MinnowDialogBase",
+            "module": "/src/components/dialog/dialog-base.js"
+          },
+          "summary": "Command palette. Spec: src/components/command-palette/command-palette.spec.md",
+          "tagName": "minnow-command-palette",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "MinnowCommandPaletteItem",
+          "declaration": {
+            "name": "MinnowCommandPaletteItem",
+            "module": "src/components/command-palette/command-palette.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "MinnowCommandPaletteGroup",
+          "declaration": {
+            "name": "MinnowCommandPaletteGroup",
+            "module": "src/components/command-palette/command-palette.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "MinnowDialogCloseEventDetail",
+          "declaration": {
+            "name": "MinnowDialogCloseEventDetail",
+            "module": "../dialog/dialog-base.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "STATUS_DELAY",
+          "declaration": {
+            "name": "STATUS_DELAY",
+            "module": "src/components/command-palette/command-palette.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "MinnowCommandPalette",
+          "declaration": {
+            "name": "MinnowCommandPalette",
+            "module": "src/components/command-palette/command-palette.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "minnow-command-palette",
+          "declaration": {
+            "name": "MinnowCommandPalette",
+            "module": "src/components/command-palette/command-palette.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/components/comparison/comparison.styles.ts",
       "declarations": [
         {
@@ -8461,6 +10144,21 @@
               }
             },
             {
+              "kind": "method",
+              "name": "initialFocusTarget",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "HTMLElement | null"
+                }
+              },
+              "description": "The element to focus on open, ahead of decision F's search, or `null` for the search. Command\nPalette returns its field (command-palette.spec.md, Focus rules).",
+              "inheritedFrom": {
+                "name": "MinnowDialogBase",
+                "module": "src/components/dialog/dialog-base.ts"
+              }
+            },
+            {
               "kind": "field",
               "name": "initialFocusSlots",
               "type": {
@@ -8469,6 +10167,35 @@
               "privacy": "protected",
               "description": "Slots searched for the first focusable control on open, in order (decision F).",
               "readonly": true,
+              "inheritedFrom": {
+                "name": "MinnowDialogBase",
+                "module": "src/components/dialog/dialog-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "dialogName",
+              "type": {
+                "text": "{ label?: string; labelledBy?: string }"
+              },
+              "privacy": "protected",
+              "description": "How the native dialog is named: `aria-label`, or `aria-labelledby` an element in this shadow\nroot. Default: `label`, else the `heading` slot's wrapper. Command Palette names it from its\nfield's label (command-palette.spec.md decision D).",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "MinnowDialogBase",
+                "module": "src/components/dialog/dialog-base.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "renderContent",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "unknown"
+                }
+              },
+              "description": "What goes inside the native dialog, before the `toasts` slot. Default: the header (heading and\nclose button), the body, and the footer. A subclass that draws its own content (Command\nPalette) keeps the base's `<dialog>`, its close handling, and the toasts slot.",
               "inheritedFrom": {
                 "name": "MinnowDialogBase",
                 "module": "src/components/dialog/dialog-base.ts"
@@ -8825,6 +10552,16 @@
                   "text": "void"
                 }
               },
+              "inheritedFrom": {
+                "name": "MinnowDialogBase",
+                "module": "src/components/dialog/dialog-base.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "renderSections",
+              "privacy": "private",
+              "description": "Dialog's own content: the header, the body, and the footer.",
               "inheritedFrom": {
                 "name": "MinnowDialogBase",
                 "module": "src/components/dialog/dialog-base.ts"
@@ -9664,6 +11401,21 @@
               }
             },
             {
+              "kind": "method",
+              "name": "initialFocusTarget",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "HTMLElement | null"
+                }
+              },
+              "description": "The element to focus on open, ahead of decision F's search, or `null` for the search. Command\nPalette returns its field (command-palette.spec.md, Focus rules).",
+              "inheritedFrom": {
+                "name": "MinnowDialogBase",
+                "module": "src/components/dialog/dialog-base.ts"
+              }
+            },
+            {
               "kind": "field",
               "name": "initialFocusSlots",
               "type": {
@@ -9672,6 +11424,35 @@
               "privacy": "protected",
               "description": "Slots searched for the first focusable control on open, in order (decision F).",
               "readonly": true,
+              "inheritedFrom": {
+                "name": "MinnowDialogBase",
+                "module": "src/components/dialog/dialog-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "dialogName",
+              "type": {
+                "text": "{ label?: string; labelledBy?: string }"
+              },
+              "privacy": "protected",
+              "description": "How the native dialog is named: `aria-label`, or `aria-labelledby` an element in this shadow\nroot. Default: `label`, else the `heading` slot's wrapper. Command Palette names it from its\nfield's label (command-palette.spec.md decision D).",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "MinnowDialogBase",
+                "module": "src/components/dialog/dialog-base.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "renderContent",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "unknown"
+                }
+              },
+              "description": "What goes inside the native dialog, before the `toasts` slot. Default: the header (heading and\nclose button), the body, and the footer. A subclass that draws its own content (Command\nPalette) keeps the base's `<dialog>`, its close handling, and the toasts slot.",
               "inheritedFrom": {
                 "name": "MinnowDialogBase",
                 "module": "src/components/dialog/dialog-base.ts"
@@ -10028,6 +11809,16 @@
                   "text": "void"
                 }
               },
+              "inheritedFrom": {
+                "name": "MinnowDialogBase",
+                "module": "src/components/dialog/dialog-base.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "renderSections",
+              "privacy": "private",
+              "description": "Dialog's own content: the header, the body, and the footer.",
               "inheritedFrom": {
                 "name": "MinnowDialogBase",
                 "module": "src/components/dialog/dialog-base.ts"
@@ -18572,6 +20363,708 @@
           "declaration": {
             "name": "MinnowMultiThumbSlider",
             "module": "src/components/multi-thumb-slider/multi-thumb-slider.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/pagination/pagination.styles.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "styles",
+          "default": "css` :host { display: block; container: minnow-pagination / inline-size; /* A size container has no width of its own in a shrink-to-fit parent (CLAUDE.md section 5, All (inline-size containers)). */ min-inline-size: min( var(--minnow-pagination-min-inline-size, var(--minnow-size-pagination)), 100% ); } :host([hidden]) { display: none; } [part='base'], [part='list'] { display: flex; flex-wrap: wrap; align-items: center; gap: var(--minnow-pagination-gap, var(--minnow-space-1)); } [part='list'] { margin: var(--minnow-space-0); padding: var(--minnow-space-0); list-style: none; } [part~='item'] { display: flex; } /* Every item box: pages, Previous, Next (and their placeholders), and the ellipsis. */ [part~='page'], [part='previous'], [part='next'], [part~='ellipsis'] { box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; min-inline-size: var(--minnow-pagination-item-size, var(--minnow-size-control-min)); min-block-size: var(--minnow-pagination-item-size, var(--minnow-size-control-min)); line-height: var(--minnow-pagination-line-height, var(--minnow-type-label-md-line-height)); font-weight: var(--minnow-pagination-font-weight, var(--minnow-type-label-md-font-weight)); } /* The controls. Link and button modes look the same (visual spec, assumption 5). */ [part~='page'], [part='previous'], [part='next'] { /* The visually hidden names sit inside their control. */ position: relative; gap: var(--minnow-space-1); margin: var(--minnow-space-0); padding-block: var(--minnow-space-0); padding-inline: var(--minnow-pagination-item-padding-inline, var(--minnow-space-2)); border-width: var(--minnow-space-0); border-radius: var(--minnow-pagination-item-radius, var(--minnow-radius-control)); background-color: var(--minnow-pagination-item-bg, transparent); color: var(--minnow-pagination-item-color, var(--minnow-color-text)); font-family: inherit; font-size: inherit; font-variant-numeric: tabular-nums; white-space: nowrap; text-decoration-line: none; transition-property: background-color, border-color, color; transition-duration: var( --minnow-pagination-motion-duration, var(--minnow-motion-duration-short) ); transition-timing-function: var(--minnow-motion-easing); } @media (hover: hover) { [part~='page']:hover, a[part='previous']:hover, a[part='next']:hover, button[part='previous']:hover, button[part='next']:hover { background-color: var(--minnow-pagination-item-bg-hover, var(--minnow-color-surface-hover)); } } [part~='page']:active, a[part='previous']:active, a[part='next']:active, button[part='previous']:active, button[part='next']:active { background-color: var(--minnow-pagination-item-bg-hover, var(--minnow-color-surface-hover)); } /* Only the current page has an edge (visual spec 2.4), so the others keep their measured width. */ [part~='current'] { border: var(--minnow-border-width) solid; border-color: var(--minnow-pagination-current-border-color, var(--minnow-color-action-bg)); background-color: var(--minnow-pagination-current-bg, var(--minnow-color-action-bg)); color: var(--minnow-pagination-current-color, var(--minnow-color-action-fg)); font-weight: var(--minnow-pagination-current-font-weight, var(--minnow-font-weight-strong)); } @media (hover: hover) { [part~='current']:hover { background-color: var( --minnow-pagination-current-bg-hover, var(--minnow-color-action-bg-hover) ); } } [part~='current']:active { background-color: var( --minnow-pagination-current-bg-pressed, var(--minnow-color-action-bg-pressed) ); } [part~='page']:focus:not(:focus-visible), [part='previous']:focus:not(:focus-visible), [part='next']:focus:not(:focus-visible) { outline-style: none; } [part~='page']:focus-visible, [part='previous']:focus-visible, [part='next']:focus-visible { outline-style: solid; outline-width: var(--minnow-pagination-focus-ring-width, var(--minnow-focus-ring-width)); outline-color: var(--minnow-pagination-focus-ring-color, var(--minnow-focus-ring-color)); outline-offset: var(--minnow-pagination-focus-ring-offset, var(--minnow-focus-ring-offset)); } [part='icon'] { flex: none; inline-size: 1em; block-size: 1em; } /* Previous on the first page, Next on the last: space kept, hidden from everyone. */ .placeholder { visibility: hidden; } /* The chevrons point the way they lead (MIRRORED_ICONS); a flip has no logical form. */ :host(:dir(rtl)) [part='icon'] { transform: scaleX(-1); } [part~='ellipsis'] { color: var(--minnow-pagination-ellipsis-color, var(--minnow-color-text-subtle)); } /* The full layout shows the list; the compact one shows the summary instead. */ [part='summary'] { display: none; font-size: var(--minnow-pagination-summary-font-size, var(--minnow-type-label-md-font-size)); line-height: var(--minnow-pagination-line-height, var(--minnow-type-label-md-line-height)); font-weight: var(--minnow-pagination-font-weight, var(--minnow-type-label-md-font-weight)); font-variant-numeric: tabular-nums; color: var(--minnow-pagination-summary-color, var(--minnow-color-text-subtle)); } :host([compact]) [part='list'] { display: none; } :host([compact]) [part='summary'] { display: inline; } @container minnow-pagination (inline-size < 33rem) { [part='list'] { display: none; } [part='summary'] { display: inline; } } .read { position: absolute; inline-size: 1px; block-size: 1px; margin: -1px; padding: 0; border: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } /* * Forced colors: items in LinkText (link mode) or ButtonText, the current page in Highlight and * HighlightText with a HighlightText edge, the ring and ellipsis in CanvasText. System colors * only as token values (CLAUDE.md section 4). The current page draws its own Highlight fill * (forced-color-adjust: none), or Chromium's text backplate hides its HighlightText (CLAUDE.md * section 5, Forced colors). No shadow is drawn, so there is none to remove. */ @media (forced-colors: active) { :host { --minnow-pagination-item-color: ButtonText; --minnow-pagination-item-bg: ButtonFace; --minnow-pagination-current-bg: Highlight; --minnow-pagination-current-bg-hover: Highlight; --minnow-pagination-current-bg-pressed: Highlight; --minnow-pagination-current-color: HighlightText; --minnow-pagination-current-border-color: HighlightText; --minnow-pagination-ellipsis-color: CanvasText; --minnow-pagination-focus-ring-color: CanvasText; } :host(:state(link)) { --minnow-pagination-item-color: LinkText; --minnow-pagination-item-bg: Canvas; } [part~='current'] { forced-color-adjust: none; } } `",
+          "description": "Styles for minnow-pagination. Every value is a component token with a semantic fallback from\nsrc/tokens/tokens.css (CLAUDE.md section 4); system colors appear only as token values inside\nthe forced-colors block. Logical properties only. Values and states: `pagination.visual.md`.\n\n- Items (Previous, pages, Next) are at least `--minnow-pagination-item-size` (40px) square, with\n  no fill at rest; hover adds the hover surface. Text takes the label role's line height and\n  weight (amendment V2), so a page's tall line height doesn't grow them. Numbers use tabular\n  digits, so the row keeps its width as the current page moves.\n- The current page is filled in the action colour, with a 1px edge and strong weight (decision\n  F): shown by shape and weight, not colour alone.\n- Previous on page 1 and Next on the last page are placeholders with the same box, hidden with\n  `visibility: hidden`, so nothing moves (decision G).\n- Layouts (decision I): both are rendered; the summary shows instead of the list below a 33rem\n  container (amendments V1, S1) or with `compact`. A layout hidden with `display: none` is out of the\n  accessibility tree. The list wraps as a last resort (four-digit pages).\n- Focus: a ring outside the item on `:focus-visible`, kept apart from the current page's fill\n  by its offset (amendment V3).\n- Motion: colours ease over `--minnow-pagination-motion-duration` →\n  `--minnow-motion-duration-short`, which is 0s under prefers-reduced-motion. Nothing moves."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "styles",
+          "declaration": {
+            "name": "styles",
+            "module": "src/components/pagination/pagination.styles.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/pagination/pagination.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Lets people move between the pages of a long set of results: Previous, the first, last, and\nnearby pages with ellipses between, and Next. Each page is a link to its URL (link mode, with\n`href` or `hrefFormatter`) or a button that changes `page` in place (button mode). A `<nav>`\nlandmark around a list of native links or buttons in the shadow root; the current page has\n`aria-current=\"page\"`. There is no WAI-ARIA APG pagination pattern; its parts follow the Link,\nButton, and landmark guidance (pagination.spec.md, APG pattern link).\n\nLight-DOM children aren't shown once the element is defined: before that, or without\nJavaScript, they are a fallback (plain Previous and Next links).",
+          "name": "MinnowPagination",
+          "cssProperties": [
+            {
+              "description": "Space between items. Falls back to `--minnow-space-1`.",
+              "name": "--minnow-pagination-gap"
+            },
+            {
+              "description": "Items' minimum block and inline size. Falls back to `--minnow-size-control-min`.",
+              "name": "--minnow-pagination-item-size"
+            },
+            {
+              "description": "Item padding. Falls back to `--minnow-space-2`.",
+              "name": "--minnow-pagination-item-padding-inline"
+            },
+            {
+              "description": "Item corners. Falls back to `--minnow-radius-control`.",
+              "name": "--minnow-pagination-item-radius"
+            },
+            {
+              "description": "Item text and chevrons. Falls back to `--minnow-color-text`; `LinkText` (link mode) or `ButtonText` in forced colors.",
+              "name": "--minnow-pagination-item-color"
+            },
+            {
+              "description": "Item fill at rest. Falls back to `transparent`.",
+              "name": "--minnow-pagination-item-bg"
+            },
+            {
+              "description": "Hovered and pressed items. Falls back to `--minnow-color-surface-hover`.",
+              "name": "--minnow-pagination-item-bg-hover"
+            },
+            {
+              "description": "Current page fill. Falls back to `--minnow-color-action-bg`; `Highlight` in forced colors.",
+              "name": "--minnow-pagination-current-bg"
+            },
+            {
+              "description": "Hovered current page. Falls back to `--minnow-color-action-bg-hover`.",
+              "name": "--minnow-pagination-current-bg-hover"
+            },
+            {
+              "description": "Pressed current page. Falls back to `--minnow-color-action-bg-pressed`.",
+              "name": "--minnow-pagination-current-bg-pressed"
+            },
+            {
+              "description": "Current page text. Falls back to `--minnow-color-action-fg`; `HighlightText` in forced colors.",
+              "name": "--minnow-pagination-current-color"
+            },
+            {
+              "description": "Current page edge. Falls back to `--minnow-color-action-bg`; `HighlightText` in forced colors.",
+              "name": "--minnow-pagination-current-border-color"
+            },
+            {
+              "description": "Current page weight. Falls back to `--minnow-font-weight-strong`.",
+              "name": "--minnow-pagination-current-font-weight"
+            },
+            {
+              "description": "The ellipsis. Falls back to `--minnow-color-text-subtle`; `CanvasText` in forced colors.",
+              "name": "--minnow-pagination-ellipsis-color"
+            },
+            {
+              "description": "The compact summary's text. Falls back to `--minnow-color-text-subtle`.",
+              "name": "--minnow-pagination-summary-color"
+            },
+            {
+              "description": "The compact summary's size. Falls back to `--minnow-type-label-md-font-size`.",
+              "name": "--minnow-pagination-summary-font-size"
+            },
+            {
+              "description": "Item text line height. Falls back to `--minnow-type-label-md-line-height`.",
+              "name": "--minnow-pagination-line-height"
+            },
+            {
+              "description": "Item text weight. Falls back to `--minnow-type-label-md-font-weight`.",
+              "name": "--minnow-pagination-font-weight"
+            },
+            {
+              "description": "Narrowest width in a shrink-to-fit parent, capped at 100%. Falls back to `--minnow-size-pagination`.",
+              "name": "--minnow-pagination-min-inline-size"
+            },
+            {
+              "description": "Keyboard focus ring. Falls back to `--minnow-focus-ring-color`; `CanvasText` in forced colors.",
+              "name": "--minnow-pagination-focus-ring-color"
+            },
+            {
+              "description": "Its width. Falls back to `--minnow-focus-ring-width`.",
+              "name": "--minnow-pagination-focus-ring-width"
+            },
+            {
+              "description": "Its distance from the item (keep at least 1px). Falls back to `--minnow-focus-ring-offset`.",
+              "name": "--minnow-pagination-focus-ring-offset"
+            },
+            {
+              "description": "Hover color ease. Falls back to `--minnow-motion-duration-short`; 0s under reduced motion.",
+              "name": "--minnow-pagination-motion-duration"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The `<nav>` landmark.",
+              "name": "base"
+            },
+            {
+              "description": "The `<ul>` of pages.",
+              "name": "list"
+            },
+            {
+              "description": "Each page's or ellipsis's `<li>`.",
+              "name": "item"
+            },
+            {
+              "description": "Each page's link or button; the current one also has `current`.",
+              "name": "page"
+            },
+            {
+              "description": "The current page's link or button (with `page`).",
+              "name": "current"
+            },
+            {
+              "description": "The `<li>` for skipped pages; hidden from screen readers.",
+              "name": "ellipsis"
+            },
+            {
+              "description": "The Previous link or button.",
+              "name": "previous"
+            },
+            {
+              "description": "The Next link or button.",
+              "name": "next"
+            },
+            {
+              "description": "The chevrons in Previous and Next; mirrored in right-to-left.",
+              "name": "icon"
+            },
+            {
+              "description": "\"Page 3 of 20\" in the compact layout.",
+              "name": "summary"
+            },
+            {
+              "description": "The visually hidden status (button mode).",
+              "name": "status"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "page",
+              "type": {
+                "text": "number"
+              },
+              "default": "1",
+              "description": "The current page, 1-based. Default 1.",
+              "attribute": "page"
+            },
+            {
+              "kind": "field",
+              "name": "totalPages",
+              "type": {
+                "text": "number"
+              },
+              "default": "0",
+              "description": "How many pages. Below 2, nothing is rendered. Default 0.",
+              "attribute": "total-pages"
+            },
+            {
+              "kind": "field",
+              "name": "siblingCount",
+              "type": {
+                "text": "number"
+              },
+              "default": "1",
+              "description": "Pages shown on each side of the current one (0–5). Default 1.",
+              "attribute": "sibling-count"
+            },
+            {
+              "kind": "field",
+              "name": "boundaryCount",
+              "type": {
+                "text": "number"
+              },
+              "default": "1",
+              "description": "Pages always shown at each end (1–5). Default 1.",
+              "attribute": "boundary-count"
+            },
+            {
+              "kind": "field",
+              "name": "href",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "URL template for link mode; `{page}` is replaced. `undefined` until set.",
+              "attribute": "href"
+            },
+            {
+              "kind": "field",
+              "name": "hrefFormatter",
+              "type": {
+                "text": "MinnowPaginationHrefFormatter | undefined"
+              },
+              "description": "Builds each page's URL; wins over `href`. Set → link mode. `undefined` until set."
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "The landmark's name; else the `pagination` term (\"Pagination\"). `undefined` until set.",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "compact",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Always the compact layout.",
+              "attribute": "compact",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "previousLabel",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Previous's name; else the `previousPage` term (\"Previous page\"). `undefined` until set.",
+              "attribute": "previous-label"
+            },
+            {
+              "kind": "field",
+              "name": "nextLabel",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Next's name; else the `nextPage` term (\"Next page\"). `undefined` until set.",
+              "attribute": "next-label"
+            },
+            {
+              "kind": "field",
+              "name": "pageFormatter",
+              "type": {
+                "text": "MinnowPaginationPageFormatter | undefined"
+              },
+              "description": "Each page's name from its formatted number; else the `page` term (\"Page 3\")."
+            },
+            {
+              "kind": "field",
+              "name": "summaryFormatter",
+              "type": {
+                "text": "MinnowPaginationSummaryFormatter | undefined"
+              },
+              "description": "The compact text and the status; else the `pageOf` term (\"Page 3 of 20\")."
+            },
+            {
+              "kind": "field",
+              "name": "quiet",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Button mode: no status after the user changes the page.",
+              "attribute": "quiet"
+            },
+            {
+              "kind": "field",
+              "name": "internals",
+              "type": {
+                "text": "ElementInternals"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "localize",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new LocalizeController(this)"
+            },
+            {
+              "kind": "field",
+              "name": "statusText",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "private",
+              "default": "''",
+              "description": "The status's text: empty, then \"Page 3 of 20\" a frame after a user change (decision H)."
+            },
+            {
+              "kind": "field",
+              "name": "statusFrame",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "private",
+              "default": "0"
+            },
+            {
+              "kind": "field",
+              "name": "focusedBefore",
+              "type": {
+                "text": "Element | null"
+              },
+              "privacy": "private",
+              "default": "null",
+              "description": "The focused control before a render, to tell whether the render removed it."
+            },
+            {
+              "kind": "field",
+              "name": "userChange",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false",
+              "description": "True while `page` is being changed by the user, so `willUpdate` keeps the status."
+            },
+            {
+              "kind": "field",
+              "name": "total",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "private",
+              "description": "How many pages, as a whole number of zero or more.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "current",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "private",
+              "description": "The page shown: `page` clamped to 1…`total`, rounded down.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "linkMode",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "hrefOf",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "page",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "format",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "n",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "setState",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "name",
+                  "type": {
+                    "text": "string"
+                  }
+                },
+                {
+                  "name": "on",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "pageTemplate",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "TemplateResult"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "page",
+                  "type": {
+                    "text": "number"
+                  }
+                },
+                {
+                  "name": "current",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ],
+              "description": "A page's link or button: a visually hidden name and an `aria-hidden` visible number."
+            },
+            {
+              "kind": "method",
+              "name": "sideTemplate",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "TemplateResult"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "side",
+                  "type": {
+                    "text": "Side"
+                  }
+                },
+                {
+                  "name": "target",
+                  "type": {
+                    "text": "number"
+                  }
+                },
+                {
+                  "name": "total",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ],
+              "description": "Previous or Next. At the end it points past, it isn't a control: a placeholder with the same\ncontent keeps its space and is hidden from everyone (`visibility: hidden`, decision G)."
+            },
+            {
+              "kind": "method",
+              "name": "summaryText",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              },
+              "description": "\"Page 3 of 20\": the compact summary and the status."
+            },
+            {
+              "kind": "method",
+              "name": "onClick",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "MouseEvent"
+                  }
+                }
+              ],
+              "description": "A click on Previous, Next, or a page. A modified click, a click on the current page, and a\nclick a page listener cancelled choose nothing; otherwise the choice runs once the click has\nreached the page's listeners (`actAfterClick()`, Button's rule)."
+            },
+            {
+              "kind": "method",
+              "name": "announce",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Says \"Page 3 of 20\" in the status: emptied now, filled a frame later, so the same text twice\nis still announced (Copy Button's rule)."
+            },
+            {
+              "kind": "method",
+              "name": "itemTemplate",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "TemplateResult"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "item",
+                  "type": {
+                    "text": "PageRangeItem"
+                  }
+                },
+                {
+                  "name": "current",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            }
+          ],
+          "events": [
+            {
+              "type": {
+                "text": "CustomEvent<MinnowPaginationSelectEventDetail>"
+              },
+              "description": "The user chose a page other than the current one, before anything changes. Cancelable: in link mode, cancelling stops the navigation (a router takes over); in button mode, it keeps `page`. `detail: { page, previousPage, href }`.",
+              "name": "minnow-before-select"
+            },
+            {
+              "type": {
+                "text": "CustomEvent<MinnowPaginationSelectEventDetail>"
+              },
+              "description": "Button mode: `page` changed and rendered. Link mode: just before the browser follows the link. `detail: { page, previousPage, href }`.",
+              "name": "minnow-select"
+            }
+          ],
+          "attributes": [
+            {
+              "type": {
+                "text": "number"
+              },
+              "description": "The current page, 1-based. Default 1.",
+              "name": "page",
+              "default": "1",
+              "fieldName": "page"
+            },
+            {
+              "type": {
+                "text": "number"
+              },
+              "description": "How many pages. Below 2, nothing is rendered. Default 0.",
+              "name": "total-pages",
+              "default": "0",
+              "fieldName": "totalPages"
+            },
+            {
+              "type": {
+                "text": "number"
+              },
+              "description": "Pages shown on each side of the current one (0–5). Default 1.",
+              "name": "sibling-count",
+              "default": "1",
+              "fieldName": "siblingCount"
+            },
+            {
+              "type": {
+                "text": "number"
+              },
+              "description": "Pages always shown at each end (1–5). Default 1.",
+              "name": "boundary-count",
+              "default": "1",
+              "fieldName": "boundaryCount"
+            },
+            {
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "URL template for link mode; `{page}` is replaced. `undefined` until set.",
+              "name": "href",
+              "fieldName": "href"
+            },
+            {
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "The landmark's name; else the `pagination` term (\"Pagination\"). `undefined` until set.",
+              "name": "label",
+              "fieldName": "label"
+            },
+            {
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Always the compact layout.",
+              "name": "compact",
+              "default": "false",
+              "fieldName": "compact"
+            },
+            {
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Previous's name; else the `previousPage` term (\"Previous page\"). `undefined` until set.",
+              "name": "previous-label",
+              "fieldName": "previousLabel"
+            },
+            {
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Next's name; else the `nextPage` term (\"Next page\"). `undefined` until set.",
+              "name": "next-label",
+              "fieldName": "nextLabel"
+            },
+            {
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Button mode: no status after the user changes the page.",
+              "name": "quiet",
+              "default": "false",
+              "fieldName": "quiet"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "summary": "Pagination. Spec: src/components/pagination/pagination.spec.md",
+          "tagName": "minnow-pagination",
+          "customElement": true
+        },
+        {
+          "kind": "variable",
+          "name": "page"
+        },
+        {
+          "kind": "variable",
+          "name": "previousPage"
+        },
+        {
+          "kind": "variable",
+          "name": "href"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "MinnowPagination",
+          "declaration": {
+            "name": "MinnowPagination",
+            "module": "src/components/pagination/pagination.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "minnow-pagination",
+          "declaration": {
+            "name": "MinnowPagination",
+            "module": "src/components/pagination/pagination.ts"
           }
         }
       ]
@@ -35247,6 +37740,102 @@
           "declaration": {
             "name": "MinnowIconLibrary",
             "module": "./components/icon/icon.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "MinnowPagination",
+          "declaration": {
+            "name": "MinnowPagination",
+            "module": "./components/pagination/pagination.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "MinnowPaginationSelectEventDetail",
+          "declaration": {
+            "name": "MinnowPaginationSelectEventDetail",
+            "module": "./components/pagination/pagination.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "MinnowPaginationHrefFormatter",
+          "declaration": {
+            "name": "MinnowPaginationHrefFormatter",
+            "module": "./components/pagination/pagination.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "MinnowPaginationPageFormatter",
+          "declaration": {
+            "name": "MinnowPaginationPageFormatter",
+            "module": "./components/pagination/pagination.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "MinnowPaginationSummaryFormatter",
+          "declaration": {
+            "name": "MinnowPaginationSummaryFormatter",
+            "module": "./components/pagination/pagination.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "MinnowCommandPalette",
+          "declaration": {
+            "name": "MinnowCommandPalette",
+            "module": "./components/command-palette/command-palette.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "MinnowCommandPaletteItem",
+          "declaration": {
+            "name": "MinnowCommandPaletteItem",
+            "module": "./components/command-palette/command-palette.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "MinnowCommandPaletteGroup",
+          "declaration": {
+            "name": "MinnowCommandPaletteGroup",
+            "module": "./components/command-palette/command-palette.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "MinnowCommandPaletteFilter",
+          "declaration": {
+            "name": "MinnowCommandPaletteFilter",
+            "module": "./components/command-palette/command-palette.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "MinnowCommandPaletteResultsFormatter",
+          "declaration": {
+            "name": "MinnowCommandPaletteResultsFormatter",
+            "module": "./components/command-palette/command-palette.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "MinnowCommandPaletteSelectEventDetail",
+          "declaration": {
+            "name": "MinnowCommandPaletteSelectEventDetail",
+            "module": "./components/command-palette/command-palette.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "MinnowCommandPaletteSearchEventDetail",
+          "declaration": {
+            "name": "MinnowCommandPaletteSearchEventDetail",
+            "module": "./components/command-palette/command-palette.js"
           }
         },
         {
