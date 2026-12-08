@@ -1,8 +1,9 @@
 # Information architecture plan
 
-Status: proposal, 2026-12-08. Phase 1 was built on request on 2026-12-08 (see "Phase 1 as built"
-in section 6); the rest is not adopted until a human reviewer approves it. Where a recommendation
-would change a rule in CLAUDE.md, it says so; CLAUDE.md wins until it is amended.
+Status: proposal, 2026-12-08. Phases 1 and 2 were built on request on 2026-12-08 (see "Phase 1
+as built" and "Phase 2 as built" in section 6); the rest is not adopted until a human reviewer
+approves it. Where a recommendation would change a rule in CLAUDE.md, it says so; CLAUDE.md wins
+until it is amended.
 
 ## 0. Where Minnow is today
 
@@ -344,6 +345,41 @@ Built as above, with these differences:
 4. Write the six "Choosing a component" guides from the specs' existing reasoning.
 5. Component index: facet filters (form, overlay, status) as a small client script over the
    generated data (no framework).
+
+#### Phase 2 as built (2026-12-08)
+
+Built as above, with these differences:
+
+- **No `@status` or `@since` tags.** Status is worked out (phase 1), so a `@status` tag would be a
+  second source. Nothing is released yet (the package is 0.0.0, with 51 pending changesets), so
+  every `@since` would have read the same guessed version. Instead "Added in" is worked out from
+  `CHANGELOG.md` once `changeset version` writes it: the first version whose notes name the
+  component. Per-member `@since` stays in phase 4.
+- **Deprecation uses the analyzer's own `@deprecated`.** It reads the tag on a class, and on a
+  member when the comment is above the member's decorator. `scripts/build-types.mjs` carries it
+  into the typings (`@deprecated`, which editors strike through, including on the tag in every
+  framework's element list), web-types (`deprecated: true`), and VS Code's data (a
+  "**Deprecated.**" lead, since its format has no field). `npm run check:types` checks every
+  deprecation in the manifest reaches all three; tested by deprecating Avatar and its `shape`,
+  then reverted. The sync fails when a class's `@deprecated` and its `status: 'deprecated'` in
+  `components.mjs` disagree, and API tables lead deprecated rows with "Deprecated.".
+- **No `[name]` prefix in changeset summaries.** A change belongs to every component whose
+  element it names (`<minnow-accordion>`, or `minnow-option` for Select), read in
+  `site/scripts/changelog.mjs`, so the 51 existing changesets work without edits. The rule is in
+  `.changeset/README.md`. A passing mention files a change under that component too, which is
+  why History is headed "Changes that name `<minnow-x>`".
+- **Ten components had no changeset** (Avatar, Badge, Command Palette, Drawer, File Upload, Icon,
+  Pagination, Popover, Tag, Toast); one each was added from their docs and JSDoc, so every
+  component page now has History.
+- **Guides** are hand-written in `site/src/content/docs/guides/`, listed in
+  `site/src/data/guides.mjs` (sidebar, a Guides header section, and a "Compare in a guide" link in
+  each named component's Related section). The sync fails on a missing page or unknown component.
+  The old `guides/` entries in `.gitignore`, `.prettierignore`, and the sync's clean-up were from
+  an earlier generated folder and are gone.
+- **Index filters**: "take part in forms" (from the manifest's `formAssociated`), "show content
+  over the page" (a new `overlay: true` on 11 entries), and status (shown only once statuses
+  differ). The filters are hidden until the script runs; a polite status says how many match. The
+  home page's hard-coded "Thirty-six built, twelve planned" is now counted.
 
 ### Phase 3 — Drift checks and repository tidy-up
 

@@ -6,6 +6,7 @@
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 import { components, groups, planned, subgroups } from './src/data/components.mjs';
+import { guides } from './src/data/guides.mjs';
 
 // Components grouped by job (site/src/data/components.mjs), then the planned list. A group with
 // sub-headings (Form controls) holds one nested group per sub-heading.
@@ -85,6 +86,8 @@ export default defineConfig({
               : []),
           ],
         },
+        // "Choosing a component" guides (site/src/data/guides.mjs).
+        { label: 'Guides', items: guides.map((g) => `guides/${g.slug}`) },
         { label: 'Theming', items: ['theming/guide', 'theming/tokens'] },
         { label: 'Utilities', link: '/utilities/' },
         { label: 'Design systems', items: ['design-system/guide'] },
@@ -98,6 +101,8 @@ export default defineConfig({
           ],
         },
         { label: 'Contribute', items: ['contribute/shadow-dom-a11y'] },
+        // Generated from Changesets by site/scripts/sync-content.mjs.
+        { label: 'Changelog', link: '/changelog/' },
       ],
     }),
   ],

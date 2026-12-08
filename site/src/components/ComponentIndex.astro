@@ -3,16 +3,65 @@
  * The component index on the home page: every built component as an illustrated <minnow-card>,
  * in sidebar order (grouped by job), then one card for the planned components. Cards are
  * whole-card clickable with the Card docs' stretched-link recipe.
+ *
+ * Filters above the cards (docs/information-architecture.plan.md, phase 2) narrow the list to
+ * components that take part in forms, that show content over the page, or that have a given
+ * status. The status filter appears only when components differ in status. Form association and
+ * status come from site/src/data/generated/page-meta.json (sync-content.mjs); `overlay` from
+ * components.mjs. Every filter that is checked must match; checked statuses match any of them.
+ * The cards all render without JavaScript; the filters do nothing until the script runs.
  */
 import { ordered, planned } from '../data/components.mjs';
+import pageMeta from '../data/generated/page-meta.json';
 import Illustration from './Illustration.astro';
 
+type Facts = { status: string; form: boolean };
+const facts = pageMeta as Record<string, Facts>;
+const statusLabels: Record<string, string> = {
+  stable: 'Stable',
+  beta: 'Beta',
+  experimental: 'Experimental',
+  deprecated: 'Deprecated',
+};
+const statuses = Object.keys(statusLabels).filter((s) =>
+  ordered.some((c) => facts[c.name]?.status === s),
+);
 ---
 
-<ul class="docs-index not-content" role="list">
+<p>
+  {ordered.length} built{planned.length > 0 && `, ${planned.length} planned`}, grouped by what they
+  do.
+</p>
+
+<div class="docs-index-filters not-content" data-docs-index-filters hidden>
+  <fieldset>
+    <legend>Show only components that</legend>
+    <minnow-checkbox data-facet="form">take part in forms</minnow-checkbox>
+    <minnow-checkbox data-facet="overlay">show content over the page</minnow-checkbox>
+  </fieldset>
+  {
+    statuses.length > 1 && (
+      <fieldset>
+        <legend>Status</legend>
+        {statuses.map((s) => (
+          <minnow-checkbox data-facet="status" data-value={s}>
+            {statusLabels[s]}
+          </minnow-checkbox>
+        ))}
+      </fieldset>
+    )
+  }
+  <p class="docs-index-filters__count" role="status"></p>
+</div>
+
+<ul class="docs-index not-content" role="list" data-docs-index>
   {
     ordered.map((c) => (
-      <li>
+      <li
+        data-form={String(Boolean(facts[c.name]?.form))}
+        data-overlay={String(Boolean(c.overlay))}
+        data-status={facts[c.name]?.status}
+      >
         <minnow-card class="docs-linked-card">
           <h3 slot="heading">
             <a href={`/components/${c.name}/`}>{c.title}</a>
@@ -27,7 +76,7 @@ import Illustration from './Illustration.astro';
   }
   {
     planned.length > 0 && (
-      <li>
+      <li data-planned>
         <minnow-card class="docs-linked-card docs-planned-card">
           <h3 slot="heading">
             <a href="/components/planned/">{planned.length} more planned</a>
@@ -41,3 +90,39 @@ import Illustration from './Illustration.astro';
     )
   }
 </ul>
+
+<script>
+  const filters = document.querySelector<HTMLElement>('[data-docs-index-filters]');
+  const list = document.querySelector<HTMLElement>('[data-docs-index]');
+  if (filters && list) {
+    // Shown only once the script can make the filters work.
+    filters.hidden = false;
+    const boxes = [...filters.querySelectorAll<HTMLElement & { checked: boolean }>('[data-facet]')];
+    const count = filters.querySelector<HTMLElement>('[role="status"]')!;
+    const items = [...list.querySelectorAll<HTMLElement>(':scope > li')];
+    const built = items.filter((li) => !li.hasAttribute('data-planned'));
+
+    const update = () => {
+      const on = boxes.filter((b) => b.checked);
+      const statuses = on.filter((b) => b.dataset.facet === 'status').map((b) => b.dataset.value);
+      const flags = on.filter((b) => b.dataset.facet !== 'status').map((b) => b.dataset.facet!);
+      let shown = 0;
+      for (const li of items) {
+        const match = li.hasAttribute('data-planned')
+          ? on.length === 0
+          : flags.every((f) => li.dataset[f] === 'true') &&
+            (statuses.length === 0 || statuses.includes(li.dataset.status));
+        li.hidden = !match;
+        if (match && !li.hasAttribute('data-planned')) shown++;
+      }
+      // Announced politely after each change; empty until the first one.
+      count.textContent =
+        on.length === 0
+          ? `Showing all ${built.length} components.`
+          : shown === 0
+            ? 'No component matches every filter.'
+            : `Showing ${shown} of ${built.length} components.`;
+    };
+    filters.addEventListener('change', update);
+  }
+</script>

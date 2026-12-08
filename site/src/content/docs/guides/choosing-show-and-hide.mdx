@@ -1,0 +1,33 @@
+---
+title: Choosing how to show and hide content
+description: Disclosure, Accordion, or Tabs — which one fits content people open when they need it.
+sidebar:
+  order: 6
+---
+
+These components keep content out of the way until people ask for it. They differ in how many
+sections there are, whether several can be open, and how the sections are laid out.
+
+## Questions to ask
+
+1. **One section to show and hide, like "Shipping details"?**
+   [Disclosure](/components/disclosure/). If you need nothing Minnow adds, a native `<details>`
+   works too.
+2. **A stack of sections, each under a heading?** [Accordion](/components/accordion/). Several
+   can be open at once, so people can compare them; `exclusive` keeps one open.
+3. **Peer sections, one shown at a time, chosen from a row of names?** [Tabs](/components/tabs/).
+
+## At a glance
+
+| Component                             | Sections              | Open at once                     | In the page outline           | Not for                                                     |
+| ------------------------------------- | --------------------- | -------------------------------- | ----------------------------- | ----------------------------------------------------------- |
+| [Disclosure](/components/disclosure/) | One                   | —                                | Only with `heading-level`     | Site navigation menus (they need more keys)                 |
+| [Accordion](/components/accordion/)   | Several, stacked      | Several, or one with `exclusive` | Yes, each header is a heading | `exclusive` when people may compare sections                |
+| [Tabs](/components/tabs/)             | Several, side by side | One                              | No                            | Steps in a process; site navigation; content people compare |
+
+## Things that apply to all of them
+
+- Keep the names short and plain, with no links or buttons in them.
+- Find-in-page reaches closed Disclosure and Accordion content and opens it (support varies by
+  browser).
+- Keep sections with required or invalid fields open, so people can see what needs fixing.

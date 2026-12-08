@@ -12,6 +12,11 @@ export const sections = [
     href: `/components/${components[0].name}/`,
     prefixes: ['/components/'],
   },
+  {
+    label: 'Guides',
+    href: '/guides/choosing-a-selection-control/',
+    prefixes: ['/guides/'],
+  },
   { label: 'Theming', href: '/theming/guide/', prefixes: ['/theming/', '/utilities/'] },
   { label: 'Accessibility', href: '/accessibility/', prefixes: ['/accessibility/'] },
 ];

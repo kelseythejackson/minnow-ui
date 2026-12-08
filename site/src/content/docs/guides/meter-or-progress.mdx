@@ -1,0 +1,30 @@
+---
+title: Meter or Progress
+description: When to show a measurement with Meter and when to show how far a task has got with Progress.
+sidebar:
+  order: 4
+---
+
+Both draw a bar, so they look alike, but they say different things and screen readers read them
+differently (`meter` and `progressbar`).
+
+|                | [Meter](/components/meter/)                                                             | [Progress](/components/progress/)                  |
+| -------------- | --------------------------------------------------------------------------------------- | -------------------------------------------------- |
+| Shows          | A measurement within a known range                                                      | How far a task has got                             |
+| Examples       | Disk usage, password strength, a battery level                                          | Uploading files, installing, loading a page        |
+| Changes        | When the thing measured changes                                                         | As the task goes on, then it goes away             |
+| Unknown amount | Not possible: a meter always has a value                                                | Leave out `value` for an indeterminate bar or ring |
+| Regions        | `low`, `high`, and `optimum` color the bar; say the region in words too ("almost full") | None                                               |
+
+## Questions to ask
+
+1. **Will it reach an end and disappear?** Progress. Remove it when the task ends, and say that
+   it ended.
+2. **Is it a level that stays meaningful?** Meter.
+3. **Can people change the value?** Neither: use a [Slider](/components/slider/).
+
+## For both
+
+- Label every one; use the value text (`value-text` on a meter, the label on a progress bar) for
+  anything a percentage doesn't say, like "3 of 10 files".
+- Don't update them many times a second: people and screen readers need a moment to read them.

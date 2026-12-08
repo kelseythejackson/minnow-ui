@@ -1,0 +1,37 @@
+---
+title: Choosing a message
+description: Alert, Toast, Alert Dialog, or Badge — which one fits what you need to tell people.
+sidebar:
+  order: 3
+---
+
+These components tell people something. They differ in how much they interrupt, whether they
+stay, and whether people must answer.
+
+## Questions to ask
+
+1. **Must people answer before going on?** [Alert Dialog](/components/alert-dialog/). Keep the
+   title a short question, and name the actions by what they do ("Discard", not "Yes").
+2. **Is it about something that just happened, like "Saved" or "Message sent"?**
+   [Toast](/components/toast/): brief, in one region of the screen, with any action (Undo) also
+   possible elsewhere.
+3. **Does it belong in a place in the page, and stay there?** [Alert](/components/alert/): form
+   errors, a failed save, a warning about the content around it.
+4. **Is it a short status or count on something else, like "3 unread" or "Online"?**
+   [Badge](/components/badge/). It's read with its control's name, not announced when it changes;
+   if the change matters, announce it with an Alert.
+
+## At a glance
+
+| Component                                 | Interrupts  | Stays                                         | Announced                                         | Use it for                                     | Not for                                                              |
+| ----------------------------------------- | ----------- | --------------------------------------------- | ------------------------------------------------- | ---------------------------------------------- | -------------------------------------------------------------------- |
+| [Alert](/components/alert/)               | No          | Until replaced or removed                     | Yes, when it appears (`polite` for confirmations) | Errors and warnings in their place in the page | Content that is there from the start; anything with links or buttons |
+| [Toast](/components/toast/)               | No          | A while; people can extend or stop the timing | Yes (`assertive` only for failures)               | Brief news about something that just happened  | Errors people must fix (use Alert, next to the field)                |
+| [Alert Dialog](/components/alert-dialog/) | Yes (modal) | Until answered                                | Yes, as a dialog with its message                 | Confirming something that can't be undone      | Information that needs no answer; long forms                         |
+| [Badge](/components/badge/)               | No          | Yes                                           | Read with its control's name, not when it changes | A count or status on a control or item         | Anything people press (use Button or Tag)                            |
+
+## Things that apply to all of them
+
+- Say what happened and what to do next, in a sentence or two.
+- Don't rely on a tone's color or icon alone: the words must say it too.
+- One message per event: replace an alert or toast when things change, rather than adding more.

@@ -1,0 +1,47 @@
+---
+title: Choosing a selection control
+description: Checkbox, Switch, Radio Group, Select, Listbox, or Combobox — which one fits the choice people are making.
+sidebar:
+  order: 1
+---
+
+Six components let people choose. They differ in how many things can be chosen, how many options
+there are, whether the options stay on screen, and whether the choice takes effect at once.
+
+## Questions to ask
+
+1. **Is it one setting that's on or off?**
+   - It takes effect at once, like Wi-Fi: [Switch](/components/switch/).
+   - It's sent with a form, like "I accept the terms": [Checkbox](/components/checkbox/).
+2. **Can people choose several options?**
+   - A few options that fit on screen: a group of [Checkboxes](/components/checkbox/) in a
+     `<fieldset>`.
+   - A list too long for checkboxes: [Listbox](/components/listbox/) with `multiple`.
+3. **Exactly one option from a list?**
+   - A few short options that should all be visible: [Radio Group](/components/radio-group/).
+   - A longer list people scan, kept closed until needed: [Select](/components/select/).
+   - The options should stay visible on the page: [Listbox](/components/listbox/).
+   - A long list people search by typing, or a value of their own:
+     [Combobox](/components/combobox/).
+
+## At a glance
+
+| Component                               | Chooses                         | Options shown  | Use it for                                                       | Not for                                                                             |
+| --------------------------------------- | ------------------------------- | -------------- | ---------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| [Checkbox](/components/checkbox/)       | On or off, one each             | Always         | Agreeing, opting in, choosing several from a few                 | A setting that applies at once (use Switch)                                         |
+| [Switch](/components/switch/)           | On or off                       | Always         | Settings that take effect immediately                            | "I accept the terms", or picking items from a list                                  |
+| [Radio Group](/components/radio-group/) | One                             | Always         | A few short options to compare at a glance                       | Long lists (use Select)                                                             |
+| [Select](/components/select/)           | One                             | When opened    | A list people scan, in little space                              | Two or three choices; several choices (use Listbox or a native `<select multiple>`) |
+| [Listbox](/components/listbox/)         | One, or several with `multiple` | Always         | Lists that stay visible; choosing several from a long list       | Two or three choices (use Radio Group or Checkboxes)                                |
+| [Combobox](/components/combobox/)       | One, typed or picked            | As people type | Long lists searched by typing; suggestions for a free-text field | Short fixed lists where typing adds nothing (use Select)                            |
+
+## Things that apply to all of them
+
+- Every one needs a visible label: the `label` attribute or the label slot.
+- Group related checkboxes and switches in a `<fieldset>` with a `<legend>`; a Radio Group's
+  `label` is its question.
+- They fire `input` and `change` when the user changes them, never when your code sets the value.
+- They all take part in forms: a value, `required`, validity, reset, and a disabled
+  `<fieldset>`.
+
+To run an action rather than choose a value, use a [Menu Button](/components/menu-button/).

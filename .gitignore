@@ -5,7 +5,7 @@ site/dist/
 site/.astro/
 site/node_modules/
 site/src/content/docs/components/
-site/src/content/docs/guides/
+site/src/content/docs/changelog.mdx
 site/src/content/docs/theming/
 site/src/content/docs/contribute/
 site/src/content/docs/design-system/

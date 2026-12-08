@@ -18,6 +18,8 @@
 //                   title. Declared on both sides, each with its own `when`.
 //     'pairs-with'  often used together; declared once, shown on both pages ("Works well with")
 //     'replaced-by' deprecated in favor of the other; needs status 'deprecated'
+// - overlay (optional): true when it shows content above the page (a popup list or menu, a
+//   tooltip, a dialog, a toast), for the component index's filter.
 // - status (optional): 'experimental' or 'deprecated'. Without it, a component is 'stable' once
 //   its spec records Stage 9 results for every screen reader pairing with no failures, else
 //   'beta'. 'stable' can't be declared; it is earned.
@@ -115,6 +117,7 @@ export const components = [
     name: 'menu-button',
     title: 'Menu Button',
     group: 'Actions',
+    overlay: true,
     aliases: ['dropdown', 'dropdown menu', 'actions menu', 'overflow menu', 'kebab menu'],
     related: [
       { name: 'button', rel: 'extends', note: 'Button’s variants, sizes, and activation' },
@@ -192,6 +195,7 @@ export const components = [
     name: 'menubar',
     title: 'Menubar',
     group: 'Actions',
+    overlay: true,
     aliases: ['menu bar', 'application menu'],
     related: [
       { name: 'menu-button', rel: 'composes', note: 'The same menu items and groups' },
@@ -330,6 +334,7 @@ export const components = [
     title: 'Select',
     group: 'Form controls',
     subgroup: 'Choice',
+    overlay: true,
     aliases: ['dropdown', 'picker', 'select menu'],
     related: [
       {
@@ -433,6 +438,7 @@ export const components = [
     title: 'Combobox',
     group: 'Form controls',
     subgroup: 'Choice',
+    overlay: true,
     aliases: ['autocomplete', 'typeahead', 'autosuggest', 'searchable select'],
     related: [
       { name: 'input', rel: 'extends', note: 'Input’s text field, label, hint, and error' },
@@ -804,6 +810,7 @@ export const components = [
     name: 'tooltip',
     title: 'Tooltip',
     group: 'Overlays',
+    overlay: true,
     aliases: ['tip', 'hint'],
     related: [
       {
@@ -837,6 +844,7 @@ export const components = [
     name: 'popover',
     title: 'Popover',
     group: 'Overlays',
+    overlay: true,
     aliases: ['popup', 'flyout', 'dropdown panel'],
     related: [
       {
@@ -876,6 +884,7 @@ export const components = [
     name: 'dialog',
     title: 'Dialog',
     group: 'Overlays',
+    overlay: true,
     aliases: ['modal', 'modal dialog', 'lightbox'],
     related: [
       {
@@ -917,6 +926,7 @@ export const components = [
     name: 'drawer',
     title: 'Drawer',
     group: 'Overlays',
+    overlay: true,
     aliases: ['sheet', 'side panel', 'offcanvas', 'slide-over', 'bottom sheet'],
     related: [
       { name: 'dialog', rel: 'extends', note: 'Dialog’s modal behavior, pinned to an edge' },
@@ -949,6 +959,7 @@ export const components = [
     name: 'command-palette',
     title: 'Command Palette',
     group: 'Overlays',
+    overlay: true,
     aliases: ['command menu', 'command bar', 'quick open'],
     related: [
       { name: 'dialog', rel: 'extends', note: 'A modal dialog around a filtered list of commands' },
@@ -1018,6 +1029,7 @@ export const components = [
     name: 'alert-dialog',
     title: 'Alert Dialog',
     group: 'Feedback',
+    overlay: true,
     aliases: ['confirm dialog', 'confirmation dialog'],
     related: [
       {
@@ -1051,6 +1063,7 @@ export const components = [
     name: 'toast',
     title: 'Toast',
     group: 'Feedback',
+    overlay: true,
     aliases: ['snackbar', 'notification', 'flash message'],
     related: [
       {

@@ -1,0 +1,38 @@
+---
+title: Choosing a data view
+description: Table, Tree view, or Treegrid — which one fits rows, hierarchies, or both.
+sidebar:
+  order: 5
+---
+
+These components show structured data. They differ in whether the data has columns, whether it
+nests, and how people move through it.
+
+## Questions to ask
+
+1. **Rows and columns, with no nesting?** [Table](/components/table/): a native `<table>`, with
+   sortable columns where people sort. People read it with the screen reader's table commands; Tab
+   only reaches what's interactive.
+2. **A hierarchy people browse, one label per item?** [Tree view](/components/treeview/): files,
+   categories, an outline. The arrow keys move through it, and Right and Left open and close
+   branches.
+3. **Rows that have child rows, several columns, and actions?** [Treegrid](/components/treegrid/):
+   rows open and close like a tree, and the arrow keys move between rows and cells.
+
+## At a glance
+
+| Component                          | Columns | Nesting | Keyboard                                                  | Use it for                                         | Not for                                                                  |
+| ---------------------------------- | ------- | ------- | --------------------------------------------------------- | -------------------------------------------------- | ------------------------------------------------------------------------ |
+| [Table](/components/table/)        | Yes     | No      | Tab to sort buttons and links; arrows scroll a wide table | Data to read and compare                           | Layout; nested rows                                                      |
+| [Tree view](/components/treeview/) | No      | Yes     | One Tab stop; arrows move, open, and close                | Files, categories, outlines                        | Site navigation (use Disclosure or a nested list); controls inside items |
+| [Treegrid](/components/treegrid/)  | Yes     | Yes     | One Tab stop; arrows move between rows and cells          | Nested rows with several columns and a few actions | Data a Table or Tree view would show; text fields or sliders in cells    |
+
+## Things that apply to all of them
+
+- Name every one: a `<caption>` for a table; a visible heading (`labelledby`) or `label` for a
+  tree or treegrid.
+- Give columns headers, and mark the cell that names each row.
+- In a tree view or treegrid, mark children that load later with `branch` and `busy`, so an empty
+  branch doesn't look like a file.
+
+A grid for large data, with selection and editing, is planned as Data Grid.

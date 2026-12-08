@@ -3,15 +3,16 @@
  * Starlight PageTitle override. Component pages get the header from Figma ("Chosen: Search
  * first, offset fill", Component page: Card, "Header (dots aria-hidden)"): a raised panel with a
  * dot texture, the section and group, the title, the one-line summary, the status and other names
- * (docs/information-architecture.plan.md, phase 1), and the component's illustration on a
- * surface card. The status is worked out by site/scripts/sync-content.mjs. Other pages keep Starlight's title. The h1 keeps Starlight's
+ * (docs/information-architecture.plan.md, phases 1 and 2), and the component's illustration on a
+ * surface card. The status and the version it was added in (once released) are worked out by
+ * site/scripts/sync-content.mjs. Other pages keep Starlight's title. The h1 keeps Starlight's
  * id, so the "Overview" link in the table of contents still lands on it.
  */
 import Default from '@astrojs/starlight/components/PageTitle.astro';
 import Illustration from './Illustration.astro';
 import dots from '../assets/nav/header-dots.svg?raw';
 import { components } from '../data/components.mjs';
-import statuses from '../data/generated/status.json';
+import pageMeta from '../data/generated/page-meta.json';
 
 const statusLabels: Record<string, string> = {
   stable: 'Stable',
@@ -23,7 +24,10 @@ const statusLabels: Record<string, string> = {
 const { entry } = Astro.locals.starlightRoute;
 const name = entry.id.startsWith('components/') ? entry.id.slice('components/'.length) : '';
 const meta = components.find((c) => c.name === name);
-const status = meta ? (statuses as Record<string, string>)[meta.name] : undefined;
+const facts = meta
+  ? (pageMeta as Record<string, { status: string; addedIn?: string }>)[meta.name]
+  : undefined;
+const status = facts?.status;
 ---
 
 {
@@ -45,6 +49,7 @@ const status = meta ? (statuses as Record<string, string>)[meta.name] : undefine
                 {statusLabels[status]}
               </a>
             )}
+            {facts?.addedIn && <span>Added in {facts.addedIn}</span>}
             {meta.aliases.length > 0 && <span>Also called {meta.aliases.join(', ')}</span>}
           </p>
         </div>

@@ -1,0 +1,45 @@
+---
+title: Choosing an overlay
+description: Tooltip, Popover, Dialog, Drawer, Alert Dialog, or Command Palette — which one fits content shown over the page.
+sidebar:
+  order: 2
+---
+
+These components show content above the page. They differ in whether the rest of the page still
+works while they're open, whether they hold interactive content, and where they appear.
+
+## Questions to ask
+
+1. **Is it a short text description of a control?** [Tooltip](/components/tooltip/). It must
+   not hold links or buttons, and nothing essential: touch users don't see it.
+2. **Does the rest of the page stay usable while it's open?** [Popover](/components/popover/):
+   a small panel next to its button, closed by Escape or a click outside.
+3. **Must the page wait until people finish or cancel?**
+   - An urgent message that needs an answer, like confirming a deletion:
+     [Alert Dialog](/components/alert-dialog/).
+   - A panel at an edge of the screen, like navigation or filters:
+     [Drawer](/components/drawer/).
+   - Any other short task in the middle of the screen: [Dialog](/components/dialog/).
+4. **Do people search for a command to run?** [Command Palette](/components/command-palette/),
+   with every command also reachable somewhere else on the page.
+
+## At a glance
+
+| Component                                       | Page while open | Holds                                 | Appears                                     | Not for                                                             |
+| ----------------------------------------------- | --------------- | ------------------------------------- | ------------------------------------------- | ------------------------------------------------------------------- |
+| [Tooltip](/components/tooltip/)                 | Usable          | One sentence of text                  | Next to its control, on hover and focus     | Labels, essential information, or anything interactive              |
+| [Popover](/components/popover/)                 | Usable          | Short content, even a small form      | Next to its button, when pressed            | Lists of actions or choices (use Menu Button or Select); long tasks |
+| [Dialog](/components/dialog/)                   | Inert (modal)   | A task: text, forms, actions          | Middle of the screen                        | Opening on page load; long multi-step work                          |
+| [Drawer](/components/drawer/)                   | Inert (modal)   | Navigation, filters, details          | An edge: `start`, `end`, `top`, or `bottom` | Short confirmations (use Dialog or Alert Dialog)                    |
+| [Alert Dialog](/components/alert-dialog/)       | Inert (modal)   | A question and its answers            | Middle of the screen                        | Information that needs no answer (use Alert)                        |
+| [Command Palette](/components/command-palette/) | Inert (modal)   | A search field and a list of commands | Middle of the screen                        | Choosing a form value (use Combobox)                                |
+
+## Things that apply to all of them
+
+- Open them only when people ask: never on page load.
+- Every dialog, drawer, and popover needs a name: a heading or `label`.
+- When one closes, focus goes back to the control that opened it.
+- Don't use `light-dismiss` on a dialog or drawer with a form: a stray click throws the input away.
+
+For a list of actions in a popup, use a [Menu Button](/components/menu-button/); for a message
+that doesn't interrupt, see [Choosing a message](/guides/choosing-a-message/).

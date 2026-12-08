@@ -118,6 +118,62 @@ report(
   missing.length === 0,
   missing.map((m) => `    missing: ${m}`).join('\n'),
 );
+// Every deprecation in the manifest reaches the typings (`@deprecated`, which editors strike
+// through) and the editor data (web-types' `deprecated`, a "Deprecated." lead in VS Code's).
+const typings = readFileSync(join(root, 'dist', 'types', 'elements.d.ts'), 'utf8');
+/** The JSDoc right before `"name"` in one element's block of an interface in elements.d.ts. */
+const jsdocBefore = (iface, tag, name) => {
+  const block = typings.split(`export interface ${iface} {`)[1]?.split('\n}\n')[0] ?? '';
+  const element = block.split(`\n  ${JSON.stringify(tag)}: {`)[1]?.split('\n  };')[0] ?? '';
+  const at = element.indexOf(`    ${JSON.stringify(name)}`);
+  return at < 0 ? '' : (element.slice(0, at).split('*/').slice(-2, -1)[0] ?? '');
+};
+const notMarked = [];
+let deprecations = 0;
+for (const d of decls) {
+  const tag = html.tags.find((t) => t.name === d.tagName);
+  const el = web.contributions.html.elements.find((e) => e.name === d.tagName);
+  if (!tag || !el) continue;
+  if (d.deprecated) {
+    deprecations++;
+    const classLine = typings.indexOf(`  ${JSON.stringify(d.tagName)}: ${d.name};`);
+    if (!typings.slice(Math.max(0, classLine - 300), classLine).includes('@deprecated'))
+      notMarked.push(`${d.tagName} (typings)`);
+    if (!el.deprecated) notMarked.push(`${d.tagName} (web-types)`);
+    if (!tag.description.value.startsWith('**Deprecated.**'))
+      notMarked.push(`${d.tagName} (VS Code)`);
+  }
+  const fields = (d.members ?? []).filter((m) => m.kind === 'field');
+  for (const a of d.attributes ?? []) {
+    const field = fields.find((f) => f.name === a.fieldName);
+    if (!a.deprecated && !field?.deprecated) continue;
+    deprecations++;
+    if (!jsdocBefore('MinnowElementAllAttributes', d.tagName, a.name).includes('@deprecated'))
+      notMarked.push(`${d.tagName} attribute ${a.name} (typings)`);
+    if (!el.attributes.find((x) => x.name === a.name)?.deprecated)
+      notMarked.push(`${d.tagName} attribute ${a.name} (web-types)`);
+    if (
+      !tag.attributes
+        .find((x) => x.name === a.name)
+        ?.description.value.startsWith('**Deprecated.**')
+    )
+      notMarked.push(`${d.tagName} attribute ${a.name} (VS Code)`);
+  }
+  for (const e of d.events ?? []) {
+    if (!e.deprecated) continue;
+    deprecations++;
+    if (!jsdocBefore('MinnowElementEvents', d.tagName, e.name).includes('@deprecated'))
+      notMarked.push(`${d.tagName} event ${e.name} (typings)`);
+    if (!el.events.find((x) => x.name === e.name)?.deprecated)
+      notMarked.push(`${d.tagName} event ${e.name} (web-types)`);
+  }
+}
+report(
+  `every deprecated element, attribute, and event is marked (${deprecations} in the manifest)`,
+  notMarked.length === 0,
+  notMarked.map((m) => `    not marked: ${m}`).join('\n'),
+);
+
 const pkg = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'));
 report('package.json names web-types.json', pkg['web-types'] === './dist/web-types.json');
 
