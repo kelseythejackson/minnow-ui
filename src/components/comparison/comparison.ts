@@ -2,7 +2,7 @@ import { LitElement, html, nothing, svg } from 'lit';
 import type { PropertyValues } from 'lit';
 import { customElement, property } from 'lit/decorators.js';
 import { live } from 'lit/directives/live.js';
-import { descriptionTarget } from '../../internal/describedby-controller.js';
+import { ariaTarget } from '../../internal/describedby-controller.js';
 import { LocalizeController } from '../../internal/localize.js';
 import { numberOr, rangeKeyDelta } from '../../internal/range.js';
 import { styles } from './comparison.styles.js';
@@ -138,7 +138,7 @@ export class MinnowComparison extends LitElement {
   }
 
   /** @internal The element a `<minnow-tooltip>` describes (description controller). */
-  [descriptionTarget](): Element | null {
+  [ariaTarget](): Element | null {
     return this.input;
   }
 

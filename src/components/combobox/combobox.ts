@@ -7,7 +7,7 @@ import { FormControlMixin } from '../../internal/form-control.js';
 import type { FormValue } from '../../internal/form-control.js';
 import { OpenContractMixin } from '../../internal/open-contract.js';
 import { hideAnchored, showAnchored, anchoredPopupStyles } from '../../internal/anchored-popup.js';
-import { descriptionTarget } from '../../internal/describedby-controller.js';
+import { ariaTarget } from '../../internal/describedby-controller.js';
 import { scrollOptionIntoView } from '../../internal/listbox-model.js';
 import { caretAtEdge, toolbarItem, type ToolbarItemHandle } from '../../internal/toolbar-item.js';
 import { optionalString, TextFieldMixin } from '../../internal/text-field.js';
@@ -337,7 +337,7 @@ export class MinnowCombobox extends OpenContractMixin(
   }
 
   /** @internal The element a `<minnow-tooltip>` describes: the input. */
-  [descriptionTarget](): Element | null {
+  [ariaTarget](): Element | null {
     return this.fieldInput;
   }
 

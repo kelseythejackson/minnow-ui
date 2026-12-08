@@ -2,7 +2,7 @@ import { LitElement, html, nothing, type ComplexAttributeConverter } from 'lit';
 import { customElement, property, state } from 'lit/decorators.js';
 import { FormAssociatedMixin } from '../../internal/form-associated.js';
 import { resetForm, submitForm } from '../../internal/form-actions.js';
-import { descriptionTarget } from '../../internal/describedby-controller.js';
+import { ariaTarget } from '../../internal/describedby-controller.js';
 import { variantConverter } from '../../internal/variant.js';
 import { actAfterClick, forwardHostClick } from '../../internal/activation.js';
 import { styles } from './button.styles.js';
@@ -213,7 +213,7 @@ export class MinnowButton extends FormAssociatedMixin(LitElement) {
    * (src/internal/describedby-controller.ts): descriptions such as a `minnow-tooltip` attach to
    * the inner native button, which is the element with the button role.
    */
-  [descriptionTarget](): Element | null {
+  [ariaTarget](): Element | null {
     return this.renderRoot?.querySelector('[part="base"]') ?? null;
   }
 

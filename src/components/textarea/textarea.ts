@@ -5,7 +5,7 @@ import { live } from 'lit/directives/live.js';
 import { styleMap } from 'lit/directives/style-map.js';
 import { FormControlMixin } from '../../internal/form-control.js';
 import type { FormValue } from '../../internal/form-control.js';
-import { descriptionTarget } from '../../internal/describedby-controller.js';
+import { ariaTarget } from '../../internal/describedby-controller.js';
 import { LocalizeController } from '../../internal/localize.js';
 import { toolbarItem, type ToolbarItemHandle } from '../../internal/toolbar-item.js';
 import {
@@ -295,7 +295,7 @@ export class MinnowTextarea extends TextFieldMixin(FormControlMixin(LitElement))
   }
 
   /** @internal The element a `<minnow-tooltip>` describes (description controller). */
-  [descriptionTarget](): Element | null {
+  [ariaTarget](): Element | null {
     return this.textarea;
   }
 

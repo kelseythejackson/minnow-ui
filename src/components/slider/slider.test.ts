@@ -803,9 +803,9 @@ describe('minnow-slider forms and API', () => {
   });
 
   it('the description target is the native input (for minnow-tooltip)', async () => {
-    const { descriptionTarget } = await import('../../internal/describedby-controller.js');
+    const { ariaTarget } = await import('../../internal/describedby-controller.js');
     const el = await slider(`<minnow-slider label="A"></minnow-slider>`);
-    const target = (el as unknown as Record<symbol, () => Element | null>)[descriptionTarget]();
+    const target = (el as unknown as Record<symbol, () => Element | null>)[ariaTarget]();
     await expect(target === inner(el)).to.equal(true);
   });
 

@@ -108,24 +108,24 @@ screen readers would read it twice ("Delete, button, Delete").
 
 ### Placement
 
-`placement` sets the preferred side, in logical terms: `block-start` (above, the default),
-`block-end` (below), `inline-start` (before the trigger in reading order), and `inline-end`
-(after it). When there is no room on that side, the tooltip flips to the opposite side.
+`placement` sets the preferred side: `top` (the default), `bottom`, `start` (before the trigger
+in the reading direction), and `end` (after it). `start` and `end` follow the writing direction,
+so `end` is on the left in right-to-left text. When there is no room on that side, the tooltip flips to the opposite side.
 
 ```html
 <!-- example: placement -->
 <p class="mn-cluster mn-gap--4" style="padding-block: 3rem">
   <button type="button" id="tt-above">Above</button>
-  <minnow-tooltip for="tt-above">block-start (default)</minnow-tooltip>
+  <minnow-tooltip for="tt-above">top (default)</minnow-tooltip>
 
   <button type="button" id="tt-below">Below</button>
-  <minnow-tooltip for="tt-below" placement="block-end">block-end</minnow-tooltip>
+  <minnow-tooltip for="tt-below" placement="bottom">bottom</minnow-tooltip>
 
   <button type="button" id="tt-before">Before</button>
-  <minnow-tooltip for="tt-before" placement="inline-start">inline-start</minnow-tooltip>
+  <minnow-tooltip for="tt-before" placement="start">start</minnow-tooltip>
 
   <button type="button" id="tt-after">After</button>
-  <minnow-tooltip for="tt-after" placement="inline-end">inline-end</minnow-tooltip>
+  <minnow-tooltip for="tt-after" placement="end">end</minnow-tooltip>
 </p>
 ```
 
@@ -146,13 +146,13 @@ tooltip.
 ### Right-to-left
 
 Placement follows the direction of the tooltip's surroundings: in a right-to-left page,
-`inline-end` is on the left.
+`end` is on the left.
 
 ```html
 <!-- example: rtl -->
 <div dir="rtl" lang="ar">
   <button type="button" id="tt-rtl">حفظ</button>
-  <minnow-tooltip for="tt-rtl" placement="inline-end">يحفظ مسودة دون نشرها.</minnow-tooltip>
+  <minnow-tooltip for="tt-rtl" placement="end">يحفظ مسودة دون نشرها.</minnow-tooltip>
 </div>
 ```
 
@@ -223,15 +223,15 @@ complete reference. Summary:
 
 ### Properties and attributes
 
-| Property     | Attribute     | Type                                                             | Default         | Description                                                                      |
-| ------------ | ------------- | ---------------------------------------------------------------- | --------------- | -------------------------------------------------------------------------------- |
-| `htmlFor`    | `for`         | `string`                                                         | `''`            | ID of the trigger, in the same document or shadow root. Reflects.                |
-| `trigger`    | none          | `Element \| null`                                                | `null`          | The trigger element; wins over `for`. Reading it returns the resolved trigger.   |
-| `open`       | `open`        | `boolean`                                                        | `false`         | Whether it is shown. Reflects. Stays `false` without a trigger.                  |
-| `placement`  | `placement`   | `'block-start' \| 'block-end' \| 'inline-start' \| 'inline-end'` | `'block-start'` | Preferred side of the trigger. Flips when there is no room. Reflects.            |
-| `hoverDelay` | `hover-delay` | `number`                                                         | `500`           | Milliseconds the pointer rests on the trigger before it opens.                   |
-| `focusDelay` | `focus-delay` | `number`                                                         | `0`             | Milliseconds after keyboard focus before it opens.                               |
-| `closeDelay` | `close-delay` | `number`                                                         | `150`           | Milliseconds it stays after the pointer leaves, so the pointer can move onto it. |
+| Property     | Attribute     | Type                                    | Default | Description                                                                      |
+| ------------ | ------------- | --------------------------------------- | ------- | -------------------------------------------------------------------------------- |
+| `htmlFor`    | `for`         | `string`                                | `''`    | ID of the trigger, in the same document or shadow root. Reflects.                |
+| `trigger`    | none          | `Element \| null`                       | `null`  | The trigger element; wins over `for`. Reading it returns the resolved trigger.   |
+| `open`       | `open`        | `boolean`                               | `false` | Whether it is shown. Reflects. Stays `false` without a trigger.                  |
+| `placement`  | `placement`   | `'top' \| 'bottom' \| 'start' \| 'end'` | `'top'` | Preferred side of the trigger. Flips when there is no room. Reflects.            |
+| `hoverDelay` | `hover-delay` | `number`                                | `500`   | Milliseconds the pointer rests on the trigger before it opens.                   |
+| `focusDelay` | `focus-delay` | `number`                                | `0`     | Milliseconds after keyboard focus before it opens.                               |
+| `closeDelay` | `close-delay` | `number`                                | `150`   | Milliseconds it stays after the pointer leaves, so the pointer can move onto it. |
 
 Methods: `show()`, `hide()`, and `toggle(force?)`, which returns the new state. None of them fire
 events. `show()` does nothing without a trigger.

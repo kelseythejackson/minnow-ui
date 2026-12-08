@@ -115,7 +115,7 @@ changes nothing and fires nothing **verify**.
 | new: touch screen readers       | APG warns that ARIA sliders may not be adjustable with touch AT                                                                          | Native input; Stage 9 on iOS VoiceOver (swipe up/down) and, if possible, TalkBack                                                                      | Verify  |
 | new: thumb target size          | WCAG 2.5.8: 24 × 24                                                                                                                      | Thumb at least 24px, or the whole track height a 24px target                                                                                           | Planned |
 | new: value display              | The APG example shows the value next to the thumb for low vision                                                                         | Stage 2: an optional visible value (text, from the same value text), never the only way to know the value                                              | Open    |
-| Description controller          | `<minnow-tooltip for>` on the slider                                                                                                     | `[descriptionTarget]()` returns the shadow input                                                                                                       | Planned |
+| Description controller          | `<minnow-tooltip for>` on the slider                                                                                                     | `[ariaTarget]()` returns the shadow input                                                                                                              | Planned |
 
 ## Semantics placement decision
 
@@ -130,7 +130,7 @@ changes nothing and fires nothing **verify**.
   2. The `label` slot, inside a shadow `<label for>`.
 - Description: the `hint` slot's shadow wrapper, by element reflection, kept before any tooltip
   description (as Input).
-- Cross-tree relationships: none; a tooltip reaches the input through `[descriptionTarget]()`.
+- Cross-tree relationships: none; a tooltip reaches the input through `[ariaTarget]()`.
 
 ## API
 

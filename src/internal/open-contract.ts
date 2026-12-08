@@ -48,15 +48,17 @@ export declare class OpenContractInterface {
  * Dispatches an open-contract event. A module function, not a class method, so the manifest
  * analyzer does not record an unnamed event; each component documents its events with `@fires`.
  * Exported for Accordion, whose items fire `minnow-close` when a sibling's open closes them
- * (accordion.spec.md decision C).
+ * (accordion.spec.md decision C), and for Popover, whose detail adds `cause` through `extra`
+ * (popover.spec.md decision F).
  */
 export function dispatchOpenEvent(
   host: HTMLElement,
   type: 'minnow-before-open' | 'minnow-before-close' | 'minnow-open' | 'minnow-close',
   open: boolean,
   cancelable: boolean,
+  extra?: Record<string, unknown>,
 ): boolean {
-  const detail: MinnowOpenEventDetail = { open };
+  const detail: MinnowOpenEventDetail = { ...extra, open };
   return host.dispatchEvent(
     new CustomEvent<MinnowOpenEventDetail>(type, {
       detail,

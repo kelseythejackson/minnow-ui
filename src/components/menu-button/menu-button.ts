@@ -3,7 +3,7 @@ import type { PropertyValues } from 'lit';
 import { customElement, property } from 'lit/decorators.js';
 import { OpenContractMixin } from '../../internal/open-contract.js';
 import { anchoredPopupStyles, hideAnchored, showAnchored } from '../../internal/anchored-popup.js';
-import { descriptionTarget } from '../../internal/describedby-controller.js';
+import { ariaTarget } from '../../internal/describedby-controller.js';
 import { deepActiveElement, nextRovingIndex } from '../../internal/roving-tabindex.js';
 import { TypeAhead } from '../../internal/type-ahead.js';
 import { chooseAfterClick, itemLabel } from '../../internal/menu-activation.js';
@@ -193,7 +193,7 @@ export class MinnowMenuButton extends OpenContractMixin(LitElement) {
   }
 
   /** @internal Description target for `<minnow-tooltip>`: the button (spec, Section 5 rows). */
-  [descriptionTarget](): Element | null {
+  [ariaTarget](): Element | null {
     return this.button;
   }
 

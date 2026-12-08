@@ -4,7 +4,7 @@ import { LocalizeController } from '../../internal/localize.js';
 import { actAfterClick, forwardHostClick } from '../../internal/activation.js';
 import type { PropertyValues } from 'lit';
 import { FormAssociatedMixin } from '../../internal/form-associated.js';
-import { descriptionTarget } from '../../internal/describedby-controller.js';
+import { ariaTarget } from '../../internal/describedby-controller.js';
 import { styles } from './copy-button.styles.js';
 
 /** Detail of the `minnow-copy` event. */
@@ -154,7 +154,7 @@ export class MinnowCopyButton extends FormAssociatedMixin(LitElement) {
    * (src/internal/describedby-controller.ts): descriptions such as a `minnow-tooltip` attach to
    * the inner native button, which is the element with the button role.
    */
-  [descriptionTarget](): Element | null {
+  [ariaTarget](): Element | null {
     return this.renderRoot?.querySelector('[part="base"]') ?? null;
   }
 

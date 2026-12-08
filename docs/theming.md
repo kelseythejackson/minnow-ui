@@ -290,7 +290,8 @@ touch devices.
 
 CLAUDE.md section 3.6 requires `prefers-reduced-motion` support.
 
-Motion in Minnow answers a user action (a toggle, a hover); nothing moves on its own.
+Motion in Minnow answers a user action (a toggle, a hover); nothing moves on its own, except the
+two exceptions below.
 
 - Durations live in tokens set in `tokens.css`, so one media query covers every component.
   Components read them directly (no component duration tokens) and list the animated
@@ -316,6 +317,11 @@ Motion in Minnow answers a user action (a toggle, a hover); nothing moves on its
   which reduced motion doesn't zero: under `prefers-reduced-motion: reduce` the component stops
   the movement and fades its segment in and out instead (WCAG 2.2.2 counts a loading indicator as
   essential while nothing else can happen; remove it when loading ends).
+- **A second exception: a badge's attention motion** (badge.spec.md, decision G, approved
+  2026-12-07). Badge's pulse and bounce (`attention`) move because the page asks them to, not
+  on a user action. They read `--minnow-motion-duration-loop`, run three times (4.5s), and stop,
+  so they need no pause control (WCAG 2.2.2). Under `prefers-reduced-motion: reduce` neither
+  moves nor scales: both fade a ring in and out in place, three times.
 - Reduced motion uses `0s`, so nothing transitions at all and tests can assert
   `transitionDuration` is `0s`. No component waits for `transitionend`; one that ever does must
   not depend on it firing.

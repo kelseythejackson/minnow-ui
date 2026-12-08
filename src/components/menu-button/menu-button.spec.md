@@ -54,7 +54,7 @@ Items marked **verify** were not confirmed by fetching the source or testing for
 | Anchored popups                                       | The menu is a `popover="manual"` shown with `showAnchored()`; the three recorded engine defects apply (Firefox RTL mirroring, clipped anchors, `position-try-order` in WebKit)                                                  |
 | Select (Escape inside a modal dialog; with a tooltip) | Escape is consumed only while the menu is open; a tooltip on the button takes the first Escape                                                                                                                                  |
 | Open-state components (Select: focus leaving)         | Closing because focus leaves (Tab, a click elsewhere) is not cancelable                                                                                                                                                         |
-| Description controller                                | The button is the `[descriptionTarget]()`, so a `<minnow-tooltip>` can describe an icon-only menu button                                                                                                                        |
+| Description controller                                | The button is the `[ariaTarget]()`, so a `<minnow-tooltip>` can describe an icon-only menu button                                                                                                                               |
 | Host-role controls (Switch)                           | Items have host roles through `ElementInternals`; a WebKit focus difference on host-role elements may apply (**verify**, Stage 5)                                                                                               |
 | Checkbox, Switch (keyboard activation as `click`)     | Enter and Space on an item dispatch `click` on it, as Switch does, so per-item `click` listeners work for keyboard users                                                                                                        |
 
@@ -288,7 +288,7 @@ a button (decision H). New component tokens, with semantic fallbacks:
   `<div part="menu" id="menu" role="menu" aria-labelledby="button" popover="manual">` with the
   default slot, shown with `showAnchored()` (block end, start-aligned, scrolling) while `open`.
   `open` never stays true while `disabled`; disabling closes it without events. The button is
-  the `[descriptionTarget]()`.
+  the `[ariaTarget]()`.
 - **`minnow-menu-item`:** role `menuitem` / `menuitemcheckbox` / `menuitemradio` from `type`
   (an unknown type is `menuitem`), `ariaChecked` for checkbox and radio items, `ariaDisabled`,
   all through `ElementInternals` from a module function. Checkbox and radio items render an
@@ -471,7 +471,7 @@ Firefox, and WebKit; the full suite is 788 in each engine.
 - Removed while open, the menu leaves the top layer and outside presses no longer reach it;
   added back, it shows again.
 - Inside another component's shadow root: keys, focus, and Escape work.
-- A `<minnow-tooltip>` describes the button (`[descriptionTarget]()`).
+- A `<minnow-tooltip>` describes the button (`[ariaTarget]()`).
 - axe in the dark theme, RTL, with hints and `keyshortcuts`, with an unnamed group, and inside a
   modal dialog.
 

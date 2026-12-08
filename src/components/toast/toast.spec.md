@@ -3,9 +3,9 @@
 **Status:** Approved 2026-12-07 (Stage 2), amended 2026-12-07 by Stage 2b (amendments V1–V2,
 below); Stage 2b done (`toast.visual.md`); Stage 3 done (scaffold, below); Stage 4 done (semantics,
 below); Stage 5 done (keyboard and focus, below); Stage 6 done (styling, below); Stage 7 done
-(tests, below); Stage 8 done (documentation, below); Stage 9 in progress
-(test page and plan ready, below; manual pass and screen readers to run); amendment S1 (2.4.11) approved
-and built, below
+(tests, below); Stage 8 done (documentation, below); Stage 9 in progress (test page and plan
+ready, below; manual pass and screen readers to run); amendment S1 (2.4.11) approved and built,
+below; Stage 10 pre-review done, below (Stage 10 not started)
 **Approval:** Kelsey Jackson, 2026-12-07, in chat: "Approve as drafted" (decisions A–J, each the
 recommended option).
 **Requested:** 2026-12-07 (`/component-spec-audit toast`). Backlog row 38 (CLAUDE.md section 9):
@@ -776,6 +776,38 @@ runs in a row. Typecheck, build, and ESLint pass; Prettier flags only
     toasts, F8 goes to the first region whose toasts are shown (later regions skip a key
     already handled), and their stacks overlap in the corner.
   - The docs say to use one region per page, and the page says why it has several.
+
+## Pre-review: Stage 10 checklist (2026-12-07)
+
+Requested in chat on 2026-12-07 ("Do the pre-review") while Stage 9 is unrun. **This is not Stage
+10:** that starts once Stage 9's results are recorded, and this checklist is run again then.
+Reviewed: commit `71ff206` ("toast"); Toast's files are unchanged since.
+
+| Item (CLAUDE.md section 8)                                                          | Status                  | Evidence                                                                                                                                                                                                                                                                                                                                                                                       |
+| ----------------------------------------------------------------------------------- | ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Spec links the APG pattern; deviations are listed with reasons                      | Pass                    | No APG pattern exists (checked 2026-12-07); the parts link Alert, Button, and Landmark regions; Deviations table                                                                                                                                                                                                                                                                               |
+| Visual spec approved; the built styles match it, or differences are recorded in it  | Pass                    | Stage 2b approved; differences in Stage 6 results; amendment S1 noted in `toast.visual.md` 6.4                                                                                                                                                                                                                                                                                                 |
+| Semantics follow the placement rule; no unnecessary ARIA                            | Pass, with one question | The region is a native `<section>` and the close button a native `<button>` in the shadow root; nothing on the hosts (tested). The live role sits on a shadow wrapper around slotted content, so the actions stay out of the announcement (decision C). None of CLAUDE.md 3.3's branches names that case, as Table and Link are named. **For the reviewer:** add it to 3.3 as an approved case |
+| Every APG key is implemented and tested                                             | Pass                    | No APG keyboard table; every key in the spec's table (F8, Escape, Tab and Shift+Tab, Enter and Space) has named tests (Stage 7 mapping)                                                                                                                                                                                                                                                        |
+| Focus is visible, never lost, and restored where required                           | Pass                    | Focus ring tested; focus after a close (next, previous, hotkey origin, entry origin), through moves into and out of dialogs (WebKit included), and the focused-toast rule of amendment S1, all tested in three engines                                                                                                                                                                         |
+| axe passes for every state and variant in Chromium, Firefox, WebKit                 | Pass                    | Every tone, heading, actions, assertive, queued, paused, no toast, outside a region, right-to-left, modal dialog, dark theme                                                                                                                                                                                                                                                                   |
+| Screen reader results recorded for the full matrix                                  | **Open**                | Stage 9: 0 of 54 rows recorded. S1 (is the message spoken at all) can change decision C                                                                                                                                                                                                                                                                                                        |
+| Only tokens in styles; parts documented; forced-colors, RTL, reduced motion checked | Pass; manual part open  | Every value is a token, except `100%` in a `calc()` and the `40em` breakpoint, which a media query can't read from a token (the utilities' `sm`). Parts and 21 tokens are documented. Forced colors, right-to-left, and reduced motion are tested. A real Windows contrast theme is a Stage 9 check                                                                                            |
+| Works in plain HTML with no framework; form behavior tested if applicable           | Pass                    | The docs examples and `toast-example.html` are plain HTML, run in three engines with no console errors; not form-associated                                                                                                                                                                                                                                                                    |
+| JSDoc complete; manifest regenerated; docs page has examples for all states         | Pass                    | Every public item is in the manifest and on the site page (checked). `queued`, `in-dialog`, and the tones have live examples; `paused` and `flipped` are described, not shown (flipped needs a 320px window; the test page's "phone" section shows it)                                                                                                                                         |
+| No breaking change to public API, parts, or tokens without a changelog entry        | Pass                    | New elements; the shared changes only add things: Alert's internals moved to `live-reveal.ts` and `tone-icons.ts` (its tests pass), Dialog's `toasts` slot is package-internal (not in the manifest), a new `--minnow-size-toast` token, and two locale terms. The repository has no changelog file                                                                                            |
+| Section 5 updated with any new difficulty                                           | Pass                    | The Toast row covers the modal-dialog moves, focus through moves, Chromium's late `close`, the closing motion, and the 2.4.11 move; the Random Content row names `pause.ts`; the All (testing) row adds axe during a fade                                                                                                                                                                      |
+
+**Re-checked on the current tree** (with the separate Popover and Drawer work in progress in the
+same checkout, which renames the shared `descriptionTarget` hook to `ariaTarget`): typecheck
+passes. Toast, Alert, Dialog, Carousel, and Random Content pass 294 tests in each engine.
+
+**Left before Stage 10 can pass:**
+
+1. Stage 9: the screen reader matrix and the cross-browser checklist, including the Windows
+   contrast theme and S16's scroll check for amendment S1.
+2. The reviewer's answer on CLAUDE.md 3.3 (above).
+3. Re-run this checklist, then the reviewer's approval.
 
 ## Spec readiness: 7/10
 

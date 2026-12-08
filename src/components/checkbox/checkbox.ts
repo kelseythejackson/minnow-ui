@@ -3,7 +3,7 @@ import { customElement, property } from 'lit/decorators.js';
 import { live } from 'lit/directives/live.js';
 import type { PropertyValues } from 'lit';
 import { CheckedStateMixin } from '../../internal/checked-state.js';
-import { descriptionTarget } from '../../internal/describedby-controller.js';
+import { ariaTarget } from '../../internal/describedby-controller.js';
 import { styles } from './checkbox.styles.js';
 
 /**
@@ -172,7 +172,7 @@ export class MinnowCheckbox extends CheckedStateMixin(LitElement) {
    * (src/internal/describedby-controller.ts): descriptions such as a `minnow-tooltip` attach to
    * the inner native checkbox, which is the element with the checkbox role.
    */
-  [descriptionTarget](): Element | null {
+  [ariaTarget](): Element | null {
     return this.input;
   }
 

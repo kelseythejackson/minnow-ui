@@ -294,7 +294,7 @@ the limit. Nothing as `role` / `aria-*` attributes on the host.
   registry, its tests' French translation, `docs/localization.spec.md`, and the docs site's term
   table; `countFormatter` overrides all three texts for one field.
 - **Also added:** `validationTarget()` (required, read-only, disabled, `minlength`, `maxlength` on
-  the inner textarea), the `[descriptionTarget]()` hook for `<minnow-tooltip>`, and the selection
+  the inner textarea), the `[ariaTarget]()` hook for `<minnow-tooltip>`, and the selection
   API (as Input).
 - **Addition to the approved API:** a `status` part for the live region, as Combobox has, since
   every structural shadow element gets a part (CLAUDE.md section 4).

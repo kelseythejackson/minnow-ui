@@ -560,6 +560,32 @@ export const components = [
     preview: null,
   },
   {
+    name: 'popover',
+    title: 'Popover',
+    group: 'Overlays',
+    summary:
+      'A non-modal panel of content and controls next to the button that opens it; closes on Escape, a press outside, or focus leaving.',
+    pattern: {
+      name: 'None; Disclosure for the button, Dialog for the panel',
+      url: 'https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/',
+    },
+    native: 'A popover in the top layer; popovertarget can’t reach a button inside a component',
+    forms: 'None; controls inside belong to their own form',
+    keys: [
+      [['Enter'], 'On the button: opens the panel and moves focus in; closes it when open'],
+      [['Space'], 'The same as Enter'],
+      [['Escape'], 'Closes the panel; focus goes back to the button'],
+      [['Tab'], 'Through the panel’s controls; past the last one it leaves and closes'],
+    ],
+    semantics: [
+      ['Role', 'dialog, not modal, on the panel'],
+      ['Name', 'Its heading, or label'],
+      ['Button', 'aria-expanded true or false, and aria-controls pointing at the popover'],
+      ['Focus', 'Into the panel on open; back to the button on close'],
+    ],
+    preview: null,
+  },
+  {
     name: 'dialog',
     title: 'Dialog',
     group: 'Overlays',
@@ -578,6 +604,33 @@ export const components = [
       ['Role', 'dialog, modal, from a native <dialog> in the shadow root'],
       ['Name', 'The slotted heading, or the label property'],
       ['Close button', 'A native <button>, named “Close” (close-label)'],
+      ['Page behind', 'Inert: not clickable, focusable, or read while open'],
+    ],
+    preview: null,
+  },
+  {
+    name: 'drawer',
+    title: 'Drawer',
+    group: 'Overlays',
+    summary:
+      'A modal panel that slides in from an edge of the screen, for navigation, filters, or details.',
+    pattern: {
+      name: 'Dialog (Modal)',
+      url: 'https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/',
+    },
+    native: '<dialog> with showModal(), which it wraps, pinned to an edge',
+    forms: 'A form with method="dialog" inside closes it with the submit button’s value',
+    keys: [
+      [['Tab', 'Shift+Tab'], 'Moves through the drawer’s controls; never reaches the page behind'],
+      [['Escape'], 'Closes the drawer; focus returns to what opened it'],
+    ],
+    semantics: [
+      ['Role', 'dialog, modal, from a native <dialog> in the shadow root'],
+      ['Name', 'The slotted heading, or the label property'],
+      [
+        'Placement',
+        'Visual only: start, end, top, or bottom; start and end follow the text direction',
+      ],
       ['Page behind', 'Inert: not clickable, focusable, or read while open'],
     ],
     preview: null,
@@ -980,38 +1033,54 @@ export const components = [
     preview:
       '<minnow-tag-group label="Filters"><minnow-tag removable>Colour: red</minnow-tag><minnow-tag removable variant="info">Size: M</minnow-tag></minnow-tag-group>',
   },
-];
-
-/** Planned components, in build order (docs/backlog.md, "Build order"). */
-export const planned = [
-  {
-    name: 'popover',
-    title: 'Popover',
-    pattern: 'Disclosure (a non-modal panel)',
-    url: 'https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/',
-    note: 'A panel anchored to its trigger, closed by Escape or a click outside',
-  },
-  {
-    name: 'drawer',
-    title: 'Drawer',
-    pattern: 'Dialog (Modal)',
-    url: 'https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/',
-    note: 'A panel that slides in from an edge of the screen',
-  },
   {
     name: 'badge',
     title: 'Badge',
-    pattern: 'None (status text)',
-    url: 'https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html',
-    note: 'A short status or count label that isn’t color alone',
+    group: 'Content',
+    summary:
+      'A small label for a count or a short status, in the shared tones, read as part of whatever it sits in.',
+    pattern: {
+      name: 'None (status text that isn’t colour alone)',
+      url: 'https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html',
+    },
+    native: 'None; a <span> is the baseline',
+    forms: 'None; it has no value',
+    keys: [[['Tab'], 'Never stops on a badge; it isn’t focusable']],
+    semantics: [
+      ['Role', 'None; its text becomes part of the button, heading, or cell it’s in'],
+      ['Name', 'The label attribute, read instead of what’s shown (“125 unread” for “99+”)'],
+      ['Dot', 'Shows no text; its content or label is read'],
+      ['Changes', 'Not announced; the page announces the ones that matter'],
+    ],
+    preview:
+      '<minnow-badge variant="info">Beta</minnow-badge> <minnow-badge variant="danger" solid count="125" label="125 unread"></minnow-badge> <minnow-badge variant="success" dot label="online"></minnow-badge>',
   },
   {
     name: 'avatar',
     title: 'Avatar',
-    pattern: 'None (an image with a text alternative)',
-    url: 'https://www.w3.org/WAI/tutorials/images/',
-    note: 'A person’s picture, or their initials when there isn’t one',
+    group: 'Content',
+    summary:
+      'A person’s or team’s picture, with their initials while it loads or when there isn’t one, named once in every state.',
+    pattern: {
+      name: 'None (an image with a text alternative)',
+      url: 'https://www.w3.org/WAI/tutorials/images/',
+    },
+    native: '<img>, with a fallback and initials it doesn’t have',
+    forms: 'None; it has no value',
+    keys: [[['Tab'], 'Never stops on an avatar; it isn’t focusable']],
+    semantics: [
+      ['Role', 'img when named, on the shadow wrapper; none when decorative'],
+      ['Name', 'The label attribute, the same while loading, loaded, or broken'],
+      ['Decorative', 'No label: nothing is exposed, so a name written beside it isn’t read twice'],
+      ['Badge', 'A slotted badge is read after the name (“Ana Silva, Online”)'],
+    ],
+    preview:
+      '<minnow-avatar label="Ana Silva"></minnow-avatar> <minnow-avatar label="Design team" shape="square"></minnow-avatar> <minnow-avatar label="Bo Li"><minnow-badge slot="badge" dot variant="success" label="Online"></minnow-badge></minnow-avatar>',
   },
+];
+
+/** Planned components, in build order (docs/backlog.md, "Build order"). */
+export const planned = [
   {
     name: 'icon',
     title: 'Icon',

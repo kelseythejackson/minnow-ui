@@ -149,7 +149,7 @@ async function setup(extra = '') {
         for="trigger"
         hover-delay="50"
         close-delay="50"
-        .placement=${'block-end'}
+        .placement=${'bottom'}
         >Saves the draft</minnow-tooltip
       >
       <input id="other" />
@@ -656,7 +656,7 @@ describe('minnow-tooltip', () => {
         <div style="block-size: 200px; overflow: auto; margin: 100px 200px">
           <div style="block-size: 60px"></div>
           <button id="t">Save</button>
-          <minnow-tooltip for="t" placement="inline-end">Saves the draft</minnow-tooltip>
+          <minnow-tooltip for="t" placement="end">Saves the draft</minnow-tooltip>
           <div style="block-size: 1000px"></div>
         </div>
       `);
@@ -681,7 +681,7 @@ describe('minnow-tooltip', () => {
         <div style="block-size: 200px; overflow: auto; margin: 100px 200px">
           <div style="block-size: 60px"></div>
           <button id="t">Save</button>
-          <minnow-tooltip for="t" placement="inline-end">Saves the draft</minnow-tooltip>
+          <minnow-tooltip for="t" placement="end">Saves the draft</minnow-tooltip>
           <div style="block-size: 1000px"></div>
         </div>
       `);
@@ -934,7 +934,7 @@ describe('minnow-tooltip', () => {
       const wrapper = await fixture<HTMLDivElement>(html`
         <div style="padding: 80px">
           <minnow-button id="t">Save</minnow-button>
-          <minnow-tooltip for="t" placement="block-end">Saves the draft</minnow-tooltip>
+          <minnow-tooltip for="t" placement="bottom">Saves the draft</minnow-tooltip>
         </div>
       `);
       const button = wrapper.querySelector<MinnowButton>('minnow-button')!;
@@ -993,7 +993,7 @@ describe('minnow-tooltip', () => {
     const rect = (el: Element) => el.getBoundingClientRect();
 
     /** An open tooltip on a trigger placed in the middle of the viewport. */
-    async function openTip(placement = 'block-start', dir = 'ltr', text = 'Saves the draft') {
+    async function openTip(placement = 'top', dir = 'ltr', text = 'Saves the draft') {
       const wrapper = await fixture<HTMLDivElement>(html`
         <div
           dir=${dir}
@@ -1051,7 +1051,7 @@ describe('minnow-tooltip', () => {
       expect(contrast(cs.borderTopColor, 'rgb(255, 255, 255)')).to.be.at.least(3);
     });
 
-    it('sits above the trigger by the offset, centred on it (block-start)', async () => {
+    it('sits above the trigger by the offset, centred on it (top)', async () => {
       const { tip, trigger } = await openTip();
       const [t, b] = [rect(trigger), rect(base(tip))];
       await expect(Math.round(t.top - b.bottom)).to.equal(4);
@@ -1060,25 +1060,25 @@ describe('minnow-tooltip', () => {
 
     it('each placement puts it on that side, with the offset', async () => {
       const gaps: Record<string, number> = {};
-      for (const placement of ['block-end', 'inline-start', 'inline-end']) {
+      for (const placement of ['bottom', 'start', 'end']) {
         const { tip, trigger } = await openTip(placement);
         const [t, b] = [rect(trigger), rect(base(tip))];
         gaps[placement] = Math.round(
-          placement === 'block-end'
+          placement === 'bottom'
             ? b.top - t.bottom
-            : placement === 'inline-start'
+            : placement === 'start'
               ? t.left - b.right
               : b.left - t.right,
         );
         tip.hide();
       }
-      await expect(gaps).to.deep.equal({ 'block-end': 4, 'inline-start': 4, 'inline-end': 4 });
+      await expect(gaps).to.deep.equal({ bottom: 4, start: 4, end: 4 });
     });
 
-    it('RTL page: inline-end is on the left', async () => {
+    it('RTL page: end is on the left', async () => {
       document.documentElement.dir = 'rtl';
       try {
-        const { tip, trigger } = await openTip('inline-end', 'rtl');
+        const { tip, trigger } = await openTip('end', 'rtl');
         await expect(Math.round(rect(trigger).left - rect(base(tip)).right)).to.equal(4);
       } finally {
         document.documentElement.removeAttribute('dir');
@@ -1089,7 +1089,7 @@ describe('minnow-tooltip', () => {
     // anchored popover mirrored to the far side. This asserts the defect in Firefox so a fix is
     // noticed; Chromium and WebKit must place it correctly.
     it('RTL section in an LTR page: correct in Chromium and WebKit; known defect in Firefox', async () => {
-      const { tip, trigger } = await openTip('inline-end', 'rtl');
+      const { tip, trigger } = await openTip('end', 'rtl');
       const gap = Math.round(rect(trigger).left - rect(base(tip)).right);
       if (navigator.userAgent.includes('Firefox')) {
         await expect(gap).to.not.equal(4);
@@ -1113,7 +1113,7 @@ describe('minnow-tooltip', () => {
     });
 
     it('wraps long text at the maximum inline size (reflow)', async () => {
-      const { tip } = await openTip('block-start', 'ltr', 'word '.repeat(80));
+      const { tip } = await openTip('top', 'ltr', 'word '.repeat(80));
       const b = rect(base(tip));
       expect(b.width).to.be.at.most(320);
       expect(b.height).to.be.above(40);

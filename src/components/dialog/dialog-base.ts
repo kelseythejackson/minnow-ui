@@ -1,7 +1,8 @@
 import { LitElement, html, nothing } from 'lit';
-import type { PropertyValues } from 'lit';
+import type { CSSResultGroup, PropertyValues } from 'lit';
 import { property, state } from 'lit/decorators.js';
 import { enterModalLayer, leaveModalLayer } from '../../internal/modal-layer.js';
+import { isTabbable } from '../../internal/focusable.js';
 import { LocalizeController } from '../../internal/localize.js';
 import { OpenContractMixin, type MinnowOpenEventDetail } from '../../internal/open-contract.js';
 import { styles } from './dialog.styles.js';
@@ -16,18 +17,6 @@ export interface MinnowDialogCloseEventDetail extends MinnowOpenEventDetail {
 export interface MinnowDialogCloseEventDetail extends MinnowOpenEventDetail {
   /** The value of the button that closed it (from a `method="dialog"` form), or `''`. */
   returnValue: string;
-}
-
-/** Elements that are in the Tab order by default (tabindex="-1" opts them out). */
-const TABBABLE =
-  'a[href], area[href], button, input:not([type="hidden"]), select, textarea, summary, ' +
-  'iframe, [contenteditable=""], [contenteditable="true"], [tabindex]';
-
-/** Whether `el` could take focus from Tab: native tabbables, and hosts that delegate focus. */
-function isTabbable(el: Element): boolean {
-  if (el.getAttribute('tabindex') === '-1') return false;
-  if (el.matches(TABBABLE)) return !(el as HTMLButtonElement).disabled;
-  return el.shadowRoot?.delegatesFocus === true;
 }
 
 /** Name warnings are logged once per page for each element type, not once per dialog. */
@@ -61,7 +50,7 @@ function dispatchClose(
  * own API. Subclasses adjust it through the protected hooks below.
  */
 export class MinnowDialogBase extends OpenContractMixin(LitElement) {
-  static override styles = styles;
+  static override styles: CSSResultGroup = styles;
 
   /** Which closes the native dialog allows: `closerequest` (Escape), or `any` (also the backdrop). */
   protected closedByValue(): 'any' | 'closerequest' {

@@ -322,15 +322,15 @@ hover or focus moving (it was).
 
 ### Properties and attributes
 
-| Property     | Attribute     | Type                                                             | Default         | Reflects      | Native equivalent | Description                                                                             |
-| ------------ | ------------- | ---------------------------------------------------------------- | --------------- | ------------- | ----------------- | --------------------------------------------------------------------------------------- |
-| `htmlFor`    | `for`         | `string`                                                         | `''`            | Yes           | `label.htmlFor`   | ID of the trigger, in the same tree                                                     |
-| `trigger`    | none          | `Element \| null`                                                | `null`          | n/a           | none              | The trigger element; wins over `for`. Read it to get the resolved trigger               |
-| `open`       | `open`        | `boolean`                                                        | `false`         | Yes           | `details.open`    | Whether the tooltip is shown. Open contract rule 1                                      |
-| `placement`  | `placement`   | `'block-start' \| 'block-end' \| 'inline-start' \| 'inline-end'` | `'block-start'` | Yes (styling) | none              | Preferred side, in logical terms; flips when there is no room                           |
-| `hoverDelay` | `hover-delay` | `number` (ms)                                                    | `500`           | No            | none              | Delay before a hover opens it (decision D)                                              |
-| `focusDelay` | `focus-delay` | `number` (ms)                                                    | `0`             | No            | none              | Delay before keyboard focus opens it (decision D)                                       |
-| `closeDelay` | `close-delay` | `number` (ms)                                                    | `150`           | No            | none              | Grace period after the pointer leaves, so it can move onto the tooltip (B3; decision D) |
+| Property     | Attribute     | Type                                    | Default | Reflects      | Native equivalent | Description                                                                                      |
+| ------------ | ------------- | --------------------------------------- | ------- | ------------- | ----------------- | ------------------------------------------------------------------------------------------------ |
+| `htmlFor`    | `for`         | `string`                                | `''`    | Yes           | `label.htmlFor`   | ID of the trigger, in the same tree                                                              |
+| `trigger`    | none          | `Element \| null`                       | `null`  | n/a           | none              | The trigger element; wins over `for`. Read it to get the resolved trigger                        |
+| `open`       | `open`        | `boolean`                               | `false` | Yes           | `details.open`    | Whether the tooltip is shown. Open contract rule 1                                               |
+| `placement`  | `placement`   | `'top' \| 'bottom' \| 'start' \| 'end'` | `'top'` | Yes (styling) | none              | Preferred side; `start` / `end` follow the direction; flips when there is no room (amendment P1) |
+| `hoverDelay` | `hover-delay` | `number` (ms)                           | `500`   | No            | none              | Delay before a hover opens it (decision D)                                                       |
+| `focusDelay` | `focus-delay` | `number` (ms)                           | `0`     | No            | none              | Delay before keyboard focus opens it (decision D)                                                |
+| `closeDelay` | `close-delay` | `number` (ms)                           | `150`   | No            | none              | Grace period after the pointer leaves, so it can move onto the tooltip (B3; decision D)          |
 
 Methods: `show()`, `hide()`, `toggle(force?)` (open contract rule 6).
 
@@ -488,13 +488,13 @@ which cannot run screen readers. Every "Actual" and "Result" cell is for the hum
    <div style="block-size: 8rem; overflow: auto; border: 1px solid">
      <p style="margin-block: 3rem">
        <button type="button" id="sr-scroll">Inside a scroll box</button>
-       <minnow-tooltip for="sr-scroll" placement="inline-end">Scroll the box.</minnow-tooltip>
+       <minnow-tooltip for="sr-scroll" placement="end">Scroll the box.</minnow-tooltip>
      </p>
      <div style="block-size: 20rem"></div>
    </div>
    <div dir="rtl" lang="ar">
      <button type="button" id="sr-mixed">إرسال</button>
-     <minnow-tooltip for="sr-mixed" placement="inline-end">يرسل الرسالة الآن.</minnow-tooltip>
+     <minnow-tooltip for="sr-mixed" placement="end">يرسل الرسالة الآن.</minnow-tooltip>
    </div>
    ```
 
@@ -650,3 +650,14 @@ often off-screen (Flagged risks; known defect, no workaround). Found by an autom
 Stage 6; the manual RTL row above is still to be checked. Firefox and Safari: B7, a tooltip whose trigger
 is scrolled out of its scroll container stays shown (Flagged risks; known defect, no workaround).
 Found by an automated test in Stage 7.
+
+## Amendment P1 (2026-12-07): placement words
+
+Approved by Kelsey Jackson, 2026-12-07, in chat ("apply this placement language to tooltip and
+popover"), following drawer.spec.md decision B. `placement` takes `top | bottom | start | end`;
+the default is `top` (was `block-start`). `start` and `end` are the inline sides and follow the writing
+direction; `top` and `bottom` are the block sides. Behavior is unchanged: the public word maps to
+the same logical side through `placementSide()` in `src/internal/anchored-popup.ts`, and the
+shadow element's `data-placement` keeps the logical side the shared anchored-popup styles read.
+The old words are not accepted: the package is unreleased (0.0.0), so there is no release to
+carry both names (CLAUDE.md section 6). Tooltip's tests, docs, and manifest use the new words.

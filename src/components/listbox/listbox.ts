@@ -3,7 +3,7 @@ import type { PropertyValues, TemplateResult } from 'lit';
 import { customElement, property, state } from 'lit/decorators.js';
 import { FormControlMixin } from '../../internal/form-control.js';
 import type { FormValue } from '../../internal/form-control.js';
-import { descriptionTarget } from '../../internal/describedby-controller.js';
+import { ariaTarget } from '../../internal/describedby-controller.js';
 import {
   edgeEnabledIndex,
   nextEnabledIndex,
@@ -241,7 +241,7 @@ export class MinnowListbox extends FormControlMixin(LitElement) {
   }
 
   /** @internal Description target for `<minnow-tooltip>`: the listbox. */
-  [descriptionTarget](): Element | null {
+  [ariaTarget](): Element | null {
     return this.listbox;
   }
 

@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Popover test page</title>
+    <link rel="stylesheet" href="/src/tokens/tokens.css" />
+    <link rel="stylesheet" href="/src/utilities/layout.css" />
+    <link rel="stylesheet" href="/src/utilities/style.css" />
+    <style>
+      body {
+        font-family: system-ui, sans-serif;
+        line-height: 1.5;
+        margin: 0;
+        padding: 1rem;
+        color: var(--minnow-color-text);
+        background: var(--minnow-color-surface);
+      }
+      main {
+        max-inline-size: 48rem;
+        margin-inline: auto;
+      }
+      .stage9-example {
+        margin-block: 2rem;
+        padding-block-start: 1rem;
+        border-block-start: 1px solid var(--minnow-color-border-subtle);
+      }
+      .stage9-label {
+        font-size: 1.25rem;
+        margin: 0 0 0.75rem;
+      }
+    </style>
+    <script type="importmap">
+      {
+        "imports": {
+          "lit": "/node_modules/lit/index.js",
+          "lit/": "/node_modules/lit/",
+          "lit-html": "/node_modules/lit-html/lit-html.js",
+          "lit-html/": "/node_modules/lit-html/",
+          "lit-element/": "/node_modules/lit-element/",
+          "@lit/reactive-element": "/node_modules/@lit/reactive-element/reactive-element.js",
+          "@lit/reactive-element/": "/node_modules/@lit/reactive-element/"
+        }
+      }
+    </script>
+    <script type="module" src="/dist/index.js"></script>
+  </head>
+  <body>
+    <main>
+      <h1>Popover test page</h1>
+      <p>
+        Stage 9 test page, generated from
+        <code>src/components/popover/popover.docs.md</code>. Scenarios and steps:
+        <code>src/components/popover/popover.spec.md</code>, "Screen reader results". Serve the
+        repository root after <code>npm run build</code>.
+      </p>
+      <p>
+        <label
+          >Theme
+          <select id="stage9-theme">
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+          </select></label
+        >
+      </p>
+      <script>
+        document
+          .querySelector('#stage9-theme')
+          .addEventListener('change', (e) =>
+            document.documentElement.setAttribute('data-minnow-theme', e.target.value),
+          );
+      </script>
+      <p><input aria-label="Start here" /></p>
+      <section class="stage9-example" aria-labelledby="ex-default">
+        <h2 class="stage9-label" id="ex-default">Example: default</h2>
+        <minnow-button id="filters-trigger">Filters</minnow-button>
+        <minnow-popover for="filters-trigger" id="filters-popover">
+          <h3 slot="heading" style="margin: 0">Filter results</h3>
+          <div class="mn-stack mn-gap--2">
+            <minnow-checkbox checked>In stock</minnow-checkbox>
+            <minnow-checkbox>On sale</minnow-checkbox>
+            <minnow-checkbox>Free delivery</minnow-checkbox>
+            <minnow-button id="filters-done" variant="primary">Done</minnow-button>
+          </div>
+        </minnow-popover>
+        <script>
+          document
+            .querySelector('#filters-done')
+            .addEventListener('click', () => document.querySelector('#filters-popover').hide());
+        </script>
+      </section>
+      <section class="stage9-example" aria-labelledby="ex-toggletip">
+        <h2 class="stage9-label" id="ex-toggletip">Example: toggletip</h2>
+        <div class="mn-cluster mn-gap--2">
+          Delivery estimate: 2–4 days
+          <minnow-button id="estimate-trigger" size="s">What's this?</minnow-button>
+          <minnow-popover for="estimate-trigger" label="About delivery estimates">
+            <p style="margin: 0">
+              Estimates count working days from dispatch.
+              <a href="#delivery">Delivery times by region</a>
+            </p>
+          </minnow-popover>
+        </div>
+      </section>
+      <section class="stage9-example" aria-labelledby="ex-share">
+        <h2 class="stage9-label" id="ex-share">Example: share</h2>
+        <minnow-button id="share-trigger">Share</minnow-button>
+        <minnow-popover for="share-trigger">
+          <h3 slot="heading" style="margin: 0">Share this page</h3>
+          <div class="mn-stack mn-gap--2">
+            <minnow-input
+              id="share-link"
+              label="Link"
+              readonly
+              value="https://example.com/p/42"
+            ></minnow-input>
+            <minnow-copy-button from="share-link">Copy link</minnow-copy-button>
+          </div>
+        </minnow-popover>
+      </section>
+      <section class="stage9-example" aria-labelledby="ex-native-trigger">
+        <h2 class="stage9-label" id="ex-native-trigger">Example: native-trigger</h2>
+        <button id="native-trigger" type="button">Options</button>
+        <minnow-popover for="native-trigger" label="Options">
+          <div class="mn-stack mn-gap--2">
+            <label><input type="checkbox" /> Compact rows</label>
+            <label><input type="checkbox" checked /> Show images</label>
+          </div>
+        </minnow-popover>
+      </section>
+      <section class="stage9-example" aria-labelledby="ex-placement">
+        <h2 class="stage9-label" id="ex-placement">Example: placement</h2>
+        <div class="mn-cluster mn-gap--2">
+          <minnow-button id="place-above">Above</minnow-button>
+          <minnow-popover for="place-above" placement="top" label="Above">
+            <p style="margin: 0">Shown above the button.</p>
+          </minnow-popover>
+          <minnow-button id="place-start">Start</minnow-button>
+          <minnow-popover for="place-start" placement="start" label="Start">
+            <p style="margin: 0">Shown before the button.</p>
+          </minnow-popover>
+          <minnow-button id="place-end">End</minnow-button>
+          <minnow-popover for="place-end" placement="end" label="End">
+            <p style="margin: 0">Shown after the button.</p>
+          </minnow-popover>
+        </div>
+      </section>
+      <section class="stage9-example" aria-labelledby="ex-events">
+        <h2 class="stage9-label" id="ex-events">Example: events</h2>
+        <div class="mn-stack mn-gap--2">
+          <div>
+            <minnow-button id="events-trigger">Notifications</minnow-button>
+            <minnow-popover for="events-trigger" id="events-popover" label="Notifications">
+              <p style="margin: 0">No new notifications. <a href="#settings">Settings</a></p>
+            </minnow-popover>
+          </div>
+          <output id="events-log">Closed</output>
+        </div>
+        <script>
+          {
+            const popover = document.querySelector('#events-popover');
+            const log = document.querySelector('#events-log');
+            popover.addEventListener('minnow-open', () => (log.textContent = 'Open'));
+            popover.addEventListener(
+              'minnow-close',
+              (event) => (log.textContent = `Closed (cause: ${event.detail.cause})`),
+            );
+          }
+        </script>
+      </section>
+      <section class="stage9-example" aria-labelledby="ex-keep-open">
+        <h2 class="stage9-label" id="ex-keep-open">Example: keep-open</h2>
+        <minnow-button id="note-trigger">Add a note</minnow-button>
+        <minnow-popover for="note-trigger" id="note-popover" label="Add a note">
+          <label for="note-text">Note</label>
+          <textarea id="note-text" rows="3" style="display: block; inline-size: 100%"></textarea>
+        </minnow-popover>
+        <script>
+          document
+            .querySelector('#note-popover')
+            .addEventListener('minnow-before-close', (event) => {
+              if (event.detail.cause === 'outside') event.preventDefault();
+            });
+        </script>
+      </section>
+      <section class="stage9-example" aria-labelledby="ex-from-code">
+        <h2 class="stage9-label" id="ex-from-code">Example: from-code</h2>
+        <div class="mn-cluster mn-gap--2">
+          <minnow-button id="tour-trigger">Help</minnow-button>
+          <minnow-popover for="tour-trigger" id="tour-popover" label="Getting started">
+            <p style="margin: 0">New here? <a href="#guide">Read the guide</a>.</p>
+          </minnow-popover>
+          <minnow-button id="tour-open" variant="primary">Show help and focus it</minnow-button>
+        </div>
+        <script>
+          document.querySelector('#tour-open').addEventListener('click', async () => {
+            const popover = document.querySelector('#tour-popover');
+            popover.show();
+            await popover.updateComplete;
+            popover.focus();
+          });
+        </script>
+      </section>
+      <section class="stage9-example" aria-labelledby="ex-long">
+        <h2 class="stage9-label" id="ex-long">Example: long</h2>
+        <minnow-button id="terms-trigger">Terms</minnow-button>
+        <minnow-popover for="terms-trigger">
+          <h3 slot="heading" style="margin: 0">Terms of the offer</h3>
+          <p style="margin-block-start: 0">
+            The offer applies to orders placed between 1 and 31 December. One use per customer.
+          </p>
+          <p>Discounts apply to the item price before delivery, and can't be exchanged for cash.</p>
+          <p>Items returned within 30 days are refunded at the price paid after the discount.</p>
+          <p>The offer can't be combined with other codes, gift cards, or staff discounts.</p>
+          <p style="margin-block-end: 0">We may end the offer early if stock runs out.</p>
+        </minnow-popover>
+      </section>
+      <section class="stage9-example" aria-labelledby="ex-in-dialog">
+        <h2 class="stage9-label" id="ex-in-dialog">Example: in-dialog</h2>
+        <minnow-button id="dialog-open">Edit profile</minnow-button>
+        <minnow-dialog id="profile-dialog" label="Edit profile">
+          <div class="mn-cluster mn-gap--2">
+            <minnow-input label="Display name" value="Sam"></minnow-input>
+            <minnow-button id="name-help" size="s">Rules</minnow-button>
+            <minnow-popover for="name-help" label="Name rules">
+              <p style="margin: 0">2 to 30 characters. Letters, numbers, and spaces.</p>
+            </minnow-popover>
+          </div>
+        </minnow-dialog>
+        <script>
+          document
+            .querySelector('#dialog-open')
+            .addEventListener('click', () => document.querySelector('#profile-dialog').show());
+        </script>
+      </section>
+      <section class="stage9-example" aria-labelledby="ex-narrow">
+        <h2 class="stage9-label" id="ex-narrow">Example: narrow</h2>
+        <div style="inline-size: 100%; display: flex; justify-content: space-between">
+          <minnow-button id="edge-start" size="s">Start edge</minnow-button>
+          <minnow-popover for="edge-start" label="Start edge">
+            <p style="margin: 0">
+              A longer sentence that fills the panel to its widest, to show where it stops.
+            </p>
+          </minnow-popover>
+          <minnow-button id="edge-end" size="s">End edge</minnow-button>
+          <minnow-popover for="edge-end" label="End edge">
+            <p style="margin: 0">
+              A longer sentence that fills the panel to its widest, to show where it stops.
+            </p>
+          </minnow-popover>
+        </div>
+      </section>
+      <section class="stage9-example" aria-labelledby="ex-rtl">
+        <h2 class="stage9-label" id="ex-rtl">Example: rtl</h2>
+        <div dir="rtl" lang="ar">
+          <minnow-button id="rtl-trigger">خيارات</minnow-button>
+          <minnow-popover for="rtl-trigger" placement="end" label="خيارات">
+            <p style="margin: 0">يظهر بعد الزر في اتجاه القراءة.</p>
+          </minnow-popover>
+        </div>
+      </section>
+      <section class="stage9-example" aria-labelledby="ex-theming-tokens">
+        <h2 class="stage9-label" id="ex-theming-tokens">Example: theming-tokens</h2>
+        <style>
+          .compact-popover {
+            --minnow-popover-padding: var(--minnow-space-3);
+            --minnow-popover-radius: var(--minnow-radius-box);
+            --minnow-popover-max-inline-size: 16rem;
+          }
+        </style>
+        <minnow-button id="compact-trigger">Compact</minnow-button>
+        <minnow-popover class="compact-popover" for="compact-trigger" label="Compact">
+          <p style="margin: 0">Less padding, smaller corners, narrower.</p>
+        </minnow-popover>
+      </section>
+      <section class="stage9-example" aria-labelledby="ex-native">
+        <h2 class="stage9-label" id="ex-native">Native baseline: popovertarget</h2>
+        <p>
+          A native <code>popover="auto"</code> opened by <code>popovertarget</code>, for comparing
+          announcements, Escape, light dismiss, and Tab order. It doesn't move focus in or name the
+          panel.
+        </p>
+        <button id="native-trigger-baseline" type="button" popovertarget="native-panel">
+          Native filters
+        </button>
+        <div id="native-panel" popover role="dialog" aria-label="Native filters">
+          <label><input type="checkbox" checked /> In stock</label><br />
+          <label><input type="checkbox" /> On sale</label>
+        </div>
+      </section>
+      <p><input aria-label="End here" /></p>
+    </main>
+  </body>
+</html>

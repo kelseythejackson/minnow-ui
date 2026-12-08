@@ -12,27 +12,28 @@
 
 /**
  * Package-internal hook. A component whose focusable element is inside its shadow root
- * implements this symbol-keyed method to return the element that should carry the description
- * (Button: its inner `<button>`; Checkbox: its inner `<input>`), or several elements when one
- * description belongs to each (Multi-Thumb Slider: both thumbs, its spec decision K). Not
- * public API.
+ * implements this symbol-keyed method to return the element that should carry ARIA written by
+ * another component (Button: its inner `<button>`; Checkbox: its inner `<input>`), or several
+ * elements when each needs it (Multi-Thumb Slider: both thumbs, its spec decision K). Two uses:
+ * a Tooltip's description, and a Popover's `aria-expanded` and `aria-controls` (renamed from
+ * `descriptionTarget` for the second use, popover.spec.md decision G). Not public API.
  */
-export const descriptionTarget = Symbol('minnow.descriptionTarget');
+export const ariaTarget = Symbol('minnow.ariaTarget');
 
 interface DescriptionTargetProvider {
-  [descriptionTarget](): Element | readonly Element[] | null;
+  [ariaTarget](): Element | readonly Element[] | null;
 }
 
 /** Every element that should carry a description for `trigger` (empty before it renders). */
 export function resolveDescriptionTargets(trigger: Element): Element[] {
   const provider = trigger as Partial<DescriptionTargetProvider>;
-  if (typeof provider[descriptionTarget] !== 'function') return [trigger];
-  const result = provider[descriptionTarget]();
+  if (typeof provider[ariaTarget] !== 'function') return [trigger];
+  const result = provider[ariaTarget]();
   if (!result) return [];
   return Array.isArray(result) ? [...(result as readonly Element[])] : [result as Element];
 }
 
-/** The (first) element that should carry a description for `trigger`. */
+/** The (first) element that should carry ARIA for `trigger` (a description, or a popover's state). */
 export function resolveDescriptionTarget(trigger: Element): Element | null {
   return resolveDescriptionTargets(trigger)[0] ?? null;
 }

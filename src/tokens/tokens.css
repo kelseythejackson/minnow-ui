@@ -455,12 +455,19 @@
   /* Dialogs: the default width of a modal dialog (it never outgrows the viewport) */
   --minnow-size-dialog: var(--minnow-scale-size-512);
 
+  /* Drawers: the width of a start or end drawer, and the most height of a top or bottom one (it
+     never outgrows the viewport; drawer.spec.md decision E) */
+  --minnow-size-drawer: var(--minnow-scale-size-320);
+
   /* Toasts: the width of a toast above the narrow layout (it never outgrows the viewport) */
   --minnow-size-toast: var(--minnow-scale-size-384);
 
   /* Meters: the shortest a meter's bar gets when nothing gives it a width (a native <meter> has a
      built-in width; a drawn bar doesn't) */
   --minnow-size-meter: var(--minnow-scale-size-160);
+
+  /* Avatars: the default size of an avatar, the control height (avatar.spec.md, decision H) */
+  --minnow-size-avatar: var(--minnow-scale-size-40);
 
   /* File uploads: the narrowest a file upload gets when nothing gives it a width (its width
      container gives it no width of its own); never wider than its container */
@@ -496,9 +503,10 @@
   --minnow-motion-duration-short: var(--minnow-scale-duration-120);
   --minnow-motion-duration-medium: var(--minnow-scale-duration-200);
   --minnow-motion-easing: var(--minnow-scale-easing-out);
-  /* One loop of an indicator that runs while something loads (Progress, indeterminate). The
-     exception to "nothing moves on its own"; not zeroed under reduced motion, where the
-     component swaps its movement for a fade instead. */
+  /* One loop of an indicator that runs while something loads (Progress, indeterminate), and one
+     run of a badge's pulse or bounce (three runs, then it stops). The exceptions to "nothing
+     moves on its own"; not zeroed under reduced motion, where each swaps its movement for a
+     fade instead. */
   --minnow-motion-duration-loop: var(--minnow-scale-duration-1500);
 
   /* Focus ring (CLAUDE.md 3.5: visible, at least 3:1 against adjacent colors) */

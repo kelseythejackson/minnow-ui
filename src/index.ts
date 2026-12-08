@@ -169,6 +169,35 @@ export {
   type MinnowToastOptions,
 } from './components/toast/toast-region.js';
 export {
+  MinnowPopover,
+  POPOVER_PLACEMENTS,
+  POPOVER_CLOSE_CAUSES,
+  type MinnowPopoverPlacement,
+  type MinnowPopoverCloseCause,
+  type MinnowPopoverOpenEventDetail,
+} from './components/popover/popover.js';
+export {
+  MinnowDrawer,
+  DRAWER_PLACEMENTS,
+  type MinnowDrawerPlacement,
+} from './components/drawer/drawer.js';
+export {
+  MinnowBadge,
+  BADGE_VARIANTS,
+  BADGE_ATTENTIONS,
+  type MinnowBadgeVariant,
+  type MinnowBadgeAttention,
+  type MinnowBadgeOverflowFormatter,
+} from './components/badge/badge.js';
+export {
+  MinnowAvatar,
+  AVATAR_SHAPES,
+  AVATAR_LOADINGS,
+  type MinnowAvatarShape,
+  type MinnowAvatarLoading,
+  type MinnowAvatarStatus,
+} from './components/avatar/avatar.js';
+export {
   registerTranslation,
   type MinnowTranslation,
   type MinnowTranslationTerms,

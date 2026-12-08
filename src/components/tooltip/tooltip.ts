@@ -3,11 +3,19 @@ import { customElement, property } from 'lit/decorators.js';
 import type { PropertyValues } from 'lit';
 import { OpenContractMixin } from '../../internal/open-contract.js';
 import { addDescriptionToAll, removeDescription } from '../../internal/describedby-controller.js';
-import { anchoredPopupStyles, hideAnchored, showAnchored } from '../../internal/anchored-popup.js';
+import {
+  anchoredPopupStyles,
+  hideAnchored,
+  placementSide,
+  showAnchored,
+} from '../../internal/anchored-popup.js';
 import { styles } from './tooltip.styles.js';
 
-/** Values accepted by `MinnowTooltip.placement`, in logical terms. */
-export type MinnowTooltipPlacement = 'block-start' | 'block-end' | 'inline-start' | 'inline-end';
+/**
+ * Values accepted by `MinnowTooltip.placement`: `top` and `bottom` are the block sides; `start`
+ * and `end` are the inline sides and follow the writing direction.
+ */
+export type MinnowTooltipPlacement = 'top' | 'bottom' | 'start' | 'end';
 
 /**
  * Sets the host's role. A module function rather than an assignment in the constructor, which
@@ -43,7 +51,7 @@ function isDisabled(trigger: Element): boolean {
  * @summary Tooltip. Spec: src/components/tooltip/tooltip.spec.md
  *
  * @attr {string} for - ID of the trigger element, in the same tree. The `trigger` property wins over it.
- * @attr {string} placement - Preferred side of the trigger: `block-start` (default), `block-end`, `inline-start`, or `inline-end`. Flips when there is no room.
+ * @attr {string} placement - Preferred side of the trigger: `top` (default), `bottom`, `start`, or `end`. `start` and `end` follow the writing direction. Flips when there is no room. Unknown values show as `top`.
  * @attr {number} hover-delay - Milliseconds a pointer rests on the trigger before it opens. Default 500.
  * @attr {number} focus-delay - Milliseconds after keyboard focus before it opens. Default 0.
  * @attr {number} close-delay - Milliseconds it stays after the pointer leaves, so the pointer can move onto it. Default 150.
@@ -122,8 +130,8 @@ export class MinnowTooltip extends OpenContractMixin(LitElement) {
     this.requestUpdate('trigger', old);
   }
 
-  /** Preferred side of the trigger, in logical terms. Flips when there is no room. */
-  @property({ reflect: true }) placement: MinnowTooltipPlacement = 'block-start';
+  /** Preferred side of the trigger. `start` and `end` follow the writing direction. Flips when there is no room. */
+  @property({ reflect: true }) placement: MinnowTooltipPlacement = 'top';
 
   /** Milliseconds a pointer must rest on the trigger before the tooltip opens. */
   @property({ type: Number, attribute: 'hover-delay' }) hoverDelay = 500;
@@ -352,7 +360,7 @@ export class MinnowTooltip extends OpenContractMixin(LitElement) {
       <div
         part="base"
         popover="manual"
-        data-placement=${this.placement}
+        data-placement=${placementSide(this.placement, 'top')}
         @pointerenter=${this.handleTooltipPointerEnter}
         @pointerleave=${this.handleTooltipPointerLeave}
       >

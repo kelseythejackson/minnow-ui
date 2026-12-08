@@ -5,7 +5,7 @@ import { LocalizeController } from '../../internal/localize.js';
 import { live } from 'lit/directives/live.js';
 import { FormControlMixin } from '../../internal/form-control.js';
 import type { FormValue } from '../../internal/form-control.js';
-import { descriptionTarget } from '../../internal/describedby-controller.js';
+import { ariaTarget } from '../../internal/describedby-controller.js';
 import {
   defaultPageStep,
   fraction,
@@ -287,7 +287,7 @@ export class MinnowMultiThumbSlider extends FormControlMixin(LitElement) {
   }
 
   /** @internal Both thumbs carry a `<minnow-tooltip>`'s description (decision K). */
-  [descriptionTarget](): Element[] | null {
+  [ariaTarget](): Element[] | null {
     const lower = this.thumbInput('lower');
     const upper = this.thumbInput('upper');
     return lower && upper ? [lower, upper] : null;

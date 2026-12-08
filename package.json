@@ -180,6 +180,14 @@
       "types": "./dist/components/random-content/random-content.d.ts",
       "default": "./dist/components/random-content/random-content.js"
     },
+    "./badge": {
+      "types": "./dist/components/badge/badge.d.ts",
+      "default": "./dist/components/badge/badge.js"
+    },
+    "./avatar": {
+      "types": "./dist/components/avatar/avatar.d.ts",
+      "default": "./dist/components/avatar/avatar.js"
+    },
     "./tag": {
       "types": "./dist/components/tag/tag.d.ts",
       "default": "./dist/components/tag/tag.js"
@@ -187,6 +195,14 @@
     "./toast": {
       "types": "./dist/components/toast/toast.d.ts",
       "default": "./dist/components/toast/toast.js"
+    },
+    "./popover": {
+      "types": "./dist/components/popover/popover.d.ts",
+      "default": "./dist/components/popover/popover.js"
+    },
+    "./drawer": {
+      "types": "./dist/components/drawer/drawer.d.ts",
+      "default": "./dist/components/drawer/drawer.js"
     },
     "./tokens.css": "./src/tokens/tokens.css",
     "./utilities/layout.css": "./src/utilities/layout.css",

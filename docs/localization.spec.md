@@ -126,9 +126,15 @@ Approved as drafted on 2026-12-01: each decision below is the recommended option
   | `tagRemoved`        | `(label) => …` ("Apples removed")                                                  | Tag (added 2026-12-06)         |
   | `notifications`     | `(hotkey) => …` ("Notifications (F8)")                                             | Toast (added 2026-12-07)       |
   | `closeToast`        | `(text) => …` ("Close: Message sent")                                              | Toast (added 2026-12-07)       |
+  | `badgeOverflow`     | `(max) => …` ("99+")                                                               | Badge (added 2026-12-07)       |
 
   Functions take the numbers or words they need, so a translation can handle plurals and word
   order (`Intl.PluralRules` is available to them).
+
+  A term's writing direction is that of the translation that supplies it
+  (`LocalizeController.termDirection(key)`, added 2026-12-08): the built-in English is left to
+  right even on a right-to-left page. Components use it for text of digits and symbols whose
+  order the page's direction would otherwise decide (Badge's "99+"; badge.spec.md).
 
 - **E. Shared code.** **`src/internal/localize.ts`: the registry, and a Lit reactive controller
   (`LocalizeController`) each of the 12 components adds, with `term(key, ...args)`.** The

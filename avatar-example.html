@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Avatar test page</title>
+    <link rel="stylesheet" href="/src/tokens/tokens.css" />
+    <link rel="stylesheet" href="/src/utilities/layout.css" />
+    <link rel="stylesheet" href="/src/utilities/style.css" />
+    <style>
+      body {
+        font-family: system-ui, sans-serif;
+        line-height: 1.5;
+        margin: 0;
+        padding: 1rem;
+        color: var(--minnow-color-text);
+        background: var(--minnow-color-surface);
+      }
+      main {
+        max-inline-size: 48rem;
+        margin-inline: auto;
+      }
+      .stage9-example {
+        margin-block: 2rem;
+        padding-block-start: 1rem;
+        border-block-start: 1px solid var(--minnow-color-border-subtle);
+      }
+      .stage9-label {
+        font-size: 1.25rem;
+        margin: 0 0 0.75rem;
+      }
+    </style>
+    <script type="importmap">
+      {
+        "imports": {
+          "lit": "/node_modules/lit/index.js",
+          "lit/": "/node_modules/lit/",
+          "lit-html": "/node_modules/lit-html/lit-html.js",
+          "lit-html/": "/node_modules/lit-html/",
+          "lit-element/": "/node_modules/lit-element/",
+          "@lit/reactive-element": "/node_modules/@lit/reactive-element/reactive-element.js",
+          "@lit/reactive-element/": "/node_modules/@lit/reactive-element/"
+        }
+      }
+    </script>
+    <script type="module" src="/dist/index.js"></script>
+  </head>
+  <body>
+    <main>
+      <h1>Avatar test page</h1>
+      <p>
+        Stage 9 test page, generated from
+        <code>src/components/avatar/avatar.docs.md</code>. Scenarios and steps:
+        <code>src/components/avatar/avatar.spec.md</code>, "Screen reader results". Serve the
+        repository root after <code>npm run build</code>.
+      </p>
+      <p>
+        <label
+          >Theme
+          <select id="stage9-theme">
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+          </select></label
+        >
+      </p>
+      <script>
+        document
+          .querySelector('#stage9-theme')
+          .addEventListener('change', (e) =>
+            document.documentElement.setAttribute('data-minnow-theme', e.target.value),
+          );
+      </script>
+      <p><input aria-label="Start here" /></p>
+      <section class="stage9-example" aria-labelledby="ex-initials">
+        <h2 class="stage9-label" id="ex-initials">Example: initials</h2>
+        <p class="mn-cluster">
+          <minnow-avatar label="Ana Silva"></minnow-avatar>
+          <minnow-avatar label="Bo Li"></minnow-avatar>
+          <minnow-avatar label="Kim"></minnow-avatar>
+          <minnow-avatar label="María José García" initials="MJ"></minnow-avatar>
+        </p>
+      </section>
+      <section class="stage9-example" aria-labelledby="ex-photos">
+        <h2 class="stage9-label" id="ex-photos">Example: photos</h2>
+        <p class="mn-cluster">
+          <minnow-avatar
+            label="Ana Silva"
+            src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Crect width='80' height='80' fill='%23cfe5da'/%3E%3Cpath d='M12 80c0-17 12-26 28-26s28 9 28 26z' fill='%231f6f52'/%3E%3Ccircle cx='40' cy='34' r='15' fill='%23c68863'/%3E%3Cpath d='M24 32c0-11 7-17 16-17s16 6 16 17c-5-6-11-8-16-8s-11 2-16 8z' fill='%233b2a20'/%3E%3C/svg%3E"
+          ></minnow-avatar>
+          <minnow-avatar
+            label="Bo Li"
+            src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Crect width='80' height='80' fill='%23dbe3f4'/%3E%3Cpath d='M12 80c0-17 12-26 28-26s28 9 28 26z' fill='%233451a1'/%3E%3Ccircle cx='40' cy='34' r='15' fill='%23f1c9a5'/%3E%3Cpath d='M24 32c0-11 7-17 16-17s16 6 16 17c-5-6-11-8-16-8s-11 2-16 8z' fill='%231d1d1f'/%3E%3C/svg%3E"
+          ></minnow-avatar>
+        </p>
+      </section>
+      <section class="stage9-example" aria-labelledby="ex-when-the-photo-fails">
+        <h2 class="stage9-label" id="ex-when-the-photo-fails">Example: when the photo fails</h2>
+        <p class="mn-cluster">
+          <minnow-avatar label="Ana Silva" src="https://example.invalid/ana.jpg"></minnow-avatar>
+          <minnow-avatar src="https://example.invalid/unknown.jpg"></minnow-avatar>
+        </p>
+      </section>
+      <section class="stage9-example" aria-labelledby="ex-decorative-next-to-a-name">
+        <h2 class="stage9-label" id="ex-decorative-next-to-a-name">
+          Example: decorative next to a name
+        </h2>
+        <p class="mn-cluster">
+          <minnow-avatar
+            initials="AS"
+            src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Crect width='80' height='80' fill='%23cfe5da'/%3E%3Cpath d='M12 80c0-17 12-26 28-26s28 9 28 26z' fill='%231f6f52'/%3E%3Ccircle cx='40' cy='34' r='15' fill='%23c68863'/%3E%3Cpath d='M24 32c0-11 7-17 16-17s16 6 16 17c-5-6-11-8-16-8s-11 2-16 8z' fill='%233b2a20'/%3E%3C/svg%3E"
+          ></minnow-avatar>
+          <span>Ana Silva</span>
+        </p>
+      </section>
+      <section class="stage9-example" aria-labelledby="ex-shapes">
+        <h2 class="stage9-label" id="ex-shapes">Example: shapes</h2>
+        <p class="mn-cluster">
+          <minnow-avatar label="Design team" shape="square"></minnow-avatar>
+          <minnow-avatar
+            label="Acme Corporation"
+            shape="square"
+            src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Crect width='80' height='80' fill='%231c43b3'/%3E%3Cpath d='M22 56l18-32 18 32z' fill='%23ffffff'/%3E%3C/svg%3E"
+          ></minnow-avatar>
+        </p>
+      </section>
+      <section class="stage9-example" aria-labelledby="ex-sizes">
+        <h2 class="stage9-label" id="ex-sizes">Example: sizes</h2>
+        <p class="mn-cluster">
+          <minnow-avatar label="Ana Silva" style="--minnow-avatar-size: 24px"></minnow-avatar>
+          <minnow-avatar label="Ana Silva" style="--minnow-avatar-size: 32px"></minnow-avatar>
+          <minnow-avatar label="Ana Silva"></minnow-avatar>
+          <minnow-avatar label="Ana Silva" style="--minnow-avatar-size: 56px"></minnow-avatar>
+          <minnow-avatar
+            label="Ana Silva"
+            style="--minnow-avatar-size: 80px"
+            src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Crect width='80' height='80' fill='%23cfe5da'/%3E%3Cpath d='M12 80c0-17 12-26 28-26s28 9 28 26z' fill='%231f6f52'/%3E%3Ccircle cx='40' cy='34' r='15' fill='%23c68863'/%3E%3Cpath d='M24 32c0-11 7-17 16-17s16 6 16 17c-5-6-11-8-16-8s-11 2-16 8z' fill='%233b2a20'/%3E%3C/svg%3E"
+          ></minnow-avatar>
+        </p>
+      </section>
+      <section class="stage9-example" aria-labelledby="ex-presence-and-counts">
+        <h2 class="stage9-label" id="ex-presence-and-counts">Example: presence and counts</h2>
+        <p class="mn-cluster">
+          <minnow-avatar
+            label="Ana Silva"
+            src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Crect width='80' height='80' fill='%23cfe5da'/%3E%3Cpath d='M12 80c0-17 12-26 28-26s28 9 28 26z' fill='%231f6f52'/%3E%3Ccircle cx='40' cy='34' r='15' fill='%23c68863'/%3E%3Cpath d='M24 32c0-11 7-17 16-17s16 6 16 17c-5-6-11-8-16-8s-11 2-16 8z' fill='%233b2a20'/%3E%3C/svg%3E"
+          >
+            <minnow-badge slot="badge" dot variant="success" label="Online"></minnow-badge>
+          </minnow-avatar>
+          <minnow-avatar label="Design team" shape="square">
+            <minnow-badge slot="badge" dot variant="warning" label="Away"></minnow-badge>
+          </minnow-avatar>
+          <minnow-avatar label="Bo Li" style="--minnow-avatar-size: 56px">
+            <minnow-badge
+              slot="badge"
+              variant="danger"
+              solid
+              count="125"
+              label="125 unread"
+            ></minnow-badge>
+          </minnow-avatar>
+        </p>
+      </section>
+      <section class="stage9-example" aria-labelledby="ex-in-a-link-or-a-button">
+        <h2 class="stage9-label" id="ex-in-a-link-or-a-button">Example: in a link or a button</h2>
+        <p class="mn-cluster">
+          <a href="#profile" class="mn-rounded--full">
+            <minnow-avatar
+              label="Profile: Ana Silva"
+              src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Crect width='80' height='80' fill='%23cfe5da'/%3E%3Cpath d='M12 80c0-17 12-26 28-26s28 9 28 26z' fill='%231f6f52'/%3E%3Ccircle cx='40' cy='34' r='15' fill='%23c68863'/%3E%3Cpath d='M24 32c0-11 7-17 16-17s16 6 16 17c-5-6-11-8-16-8s-11 2-16 8z' fill='%233b2a20'/%3E%3C/svg%3E"
+            ></minnow-avatar>
+          </a>
+          <minnow-button size="s">
+            <minnow-avatar
+              style="--minnow-avatar-size: 1.5em"
+              src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Crect width='80' height='80' fill='%23dbe3f4'/%3E%3Cpath d='M12 80c0-17 12-26 28-26s28 9 28 26z' fill='%233451a1'/%3E%3Ccircle cx='40' cy='34' r='15' fill='%23f1c9a5'/%3E%3Cpath d='M24 32c0-11 7-17 16-17s16 6 16 17c-5-6-11-8-16-8s-11 2-16 8z' fill='%231d1d1f'/%3E%3C/svg%3E"
+            ></minnow-avatar>
+            Bo Li
+          </minnow-button>
+          <minnow-button>
+            <minnow-avatar
+              slot="start"
+              label="Account: Ana Silva"
+              style="--minnow-avatar-size: 1.5em"
+            ></minnow-avatar>
+          </minnow-button>
+        </p>
+      </section>
+      <section class="stage9-example" aria-labelledby="ex-your-own-icon">
+        <h2 class="stage9-label" id="ex-your-own-icon">Example: your own icon</h2>
+        <minnow-avatar label="Build bot">
+          <svg
+            slot="icon"
+            aria-hidden="true"
+            viewBox="0 0 16 16"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linejoin="round"
+          >
+            <rect x="3" y="5" width="10" height="8" rx="2" />
+            <path d="M8 2.5V5M6 9h.01M10 9h.01" />
+          </svg>
+        </minnow-avatar>
+      </section>
+      <section class="stage9-example" aria-labelledby="ex-following-the-load">
+        <h2 class="stage9-label" id="ex-following-the-load">Example: following the load</h2>
+        <minnow-avatar id="watched" label="Bo Li"></minnow-avatar>
+        <minnow-button id="load-photo">Load the photo</minnow-button>
+        <minnow-button id="break-photo">Load a broken photo</minnow-button>
+        <p id="load-status" role="status">Status: empty</p>
+        <script>
+          const avatar = document.querySelector('#watched');
+          const status = document.querySelector('#load-status');
+          const show = () => (status.textContent = `Status: ${avatar.status}`);
+          avatar.addEventListener('load', show);
+          avatar.addEventListener('error', show);
+          document.querySelector('#load-photo').addEventListener('click', async () => {
+            avatar.src =
+              "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Crect width='80' height='80' fill='%23dbe3f4'/%3E%3Cpath d='M12 80c0-17 12-26 28-26s28 9 28 26z' fill='%233451a1'/%3E%3Ccircle cx='40' cy='34' r='15' fill='%23f1c9a5'/%3E%3Cpath d='M24 32c0-11 7-17 16-17s16 6 16 17c-5-6-11-8-16-8s-11 2-16 8z' fill='%231d1d1f'/%3E%3C/svg%3E";
+            await avatar.updateComplete;
+            show();
+          });
+          document.querySelector('#break-photo').addEventListener('click', async () => {
+            avatar.src = 'https://example.invalid/bo.jpg';
+            await avatar.updateComplete;
+            show();
+          });
+        </script>
+      </section>
+      <section class="stage9-example" aria-labelledby="ex-a-group-of-people">
+        <h2 class="stage9-label" id="ex-a-group-of-people">Example: a group of people</h2>
+        <style>
+          .people {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+          }
+          .people li + li {
+            margin-inline-start: calc(-1 * var(--minnow-space-2));
+          }
+          .people minnow-avatar {
+            --minnow-avatar-border-color: var(--minnow-color-surface);
+            --minnow-avatar-border-width: 2px;
+          }
+        </style>
+        <ul class="people" role="list" aria-label="Editors">
+          <li>
+            <minnow-avatar
+              label="Ana Silva"
+              src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Crect width='80' height='80' fill='%23cfe5da'/%3E%3Cpath d='M12 80c0-17 12-26 28-26s28 9 28 26z' fill='%231f6f52'/%3E%3Ccircle cx='40' cy='34' r='15' fill='%23c68863'/%3E%3Cpath d='M24 32c0-11 7-17 16-17s16 6 16 17c-5-6-11-8-16-8s-11 2-16 8z' fill='%233b2a20'/%3E%3C/svg%3E"
+            ></minnow-avatar>
+          </li>
+          <li>
+            <minnow-avatar
+              label="Bo Li"
+              src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Crect width='80' height='80' fill='%23dbe3f4'/%3E%3Cpath d='M12 80c0-17 12-26 28-26s28 9 28 26z' fill='%233451a1'/%3E%3Ccircle cx='40' cy='34' r='15' fill='%23f1c9a5'/%3E%3Cpath d='M24 32c0-11 7-17 16-17s16 6 16 17c-5-6-11-8-16-8s-11 2-16 8z' fill='%231d1d1f'/%3E%3C/svg%3E"
+            ></minnow-avatar>
+          </li>
+          <li><minnow-avatar label="Kim Park"></minnow-avatar></li>
+          <li><minnow-avatar label="3 more people" initials="+3"></minnow-avatar></li>
+        </ul>
+      </section>
+      <section class="stage9-example" aria-labelledby="ex-languages-and-right-to-left">
+        <h2 class="stage9-label" id="ex-languages-and-right-to-left">
+          Example: languages and right to left
+        </h2>
+        <p class="mn-cluster">
+          <minnow-avatar lang="tr" label="ilkay ışık"></minnow-avatar>
+          <minnow-avatar lang="zh" label="李小龙"></minnow-avatar>
+          <span dir="rtl" lang="ar">
+            <minnow-avatar label="ليلى حسن">
+              <minnow-badge slot="badge" dot variant="success" label="متصلة"></minnow-badge>
+            </minnow-avatar>
+          </span>
+        </p>
+      </section>
+      <section class="stage9-example" aria-labelledby="ex-theming-with-tokens">
+        <h2 class="stage9-label" id="ex-theming-with-tokens">Example: theming with tokens</h2>
+        <style>
+          .avatar-green {
+            --minnow-avatar-bg: var(--minnow-color-success-bg);
+            --minnow-avatar-fg: var(--minnow-color-success-fg);
+          }
+          .avatar-blue {
+            --minnow-avatar-bg: var(--minnow-color-info-bg);
+            --minnow-avatar-fg: var(--minnow-color-info-fg);
+          }
+        </style>
+        <p class="mn-cluster">
+          <minnow-avatar class="avatar-green" label="Ana Silva"></minnow-avatar>
+          <minnow-avatar class="avatar-blue" label="Bo Li"></minnow-avatar>
+        </p>
+      </section>
+      <p><input aria-label="End here" /></p>
+    </main>
+  </body>
+</html>

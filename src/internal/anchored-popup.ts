@@ -19,6 +19,27 @@ export function showAnchored(popover: HTMLElement, source: HTMLElement): void {
   if (!popover.matches(':popover-open')) popover.showPopover({ source });
 }
 
+/**
+ * The public `placement` words of Tooltip, Popover, and Drawer (drawer.spec.md decision B,
+ * applied to Tooltip and Popover 2026-12-07): `start` / `end` are the inline sides and follow
+ * the writing direction; `top` / `bottom` are the block sides. Each maps to the logical side
+ * the styles below use in `data-placement`.
+ */
+export const PLACEMENT_SIDES = {
+  top: 'block-start',
+  bottom: 'block-end',
+  start: 'inline-start',
+  end: 'inline-end',
+} as const;
+
+/** One of the public `placement` words. */
+export type MinnowPlacement = keyof typeof PLACEMENT_SIDES;
+
+/** The logical side for a `placement` word, or for `fallback` when the word is unknown. */
+export function placementSide(placement: string, fallback: MinnowPlacement): string {
+  return (PLACEMENT_SIDES as Record<string, string>)[placement] ?? PLACEMENT_SIDES[fallback];
+}
+
 /** Hides `popover`. Does nothing if it is not showing. */
 export function hideAnchored(popover: HTMLElement): void {
   if (popover.matches(':popover-open')) popover.hidePopover();

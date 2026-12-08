@@ -4,7 +4,7 @@ import { LocalizeController } from '../../internal/localize.js';
 import { live } from 'lit/directives/live.js';
 import { FormControlMixin } from '../../internal/form-control.js';
 import type { FormValue } from '../../internal/form-control.js';
-import { descriptionTarget } from '../../internal/describedby-controller.js';
+import { ariaTarget } from '../../internal/describedby-controller.js';
 import { optionalNumber } from '../../internal/range.js';
 import { TextFieldMixin } from '../../internal/text-field.js';
 import { toolbarItem, type ToolbarItemHandle } from '../../internal/toolbar-item.js';
@@ -213,7 +213,7 @@ export class MinnowSpinbutton extends TextFieldMixin(FormControlMixin(LitElement
   }
 
   /** @internal The element a `<minnow-tooltip>` describes (description controller). */
-  [descriptionTarget](): Element | null {
+  [ariaTarget](): Element | null {
     return this.input;
   }
 

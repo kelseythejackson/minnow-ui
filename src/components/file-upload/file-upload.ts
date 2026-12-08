@@ -3,7 +3,7 @@ import type { PropertyValues } from 'lit';
 import { customElement, property, state } from 'lit/decorators.js';
 import { repeat } from 'lit/directives/repeat.js';
 import { actAfterClick, forwardHostClick } from '../../internal/activation.js';
-import { descriptionTarget } from '../../internal/describedby-controller.js';
+import { ariaTarget } from '../../internal/describedby-controller.js';
 import { FieldMixin, errorIcon } from '../../internal/field.js';
 import { FormControlMixin, type FormValue } from '../../internal/form-control.js';
 import { LocalizeController } from '../../internal/localize.js';
@@ -356,7 +356,7 @@ export class MinnowFileUpload extends FieldMixin(FormControlMixin(LitElement)) {
   }
 
   /** @internal Description target for `<minnow-tooltip>`: the trigger. */
-  [descriptionTarget](): Element | null {
+  [ariaTarget](): Element | null {
     return this.describedControl;
   }
 

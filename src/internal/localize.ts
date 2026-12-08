@@ -68,6 +68,8 @@ export interface MinnowTranslationTerms {
   notifications: (hotkey: string) => string;
   /** A toast's close button name, given the toast's heading, else its message. */
   closeToast: (text: string) => string;
+  /** A capped badge count's shown text, given the formatted maximum (badge.spec.md, decision J). */
+  badgeOverflow: (max: string) => string;
 }
 
 /** A translation: its language tag and name, and any terms (the rest fall back). */
@@ -142,6 +144,7 @@ const ENGLISH: MinnowTranslation & MinnowTranslationTerms = {
   tagRemoved: (label) => `${label} removed`,
   notifications: (hotkey) => (hotkey ? `Notifications (${hotkey})` : 'Notifications'),
   closeToast: (text) => `Close: ${text}`,
+  badgeOverflow: (max) => `${max}+`,
 };
 
 /** What a page shares, however many copies of Minnow it loads (decision E). */
@@ -202,6 +205,41 @@ export function lookup<K extends keyof MinnowTranslationTerms>(
   return (translations.get('en')?.[key] ?? ENGLISH[key]) as MinnowTranslationTerms[K];
 }
 
+/** The code of the translation that supplies a term for a language (as `lookup()` finds it). */
+function sourceOf(lang: string, key: keyof MinnowTranslationTerms): string {
+  const { translations } = registry();
+  if (translations.get(lang)?.[key] !== undefined) return lang;
+  const base = lang.split('-')[0];
+  if (translations.get(base)?.[key] !== undefined) return base;
+  return 'en';
+}
+
+/** Scripts written right to left (Unicode script codes). */
+const RTL_SCRIPTS = new Set([
+  'Adlm',
+  'Arab',
+  'Hebr',
+  'Mand',
+  'Nkoo',
+  'Rohg',
+  'Samr',
+  'Syrc',
+  'Thaa',
+]);
+
+/**
+ * A language's writing direction, from its likely script (`Intl.Locale#maximize()`, which all
+ * three engines have; `getTextInfo()` is missing in Firefox). Unknown tags are left to right.
+ */
+export function directionOf(lang: string): 'ltr' | 'rtl' {
+  try {
+    const script = new Intl.Locale(lang).maximize().script;
+    return script && RTL_SCRIPTS.has(script) ? 'rtl' : 'ltr';
+  } catch {
+    return 'ltr';
+  }
+}
+
 type TermArgs<K extends keyof MinnowTranslationTerms> = MinnowTranslationTerms[K] extends (
   ...args: infer A
 ) => string
@@ -239,5 +277,14 @@ export class LocalizeController implements ReactiveController {
   term<K extends keyof MinnowTranslationTerms>(key: K, ...args: TermArgs<K>): string {
     const value = lookup(this.lang, key) as string | ((...a: unknown[]) => string);
     return typeof value === 'function' ? value(...args) : value;
+  }
+
+  /**
+   * The writing direction of the language a term comes from: the built-in English is left to
+   * right even on a right-to-left page. For text made of digits and symbols, whose order the
+   * page's direction would otherwise decide ("99+" drawn "+99"; Badge).
+   */
+  termDirection(key: keyof MinnowTranslationTerms): 'ltr' | 'rtl' {
+    return directionOf(sourceOf(this.lang, key));
   }
 }

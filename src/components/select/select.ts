@@ -5,7 +5,7 @@ import { FormControlMixin } from '../../internal/form-control.js';
 import type { FormValue } from '../../internal/form-control.js';
 import { OpenContractMixin } from '../../internal/open-contract.js';
 import { hideAnchored, showAnchored, anchoredPopupStyles } from '../../internal/anchored-popup.js';
-import { descriptionTarget } from '../../internal/describedby-controller.js';
+import { ariaTarget } from '../../internal/describedby-controller.js';
 import { TypeAhead } from '../../internal/type-ahead.js';
 import {
   edgeEnabledIndex,
@@ -202,7 +202,7 @@ export class MinnowSelect extends OpenContractMixin(FormControlMixin(LitElement)
   }
 
   /** @internal Description target for `<minnow-tooltip>` (spec, decision R): the combobox. */
-  [descriptionTarget](): Element | null {
+  [ariaTarget](): Element | null {
     return this.trigger;
   }
 

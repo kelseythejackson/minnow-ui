@@ -174,7 +174,7 @@ has a single field that blocks implicit submission. It never fires while composi
 | new: iOS zoom                           | Safari on iOS zooms in when a field's font is under 16px **verify**                                                                                                                              | The field's font size token never goes below `1rem`; Stage 9 on iOS                                                                                                                                                                                                     | Planned                   |
 | new: engine chrome                      | Search clear (×), Edge's password reveal, and autofill colors differ by engine **verify**                                                                                                        | Decide in Stage 2 whether to hide engine buttons and offer Minnow's own (decisions E and F); autofill color left to the engine, with the field's border still visible                                                                                                   | Open                      |
 | new: error announcements                | A message that appears under the field isn't announced on its own; `aria-describedby` is read on the next focus                                                                                  | On submit, focus the first invalid field (the browser does this for native fields) so its description, with the error, is read; no live region by default **verify** behavior per screen reader in Stage 9                                                              | Planned                   |
-| Description controller                  | `<minnow-tooltip for>` on the input needs the `[descriptionTarget]()` hook                                                                                                                       | Add the hook returning the shadow `<input>` (Button, Checkbox, Select have it)                                                                                                                                                                                          | Planned                   |
+| Description controller                  | `<minnow-tooltip for>` on the input needs the `[ariaTarget]()` hook                                                                                                                              | Add the hook returning the shadow `<input>` (Button, Checkbox, Select have it)                                                                                                                                                                                          | Planned                   |
 
 ## Semantics placement decision
 
@@ -194,7 +194,7 @@ has a single field that blocks implicit submission. It never fires while composi
   (`<minnow-tooltip for>`) appends to the same list (CLAUDE.md section 5, description controller
   row); Input sets its own entries through the controller's read-append-remove rule.
 - Cross-tree relationships: none. Label, hint, error, and input share the shadow root; a tooltip
-  reaches the input through the `[descriptionTarget]()` hook (shadow → ancestor tree, allowed).
+  reaches the input through the `[ariaTarget]()` hook (shadow → ancestor tree, allowed).
 - Form: host → owning `<form>` through `ElementInternals` (`FormControlMixin`).
 
 ## API

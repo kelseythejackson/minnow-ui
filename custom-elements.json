@@ -1713,6 +1713,970 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/components/avatar/avatar.styles.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "styles",
+          "default": "css` :host { --_minnow-avatar-size: var(--minnow-avatar-size, var(--minnow-size-avatar)); --_minnow-avatar-radius: var(--minnow-avatar-radius, var(--minnow-radius-full)); display: inline-block; position: relative; flex-shrink: 0; inline-size: var(--_minnow-avatar-size); block-size: var(--_minnow-avatar-size); vertical-align: middle; } :host([hidden]) { display: none; } :host([shape='square']) { --_minnow-avatar-radius: var(--minnow-avatar-radius, var(--minnow-radius-box)); } [part='base'] { display: grid; place-items: center; box-sizing: border-box; inline-size: 100%; block-size: 100%; overflow: hidden; border-radius: var(--_minnow-avatar-radius); background: var(--minnow-avatar-bg, var(--minnow-color-surface-hover)); color: var(--minnow-avatar-fg, var(--minnow-color-text)); outline: var(--minnow-avatar-border-width, var(--minnow-border-width)) solid var(--minnow-avatar-border-color, transparent); outline-offset: calc(-1 * var(--minnow-avatar-border-width, var(--minnow-border-width))); } /* Fallback and image share one grid cell; the image covers the fallback once it loads. */ [part='base'] > * { grid-area: 1 / 1; } [part='initials'] { font-family: inherit; font-size: var( --minnow-avatar-font-size, max(calc(var(--_minnow-avatar-size) * 0.4), var(--minnow-type-caption-font-size)) ); font-weight: var(--minnow-avatar-font-weight, var(--minnow-type-label-md-font-weight)); font-style: normal; line-height: 1; letter-spacing: normal; white-space: nowrap; user-select: none; } [part='icon'] { display: grid; inline-size: var(--minnow-avatar-icon-size, calc(var(--_minnow-avatar-size) * 0.6)); block-size: var(--minnow-avatar-icon-size, calc(var(--_minnow-avatar-size) * 0.6)); } [part='icon'] svg, [part='icon'] ::slotted(*) { inline-size: 100%; block-size: 100%; } [part='image'] { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; opacity: 0; transition: opacity var(--minnow-avatar-motion-duration, var(--minnow-motion-duration-short)) var(--minnow-motion-easing); } :host(:state(loaded)) [part='image'] { opacity: 1; } /* The badge's centre sits on the shape's edge at 45° (amendment V3): 14.64% in from the end edges of a circle's box; on a square, the corner arc's 45° point (0.2929 × the radius in). An outline in the page colour separates it from the photo (amendment V1). */ [part='badge'] { position: absolute; inset-block-end: calc(var(--_minnow-avatar-size) * 0.1464); inset-inline-end: calc(var(--_minnow-avatar-size) * 0.1464); display: flex; translate: 50% 50%; line-height: 0; border-radius: var(--minnow-radius-full); outline: var(--minnow-avatar-badge-outline-width, calc(2 * var(--minnow-border-width))) solid var(--minnow-avatar-badge-outline-color, var(--minnow-color-surface)); } :host(:dir(rtl)) [part='badge'] { translate: -50% 50%; } :host([shape='square']) [part='badge'] { inset-block-end: calc(var(--_minnow-avatar-radius) * 0.2929); inset-inline-end: calc(var(--_minnow-avatar-radius) * 0.2929); } [part='badge'][hidden] { display: none; } @media (forced-colors: active) { :host { --minnow-avatar-bg: Canvas; --minnow-avatar-fg: CanvasText; --minnow-avatar-border-color: CanvasText; --minnow-avatar-badge-outline-color: Canvas; } [part='base'], [part='badge'] { box-shadow: none; } } `",
+          "description": "Styles for `<minnow-avatar>` (avatar.spec.md, Tokens, with amendments V1–V3; avatar.visual.md).\nEvery value is a component token with a semantic fallback from src/tokens/tokens.css (CLAUDE.md\nsection 4); system colors appear only as token values inside the forced-colors block. Logical\nproperties only, except `translate`, which has no logical form and is mirrored with `:dir(rtl)`.\n\nStructure: the fallback (initials or icon) and the image share one grid cell in `base`; the\nimage waits at opacity 0, not `display: none`, so a lazy image still loads (measured in all\nthree engines), and fades in once it has loaded. A failed image is removed by the component.\n\nEdge: a 1px transparent outline drawn inside the shape, so it adds no size and never shows a\nring of fill around a photo; forced colors draw it in CanvasText so the fallback shape is\nvisible on Canvas. No shadows anywhere (CLAUDE.md section 5, forced colors).\n\nGeometry (amendment V3): initials 0.4 × the size, never below the caption size (amendment V2);\nthe icon 0.6 × the size; the badge centred on the shape's edge at 45°."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "styles",
+          "declaration": {
+            "name": "styles",
+            "module": "src/components/avatar/avatar.styles.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/avatar/avatar.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "AVATAR_SHAPES",
+          "type": {
+            "text": "['circle', 'square']"
+          },
+          "default": "['circle', 'square']",
+          "description": "An avatar's shape (avatar.spec.md, decision G). Not a variant: its own axis."
+        },
+        {
+          "kind": "variable",
+          "name": "AVATAR_LOADINGS",
+          "type": {
+            "text": "['eager', 'lazy']"
+          },
+          "default": "['eager', 'lazy']",
+          "description": "The image's loading values, as native `img.loading` (avatar.spec.md, decision D)."
+        },
+        {
+          "kind": "function",
+          "name": "deriveInitials",
+          "return": {
+            "type": {
+              "text": "string"
+            }
+          },
+          "parameters": [
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "lang",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "description": "Initials from a name (avatar.spec.md, decision C): the first grapheme of the first word and of\nthe last word, or of the only word, upper-cased for the language. Graphemes, so a combining\nmark or an emoji sequence stays whole; the language, so Turkish \"i\" becomes \"İ\". Exported for\ntests."
+        },
+        {
+          "kind": "class",
+          "description": "A small round or rounded-square picture of a person, team, or account. It shows the image from\n`src` once it loads, else `initials`, else a slotted icon, else initials derived from `label`,\nelse a person icon, and is named once by `label` in every state. Without `label` it is\ndecorative. It takes no focus and does nothing when pressed: wrap it in a link or button, which\nit then names. There is no WAI-ARIA APG pattern for avatars (avatar.spec.md, APG pattern link).",
+          "name": "MinnowAvatar",
+          "cssProperties": [
+            {
+              "description": "Inline and block size. Falls back to `--minnow-size-avatar` (2.5rem).",
+              "name": "--minnow-avatar-size"
+            },
+            {
+              "description": "Fill behind the initials and icon. Falls back to `--minnow-color-surface-hover`; `Canvas` in forced colors.",
+              "name": "--minnow-avatar-bg"
+            },
+            {
+              "description": "Initials and icon. Falls back to `--minnow-color-text`; `CanvasText` in forced colors.",
+              "name": "--minnow-avatar-fg"
+            },
+            {
+              "description": "Edge. Falls back to `transparent`; `CanvasText` in forced colors.",
+              "name": "--minnow-avatar-border-color"
+            },
+            {
+              "description": "Edge width. Falls back to `--minnow-border-width`.",
+              "name": "--minnow-avatar-border-width"
+            },
+            {
+              "description": "Corners. Falls back to `--minnow-radius-full`, or `--minnow-radius-box` with `shape=\"square\"`.",
+              "name": "--minnow-avatar-radius"
+            },
+            {
+              "description": "Initials. Falls back to 0.4 × the size, never below `--minnow-type-caption-font-size`.",
+              "name": "--minnow-avatar-font-size"
+            },
+            {
+              "description": "Initials. Falls back to `--minnow-type-label-md-font-weight`.",
+              "name": "--minnow-avatar-font-weight"
+            },
+            {
+              "description": "Icon. Falls back to 0.6 × the size.",
+              "name": "--minnow-avatar-icon-size"
+            },
+            {
+              "description": "The image's fade-in. Falls back to `--minnow-motion-duration-short` (zero under reduced motion).",
+              "name": "--minnow-avatar-motion-duration"
+            },
+            {
+              "description": "Outline around the slotted badge. Falls back to `--minnow-color-surface`; `Canvas` in forced colors.",
+              "name": "--minnow-avatar-badge-outline-color"
+            },
+            {
+              "description": "Its width. Falls back to twice `--minnow-border-width`.",
+              "name": "--minnow-avatar-badge-outline-width"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The shape: size, fill, radius, and clipping. Has `role=\"img\"` when named.",
+              "name": "base"
+            },
+            {
+              "description": "The photo.",
+              "name": "image"
+            },
+            {
+              "description": "The initials.",
+              "name": "initials"
+            },
+            {
+              "description": "Wraps the `icon` slot and the built-in icon.",
+              "name": "icon"
+            },
+            {
+              "description": "Wraps the `badge` slot, placed on the shape's edge, with an outline in the page colour.",
+              "name": "badge"
+            }
+          ],
+          "slots": [
+            {
+              "description": "An icon shown in place of initials taken from `label`, or of the built-in person icon (`initials`, when set, still wins); give it `aria-hidden=\"true\"`.",
+              "name": "icon"
+            },
+            {
+              "description": "One `minnow-badge` (a dot or a count), without `corner`. The avatar places it on the shape's edge.",
+              "name": "badge"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "internals",
+              "type": {
+                "text": "ElementInternals"
+              },
+              "privacy": "protected",
+              "readonly": true,
+              "description": "Custom states: `:state(empty | loading | loaded | error)`."
+            },
+            {
+              "kind": "field",
+              "name": "localize",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new LocalizeController(this)",
+              "description": "The element's language, for initials; re-renders when `<html lang>` changes."
+            },
+            {
+              "kind": "field",
+              "name": "loadState",
+              "type": {
+                "text": "'loading' | 'loaded' | 'error'"
+              },
+              "privacy": "private",
+              "default": "'loading'",
+              "description": "The load state of the image for `imageKey`."
+            },
+            {
+              "kind": "field",
+              "name": "imageKey",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "private",
+              "default": "''",
+              "description": "Identifies the image being loaded (`src` and `srcset`); events for an older one are ignored."
+            },
+            {
+              "kind": "field",
+              "name": "hasBadge",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false",
+              "description": "Whether a child is assigned to the `badge` slot; read from the light DOM in `willUpdate`."
+            },
+            {
+              "kind": "field",
+              "name": "hasIcon",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false",
+              "description": "Whether a child is assigned to the `icon` slot; read from the light DOM in `willUpdate`."
+            },
+            {
+              "kind": "field",
+              "name": "childObserver",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new MutationObserver(() => this.requestUpdate())",
+              "description": "Re-renders when children or their `slot` attributes change (an icon added or removed)."
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "The avatar's name, read once in every state. Unset or empty: decorative.",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "src",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Image URL.",
+              "attribute": "src",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "srcset",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Density candidates (`1x`, `2x`).",
+              "attribute": "srcset",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "loading",
+              "type": {
+                "text": "MinnowAvatarLoading"
+              },
+              "default": "'eager'",
+              "description": "As native `img.loading`: `eager` (default) or `lazy`.",
+              "attribute": "loading",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "referrerPolicy",
+              "type": {
+                "text": "ReferrerPolicy | undefined"
+              },
+              "description": "As native `img.referrerPolicy`.",
+              "attribute": "referrerpolicy",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "initials",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Fallback text, shown as given. Unset: derived from `label`.",
+              "attribute": "initials"
+            },
+            {
+              "kind": "field",
+              "name": "shape",
+              "type": {
+                "text": "MinnowAvatarShape"
+              },
+              "default": "'circle'",
+              "description": "`circle` (default) or `square`.",
+              "attribute": "shape",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "status",
+              "type": {
+                "text": "MinnowAvatarStatus"
+              },
+              "description": "What the avatar shows now: `empty` (no `src`), `loading`, `loaded`, or `error`, the same as\nits custom states (`:state(loaded)`). Read it after `updateComplete`.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "hasImage",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "private",
+              "description": "The name, trimmed; empty means decorative.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "shownInitials",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "private",
+              "description": "The initials shown: `initials` as given; else none when an icon is slotted, so the author's\nicon replaces initials taken from the label (amendment J1); else derived from `label`.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "onImageLoad",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "onImageError",
+              "privacy": "private",
+              "readonly": true
+            }
+          ],
+          "events": [
+            {
+              "type": {
+                "text": "Event"
+              },
+              "description": "The image for the current `src` loaded. Doesn't bubble, as native.",
+              "name": "load"
+            },
+            {
+              "type": {
+                "text": "Event"
+              },
+              "description": "The image for the current `src` failed; the fallback stays. Doesn't bubble, as native.",
+              "name": "error"
+            }
+          ],
+          "attributes": [
+            {
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "The avatar's name, read once in every state. Unset or empty: decorative.",
+              "name": "label",
+              "fieldName": "label"
+            },
+            {
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Image URL.",
+              "name": "src",
+              "fieldName": "src"
+            },
+            {
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Density candidates (`1x`, `2x`).",
+              "name": "srcset",
+              "fieldName": "srcset"
+            },
+            {
+              "type": {
+                "text": "MinnowAvatarLoading"
+              },
+              "description": "As native `img.loading`: `eager` (default) or `lazy`.",
+              "name": "loading",
+              "default": "'eager'",
+              "fieldName": "loading"
+            },
+            {
+              "type": {
+                "text": "ReferrerPolicy | undefined"
+              },
+              "description": "As native `img.referrerPolicy`.",
+              "name": "referrerpolicy",
+              "fieldName": "referrerPolicy"
+            },
+            {
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Fallback text, shown as given. Unset: derived from `label`.",
+              "name": "initials",
+              "fieldName": "initials"
+            },
+            {
+              "type": {
+                "text": "MinnowAvatarShape"
+              },
+              "description": "`circle` (default) or `square`.",
+              "name": "shape",
+              "default": "'circle'",
+              "fieldName": "shape"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "summary": "Avatar. Spec: src/components/avatar/avatar.spec.md",
+          "tagName": "minnow-avatar",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "AVATAR_SHAPES",
+          "declaration": {
+            "name": "AVATAR_SHAPES",
+            "module": "src/components/avatar/avatar.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "AVATAR_LOADINGS",
+          "declaration": {
+            "name": "AVATAR_LOADINGS",
+            "module": "src/components/avatar/avatar.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "deriveInitials",
+          "declaration": {
+            "name": "deriveInitials",
+            "module": "src/components/avatar/avatar.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "MinnowAvatar",
+          "declaration": {
+            "name": "MinnowAvatar",
+            "module": "src/components/avatar/avatar.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "minnow-avatar",
+          "declaration": {
+            "name": "MinnowAvatar",
+            "module": "src/components/avatar/avatar.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/badge/badge.styles.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "styles",
+          "default": "css` :host { display: inline-flex; max-inline-size: 100%; vertical-align: middle; --_minnow-badge-tone-bg: var(--minnow-color-surface-hover); --_minnow-badge-tone-fg: var(--minnow-color-text); --_minnow-badge-tone-solid-bg: var(--minnow-color-neutral-solid-bg); --_minnow-badge-tone-solid-fg: var(--minnow-color-neutral-solid-fg); --_minnow-badge-tone-ring: var(--minnow-color-border); } :host([hidden]), :host(:state(empty)) { display: none; } :host([variant='info']) { --_minnow-badge-tone-bg: var(--minnow-color-info-bg); --_minnow-badge-tone-fg: var(--minnow-color-info-fg); --_minnow-badge-tone-solid-bg: var(--minnow-color-info-border); --_minnow-badge-tone-solid-fg: var(--minnow-color-text-inverse); --_minnow-badge-tone-ring: var(--minnow-color-info-border); } :host([variant='success']) { --_minnow-badge-tone-bg: var(--minnow-color-success-bg); --_minnow-badge-tone-fg: var(--minnow-color-success-fg); --_minnow-badge-tone-solid-bg: var(--minnow-color-success-solid-bg); --_minnow-badge-tone-solid-fg: var(--minnow-color-success-solid-fg); --_minnow-badge-tone-ring: var(--minnow-color-success-border); } :host([variant='warning']) { --_minnow-badge-tone-bg: var(--minnow-color-warning-bg); --_minnow-badge-tone-fg: var(--minnow-color-warning-fg); --_minnow-badge-tone-solid-bg: var(--minnow-color-warning-solid-bg); --_minnow-badge-tone-solid-fg: var(--minnow-color-warning-solid-fg); --_minnow-badge-tone-ring: var(--minnow-color-warning-border); } :host([variant='danger']) { --_minnow-badge-tone-bg: var(--minnow-color-danger-bg); --_minnow-badge-tone-fg: var(--minnow-color-danger-fg); --_minnow-badge-tone-solid-bg: var(--minnow-color-danger-solid-bg); --_minnow-badge-tone-solid-fg: var(--minnow-color-danger-solid-fg); --_minnow-badge-tone-ring: var(--minnow-color-danger-border); } :host([solid]), :host([dot]) { --_minnow-badge-tone-bg: var(--_minnow-badge-tone-solid-bg); --_minnow-badge-tone-fg: var(--_minnow-badge-tone-solid-fg); } [part='base'] { --_minnow-badge-border-width: var(--minnow-badge-border-width, var(--minnow-border-width)); --_minnow-badge-ring-offset: var(--minnow-badge-ring-offset, var(--minnow-focus-ring-offset)); --_minnow-badge-ring-width: calc(2 * var(--minnow-border-width)); position: relative; display: inline-flex; align-items: center; justify-content: center; gap: var(--minnow-badge-gap, var(--minnow-space-1)); box-sizing: border-box; min-inline-size: calc(1lh + 2 * var(--_minnow-badge-border-width)); max-inline-size: 100%; padding-block: 0; padding-inline: var(--minnow-badge-padding-inline, var(--minnow-space-1)); border: var(--_minnow-badge-border-width) solid var(--minnow-badge-border-color, transparent); border-radius: var( --minnow-badge-radius, calc((1lh + 2 * var(--_minnow-badge-border-width)) / 2) ); background-color: var(--minnow-badge-bg, var(--_minnow-badge-tone-bg)); color: var(--minnow-badge-fg, var(--_minnow-badge-tone-fg)); font-size: var(--minnow-badge-font-size, var(--minnow-type-label-sm-font-size)); line-height: var(--minnow-badge-line-height, var(--minnow-type-label-sm-line-height)); font-weight: var(--minnow-badge-font-weight, var(--minnow-type-label-sm-font-weight)); letter-spacing: var(--minnow-badge-letter-spacing, var(--minnow-type-label-sm-letter-spacing)); font-variant-numeric: tabular-nums; } /* A long status wraps inside the badge (reflow, WCAG 1.4.10; amendment V1). */ .text { min-inline-size: 0; overflow-wrap: anywhere; } /* Counts never wrap. */ .count { white-space: nowrap; } ::slotted([slot='start']), ::slotted([slot='end']) { flex: none; } .read { position: absolute; inline-size: 1px; block-size: 1px; margin: -1px; padding: 0; border: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } /* Dot: a small solid circle; its text is read, not shown (decision C). */ :host([dot]) [part='base'] { inline-size: var(--minnow-badge-dot-size, var(--minnow-space-2)); block-size: var(--minnow-badge-dot-size, var(--minnow-space-2)); min-inline-size: 0; padding: 0; border-radius: var(--minnow-radius-full); } :host([dot]) ::slotted([slot='start']), :host([dot]) ::slotted([slot='end']) { display: none; } /* Corner (decision L): centred on the containing block's block-start, inline-end corner, outlined in the page colour so it separates from what it overlaps (amendment V2). */ :host([corner]) { position: absolute; inset-block-start: 0; inset-inline-end: 0; z-index: 1; translate: 50% -50%; pointer-events: none; } :host([corner]:dir(rtl)) { translate: -50% -50%; } :host([corner]) [part='base'] { outline: var(--minnow-badge-corner-outline-width, calc(2 * var(--minnow-border-width))) solid var(--minnow-badge-corner-outline-color, var(--minnow-color-surface)); outline-offset: 0; } /* The attention ring sits outside the badge by the ring offset (amendment V3). */ [part='ring'] { --_minnow-badge-ring-outset: calc( var(--_minnow-badge-border-width) + var(--_minnow-badge-ring-offset) + var(--_minnow-badge-ring-width) ); position: absolute; inset: calc(-1 * var(--_minnow-badge-ring-outset)); box-sizing: border-box; border: var(--_minnow-badge-ring-width) solid var(--minnow-badge-pulse-color, var(--_minnow-badge-tone-ring)); border-radius: var(--minnow-radius-full); opacity: 0; pointer-events: none; } :host([attention='pulse']) [part='ring'] { animation: minnow-badge-pulse var(--minnow-motion-duration-loop) var(--minnow-motion-easing) 3; } :host([attention='bounce']) [part='base'] { animation: minnow-badge-bounce var(--minnow-motion-duration-loop) 3; } @keyframes minnow-badge-pulse { from { scale: 1; opacity: 0.6; } to { scale: 1.6; opacity: 0; } } /* Up with the motion easing, down with ease-in, still for the last third of each run. */ @keyframes minnow-badge-bounce { 0% { transform: translateY(0); animation-timing-function: var(--minnow-motion-easing); } 33% { transform: translateY(calc(-1 * var(--minnow-badge-bounce-distance, var(--minnow-space-1)))); animation-timing-function: ease-in; } 66%, 100% { transform: translateY(0); } } @keyframes minnow-badge-fade { 0%, 100% { opacity: 0; } 50% { opacity: 0.8; } } @media (prefers-reduced-motion: reduce) { :host([attention]) [part='base'] { animation: none; } :host([attention]) [part='ring'] { animation: minnow-badge-fade var(--minnow-motion-duration-loop) ease-in-out 3; } } @media (forced-colors: active) { [part='base'] { --minnow-badge-bg: Canvas; --minnow-badge-fg: CanvasText; --minnow-badge-border-color: CanvasText; --minnow-badge-pulse-color: CanvasText; --minnow-badge-corner-outline-color: Canvas; box-shadow: none; } :host([dot]) [part='base'] { --minnow-badge-bg: CanvasText; forced-color-adjust: none; } } `",
+          "description": "Styles for `<minnow-badge>` (badge.spec.md, Tokens, with amendments V1–V3; badge.visual.md). Every\nvalue is a component token with a semantic fallback from src/tokens/tokens.css (CLAUDE.md\nsection 4); system colors appear only as token values inside the forced-colors block. Logical\nproperties only, except `translate`, which has no logical form and is mirrored with `:dir(rtl)`.\n\nTones: each `variant` block sets the private `--_minnow-badge-tone-*` properties, soft and solid,\nso the component tokens (`--minnow-badge-bg`, ...) still win. Unset is neutral. Info has no solid\ntone: it uses `info-border` with `text-inverse` (badge.visual.md, assumption 5).\n\nShape: one line of label-sm text (its own line height, not the page's: CLAUDE.md section 5,\nButton sizes) inside a 1px transparent edge that forced colors draw. The radius is half the\none-line height, so one line is a pill and wrapped text has rounded corners (amendment V1); the\nminimum width is the same height, so one character is a circle.\n\nMotion (decisions G, H; docs/theming.md section 5, second exception): three runs of\n`--minnow-motion-duration-loop`, then still. Reduced motion swaps both for a ring that fades in\nplace, 2px outside the badge (amendment V3), so nothing moves or scales."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "styles",
+          "declaration": {
+            "name": "styles",
+            "module": "src/components/badge/badge.styles.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/badge/badge.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "BADGE_VARIANTS",
+          "type": {
+            "text": "['info', 'success', 'warning', 'danger']"
+          },
+          "default": "['info', 'success', 'warning', 'danger']",
+          "description": "A badge's tone. Appearance only (badge.spec.md, API). Unset is neutral."
+        },
+        {
+          "kind": "variable",
+          "name": "BADGE_ATTENTIONS",
+          "type": {
+            "text": "['pulse', 'bounce']"
+          },
+          "default": "['pulse', 'bounce']",
+          "description": "The attention motions (badge.spec.md, decision K)."
+        },
+        {
+          "kind": "class",
+          "description": "A small, rounded label for a count or a short status, in the shared tones. It has no role and\ntakes no focus: inside a button, heading, or list row, its text becomes part of that element's\nname, so make it read well after it (\"Inbox, 3 unread\"). There is no WAI-ARIA APG pattern for\nbadges (badge.spec.md, APG pattern link).",
+          "name": "MinnowBadge",
+          "cssProperties": [
+            {
+              "description": "Fill. Falls back to `--minnow-color-surface-hover`, the variant's `--minnow-color-<tone>-bg`, or with `solid` or `dot` the tone's solid fill (info: `--minnow-color-info-border`); `Canvas` in forced colors (a dot: `CanvasText`).",
+              "name": "--minnow-badge-bg"
+            },
+            {
+              "description": "Text. Falls back to `--minnow-color-text`, the variant's `--minnow-color-<tone>-fg`, or with `solid` the tone's solid text (info: `--minnow-color-text-inverse`); `CanvasText` in forced colors.",
+              "name": "--minnow-badge-fg"
+            },
+            {
+              "description": "Edge. Falls back to `transparent`; `CanvasText` in forced colors.",
+              "name": "--minnow-badge-border-color"
+            },
+            {
+              "description": "Edge width. Falls back to `--minnow-border-width`.",
+              "name": "--minnow-badge-border-width"
+            },
+            {
+              "description": "Corners. Falls back to half the one-line height: a pill on one line, rounded corners when the text wraps.",
+              "name": "--minnow-badge-radius"
+            },
+            {
+              "description": "Inline padding. Falls back to `--minnow-space-1`.",
+              "name": "--minnow-badge-padding-inline"
+            },
+            {
+              "description": "Space between an icon and the text. Falls back to `--minnow-space-1`.",
+              "name": "--minnow-badge-gap"
+            },
+            {
+              "description": "Text size. Falls back to `--minnow-type-label-sm-font-size`.",
+              "name": "--minnow-badge-font-size"
+            },
+            {
+              "description": "Text line height. Falls back to `--minnow-type-label-sm-line-height`.",
+              "name": "--minnow-badge-line-height"
+            },
+            {
+              "description": "Text weight. Falls back to `--minnow-type-label-sm-font-weight`.",
+              "name": "--minnow-badge-font-weight"
+            },
+            {
+              "description": "Text letter spacing. Falls back to `--minnow-type-label-sm-letter-spacing`.",
+              "name": "--minnow-badge-letter-spacing"
+            },
+            {
+              "description": "The dot's diameter. Falls back to `--minnow-space-2`.",
+              "name": "--minnow-badge-dot-size"
+            },
+            {
+              "description": "The attention ring. Falls back to the variant's `--minnow-color-<tone>-border`, else `--minnow-color-border`; `CanvasText` in forced colors.",
+              "name": "--minnow-badge-pulse-color"
+            },
+            {
+              "description": "Gap between the badge and the attention ring. Falls back to `--minnow-focus-ring-offset`.",
+              "name": "--minnow-badge-ring-offset"
+            },
+            {
+              "description": "How far `attention=\"bounce\"` lifts the badge. Falls back to `--minnow-space-1`.",
+              "name": "--minnow-badge-bounce-distance"
+            },
+            {
+              "description": "The outline around a `corner` badge. Falls back to `--minnow-color-surface`; `Canvas` in forced colors.",
+              "name": "--minnow-badge-corner-outline-color"
+            },
+            {
+              "description": "Its width. Falls back to twice `--minnow-border-width`.",
+              "name": "--minnow-badge-corner-outline-width"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The badge: fill, edge, radius, and text.",
+              "name": "base"
+            },
+            {
+              "description": "The attention ring, present only with `attention`.",
+              "name": "ring"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The text: short and plain, such as \"Beta\" or \"3\".",
+              "name": ""
+            },
+            {
+              "description": "A decorative icon before the text; give it `aria-hidden=\"true\"`.",
+              "name": "start"
+            },
+            {
+              "description": "A decorative icon after the text; give it `aria-hidden=\"true\"`.",
+              "name": "end"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "internals",
+              "type": {
+                "text": "ElementInternals"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "localize",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new LocalizeController(this)"
+            },
+            {
+              "kind": "field",
+              "name": "slottedText",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "private",
+              "default": "''",
+              "description": "The slotted text, shown as a copy while `label` is set. `aria-hidden` on a shadow wrapper\naround a slot doesn't take slotted text out of a containing button's name in Chromium\n(measured 2026-12-07: \"Chat 2 2 unread\"), so the slot isn't rendered then, and unassigned\nchildren are left out of the tree. Read from the light DOM in `willUpdate`."
+            },
+            {
+              "kind": "field",
+              "name": "textObserver",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new MutationObserver(() => this.requestUpdate())",
+              "description": "Keeps the copy in step with the light DOM while `label` is set."
+            },
+            {
+              "kind": "field",
+              "name": "variant",
+              "type": {
+                "text": "MinnowBadgeVariant | undefined"
+              },
+              "description": "Tone, appearance only: `info`, `success`, `warning`, `danger`, or `undefined` (neutral).",
+              "attribute": "variant",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "solid",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "The tone's solid fill instead of its soft tint.",
+              "attribute": "solid",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "dot",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "A small solid circle; the text, or `label`, is read but not shown.",
+              "attribute": "dot",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "corner",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Places the badge on its containing block's block-start, inline-end corner.",
+              "attribute": "corner",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "attention",
+              "type": {
+                "text": "MinnowBadgeAttention | undefined"
+              },
+              "description": "`pulse` or `bounce`: three runs, then still. `undefined` is no motion.",
+              "attribute": "attention",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "count",
+              "type": {
+                "text": "number | undefined"
+              },
+              "description": "A number shown in place of the slotted text. `undefined` until set.",
+              "attribute": "count"
+            },
+            {
+              "kind": "field",
+              "name": "max",
+              "default": "99",
+              "description": "Above it, the overflow text is shown and the full count read. Default 99.",
+              "attribute": "max",
+              "type": {
+                "text": "number"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "showZero",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Shows a `count` of 0; otherwise the badge is hidden at 0.",
+              "attribute": "show-zero"
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Text read instead of what's shown. `undefined` until set.",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "overflowFormatter",
+              "type": {
+                "text": "MinnowBadgeOverflowFormatter | undefined"
+              },
+              "description": "Overrides the `badgeOverflow` term for this badge (English: `${max}+`, \"99+\"). Given `max`,\nformatted for the page's language. `undefined` until set."
+            },
+            {
+              "kind": "method",
+              "name": "replayAttention",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Runs the current `attention` again from the start. Does nothing without `attention`."
+            },
+            {
+              "kind": "field",
+              "name": "countValue",
+              "type": {
+                "text": "number | undefined"
+              },
+              "privacy": "private",
+              "description": "`count` as a whole number of zero or more, or `undefined`.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "maxValue",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "private",
+              "description": "`max` as a whole number of zero or more, else 99.",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "format",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "n",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "observeText",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Observes the light DOM only while connected with `label` set and no `count`."
+            },
+            {
+              "kind": "method",
+              "name": "toggleState",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "name",
+                  "type": {
+                    "text": "string"
+                  }
+                },
+                {
+                  "name": "on",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "readSlottedText",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              },
+              "description": "The default slot's text: the light-DOM children that aren't in a named slot."
+            }
+          ],
+          "attributes": [
+            {
+              "type": {
+                "text": "MinnowBadgeVariant | undefined"
+              },
+              "description": "Tone, appearance only: `info`, `success`, `warning`, `danger`, or `undefined` (neutral).",
+              "name": "variant",
+              "fieldName": "variant"
+            },
+            {
+              "type": {
+                "text": "boolean"
+              },
+              "description": "The tone's solid fill instead of its soft tint.",
+              "name": "solid",
+              "default": "false",
+              "fieldName": "solid"
+            },
+            {
+              "type": {
+                "text": "boolean"
+              },
+              "description": "A small solid circle; the text, or `label`, is read but not shown.",
+              "name": "dot",
+              "default": "false",
+              "fieldName": "dot"
+            },
+            {
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Places the badge on its containing block's block-start, inline-end corner.",
+              "name": "corner",
+              "default": "false",
+              "fieldName": "corner"
+            },
+            {
+              "type": {
+                "text": "MinnowBadgeAttention | undefined"
+              },
+              "description": "`pulse` or `bounce`: three runs, then still. `undefined` is no motion.",
+              "name": "attention",
+              "fieldName": "attention"
+            },
+            {
+              "type": {
+                "text": "number | undefined"
+              },
+              "description": "A number shown in place of the slotted text. `undefined` until set.",
+              "name": "count",
+              "fieldName": "count"
+            },
+            {
+              "type": {
+                "text": "number"
+              },
+              "description": "Above it, the overflow text is shown and the full count read. Default 99.",
+              "name": "max",
+              "default": "DEFAULT_MAX",
+              "fieldName": "max"
+            },
+            {
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows a `count` of 0; otherwise the badge is hidden at 0.",
+              "name": "show-zero",
+              "default": "false",
+              "fieldName": "showZero"
+            },
+            {
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Text read instead of what's shown. `undefined` until set.",
+              "name": "label",
+              "fieldName": "label"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "summary": "Badge. Spec: src/components/badge/badge.spec.md",
+          "tagName": "minnow-badge",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "BADGE_VARIANTS",
+          "declaration": {
+            "name": "BADGE_VARIANTS",
+            "module": "src/components/badge/badge.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "BADGE_ATTENTIONS",
+          "declaration": {
+            "name": "BADGE_ATTENTIONS",
+            "module": "src/components/badge/badge.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "MinnowBadge",
+          "declaration": {
+            "name": "MinnowBadge",
+            "module": "src/components/badge/badge.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "minnow-badge",
+          "declaration": {
+            "name": "MinnowBadge",
+            "module": "src/components/badge/badge.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/components/breadcrumb/breadcrumb-item.ts",
       "declarations": [
         {
@@ -8405,6 +9369,797 @@
           "declaration": {
             "name": "MinnowDisclosure",
             "module": "src/components/disclosure/disclosure.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/drawer/drawer.styles.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "drawerStyles",
+          "default": "css` :host([hidden]) { display: none; } [part='dialog'] { --_minnow-drawer-size: min( 100% - var(--minnow-space-8), var(--minnow-drawer-size, var(--minnow-size-drawer)) ); /* Beyond the edge, with room for the shadow, so nothing shows before the slide starts. */ --_minnow-drawer-away: calc(100% + var(--minnow-space-8)); --_minnow-drawer-offset: var(--_minnow-drawer-away) 0; --_minnow-drawer-duration: var( --minnow-drawer-motion-duration, var(--minnow-motion-duration-medium) ); /* Dialog's rules for the parts inside read these. */ --minnow-dialog-padding: var(--minnow-drawer-padding, var(--minnow-space-6)); --minnow-dialog-gap: var(--minnow-drawer-gap, var(--minnow-space-4)); --minnow-dialog-focus-ring-color: var( --minnow-drawer-focus-ring-color, var(--minnow-focus-ring-color) ); position: fixed; inset: auto; inset-block: var(--minnow-space-0); inset-inline-end: var(--minnow-space-0); inline-size: var(--_minnow-drawer-size); block-size: auto; max-inline-size: none; max-block-size: none; margin: var(--minnow-space-0); padding: var(--minnow-space-0); padding-block: env(safe-area-inset-top, var(--minnow-space-0)) env(safe-area-inset-bottom, var(--minnow-space-0)); padding-inline-end: env(safe-area-inset-right, var(--minnow-space-0)); border-style: solid; border-width: var(--minnow-space-0); border-inline-start-width: var(--minnow-border-width); border-color: var(--minnow-drawer-border-color, var(--minnow-color-border)); border-radius: var(--minnow-space-0); border-start-start-radius: var(--minnow-drawer-radius, var(--minnow-radius-popup)); border-end-start-radius: var(--minnow-drawer-radius, var(--minnow-radius-popup)); background-color: var(--minnow-drawer-bg, var(--minnow-color-surface)); color: var(--minnow-drawer-fg, var(--minnow-color-text)); box-shadow: var(--minnow-drawer-shadow, var(--minnow-shadow-raised)); translate: var(--_minnow-drawer-offset); transition-property: translate, display, overlay; transition-duration: var(--_minnow-drawer-duration); transition-timing-function: var(--minnow-motion-easing); transition-behavior: allow-discrete; } [part='dialog'][open] { translate: 0 0; } @starting-style { [part='dialog'][open] { translate: var(--_minnow-drawer-offset); } } [part='dialog']::backdrop { background-color: var(--minnow-drawer-backdrop, var(--minnow-color-backdrop)); opacity: 0; transition-property: opacity, display, overlay; transition-duration: var(--_minnow-drawer-duration); transition-timing-function: var(--minnow-motion-easing); transition-behavior: allow-discrete; } [part='dialog'][open]::backdrop { opacity: 1; } @starting-style { [part='dialog'][open]::backdrop { opacity: 0; } } /* start: the other inline edge. */ :host([placement='start']) [part='dialog'] { --_minnow-drawer-offset: calc(-1 * var(--_minnow-drawer-away)) 0; inset-inline-end: auto; inset-inline-start: var(--minnow-space-0); padding-inline-end: var(--minnow-space-0); padding-inline-start: env(safe-area-inset-left, var(--minnow-space-0)); border-inline-start-width: var(--minnow-space-0); border-inline-end-width: var(--minnow-border-width); border-start-start-radius: var(--minnow-space-0); border-end-start-radius: var(--minnow-space-0); border-start-end-radius: var(--minnow-drawer-radius, var(--minnow-radius-popup)); border-end-end-radius: var(--minnow-drawer-radius, var(--minnow-radius-popup)); } /* top and bottom: the full width, as tall as the content up to the size. */ :host([placement='top']) [part='dialog'], :host([placement='bottom']) [part='dialog'] { inset-block: auto; inset-inline: var(--minnow-space-0); inline-size: auto; max-block-size: var(--_minnow-drawer-size); padding-inline: env(safe-area-inset-left, var(--minnow-space-0)) env(safe-area-inset-right, var(--minnow-space-0)); border-inline-start-width: var(--minnow-space-0); border-start-start-radius: var(--minnow-space-0); border-end-start-radius: var(--minnow-space-0); } :host([placement='top']) [part='dialog'] { --_minnow-drawer-offset: 0 calc(-1 * var(--_minnow-drawer-away)); inset-block-start: var(--minnow-space-0); padding-block-end: var(--minnow-space-0); border-block-end-width: var(--minnow-border-width); border-end-start-radius: var(--minnow-drawer-radius, var(--minnow-radius-popup)); border-end-end-radius: var(--minnow-drawer-radius, var(--minnow-radius-popup)); } :host([placement='bottom']) [part='dialog'] { --_minnow-drawer-offset: 0 var(--_minnow-drawer-away); inset-block-end: var(--minnow-space-0); padding-block-start: var(--minnow-space-0); border-block-start-width: var(--minnow-border-width); border-start-start-radius: var(--minnow-drawer-radius, var(--minnow-radius-popup)); border-start-end-radius: var(--minnow-drawer-radius, var(--minnow-radius-popup)); } /* Right-to-left: the physical slide and safe-area sides swap. */ :host(:dir(rtl)) [part='dialog'] { --_minnow-drawer-offset: calc(-1 * var(--_minnow-drawer-away)) 0; padding-inline-end: env(safe-area-inset-left, var(--minnow-space-0)); } :host([placement='start']:dir(rtl)) [part='dialog'] { --_minnow-drawer-offset: var(--_minnow-drawer-away) 0; padding-inline-end: var(--minnow-space-0); padding-inline-start: env(safe-area-inset-right, var(--minnow-space-0)); } :host([placement='top']:dir(rtl)) [part='dialog'], :host([placement='bottom']:dir(rtl)) [part='dialog'] { padding-inline: env(safe-area-inset-right, var(--minnow-space-0)) env(safe-area-inset-left, var(--minnow-space-0)); } :host([placement='top']:dir(rtl)) [part='dialog'] { --_minnow-drawer-offset: 0 calc(-1 * var(--_minnow-drawer-away)); } :host([placement='bottom']:dir(rtl)) [part='dialog'] { --_minnow-drawer-offset: 0 var(--_minnow-drawer-away); } @media (forced-colors: active) { [part='dialog'] { border-color: CanvasText; box-shadow: none; } } `",
+          "description": "Styles for minnow-drawer, layered after Dialog's (`dialog.styles.ts`), which lay out the\nheader, body, and footer. Values are `--minnow-drawer-*` tokens with semantic fallbacks\n(drawer.spec.md, Tokens; drawer.visual.md); system colors only in the forced-colors block.\n\nTokens: Drawer reads its own tokens, never Dialog's, so a page can style the two apart. The\npanel's own box is styled directly; for the parts inside, whose rules are Dialog's, the panel\nsets Dialog's padding, gap, and focus-ring properties from Drawer's tokens, which also stops\na page's `--minnow-dialog-*` values from reaching a drawer.\n\nGeometry (decisions B and E, amendment V2): the panel is flush with its edge and runs the full\nlength of it. `end` is the default and the fallback, so an unknown `placement` attribute (which\nmatches none of the other blocks) draws at the end, as the property reads. Its size on the\ndrawer's axis is the token, never more than the viewport minus `--minnow-space-8`: a width for\n`start` / `end`, and for `top` / `bottom` the most height, sized to the content below it. The\nlogical insets follow the host's direction in the top layer (measured 2026-12-07).\n\nEdge (amendment V1): a border only on the side facing the page, and the corners away from the\nedge rounded; the corners on the edge are square.\n\nSafe areas (decision H): `env(safe-area-inset-*)` on each edge the panel touches. Those names\nare physical, so the inline sides swap in right-to-left.\n\nMotion (decision D): the panel slides in from beyond its edge and the backdrop fades in over\n`--minnow-drawer-motion-duration`, from `@starting-style`. Closing transitions `display` and\n`overlay` too, so it slides out where `overlay` can be transitioned (Chromium) and disappears\nat once elsewhere; nothing waits for it. `translate` has no logical form, so its inline sign\nflips in right-to-left. Reduced motion zeroes the duration token (tokens.css).\n\nForced colors: the inner edge is `CanvasText` and the shadow is removed, set directly (CLAUDE.md\nsection 5, Forced colors row); this sheet comes after Dialog's, so it repeats both."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "drawerStyles",
+          "declaration": {
+            "name": "drawerStyles",
+            "module": "src/components/drawer/drawer.styles.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/drawer/drawer.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "DRAWER_PLACEMENTS",
+          "type": {
+            "text": "['start', 'end', 'top', 'bottom']"
+          },
+          "default": "['start', 'end', 'top', 'bottom']",
+          "description": "The edges a drawer can slide from (drawer.spec.md decision B)."
+        },
+        {
+          "kind": "class",
+          "description": "A modal panel that slides in from one edge of the viewport. Implements the WAI-ARIA APG Dialog\n(Modal) pattern on a native `<dialog>` opened with `showModal()`, sharing `<minnow-dialog>`'s\nbehavior (drawer.spec.md decision A): the page behind is inert, Tab stays inside, Escape\ncloses it, and focus returns to the invoker. Follows Minnow's open contract; `show()` and\n`open` both open it modally.",
+          "name": "MinnowDrawer",
+          "cssProperties": [
+            {
+              "description": "Background. Falls back to `--minnow-color-surface`.",
+              "name": "--minnow-drawer-bg"
+            },
+            {
+              "description": "Text. Falls back to `--minnow-color-text`.",
+              "name": "--minnow-drawer-fg"
+            },
+            {
+              "description": "Width of a `start` / `end` drawer; the most height of a `top` / `bottom` one, which sizes to its content. Never more than the viewport minus `--minnow-space-8`. Falls back to `--minnow-size-drawer`.",
+              "name": "--minnow-drawer-size"
+            },
+            {
+              "description": "Inner spacing at the edges. Falls back to `--minnow-space-6`.",
+              "name": "--minnow-drawer-padding"
+            },
+            {
+              "description": "Space between the header, body, and footer. Falls back to `--minnow-space-4`.",
+              "name": "--minnow-drawer-gap"
+            },
+            {
+              "description": "The two corners away from the edge. Falls back to `--minnow-radius-popup`.",
+              "name": "--minnow-drawer-radius"
+            },
+            {
+              "description": "Elevation. Falls back to `--minnow-shadow-raised`; removed in forced colors.",
+              "name": "--minnow-drawer-shadow"
+            },
+            {
+              "description": "The backdrop color. Falls back to `--minnow-color-backdrop`.",
+              "name": "--minnow-drawer-backdrop"
+            },
+            {
+              "description": "The line on the edge facing the page. Falls back to `--minnow-color-border`; `CanvasText` in forced colors.",
+              "name": "--minnow-drawer-border-color"
+            },
+            {
+              "description": "The focus outline of the close button and of a scrolling body. Falls back to `--minnow-focus-ring-color`.",
+              "name": "--minnow-drawer-focus-ring-color"
+            },
+            {
+              "description": "The slide and the backdrop fade. Falls back to `--minnow-motion-duration-medium` (0 under reduced motion).",
+              "name": "--minnow-drawer-motion-duration"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The native `<dialog>`: the panel, flush with its edge.",
+              "name": "dialog"
+            },
+            {
+              "description": "Holds the heading and the close button.",
+              "name": "header"
+            },
+            {
+              "description": "Wraps the `heading` slot; the drawer's name.",
+              "name": "heading"
+            },
+            {
+              "description": "The built-in close button.",
+              "name": "close-button"
+            },
+            {
+              "description": "Wraps the default slot; scrolls. While its content overflows, it is a Tab stop with a focus ring.",
+              "name": "body"
+            },
+            {
+              "description": "Wraps the `footer` slot; hidden when empty.",
+              "name": "footer"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The visible title, usually an `h2`. Names the drawer.",
+              "name": "heading"
+            },
+            {
+              "description": "The body. Scrolls when tall.",
+              "name": ""
+            },
+            {
+              "description": "Actions, such as Apply and Cancel. Hidden when empty.",
+              "name": "footer"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "placement",
+              "type": {
+                "text": "MinnowDrawerPlacement"
+              },
+              "default": "'end'",
+              "description": "The edge it slides from. `start` and `end` follow the writing direction. Reflects.",
+              "attribute": "placement",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "lightDismiss",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "A click on the backdrop closes it, as a user action (native `closedby=\"any\"`). Reflects.",
+              "attribute": "light-dismiss",
+              "reflects": true
+            },
+            {
+              "kind": "method",
+              "name": "closedByValue",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "'any' | 'closerequest'"
+                }
+              },
+              "description": "Which closes the native dialog allows: `closerequest` (Escape), or `any` (also the backdrop).",
+              "inheritedFrom": {
+                "name": "MinnowDialogBase",
+                "module": "src/components/dialog/dialog-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "open",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Whether the content is shown. Reflects to the `open` attribute.",
+              "attribute": "open",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "MinnowDialogBase",
+                "module": "src/components/dialog/dialog-base.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "show",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Opens without firing events.",
+              "inheritedFrom": {
+                "name": "MinnowDialogBase",
+                "module": "src/components/dialog/dialog-base.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "hide",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Closes without firing events.",
+              "inheritedFrom": {
+                "name": "MinnowDialogBase",
+                "module": "src/components/dialog/dialog-base.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "toggle",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "force",
+                  "optional": true,
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ],
+              "description": "Toggles, or sets to `force` when given, without firing events. Returns the new state.",
+              "inheritedFrom": {
+                "name": "MinnowDialogBase",
+                "module": "src/components/dialog/dialog-base.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "requestOpen",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "next",
+                  "type": {
+                    "text": "boolean"
+                  }
+                },
+                {
+                  "name": "cancelable",
+                  "default": "true"
+                },
+                {
+                  "name": "afterApply",
+                  "optional": true,
+                  "type": {
+                    "text": "() => void"
+                  }
+                }
+              ],
+              "inheritedFrom": {
+                "name": "MinnowDialogBase",
+                "module": "src/components/dialog/dialog-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "dialogRole",
+              "type": {
+                "text": "string | undefined"
+              },
+              "privacy": "protected",
+              "description": "The native dialog's role when it isn't a plain dialog (`alertdialog`).",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "MinnowDialogBase",
+                "module": "src/components/dialog/dialog-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "describedByBody",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "protected",
+              "description": "Whether the body (the default slot) is the dialog's description (`aria-describedby`).",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "MinnowDialogBase",
+                "module": "src/components/dialog/dialog-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "initialFocusSlots",
+              "type": {
+                "text": "readonly string[]"
+              },
+              "privacy": "protected",
+              "description": "Slots searched for the first focusable control on open, in order (decision F).",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "MinnowDialogBase",
+                "module": "src/components/dialog/dialog-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "The dialog's name when it has no visible heading.",
+              "attribute": "label",
+              "inheritedFrom": {
+                "name": "MinnowDialogBase",
+                "module": "src/components/dialog/dialog-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "closeLabel",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Name of the built-in close button. Default: the locale's `close` term (\"Close\" in English).",
+              "attribute": "close-label",
+              "inheritedFrom": {
+                "name": "MinnowDialogBase",
+                "module": "src/components/dialog/dialog-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "localize",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new LocalizeController(this)",
+              "description": "Built-in text in the element's language (docs/localization.spec.md).",
+              "inheritedFrom": {
+                "name": "MinnowDialogBase",
+                "module": "src/components/dialog/dialog-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "noCloseButton",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Hides the built-in close button, for dialogs whose own Cancel button is enough. Reflects.",
+              "attribute": "no-close-button",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "MinnowDialogBase",
+                "module": "src/components/dialog/dialog-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "returnValue",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The value of the button that last closed it (from a `method=\"dialog\"` form), or `''`.",
+              "inheritedFrom": {
+                "name": "MinnowDialogBase",
+                "module": "src/components/dialog/dialog-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "hasHeading",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false",
+              "description": "Whether the `heading` and `footer` slots have content.",
+              "inheritedFrom": {
+                "name": "MinnowDialogBase",
+                "module": "src/components/dialog/dialog-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "hasFooter",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false",
+              "inheritedFrom": {
+                "name": "MinnowDialogBase",
+                "module": "src/components/dialog/dialog-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "bodyScrolls",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false",
+              "description": "Whether the body's content overflows it. A scrolling body with nothing focusable inside\ncan't be scrolled from the keyboard (WCAG 2.1.1, axe `scrollable-region-focusable`), so the\nbody joins the Tab order only while it scrolls (spec decision K).",
+              "inheritedFrom": {
+                "name": "MinnowDialogBase",
+                "module": "src/components/dialog/dialog-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "resizeObserver",
+              "privacy": "private",
+              "readonly": true,
+              "description": "Watches the body and its slotted children, whose sizes decide `bodyScrolls`.",
+              "inheritedFrom": {
+                "name": "MinnowDialogBase",
+                "module": "src/components/dialog/dialog-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "closingForRemoval",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false",
+              "description": "Set while the host is being removed, so that close isn't taken for a user close.",
+              "inheritedFrom": {
+                "name": "MinnowDialogBase",
+                "module": "src/components/dialog/dialog-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "dialog",
+              "type": {
+                "text": "HTMLDialogElement | null"
+              },
+              "privacy": "private",
+              "description": "The native dialog in the shadow root.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "MinnowDialogBase",
+                "module": "src/components/dialog/dialog-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "observeBody",
+              "privacy": "private",
+              "readonly": true,
+              "description": "Observes the body and every element slotted into it, then measures.",
+              "inheritedFrom": {
+                "name": "MinnowDialogBase",
+                "module": "src/components/dialog/dialog-base.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "measureBody",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "inheritedFrom": {
+                "name": "MinnowDialogBase",
+                "module": "src/components/dialog/dialog-base.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "focusInitial",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "retry",
+                  "default": "false"
+                }
+              ],
+              "description": "Initial focus (spec decision F): a slotted `autofocus` element, else the first tabbable\ncontent (body, then footer), else the close button, else the dialog (the platform's\nchoice). The platform alone would focus the shadow close button before the slotted content.",
+              "inheritedFrom": {
+                "name": "MinnowDialogBase",
+                "module": "src/components/dialog/dialog-base.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "focusIsInside",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "el",
+                  "type": {
+                    "text": "Element"
+                  }
+                }
+              ],
+              "description": "Whether focus is on `el` or inside it (including its shadow root).",
+              "inheritedFrom": {
+                "name": "MinnowDialogBase",
+                "module": "src/components/dialog/dialog-base.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "requestClose",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "returnValue",
+                  "optional": true,
+                  "type": {
+                    "text": "string"
+                  },
+                  "description": "Becomes `returnValue` and the events' `detail.returnValue`. Default `''`."
+                }
+              ],
+              "description": "Closes the dialog as if the user asked: `minnow-before-close` (cancelable), then\n`minnow-close`. For an author's own Cancel button. Mirrors native `requestClose()`.\nDoes nothing while closed.",
+              "inheritedFrom": {
+                "name": "MinnowDialogBase",
+                "module": "src/components/dialog/dialog-base.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "userClose",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "returnValue",
+                  "type": {
+                    "text": "string"
+                  }
+                },
+                {
+                  "name": "cancelable",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ],
+              "description": "A close the user asked for: the close button, `requestClose()`, a `method=\"dialog\"` form,\nEscape, or a backdrop click. `cancelable` is false only when the browser's own `cancel`\nevent can't be cancelled (open contract misfit, rule 4).",
+              "inheritedFrom": {
+                "name": "MinnowDialogBase",
+                "module": "src/components/dialog/dialog-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "handleCancel",
+              "privacy": "private",
+              "readonly": true,
+              "description": "Escape, or a backdrop click with `light-dismiss`, asks to close: the native `cancel`.",
+              "inheritedFrom": {
+                "name": "MinnowDialogBase",
+                "module": "src/components/dialog/dialog-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "handleClose",
+              "privacy": "private",
+              "readonly": true,
+              "description": "The native `close` event, queued after any close; keeps `open` in step.",
+              "inheritedFrom": {
+                "name": "MinnowDialogBase",
+                "module": "src/components/dialog/dialog-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "handleSubmit",
+              "privacy": "private",
+              "readonly": true,
+              "description": "A slotted `<form method=\"dialog\">` can't reach the shadow <dialog> (its nearest ancestor\ndialog is looked up in its own tree), so the host closes on its behalf, with the\nsubmitter's value as `returnValue`, as a native dialog does (spec decision E).",
+              "inheritedFrom": {
+                "name": "MinnowDialogBase",
+                "module": "src/components/dialog/dialog-base.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "readSlotContent",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Whether the `heading` and `footer` slots have content, read from the light-DOM children\nbefore every render. `slotchange` alone comes too late: it fires after the first render, so\na dialog inserted and opened in the same task rendered its footer `hidden` (its controls\ncouldn't take initial focus) and had no name yet (found in Alert Dialog's Stage 6).",
+              "inheritedFrom": {
+                "name": "MinnowDialogBase",
+                "module": "src/components/dialog/dialog-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "handleSlotChange",
+              "privacy": "private",
+              "readonly": true,
+              "description": "Content added to or removed from a slot later: render again, which re-reads it.",
+              "inheritedFrom": {
+                "name": "MinnowDialogBase",
+                "module": "src/components/dialog/dialog-base.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "scheduleNameCheck",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Checks the name after parsing, or a task after connecting.",
+              "inheritedFrom": {
+                "name": "MinnowDialogBase",
+                "module": "src/components/dialog/dialog-base.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "warnIfNoName",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "inheritedFrom": {
+                "name": "MinnowDialogBase",
+                "module": "src/components/dialog/dialog-base.ts"
+              }
+            }
+          ],
+          "events": [
+            {
+              "type": {
+                "text": "CustomEvent<MinnowDialogCloseEventDetail>"
+              },
+              "description": "The user is about to close it (Escape, the close button, a backdrop click with `light-dismiss`, a `method=\"dialog\"` form, or `requestClose()`). Cancelable, except for an Escape the browser won't let be cancelled. `detail: { open: false, returnValue }`.",
+              "name": "minnow-before-close"
+            },
+            {
+              "type": {
+                "text": "CustomEvent<MinnowDialogCloseEventDetail>"
+              },
+              "description": "The user closed it, and focus was restored. `detail: { open: false, returnValue }`.",
+              "name": "minnow-close"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "open",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Whether it is open, always modally. Reflects. Setting it, `show()`, `hide()`, and `toggle()` fire no events.",
+              "fieldName": "open",
+              "inheritedFrom": {
+                "name": "MinnowDialogBase",
+                "module": "src/components/dialog/dialog-base.ts"
+              }
+            },
+            {
+              "type": {
+                "text": "MinnowDrawerPlacement"
+              },
+              "description": "The edge it slides from. `start` and `end` follow the writing direction. Reflects.",
+              "name": "placement",
+              "default": "'end'",
+              "fieldName": "placement"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "The drawer's name when it has no visible heading.",
+              "fieldName": "label",
+              "inheritedFrom": {
+                "name": "MinnowDialogBase",
+                "module": "src/components/dialog/dialog-base.ts"
+              }
+            },
+            {
+              "name": "close-label",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Name of the built-in close button. Default: the locale's `close` term (\"Close\" in English).",
+              "fieldName": "closeLabel",
+              "inheritedFrom": {
+                "name": "MinnowDialogBase",
+                "module": "src/components/dialog/dialog-base.ts"
+              }
+            },
+            {
+              "name": "no-close-button",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Hides the built-in close button. Reflects.",
+              "fieldName": "noCloseButton",
+              "inheritedFrom": {
+                "name": "MinnowDialogBase",
+                "module": "src/components/dialog/dialog-base.ts"
+              }
+            },
+            {
+              "type": {
+                "text": "boolean"
+              },
+              "description": "A click on the backdrop closes it, as a user action (native `closedby=\"any\"`). Reflects.",
+              "name": "light-dismiss",
+              "default": "false",
+              "fieldName": "lightDismiss"
+            }
+          ],
+          "superclass": {
+            "name": "MinnowDialogBase",
+            "module": "/src/components/dialog/dialog-base.js"
+          },
+          "summary": "Drawer. Spec: src/components/drawer/drawer.spec.md",
+          "tagName": "minnow-drawer",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "MinnowDialogCloseEventDetail",
+          "declaration": {
+            "name": "MinnowDialogCloseEventDetail",
+            "module": "../dialog/dialog-base.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "DRAWER_PLACEMENTS",
+          "declaration": {
+            "name": "DRAWER_PLACEMENTS",
+            "module": "src/components/drawer/drawer.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "MinnowDrawer",
+          "declaration": {
+            "name": "MinnowDrawer",
+            "module": "src/components/drawer/drawer.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "minnow-drawer",
+          "declaration": {
+            "name": "MinnowDrawer",
+            "module": "src/components/drawer/drawer.ts"
           }
         }
       ]
@@ -16339,6 +18094,717 @@
           "declaration": {
             "name": "MinnowMultiThumbSlider",
             "module": "src/components/multi-thumb-slider/multi-thumb-slider.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/popover/popover.styles.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "styles",
+          "default": "css` :host { display: contents; } :host([hidden]) { display: none; } [part='base'] { --_minnow-popover-padding: var(--minnow-popover-padding, var(--minnow-space-4)); --_minnow-popover-ring-color: var( --minnow-popover-focus-ring-color, var(--minnow-focus-ring-color) ); box-sizing: border-box; flex-direction: column; /* Amendment V1: never wider than the viewport less the page margin on each side. */ max-inline-size: min( var(--minnow-popover-max-inline-size, var(--minnow-popup-max-inline-size)), 100vw - 2 * var(--minnow-space-4) ); /* In a position-area, 100% is the space on the panel's side; the body scrolls past it. */ max-block-size: min( var(--minnow-popover-max-block-size, var(--minnow-popup-max-block-size)), 100% ); overflow: hidden; padding: 0; border-style: solid; border-width: var(--minnow-popover-border-width, var(--minnow-border-width)); border-color: var(--minnow-popover-border-color, var(--minnow-color-border)); border-radius: var(--minnow-popover-radius, var(--minnow-radius-popup)); background-color: var(--minnow-popover-bg, var(--minnow-color-surface-raised)); color: var(--minnow-popover-fg, var(--minnow-color-text)); box-shadow: var(--minnow-popover-shadow, var(--minnow-shadow-raised)); font: inherit; letter-spacing: inherit; overflow-wrap: break-word; outline: none; opacity: 1; transition-property: opacity, overlay, display; transition-duration: var(--minnow-popover-motion-duration, var(--minnow-motion-duration-short)); transition-timing-function: var(--minnow-motion-easing); transition-behavior: allow-discrete; } [part='base']:popover-open { display: flex; } [part='base']:not(:popover-open) { opacity: 0; } @starting-style { [part='base']:popover-open { opacity: 0; } } /* * Amendment V1: the panel is centred on the trigger, and the engines shift a centred panel * that would cross the viewport's edge back inside it (anchor-center). Insetting the cross axis * of the position area by the page margin keeps it that far from the edge. */ [part='base'][data-placement^='block'] { inset-inline: var(--minnow-space-4); } [part='base'][data-placement^='inline'] { inset-block: var(--minnow-space-4); } /* The gap from the trigger, on the anchor side; flipping swaps it with the panel. */ [part='base'][data-placement='block-start'] { margin-block-end: var(--minnow-popover-offset, var(--minnow-space-1)); } [part='base'][data-placement='block-end'] { margin-block-start: var(--minnow-popover-offset, var(--minnow-space-1)); } [part='base'][data-placement='inline-start'] { margin-inline-end: var(--minnow-popover-offset, var(--minnow-space-1)); } [part='base'][data-placement='inline-end'] { margin-inline-start: var(--minnow-popover-offset, var(--minnow-space-1)); } /* The panel's own ring (decision E's last fallback), outside its edge, on the page. */ [part='base']:focus-visible { outline: var(--minnow-focus-ring-width) solid var(--_minnow-popover-ring-color); outline-offset: var(--minnow-focus-ring-offset); } [part='header'] { flex: none; padding-block: var(--_minnow-popover-padding) 0; padding-inline: var(--_minnow-popover-padding); } [part='header'][hidden] { display: none; } /* The heading is the author's element: only the browser's margins are removed (Dialog). */ [part='header'] ::slotted(*) { margin: 0; } [part='body'] { flex: 1 1 auto; min-block-size: 0; overflow: auto; padding: var(--_minnow-popover-padding); } [part='header']:not([hidden]) + [part='body'] { padding-block-start: var(--minnow-popover-gap, var(--minnow-space-2)); } /* A scrolling body with nothing focusable is a Tab stop (scroll-region.ts); ring inside it. */ [part='body']:focus { outline: none; } [part='body']:focus-visible { outline: var(--minnow-focus-ring-width) solid var(--_minnow-popover-ring-color); outline-offset: calc(-1 * var(--minnow-focus-ring-width)); } @media (forced-colors: active) { [part='base'] { --minnow-popover-bg: Canvas; --minnow-popover-fg: CanvasText; --minnow-popover-border-color: CanvasText; --minnow-popover-focus-ring-color: Highlight; /* Set directly, not through a token (CLAUDE.md section 5, Forced colors). */ box-shadow: none; } } `",
+          "description": "Styles for minnow-popover. Every value is a component token with a semantic fallback from\nsrc/tokens/tokens.css (CLAUDE.md section 4; values and contrast in popover.visual.md).\nPositioning comes from `anchoredPopupStyles` (src/internal/anchored-popup.ts), applied before\nthese styles; this file adds the offset, the size caps (amendment V1), and the panel itself.\n\nThe host stays in the page next to its trigger but draws nothing there: the panel is a\npopover in the top layer, so the host is `display: contents`.\n\nMotion: the panel fades in and out over `--minnow-popover-motion-duration`, which falls back to\n`--minnow-motion-duration-short` (0s under reduced motion). No movement. `overlay` and\n`display` are transitioned so the fade shows on close where the engine supports it (CLAUDE.md\nsection 5, Toast row: Firefox closes at once)."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "styles",
+          "declaration": {
+            "name": "styles",
+            "module": "src/components/popover/popover.styles.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/popover/popover.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "POPOVER_PLACEMENTS",
+          "type": {
+            "text": "['bottom', 'top', 'start', 'end']"
+          },
+          "default": "['bottom', 'top', 'start', 'end']",
+          "description": "Sides of the trigger the panel can take (popover.spec.md, decision I, amended 2026-12-07):\n`top` and `bottom` are the block sides; `start` and `end` follow the writing direction."
+        },
+        {
+          "kind": "variable",
+          "name": "POPOVER_CLOSE_CAUSES",
+          "type": {
+            "text": "['trigger', 'escape', 'outside', 'focus']"
+          },
+          "default": "['trigger', 'escape', 'outside', 'focus']",
+          "description": "What caused an open or a close (popover.spec.md, decision F). Opening is always `trigger`.\n`outside` covers a press outside and another popover opening (decision H)."
+        },
+        {
+          "kind": "class",
+          "description": "A non-modal panel shown next to the button that opens it, above the page. No APG pattern:\nthe trigger follows Disclosure (`aria-expanded`), the panel follows Dialog's non-modal parts\n(a named `dialog`, Escape, focus in on open and back to the trigger on close). It closes on\nEscape, a press outside, or focus leaving it, and only one is open at a time.\n\nPlace it right after its trigger and name the trigger with `for`.",
+          "name": "MinnowPopover",
+          "cssProperties": [
+            {
+              "description": "Background. Falls back to `--minnow-color-surface-raised`.",
+              "name": "--minnow-popover-bg"
+            },
+            {
+              "description": "Text. Falls back to `--minnow-color-text`.",
+              "name": "--minnow-popover-fg"
+            },
+            {
+              "description": "Border width. Falls back to `--minnow-border-width`.",
+              "name": "--minnow-popover-border-width"
+            },
+            {
+              "description": "Border color (3:1 against the page). Falls back to `--minnow-color-border`.",
+              "name": "--minnow-popover-border-color"
+            },
+            {
+              "description": "Corners. Falls back to `--minnow-radius-popup`.",
+              "name": "--minnow-popover-radius"
+            },
+            {
+              "description": "Padding of the header and body. Falls back to `--minnow-space-4`.",
+              "name": "--minnow-popover-padding"
+            },
+            {
+              "description": "Space between the header and the body. Falls back to `--minnow-space-2`.",
+              "name": "--minnow-popover-gap"
+            },
+            {
+              "description": "Gap between the trigger and the panel. Falls back to `--minnow-space-1`.",
+              "name": "--minnow-popover-offset"
+            },
+            {
+              "description": "Width cap; never wider than the viewport minus `--minnow-space-4` on each side. Falls back to `--minnow-popup-max-inline-size`.",
+              "name": "--minnow-popover-max-inline-size"
+            },
+            {
+              "description": "Height cap; the body scrolls past it. Falls back to `--minnow-popup-max-block-size`.",
+              "name": "--minnow-popover-max-block-size"
+            },
+            {
+              "description": "Elevation. Falls back to `--minnow-shadow-raised`; none in forced colors.",
+              "name": "--minnow-popover-shadow"
+            },
+            {
+              "description": "Fade in and out. Falls back to `--minnow-motion-duration-short` (0s under reduced motion).",
+              "name": "--minnow-popover-motion-duration"
+            },
+            {
+              "description": "Focus ring on the panel or its scrolling body. Falls back to `--minnow-focus-ring-color`.",
+              "name": "--minnow-popover-focus-ring-color"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The panel: a `role=\"dialog\"` element shown as a popover in the top layer.",
+              "name": "base"
+            },
+            {
+              "description": "Wraps the heading slot.",
+              "name": "header"
+            },
+            {
+              "description": "Wraps the default slot; scrolls when the panel is capped.",
+              "name": "body"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The panel's content: text, links, and controls.",
+              "name": ""
+            },
+            {
+              "description": "A heading that names the panel.",
+              "name": "heading"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "explicitTrigger",
+              "type": {
+                "text": "HTMLElement | null"
+              },
+              "privacy": "private",
+              "default": "null",
+              "description": "The trigger set through the `trigger` property; wins over `for`."
+            },
+            {
+              "kind": "field",
+              "name": "linkedTrigger",
+              "type": {
+                "text": "HTMLElement | null"
+              },
+              "privacy": "private",
+              "default": "null",
+              "description": "The trigger currently linked, and its element that carries `aria-expanded` and `aria-controls`."
+            },
+            {
+              "kind": "field",
+              "name": "linkedTarget",
+              "type": {
+                "text": "Element | null"
+              },
+              "privacy": "private",
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "wroteExpanded",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false",
+              "description": "Whether Minnow wrote the target's `aria-expanded` (removed on unlink only if so; decision G)."
+            },
+            {
+              "kind": "field",
+              "name": "hasHeading",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false",
+              "description": "Whether the `heading` slot has content, read from the light-DOM children before each render."
+            },
+            {
+              "kind": "field",
+              "name": "pendingCause",
+              "type": {
+                "text": "MinnowPopoverCloseCause | null"
+              },
+              "privacy": "private",
+              "default": "null",
+              "description": "Set for the render a user action causes: why it opened or closed (decision F)."
+            },
+            {
+              "kind": "field",
+              "name": "focusWasInside",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false",
+              "description": "Whether focus was inside the panel when a close began (read in `willUpdate`)."
+            },
+            {
+              "kind": "field",
+              "name": "observer",
+              "type": {
+                "text": "MutationObserver | null"
+              },
+              "privacy": "private",
+              "default": "null",
+              "description": "Watches for the trigger being removed while open (spec, Focus rules)."
+            },
+            {
+              "kind": "field",
+              "name": "resizeObserver",
+              "type": {
+                "text": "ResizeObserver | null"
+              },
+              "privacy": "private",
+              "default": "null",
+              "description": "Re-checks whether the scrolling body needs to be a Tab stop while open (scroll-region.ts)."
+            },
+            {
+              "kind": "field",
+              "name": "htmlFor",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "ID of the trigger element, in the same tree.",
+              "attribute": "for"
+            },
+            {
+              "kind": "field",
+              "name": "trigger",
+              "type": {
+                "text": "HTMLElement | null"
+              },
+              "description": "The trigger element. Setting it wins over `for`; reading it returns the resolved trigger,\nor `null`."
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "The panel's accessible name when it has no heading.",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "placement",
+              "type": {
+                "text": "MinnowPopoverPlacement"
+              },
+              "default": "'bottom'",
+              "description": "Side of the trigger. `start` and `end` follow the writing direction. Flips when there is no room.",
+              "attribute": "placement",
+              "reflects": true
+            },
+            {
+              "kind": "method",
+              "name": "show",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Opens it anchored to the trigger, without events or moving focus (decision J)."
+            },
+            {
+              "kind": "method",
+              "name": "toggle",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "force",
+                  "optional": true,
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ],
+              "description": "Opens or closes it without events (`force` picks the state), returning the new state. Stays\nclosed, returning `false`, without a trigger."
+            },
+            {
+              "kind": "method",
+              "name": "focus",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "options",
+                  "optional": true,
+                  "type": {
+                    "text": "FocusOptions"
+                  }
+                }
+              ],
+              "description": "Moves focus into the open panel: its `autofocus` element, else its first focusable element,\nelse the panel itself (decision E). Does nothing while closed (decision J)."
+            },
+            {
+              "kind": "field",
+              "name": "base",
+              "type": {
+                "text": "HTMLElement | null"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "userToggle",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "next",
+                  "type": {
+                    "text": "boolean"
+                  }
+                },
+                {
+                  "name": "cause",
+                  "type": {
+                    "text": "MinnowPopoverCloseCause"
+                  }
+                }
+              ],
+              "description": "Opens or closes as the user asked (open contract): cancelable `minnow-before-*`, the change\nrendered (focus moved), then `minnow-open` / `minnow-close`, with `cause` (decision F).\nReturns whether it changed."
+            },
+            {
+              "kind": "method",
+              "name": "closeOthers",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "byUser",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ],
+              "description": "Decision H: opening this one closes every other open popover that doesn't contain it\n(nested ones stay). A user open closes them as the same user action, with their events\n(`cause: 'outside'`); `show()` closes them silently."
+            },
+            {
+              "kind": "method",
+              "name": "returnFocus",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "cause",
+                  "type": {
+                    "text": "MinnowPopoverCloseCause | null"
+                  }
+                }
+              ],
+              "description": "Focus after closing (spec, Focus rules): focus that was inside goes back to the trigger.\nFocus that already left (`focus`) stays. A press outside lets the press decide: a focusable\nelement pressed takes focus, as a click gives it; otherwise focus returns to the trigger."
+            },
+            {
+              "kind": "method",
+              "name": "focusInitial",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "options",
+                  "optional": true,
+                  "type": {
+                    "text": "FocusOptions"
+                  }
+                },
+                {
+                  "name": "retry",
+                  "default": "false"
+                }
+              ],
+              "description": "Initial focus (decision E): a slotted `autofocus` element, else the first tabbable content\n(heading slot, then the default slot, in DOM order), else the panel with a temporary\n`tabindex=\"-1\"`. A Minnow control that hasn't rendered yet can't take focus: wait for it and\ntry once more, unless focus has moved on (CLAUDE.md section 5, focusing slotted components)."
+            },
+            {
+              "kind": "field",
+              "name": "handleBaseBlur",
+              "privacy": "private",
+              "readonly": true,
+              "description": "The panel's fallback `tabindex` lasts only while it has focus."
+            },
+            {
+              "kind": "field",
+              "name": "handleKeydown",
+              "privacy": "private",
+              "readonly": true,
+              "description": "Escape, with focus inside the panel or on the trigger, closes it (decision D). Consumed only\nwhile open, and only if nothing inside used it first (a Select's open list, a Tooltip), so\nthe first Escape closes the inner popup and a modal dialog around stays open."
+            },
+            {
+              "kind": "field",
+              "name": "handleTriggerClick",
+              "privacy": "private",
+              "readonly": true,
+              "description": "The trigger's click toggles it, after page listeners have had the chance to cancel it."
+            },
+            {
+              "kind": "field",
+              "name": "handleFocusOut",
+              "privacy": "private",
+              "readonly": true,
+              "description": "Focus leaving the panel and the trigger closes it (decision F). Only a move to a known\nelement counts: `relatedTarget` is null when the window loses focus, and when a press lands\non something that doesn't take focus (Safari's buttons), which the press-outside rule handles."
+            },
+            {
+              "kind": "field",
+              "name": "handleDocumentPointerDown",
+              "privacy": "private",
+              "readonly": true,
+              "description": "A press outside the panel and the trigger closes it (decision D)."
+            },
+            {
+              "kind": "method",
+              "name": "syncBodyScroll",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "A body that scrolls with nothing focusable inside is a Tab stop (CLAUDE.md section 5,\nscrolling regions; spec, Flagged risks)."
+            },
+            {
+              "kind": "method",
+              "name": "watchWhileOpen",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Listeners and observers that exist only while open; removed on close and disconnect."
+            },
+            {
+              "kind": "method",
+              "name": "stopWatchingWhileOpen",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "warnIfOutsideModal",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "source",
+                  "type": {
+                    "text": "Element"
+                  }
+                }
+              ],
+              "description": "A popover outside an open modal dialog is inert (CLAUDE.md section 5, Toast row): warn once\nwhen the trigger is in a modal dialog the popover isn't in."
+            },
+            {
+              "kind": "method",
+              "name": "linkTrigger",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Links the trigger's focusable element to this popover: `aria-controls` by element reflection,\npointing outward, and `aria-expanded` (decision G). A Minnow trigger that hasn't rendered yet\nis linked once it has. The trigger's `click` and `keydown` (Escape) are listened to here."
+            },
+            {
+              "kind": "method",
+              "name": "writeExpanded",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Writes the target's `aria-expanded` from `open`, only if Minnow owns it."
+            },
+            {
+              "kind": "method",
+              "name": "unlinkTrigger",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Removes only what this popover wrote on the trigger (Link's `aria-current` rule)."
+            },
+            {
+              "kind": "method",
+              "name": "scheduleNameCheck",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Checks the name after parsing, or a task after connecting (Dialog's rule)."
+            },
+            {
+              "kind": "method",
+              "name": "warnIfNoName",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "name": "handleSlotChange",
+              "privacy": "private",
+              "readonly": true,
+              "description": "Content added to or removed from a slot later: render again, which re-reads it."
+            },
+            {
+              "kind": "field",
+              "name": "open",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Whether the content is shown. Reflects to the `open` attribute.",
+              "attribute": "open",
+              "reflects": true
+            },
+            {
+              "kind": "method",
+              "name": "hide",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Closes without firing events."
+            },
+            {
+              "kind": "method",
+              "name": "requestOpen",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "next",
+                  "type": {
+                    "text": "boolean"
+                  }
+                },
+                {
+                  "name": "cancelable",
+                  "default": "true"
+                },
+                {
+                  "name": "afterApply",
+                  "optional": true,
+                  "type": {
+                    "text": "() => void"
+                  }
+                }
+              ]
+            }
+          ],
+          "events": [
+            {
+              "type": {
+                "text": "CustomEvent<MinnowPopoverOpenEventDetail>"
+              },
+              "description": "The user activated the trigger while closed. Cancelable. `detail: { open: true, cause: 'trigger' }`.",
+              "name": "minnow-before-open"
+            },
+            {
+              "type": {
+                "text": "CustomEvent<MinnowPopoverOpenEventDetail>"
+              },
+              "description": "It is shown, anchored, and focus has moved in. `detail: { open: true, cause: 'trigger' }`.",
+              "name": "minnow-open"
+            },
+            {
+              "type": {
+                "text": "CustomEvent<MinnowPopoverOpenEventDetail>"
+              },
+              "description": "The trigger, Escape, a press outside, focus leaving, or another popover opening is about to close it. Cancelable. `detail: { open: false, cause }`.",
+              "name": "minnow-before-close"
+            },
+            {
+              "type": {
+                "text": "CustomEvent<MinnowPopoverOpenEventDetail>"
+              },
+              "description": "It is hidden and focus has moved. `detail: { open: false, cause }`.",
+              "name": "minnow-close"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "open",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Whether the panel is shown. Reflects. Has no effect without a trigger.",
+              "fieldName": "open"
+            },
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "ID of the trigger element, in the same tree.",
+              "name": "for",
+              "default": "''",
+              "fieldName": "htmlFor"
+            },
+            {
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "The panel's accessible name when it has no heading.",
+              "name": "label",
+              "fieldName": "label"
+            },
+            {
+              "type": {
+                "text": "MinnowPopoverPlacement"
+              },
+              "description": "Side of the trigger. `start` and `end` follow the writing direction. Flips when there is no room.",
+              "name": "placement",
+              "default": "'bottom'",
+              "fieldName": "placement"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "summary": "Popover. Spec: src/components/popover/popover.spec.md",
+          "tagName": "minnow-popover",
+          "customElement": true
+        },
+        {
+          "kind": "variable",
+          "name": "cause"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "POPOVER_PLACEMENTS",
+          "declaration": {
+            "name": "POPOVER_PLACEMENTS",
+            "module": "src/components/popover/popover.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "POPOVER_CLOSE_CAUSES",
+          "declaration": {
+            "name": "POPOVER_CLOSE_CAUSES",
+            "module": "src/components/popover/popover.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "MinnowPopover",
+          "declaration": {
+            "name": "MinnowPopover",
+            "module": "src/components/popover/popover.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "minnow-popover",
+          "declaration": {
+            "name": "MinnowPopover",
+            "module": "src/components/popover/popover.ts"
           }
         }
       ]
@@ -27789,8 +30255,8 @@
               "type": {
                 "text": "MinnowTooltipPlacement"
               },
-              "default": "'block-start'",
-              "description": "Preferred side of the trigger, in logical terms. Flips when there is no room.",
+              "default": "'top'",
+              "description": "Preferred side of the trigger. `start` and `end` follow the writing direction. Flips when there is no room.",
               "attribute": "placement",
               "reflects": true
             },
@@ -28086,9 +30552,9 @@
               "type": {
                 "text": "MinnowTooltipPlacement"
               },
-              "description": "Preferred side of the trigger, in logical terms. Flips when there is no room.",
+              "description": "Preferred side of the trigger. `start` and `end` follow the writing direction. Flips when there is no room.",
               "name": "placement",
-              "default": "'block-start'",
+              "default": "'top'",
               "fieldName": "placement"
             },
             {
@@ -32087,6 +34553,174 @@
           "declaration": {
             "name": "MinnowToastOptions",
             "module": "./components/toast/toast-region.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "MinnowPopover",
+          "declaration": {
+            "name": "MinnowPopover",
+            "module": "./components/popover/popover.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "POPOVER_PLACEMENTS",
+          "declaration": {
+            "name": "POPOVER_PLACEMENTS",
+            "module": "./components/popover/popover.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "POPOVER_CLOSE_CAUSES",
+          "declaration": {
+            "name": "POPOVER_CLOSE_CAUSES",
+            "module": "./components/popover/popover.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "MinnowPopoverPlacement",
+          "declaration": {
+            "name": "MinnowPopoverPlacement",
+            "module": "./components/popover/popover.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "MinnowPopoverCloseCause",
+          "declaration": {
+            "name": "MinnowPopoverCloseCause",
+            "module": "./components/popover/popover.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "MinnowPopoverOpenEventDetail",
+          "declaration": {
+            "name": "MinnowPopoverOpenEventDetail",
+            "module": "./components/popover/popover.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "MinnowDrawer",
+          "declaration": {
+            "name": "MinnowDrawer",
+            "module": "./components/drawer/drawer.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "DRAWER_PLACEMENTS",
+          "declaration": {
+            "name": "DRAWER_PLACEMENTS",
+            "module": "./components/drawer/drawer.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "MinnowDrawerPlacement",
+          "declaration": {
+            "name": "MinnowDrawerPlacement",
+            "module": "./components/drawer/drawer.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "MinnowBadge",
+          "declaration": {
+            "name": "MinnowBadge",
+            "module": "./components/badge/badge.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "BADGE_VARIANTS",
+          "declaration": {
+            "name": "BADGE_VARIANTS",
+            "module": "./components/badge/badge.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "BADGE_ATTENTIONS",
+          "declaration": {
+            "name": "BADGE_ATTENTIONS",
+            "module": "./components/badge/badge.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "MinnowBadgeVariant",
+          "declaration": {
+            "name": "MinnowBadgeVariant",
+            "module": "./components/badge/badge.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "MinnowBadgeAttention",
+          "declaration": {
+            "name": "MinnowBadgeAttention",
+            "module": "./components/badge/badge.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "MinnowBadgeOverflowFormatter",
+          "declaration": {
+            "name": "MinnowBadgeOverflowFormatter",
+            "module": "./components/badge/badge.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "MinnowAvatar",
+          "declaration": {
+            "name": "MinnowAvatar",
+            "module": "./components/avatar/avatar.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "AVATAR_SHAPES",
+          "declaration": {
+            "name": "AVATAR_SHAPES",
+            "module": "./components/avatar/avatar.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "AVATAR_LOADINGS",
+          "declaration": {
+            "name": "AVATAR_LOADINGS",
+            "module": "./components/avatar/avatar.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "MinnowAvatarShape",
+          "declaration": {
+            "name": "MinnowAvatarShape",
+            "module": "./components/avatar/avatar.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "MinnowAvatarLoading",
+          "declaration": {
+            "name": "MinnowAvatarLoading",
+            "module": "./components/avatar/avatar.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "MinnowAvatarStatus",
+          "declaration": {
+            "name": "MinnowAvatarStatus",
+            "module": "./components/avatar/avatar.js"
           }
         },
         {

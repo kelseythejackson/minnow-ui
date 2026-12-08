@@ -3,7 +3,7 @@ import { expect, fixture } from '@open-wc/testing';
 import {
   addDescription,
   addDescriptionToAll,
-  descriptionTarget,
+  ariaTarget,
   removeDescription,
   resolveDescriptionTarget,
   resolveDescriptionTargets,
@@ -18,7 +18,7 @@ class DescribedByTestHost extends HTMLElement {
     super();
     this.attachShadow({ mode: 'open' }).innerHTML = '<button id="inner">Inner</button>';
   }
-  [descriptionTarget](): Element | null {
+  [ariaTarget](): Element | null {
     return this.shadowRoot!.querySelector('#inner');
   }
 }
@@ -26,7 +26,7 @@ customElements.define('describedby-test-host', DescribedByTestHost);
 
 /** A host that has not rendered its target yet. */
 class DescribedByEmptyHost extends HTMLElement {
-  [descriptionTarget](): Element | null {
+  [ariaTarget](): Element | null {
     return null;
   }
 }
@@ -39,7 +39,7 @@ class DescribedByPairHost extends HTMLElement {
     this.attachShadow({ mode: 'open' }).innerHTML =
       '<input id="one" type="range"><input id="two" type="range">';
   }
-  [descriptionTarget](): Element[] {
+  [ariaTarget](): Element[] {
     return [...this.shadowRoot!.querySelectorAll('input')];
   }
 }

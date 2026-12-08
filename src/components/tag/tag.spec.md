@@ -351,19 +351,19 @@ merge into one (Open question 6).
 
 ## Considered and left out
 
-| Feature                                    | Why not                                                                                                       |
-| ------------------------------------------ | ------------------------------------------------------------------------------------------------------------- |
-| Typing to add tags                         | Combobox's multi-select (non-goals)                                                                           |
-| Selectable / pressed tags                  | Button with `aria-pressed`, Checkbox, or Listbox carry the role and state (non-goals)                         |
-| Self-removal on click                      | Breaks frameworks that own the DOM (decision B)                                                               |
-| Cancelable `minnow-before-remove`          | No default action to cancel when the page removes the tag (decision B)                                        |
-| Backspace / Delete to remove               | Not a native button key; Enter and Space already remove (decision D)                                          |
-| Arrow keys / grid navigation               | A list isn't a composite widget (decision D)                                                                  |
-| `size` attribute                           | CLAUDE.md section 6 allows it only for Button and Menu Button; tokens cover density                           |
-| `pill` attribute                           | The tag is already fully rounded by default; `--minnow-tag-radius` changes it                                 |
-| Removal animation                          | The page removes the element, so there's nothing to animate out; an author's own exit animation can run first |
-| A visible group label                      | The page's own heading, referenced with `aria-labelledby`, is more flexible than a built-in one               |
-| Tooltip on a tag (`[descriptionTarget]()`) | Tags should be short enough to read; a truncated tag is a content problem. Can be added later without a break |
+| Feature                             | Why not                                                                                                       |
+| ----------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| Typing to add tags                  | Combobox's multi-select (non-goals)                                                                           |
+| Selectable / pressed tags           | Button with `aria-pressed`, Checkbox, or Listbox carry the role and state (non-goals)                         |
+| Self-removal on click               | Breaks frameworks that own the DOM (decision B)                                                               |
+| Cancelable `minnow-before-remove`   | No default action to cancel when the page removes the tag (decision B)                                        |
+| Backspace / Delete to remove        | Not a native button key; Enter and Space already remove (decision D)                                          |
+| Arrow keys / grid navigation        | A list isn't a composite widget (decision D)                                                                  |
+| `size` attribute                    | CLAUDE.md section 6 allows it only for Button and Menu Button; tokens cover density                           |
+| `pill` attribute                    | The tag is already fully rounded by default; `--minnow-tag-radius` changes it                                 |
+| Removal animation                   | The page removes the element, so there's nothing to animate out; an author's own exit animation can run first |
+| A visible group label               | The page's own heading, referenced with `aria-labelledby`, is more flexible than a built-in one               |
+| Tooltip on a tag (`[ariaTarget]()`) | Tags should be short enough to read; a truncated tag is a content problem. Can be added later without a break |
 
 ## Decisions (approved 2026-12-06, the recommended option in each)
 
