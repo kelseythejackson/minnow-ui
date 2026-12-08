@@ -110,6 +110,20 @@ React, Preact, Solid, Vue, Svelte, and Angular each have their own syntax for pr
 Minnow has optional TypeScript types that check them in templates. See
 [Use with a framework](/frameworks/).
 
+## Component status
+
+Each component page shows a status under its summary.
+
+| Status       | What it means                                                                                                                                                                | Breaking changes                                                |
+| ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------- |
+| Stable       | Built, tested in Chromium, Firefox, and WebKit, and checked with every screen reader pairing (NVDA with Firefox, VoiceOver with Safari on macOS and on iOS) with no failures | Only in a major version                                         |
+| Beta         | Built and tested in all three browser engines; screen reader checks aren't all recorded yet                                                                                  | In a minor version, with a changelog entry and a migration note |
+| Experimental | The API may still change                                                                                                                                                     | In any minor version, with a changelog entry                    |
+| Deprecated   | Still works, and is removed in the next major version; its page names what to use instead                                                                                    | Removed in the next major version                               |
+
+A component moves from Beta to Stable once its screen reader results are recorded in its spec.
+See [Screen reader support](/accessibility/screen-readers/) for where each one stands.
+
 ## Next steps
 
 - [Components](/components/button/): usage, the accessibility contract, live examples, and the

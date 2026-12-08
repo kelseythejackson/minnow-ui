@@ -5,13 +5,23 @@
 // process from the project root, and a relative --root would then resolve to site/site.
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
-import { components, groups, planned } from './src/data/components.mjs';
+import { components, groups, planned, subgroups } from './src/data/components.mjs';
 
-// Components grouped by job (site/src/data/components.mjs), then the planned list.
-const componentGroups = groups.map((label) => ({
-  label,
-  items: components.filter((c) => c.group === label).map((c) => `components/${c.name}`),
-}));
+// Components grouped by job (site/src/data/components.mjs), then the planned list. A group with
+// sub-headings (Form controls) holds one nested group per sub-heading.
+const pages = (list) => list.map((c) => `components/${c.name}`);
+const componentGroups = groups.map((label) => {
+  const inGroup = components.filter((c) => c.group === label);
+  return {
+    label,
+    items: subgroups[label]
+      ? subgroups[label].map((sub) => ({
+          label: sub,
+          items: pages(inGroup.filter((c) => c.subgroup === sub)),
+        }))
+      : pages(inGroup),
+  };
+});
 
 export default defineConfig({
   integrations: [

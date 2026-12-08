@@ -4,10 +4,9 @@
  * in sidebar order (grouped by job), then one card for the planned components. Cards are
  * whole-card clickable with the Card docs' stretched-link recipe.
  */
-import { components, groups, planned } from '../data/components.mjs';
+import { ordered, planned } from '../data/components.mjs';
 import Illustration from './Illustration.astro';
 
-const ordered = groups.flatMap((g) => components.filter((c) => c.group === g));
 ---
 
 <ul class="docs-index not-content" role="list">

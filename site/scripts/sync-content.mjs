@@ -1,8 +1,10 @@
 // Generates docs site pages from the repository's sources of truth:
 //   src/components/<name>/<name>.docs.md  -> site/src/content/docs/components/<name>.mdx
 //   custom-elements.json                  -> the "API" section of each component page
-//   site/src/data/components.mjs          -> each page's facts strip and Contract section
-//   src/components/<name>/<name>.spec.md  -> screen reader results (site/src/data/generated/)
+//   site/src/data/components.mjs          -> each page's facts strip, Contract, and Related
+//                                            sections, after checking it (validateMeta)
+//   src/components/<name>/<name>.spec.md  -> screen reader results and each component's status
+//                                            (site/src/data/generated/)
 //   docs/theming.md                       -> site/src/content/docs/theming/guide.md
 //   docs/design-system-guide.md           -> site/src/content/docs/design-system/guide.md
 //   docs/shadow-dom-a11y.md               -> site/src/content/docs/contribute/shadow-dom-a11y.md
@@ -11,7 +13,14 @@
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { components as componentMeta, planned } from '../src/data/components.mjs';
+import {
+  byName,
+  components as componentMeta,
+  declaredStatuses,
+  groups,
+  planned,
+  subgroups,
+} from '../src/data/components.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const contentDir = join(root, 'site', 'src', 'content', 'docs');
@@ -212,8 +221,142 @@ function contractSection(meta, results) {
   ].join('\n');
 }
 
+const RELS = ['composes', 'extends', 'alternative', 'pairs-with', 'replaced-by'];
+
+/**
+ * Checks components.mjs before anything is written, and stops the sync with every problem found,
+ * so a typo can't publish a broken link or a component in no group.
+ */
+function validateMeta() {
+  const problems = [];
+  const names = new Set();
+  for (const c of componentMeta) {
+    const at = `components.mjs, ${c.name}`;
+    if (names.has(c.name)) problems.push(`${at}: listed twice`);
+    names.add(c.name);
+    if (!groups.includes(c.group)) problems.push(`${at}: unknown group "${c.group}"`);
+    const subs = subgroups[c.group];
+    if (subs && !subs.includes(c.subgroup)) {
+      problems.push(`${at}: subgroup must be one of ${subs.join(', ')}`);
+    }
+    if (!subs && c.subgroup) problems.push(`${at}: ${c.group} has no subgroups`);
+    if (!Array.isArray(c.aliases) || c.aliases.some((a) => typeof a !== 'string' || !a.trim())) {
+      problems.push(`${at}: aliases must be a list of names (it may be empty)`);
+    }
+    if (c.status !== undefined && !declaredStatuses.includes(c.status)) {
+      problems.push(
+        `${at}: status may only be ${declaredStatuses.join(' or ')}; stable and beta are worked out from Stage 9 results`,
+      );
+    }
+    if (!Array.isArray(c.related)) {
+      problems.push(`${at}: related must be a list (it may be empty)`);
+      continue;
+    }
+    const seen = new Set();
+    for (const r of c.related) {
+      const target = byName[r.name];
+      const key = `${r.rel} ${r.name}`;
+      if (!target) problems.push(`${at}: related "${r.name}" is not a built component`);
+      if (r.name === c.name) problems.push(`${at}: related to itself`);
+      if (!RELS.includes(r.rel)) problems.push(`${at}: unknown rel "${r.rel}"`);
+      if (seen.has(key)) problems.push(`${at}: ${key} listed twice`);
+      seen.add(key);
+      if (!target) continue;
+      if (r.rel === 'alternative') {
+        if (!r.when?.startsWith(`${target.title} `)) {
+          problems.push(`${at}: alternative ${r.name} needs \`when\` starting "${target.title} "`);
+        }
+        if (!target.related?.some((t) => t.rel === 'alternative' && t.name === c.name)) {
+          problems.push(`${at}: ${r.name} doesn't list ${c.name} as an alternative in return`);
+        }
+      }
+      if (r.rel === 'replaced-by' && c.status !== 'deprecated') {
+        problems.push(`${at}: replaced-by needs status 'deprecated'`);
+      }
+    }
+  }
+  if (problems.length) {
+    throw new Error(
+      `components.mjs has ${problems.length} problem(s):\n  ${problems.join('\n  ')}`,
+    );
+  }
+}
+
+/**
+ * A component's status: what it declares (experimental, deprecated), else stable once every
+ * screen reader pairing has all its Stage 9 scenarios recorded with no failures, else beta.
+ */
+function componentStatus(meta, results) {
+  if (meta.status) return meta.status;
+  const complete = PAIRINGS.every(([key]) => {
+    const r = results[key];
+    return r && r.total > 0 && r.recorded === r.total && r.failed === 0;
+  });
+  return complete ? 'stable' : 'beta';
+}
+
+const pageLink = (name) => `[${mdxText(byName[name].title)}](/components/${name}/)`;
+const sentence = (text) => {
+  const t = mdxText(text).trim();
+  return /[.!?]$/.test(t) ? t : `${t}.`;
+};
+
+/**
+ * The Related section: alternatives (with when to pick each), what it is built from, what is
+ * built from it, and what it works well with. Reverse links ("Used by", the other side of
+ * "Works well with") come from the other components' entries.
+ */
+function relatedSection(meta) {
+  const own = meta.related;
+  const incoming = componentMeta.flatMap((other) =>
+    other.related.filter((r) => r.name === meta.name).map((r) => ({ ...r, from: other.name })),
+  );
+  const alternatives = own
+    .filter((r) => r.rel === 'alternative')
+    .map((r) => {
+      const title = byName[r.name].title;
+      return `- ${pageLink(r.name)} ${sentence(r.when.slice(title.length))}`;
+    });
+  const builtFrom = own
+    .filter((r) => r.rel === 'composes' || r.rel === 'extends')
+    .map((r) => `- ${pageLink(r.name)}${r.note ? `: ${sentence(r.note)}` : ''}`);
+  const usedBy = incoming
+    .filter((r) => r.rel === 'composes' || r.rel === 'extends')
+    .map((r) => `- ${pageLink(r.from)}${r.note ? `: ${sentence(r.note)}` : ''}`);
+  const pairs = [
+    ...own.filter((r) => r.rel === 'pairs-with').map((r) => ({ name: r.name, note: r.note })),
+    ...incoming.filter((r) => r.rel === 'pairs-with').map((r) => ({ name: r.from, note: r.note })),
+  ].map((r) => `- ${pageLink(r.name)}${r.note ? `: ${sentence(r.note)}` : ''}`);
+
+  const parts = [
+    ['Consider instead', alternatives],
+    ['Built from', builtFrom],
+    ['Used by', usedBy],
+    ['Works well with', pairs],
+  ].filter(([, items]) => items.length);
+  if (!parts.length) return '';
+  return [
+    '## Related',
+    '',
+    ...parts.flatMap(([heading, items]) => [`### ${heading}`, '', ...items, '']),
+  ].join('\n');
+}
+
+/** A notice at the top of a deprecated component's page, naming its replacement. */
+function deprecationNotice(meta) {
+  const replacement = meta.related.find((r) => r.rel === 'replaced-by');
+  return [
+    `<Aside type="caution" title="Deprecated">`,
+    `${mdxText(meta.title)} will be removed in the next major version.${
+      replacement ? ` Use ${pageLink(replacement.name)} instead.` : ''
+    }`,
+    '</Aside>',
+    '',
+  ].join('\n');
+}
+
 /** Turns a component's docs.md into MDX with live examples and a generated API section. */
-function componentPage(name, markdown, order, meta, results) {
+function componentPage(name, markdown, order, meta, results, status) {
   const { title, body } = takeTitle(markdown);
   // An entry whose element isn't minnow-<name> (Tree view: minnow-tree) names it with `tag`.
   const tagName = meta?.tag ?? `minnow-${name}`;
@@ -239,7 +382,9 @@ function componentPage(name, markdown, order, meta, results) {
   if (examples < 0 || api < 0 || api < examples) {
     throw new Error(`${name}.docs.md needs ## Examples followed by ## API`);
   }
-  mdx = `${mdx.slice(0, api)}${contractSection(meta, results)}\n${mdx.slice(api)}`;
+  const related = relatedSection(meta);
+  mdx = `${mdx.slice(0, api)}${contractSection(meta, results)}\n${related ? `${related}\n` : ''}${mdx.slice(api)}`;
+  if (status === 'deprecated') mdx = `${deprecationNotice(meta)}\n${mdx}`;
 
   // Links to files that are not site pages become repository paths.
   mdx = mdx.replace(/\[`?([\w.-]+\.md)`?\]\(\.\/([\w.-]+\.md)\)/g, `\`src/components/${name}/$2\``);
@@ -258,6 +403,7 @@ function componentPage(name, markdown, order, meta, results) {
     '',
     `import Example from '../../../components/Example.astro';`,
     `import Illustration from '../../../components/Illustration.astro';`,
+    ...(status === 'deprecated' ? [`import { Aside } from '@astrojs/starlight/components';`] : []),
     '',
     mdx.trim(),
     '',
@@ -347,18 +493,24 @@ for (const dir of [
 // The old output folder, from before the guides were split by audience.
 rmSync(join(contentDir, 'guides'), { recursive: true, force: true });
 
+validateMeta();
+
 const allResults = {};
+const statuses = {};
 componentMeta.forEach((meta, i) => {
   const { name } = meta;
   const docsPath = join(root, 'src', 'components', name, `${name}.docs.md`);
   if (!existsSync(docsPath)) throw new Error(`${name} is in components.mjs but has no docs.md`);
   allResults[name] = screenReaderResults(name);
+  statuses[name] = componentStatus(meta, allResults[name]);
   const source = readFileSync(docsPath, 'utf8');
   writeFileSync(
     join(componentsOut, `${name}.mdx`),
-    componentPage(name, source, i + 1, meta, allResults[name]),
+    componentPage(name, source, i + 1, meta, allResults[name], statuses[name]),
   );
 });
+// Read by PageTitle.astro for the status badge in each component page's header.
+writeFileSync(join(dataOut, 'status.json'), JSON.stringify(statuses, null, 2));
 writeFileSync(
   join(dataOut, 'screen-readers.json'),
   JSON.stringify(

@@ -3,10 +3,9 @@
  * Screen reader status for every component and pairing, read from each spec's "Screen reader
  * results" tables by site/scripts/sync-content.mjs.
  */
-import { components, groups } from '../data/components.mjs';
+import { ordered } from '../data/components.mjs';
 import results from '../data/generated/screen-readers.json';
 
-const ordered = groups.flatMap((g) => components.filter((c) => c.group === g));
 const pairings = [
   ['nvda', 'NVDA + Firefox'],
   ['voMac', 'VoiceOver + Safari (macOS)'],

@@ -1,11 +1,26 @@
 // Site metadata for each component: where it sits in the navigation, the facts shown at the top
-// of its page, and its keyboard and semantics contract in user-facing words.
+// of its page, its keyboard and semantics contract in user-facing words, the other names people
+// search for it by, and how it relates to other components (docs/information-architecture.plan.md).
 //
 // The keyboard and semantics rows summarize the "Keyboard" and "Roles, states, and properties"
 // tables in src/components/<name>/<name>.spec.md, which stay the source of truth. When a spec
 // table changes, update the matching rows here in the same PR (CLAUDE.md section 8).
 // Screen reader results are not listed here: site/scripts/sync-content.mjs reads them from each
-// spec's "Screen reader results" tables.
+// spec's "Screen reader results" tables, and works out each component's status from them.
+//
+// Fields added in phase 1 of the information architecture plan, checked by sync-content.mjs:
+// - group: one of `groups`; subgroup: one of `subgroups[group]`, required where it has any.
+// - aliases: names other libraries use, shown as "Also called" and found by the site search.
+// - related: { name, rel, note?, when? }, where rel is
+//     'composes'    uses the other component inside it (shown as "Built from", and "Used by" there)
+//     'extends'     shares the other's base class or internal contract (the same)
+//     'alternative' does a similar job; `when` says when to pick the other, and starts with its
+//                   title. Declared on both sides, each with its own `when`.
+//     'pairs-with'  often used together; declared once, shown on both pages ("Works well with")
+//     'replaced-by' deprecated in favor of the other; needs status 'deprecated'
+// - status (optional): 'experimental' or 'deprecated'. Without it, a component is 'stable' once
+//   its spec records Stage 9 results for every screen reader pairing with no failures, else
+//   'beta'. 'stable' can't be declared; it is earned.
 
 /** Navigation groups, in sidebar order. */
 export const groups = [
@@ -15,8 +30,18 @@ export const groups = [
   'Overlays',
   'Feedback',
   'Navigation',
+  'Data',
   'Content',
+  'Indicators',
 ];
+
+/** Sub-headings within a group, in sidebar order. Groups not listed have none. */
+export const subgroups = {
+  'Form controls': ['Choice', 'Text entry', 'Range', 'Files'],
+};
+
+/** Statuses a component can declare; 'stable' and 'beta' are worked out (see above). */
+export const declaredStatuses = ['experimental', 'deprecated'];
 
 /** Built components, in sidebar order within each group. */
 export const components = [
@@ -24,6 +49,24 @@ export const components = [
     name: 'button',
     title: 'Button',
     group: 'Actions',
+    aliases: ['icon button', 'toggle button'],
+    related: [
+      {
+        name: 'link',
+        rel: 'alternative',
+        when: 'Link when it goes to another page, or a place on this one',
+      },
+      {
+        name: 'menu-button',
+        rel: 'alternative',
+        when: 'Menu Button when the button opens a list of actions',
+      },
+      {
+        name: 'switch',
+        rel: 'alternative',
+        when: 'Switch for an on/off setting that takes effect at once',
+      },
+    ],
     summary: 'Runs an action, submits or resets a form, or turns an option on and off.',
     pattern: { name: 'Button', url: 'https://www.w3.org/WAI/ARIA/apg/patterns/button/' },
     native: '<button>',
@@ -44,6 +87,14 @@ export const components = [
     name: 'copy-button',
     title: 'Copy Button',
     group: 'Actions',
+    aliases: ['copy to clipboard', 'clipboard button'],
+    related: [
+      {
+        name: 'button',
+        rel: 'extends',
+        note: 'Button’s activation, plus the clipboard and a status message',
+      },
+    ],
     summary: 'Copies text to the clipboard and tells everyone whether it worked.',
     pattern: { name: 'Button', url: 'https://www.w3.org/WAI/ARIA/apg/patterns/button/' },
     native: 'None: a <button> plus the Clipboard API',
@@ -64,6 +115,17 @@ export const components = [
     name: 'menu-button',
     title: 'Menu Button',
     group: 'Actions',
+    aliases: ['dropdown', 'dropdown menu', 'actions menu', 'overflow menu', 'kebab menu'],
+    related: [
+      { name: 'button', rel: 'extends', note: 'Button’s variants, sizes, and activation' },
+      { name: 'button', rel: 'alternative', when: 'Button for a single action' },
+      { name: 'select', rel: 'alternative', when: 'Select to choose a value for a form' },
+      {
+        name: 'menubar',
+        rel: 'alternative',
+        when: 'Menubar for a row of menus that stays on screen, like File and Edit',
+      },
+    ],
     summary: 'A button that opens a menu of actions, options, or choices.',
     pattern: {
       name: 'Menu Button',
@@ -94,6 +156,20 @@ export const components = [
     name: 'toolbar',
     title: 'Toolbar',
     group: 'Actions',
+    aliases: ['button group', 'action bar'],
+    related: [
+      { name: 'button', rel: 'pairs-with', note: 'Toolbar groups buttons under one Tab stop' },
+      {
+        name: 'menu-button',
+        rel: 'pairs-with',
+        note: 'Toolbar groups menu buttons under one Tab stop',
+      },
+      {
+        name: 'radio-group',
+        rel: 'pairs-with',
+        note: 'In a toolbar, the arrows move between radios without checking them',
+      },
+    ],
     summary: 'Groups related controls into one Tab stop; the arrow keys move between them.',
     pattern: { name: 'Toolbar', url: 'https://www.w3.org/WAI/ARIA/apg/patterns/toolbar/' },
     native: 'None; the element is the toolbar, over native or Minnow controls',
@@ -116,6 +192,11 @@ export const components = [
     name: 'menubar',
     title: 'Menubar',
     group: 'Actions',
+    aliases: ['menu bar', 'application menu'],
+    related: [
+      { name: 'menu-button', rel: 'composes', note: 'The same menu items and groups' },
+      { name: 'menu-button', rel: 'alternative', when: 'Menu Button for a single menu' },
+    ],
     summary: 'A bar of menus and submenus for an application’s commands, like File and Edit.',
     pattern: { name: 'Menu and Menubar', url: 'https://www.w3.org/WAI/ARIA/apg/patterns/menubar/' },
     native: 'None; the bar and each menu are the elements, with Menu Button’s items',
@@ -145,6 +226,15 @@ export const components = [
     name: 'checkbox',
     title: 'Checkbox',
     group: 'Form controls',
+    subgroup: 'Choice',
+    aliases: ['check box', 'tick box'],
+    related: [
+      {
+        name: 'switch',
+        rel: 'alternative',
+        when: 'Switch when the setting takes effect at once, with no submit',
+      },
+    ],
     summary: 'Turns an option on or off, or shows that only some options in a group are on.',
     pattern: { name: 'Checkbox', url: 'https://www.w3.org/WAI/ARIA/apg/patterns/checkbox/' },
     native: '<input type="checkbox">',
@@ -168,6 +258,20 @@ export const components = [
     name: 'switch',
     title: 'Switch',
     group: 'Form controls',
+    subgroup: 'Choice',
+    aliases: ['toggle', 'toggle switch', 'on/off switch'],
+    related: [
+      {
+        name: 'button',
+        rel: 'alternative',
+        when: 'Button with toggle for a pressed command, like Bold',
+      },
+      {
+        name: 'checkbox',
+        rel: 'alternative',
+        when: 'Checkbox when the choice is sent with a form, or is one of several',
+      },
+    ],
     summary: 'Turns a setting on or off right away.',
     pattern: { name: 'Switch', url: 'https://www.w3.org/WAI/ARIA/apg/patterns/switch/' },
     native: 'None; the element is the switch',
@@ -192,6 +296,15 @@ export const components = [
     name: 'radio-group',
     title: 'Radio Group',
     group: 'Form controls',
+    subgroup: 'Choice',
+    aliases: ['radio buttons', 'radio', 'option buttons'],
+    related: [
+      {
+        name: 'select',
+        rel: 'alternative',
+        when: 'Select when there are many options or little space',
+      },
+    ],
     summary: 'Picks one option from a short set, all shown at once.',
     pattern: { name: 'Radio Group', url: 'https://www.w3.org/WAI/ARIA/apg/patterns/radio/' },
     native: 'Native <input type="radio"> elements in a shadow fieldset, one per <minnow-radio>',
@@ -216,6 +329,30 @@ export const components = [
     name: 'select',
     title: 'Select',
     group: 'Form controls',
+    subgroup: 'Choice',
+    aliases: ['dropdown', 'picker', 'select menu'],
+    related: [
+      {
+        name: 'radio-group',
+        rel: 'alternative',
+        when: 'Radio Group when there are few options and all should be visible',
+      },
+      {
+        name: 'combobox',
+        rel: 'alternative',
+        when: 'Combobox when people type to filter a long list, or enter their own value',
+      },
+      {
+        name: 'listbox',
+        rel: 'alternative',
+        when: 'Listbox when the options should stay visible, or several can be chosen',
+      },
+      {
+        name: 'menu-button',
+        rel: 'alternative',
+        when: 'Menu Button to run actions rather than choose a value',
+      },
+    ],
     summary: 'Lets people choose one option from a list that opens below the field.',
     pattern: {
       name: 'Select-only combobox',
@@ -250,6 +387,20 @@ export const components = [
     name: 'listbox',
     title: 'Listbox',
     group: 'Form controls',
+    subgroup: 'Choice',
+    aliases: ['list box', 'multi-select', 'selection list'],
+    related: [
+      {
+        name: 'select',
+        rel: 'alternative',
+        when: 'Select for one choice from a list that stays closed until needed',
+      },
+      {
+        name: 'combobox',
+        rel: 'alternative',
+        when: 'Combobox when people type to filter the options',
+      },
+    ],
     summary: 'A list that stays open, to select one option or, with multiple, several.',
     pattern: { name: 'Listbox', url: 'https://www.w3.org/WAI/ARIA/apg/patterns/listbox/' },
     native: '<select size> and <select multiple>',
@@ -281,6 +432,23 @@ export const components = [
     name: 'combobox',
     title: 'Combobox',
     group: 'Form controls',
+    subgroup: 'Choice',
+    aliases: ['autocomplete', 'typeahead', 'autosuggest', 'searchable select'],
+    related: [
+      { name: 'input', rel: 'extends', note: 'Input’s text field, label, hint, and error' },
+      {
+        name: 'select',
+        rel: 'alternative',
+        when: 'Select when the list is short and fixed, and nobody types',
+      },
+      { name: 'listbox', rel: 'alternative', when: 'Listbox when the options should stay visible' },
+      {
+        name: 'command-palette',
+        rel: 'alternative',
+        when: 'Command Palette to search for and run actions, not choose a value',
+      },
+      { name: 'input', rel: 'alternative', when: 'Input when there’s nothing to suggest' },
+    ],
     summary: 'A text field with a list of suggestions that narrows as people type.',
     pattern: {
       name: 'Combobox (editable)',
@@ -310,6 +478,21 @@ export const components = [
     name: 'input',
     title: 'Input',
     group: 'Form controls',
+    subgroup: 'Text entry',
+    aliases: ['text field', 'text input', 'search field', 'password field'],
+    related: [
+      { name: 'textarea', rel: 'alternative', when: 'Textarea for answers longer than a line' },
+      {
+        name: 'spinbutton',
+        rel: 'alternative',
+        when: 'Spinbutton for a number people step up and down',
+      },
+      {
+        name: 'combobox',
+        rel: 'alternative',
+        when: 'Combobox when the field suggests values from a list',
+      },
+    ],
     summary: 'A single-line text field with its label, hint, and error message wired up.',
     pattern: {
       name: 'None; a native text field',
@@ -340,6 +523,16 @@ export const components = [
     name: 'textarea',
     title: 'Textarea',
     group: 'Form controls',
+    subgroup: 'Text entry',
+    aliases: ['text area', 'multi-line text field', 'comment box'],
+    related: [
+      {
+        name: 'input',
+        rel: 'extends',
+        note: 'Input’s label, hint, and error, around a multi-line field',
+      },
+      { name: 'input', rel: 'alternative', when: 'Input for a one-line answer' },
+    ],
     summary:
       'A multi-line text field that grows with its text, with a label, hint, error, and character count.',
     pattern: {
@@ -365,6 +558,9 @@ export const components = [
     name: 'file-upload',
     title: 'File Upload',
     group: 'Form controls',
+    subgroup: 'Files',
+    aliases: ['dropzone', 'file input', 'file picker', 'drag and drop upload'],
+    related: [],
     summary:
       'Chooses files for a form, by button or by dropping, with a list to remove them and limits checked as they arrive.',
     pattern: {
@@ -397,6 +593,20 @@ export const components = [
     name: 'slider',
     title: 'Slider',
     group: 'Form controls',
+    subgroup: 'Range',
+    aliases: ['range', 'range input'],
+    related: [
+      {
+        name: 'spinbutton',
+        rel: 'alternative',
+        when: 'Spinbutton when the exact number matters more than the position',
+      },
+      {
+        name: 'multi-thumb-slider',
+        rel: 'alternative',
+        when: 'Multi-Thumb Slider to choose a range with a lower and an upper value',
+      },
+    ],
     summary: 'Picks a number from a range by dragging the thumb or with the arrow keys.',
     pattern: { name: 'Slider', url: 'https://www.w3.org/WAI/ARIA/apg/patterns/slider/' },
     native: '<input type="range">, kept for screen readers and touch, drawn the same everywhere',
@@ -421,6 +631,21 @@ export const components = [
     name: 'spinbutton',
     title: 'Spinbutton',
     group: 'Form controls',
+    subgroup: 'Text entry',
+    aliases: ['number input', 'number field', 'stepper', 'counter'],
+    related: [
+      { name: 'input', rel: 'extends', note: 'Input’s text field, label, hint, and error' },
+      {
+        name: 'input',
+        rel: 'alternative',
+        when: 'Input for digits that aren’t a quantity, like a phone number or a code',
+      },
+      {
+        name: 'slider',
+        rel: 'alternative',
+        when: 'Slider when the position in the range matters more than the exact number',
+      },
+    ],
     summary: 'A number field with − and + buttons, for quantities people nudge or type.',
     pattern: { name: 'Spinbutton', url: 'https://www.w3.org/WAI/ARIA/apg/patterns/spinbutton/' },
     native: '<input type="number"> in Input\'s field, with named buttons drawn by Minnow',
@@ -446,6 +671,12 @@ export const components = [
     name: 'multi-thumb-slider',
     title: 'Multi-Thumb Slider',
     group: 'Form controls',
+    subgroup: 'Range',
+    aliases: ['range slider', 'dual slider', 'two-thumb slider'],
+    related: [
+      { name: 'slider', rel: 'extends', note: 'Slider’s range model, keys, and track' },
+      { name: 'slider', rel: 'alternative', when: 'Slider for a single value' },
+    ],
     summary: 'Picks a range, such as a minimum and maximum price, with two thumbs.',
     pattern: {
       name: 'Slider (Multi-Thumb)',
@@ -475,6 +706,14 @@ export const components = [
     name: 'disclosure',
     title: 'Disclosure',
     group: 'Show and hide',
+    aliases: ['collapse', 'collapsible', 'expander', 'details', 'show more'],
+    related: [
+      {
+        name: 'accordion',
+        rel: 'alternative',
+        when: 'Accordion for a set of sections, each with a heading',
+      },
+    ],
     summary: 'Shows or hides a section of content under a button.',
     pattern: {
       name: 'Disclosure (Show/Hide)',
@@ -499,6 +738,20 @@ export const components = [
     name: 'accordion',
     title: 'Accordion',
     group: 'Show and hide',
+    aliases: ['expansion panels', 'collapsible sections'],
+    related: [
+      { name: 'disclosure', rel: 'composes', note: 'Each item is a disclosure' },
+      {
+        name: 'disclosure',
+        rel: 'alternative',
+        when: 'Disclosure for a single section to show and hide',
+      },
+      {
+        name: 'tabs',
+        rel: 'alternative',
+        when: 'Tabs when the sections are peers and one is shown at a time',
+      },
+    ],
     summary: 'Stacks sections under heading buttons; one or several can be open.',
     pattern: { name: 'Accordion', url: 'https://www.w3.org/WAI/ARIA/apg/patterns/accordion/' },
     native: '<details name> when you need no headings',
@@ -520,6 +773,14 @@ export const components = [
     name: 'tabs',
     title: 'Tabs',
     group: 'Show and hide',
+    aliases: ['tab bar', 'tab list'],
+    related: [
+      {
+        name: 'accordion',
+        rel: 'alternative',
+        when: 'Accordion when the sections stack, and more than one may be open',
+      },
+    ],
     summary: 'Shows one panel at a time, chosen from a row of tabs.',
     pattern: { name: 'Tabs', url: 'https://www.w3.org/WAI/ARIA/apg/patterns/tabs/' },
     native: 'None',
@@ -543,6 +804,19 @@ export const components = [
     name: 'tooltip',
     title: 'Tooltip',
     group: 'Overlays',
+    aliases: ['tip', 'hint'],
+    related: [
+      {
+        name: 'popover',
+        rel: 'alternative',
+        when: 'Popover when the content is interactive or more than a short description',
+      },
+      {
+        name: 'button',
+        rel: 'pairs-with',
+        note: 'A tooltip describes a button, such as one with only an icon',
+      },
+    ],
     summary: 'Describes a control in a short popup on hover and keyboard focus.',
     pattern: { name: 'Tooltip', url: 'https://www.w3.org/WAI/ARIA/apg/patterns/tooltip/' },
     native: 'None; title is not keyboard or touch accessible',
@@ -563,6 +837,19 @@ export const components = [
     name: 'popover',
     title: 'Popover',
     group: 'Overlays',
+    aliases: ['popup', 'flyout', 'dropdown panel'],
+    related: [
+      {
+        name: 'tooltip',
+        rel: 'alternative',
+        when: 'Tooltip for a short text description of a control',
+      },
+      {
+        name: 'dialog',
+        rel: 'alternative',
+        when: 'Dialog when the rest of the page must wait (modal)',
+      },
+    ],
     summary:
       'A non-modal panel of content and controls next to the button that opens it; closes on Escape, a press outside, or focus leaving.',
     pattern: {
@@ -589,6 +876,24 @@ export const components = [
     name: 'dialog',
     title: 'Dialog',
     group: 'Overlays',
+    aliases: ['modal', 'modal dialog', 'lightbox'],
+    related: [
+      {
+        name: 'popover',
+        rel: 'alternative',
+        when: 'Popover when the rest of the page stays usable',
+      },
+      {
+        name: 'drawer',
+        rel: 'alternative',
+        when: 'Drawer for a panel at an edge of the screen, like filters or navigation',
+      },
+      {
+        name: 'alert-dialog',
+        rel: 'alternative',
+        when: 'Alert Dialog when someone must respond to an urgent message, like confirming a deletion',
+      },
+    ],
     summary: 'A modal window for a short task the user must finish or cancel before going on.',
     pattern: {
       name: 'Dialog (Modal)',
@@ -612,6 +917,11 @@ export const components = [
     name: 'drawer',
     title: 'Drawer',
     group: 'Overlays',
+    aliases: ['sheet', 'side panel', 'offcanvas', 'slide-over', 'bottom sheet'],
+    related: [
+      { name: 'dialog', rel: 'extends', note: 'Dialog’s modal behavior, pinned to an edge' },
+      { name: 'dialog', rel: 'alternative', when: 'Dialog for a task in the middle of the screen' },
+    ],
     summary:
       'A modal panel that slides in from an edge of the screen, for navigation, filters, or details.',
     pattern: {
@@ -639,6 +949,15 @@ export const components = [
     name: 'command-palette',
     title: 'Command Palette',
     group: 'Overlays',
+    aliases: ['command menu', 'command bar', 'quick open'],
+    related: [
+      { name: 'dialog', rel: 'extends', note: 'A modal dialog around a filtered list of commands' },
+      {
+        name: 'combobox',
+        rel: 'alternative',
+        when: 'Combobox to choose a form value from a filtered list',
+      },
+    ],
     summary:
       'A searchable list of commands in a modal dialog: type a few letters, press Enter, and the command runs.',
     pattern: {
@@ -668,6 +987,19 @@ export const components = [
     name: 'alert',
     title: 'Alert',
     group: 'Feedback',
+    aliases: ['banner', 'callout', 'notice', 'message bar'],
+    related: [
+      {
+        name: 'toast',
+        rel: 'alternative',
+        when: 'Toast for a brief message about something that just happened, in one region of the screen',
+      },
+      {
+        name: 'alert-dialog',
+        rel: 'alternative',
+        when: 'Alert Dialog when someone must respond before going on',
+      },
+    ],
     summary: 'A brief, important message that screen readers announce without moving focus.',
     pattern: { name: 'Alert', url: 'https://www.w3.org/WAI/ARIA/apg/patterns/alert/' },
     native: 'None; role="alert" on a plain element is the only way',
@@ -686,6 +1018,16 @@ export const components = [
     name: 'alert-dialog',
     title: 'Alert Dialog',
     group: 'Feedback',
+    aliases: ['confirm dialog', 'confirmation dialog'],
+    related: [
+      {
+        name: 'dialog',
+        rel: 'extends',
+        note: 'Dialog’s modal behavior, with the alertdialog role',
+      },
+      { name: 'dialog', rel: 'alternative', when: 'Dialog for any other modal task' },
+      { name: 'alert', rel: 'alternative', when: 'Alert when the message needs no response' },
+    ],
     summary: 'A modal question that must be answered before going on, such as confirming a delete.',
     pattern: {
       name: 'Alert Dialog',
@@ -709,6 +1051,14 @@ export const components = [
     name: 'toast',
     title: 'Toast',
     group: 'Feedback',
+    aliases: ['snackbar', 'notification', 'flash message'],
+    related: [
+      {
+        name: 'alert',
+        rel: 'alternative',
+        when: 'Alert for a message that stays, in its place in the page',
+      },
+    ],
     summary:
       'Short notifications in one region, announced without moving focus, with time to read them that people can extend.',
     pattern: {
@@ -738,6 +1088,10 @@ export const components = [
     name: 'meter',
     title: 'Meter',
     group: 'Feedback',
+    aliases: ['gauge', 'level indicator', 'usage bar'],
+    related: [
+      { name: 'progress', rel: 'alternative', when: 'Progress for how far a task has got' },
+    ],
     summary: 'A value within a known range, such as disk use or battery level.',
     pattern: { name: 'Meter', url: 'https://www.w3.org/WAI/ARIA/apg/patterns/meter/' },
     native: '<meter>, kept for screen readers, with a bar drawn the same in every browser',
@@ -756,6 +1110,14 @@ export const components = [
     name: 'progress',
     title: 'Progress',
     group: 'Feedback',
+    aliases: ['progress bar', 'spinner', 'loader', 'loading indicator'],
+    related: [
+      {
+        name: 'meter',
+        rel: 'alternative',
+        when: 'Meter for a measurement in a known range, like disk usage',
+      },
+    ],
     summary:
       'How far a task has got, or that something is loading: a bar, or a ring for a spinner.',
     pattern: {
@@ -782,6 +1144,14 @@ export const components = [
     name: 'link',
     title: 'Link',
     group: 'Navigation',
+    aliases: ['anchor', 'hyperlink'],
+    related: [
+      {
+        name: 'button',
+        rel: 'alternative',
+        when: 'Button when it runs an action instead of going somewhere',
+      },
+    ],
     summary:
       'Your own link, plus hints for new tabs, other sites, and downloads, and the current-page mark.',
     pattern: { name: 'Link', url: 'https://www.w3.org/WAI/ARIA/apg/patterns/link/' },
@@ -801,6 +1171,14 @@ export const components = [
     name: 'breadcrumb',
     title: 'Breadcrumb',
     group: 'Navigation',
+    aliases: ['breadcrumbs', 'breadcrumb trail'],
+    related: [
+      {
+        name: 'link',
+        rel: 'pairs-with',
+        note: 'Links in the page use the same focus and visited styles',
+      },
+    ],
     summary: 'The trail of links to the pages above the current one.',
     pattern: { name: 'Breadcrumb', url: 'https://www.w3.org/WAI/ARIA/apg/patterns/breadcrumb/' },
     native: '<nav>, <ol>, <li>, and <a>, which it puts together',
@@ -819,6 +1197,8 @@ export const components = [
     name: 'card',
     title: 'Card',
     group: 'Content',
+    aliases: ['tile', 'panel'],
+    related: [],
     summary:
       'Groups a heading, an image, a description, and actions into one consistent box. You write the heading and link.',
     pattern: {
@@ -843,6 +1223,15 @@ export const components = [
     name: 'feed',
     title: 'Feed',
     group: 'Content',
+    aliases: ['infinite scroll', 'activity feed', 'stream'],
+    related: [
+      { name: 'card', rel: 'composes', note: 'Each article is a card' },
+      {
+        name: 'pagination',
+        rel: 'alternative',
+        when: 'Pagination when people need to reach a given page',
+      },
+    ],
     summary: 'A stream of card articles that loads more as people read.',
     pattern: { name: 'Feed', url: 'https://www.w3.org/WAI/ARIA/apg/patterns/feed/' },
     native: 'None: a feed of <minnow-card> articles, numbered by the feed',
@@ -865,6 +1254,19 @@ export const components = [
     name: 'carousel',
     title: 'Carousel',
     group: 'Content',
+    aliases: ['slideshow', 'rotator', 'gallery'],
+    related: [
+      {
+        name: 'random-content',
+        rel: 'alternative',
+        when: 'Random Content to show items in random order, with no picker',
+      },
+      {
+        name: 'comparison',
+        rel: 'alternative',
+        when: 'Comparison to show two versions of one picture, divided by a handle',
+      },
+    ],
     summary: 'Slides shown one at a time, with previous, next, dots, and optional rotation.',
     pattern: { name: 'Carousel', url: 'https://www.w3.org/WAI/ARIA/apg/patterns/carousel/' },
     native:
@@ -888,7 +1290,15 @@ export const components = [
   {
     name: 'table',
     title: 'Table',
-    group: 'Content',
+    group: 'Data',
+    aliases: ['data table', 'sortable table'],
+    related: [
+      {
+        name: 'treegrid',
+        rel: 'alternative',
+        when: 'Treegrid when rows have child rows that expand and collapse',
+      },
+    ],
     summary: 'A native data table with sortable columns and a scroll area every keyboard can use.',
     pattern: { name: 'Table (sortable)', url: 'https://www.w3.org/WAI/ARIA/apg/patterns/table/' },
     native: 'Your own <table>, kept as written; sort buttons added to th[data-sort]',
@@ -910,7 +1320,15 @@ export const components = [
     name: 'treeview',
     tag: 'minnow-tree',
     title: 'Tree view',
-    group: 'Content',
+    group: 'Data',
+    aliases: ['tree', 'file tree', 'nested list'],
+    related: [
+      {
+        name: 'treegrid',
+        rel: 'alternative',
+        when: 'Treegrid when each item has several columns of data',
+      },
+    ],
     summary: 'A hierarchy of items whose branches open and close, with optional selection.',
     pattern: { name: 'Tree View', url: 'https://www.w3.org/WAI/ARIA/apg/patterns/treeview/' },
     native: 'None; tree and treeitem roles through ElementInternals, children in a shadow group',
@@ -936,7 +1354,16 @@ export const components = [
   {
     name: 'treegrid',
     title: 'Treegrid',
-    group: 'Content',
+    group: 'Data',
+    aliases: ['tree table', 'expandable table', 'nested rows'],
+    related: [
+      { name: 'table', rel: 'alternative', when: 'Table when rows don’t nest' },
+      {
+        name: 'treeview',
+        rel: 'alternative',
+        when: 'Tree view for a single column of nested items',
+      },
+    ],
     summary:
       'Rows of cells where any row opens to show child rows, with links and buttons in cells.',
     pattern: { name: 'Treegrid', url: 'https://www.w3.org/WAI/ARIA/apg/patterns/treegrid/' },
@@ -965,6 +1392,14 @@ export const components = [
     name: 'window-splitter',
     title: 'Window Splitter',
     group: 'Content',
+    aliases: ['splitter', 'resizable panes', 'split view', 'resizer'],
+    related: [
+      {
+        name: 'treeview',
+        rel: 'pairs-with',
+        note: 'A tree in one pane and what it opens in the other',
+      },
+    ],
     summary: 'Two panes with a splitter between them that people move to resize them.',
     pattern: {
       name: 'Window Splitter',
@@ -991,6 +1426,14 @@ export const components = [
     name: 'comparison',
     title: 'Comparison',
     group: 'Content',
+    aliases: ['before and after', 'image comparison', 'image compare slider'],
+    related: [
+      {
+        name: 'carousel',
+        rel: 'alternative',
+        when: 'Carousel to show several pictures one at a time',
+      },
+    ],
     summary: 'Two versions of a picture in one frame, with a divider people move between them.',
     pattern: {
       name: 'Slider (no comparison pattern)',
@@ -1017,6 +1460,14 @@ export const components = [
     name: 'random-content',
     title: 'Random Content',
     group: 'Content',
+    aliases: ['rotating content', 'random banner'],
+    related: [
+      {
+        name: 'carousel',
+        rel: 'alternative',
+        when: 'Carousel when people should be able to go to each item',
+      },
+    ],
     summary: 'One or more of its children, chosen at random, with optional timed rotation.',
     pattern: {
       name: 'None (rotation follows Carousel)',
@@ -1036,7 +1487,15 @@ export const components = [
   {
     name: 'tag',
     title: 'Tag',
-    group: 'Content',
+    group: 'Indicators',
+    aliases: ['chip', 'pill', 'token', 'removable label'],
+    related: [
+      {
+        name: 'badge',
+        rel: 'alternative',
+        when: 'Badge for a status or count that isn’t removable or interactive',
+      },
+    ],
     summary:
       'A short label for a value, optionally with a remove button; tags sit in a named list that keeps focus in place when one is removed.',
     pattern: {
@@ -1065,7 +1524,11 @@ export const components = [
   {
     name: 'badge',
     title: 'Badge',
-    group: 'Content',
+    group: 'Indicators',
+    aliases: ['count', 'dot', 'status label', 'notification count'],
+    related: [
+      { name: 'tag', rel: 'alternative', when: 'Tag for a label people can remove or act on' },
+    ],
     summary:
       'A small label for a count or a short status, in the shared tones, read as part of whatever it sits in.',
     pattern: {
@@ -1087,7 +1550,20 @@ export const components = [
   {
     name: 'avatar',
     title: 'Avatar',
-    group: 'Content',
+    group: 'Indicators',
+    aliases: ['profile picture', 'user image', 'initials'],
+    related: [
+      {
+        name: 'icon',
+        rel: 'alternative',
+        when: 'Icon for a symbol rather than a person or a group',
+      },
+      {
+        name: 'badge',
+        rel: 'pairs-with',
+        note: 'A badge in the avatar’s badge slot shows a status',
+      },
+    ],
     summary:
       'A person’s or team’s picture, with their initials while it loads or when there isn’t one, named once in every state.',
     pattern: {
@@ -1109,7 +1585,16 @@ export const components = [
   {
     name: 'icon',
     title: 'Icon',
-    group: 'Content',
+    group: 'Indicators',
+    aliases: ['glyph', 'SVG icon', 'symbol'],
+    related: [
+      {
+        name: 'avatar',
+        rel: 'alternative',
+        when: 'Avatar for a person’s or group’s picture or initials',
+      },
+      { name: 'button', rel: 'pairs-with', note: 'An icon-only button still needs a label' },
+    ],
     summary:
       'A small picture in the text’s size and color: built in, from a file or a library, or your own SVG; decorative unless named.',
     pattern: {
@@ -1132,6 +1617,10 @@ export const components = [
     name: 'pagination',
     title: 'Pagination',
     group: 'Navigation',
+    aliases: ['pager', 'page numbers'],
+    related: [
+      { name: 'feed', rel: 'alternative', when: 'Feed when articles load as people scroll' },
+    ],
     summary:
       'Previous, the first, last, and nearby pages, and Next, as links or buttons, with the current page marked and a compact layout for narrow spaces.',
     pattern: {
@@ -1163,7 +1652,7 @@ export const components = [
   },
 ];
 
-/** Planned components, in build order (docs/backlog.md, "Build order"). */
+/** Planned components, in build order (docs/backlog.md, "Build order"). Each has status 'planned'. */
 export const planned = [
   {
     name: 'date-picker',
@@ -1182,3 +1671,10 @@ export const planned = [
 ];
 
 export const byName = Object.fromEntries(components.map((c) => [c.name, c]));
+
+/** Built components in sidebar order: by group, then sub-heading, then their order above. */
+export const ordered = groups.flatMap((g) => {
+  const inGroup = components.filter((c) => c.group === g);
+  const subs = subgroups[g];
+  return subs ? subs.flatMap((sg) => inGroup.filter((c) => c.subgroup === sg)) : inGroup;
+});

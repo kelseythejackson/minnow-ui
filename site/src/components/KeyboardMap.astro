@@ -1,8 +1,7 @@
 ---
 /** Every key every component responds to, one table per component. */
-import { components, groups } from '../data/components.mjs';
+import { ordered } from '../data/components.mjs';
 
-const ordered = groups.flatMap((g) => components.filter((c) => c.group === g));
 ---
 
 {

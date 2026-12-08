@@ -5,7 +5,8 @@
  *
  * - Search sits at the top, as a pill with its shortcut.
  * - Get started, then the component groups: each group label has its 16px line icon (src/assets/nav/groups/);
- *   items are text rows, and the current page gets a filled background.
+ *   items are text rows, and the current page gets a filled background. A group with sub-headings
+ *   (Form controls: Choice, Text entry, ...) lists each as a small label over its own list.
  * - Below a hairline, the rest of the site in the same style: Theming, Utilities, Design
  *   systems, Accessibility, Contribute.
  * - Below 50rem the header's section links come first, since the header hides them there.
@@ -86,17 +87,38 @@ const iconFor = (label: string) =>
               {group.label}
             </p>
             <ul aria-labelledby={`docs-sidebar-c${i}`}>
-              {group.entries.filter(isLink).map((link) => (
-                <li>
-                  <a
-                    class="docs-sidebar__item"
-                    href={link.href}
-                    aria-current={link.isCurrent ? 'page' : undefined}
-                  >
-                    {link.label}
-                  </a>
-                </li>
-              ))}
+              {group.entries.map((entry, j) =>
+                isLink(entry) ? (
+                  <li>
+                    <a
+                      class="docs-sidebar__item"
+                      href={entry.href}
+                      aria-current={entry.isCurrent ? 'page' : undefined}
+                    >
+                      {entry.label}
+                    </a>
+                  </li>
+                ) : (
+                  <li>
+                    <p class="docs-sidebar__sublabel" id={`docs-sidebar-c${i}-${j}`}>
+                      {entry.label}
+                    </p>
+                    <ul aria-labelledby={`docs-sidebar-c${i}-${j}`}>
+                      {entry.entries.filter(isLink).map((link) => (
+                        <li>
+                          <a
+                            class="docs-sidebar__item"
+                            href={link.href}
+                            aria-current={link.isCurrent ? 'page' : undefined}
+                          >
+                            {link.label}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </li>
+                ),
+              )}
             </ul>
           </div>
         );
