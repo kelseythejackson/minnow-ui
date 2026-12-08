@@ -11898,6 +11898,484 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/components/icon/icon.styles.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "styles",
+          "default": "css` :host { --_minnow-icon-size: var(--minnow-icon-size, var(--minnow-size-icon)); display: inline-block; flex-shrink: 0; inline-size: var(--_minnow-icon-size); block-size: var(--_minnow-icon-size); color: var(--minnow-icon-color, currentColor); vertical-align: var(--minnow-icon-vertical-align, var(--minnow-space-icon-baseline)); } :host([hidden]) { display: none; } [part='base'] { display: block; inline-size: 100%; block-size: 100%; } [part='svg'], ::slotted(svg) { display: block; inline-size: 100%; block-size: 100%; } /* Built-in drawings only: files keep their own stroke (decision K). */ .builtin [part='svg'] { stroke-width: var(--minnow-icon-stroke-width, var(--minnow-stroke-width-icon)); } :host(:dir(rtl)[mirror]) [part='base'], :host(:dir(rtl)) .directional { scale: -1 1; } `",
+          "description": "Styles for `<minnow-icon>` (icon.spec.md, Tokens and Theming, with amendment V4;\nicon.visual.md sections 2–4 and 7). Every value is a component token with a semantic fallback\nfrom src/tokens/tokens.css (CLAUDE.md section 4); `currentColor` is a keyword, not a raw value.\n\nSize: a square of `--minnow-icon-size` (1em, so it follows the text), never squeezed in a row.\nThe drawing fills the box; a loading or failed icon keeps the empty box.\n\nRight-to-left (decision G): `scale: -1 1` on `base` for `mirror` and for the directional\nbuilt-ins (`base` carries the `directional` class for those). A transform is the one physical\nrule here, as `docs/theming.md` section 7 prescribes.\n\nForced colors: no rules. The drawing is `currentColor`, which follows the forced text colour\n(CanvasText, or ButtonText in a button). Nothing moves, so reduced motion changes nothing."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "styles",
+          "declaration": {
+            "name": "styles",
+            "module": "src/components/icon/icon.styles.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/icon/icon.ts",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "registerIconLibrary",
+          "return": {
+            "type": {
+              "text": "void"
+            }
+          },
+          "parameters": [
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "library",
+              "type": {
+                "text": "MinnowIconLibrary"
+              }
+            }
+          ],
+          "description": "Registers an icon library under `name`, for `<minnow-icon library=\"name\">`. Registering the same\nname again replaces it, and icons using it resolve again. `minnow` is reserved for the built-in\nset and throws."
+        },
+        {
+          "kind": "function",
+          "name": "unregisterIconLibrary",
+          "return": {
+            "type": {
+              "text": "void"
+            }
+          },
+          "parameters": [
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "description": "Removes the library registered under `name`, if any; icons using it wait, empty."
+        },
+        {
+          "kind": "class",
+          "description": "One icon: a built-in by `name`, one from a registered `library`, an SVG file from `src`, or a\nslotted `<svg>`. With `label` it is an image named by that text; without, it is decorative and\nhidden from assistive technology. It takes no focus and does nothing when pressed. There is no\nWAI-ARIA APG pattern for icons (icon.spec.md, APG pattern link).",
+          "name": "MinnowIcon",
+          "cssProperties": [
+            {
+              "description": "Width and height. Default `--minnow-size-icon` (1em).",
+              "name": "--minnow-icon-size"
+            },
+            {
+              "description": "Stroke and fill color. Default `currentColor`.",
+              "name": "--minnow-icon-color"
+            },
+            {
+              "description": "Built-in icons' stroke, in viewBox units. Default `--minnow-stroke-width-icon` (1.5).",
+              "name": "--minnow-icon-stroke-width"
+            },
+            {
+              "description": "Offset from the text baseline. Default `--minnow-space-icon-baseline` (-0.125em).",
+              "name": "--minnow-icon-vertical-align"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The wrapper around the drawing.",
+              "name": "base"
+            },
+            {
+              "description": "The drawn `<svg>` (built-in, `src`, or library).",
+              "name": "svg"
+            }
+          ],
+          "slots": [
+            {
+              "description": "An inline `<svg>`, which wins over `src`, `library`, and `name`.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "shadowRootOptions",
+              "type": {
+                "text": "ShadowRootInit"
+              },
+              "static": true,
+              "default": "{ ...LitElement.shadowRootOptions, slotAssignment: 'manual', }",
+              "description": "Only the first child `<svg>` is shown; other content is ignored (Slots)."
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "A built-in icon's name, or the name a `library` resolves.",
+              "attribute": "name"
+            },
+            {
+              "kind": "field",
+              "name": "library",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "A library registered with `registerIconLibrary()`.",
+              "attribute": "library"
+            },
+            {
+              "kind": "field",
+              "name": "src",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "URL of an SVG file.",
+              "attribute": "src"
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "The icon's name. Unset or blank: decorative.",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "mirror",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Flips the icon in right-to-left.",
+              "attribute": "mirror",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "internals",
+              "privacy": "protected",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "slotted",
+              "type": {
+                "text": "SVGSVGElement | null"
+              },
+              "privacy": "private",
+              "default": "null",
+              "description": "The child `<svg>` shown through the slot, if any."
+            },
+            {
+              "kind": "field",
+              "name": "drawing",
+              "type": {
+                "text": "SVGSVGElement | null"
+              },
+              "privacy": "private",
+              "default": "null",
+              "description": "The drawing from `src` or a library, once loaded."
+            },
+            {
+              "kind": "field",
+              "name": "status",
+              "type": {
+                "text": "IconStatus"
+              },
+              "privacy": "private",
+              "default": "'empty'"
+            },
+            {
+              "kind": "field",
+              "name": "request",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "private",
+              "default": "0",
+              "description": "Counts source changes, so only the latest request is shown (latest wins)."
+            },
+            {
+              "kind": "field",
+              "name": "stale",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "true",
+              "description": "Set when the source must be worked out again (children, a library, a reconnect)."
+            },
+            {
+              "kind": "field",
+              "name": "pendingEvent",
+              "type": {
+                "text": "'load' | 'error' | null"
+              },
+              "privacy": "private",
+              "default": "null",
+              "description": "An event to fire once the current update has rendered."
+            },
+            {
+              "kind": "field",
+              "name": "children$",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new MutationObserver(() => { const svg = [...this.childNodes].find((n) => n instanceof SVGSVGElement) ?? null; if (svg !== this.slotted) this[resolveAgain](); })",
+              "description": "Resolves again only when the child `<svg>` itself changes, so `load` doesn't repeat."
+            },
+            {
+              "kind": "field",
+              "name": "named",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "description": "True when `label` names the icon (blank counts as none).",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "resolveSource",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Works out which source wins (decision C) and starts loading it."
+            },
+            {
+              "kind": "method",
+              "name": "fail",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "load",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "url",
+                  "type": {
+                    "text": "string"
+                  }
+                },
+                {
+                  "name": "mutate",
+                  "optional": true,
+                  "type": {
+                    "text": "(svg: SVGSVGElement) => void"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "setState",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "state",
+                  "type": {
+                    "text": "string"
+                  }
+                },
+                {
+                  "name": "on",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "drawn",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "TemplateResult | SVGSVGElement | typeof nothing"
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "name": "builtin",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "description": "A built-in icon is showing.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "directional",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "description": "A built-in that points along the line, so it mirrors in right-to-left (decision G).",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "syncMirrored",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "`:state(mirrored)`: drawn flipped. Read from the computed direction at each update and on\nconnect; the flip itself is CSS (`:host(:dir(rtl))`) and never waits for an update."
+            }
+          ],
+          "events": [
+            {
+              "type": {
+                "text": "Event"
+              },
+              "description": "An icon from `src` or a library was drawn. Doesn't bubble, as native.",
+              "name": "load"
+            },
+            {
+              "type": {
+                "text": "Event"
+              },
+              "description": "An icon from `src` or a library failed, or a built-in name is unknown. Doesn't bubble, as native.",
+              "name": "error"
+            }
+          ],
+          "attributes": [
+            {
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "A built-in icon's name, or the name a `library` resolves.",
+              "name": "name",
+              "fieldName": "name"
+            },
+            {
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "A library registered with `registerIconLibrary()`.",
+              "name": "library",
+              "fieldName": "library"
+            },
+            {
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "URL of an SVG file.",
+              "name": "src",
+              "fieldName": "src"
+            },
+            {
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "The icon's name. Unset or blank: decorative.",
+              "name": "label",
+              "fieldName": "label"
+            },
+            {
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Flips the icon in right-to-left.",
+              "name": "mirror",
+              "default": "false",
+              "fieldName": "mirror"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "summary": "Icon. Spec: src/components/icon/icon.spec.md",
+          "tagName": "minnow-icon",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "ICON_NAMES",
+          "declaration": {
+            "name": "ICON_NAMES",
+            "module": "../../internal/icons.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "MinnowIconName",
+          "declaration": {
+            "name": "MinnowIconName",
+            "module": "../../internal/icons.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "registerIconLibrary",
+          "declaration": {
+            "name": "registerIconLibrary",
+            "module": "src/components/icon/icon.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "unregisterIconLibrary",
+          "declaration": {
+            "name": "unregisterIconLibrary",
+            "module": "src/components/icon/icon.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "MinnowIcon",
+          "declaration": {
+            "name": "MinnowIcon",
+            "module": "src/components/icon/icon.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "minnow-icon",
+          "declaration": {
+            "name": "MinnowIcon",
+            "module": "src/components/icon/icon.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/components/input/input.styles.ts",
       "declarations": [
         {
@@ -34721,6 +35199,54 @@
           "declaration": {
             "name": "MinnowAvatarStatus",
             "module": "./components/avatar/avatar.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "MinnowIcon",
+          "declaration": {
+            "name": "MinnowIcon",
+            "module": "./components/icon/icon.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "ICON_NAMES",
+          "declaration": {
+            "name": "ICON_NAMES",
+            "module": "./components/icon/icon.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "registerIconLibrary",
+          "declaration": {
+            "name": "registerIconLibrary",
+            "module": "./components/icon/icon.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "unregisterIconLibrary",
+          "declaration": {
+            "name": "unregisterIconLibrary",
+            "module": "./components/icon/icon.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "MinnowIconName",
+          "declaration": {
+            "name": "MinnowIconName",
+            "module": "./components/icon/icon.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "MinnowIconLibrary",
+          "declaration": {
+            "name": "MinnowIconLibrary",
+            "module": "./components/icon/icon.js"
           }
         },
         {

@@ -484,6 +484,13 @@
   --minnow-size-icon-inline: 0.875em;
   --minnow-space-icon-inline: 0.25em;
 
+  /* Icons (minnow-icon): one em of the text around them; the built-in drawings' stroke in their
+     16 × 16 viewBox (1.5px at 16px); and the offset that centres an icon on the capitals of the
+     text beside it (measured, icon.spec.md amendment V4) */
+  --minnow-size-icon: 1em;
+  --minnow-stroke-width-icon: 1.5;
+  --minnow-space-icon-baseline: -0.125em;
+
   /* Spinbuttons: the default width of a number field with its buttons (a few digits; it doesn't
      stretch like a text field) */
   --minnow-size-spinbutton: var(--minnow-scale-size-160);

@@ -188,6 +188,10 @@
       "types": "./dist/components/avatar/avatar.d.ts",
       "default": "./dist/components/avatar/avatar.js"
     },
+    "./icon": {
+      "types": "./dist/components/icon/icon.d.ts",
+      "default": "./dist/components/icon/icon.js"
+    },
     "./tag": {
       "types": "./dist/components/tag/tag.d.ts",
       "default": "./dist/components/tag/tag.js"

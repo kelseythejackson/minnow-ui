@@ -198,6 +198,14 @@ export {
   type MinnowAvatarStatus,
 } from './components/avatar/avatar.js';
 export {
+  MinnowIcon,
+  ICON_NAMES,
+  registerIconLibrary,
+  unregisterIconLibrary,
+  type MinnowIconName,
+  type MinnowIconLibrary,
+} from './components/icon/icon.js';
+export {
   registerTranslation,
   type MinnowTranslation,
   type MinnowTranslationTerms,

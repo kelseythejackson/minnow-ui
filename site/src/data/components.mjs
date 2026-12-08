@@ -1077,17 +1077,32 @@ export const components = [
     preview:
       '<minnow-avatar label="Ana Silva"></minnow-avatar> <minnow-avatar label="Design team" shape="square"></minnow-avatar> <minnow-avatar label="Bo Li"><minnow-badge slot="badge" dot variant="success" label="Online"></minnow-badge></minnow-avatar>',
   },
+  {
+    name: 'icon',
+    title: 'Icon',
+    group: 'Content',
+    summary:
+      'A small picture in the text’s size and colour: built in, from a file or a library, or your own SVG; decorative unless named.',
+    pattern: {
+      name: 'None (decorative or named images)',
+      url: 'https://www.w3.org/WAI/tutorials/images/decorative/',
+    },
+    native: 'Inline <svg>, with sizing, mirroring, and loading it doesn’t have',
+    forms: 'None; it has no value',
+    keys: [[['Tab'], 'Never stops on an icon; it isn’t focusable']],
+    semantics: [
+      ['Role', 'img when named, on the element itself; none when decorative'],
+      ['Name', 'The label attribute; blank counts as none'],
+      ['Decorative', 'No label: nothing is exposed, so words beside it aren’t read twice'],
+      ['Drawing', 'The SVG inside is always hidden; a slotted SVG needs aria-hidden="true"'],
+    ],
+    preview:
+      '<minnow-icon name="info" style="font-size: 1.5rem"></minnow-icon> <minnow-icon name="warning" style="font-size: 1.5rem"></minnow-icon> <minnow-icon name="chevron-end" style="font-size: 1.5rem"></minnow-icon> <minnow-icon name="download" style="font-size: 1.5rem"></minnow-icon>',
+  },
 ];
 
 /** Planned components, in build order (docs/backlog.md, "Build order"). */
 export const planned = [
-  {
-    name: 'icon',
-    title: 'Icon',
-    pattern: 'None (decorative or named images)',
-    url: 'https://www.w3.org/WAI/tutorials/images/decorative/',
-    note: 'One set of icons, hidden from screen readers or named',
-  },
   {
     name: 'pagination',
     title: 'Pagination',
