@@ -1,8 +1,8 @@
 # Information architecture plan
 
-Status: proposal, 2026-12-08. Phases 1 and 2 were built on request on 2026-12-08 (see "Phase 1
-as built" and "Phase 2 as built" in section 6); the rest is not adopted until a human reviewer
-approves it. Where a recommendation would change a rule in CLAUDE.md, it says so; CLAUDE.md wins
+Status: proposal, 2026-12-08. Phases 1 and 2, and Phase 3 apart from its two ⚑ items, were built
+on request on 2026-12-08 (see the "as built" notes in section 6); the rest is not adopted until a
+human reviewer approves it. Where a recommendation would change a rule in CLAUDE.md, it says so; CLAUDE.md wins
 until it is amended.
 
 ## 0. Where Minnow is today
@@ -390,8 +390,40 @@ Built as above, with these differences:
    CLAUDE.md section 2.
 4. ⚑ Move synced guides into `docs/guides/` and update the paths in `sync-content.mjs`; amend
    CLAUDE.md.
-5. Publish Contribute: build stages, templates, known difficulties (section 5 as a page, synced
-   from CLAUDE.md or moved into `docs/` and linked from it), testing, decisions.
+5. Publish Contribute: templates and decisions. (Build stages, known difficulties, and testing were
+   proposed too; they stay private, decided 2026-12-08.)
+
+#### Phase 3 as built (2026-12-08)
+
+Items 1, 2, and 5 are built. Items 3 and 4 (⚑) move files and amend CLAUDE.md section 2, so they
+wait for open question 3.
+
+- **Drift checks** (`site/scripts/drift.mjs`, run by the sync's `validateMeta()`, so the docs
+  build fails on drift). The `keys` and `semantics` rows stay hand-written: they summarize what was
+  built, where the spec tables are Stage 1 research, partly prose, and amended by later stages, so
+  generating the rows from them would lose the decisions. Only the direction that misleads readers
+  is checked: the site may leave out what a spec lists, but not claim what it doesn't.
+  - Keys: every key a Keyboard row names appears in the spec's `## Keyboard` section (key names
+    normalized: Return → Enter, "arrow keys" → all four, A–Z and type-ahead → characters).
+  - Semantics: every ARIA role a Role row names (before its first comma, semicolon, or
+    parenthesis) and every role or `aria-*` attribute another row names appears in the spec's
+    `## Roles, states, and properties` section, as the attribute, its reflected property
+    (`ariaActiveDescendantElement`), or a states-table row (`| Orientation |`). Common words that
+    are also roles (`group`, `list`, `link`, `tree`, …) count only in Role rows.
+- **Relations from imports** (same file). A component that imports another component's module at
+  run time (not `import type`, not tests) must declare it as `composes` or `extends`; shared
+  sub-elements (`minnow-option`, `minnow-option-group`, `minnow-menu-item`, `minnow-menu-group`,
+  `minnow-menu`) don't count. A declared `composes` / `extends` needs code behind it: a direct
+  import, or an internal module the two share that fewer than eight components use (Copy Button and
+  Button share `form-associated`, the text fields share `text-field`, the sliders `range`). Every
+  current entry passes; injected mistakes (an extra key, an unlisted role, a dropped or invented
+  relation) each fail with a message naming the row.
+- **Contribute** (generated, git-ignored, so the sources stay in `docs/` and CLAUDE.md): Shadow
+  DOM and accessibility (unchanged), Templates (the spec template, in a code block, with the folder
+  layout from CLAUDE.md section 2), and Decisions (`docs/decisions.md`). The build stages, testing,
+  known difficulties, and everything about the Figma mockups (the visual spec template, the
+  `.visual.md` line, the Figma follow-up in the decisions) stay off the site: they're the
+  maintainer's own process, and the Figma file is private (decided 2026-12-08).
 
 ### Phase 4 — Later
 
