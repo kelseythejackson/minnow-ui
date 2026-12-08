@@ -274,7 +274,7 @@ Most misses come from other libraries' names. Seed list:
 | spinner, loader              | Progress                                    |
 | collapse, expander           | Disclosure                                  |
 | range                        | Slider                                      |
-| number input, stepper        | Spinbutton                                  |
+| number input, stepper        | Spinbutton (and Steps, once built)          |
 | splitter, resizable panes    | Window Splitter                             |
 | before/after, image compare  | Comparison                                  |
 | context menu                 | Menu Button (later Menubar's `minnow-menu`) |

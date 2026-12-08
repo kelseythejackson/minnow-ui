@@ -1,5 +1,8 @@
 ---
-/** The planned components, in build order, with their APG patterns and illustrations. */
+/**
+ * The planned components, in build order, with their APG patterns (a link, or plain text when
+ * there is none) and illustrations.
+ */
 import { planned } from '../data/components.mjs';
 import Illustration from './Illustration.astro';
 ---
@@ -14,9 +17,7 @@ import Illustration from './Illustration.astro';
         <div class="minnow-planned__text">
           <strong>{p.title}</strong>
           <span>{p.note}.</span>
-          <span>
-            Pattern: <a href={p.url}>{p.pattern}</a>
-          </span>
+          <span>Pattern: {p.url ? <a href={p.url}>{p.pattern}</a> : p.pattern}</span>
         </div>
       </li>
     ))

@@ -1665,14 +1665,83 @@ export const components = [
   },
 ];
 
-/** Planned components, in build order (docs/backlog.md, "Build order"). Each has status 'planned'. */
+/**
+ * Planned components, in build order (docs/backlog.md, "Remaining, in order"). Each has status
+ * 'planned'. `url` is the APG pattern's page; leave it out when there is no APG pattern, and say
+ * what the component follows instead in `pattern`.
+ */
 export const planned = [
+  {
+    name: 'scroller',
+    title: 'Scroller',
+    pattern: 'None: a scroll container you can reach and scroll from the keyboard',
+    note: 'Overflowing content in a named, focusable region, with fading edges where there is more',
+  },
+  {
+    name: 'format-number',
+    title: 'Format Number',
+    pattern: 'None: plain text, formatted for the page’s language',
+    note: 'A number, currency, percent, or unit, formatted for the page’s language',
+  },
+  {
+    name: 'format-date',
+    title: 'Format Date',
+    pattern: 'None: wraps a native <time>',
+    note: 'A date or time in the page’s language and a chosen time zone',
+  },
+  {
+    name: 'relative-time',
+    title: 'Relative Time',
+    pattern: 'None: wraps a native <time>',
+    note: 'Times such as “3 minutes ago”, kept current and never announced',
+  },
+  {
+    name: 'error-summary',
+    title: 'Error Summary',
+    pattern: 'Link',
+    url: 'https://www.w3.org/WAI/ARIA/apg/patterns/link/',
+    note: 'After a failed submit, a list of the fields to fix, each linked to its field',
+  },
+  {
+    name: 'calendar',
+    title: 'Calendar',
+    pattern: 'Date Picker Dialog (its grid)',
+    url: 'https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/examples/datepicker-dialog/',
+    note: 'A month grid for choosing a date, on the page or inside Date Picker',
+  },
   {
     name: 'date-picker',
     title: 'Date Picker',
     pattern: 'Date Picker Dialog',
     url: 'https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/examples/datepicker-dialog/',
-    note: 'A calendar for choosing a date, with a typed field',
+    note: 'A typed date field with Calendar in a popup',
+  },
+  {
+    name: 'time-picker',
+    title: 'Time Picker',
+    pattern: 'Combobox',
+    url: 'https://www.w3.org/WAI/ARIA/apg/patterns/combobox/',
+    note: 'A time of day, typed or chosen from a list of times',
+  },
+  {
+    name: 'steps',
+    title: 'Steps',
+    pattern: 'Breadcrumb (its current-step model)',
+    url: 'https://www.w3.org/WAI/ARIA/apg/patterns/breadcrumb/',
+    note: 'Where you are in a multi-step process, with completed steps to go back to',
+  },
+  {
+    name: 'color-picker',
+    title: 'Color Picker',
+    pattern: 'Slider (for its parts)',
+    url: 'https://www.w3.org/WAI/ARIA/apg/patterns/slider/',
+    note: 'A color with transparency, typed or picked, the same in every browser',
+  },
+  {
+    name: 'timeline',
+    title: 'Timeline',
+    pattern: 'None: an ordered list of dated events',
+    note: 'Dated events in order, each with its status in words',
   },
   {
     name: 'data-grid',

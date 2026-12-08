@@ -433,6 +433,122 @@ export const illustrations = {
     ],
     onKey: ['<path d="M46 47h18"/>'],
   },
+  'format-number': {
+    shapes: [],
+    key: ['<rect x="20" y="26" width="80" height="28" rx="6"/>'],
+    lines: [],
+    // Digits with a group separator and a decimal point.
+    onKey: [
+      '<path d="M30 40h14"/>',
+      '<circle cx="48" cy="44" r="1.4"/>',
+      '<path d="M52 40h20"/>',
+      '<circle cx="76" cy="44" r="1.4"/>',
+      '<path d="M80 40h10"/>',
+    ],
+  },
+  'format-date': {
+    shapes: ['<rect x="14" y="18" width="36" height="44" rx="5"/>'],
+    key: ['<rect x="14" y="18" width="36" height="12" rx="5"/>'],
+    lines: [
+      '<path d="M24 14v8M40 14v8"/>',
+      '<path d="M24 42h16"/>',
+      '<path d="M24 50h10"/>',
+      '<path d="M62 34h44"/>',
+      '<path d="M62 46h30"/>',
+    ],
+    onKey: [],
+  },
+  'relative-time': {
+    shapes: ['<circle cx="34" cy="40" r="20"/>'],
+    key: ['<rect x="62" y="30" width="46" height="20" rx="5"/>'],
+    lines: ['<path d="M34 28v12l8 6"/>'],
+    onKey: ['<path d="M70 40h30"/>'],
+  },
+  'error-summary': {
+    shapes: ['<rect x="14" y="10" width="92" height="60" rx="6"/>'],
+    key: ['<rect x="14" y="10" width="10" height="60" rx="5"/>'],
+    lines: [
+      '<path d="M34 24h40"/>',
+      '<circle cx="36" cy="40" r="1.6"/>',
+      '<path d="M42 40h44"/>',
+      '<circle cx="36" cy="54" r="1.6"/>',
+      '<path d="M42 54h34"/>',
+    ],
+    onKey: [],
+  },
+  calendar: {
+    shapes: ['<rect x="12" y="8" width="96" height="64" rx="6"/>'],
+    key: ['<rect x="65" y="45" width="14" height="14" rx="4"/>'],
+    lines: [
+      '<path d="M12 24h96"/>',
+      '<path d="M46 16h28"/>',
+      '<path d="M24 13l-3 3 3 3"/>',
+      '<path d="M96 13l3 3-3 3"/>',
+      // Days: a 7 x 4 grid of dots; the selected one (72, 52) is drawn over the key.
+      ...[32, 42, 52, 62].flatMap((y) =>
+        [24, 36, 48, 60, 72, 84, 96]
+          .filter((x) => !(x === 72 && y === 52))
+          .map((x) => `<circle cx="${x}" cy="${y}" r="1.4"/>`),
+      ),
+    ],
+    onKey: ['<circle cx="72" cy="52" r="1.4"/>'],
+  },
+  'color-picker': {
+    shapes: [
+      '<rect x="14" y="10" width="64" height="60" rx="6"/>',
+      '<rect x="86" y="10" width="10" height="60" rx="5"/>',
+    ],
+    key: ['<circle cx="54" cy="30" r="7"/>'],
+    // The hue slider's thumb, and the square's shading toward black.
+    lines: ['<path d="M82 34h18"/>', '<path d="M22 60h48"/>', '<path d="M30 52h40"/>'],
+    onKey: [],
+  },
+  steps: {
+    shapes: ['<circle cx="20" cy="40" r="9"/>', '<circle cx="100" cy="40" r="9"/>'],
+    key: ['<circle cx="60" cy="40" r="11"/>'],
+    // Connectors, and a check in the completed first step.
+    lines: ['<path d="M29 40h20"/>', '<path d="M71 40h20"/>', '<path d="M16 40l3 3 5-6"/>'],
+    onKey: ['<circle cx="60" cy="40" r="3"/>'],
+  },
+  timeline: {
+    shapes: ['<circle cx="24" cy="16" r="6"/>', '<circle cx="24" cy="64" r="6"/>'],
+    key: ['<circle cx="24" cy="40" r="7"/>'],
+    lines: [
+      '<path d="M24 22v11M24 47v11"/>',
+      '<path d="M40 14h28"/>',
+      '<path d="M40 38h52"/>',
+      '<path d="M40 46h36"/>',
+      '<path d="M40 62h40"/>',
+    ],
+    onKey: [],
+  },
+  scroller: {
+    shapes: ['<rect x="14" y="12" width="92" height="56" rx="6"/>'],
+    // The fading edge on the side with more content.
+    key: ['<rect x="84" y="12" width="22" height="56" rx="6"/>'],
+    lines: [
+      '<path d="M24 26h70"/>',
+      '<path d="M24 38h70"/>',
+      '<path d="M24 50h70"/>',
+      '<path d="M24 62h30"/>',
+    ],
+    onKey: ['<path d="M92 36l4 4-4 4"/>'],
+  },
+  'time-picker': {
+    shapes: [
+      '<rect x="20" y="6" width="80" height="18" rx="5"/>',
+      '<rect x="20" y="30" width="80" height="44" rx="6"/>',
+    ],
+    key: ['<rect x="26" y="44" width="68" height="13" rx="4"/>'],
+    lines: [
+      '<path d="M28 15h30"/>',
+      '<circle cx="88" cy="15" r="5"/>',
+      '<path d="M88 12v3l2 2"/>',
+      '<path d="M32 38h24"/>',
+      '<path d="M32 66h24"/>',
+    ],
+    onKey: ['<path d="M32 50h24"/>'],
+  },
   theming: {
     shapes: [
       '<rect x="16" y="32" width="40" height="40" rx="8"/>',

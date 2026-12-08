@@ -434,7 +434,12 @@ A component is done when all 10 stages meet their criteria and this checklist pa
 - [ ] No breaking change to public API, parts, or tokens without a changelog entry
 - [ ] Section 5 updated with any new difficulty
 
-## 9. Backlog (in build order)
+## 9. Backlog
+
+Row numbers are stable IDs: specs cite them, and they never change. Rows are listed roughly in
+build order, but a row may be built earlier once its dependencies are met; each row's
+dependencies and the order of the remaining work are in `docs/backlog.md`, which uses these
+numbers (reconciled 2026-12-08).
 
 | # | Component | Why here |
 |---|---|---|
@@ -484,6 +489,18 @@ A component is done when all 10 stages meet their criteria and this checklist pa
 | 44 | Pagination | Page links in a named nav with aria-current; after Link |
 | 45 | File Upload | File choice with drop, list, and validity; a native-element exception (section 1) |
 | 46 | Command Palette | Combobox in a modal Dialog with rich command items; a component (decided 2026-12-08, `command-palette.spec.md`) |
-| 47 | Date Picker | Calendar grid (APG Date Picker Dialog); uses Treegrid's grid navigation |
+| 47 | Date Picker | Calendar (#56) in a Dialog or Popover with Input's text field for typed entry; built after Calendar (amended 2026-12-08, `docs/robustness-backlog.plan.md`) |
 | 48 | Data Grid | APG Grid: cells, selection, editing, virtualization; after Table and Treegrid; last |
 | 49 | Random Content | Shows one or more children chosen at random, with optional rotation (Carousel's timing rules, shared; the page provides the pause control); approved 2026-12-05 on request, ahead of its row (random-content.spec.md) |
+| 50 | Format module and announcer | `minnow/format` (cached `Intl` formatting by the element's language) and `minnow/announce` (a page-level live region); modules, not elements; first, since the rows below use them (added 2026-12-08, `docs/robustness-backlog.plan.md` F1, F2) |
+| 51 | Field parity | `hint` and `error` on Select, Listbox, Checkbox, and Switch, `error` on Slider and Multi-Thumb Slider, `readonly` decided per control; an amendment, not a component; before Error Summary (F3) |
+| 52 | Format Number | Locale-aware number, currency, percent, and unit text; on the format module; Stage 1 decides where its text lives (C1) |
+| 53 | Format Date | Wraps the author's `<time>`, as Link wraps `<a>`; locale and time-zone formatting (C2) |
+| 54 | Relative Time | Wraps `<time>`; "3 minutes ago", kept current, never announced (C3) |
+| 55 | Error Summary | Lists invalid fields with links after a failed submit and takes focus; sits beside the controls, never wraps them (design-system-guide 3.5); after Field parity and the announcer (C4) |
+| 56 | Calendar | APG Date Picker's grid as an inline form control (`input` / `change`, not `minnow-select`); Date Picker (#47) composes it, so it is built first (F5, C5) |
+| 57 | Time Picker | Combobox of times with typed entry; re-implements `<input type="time">`, so a native-element exception (section 1) only if its Stage 1 earns it (C6) |
+| 58 | Color Picker | A pointer square for saturation and brightness over two visually hidden native ranges (Multi-Thumb Slider's stacked-range rule), hue and alpha sliders, typed entry in `hex`, `rgb`, `hsl`, or `oklch`, and swatches; inline or in a Popover. Re-implements `<input type="color">`, so a native-element exception (section 1) only if its Stage 1 earns it (added 2026-12-08, `docs/robustness-backlog.plan.md` C7) |
+| 59 | Steps | Progress through a multi-step process (`minnow-steps`, `minnow-step`; the "stepper" of other libraries, a name Minnow's search already gives Spinbutton): an ordered list in a named nav with `aria-current="step"`, each step's status in text, completed steps as links or buttons; Pagination's selection model. Indicator only: the page shows the step's content (added 2026-12-08, `docs/robustness-backlog.plan.md` C8) |
+| 60 | Timeline | Dated events in order (`minnow-timeline`, `minnow-timeline-item`): list semantics, `<time>` for each date, status in text, not color alone. Mostly arrangement, so its Stage 1 decides between a component and utility classes, as Badge's and Avatar's did (C9) |
+| 61 | Scroller | A scroll container for overflowing content (`minnow-scroller`): a Tab stop and a named region only while it overflows and holds nothing focusable (`src/internal/scroll-region.ts`, the section 5 scrolling-regions rule), with fading edges where there is more to see; scrolling keys stay native. Not a layout primitive: its Stage 1 names the gap over a plain `overflow: auto` (Safari's keyboard access, a name, the cues) (added 2026-12-08, `docs/robustness-backlog.plan.md` C10) |
