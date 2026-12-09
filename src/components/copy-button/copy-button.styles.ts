@@ -13,12 +13,37 @@ import { css } from 'lit';
  * it survives grayscale themes and forced colors. The status text is visually hidden; authors
  * can show it with `::part(status)`.
  *
+ * In a toolbar (toolbar.spec.md decision M, extended to Copy Button 2026-12-08): the toolbar's
+ * hook sets :state(in-toolbar), and the button is quiet like Button there: no fill or edge at
+ * rest, the hover background on hover, 40px tall to line up with its neighbors, and the icon after
+ * the label in the subtle text color. Private `--_minnow-copy-button-*` properties carry the
+ * defaults, so the component tokens still win.
+ *
  * Motion: colors ease, and the success or error icon fades in, over
  * `--minnow-motion-duration-short`, which is 0s under prefers-reduced-motion.
  */
 export const styles = css`
   :host {
     display: inline-block;
+    --_minnow-copy-button-bg: var(--minnow-color-surface-key);
+    --_minnow-copy-button-border-color: var(--minnow-color-border-subtle);
+    --_minnow-copy-button-min-size: var(--minnow-target-size-min);
+  }
+
+  :host(:state(in-toolbar)) {
+    --_minnow-copy-button-bg: transparent;
+    --_minnow-copy-button-border-color: transparent;
+    --_minnow-copy-button-min-size: var(--minnow-size-control-min);
+  }
+
+  /* Quiet: the icon follows the label, as the toolbar's Buttons (drawn order only; it is
+     aria-hidden), in the subtle text color unless disabled. */
+  :host(:state(in-toolbar)) [part='icon'] {
+    order: 1;
+  }
+
+  :host(:state(in-toolbar)) [part='base']:not(:disabled) [part='icon'] {
+    color: var(--minnow-color-text-subtle);
   }
 
   [part='base'] {
@@ -27,16 +52,16 @@ export const styles = css`
     justify-content: center;
     gap: var(--minnow-copy-button-gap, var(--minnow-space-2));
     box-sizing: border-box;
-    min-inline-size: var(--minnow-copy-button-min-size, var(--minnow-target-size-min));
-    min-block-size: var(--minnow-copy-button-min-size, var(--minnow-target-size-min));
+    min-inline-size: var(--minnow-copy-button-min-size, var(--_minnow-copy-button-min-size));
+    min-block-size: var(--minnow-copy-button-min-size, var(--_minnow-copy-button-min-size));
     margin: var(--minnow-space-0);
     padding-block: var(--minnow-copy-button-padding-block, var(--minnow-space-1));
     padding-inline: var(--minnow-copy-button-padding-inline, var(--minnow-space-3));
     border-width: var(--minnow-copy-button-border-width, var(--minnow-border-width));
     border-style: solid;
-    border-color: var(--minnow-copy-button-border-color, var(--minnow-color-border-subtle));
+    border-color: var(--minnow-copy-button-border-color, var(--_minnow-copy-button-border-color));
     border-radius: var(--minnow-copy-button-radius, var(--minnow-radius-button));
-    background-color: var(--minnow-copy-button-bg, var(--minnow-color-surface-key));
+    background-color: var(--minnow-copy-button-bg, var(--_minnow-copy-button-bg));
     box-shadow: var(--minnow-copy-button-shadow, none);
     color: var(--minnow-copy-button-fg, var(--minnow-color-text));
     font: inherit;
@@ -142,6 +167,10 @@ export const styles = css`
 
     [part='base'] {
       box-shadow: none;
+    }
+
+    :host(:state(in-toolbar)) [part='base'] [part='icon'] {
+      color: inherit;
     }
   }
 

@@ -13,7 +13,7 @@ import { css } from 'lit';
  * motion, from the tokens). Indeterminate, the bar sweeps a segment from the inline start to the
  * end and the ring turns an arc, one loop per `--minnow-progress-duration`; under reduced motion
  * nothing moves, and the same segment or arc fades in and out instead. These are the one
- * animation that runs without a user action (docs/theming.md, section 5).
+ * animation that runs without a user action (docs/guides/theming.md, section 5).
  *
  * Forced colors: backgrounds are removed in this mode, so the fill opts out of the adjustment and
  * paints `CanvasText` itself; the bar keeps a `CanvasText` border; the ring's track is `GrayText`.

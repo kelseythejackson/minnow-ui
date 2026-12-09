@@ -5,6 +5,7 @@ import { resetForm, submitForm } from '../../internal/form-actions.js';
 import { ariaTarget } from '../../internal/describedby-controller.js';
 import { variantConverter } from '../../internal/variant.js';
 import { actAfterClick, forwardHostClick } from '../../internal/activation.js';
+import { toolbarItem, type ToolbarItemHandle } from '../../internal/toolbar-item.js';
 import { styles } from './button.styles.js';
 
 /** Values accepted by `MinnowButton.type`. */
@@ -73,6 +74,7 @@ export interface MinnowToggleEventDetail {
  * @cssprop --minnow-button-bg-active - Background while being pressed (`:active`). Falls back to the variant's `-solid-bg-pressed`.
  * @cssprop --minnow-button-bg-pressed - Background of a pressed toggle. Falls back to the variant's `-solid-bg-pressed`.
  * @cssprop --minnow-button-fg - Text and `currentColor` icon color. Falls back to the variant's `-solid-fg`.
+ * @cssprop --minnow-button-fg-pressed - Text of a pressed toggle. Falls back to `--minnow-button-fg`, then the variant's text color (`--minnow-color-action-fg` in a toolbar's quiet look).
  * @cssprop --minnow-button-bg-disabled - Background when disabled. Falls back to `--minnow-color-disabled-bg`.
  * @cssprop --minnow-button-fg-disabled - Text color when disabled. Falls back to `--minnow-color-disabled-fg`.
  * @cssprop --minnow-button-padding-block - Block padding. Falls back to `--minnow-space-1` (none at `xs`); the size sets the height.
@@ -223,6 +225,16 @@ export class MinnowButton extends FormAssociatedMixin(LitElement) {
     if (slot.name === 'start') this.hasStart = filled;
     else if (slot.name === 'end') this.hasEnd = filled;
   };
+
+  /**
+   * @internal Toolbar hook (toolbar.spec.md, decisions I and M): while in a toolbar the button
+   * takes the quiet look (`:state(in-toolbar)`, read by its styles unless it has a `variant`).
+   * The toolbar roves the host's `tabindex` as before.
+   */
+  [toolbarItem](): ToolbarItemHandle {
+    this.internals.states.add('in-toolbar');
+    return { leave: () => this.internals.states.delete('in-toolbar') };
+  }
 
   override render() {
     // The inner button is always type="button": it has no form owner in the shadow root, and

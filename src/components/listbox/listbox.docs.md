@@ -15,6 +15,46 @@ Options are `<minnow-option>` elements (the same as Select's), optionally in
 
 Specification and design decisions: [`listbox.spec.md`](./listbox.spec.md).
 
+```html
+<!-- example: hero -->
+<div class="mn-cluster mn-align--start mn-gap--6">
+  <minnow-listbox id="toppings" name="toppings" label="Toppings" multiple>
+    <minnow-option-group label="Vegetables">
+      <minnow-option selected>Peppers</minnow-option>
+      <minnow-option>Mushrooms</minnow-option>
+      <minnow-option selected>Olives</minnow-option>
+    </minnow-option-group>
+    <minnow-option-group label="Cheese">
+      <minnow-option>Mozzarella</minnow-option>
+      <minnow-option>Goat’s cheese</minnow-option>
+    </minnow-option-group>
+  </minnow-listbox>
+  <div
+    class="mn-stack mn-gap--2 mn-border mn-rounded--md"
+    style="padding: 1rem 1.25rem; min-inline-size: 14rem"
+  >
+    <strong>Your pizza</strong>
+    <span>Margherita, 12 inch</span>
+    <span id="toppings-list" class="mn-fg--subtle">+ Peppers, Olives</span>
+    <strong id="toppings-price">$16.50</strong>
+    <div><minnow-button variant="primary">Add to order</minnow-button></div>
+  </div>
+</div>
+<script>
+  {
+    const listbox = document.querySelector('#toppings');
+    listbox.addEventListener('change', () => {
+      const names = listbox.selectedOptions.map((option) => option.textContent.trim());
+      document.querySelector('#toppings-list').textContent = names.length
+        ? `+ ${names.join(', ')}`
+        : 'No toppings';
+      document.querySelector('#toppings-price').textContent =
+        `$${(14.5 + names.length).toFixed(2)}`;
+    });
+  }
+</script>
+```
+
 ## Usage
 
 With a bundler:
@@ -62,12 +102,39 @@ first option; the arrow keys then select as they move, and Space selects the hig
 
 ```html
 <!-- example: default -->
-<minnow-listbox name="size" label="Size">
-  <minnow-option>Small</minnow-option>
-  <minnow-option>Medium</minnow-option>
-  <minnow-option>Large</minnow-option>
-  <minnow-option>Extra large</minnow-option>
-</minnow-listbox>
+<div class="mn-cluster mn-align--start mn-gap--6">
+  <minnow-listbox id="berths" name="berth" label="Berth">
+    <minnow-option value="a7">A7 · 14 m, shore power</minnow-option>
+    <minnow-option value="b12">B12 · 12 m, shore power</minnow-option>
+    <minnow-option value="c3">C3 · 10 m</minnow-option>
+    <minnow-option value="c9">C9 · 10 m, by the slipway</minnow-option>
+  </minnow-listbox>
+  <div
+    class="mn-stack mn-gap--1 mn-border mn-rounded--md"
+    style="padding: 1rem 1.25rem; min-inline-size: 14rem"
+  >
+    <strong id="berth-name">No berth chosen</strong>
+    <span id="berth-detail" class="mn-fg--subtle"
+      >Choose a berth to see its length, pontoon, and price.</span
+    >
+  </div>
+</div>
+<script>
+  {
+    const details = {
+      a7: ['Berth A7', '14 m, east pontoon. Shore power and water. $55 a night.'],
+      b12: ['Berth B12', '12 m, west pontoon. Shore power and water. $42 a night.'],
+      c3: ['Berth C3', '10 m, west pontoon. Water only. $36 a night.'],
+      c9: ['Berth C9', '10 m, by the slipway. Water only. $34 a night.'],
+    };
+    const listbox = document.querySelector('#berths');
+    listbox.addEventListener('change', () => {
+      const [name, detail] = details[listbox.value];
+      document.querySelector('#berth-name').textContent = name;
+      document.querySelector('#berth-detail').textContent = detail;
+    });
+  }
+</script>
 ```
 
 ### Multiple selection
@@ -119,17 +186,47 @@ move, and Space or Enter selects.
 
 ```html
 <!-- example: manual -->
-<minnow-listbox id="lb-manual" label="Preview a theme" activation="manual">
-  <minnow-option value="paper">Paper</minnow-option>
-  <minnow-option value="ink">Ink</minnow-option>
-  <minnow-option value="sea">Sea</minnow-option>
-</minnow-listbox>
-<p id="lb-manual-status">Previewing: nothing yet</p>
+<style>
+  .theme-sample {
+    padding: 1rem 1.25rem;
+    border: 1px solid var(--minnow-color-border);
+    border-radius: var(--minnow-radius-md);
+    min-inline-size: 14rem;
+  }
+  .theme-sample[data-theme='paper'] {
+    background: #fbf8f1;
+    color: #2b2a26;
+  }
+  .theme-sample[data-theme='ink'] {
+    background: #1d2120;
+    color: #f2f3f3;
+  }
+  .theme-sample[data-theme='sea'] {
+    background: #e6f2f1;
+    color: #0f3d3a;
+  }
+</style>
+<div class="mn-cluster mn-align--start mn-gap--6">
+  <minnow-listbox id="lb-manual" label="Preview a theme" activation="manual">
+    <minnow-option value="paper" selected>Paper</minnow-option>
+    <minnow-option value="ink">Ink</minnow-option>
+    <minnow-option value="sea">Sea</minnow-option>
+  </minnow-listbox>
+  <div class="mn-stack mn-gap--2">
+    <div id="lb-manual-sample" class="theme-sample mn-stack mn-gap--1" data-theme="paper">
+      <strong>Arrival notes</strong>
+      <span>Check in at the harbour office before 18:00.</span>
+    </div>
+    <span id="lb-manual-status" class="mn-fg--subtle mn-text--sm">Previewing: Paper</span>
+  </div>
+</div>
 <script>
   {
     const listbox = document.querySelector('#lb-manual');
     listbox.addEventListener('change', () => {
-      document.querySelector('#lb-manual-status').textContent = `Previewing: ${listbox.value}`;
+      document.querySelector('#lb-manual-sample').dataset.theme = listbox.value;
+      document.querySelector('#lb-manual-status').textContent =
+        `Previewing: ${listbox.selectedOptions[0].textContent.trim()}`;
     });
   }
 </script>
@@ -271,25 +368,10 @@ jumps to it.
 </minnow-listbox>
 ```
 
-### Right-to-left
-
-The listbox follows the page or ancestor `dir`: the check mark sits on the right.
-
-```html
-<!-- example: rtl -->
-<div dir="rtl" lang="ar">
-  <minnow-listbox name="city" label="المدينة">
-    <minnow-option selected>القاهرة</minnow-option>
-    <minnow-option>عمّان</minnow-option>
-    <minnow-option>بيروت</minnow-option>
-  </minnow-listbox>
-</div>
-```
-
 ### Themed
 
 Set component tokens on the listbox or any ancestor, then use `::part()` for properties no token
-covers. See `docs/theming.md`.
+covers. See `docs/guides/theming.md`.
 
 ```html
 <!-- example: themed -->

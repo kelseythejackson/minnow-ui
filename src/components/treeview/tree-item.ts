@@ -88,10 +88,8 @@ function notifySelected(item: HTMLElement): void {
  * @cssprop --minnow-tree-item-padding-inline - Row inline padding. Falls back to `--minnow-space-2`.
  * @cssprop --minnow-tree-item-min-size - Minimum row height (24 CSS px target). Falls back to `--minnow-target-size-min`.
  * @cssprop --minnow-tree-bg-hover - Row on hover. Falls back to `--minnow-color-surface-hover`.
- * @cssprop --minnow-tree-bg-selected - Selected row; Highlight in forced colors. Falls back to `--minnow-color-selected-bg`.
- * @cssprop --minnow-tree-fg-selected - Selected row text; HighlightText in forced colors. Falls back to `--minnow-color-selected-fg`.
- * @cssprop --minnow-tree-indicator-color - Bar at a selected row's inline-start edge. Falls back to `--minnow-color-action-bg`.
- * @cssprop --minnow-tree-indicator-width - Width of that bar. Falls back to `--minnow-indicator-width`.
+ * @cssprop --minnow-tree-bg-selected - Selected row; Highlight in forced colors. Falls back to `--minnow-color-action-bg`.
+ * @cssprop --minnow-tree-fg-selected - Selected row text; HighlightText in forced colors. Falls back to `--minnow-color-action-fg`.
  * @cssprop --minnow-tree-fg-disabled - Disabled items; GrayText in forced colors. Falls back to `--minnow-color-disabled-fg`.
  * @cssprop --minnow-tree-chevron-size - The chevron, spacer, and busy indicator. Falls back to `--minnow-control-size`.
  * @cssprop --minnow-tree-radius - Row corners. Falls back to `--minnow-radius-control`.

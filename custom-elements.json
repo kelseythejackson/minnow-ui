@@ -2243,7 +2243,7 @@
           "kind": "variable",
           "name": "styles",
           "default": "css` :host { display: inline-flex; max-inline-size: 100%; vertical-align: middle; --_minnow-badge-tone-bg: var(--minnow-color-surface-hover); --_minnow-badge-tone-fg: var(--minnow-color-text); --_minnow-badge-tone-solid-bg: var(--minnow-color-neutral-solid-bg); --_minnow-badge-tone-solid-fg: var(--minnow-color-neutral-solid-fg); --_minnow-badge-tone-ring: var(--minnow-color-border); } :host([hidden]), :host(:state(empty)) { display: none; } :host([variant='info']) { --_minnow-badge-tone-bg: var(--minnow-color-info-bg); --_minnow-badge-tone-fg: var(--minnow-color-info-fg); --_minnow-badge-tone-solid-bg: var(--minnow-color-info-border); --_minnow-badge-tone-solid-fg: var(--minnow-color-text-inverse); --_minnow-badge-tone-ring: var(--minnow-color-info-border); } :host([variant='success']) { --_minnow-badge-tone-bg: var(--minnow-color-success-bg); --_minnow-badge-tone-fg: var(--minnow-color-success-fg); --_minnow-badge-tone-solid-bg: var(--minnow-color-success-solid-bg); --_minnow-badge-tone-solid-fg: var(--minnow-color-success-solid-fg); --_minnow-badge-tone-ring: var(--minnow-color-success-border); } :host([variant='warning']) { --_minnow-badge-tone-bg: var(--minnow-color-warning-bg); --_minnow-badge-tone-fg: var(--minnow-color-warning-fg); --_minnow-badge-tone-solid-bg: var(--minnow-color-warning-solid-bg); --_minnow-badge-tone-solid-fg: var(--minnow-color-warning-solid-fg); --_minnow-badge-tone-ring: var(--minnow-color-warning-border); } :host([variant='danger']) { --_minnow-badge-tone-bg: var(--minnow-color-danger-bg); --_minnow-badge-tone-fg: var(--minnow-color-danger-fg); --_minnow-badge-tone-solid-bg: var(--minnow-color-danger-solid-bg); --_minnow-badge-tone-solid-fg: var(--minnow-color-danger-solid-fg); --_minnow-badge-tone-ring: var(--minnow-color-danger-border); } :host([solid]), :host([dot]) { --_minnow-badge-tone-bg: var(--_minnow-badge-tone-solid-bg); --_minnow-badge-tone-fg: var(--_minnow-badge-tone-solid-fg); } [part='base'] { --_minnow-badge-border-width: var(--minnow-badge-border-width, var(--minnow-border-width)); --_minnow-badge-ring-offset: var(--minnow-badge-ring-offset, var(--minnow-focus-ring-offset)); --_minnow-badge-ring-width: calc(2 * var(--minnow-border-width)); position: relative; display: inline-flex; align-items: center; justify-content: center; gap: var(--minnow-badge-gap, var(--minnow-space-1)); box-sizing: border-box; min-inline-size: calc(1lh + 2 * var(--_minnow-badge-border-width)); max-inline-size: 100%; padding-block: 0; padding-inline: var(--minnow-badge-padding-inline, var(--minnow-space-1)); border: var(--_minnow-badge-border-width) solid var(--minnow-badge-border-color, transparent); border-radius: var( --minnow-badge-radius, calc((1lh + 2 * var(--_minnow-badge-border-width)) / 2) ); background-color: var(--minnow-badge-bg, var(--_minnow-badge-tone-bg)); color: var(--minnow-badge-fg, var(--_minnow-badge-tone-fg)); font-size: var(--minnow-badge-font-size, var(--minnow-type-label-sm-font-size)); line-height: var(--minnow-badge-line-height, var(--minnow-type-label-sm-line-height)); font-weight: var(--minnow-badge-font-weight, var(--minnow-type-label-sm-font-weight)); letter-spacing: var(--minnow-badge-letter-spacing, var(--minnow-type-label-sm-letter-spacing)); font-variant-numeric: tabular-nums; } /* A long status wraps inside the badge (reflow, WCAG 1.4.10; amendment V1). */ .text { min-inline-size: 0; overflow-wrap: anywhere; } /* Counts never wrap. */ .count { white-space: nowrap; } ::slotted([slot='start']), ::slotted([slot='end']) { flex: none; } .read { position: absolute; inline-size: 1px; block-size: 1px; margin: -1px; padding: 0; border: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } /* Dot: a small solid circle; its text is read, not shown (decision C). */ :host([dot]) [part='base'] { inline-size: var(--minnow-badge-dot-size, var(--minnow-space-2)); block-size: var(--minnow-badge-dot-size, var(--minnow-space-2)); min-inline-size: 0; padding: 0; border-radius: var(--minnow-radius-full); } :host([dot]) ::slotted([slot='start']), :host([dot]) ::slotted([slot='end']) { display: none; } /* Corner (decision L): centered on the containing block's block-start, inline-end corner, outlined in the page color so it separates from what it overlaps (amendment V2). */ :host([corner]) { position: absolute; inset-block-start: 0; inset-inline-end: 0; z-index: 1; translate: 50% -50%; pointer-events: none; } :host([corner]:dir(rtl)) { translate: -50% -50%; } :host([corner]) [part='base'] { outline: var(--minnow-badge-corner-outline-width, calc(2 * var(--minnow-border-width))) solid var(--minnow-badge-corner-outline-color, var(--minnow-color-surface)); outline-offset: 0; } /* The attention ring sits outside the badge by the ring offset (amendment V3). */ [part='ring'] { --_minnow-badge-ring-outset: calc( var(--_minnow-badge-border-width) + var(--_minnow-badge-ring-offset) + var(--_minnow-badge-ring-width) ); position: absolute; inset: calc(-1 * var(--_minnow-badge-ring-outset)); box-sizing: border-box; border: var(--_minnow-badge-ring-width) solid var(--minnow-badge-pulse-color, var(--_minnow-badge-tone-ring)); border-radius: var(--minnow-radius-full); opacity: 0; pointer-events: none; } :host([attention='pulse']) [part='ring'] { animation: minnow-badge-pulse var(--minnow-motion-duration-loop) var(--minnow-motion-easing) 3; } :host([attention='bounce']) [part='base'] { animation: minnow-badge-bounce var(--minnow-motion-duration-loop) 3; } @keyframes minnow-badge-pulse { from { scale: 1; opacity: 0.6; } to { scale: 1.6; opacity: 0; } } /* Up with the motion easing, down with ease-in, still for the last third of each run. */ @keyframes minnow-badge-bounce { 0% { transform: translateY(0); animation-timing-function: var(--minnow-motion-easing); } 33% { transform: translateY(calc(-1 * var(--minnow-badge-bounce-distance, var(--minnow-space-1)))); animation-timing-function: ease-in; } 66%, 100% { transform: translateY(0); } } @keyframes minnow-badge-fade { 0%, 100% { opacity: 0; } 50% { opacity: 0.8; } } @media (prefers-reduced-motion: reduce) { :host([attention]) [part='base'] { animation: none; } :host([attention]) [part='ring'] { animation: minnow-badge-fade var(--minnow-motion-duration-loop) ease-in-out 3; } } @media (forced-colors: active) { [part='base'] { --minnow-badge-bg: Canvas; --minnow-badge-fg: CanvasText; --minnow-badge-border-color: CanvasText; --minnow-badge-pulse-color: CanvasText; --minnow-badge-corner-outline-color: Canvas; box-shadow: none; } :host([dot]) [part='base'] { --minnow-badge-bg: CanvasText; forced-color-adjust: none; } } `",
-          "description": "Styles for `<minnow-badge>` (badge.spec.md, Tokens, with amendments V1–V3; badge.visual.md). Every\nvalue is a component token with a semantic fallback from src/tokens/tokens.css (CLAUDE.md\nsection 4); system colors appear only as token values inside the forced-colors block. Logical\nproperties only, except `translate`, which has no logical form and is mirrored with `:dir(rtl)`.\n\nTones: each `variant` block sets the private `--_minnow-badge-tone-*` properties, soft and solid,\nso the component tokens (`--minnow-badge-bg`, ...) still win. Unset is neutral. Info has no solid\ntone: it uses `info-border` with `text-inverse` (badge.visual.md, assumption 5).\n\nShape: one line of label-sm text (its own line height, not the page's: CLAUDE.md section 5,\nButton sizes) inside a 1px transparent edge that forced colors draw. The radius is half the\none-line height, so one line is a pill and wrapped text has rounded corners (amendment V1); the\nminimum width is the same height, so one character is a circle.\n\nMotion (decisions G, H; docs/theming.md section 5, second exception): three runs of\n`--minnow-motion-duration-loop`, then still. Reduced motion swaps both for a ring that fades in\nplace, 2px outside the badge (amendment V3), so nothing moves or scales."
+          "description": "Styles for `<minnow-badge>` (badge.spec.md, Tokens, with amendments V1–V3; badge.visual.md). Every\nvalue is a component token with a semantic fallback from src/tokens/tokens.css (CLAUDE.md\nsection 4); system colors appear only as token values inside the forced-colors block. Logical\nproperties only, except `translate`, which has no logical form and is mirrored with `:dir(rtl)`.\n\nTones: each `variant` block sets the private `--_minnow-badge-tone-*` properties, soft and solid,\nso the component tokens (`--minnow-badge-bg`, ...) still win. Unset is neutral. Info has no solid\ntone: it uses `info-border` with `text-inverse` (badge.visual.md, assumption 5).\n\nShape: one line of label-sm text (its own line height, not the page's: CLAUDE.md section 5,\nButton sizes) inside a 1px transparent edge that forced colors draw. The radius is half the\none-line height, so one line is a pill and wrapped text has rounded corners (amendment V1); the\nminimum width is the same height, so one character is a circle.\n\nMotion (decisions G, H; docs/guides/theming.md section 5, second exception): three runs of\n`--minnow-motion-duration-loop`, then still. Reduced motion swaps both for a ring that fades in\nplace, 2px outside the badge (amendment V3), so nothing moves or scales."
         }
       ],
       "exports": [
@@ -3059,7 +3059,7 @@
         {
           "kind": "variable",
           "name": "styles",
-          "default": "css` :host { display: inline-block; --_minnow-button-tone-bg: var(--minnow-color-neutral-solid-bg); --_minnow-button-tone-bg-hover: var(--minnow-color-neutral-solid-bg-hover); --_minnow-button-tone-bg-pressed: var(--minnow-color-neutral-solid-bg-pressed); --_minnow-button-tone-fg: var(--minnow-color-neutral-solid-fg); --_minnow-button-size-block: var(--minnow-size-control-min); --_minnow-button-size-padding-inline: var(--minnow-space-4); --_minnow-button-size-padding-block: var(--minnow-space-1); --_minnow-button-size-gap: var(--minnow-space-2); /* initial at m: the var() below is then invalid, so font-size inherits the page's. */ --_minnow-button-size-font-size: initial; } :host([variant='primary']) { --_minnow-button-tone-bg: var(--minnow-color-action-bg); --_minnow-button-tone-bg-hover: var(--minnow-color-action-bg-hover); --_minnow-button-tone-bg-pressed: var(--minnow-color-action-bg-pressed); --_minnow-button-tone-fg: var(--minnow-color-action-fg); } :host([variant='success']) { --_minnow-button-tone-bg: var(--minnow-color-success-solid-bg); --_minnow-button-tone-bg-hover: var(--minnow-color-success-solid-bg-hover); --_minnow-button-tone-bg-pressed: var(--minnow-color-success-solid-bg-pressed); --_minnow-button-tone-fg: var(--minnow-color-success-solid-fg); } :host([variant='warning']) { --_minnow-button-tone-bg: var(--minnow-color-warning-solid-bg); --_minnow-button-tone-bg-hover: var(--minnow-color-warning-solid-bg-hover); --_minnow-button-tone-bg-pressed: var(--minnow-color-warning-solid-bg-pressed); --_minnow-button-tone-fg: var(--minnow-color-warning-solid-fg); } :host([variant='danger']) { --_minnow-button-tone-bg: var(--minnow-color-danger-solid-bg); --_minnow-button-tone-bg-hover: var(--minnow-color-danger-solid-bg-hover); --_minnow-button-tone-bg-pressed: var(--minnow-color-danger-solid-bg-pressed); --_minnow-button-tone-fg: var(--minnow-color-danger-solid-fg); } :host([size='xs']) { --_minnow-button-size-block: var(--minnow-size-control-xs); --_minnow-button-size-padding-inline: var(--minnow-space-2); /* 12px text at a 1.25 line height and a 1px border leave no room for padding in 24px. */ --_minnow-button-size-padding-block: var(--minnow-space-0); --_minnow-button-size-gap: var(--minnow-space-1); --_minnow-button-size-font-size: var(--minnow-font-size-xs); } :host([size='s']), :host([size='small']) { --_minnow-button-size-block: var(--minnow-size-control-sm); --_minnow-button-size-padding-inline: var(--minnow-space-3); --_minnow-button-size-gap: var(--minnow-space-1); --_minnow-button-size-font-size: var(--minnow-font-size-sm); } :host([size='l']), :host([size='large']) { --_minnow-button-size-block: var(--minnow-size-control-lg); --_minnow-button-size-padding-inline: var(--minnow-space-5); --_minnow-button-size-font-size: var(--minnow-font-size-lg); } :host([size='xl']) { --_minnow-button-size-block: var(--minnow-size-control-xl); --_minnow-button-size-padding-inline: var(--minnow-space-6); --_minnow-button-size-gap: var(--minnow-space-3); --_minnow-button-size-font-size: var(--minnow-font-size-xl); } :host([hidden]) { display: none; } [part='base'] { display: inline-flex; align-items: center; justify-content: center; gap: var(--minnow-button-gap, var(--_minnow-button-size-gap)); box-sizing: border-box; min-inline-size: var(--minnow-button-min-size, var(--_minnow-button-size-block)); min-block-size: var(--minnow-button-min-size, var(--_minnow-button-size-block)); margin: var(--minnow-space-0); padding-block: var(--minnow-button-padding-block, var(--_minnow-button-size-padding-block)); padding-inline: var(--minnow-button-padding-inline, var(--_minnow-button-size-padding-inline)); border-width: var(--minnow-button-border-width, var(--minnow-border-width)); border-style: solid; border-color: var(--minnow-button-border-color, transparent); border-radius: var(--minnow-button-radius, var(--minnow-radius-button)); background-color: var(--minnow-button-bg, var(--_minnow-button-tone-bg)); box-shadow: var(--minnow-button-shadow, none); color: var(--minnow-button-fg, var(--_minnow-button-tone-fg)); font: inherit; font-size: var(--minnow-button-font-size, var(--_minnow-button-size-font-size)); line-height: var(--minnow-button-line-height, var(--minnow-type-label-md-line-height)); font-weight: var(--minnow-button-font-weight, var(--minnow-font-weight-medium)); letter-spacing: inherit; text-align: center; cursor: pointer; transition-property: background-color, border-color, color, box-shadow; transition-duration: var(--minnow-motion-duration-short); transition-timing-function: var(--minnow-motion-easing); } [part='start'], [part='label'], [part='end'] { display: inline-flex; align-items: center; } [part='start'][hidden], [part='end'][hidden] { display: none; } /* Pill: fully rounded ends, whatever the radius token says (the attribute is the explicit request). */ :host([pill]) [part='base'] { border-radius: var(--minnow-radius-full); } /* Hover only on devices that hover, so touch does not leave a sticky hover color. */ @media (hover: hover) { [part='base']:hover { background-color: var(--minnow-button-bg-hover, var(--_minnow-button-tone-bg-hover)); } } [part='base']:active { background-color: var(--minnow-button-bg-active, var(--_minnow-button-tone-bg-pressed)); box-shadow: var(--minnow-button-shadow-active, none); } /* Pressed toggle: the pressed background and an inner ring (the border, which every button has at the same width, so nothing moves), so state is not color alone. */ :host([toggle][pressed]) [part='base'] { border-color: var(--minnow-button-border-color-pressed, var(--_minnow-button-tone-fg)); background-color: var(--minnow-button-bg-pressed, var(--_minnow-button-tone-bg-pressed)); box-shadow: var(--minnow-button-shadow-active, none); } /* Focus: replace the UA ring only where a visible replacement is drawn (CLAUDE.md 3.5). */ [part='base']:focus-visible { outline-style: solid; outline-width: var(--minnow-button-focus-ring-width, var(--minnow-focus-ring-width)); outline-color: var(--minnow-button-focus-ring-color, var(--minnow-focus-ring-color)); outline-offset: var(--minnow-button-focus-ring-offset, var(--minnow-focus-ring-offset)); } [part='base']:focus:not(:focus-visible) { outline-style: none; } /* Disabled: own attribute or a disabled ancestor (the inner button carries both). The second selector outranks the pressed rule above (0,4,0), so a disabled pressed toggle looks disabled instead of showing the pressed fill under disabled text (1.19:1, found in the 2026-12-05 audit). It keeps its inner ring, in the disabled text color, so pressed still shows. */ [part='base']:disabled, :host([toggle][pressed]) [part='base']:disabled { background-color: var(--minnow-button-bg-disabled, var(--minnow-color-disabled-bg)); color: var(--minnow-button-fg-disabled, var(--minnow-color-disabled-fg)); box-shadow: none; cursor: not-allowed; } :host([toggle][pressed]) [part='base']:disabled { border-color: var(--minnow-button-fg-disabled, var(--minnow-color-disabled-fg)); } /* * Forced colors: the native button already gets ButtonText / ButtonFace. Give it a visible * edge, show pressed with Highlight, and use GrayText on ButtonFace for disabled (a disabled * pressed toggle too, with a GrayText ring, not Highlight). System colors are set only * as token values (CLAUDE.md section 4). The key shadow is removed directly, not through a * token an author can override (CLAUDE.md section 5, Forced colors row). */ @media (forced-colors: active) { :host { --minnow-button-border-color: ButtonBorder; --minnow-button-bg-disabled: ButtonFace; --minnow-button-fg-disabled: GrayText; } [part='base'], :host([toggle][pressed]) [part='base'] { box-shadow: none; } :host([toggle][pressed]) { --minnow-button-bg-pressed: Highlight; --minnow-button-fg: HighlightText; } } `",
+          "default": "css` :host { display: inline-block; --_minnow-button-tone-bg: var(--minnow-color-neutral-solid-bg); --_minnow-button-tone-bg-hover: var(--minnow-color-neutral-solid-bg-hover); --_minnow-button-tone-bg-pressed: var(--minnow-color-neutral-solid-bg-pressed); --_minnow-button-tone-fg: var(--minnow-color-neutral-solid-fg); /* Pressed toggle text and the :active fill: the variant's, unless the quiet look sets them. */ --_minnow-button-tone-fg-pressed: var(--minnow-button-fg, var(--_minnow-button-tone-fg)); --_minnow-button-tone-bg-active: var(--_minnow-button-tone-bg-pressed); --_minnow-button-size-block: var(--minnow-size-control-min); --_minnow-button-size-padding-inline: var(--minnow-space-4); --_minnow-button-size-padding-block: var(--minnow-space-1); --_minnow-button-size-gap: var(--minnow-space-2); /* initial at m: the var() below is then invalid, so font-size inherits the page's. */ --_minnow-button-size-font-size: initial; } :host([variant='primary']) { --_minnow-button-tone-bg: var(--minnow-color-action-bg); --_minnow-button-tone-bg-hover: var(--minnow-color-action-bg-hover); --_minnow-button-tone-bg-pressed: var(--minnow-color-action-bg-pressed); --_minnow-button-tone-fg: var(--minnow-color-action-fg); } :host([variant='success']) { --_minnow-button-tone-bg: var(--minnow-color-success-solid-bg); --_minnow-button-tone-bg-hover: var(--minnow-color-success-solid-bg-hover); --_minnow-button-tone-bg-pressed: var(--minnow-color-success-solid-bg-pressed); --_minnow-button-tone-fg: var(--minnow-color-success-solid-fg); } :host([variant='warning']) { --_minnow-button-tone-bg: var(--minnow-color-warning-solid-bg); --_minnow-button-tone-bg-hover: var(--minnow-color-warning-solid-bg-hover); --_minnow-button-tone-bg-pressed: var(--minnow-color-warning-solid-bg-pressed); --_minnow-button-tone-fg: var(--minnow-color-warning-solid-fg); } :host([variant='danger']) { --_minnow-button-tone-bg: var(--minnow-color-danger-solid-bg); --_minnow-button-tone-bg-hover: var(--minnow-color-danger-solid-bg-hover); --_minnow-button-tone-bg-pressed: var(--minnow-color-danger-solid-bg-pressed); --_minnow-button-tone-fg: var(--minnow-color-danger-solid-fg); } /* * Quiet (toolbar.spec.md decision M): a button with no variant inside a <minnow-toolbar> (the * toolbar hook sets :state(in-toolbar)). No fill at rest, the hover background on hover, a * pressed toggle in the solid action colors (decision N), icons in the subtle text color. An * explicit variant keeps its own look. Declared before the sizes so a size attribute wins. */ :host(:state(in-toolbar):not([variant])) { --_minnow-button-tone-bg: transparent; --_minnow-button-tone-bg-hover: var(--minnow-color-surface-hover); --_minnow-button-tone-bg-active: var(--minnow-color-border-subtle); --_minnow-button-tone-bg-pressed: var(--minnow-color-action-bg); --_minnow-button-tone-fg: var(--minnow-color-text); --_minnow-button-tone-fg-pressed: var(--minnow-color-action-fg); --_minnow-button-size-padding-inline: var(--minnow-space-3); } :host([size='xs']) { --_minnow-button-size-block: var(--minnow-size-control-xs); --_minnow-button-size-padding-inline: var(--minnow-space-2); /* 12px text at a 1.25 line height and a 1px border leave no room for padding in 24px. */ --_minnow-button-size-padding-block: var(--minnow-space-0); --_minnow-button-size-gap: var(--minnow-space-1); --_minnow-button-size-font-size: var(--minnow-font-size-xs); } :host([size='s']), :host([size='small']) { --_minnow-button-size-block: var(--minnow-size-control-sm); --_minnow-button-size-padding-inline: var(--minnow-space-3); --_minnow-button-size-gap: var(--minnow-space-1); --_minnow-button-size-font-size: var(--minnow-font-size-sm); } :host([size='l']), :host([size='large']) { --_minnow-button-size-block: var(--minnow-size-control-lg); --_minnow-button-size-padding-inline: var(--minnow-space-5); --_minnow-button-size-font-size: var(--minnow-font-size-lg); } :host([size='xl']) { --_minnow-button-size-block: var(--minnow-size-control-xl); --_minnow-button-size-padding-inline: var(--minnow-space-6); --_minnow-button-size-gap: var(--minnow-space-3); --_minnow-button-size-font-size: var(--minnow-font-size-xl); } :host([hidden]) { display: none; } [part='base'] { display: inline-flex; align-items: center; justify-content: center; gap: var(--minnow-button-gap, var(--_minnow-button-size-gap)); box-sizing: border-box; min-inline-size: var(--minnow-button-min-size, var(--_minnow-button-size-block)); min-block-size: var(--minnow-button-min-size, var(--_minnow-button-size-block)); margin: var(--minnow-space-0); padding-block: var(--minnow-button-padding-block, var(--_minnow-button-size-padding-block)); padding-inline: var(--minnow-button-padding-inline, var(--_minnow-button-size-padding-inline)); border-width: var(--minnow-button-border-width, var(--minnow-border-width)); border-style: solid; border-color: var(--minnow-button-border-color, transparent); border-radius: var(--minnow-button-radius, var(--minnow-radius-button)); background-color: var(--minnow-button-bg, var(--_minnow-button-tone-bg)); box-shadow: var(--minnow-button-shadow, none); color: var(--minnow-button-fg, var(--_minnow-button-tone-fg)); font: inherit; font-size: var(--minnow-button-font-size, var(--_minnow-button-size-font-size)); line-height: var(--minnow-button-line-height, var(--minnow-type-label-md-line-height)); font-weight: var(--minnow-button-font-weight, var(--minnow-font-weight-medium)); letter-spacing: inherit; text-align: center; cursor: pointer; transition-property: background-color, border-color, color, box-shadow; transition-duration: var(--minnow-motion-duration-short); transition-timing-function: var(--minnow-motion-easing); } [part='start'], [part='label'], [part='end'] { display: inline-flex; align-items: center; } [part='start'][hidden], [part='end'][hidden] { display: none; } /* Pill: fully rounded ends, whatever the radius token says (the attribute is the explicit request). */ :host([pill]) [part='base'] { border-radius: var(--minnow-radius-full); } /* Hover only on devices that hover, so touch does not leave a sticky hover color. */ @media (hover: hover) { [part='base']:hover { background-color: var(--minnow-button-bg-hover, var(--_minnow-button-tone-bg-hover)); } } [part='base']:active { background-color: var(--minnow-button-bg-active, var(--_minnow-button-tone-bg-active)); box-shadow: var(--minnow-button-shadow-active, none); } /* Pressed toggle: the pressed background and an inner ring (the border, which every button has at the same width, so nothing moves), so state is not color alone. */ :host([toggle][pressed]) [part='base'] { border-color: var(--minnow-button-border-color-pressed, var(--_minnow-button-tone-fg)); background-color: var(--minnow-button-bg-pressed, var(--_minnow-button-tone-bg-pressed)); box-shadow: var(--minnow-button-shadow-active, none); color: var(--minnow-button-fg-pressed, var(--_minnow-button-tone-fg-pressed)); } /* A quiet pressed toggle is a solid fill: its ring is the fill's own color (no inner ring). */ :host(:state(in-toolbar):not([variant])[toggle][pressed]) [part='base'] { border-color: var(--minnow-button-border-color-pressed, var(--_minnow-button-tone-bg-pressed)); } /* Quiet icons (the start and end slots) are the subtle text color, except on a pressed fill and when disabled, where they follow the text. */ :host(:state(in-toolbar):not([variant]):not([toggle][pressed])) [part='base']:not(:disabled) :is([part='start'], [part='end']) { color: var(--minnow-color-text-subtle); } /* Focus: replace the UA ring only where a visible replacement is drawn (CLAUDE.md 3.5). */ [part='base']:focus-visible { outline-style: solid; outline-width: var(--minnow-button-focus-ring-width, var(--minnow-focus-ring-width)); outline-color: var(--minnow-button-focus-ring-color, var(--minnow-focus-ring-color)); outline-offset: var(--minnow-button-focus-ring-offset, var(--minnow-focus-ring-offset)); } [part='base']:focus:not(:focus-visible) { outline-style: none; } /* Disabled: own attribute or a disabled ancestor (the inner button carries both). The second selector outranks the pressed rule above (0,4,0), so a disabled pressed toggle looks disabled instead of showing the pressed fill under disabled text (1.19:1, found in the 2026-12-05 audit). It keeps its inner ring, in the disabled text color, so pressed still shows. */ [part='base']:disabled, :host([toggle][pressed]) [part='base']:disabled { background-color: var(--minnow-button-bg-disabled, var(--minnow-color-disabled-bg)); color: var(--minnow-button-fg-disabled, var(--minnow-color-disabled-fg)); box-shadow: none; cursor: not-allowed; } :host([toggle][pressed]) [part='base']:disabled { border-color: var(--minnow-button-fg-disabled, var(--minnow-color-disabled-fg)); } /* * Forced colors: the native button already gets ButtonText / ButtonFace. Give it a visible * edge, show pressed with Highlight, and use GrayText on ButtonFace for disabled (a disabled * pressed toggle too, with a GrayText ring, not Highlight). System colors are set only * as token values (CLAUDE.md section 4). The key shadow is removed directly, not through a * token an author can override (CLAUDE.md section 5, Forced colors row). */ @media (forced-colors: active) { :host { --minnow-button-border-color: ButtonBorder; --minnow-button-bg-disabled: ButtonFace; --minnow-button-fg-disabled: GrayText; } [part='base'], :host([toggle][pressed]) [part='base'] { box-shadow: none; } :host([toggle][pressed]) { --minnow-button-bg-pressed: Highlight; --minnow-button-fg: HighlightText; --minnow-button-fg-pressed: HighlightText; } /* Quiet icons follow the forced text color. */ :host(:state(in-toolbar)) [part='base'] :is([part='start'], [part='end']) { color: inherit; } } `",
           "description": "Styles for minnow-button. Every value is a component token with a semantic fallback from\nsrc/tokens/tokens.css (CLAUDE.md section 4); system colors appear only as token values\ninside the forced-colors block. Logical properties only.\n\nVariants (decision 11): each sets private `--_minnow-button-tone-*` properties to its solid\ntone tokens (default: neutral, the dark button; primary: the action color; success, warning,\ndanger: the status hues), so the component tokens (`--minnow-button-bg`, ...) still win.\n\nSizes (decision 12): each sets private `--_minnow-button-size-*` properties (block size, inline\nand block padding, gap, font size). `m` (the default) is 40px and inherits the page's font size;\n`small`, `medium`, and `large` are the same as `s`, `m`, and `l`. `xs` is the 24px target floor.\nThe text's line height is the label role's (`--minnow-type-label-md-line-height`, 1.25), not\nthe page's, as a native button resets it: an inherited body line height (1.65 on the docs site)\nmade `xs` 30px and `s` 33px. `xs` has no block padding, so its 12px text fits in 24px.\n\nShape: flat, with no shadow by default (`--minnow-button-shadow` and\n`--minnow-button-shadow-active` are hooks for themes that want one). Hover, pressed, and\ndisabled each change the background, and a pressed toggle also turns its border into an inner\nring, so state is not color alone. The minimum block size comes from the size\n(`--minnow-size-control-min`, 40px, at `m`), so a default button lines up with text fields.\n\nMotion: background, border, text colors, and the shadow ease over\n`--minnow-motion-duration-short`. The motion tokens are 0s under prefers-reduced-motion\n(src/tokens/tokens.css)."
         }
       ],
@@ -3102,6 +3102,10 @@
             {
               "description": "Text and `currentColor` icon color. Falls back to the variant's `-solid-fg`.",
               "name": "--minnow-button-fg"
+            },
+            {
+              "description": "Text of a pressed toggle. Falls back to `--minnow-button-fg`, then the variant's text color (`--minnow-color-action-fg` in a toolbar's quiet look).",
+              "name": "--minnow-button-fg-pressed"
             },
             {
               "description": "Background when disabled. Falls back to `--minnow-color-disabled-bg`.",
@@ -5549,20 +5553,12 @@
               "name": "--minnow-combobox-listbox-offset"
             },
             {
-              "description": "Active option background; Highlight in forced colors. Falls back to `--minnow-color-selected-bg`.",
+              "description": "Active option background; Highlight in forced colors. Falls back to `--minnow-color-action-bg`.",
               "name": "--minnow-combobox-option-bg-active"
             },
             {
-              "description": "Active option text; HighlightText in forced colors. Falls back to `--minnow-color-selected-fg`.",
+              "description": "Active option text; HighlightText in forced colors. Falls back to `--minnow-color-action-fg`.",
               "name": "--minnow-combobox-option-fg-active"
-            },
-            {
-              "description": "Bar at the active option's inline-start edge. Falls back to `--minnow-color-action-bg`.",
-              "name": "--minnow-combobox-option-indicator-color"
-            },
-            {
-              "description": "Width of that bar. Falls back to `--minnow-indicator-width`.",
-              "name": "--minnow-combobox-option-indicator-width"
             },
             {
               "description": "Group heading text. Falls back to `--minnow-color-text-subtle`.",
@@ -7490,8 +7486,8 @@
         {
           "kind": "variable",
           "name": "itemStyles",
-          "default": "css` :host { --_fg-active: var(--minnow-command-palette-item-fg-active, var(--minnow-color-selected-fg)); --_secondary-fg: var( --minnow-command-palette-item-description-fg, var(--minnow-color-text-subtle) ); --_fg-disabled: var(--minnow-input-fg-disabled, var(--minnow-color-disabled-fg)); --_radius: var( --minnow-command-palette-field-radius, var(--minnow-input-radius, var(--minnow-radius-control)) ); --_outline: var( --minnow-command-palette-field-border-color, var(--minnow-input-border-color, var(--minnow-color-border)) ); display: block; } :host([hidden]), :host(:state(filtered)) { display: none; } [part='base'] { position: relative; display: flex; align-items: center; gap: var(--minnow-space-3); box-sizing: border-box; min-block-size: var(--minnow-target-size-min); padding-block: var(--minnow-command-palette-item-padding-block, var(--minnow-space-2)); padding-inline: var(--minnow-command-palette-item-padding-inline, var(--minnow-space-3)); border-radius: var(--_radius); overflow-wrap: anywhere; cursor: pointer; } [part='start'], [part='end'] { display: inline-flex; flex: none; align-items: center; gap: var(--minnow-space-1); } [part='label'] { display: flex; flex: 1 1 auto; flex-direction: column; min-inline-size: var(--minnow-space-0); } [part='description'], [part='end'] { color: var(--_secondary-fg); font-size: var( --minnow-command-palette-item-description-font-size, var(--minnow-type-body-sm-font-size) ); line-height: var( --minnow-command-palette-item-description-line-height, var(--minnow-type-body-sm-line-height) ); } @media (hover: hover) { :host(:not(:state(disabled))) [part='base']:hover { outline-style: solid; outline-width: var(--minnow-border-width); outline-color: var(--_outline); outline-offset: calc(-1 * var(--minnow-border-width)); } } :host(:state(active)) [part='base'] { background-color: var(--minnow-command-palette-item-bg-active, var(--minnow-color-selected-bg)); color: var(--_fg-active); } /* The bar: inset from the item's block edges, rounded, at the inline start. */ :host(:state(active)) [part='base']::before { content: ''; position: absolute; inset-block: var(--minnow-space-2); inset-inline-start: var(--minnow-space-0); inline-size: var(--minnow-command-palette-item-indicator-width, var(--minnow-indicator-width)); border-radius: var(--minnow-radius-full); background-color: var( --minnow-command-palette-item-indicator-color, var(--minnow-color-action-bg) ); } :host(:state(disabled)) { --_secondary-fg: var(--_fg-disabled); } :host(:state(disabled)) [part='base'] { color: var(--_fg-disabled); cursor: default; } @media (forced-colors: active) { :host { --minnow-command-palette-item-bg-active: Highlight; --minnow-command-palette-item-fg-active: HighlightText; --minnow-command-palette-item-indicator-color: HighlightText; --minnow-command-palette-item-description-fg: CanvasText; --_fg-disabled: GrayText; } :host(:state(active)) { --_secondary-fg: HighlightText; } /* Highlight / HighlightText are already system colors; without this, Chromium paints its text backplate (Canvas) behind the text (CLAUDE.md 5, forced colors row). */ :host(:state(active)) [part='base'] { forced-color-adjust: none; } } `",
-          "description": "Styles for minnow-command-palette-item: Combobox's option (visual spec, assumption 5) with the\nitem's slots. At least 24px tall; the `start` icon, then the name with the description under\nit, then the `end` hint at the inline end, vertically centered. Active: a tinted background, the\nselected text color, and a bar at the inline-start edge (not color alone). Hover (on devices\nthat hover) outlines an enabled item in the field's edge color without moving the active item.\nDisabled items use the disabled color. Filtered-out items leave the layout and the tree.\n\nThe item reads the tokens a page sets on the palette (they inherit through the light DOM).\nForced colors: the active row is Highlight with every part in HighlightText, and opts out of\nforced-color adjustment so the text backplate doesn't hide it (Tree view's rule); disabled\nitems GrayText."
+          "default": "css` :host { --_fg-active: var(--minnow-command-palette-item-fg-active, var(--minnow-color-action-fg)); --_secondary-fg: var( --minnow-command-palette-item-description-fg, var(--minnow-color-text-subtle) ); --_fg-disabled: var(--minnow-input-fg-disabled, var(--minnow-color-disabled-fg)); --_radius: var( --minnow-command-palette-field-radius, var(--minnow-input-radius, var(--minnow-radius-control)) ); --_outline: var( --minnow-command-palette-field-border-color, var(--minnow-input-border-color, var(--minnow-color-border)) ); display: block; } :host([hidden]), :host(:state(filtered)) { display: none; } [part='base'] { position: relative; display: flex; align-items: center; gap: var(--minnow-space-3); box-sizing: border-box; min-block-size: var(--minnow-target-size-min); padding-block: var(--minnow-command-palette-item-padding-block, var(--minnow-space-2)); padding-inline: var(--minnow-command-palette-item-padding-inline, var(--minnow-space-3)); border-radius: var(--_radius); overflow-wrap: anywhere; cursor: pointer; } [part='start'], [part='end'] { display: inline-flex; flex: none; align-items: center; gap: var(--minnow-space-1); } [part='label'] { display: flex; flex: 1 1 auto; flex-direction: column; min-inline-size: var(--minnow-space-0); } [part='description'], [part='end'] { color: var(--_secondary-fg); font-size: var( --minnow-command-palette-item-description-font-size, var(--minnow-type-body-sm-font-size) ); line-height: var( --minnow-command-palette-item-description-line-height, var(--minnow-type-body-sm-line-height) ); } @media (hover: hover) { :host(:not(:state(disabled))) [part='base']:hover { outline-style: solid; outline-width: var(--minnow-border-width); outline-color: var(--_outline); outline-offset: calc(-1 * var(--minnow-border-width)); } } /* The active item: a solid highlight in the action colors, 3:1 or more against the list; its description and shortcut hint take the highlight's text color. */ :host(:state(active)) { --_secondary-fg: var(--_fg-active); } :host(:state(active)) [part='base'] { background-color: var(--minnow-command-palette-item-bg-active, var(--minnow-color-action-bg)); color: var(--_fg-active); } :host(:state(disabled)) { --_secondary-fg: var(--_fg-disabled); } :host(:state(disabled)) [part='base'] { color: var(--_fg-disabled); cursor: default; } /* An active disabled item keeps the disabled text, so it still reads as unavailable, and shows it is active with a ring inside its edge instead of the highlight. */ :host(:state(active):state(disabled)) [part='base'] { background-color: transparent; outline: var(--minnow-focus-ring-width) solid var(--minnow-focus-ring-color); outline-offset: calc(-1 * var(--minnow-focus-ring-width)); } @media (forced-colors: active) { :host { --minnow-command-palette-item-bg-active: Highlight; --minnow-command-palette-item-fg-active: HighlightText; --minnow-command-palette-item-description-fg: CanvasText; --_fg-disabled: GrayText; } :host(:state(active)) { --_secondary-fg: HighlightText; } /* Highlight / HighlightText are already system colors; without this, Chromium paints its text backplate (Canvas) behind the text (CLAUDE.md 5, forced colors row). */ :host(:state(active)) [part='base'] { forced-color-adjust: none; } } `",
+          "description": "Styles for minnow-command-palette-item: Combobox's option (visual spec, assumption 5) with the\nitem's slots. At least 24px tall; the `start` icon, then the name with the description under\nit, then the `end` hint at the inline end, vertically centered. Active: a solid highlight in\nthe action colors, 3:1 or more against the list (not color alone). Hover (on devices\nthat hover) outlines an enabled item in the field's edge color without moving the active item.\nDisabled items use the disabled color. Filtered-out items leave the layout and the tree.\n\nThe item reads the tokens a page sets on the palette (they inherit through the light DOM).\nForced colors: the active row is Highlight with every part in HighlightText, and opts out of\nforced-color adjustment so the text backplate doesn't hide it (Tree view's rule); disabled\nitems GrayText."
         },
         {
           "kind": "variable",
@@ -7622,14 +7618,6 @@
               "name": "--minnow-command-palette-item-padding-inline"
             },
             {
-              "description": "The active item's bar. Falls back to `--minnow-color-action-bg`; `HighlightText` in forced colors.",
-              "name": "--minnow-command-palette-item-indicator-color"
-            },
-            {
-              "description": "The active item's bar. Falls back to `--minnow-indicator-width`.",
-              "name": "--minnow-command-palette-item-indicator-width"
-            },
-            {
               "description": "Descriptions and shortcut hints. Falls back to `--minnow-type-body-sm-font-size`.",
               "name": "--minnow-command-palette-item-description-font-size"
             },
@@ -7638,11 +7626,11 @@
               "name": "--minnow-command-palette-item-description-line-height"
             },
             {
-              "description": "The active item's background. Falls back to `--minnow-color-selected-bg`.",
+              "description": "The active item's background. Falls back to `--minnow-color-action-bg`.",
               "name": "--minnow-command-palette-item-bg-active"
             },
             {
-              "description": "The active item's text. Falls back to `--minnow-color-selected-fg`.",
+              "description": "The active item's text. Falls back to `--minnow-color-action-fg`.",
               "name": "--minnow-command-palette-item-fg-active"
             },
             {
@@ -9242,8 +9230,8 @@
         {
           "kind": "variable",
           "name": "styles",
-          "default": "css` :host { display: inline-block; } [part='base'] { display: inline-flex; align-items: center; justify-content: center; gap: var(--minnow-copy-button-gap, var(--minnow-space-2)); box-sizing: border-box; min-inline-size: var(--minnow-copy-button-min-size, var(--minnow-target-size-min)); min-block-size: var(--minnow-copy-button-min-size, var(--minnow-target-size-min)); margin: var(--minnow-space-0); padding-block: var(--minnow-copy-button-padding-block, var(--minnow-space-1)); padding-inline: var(--minnow-copy-button-padding-inline, var(--minnow-space-3)); border-width: var(--minnow-copy-button-border-width, var(--minnow-border-width)); border-style: solid; border-color: var(--minnow-copy-button-border-color, var(--minnow-color-border-subtle)); border-radius: var(--minnow-copy-button-radius, var(--minnow-radius-button)); background-color: var(--minnow-copy-button-bg, var(--minnow-color-surface-key)); box-shadow: var(--minnow-copy-button-shadow, none); color: var(--minnow-copy-button-fg, var(--minnow-color-text)); font: inherit; letter-spacing: inherit; line-height: inherit; text-align: center; cursor: pointer; transition-property: background-color, border-color, color, box-shadow; transition-duration: var(--minnow-motion-duration-short); transition-timing-function: var(--minnow-motion-easing); } /* Icon only: block padding on every side, so the button is square. */ [part='base']:has([part='label'][hidden]) { padding-inline: var(--minnow-copy-button-padding-block, var(--minnow-space-1)); } [part='icon'], [part='label'] { display: inline-flex; align-items: center; } [data-icon] { display: inline-flex; } [part='icon'] svg, [part='icon'] ::slotted(*) { display: block; inline-size: var(--minnow-copy-button-icon-size, 1em); block-size: var(--minnow-copy-button-icon-size, 1em); } /* The result icon fades in; the copy icon returns without one. */ :host(:state(copied)) [data-icon='success'], :host(:state(error)) [data-icon='error'] { animation: minnow-copy-button-arrive var(--minnow-motion-duration-short) var(--minnow-motion-easing); } @keyframes minnow-copy-button-arrive { from { opacity: 0; } } /* Hover only on devices that hover, so touch does not leave a sticky hover color. */ @media (hover: hover) { [part='base']:hover:not(:disabled) { background-color: var(--minnow-copy-button-bg-hover, var(--minnow-color-surface-hover)); } } [part='base']:active:not(:disabled) { box-shadow: var(--minnow-copy-button-shadow-active, none); } /* Focus: replace the UA ring only where a visible replacement is drawn (CLAUDE.md 3.5). */ [part='base']:focus-visible { outline-style: solid; outline-width: var(--minnow-focus-ring-width); outline-color: var(--minnow-copy-button-focus-ring-color, var(--minnow-focus-ring-color)); outline-offset: var(--minnow-focus-ring-offset); } [part='base']:focus:not(:focus-visible) { outline-style: none; } /* Disabled: own attribute or a disabled ancestor fieldset (the inner button carries both). */ [part='base']:disabled { color: var(--minnow-copy-button-fg-disabled, var(--minnow-color-disabled-fg)); box-shadow: none; cursor: not-allowed; } /* * The live region: out of sight, still in the accessibility tree (decision 2). The 1px box is * the visually-hidden technique (some screen readers skip a zero-size element), not a theme * value, so it has no token. */ [part='status'] { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } /* * Forced colors: the native button already gets ButtonText / ButtonFace, and the icons follow * through currentColor. Give it a ButtonBorder edge and GrayText when disabled. System colors * are set only as token values (CLAUDE.md section 4); the key shadow is removed directly * (CLAUDE.md section 5, Forced colors row). */ @media (forced-colors: active) { :host { --minnow-copy-button-border-color: ButtonBorder; --minnow-copy-button-fg-disabled: GrayText; } [part='base'] { box-shadow: none; } } /* Last, so it wins over the display rules above. */ :host([hidden]), [hidden] { display: none; } `",
-          "description": "Styles for minnow-copy-button. Every value is a component token with a semantic fallback from\nsrc/tokens/tokens.css (CLAUDE.md section 4); system colors appear only as token values inside\nthe forced-colors block. Logical properties only, so the icon and label mirror in RTL.\n\nLook (spec decision 1): quiet, because copying is almost always a secondary action: a flat\nkey on `--minnow-color-surface-key` with a subtle edge and no shadow by default. It keeps its compact size (it often sits in a code block), not Button's 40px.\nIcon-only buttons are square.\n\nState (decision 2): the icon's shape shows the result (copy, check, alert), never a color, so\nit survives grayscale themes and forced colors. The status text is visually hidden; authors\ncan show it with `::part(status)`.\n\nMotion: colors ease, and the success or error icon fades in, over\n`--minnow-motion-duration-short`, which is 0s under prefers-reduced-motion."
+          "default": "css` :host { display: inline-block; --_minnow-copy-button-bg: var(--minnow-color-surface-key); --_minnow-copy-button-border-color: var(--minnow-color-border-subtle); --_minnow-copy-button-min-size: var(--minnow-target-size-min); } :host(:state(in-toolbar)) { --_minnow-copy-button-bg: transparent; --_minnow-copy-button-border-color: transparent; --_minnow-copy-button-min-size: var(--minnow-size-control-min); } /* Quiet: the icon follows the label, as the toolbar's Buttons (drawn order only; it is aria-hidden), in the subtle text color unless disabled. */ :host(:state(in-toolbar)) [part='icon'] { order: 1; } :host(:state(in-toolbar)) [part='base']:not(:disabled) [part='icon'] { color: var(--minnow-color-text-subtle); } [part='base'] { display: inline-flex; align-items: center; justify-content: center; gap: var(--minnow-copy-button-gap, var(--minnow-space-2)); box-sizing: border-box; min-inline-size: var(--minnow-copy-button-min-size, var(--_minnow-copy-button-min-size)); min-block-size: var(--minnow-copy-button-min-size, var(--_minnow-copy-button-min-size)); margin: var(--minnow-space-0); padding-block: var(--minnow-copy-button-padding-block, var(--minnow-space-1)); padding-inline: var(--minnow-copy-button-padding-inline, var(--minnow-space-3)); border-width: var(--minnow-copy-button-border-width, var(--minnow-border-width)); border-style: solid; border-color: var(--minnow-copy-button-border-color, var(--_minnow-copy-button-border-color)); border-radius: var(--minnow-copy-button-radius, var(--minnow-radius-button)); background-color: var(--minnow-copy-button-bg, var(--_minnow-copy-button-bg)); box-shadow: var(--minnow-copy-button-shadow, none); color: var(--minnow-copy-button-fg, var(--minnow-color-text)); font: inherit; letter-spacing: inherit; line-height: inherit; text-align: center; cursor: pointer; transition-property: background-color, border-color, color, box-shadow; transition-duration: var(--minnow-motion-duration-short); transition-timing-function: var(--minnow-motion-easing); } /* Icon only: block padding on every side, so the button is square. */ [part='base']:has([part='label'][hidden]) { padding-inline: var(--minnow-copy-button-padding-block, var(--minnow-space-1)); } [part='icon'], [part='label'] { display: inline-flex; align-items: center; } [data-icon] { display: inline-flex; } [part='icon'] svg, [part='icon'] ::slotted(*) { display: block; inline-size: var(--minnow-copy-button-icon-size, 1em); block-size: var(--minnow-copy-button-icon-size, 1em); } /* The result icon fades in; the copy icon returns without one. */ :host(:state(copied)) [data-icon='success'], :host(:state(error)) [data-icon='error'] { animation: minnow-copy-button-arrive var(--minnow-motion-duration-short) var(--minnow-motion-easing); } @keyframes minnow-copy-button-arrive { from { opacity: 0; } } /* Hover only on devices that hover, so touch does not leave a sticky hover color. */ @media (hover: hover) { [part='base']:hover:not(:disabled) { background-color: var(--minnow-copy-button-bg-hover, var(--minnow-color-surface-hover)); } } [part='base']:active:not(:disabled) { box-shadow: var(--minnow-copy-button-shadow-active, none); } /* Focus: replace the UA ring only where a visible replacement is drawn (CLAUDE.md 3.5). */ [part='base']:focus-visible { outline-style: solid; outline-width: var(--minnow-focus-ring-width); outline-color: var(--minnow-copy-button-focus-ring-color, var(--minnow-focus-ring-color)); outline-offset: var(--minnow-focus-ring-offset); } [part='base']:focus:not(:focus-visible) { outline-style: none; } /* Disabled: own attribute or a disabled ancestor fieldset (the inner button carries both). */ [part='base']:disabled { color: var(--minnow-copy-button-fg-disabled, var(--minnow-color-disabled-fg)); box-shadow: none; cursor: not-allowed; } /* * The live region: out of sight, still in the accessibility tree (decision 2). The 1px box is * the visually-hidden technique (some screen readers skip a zero-size element), not a theme * value, so it has no token. */ [part='status'] { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } /* * Forced colors: the native button already gets ButtonText / ButtonFace, and the icons follow * through currentColor. Give it a ButtonBorder edge and GrayText when disabled. System colors * are set only as token values (CLAUDE.md section 4); the key shadow is removed directly * (CLAUDE.md section 5, Forced colors row). */ @media (forced-colors: active) { :host { --minnow-copy-button-border-color: ButtonBorder; --minnow-copy-button-fg-disabled: GrayText; } [part='base'] { box-shadow: none; } :host(:state(in-toolbar)) [part='base'] [part='icon'] { color: inherit; } } /* Last, so it wins over the display rules above. */ :host([hidden]), [hidden] { display: none; } `",
+          "description": "Styles for minnow-copy-button. Every value is a component token with a semantic fallback from\nsrc/tokens/tokens.css (CLAUDE.md section 4); system colors appear only as token values inside\nthe forced-colors block. Logical properties only, so the icon and label mirror in RTL.\n\nLook (spec decision 1): quiet, because copying is almost always a secondary action: a flat\nkey on `--minnow-color-surface-key` with a subtle edge and no shadow by default. It keeps its compact size (it often sits in a code block), not Button's 40px.\nIcon-only buttons are square.\n\nState (decision 2): the icon's shape shows the result (copy, check, alert), never a color, so\nit survives grayscale themes and forced colors. The status text is visually hidden; authors\ncan show it with `::part(status)`.\n\nIn a toolbar (toolbar.spec.md decision M, extended to Copy Button 2026-12-08): the toolbar's\nhook sets :state(in-toolbar), and the button is quiet like Button there: no fill or edge at\nrest, the hover background on hover, 40px tall to line up with its neighbors, and the icon after\nthe label in the subtle text color. Private `--_minnow-copy-button-*` properties carry the\ndefaults, so the component tokens still win.\n\nMotion: colors ease, and the success or error icon fades in, over\n`--minnow-motion-duration-short`, which is 0s under prefers-reduced-motion."
         }
       ],
       "exports": [
@@ -9267,7 +9255,7 @@
           "name": "MinnowCopyButton",
           "cssProperties": [
             {
-              "description": "Background. Falls back to `--minnow-color-surface-key`.",
+              "description": "Background. Falls back to `--minnow-color-surface-key` (none in a toolbar).",
               "name": "--minnow-copy-button-bg"
             },
             {
@@ -9295,7 +9283,7 @@
               "name": "--minnow-copy-button-border-width"
             },
             {
-              "description": "Edge color. Falls back to `--minnow-color-border-subtle`; `ButtonBorder` in forced colors.",
+              "description": "Edge color. Falls back to `--minnow-color-border-subtle` (none in a toolbar); `ButtonBorder` in forced colors.",
               "name": "--minnow-copy-button-border-color"
             },
             {
@@ -9319,7 +9307,7 @@
               "name": "--minnow-copy-button-icon-size"
             },
             {
-              "description": "Minimum block and inline size (24×24 CSS px target). Falls back to `--minnow-target-size-min`.",
+              "description": "Minimum block and inline size (24×24 CSS px target). Falls back to `--minnow-target-size-min` (`--minnow-size-control-min`, 40px, in a toolbar).",
               "name": "--minnow-copy-button-min-size"
             },
             {
@@ -13695,7 +13683,7 @@
           "kind": "variable",
           "name": "styles",
           "default": "css` :host { --_minnow-icon-size: var(--minnow-icon-size, var(--minnow-size-icon)); display: inline-block; flex-shrink: 0; inline-size: var(--_minnow-icon-size); block-size: var(--_minnow-icon-size); color: var(--minnow-icon-color, currentColor); vertical-align: var(--minnow-icon-vertical-align, var(--minnow-space-icon-baseline)); } :host([hidden]) { display: none; } [part='base'] { display: block; inline-size: 100%; block-size: 100%; } [part='svg'], ::slotted(svg) { display: block; inline-size: 100%; block-size: 100%; } /* Built-in drawings only: files keep their own stroke (decision K). */ .builtin [part='svg'] { stroke-width: var(--minnow-icon-stroke-width, var(--minnow-stroke-width-icon)); } :host(:dir(rtl)[mirror]) [part='base'], :host(:dir(rtl)) .directional { scale: -1 1; } `",
-          "description": "Styles for `<minnow-icon>` (icon.spec.md, Tokens and Theming, with amendment V4;\nicon.visual.md sections 2–4 and 7). Every value is a component token with a semantic fallback\nfrom src/tokens/tokens.css (CLAUDE.md section 4); `currentColor` is a keyword, not a raw value.\n\nSize: a square of `--minnow-icon-size` (1em, so it follows the text), never squeezed in a row.\nThe drawing fills the box; a loading or failed icon keeps the empty box.\n\nRight-to-left (decision G): `scale: -1 1` on `base` for `mirror` and for the directional\nbuilt-ins (`base` carries the `directional` class for those). A transform is the one physical\nrule here, as `docs/theming.md` section 7 prescribes.\n\nForced colors: no rules. The drawing is `currentColor`, which follows the forced text color\n(CanvasText, or ButtonText in a button). Nothing moves, so reduced motion changes nothing."
+          "description": "Styles for `<minnow-icon>` (icon.spec.md, Tokens and Theming, with amendment V4;\nicon.visual.md sections 2–4 and 7). Every value is a component token with a semantic fallback\nfrom src/tokens/tokens.css (CLAUDE.md section 4); `currentColor` is a keyword, not a raw value.\n\nSize: a square of `--minnow-icon-size` (1em, so it follows the text), never squeezed in a row.\nThe drawing fills the box; a loading or failed icon keeps the empty box.\n\nRight-to-left (decision G): `scale: -1 1` on `base` for `mirror` and for the directional\nbuilt-ins (`base` carries the `directional` class for those). A transform is the one physical\nrule here, as `docs/guides/theming.md` section 7 prescribes.\n\nForced colors: no rules. The drawing is `currentColor`, which follows the forced text color\n(CanvasText, or ButtonText in a button). Nothing moves, so reduced motion changes nothing."
         }
       ],
       "exports": [
@@ -16874,12 +16862,12 @@
           "kind": "variable",
           "name": "menuButtonStyles",
           "default": "css` [part='indicator'] { /* Follows the size's text (decision O); at m that property is the guaranteed-invalid initial value, so the chevron keeps the control size. */ --_minnow-menu-button-indicator-size: var( --_minnow-button-size-font-size, var(--minnow-control-size) ); flex: none; inline-size: var(--_minnow-menu-button-indicator-size); block-size: var(--_minnow-menu-button-indicator-size); margin-inline-end: calc(-1 * var(--minnow-space-1)); } :host([open]) [part='indicator'] { transform: scaleY(-1); } [part='menu'] { /* Default: the space available (the anchored popup caps it there), not the 20rem popup token, which suits a listbox but cuts most menus short (spec, Stage 6). */ --_minnow-popup-max-block-size: var(--minnow-menu-max-block-size, 100dvh); box-sizing: border-box; margin-block-start: var(--minnow-menu-offset, var(--minnow-space-1)); padding: var(--minnow-menu-padding, var(--minnow-space-1)); border-style: solid; border-width: var(--minnow-border-width); border-color: var(--minnow-menu-border-color, var(--minnow-color-border-subtle)); border-radius: var(--minnow-menu-radius, var(--minnow-radius-popup)); background-color: var(--minnow-menu-bg, var(--minnow-color-surface)); color: var(--minnow-menu-fg, var(--minnow-color-text)); box-shadow: var(--minnow-menu-shadow, none); font: inherit; font-weight: var(--minnow-font-weight-normal); letter-spacing: inherit; text-align: start; } /* A slotted <hr> is the separator (native role). */ [part='menu'] ::slotted(hr) { margin-block: var(--minnow-space-1); margin-inline: var(--minnow-space-0); border: none; border-block-start: var(--minnow-border-width) solid var(--minnow-menu-separator-color, var(--minnow-color-border-subtle)); } @media (forced-colors: active) { :host { --minnow-menu-border-color: CanvasText; --minnow-menu-separator-color: CanvasText; } [part='menu'] { box-shadow: none; } } `",
-          "description": "Styles for minnow-menu-button, minnow-menu-item, and minnow-menu-group. Every value is a\ncomponent token with a semantic fallback from src/tokens/tokens.css (CLAUDE.md section 4);\nsystem colors appear only as token values inside the forced-colors blocks, except the menu's\n`box-shadow: none`, set directly (CLAUDE.md section 5, Forced colors row). Logical properties\nonly, so the menu and its items mirror in RTL.\n\nThe button: Button's own styles (`src/components/button/button.styles.ts`) are applied first\n(decision H), so `--minnow-button-*` tokens style it and it matches `<minnow-button>`. These\nstyles add only the chevron.\n\nThe menu: `anchoredPopupStyles` places it below the button, start-aligned, at least as wide as\nthe button, and scrolling within `--minnow-menu-max-block-size`.\n\nItems: tokens set on `<minnow-menu-button>` reach slotted items by inheritance (slotted\nelements inherit from their slot). The focused item gets the selected colors plus an indicator\nbar at its inline start, Select's active-option style, so focus isn't shown by a background\nalone. Items are focused by script for both mouse and keyboard, so `:focus` (not\n`:focus-visible`) draws it; the UA outline is replaced by that style.\n\nMotion: item backgrounds ease over `--minnow-motion-duration-short` (0s under reduced motion);\nthe menu itself opens instantly."
+          "description": "Styles for minnow-menu-button, minnow-menu-item, and minnow-menu-group. Every value is a\ncomponent token with a semantic fallback from src/tokens/tokens.css (CLAUDE.md section 4);\nsystem colors appear only as token values inside the forced-colors blocks, except the menu's\n`box-shadow: none`, set directly (CLAUDE.md section 5, Forced colors row). Logical properties\nonly, so the menu and its items mirror in RTL.\n\nThe button: Button's own styles (`src/components/button/button.styles.ts`) are applied first\n(decision H), so `--minnow-button-*` tokens style it and it matches `<minnow-button>`. These\nstyles add only the chevron.\n\nThe menu: `anchoredPopupStyles` places it below the button, start-aligned, at least as wide as\nthe button, and scrolling within `--minnow-menu-max-block-size`.\n\nItems: tokens set on `<minnow-menu-button>` reach slotted items by inheritance (slotted\nelements inherit from their slot). The focused item gets a solid highlight in the action colors,\nSelect's active-option style, 3:1 or more against the menu; a focused disabled item gets a ring\ninstead. Items are focused by script for both mouse and keyboard, so `:focus` (not\n`:focus-visible`) draws it; the UA outline is replaced by that style.\n\nMotion: item backgrounds ease over `--minnow-motion-duration-short` (0s under reduced motion);\nthe menu itself opens instantly."
         },
         {
           "kind": "variable",
           "name": "menuItemStyles",
-          "default": "css` :host { position: relative; display: block; box-sizing: border-box; min-block-size: var(--minnow-target-size-min); padding-block: var(--minnow-menu-item-padding-block, var(--minnow-space-2)); padding-inline: var(--minnow-menu-item-padding-inline, var(--minnow-space-3)); border-radius: var(--minnow-menu-item-radius, var(--minnow-radius-control)); color: var(--minnow-menu-fg, var(--minnow-color-text)); cursor: pointer; user-select: none; outline: none; transition-property: background-color, color; transition-duration: var(--minnow-motion-duration-short); transition-timing-function: var(--minnow-motion-easing); } :host([hidden]) { display: none; } [part='base'] { display: flex; align-items: center; gap: var(--minnow-space-2); } /* The check mark's box is always there on checkbox and radio items, so their labels align. */ [part='check'] { display: inline-grid; place-items: center; flex: none; inline-size: var(--minnow-control-size); block-size: var(--minnow-control-size); } [part='check'] svg { inline-size: 100%; block-size: 100%; } [part='end'] { margin-inline-start: auto; padding-inline-start: var(--minnow-space-4); color: var(--minnow-menu-item-hint-fg, var(--minnow-color-text-subtle)); } @media (hover: hover) { :host(:hover:not([disabled])) { background-color: var(--minnow-menu-item-bg-hover, var(--minnow-color-surface-hover)); } } /* Focus: the selected colors and an indicator bar, inset from the block edges. */ :host(:focus) { background-color: var(--minnow-menu-item-bg-focus, var(--minnow-color-selected-bg)); color: var(--minnow-menu-item-fg-focus, var(--minnow-color-selected-fg)); } :host(:focus) [part='end'] { color: inherit; } :host(:focus)::before { content: ''; position: absolute; inset-block: var(--minnow-space-2); inset-inline-start: var(--minnow-space-0); inline-size: var(--minnow-menu-item-indicator-width, var(--minnow-indicator-width)); border-radius: var(--minnow-radius-full); background-color: var(--minnow-menu-item-indicator-color, var(--minnow-color-action-bg)); } /* * In a menubar (menubar.spec.md, Stage 6): an item whose menu is open keeps a background while * focus is in its menu; a menubar item in a row has its focus bar along its block end, not its * inline start. The submenu chevron points to the inline end (mirrored in right-to-left), and * down on a menubar item in a row, where its menu opens below. */ :host(:state(expanded):not(:focus)) { background-color: var(--minnow-menubar-item-bg-open, var(--minnow-color-surface-hover)); } :host(:state(in-row):focus)::before { inset-block: auto var(--minnow-space-0); inset-inline: var(--minnow-space-2); inline-size: auto; block-size: var(--minnow-menu-item-indicator-width, var(--minnow-indicator-width)); } [part='submenu-indicator'] { display: inline-flex; flex: none; margin-inline-start: auto; inline-size: var(--minnow-control-size); block-size: var(--minnow-control-size); } :host(:state(in-bar)) [part='submenu-indicator'] { margin-inline-start: var(--minnow-space-0); } [part='submenu-indicator'] svg { inline-size: 100%; block-size: 100%; } :host(:dir(rtl)) [part='submenu-indicator'] svg { transform: scaleX(-1); } :host(:state(in-row)) [part='submenu-indicator'] svg { transform: rotate(90deg); } :host([disabled]) { color: var(--minnow-menu-item-fg-disabled, var(--minnow-color-disabled-fg)); cursor: default; } /* A focused disabled item keeps the disabled text color, so it still reads as unavailable. */ :host([disabled]:focus) { color: var(--minnow-menu-item-fg-disabled, var(--minnow-color-disabled-fg)); } @media (forced-colors: active) { :host { --minnow-menu-item-bg-focus: Highlight; --minnow-menu-item-fg-focus: HighlightText; --minnow-menu-item-indicator-color: HighlightText; --minnow-menu-item-fg-disabled: GrayText; --minnow-menu-item-hint-fg: CanvasText; } /* An open parent item is outlined, since backgrounds are forced. */ :host(:state(expanded):not(:focus)) { outline: var(--minnow-border-width) solid CanvasText; outline-offset: calc(-1 * var(--minnow-border-width)); } } `"
+          "default": "css` :host { position: relative; display: block; box-sizing: border-box; min-block-size: var(--minnow-target-size-min); padding-block: var(--minnow-menu-item-padding-block, var(--minnow-space-2)); padding-inline: var(--minnow-menu-item-padding-inline, var(--minnow-space-3)); border-radius: var(--minnow-menu-item-radius, var(--minnow-radius-control)); color: var(--minnow-menu-fg, var(--minnow-color-text)); cursor: pointer; user-select: none; outline: none; transition-property: background-color, color; transition-duration: var(--minnow-motion-duration-short); transition-timing-function: var(--minnow-motion-easing); } :host([hidden]) { display: none; } [part='base'] { display: flex; align-items: center; gap: var(--minnow-space-2); } /* The check mark's box is always there on checkbox and radio items, so their labels align. */ [part='check'] { display: inline-grid; place-items: center; flex: none; inline-size: var(--minnow-control-size); block-size: var(--minnow-control-size); } [part='check'] svg { inline-size: 100%; block-size: 100%; } [part='end'] { margin-inline-start: auto; padding-inline-start: var(--minnow-space-4); color: var(--minnow-menu-item-hint-fg, var(--minnow-color-text-subtle)); } @media (hover: hover) { :host(:hover:not([disabled])) { background-color: var(--minnow-menu-item-bg-hover, var(--minnow-color-surface-hover)); } } /* Focus: a solid highlight in the action colors, 3:1 or more against the menu. */ :host(:focus) { background-color: var(--minnow-menu-item-bg-focus, var(--minnow-color-action-bg)); color: var(--minnow-menu-item-fg-focus, var(--minnow-color-action-fg)); } :host(:focus) [part='end'] { color: inherit; } /* * In a menubar (menubar.spec.md, Stage 6): an item whose menu is open keeps a background while * focus is in its menu. The submenu chevron points to the inline end (mirrored in right-to-left), and * down on a menubar item in a row, where its menu opens below. */ :host(:state(expanded):not(:focus)) { background-color: var(--minnow-menubar-item-bg-open, var(--minnow-color-surface-hover)); } [part='submenu-indicator'] { display: inline-flex; flex: none; margin-inline-start: auto; inline-size: var(--minnow-control-size); block-size: var(--minnow-control-size); } :host(:state(in-bar)) [part='submenu-indicator'] { margin-inline-start: var(--minnow-space-0); } [part='submenu-indicator'] svg { inline-size: 100%; block-size: 100%; } :host(:dir(rtl)) [part='submenu-indicator'] svg { transform: scaleX(-1); } :host(:state(in-row)) [part='submenu-indicator'] svg { transform: rotate(90deg); } :host([disabled]) { color: var(--minnow-menu-item-fg-disabled, var(--minnow-color-disabled-fg)); cursor: default; } /* A focused disabled item keeps the disabled text color, so it still reads as unavailable, and shows focus with a ring inside its edge instead of the highlight. */ :host([disabled]:focus) { background-color: transparent; color: var(--minnow-menu-item-fg-disabled, var(--minnow-color-disabled-fg)); outline: var(--minnow-focus-ring-width) solid var(--minnow-focus-ring-color); outline-offset: calc(-1 * var(--minnow-focus-ring-width)); } @media (forced-colors: active) { :host { --minnow-menu-item-bg-focus: Highlight; --minnow-menu-item-fg-focus: HighlightText; --minnow-menu-item-fg-disabled: GrayText; --minnow-menu-item-hint-fg: CanvasText; } /* An open parent item is outlined, since backgrounds are forced. */ :host(:state(expanded):not(:focus)) { outline: var(--minnow-border-width) solid CanvasText; outline-offset: calc(-1 * var(--minnow-border-width)); } } `"
         },
         {
           "kind": "variable",
@@ -16980,20 +16968,12 @@
               "name": "--minnow-menu-item-bg-hover"
             },
             {
-              "description": "Focused item background. Falls back to `--minnow-color-selected-bg`; `Highlight` in forced colors.",
+              "description": "Focused item background. Falls back to `--minnow-color-action-bg`; `Highlight` in forced colors.",
               "name": "--minnow-menu-item-bg-focus"
             },
             {
-              "description": "Focused item text. Falls back to `--minnow-color-selected-fg`; `HighlightText` in forced colors.",
+              "description": "Focused item text. Falls back to `--minnow-color-action-fg`; `HighlightText` in forced colors.",
               "name": "--minnow-menu-item-fg-focus"
-            },
-            {
-              "description": "The focused item's bar. Falls back to `--minnow-color-action-bg`.",
-              "name": "--minnow-menu-item-indicator-color"
-            },
-            {
-              "description": "Thickness of the bar. Falls back to `--minnow-indicator-width`.",
-              "name": "--minnow-menu-item-indicator-width"
             },
             {
               "description": "Disabled item text. Falls back to `--minnow-color-disabled-fg`; `GrayText` in forced colors.",
@@ -18175,7 +18155,7 @@
           "kind": "variable",
           "name": "styles",
           "default": "css` :host { display: block; } :host([hidden]) { display: none; } [part='base'] { display: flex; flex-wrap: wrap; align-items: center; gap: var(--minnow-menubar-gap, var(--minnow-space-1)); box-sizing: border-box; padding: var(--minnow-menubar-padding, var(--minnow-space-1)); border: var(--minnow-menubar-border-width, var(--minnow-border-width)) solid var(--minnow-menubar-border-color, var(--minnow-color-border)); border-radius: var(--minnow-menubar-radius, var(--minnow-radius-box)); background-color: var(--minnow-menubar-bg, var(--minnow-color-surface)); color: var(--minnow-menu-fg, var(--minnow-color-text)); } :host([orientation='vertical']) [part='base'] { flex-direction: column; flex-wrap: nowrap; align-items: stretch; } @media (forced-colors: active) { :host { --minnow-menubar-border-color: CanvasText; --minnow-menubar-bg: Canvas; } } `",
-          "description": "Styles for minnow-menubar and minnow-menu. Every value is a component token with a semantic\nfallback (CLAUDE.md section 4); system colors appear only as token values inside the\nforced-colors blocks, except the menu's `box-shadow: none`, set directly (CLAUDE.md section 5,\nForced colors row). Logical properties only.\n\nThe bar (decision M): a row of items (a column when vertical), with `--minnow-menubar-*`\ntokens for its background, gap, padding, border, and corners. Items keep Menu Button's item\nstyles; in the bar, an item in a row has its focus bar along its block end, and its chevron\npoints down (the item's `:state(in-row)`, set by the menubar).\n\nMenus reuse Menu Button's `--minnow-menu-*` tokens (decision M): the same panel (padding,\nborder, corners, background, shadow) and separators, so one theme covers both. Each menu is a\npopover anchored to its item: below it, aligned to its start, offset by `--minnow-menu-offset`;\nor (`:state(side)`) to its inline end, aligned to its top. It scrolls within\n`--minnow-menu-max-block-size` (default: the space available on its side).\n\nMotion: none of their own (items ease their background, as in Menu Button)."
+          "description": "Styles for minnow-menubar and minnow-menu. Every value is a component token with a semantic\nfallback (CLAUDE.md section 4); system colors appear only as token values inside the\nforced-colors blocks, except the menu's `box-shadow: none`, set directly (CLAUDE.md section 5,\nForced colors row). Logical properties only.\n\nThe bar (decision M): a row of items (a column when vertical), with `--minnow-menubar-*`\ntokens for its background, gap, padding, border, and corners. Items keep Menu Button's item\nstyles; in the bar, an item in a row has its chevron pointing down (the item's `:state(in-row)`, set by the menubar).\n\nMenus reuse Menu Button's `--minnow-menu-*` tokens (decision M): the same panel (padding,\nborder, corners, background, shadow) and separators, so one theme covers both. Each menu is a\npopover anchored to its item: below it, aligned to its start, offset by `--minnow-menu-offset`;\nor (`:state(side)`) to its inline end, aligned to its top. It scrolls within\n`--minnow-menu-max-block-size` (default: the space available on its side).\n\nMotion: none of their own (items ease their background, as in Menu Button)."
         },
         {
           "kind": "variable",
@@ -21788,7 +21768,7 @@
           "kind": "variable",
           "name": "styles",
           "default": "css` :host { --_fill: var(--minnow-progress-fill, var(--minnow-color-action-bg)); --_track-bg: var(--minnow-progress-track-bg, var(--minnow-color-surface-hover)); --_track-border: var(--minnow-progress-track-border, var(--minnow-color-border)); --_ring-track: var(--_track-bg); --_ring-size: var(--minnow-progress-ring-size, var(--minnow-control-size)); --_ring-width: var(--minnow-progress-ring-width, var(--minnow-border-width-strong)); --_duration: var(--minnow-progress-duration, var(--minnow-motion-duration-loop)); /* +1 sweeps toward the right; -1 in right-to-left, so the segment leaves the inline start. */ --_dir: 1; display: block; } :host(:dir(rtl)) { --_dir: -1; } :host([shape='ring']) { display: inline-block; vertical-align: middle; } :host([hidden]) { display: none; } [part='base'] { position: relative; display: grid; /* As Meter: the value text takes at most 40% of the width and wraps; a layout proportion. */ grid-template-columns: 1fr fit-content(40%); align-items: center; column-gap: var(--minnow-progress-gap, var(--minnow-space-2)); row-gap: var(--minnow-progress-gap, var(--minnow-space-1)); } [part='label'] { grid-column: 1 / -1; font-weight: var(--minnow-font-weight-medium); } :host([shape='ring']) [part='base'] { display: flex; align-items: center; gap: var(--minnow-progress-gap, var(--minnow-space-2)); } /* Ring: the indicator first, then the label and the value text beside it. */ :host([shape='ring']) .ring { order: -1; } [part='label'][hidden] { display: none; } /* ------------------------------------------------------------ bar */ [part='track'] { box-sizing: border-box; position: relative; /* As Meter: a drawn bar has no width of its own, so it would collapse in a shrink-to-fit box. */ min-inline-size: var(--minnow-progress-min-inline-size, var(--minnow-size-meter)); block-size: var(--minnow-progress-block-size, var(--minnow-space-2)); overflow: hidden; border: var(--minnow-border-width) solid var(--_track-border); border-radius: var(--minnow-progress-radius, var(--minnow-radius-full)); background-color: var(--_track-bg); } div[part='fill'] { block-size: 100%; inline-size: calc(var(--_value, 0) * 1%); background-color: var(--_fill); transition-property: inline-size; transition-duration: var(--minnow-motion-duration-short); transition-timing-function: var(--minnow-motion-easing); } /* Indeterminate: a segment, 40% of the track, sweeps from just before the inline start to just past the end (translate percentages are the segment's own width: 100% / 40% = 250%). */ :host(:state(indeterminate)) div[part='fill'] { inline-size: 40%; border-radius: inherit; transition: none; animation: minnow-progress-sweep var(--_duration) linear infinite; } @keyframes minnow-progress-sweep { from { translate: calc(var(--_dir) * -100%) 0; } to { translate: calc(var(--_dir) * 250%) 0; } } /* ----------------------------------------------------------- ring */ .ring { display: block; flex: none; inline-size: var(--_ring-size); block-size: var(--_ring-size); /* The fill starts at the top. */ rotate: -90deg; overflow: visible; } /* Right-to-left: the fill runs counter-clockwise from the top. */ :host(:dir(rtl)) .ring { scale: -1 1; rotate: 90deg; } circle { cx: 50%; cy: 50%; /* 50% is half the side of a square box (the normalized diagonal); inset by half a stroke. */ r: calc(50% - var(--_ring-width) / 2); fill: none; stroke-width: var(--_ring-width); } circle[part='track'] { stroke: var(--_ring-track); } circle[part='fill'] { stroke: var(--_fill); stroke-linecap: round; stroke-dasharray: calc(var(--_value, 0) * 1px) 100px; transition-property: stroke-dasharray; transition-duration: var(--minnow-motion-duration-short); transition-timing-function: var(--minnow-motion-easing); } /* At 0 the round cap would still draw a dot, so the fill shows only above 0 (any value above 0 gives 1). */ circle[part='fill'] { stroke-opacity: clamp(0, var(--_value, 0) * 1000, 1); } :host(:state(indeterminate)) circle[part='fill'] { stroke-dasharray: 25px 100px; stroke-opacity: 1; transition: none; } :host(:state(indeterminate)) .ring { animation: minnow-progress-turn var(--_duration) linear infinite; } :host(:state(indeterminate):dir(rtl)) .ring { animation-direction: reverse; } @keyframes minnow-progress-turn { from { rotate: -90deg; } to { rotate: 270deg; } } [part='value'] { font-variant-numeric: tabular-nums; } /* --------------------------------------------------------- hidden */ /* The native progress bar stays in the accessibility tree but out of sight (decision B), with Meter's rule for native controls (CLAUDE.md section 5); 1px is part of the technique. */ [part='native'] { appearance: none; position: absolute; inline-size: 1px; block-size: 1px; margin: var(--minnow-space-0); padding: var(--minnow-space-0); border: none; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } /* hide-label: the label stays the accessible name but isn't shown (CLAUDE.md section 6, Labels). */ :host([hide-label]) [part='label'] { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } /* Reduced motion (decision H): nothing moves; the segment and the arc stay at the inline start (the ring's at the top) and fade in and out. */ @media (prefers-reduced-motion: reduce) { :host(:state(indeterminate)) div[part='fill'], :host(:state(indeterminate)) .ring { translate: none; animation: minnow-progress-fade var(--_duration) ease-in-out infinite alternate; } :host(:state(indeterminate):dir(rtl)) .ring { animation-direction: alternate; } } @keyframes minnow-progress-fade { from { opacity: 1; } to { opacity: 0.4; } } @media (forced-colors: active) { :host { --_track-border: CanvasText; --_fill: CanvasText; --_ring-track: GrayText; } div[part='fill'], .ring { forced-color-adjust: none; } } `",
-          "description": "Styles for minnow-progress. Every value is a component token with a semantic fallback from\nsrc/tokens/tokens.css (CLAUDE.md section 4); system colors appear only as token values inside\nthe forced-colors block. Logical properties only.\n\nBar: Meter's layout and track (the label on its own row; the bar and the value text below it,\nside by side), with an action-colored fill (decision I). Ring: an inline row of the ring, the\nlabel, and the value text; two SVG circles, the fill's dash its share of the circle.\n\nMotion (decision H): a determinate fill eases over the short duration (0s under reduced\nmotion, from the tokens). Indeterminate, the bar sweeps a segment from the inline start to the\nend and the ring turns an arc, one loop per `--minnow-progress-duration`; under reduced motion\nnothing moves, and the same segment or arc fades in and out instead. These are the one\nanimation that runs without a user action (docs/theming.md, section 5).\n\nForced colors: backgrounds are removed in this mode, so the fill opts out of the adjustment and\npaints `CanvasText` itself; the bar keeps a `CanvasText` border; the ring's track is `GrayText`."
+          "description": "Styles for minnow-progress. Every value is a component token with a semantic fallback from\nsrc/tokens/tokens.css (CLAUDE.md section 4); system colors appear only as token values inside\nthe forced-colors block. Logical properties only.\n\nBar: Meter's layout and track (the label on its own row; the bar and the value text below it,\nside by side), with an action-colored fill (decision I). Ring: an inline row of the ring, the\nlabel, and the value text; two SVG circles, the fill's dash its share of the circle.\n\nMotion (decision H): a determinate fill eases over the short duration (0s under reduced\nmotion, from the tokens). Indeterminate, the bar sweeps a segment from the inline start to the\nend and the ring turns an arc, one loop per `--minnow-progress-duration`; under reduced motion\nnothing moves, and the same segment or arc fades in and out instead. These are the one\nanimation that runs without a user action (docs/guides/theming.md, section 5).\n\nForced colors: backgrounds are removed in this mode, so the fill opts out of the adjustment and\npaints `CanvasText` itself; the bar keeps a `CanvasText` border; the ring's track is `GrayText`."
         }
       ],
       "exports": [
@@ -23961,8 +23941,8 @@
         {
           "kind": "variable",
           "name": "styles",
-          "default": "css` :host { display: inline-block; } :host([hidden]) { display: none; } [part='base'] { display: inline-flex; flex-direction: column; align-items: stretch; gap: var(--minnow-select-gap, var(--minnow-space-2)); color: var(--minnow-select-fg, var(--minnow-color-text)); } [part='label'] { font-weight: var(--minnow-font-weight-medium); } [part='label'][hidden] { display: none; } /* hide-label: the label stays the accessible name but isn't shown (CLAUDE.md section 6, Labels). 1px is part of the visually-hidden technique, not a theme value (as Copy Button's status). */ :host([hide-label]) [part='label'] { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } [part='trigger'] { display: flex; align-items: center; gap: var(--minnow-select-gap, var(--minnow-space-2)); box-sizing: border-box; min-block-size: var(--minnow-select-min-size, var(--minnow-size-control-min)); min-inline-size: var(--minnow-select-min-size, var(--minnow-target-size-min)); padding-block: var(--minnow-select-padding-block, var(--minnow-space-1)); padding-inline: var(--minnow-select-padding-inline, var(--minnow-space-3)); border-style: solid; border-width: var(--minnow-select-border-width, var(--minnow-border-width)); border-color: var(--minnow-select-border-color, var(--minnow-color-border)); border-radius: var(--minnow-select-radius, var(--minnow-radius-control)); background-color: var(--minnow-select-bg, var(--minnow-color-surface)); color: var(--minnow-select-fg, var(--minnow-color-text)); cursor: pointer; user-select: none; transition-property: border-color; transition-duration: var(--minnow-motion-duration-short); transition-timing-function: var(--minnow-motion-easing); } [part='value'] { flex: 1; min-inline-size: var(--minnow-space-0); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } [part='icon'] { display: inline-flex; flex: none; inline-size: var(--minnow-select-icon-size, var(--minnow-control-size)); block-size: var(--minnow-select-icon-size, var(--minnow-control-size)); } [part='icon'] svg { display: block; inline-size: inherit; block-size: inherit; } /* Hover only on devices that hover, so touch does not leave a sticky hover color. */ @media (hover: hover) { :host(:not(:state(disabled))) [part='trigger']:hover { border-color: var(--minnow-select-border-color-hover, var(--minnow-color-action-bg)); } [part~='option']:not([part~='option-disabled']):hover { outline-style: solid; outline-width: var(--minnow-select-border-width, var(--minnow-border-width)); outline-color: var(--minnow-select-border-color-hover, var(--minnow-color-action-bg)); outline-offset: calc(-1 * var(--minnow-select-border-width, var(--minnow-border-width))); } } :host([open]) [part='trigger'] { border-color: var(--minnow-select-border-color-hover, var(--minnow-color-action-bg)); } /* Focus: replace the UA ring only where a visible replacement is drawn (CLAUDE.md 3.5). */ [part='trigger']:focus-visible { outline-style: solid; outline-width: var(--minnow-select-focus-ring-width, var(--minnow-focus-ring-width)); outline-color: var(--minnow-select-focus-ring-color, var(--minnow-focus-ring-color)); outline-offset: var(--minnow-select-focus-ring-offset, var(--minnow-focus-ring-offset)); } [part='trigger']:focus:not(:focus-visible) { outline-style: none; } :host(:state(disabled)) [part='trigger'] { border-color: var(--minnow-select-fg-disabled, var(--minnow-color-disabled-fg)); background-color: var(--minnow-select-bg-disabled, var(--minnow-color-disabled-bg)); color: var(--minnow-select-fg-disabled, var(--minnow-color-disabled-fg)); cursor: default; } :host(:state(disabled)) [part='label'] { color: var(--minnow-select-fg-disabled, var(--minnow-color-disabled-fg)); } [part='listbox'] { --_minnow-popup-max-block-size: var( --minnow-select-listbox-max-block-size, var(--minnow-popup-max-block-size) ); box-sizing: border-box; margin-block-start: var(--minnow-select-listbox-offset, var(--minnow-space-1)); padding: var(--minnow-select-listbox-padding, var(--minnow-space-1)); border-style: solid; border-width: var(--minnow-select-border-width, var(--minnow-border-width)); border-color: var(--minnow-select-listbox-border-color, var(--minnow-color-border-subtle)); border-radius: var(--minnow-select-listbox-radius, var(--minnow-radius-popup)); background-color: var(--minnow-select-listbox-bg, var(--minnow-color-surface)); color: var(--minnow-select-fg, var(--minnow-color-text)); box-shadow: var(--minnow-select-listbox-shadow, var(--minnow-shadow-raised)); font: inherit; letter-spacing: inherit; } [part~='option'] { position: relative; display: flex; align-items: center; justify-content: space-between; gap: var(--minnow-select-gap, var(--minnow-space-2)); box-sizing: border-box; min-block-size: var(--minnow-select-min-size, var(--minnow-target-size-min)); padding-block: var(--minnow-select-padding-block, var(--minnow-space-2)); padding-inline: var(--minnow-select-padding-inline, var(--minnow-space-3)); border-radius: var(--minnow-select-option-radius, var(--minnow-radius-control)); cursor: pointer; } [part~='option-selected']::after { content: '✓' / ''; flex: none; color: currentColor; } [part~='option-active'] { background-color: var(--minnow-select-option-bg-active, var(--minnow-color-selected-bg)); color: var(--minnow-select-option-fg-active, var(--minnow-color-selected-fg)); } /* The indicator bar: inset from the option's block edges, rounded, at inline-start. */ [part~='option-active']::before { content: ''; position: absolute; inset-block: var(--minnow-space-2); inset-inline-start: var(--minnow-space-0); inline-size: var(--minnow-select-option-indicator-width, var(--minnow-indicator-width)); border-radius: var(--minnow-radius-full); background-color: var(--minnow-select-option-indicator-color, var(--minnow-color-action-bg)); } [part~='option-disabled'] { color: var(--minnow-select-fg-disabled, var(--minnow-color-disabled-fg)); cursor: default; } /* System colors are set only as token values (CLAUDE.md section 4). */ @media (forced-colors: active) { :host { --minnow-select-border-color: ButtonText; --minnow-select-border-color-hover: ButtonText; --minnow-select-option-bg-active: Highlight; --minnow-select-option-fg-active: HighlightText; --minnow-select-option-indicator-color: HighlightText; --minnow-select-listbox-border-color: CanvasText; --minnow-select-fg-disabled: GrayText; --minnow-select-listbox-shadow: none; } } `",
-          "description": "Styles for minnow-select. Every value is a component token with a semantic fallback from\nsrc/tokens/tokens.css (CLAUDE.md section 4); system colors appear only as token values\ninside the forced-colors block. Logical properties only. Positioning of the listbox comes\nfrom `anchoredPopupStyles` (src/internal/anchored-popup.ts), applied before these styles,\nwith the list opt-ins from decision P: start alignment, anchor width, and scrolling.\n\nState styling: `:host([open])`, `:host(:state(disabled))` (set by the shared mixin), and the\noption part names (`option-active`, `option-selected`, `option-disabled`). Pointer hover on\nan option does not move the active option; it draws an inset outline in the trigger's hover\nborder color.\n\nThe committed option's check mark is generated content with empty alternative text\n(`content: '✓' / ''`), so it is not part of the option's accessible name, and it uses\ncurrentColor, so it stays visible in forced colors.\n\nThe active option has a tinted background and an indicator bar at its inline-start edge\n(a `::before`, so it flips sides in RTL), so it is not shown by color alone.\n\nMotion: only the combobox border eases, over `--minnow-motion-duration-short` (0s under\nprefers-reduced-motion). Moving the active option is never animated, so keyboard movement\nis instant.\n\nForced colors: trigger border ButtonText; active option Highlight / HighlightText with the\nindicator in HighlightText; disabled text GrayText; listbox border CanvasText and no shadow\n(the border carries the edge)."
+          "default": "css` :host { display: inline-block; } :host([hidden]) { display: none; } [part='base'] { display: inline-flex; flex-direction: column; align-items: stretch; gap: var(--minnow-select-gap, var(--minnow-space-2)); color: var(--minnow-select-fg, var(--minnow-color-text)); } [part='label'] { font-weight: var(--minnow-font-weight-medium); } [part='label'][hidden] { display: none; } /* hide-label: the label stays the accessible name but isn't shown (CLAUDE.md section 6, Labels). 1px is part of the visually-hidden technique, not a theme value (as Copy Button's status). */ :host([hide-label]) [part='label'] { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } [part='trigger'] { display: flex; align-items: center; gap: var(--minnow-select-gap, var(--minnow-space-2)); box-sizing: border-box; min-block-size: var(--minnow-select-min-size, var(--minnow-size-control-min)); min-inline-size: var(--minnow-select-min-size, var(--minnow-target-size-min)); padding-block: var(--minnow-select-padding-block, var(--minnow-space-1)); padding-inline: var(--minnow-select-padding-inline, var(--minnow-space-3)); border-style: solid; border-width: var(--minnow-select-border-width, var(--minnow-border-width)); border-color: var(--minnow-select-border-color, var(--minnow-color-border)); border-radius: var(--minnow-select-radius, var(--minnow-radius-control)); background-color: var(--minnow-select-bg, var(--minnow-color-surface)); color: var(--minnow-select-fg, var(--minnow-color-text)); cursor: pointer; user-select: none; transition-property: border-color; transition-duration: var(--minnow-motion-duration-short); transition-timing-function: var(--minnow-motion-easing); } [part='value'] { flex: 1; min-inline-size: var(--minnow-space-0); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } [part='icon'] { display: inline-flex; flex: none; inline-size: var(--minnow-select-icon-size, var(--minnow-control-size)); block-size: var(--minnow-select-icon-size, var(--minnow-control-size)); } [part='icon'] svg { display: block; inline-size: inherit; block-size: inherit; } /* Hover only on devices that hover, so touch does not leave a sticky hover color. */ @media (hover: hover) { :host(:not(:state(disabled))) [part='trigger']:hover { border-color: var(--minnow-select-border-color-hover, var(--minnow-color-action-bg)); } [part~='option']:not([part~='option-disabled']):hover { outline-style: solid; outline-width: var(--minnow-select-border-width, var(--minnow-border-width)); outline-color: var(--minnow-select-border-color-hover, var(--minnow-color-action-bg)); outline-offset: calc(-1 * var(--minnow-select-border-width, var(--minnow-border-width))); } } :host([open]) [part='trigger'] { border-color: var(--minnow-select-border-color-hover, var(--minnow-color-action-bg)); } /* Focus: replace the UA ring only where a visible replacement is drawn (CLAUDE.md 3.5). */ [part='trigger']:focus-visible { outline-style: solid; outline-width: var(--minnow-select-focus-ring-width, var(--minnow-focus-ring-width)); outline-color: var(--minnow-select-focus-ring-color, var(--minnow-focus-ring-color)); outline-offset: var(--minnow-select-focus-ring-offset, var(--minnow-focus-ring-offset)); } [part='trigger']:focus:not(:focus-visible) { outline-style: none; } :host(:state(disabled)) [part='trigger'] { border-color: var(--minnow-select-fg-disabled, var(--minnow-color-disabled-fg)); background-color: var(--minnow-select-bg-disabled, var(--minnow-color-disabled-bg)); color: var(--minnow-select-fg-disabled, var(--minnow-color-disabled-fg)); cursor: default; } :host(:state(disabled)) [part='label'] { color: var(--minnow-select-fg-disabled, var(--minnow-color-disabled-fg)); } [part='listbox'] { --_minnow-popup-max-block-size: var( --minnow-select-listbox-max-block-size, var(--minnow-popup-max-block-size) ); box-sizing: border-box; margin-block-start: var(--minnow-select-listbox-offset, var(--minnow-space-1)); padding: var(--minnow-select-listbox-padding, var(--minnow-space-1)); border-style: solid; border-width: var(--minnow-select-border-width, var(--minnow-border-width)); border-color: var(--minnow-select-listbox-border-color, var(--minnow-color-border-subtle)); border-radius: var(--minnow-select-listbox-radius, var(--minnow-radius-popup)); background-color: var(--minnow-select-listbox-bg, var(--minnow-color-surface)); color: var(--minnow-select-fg, var(--minnow-color-text)); box-shadow: var(--minnow-select-listbox-shadow, var(--minnow-shadow-raised)); font: inherit; letter-spacing: inherit; } [part~='option'] { position: relative; display: flex; align-items: center; justify-content: space-between; gap: var(--minnow-select-gap, var(--minnow-space-2)); box-sizing: border-box; min-block-size: var(--minnow-select-min-size, var(--minnow-target-size-min)); padding-block: var(--minnow-select-padding-block, var(--minnow-space-2)); padding-inline: var(--minnow-select-padding-inline, var(--minnow-space-3)); border-radius: var(--minnow-select-option-radius, var(--minnow-radius-control)); cursor: pointer; } [part~='option-selected']::after { content: '✓' / ''; flex: none; color: currentColor; } /* The active option: a solid highlight in the action colors, 3:1 or more against the list. */ [part~='option-active'] { background-color: var(--minnow-select-option-bg-active, var(--minnow-color-action-bg)); color: var(--minnow-select-option-fg-active, var(--minnow-color-action-fg)); } [part~='option-disabled'] { color: var(--minnow-select-fg-disabled, var(--minnow-color-disabled-fg)); cursor: default; } /* System colors are set only as token values (CLAUDE.md section 4). */ @media (forced-colors: active) { :host { --minnow-select-border-color: ButtonText; --minnow-select-border-color-hover: ButtonText; --minnow-select-option-bg-active: Highlight; --minnow-select-option-fg-active: HighlightText; --minnow-select-listbox-border-color: CanvasText; --minnow-select-fg-disabled: GrayText; --minnow-select-listbox-shadow: none; } } `",
+          "description": "Styles for minnow-select. Every value is a component token with a semantic fallback from\nsrc/tokens/tokens.css (CLAUDE.md section 4); system colors appear only as token values\ninside the forced-colors block. Logical properties only. Positioning of the listbox comes\nfrom `anchoredPopupStyles` (src/internal/anchored-popup.ts), applied before these styles,\nwith the list opt-ins from decision P: start alignment, anchor width, and scrolling.\n\nState styling: `:host([open])`, `:host(:state(disabled))` (set by the shared mixin), and the\noption part names (`option-active`, `option-selected`, `option-disabled`). Pointer hover on\nan option does not move the active option; it draws an inset outline in the trigger's hover\nborder color.\n\nThe committed option's check mark is generated content with empty alternative text\n(`content: '✓' / ''`), so it is not part of the option's accessible name, and it uses\ncurrentColor, so it stays visible in forced colors.\n\nThe active option is a solid highlight in the action colors, 3:1 or more against the list, so\nit is not shown by color alone (amended 2026-12-08: it was a tint plus a bar at the start).\n\nMotion: only the combobox border eases, over `--minnow-motion-duration-short` (0s under\nprefers-reduced-motion). Moving the active option is never animated, so keyboard movement\nis instant.\n\nForced colors: trigger border ButtonText; active option Highlight / HighlightText; disabled text GrayText; listbox border CanvasText and no shadow\n(the border carries the edge)."
         }
       ],
       "exports": [
@@ -24066,20 +24046,12 @@
               "name": "--minnow-select-listbox-offset"
             },
             {
-              "description": "Active option background. Falls back to `--minnow-color-selected-bg`.",
+              "description": "Active option background. Falls back to `--minnow-color-action-bg`.",
               "name": "--minnow-select-option-bg-active"
             },
             {
-              "description": "Active option text. Falls back to `--minnow-color-selected-fg`.",
+              "description": "Active option text. Falls back to `--minnow-color-action-fg`.",
               "name": "--minnow-select-option-fg-active"
-            },
-            {
-              "description": "Bar at the active option's inline-start edge. Falls back to `--minnow-color-action-bg`.",
-              "name": "--minnow-select-option-indicator-color"
-            },
-            {
-              "description": "Width of that bar. Falls back to `--minnow-indicator-width`.",
-              "name": "--minnow-select-option-indicator-width"
             },
             {
               "description": "Option corners. Falls back to `--minnow-radius-control`.",
@@ -32608,8 +32580,8 @@
         {
           "kind": "variable",
           "name": "styles",
-          "default": "css` :host { display: block; --_gap: var(--minnow-toolbar-gap, var(--minnow-space-2)); --_padding: var(--minnow-toolbar-padding, var(--minnow-space-1)); --_bg: var(--minnow-toolbar-bg, var(--minnow-color-surface)); --_border-color: var(--minnow-toolbar-border-color, var(--minnow-color-border)); --_border-width: var(--minnow-toolbar-border-width, var(--minnow-border-width)); --_radius: var(--minnow-toolbar-radius, var(--minnow-radius-box)); --_separator: var(--minnow-toolbar-separator-color, var(--minnow-color-border)); } :host([hidden]) { display: none; } [part='base'] { display: flex; flex-wrap: wrap; align-items: center; gap: var(--_gap); box-sizing: border-box; padding: var(--_padding); border: var(--_border-width) solid var(--_border-color); border-radius: var(--_radius); background-color: var(--_bg); } :host([orientation='vertical']) [part='base'] { flex-direction: column; flex-wrap: nowrap; align-items: stretch; } /* A separator between groups: a line across the row, drawn by a border. */ ::slotted([role='separator']) { align-self: stretch; box-sizing: border-box; inline-size: 0; margin: var(--minnow-space-0); border: none; border-inline-start: var(--_border-width) solid var(--_separator); } :host([orientation='vertical']) ::slotted([role='separator']) { inline-size: auto; block-size: 0; border-inline-start: none; border-block-start: var(--_border-width) solid var(--_separator); } @media (forced-colors: active) { :host { --_border-color: CanvasText; --_separator: CanvasText; --_bg: Canvas; } } `",
-          "description": "Styles for minnow-toolbar. Every value is a `--minnow-toolbar-*` token with a semantic fallback\n(CLAUDE.md section 4, decision K), read once into a private `--_*` property on `:host`.\nLogical properties only.\n\nLayout: `base` is a wrapping row of the controls (a column when `orientation=\"vertical\"`), with\na gap, padding, a light border, and rounded corners. Controls keep their own sizes and focus\nrings; the container has no focus style of its own.\n\nSeparators: a `role=\"separator\"` child of the toolbar is drawn as a line across the row (a\nvertical line in a horizontal toolbar, a horizontal one in a vertical toolbar), by its border so\nforced colors keep it. `::slotted()` reaches only the toolbar's children, so a separator inside\na wrapper is the author's to style.\n\nForced colors: the border and separators in CanvasText; the background Canvas. No\n`box-shadow` is used.\n\nMotion: none."
+          "default": "css` :host { display: block; --_gap: var(--minnow-toolbar-gap, var(--minnow-space-1)); --_padding: var(--minnow-toolbar-padding, var(--minnow-space-1) var(--minnow-space-2)); --_bg: var(--minnow-toolbar-bg, var(--minnow-color-surface-raised)); --_border-color: var(--minnow-toolbar-border-color, var(--minnow-color-border)); --_border-width: var(--minnow-toolbar-border-width, var(--minnow-space-0)); --_radius: var(--minnow-toolbar-radius, var(--minnow-radius-box)); --_separator: var(--minnow-toolbar-separator-color, var(--minnow-color-border-subtle)); --_toggle-bg-open: var(--minnow-toolbar-toggle-bg-open, var(--minnow-color-border-subtle)); } :host([hidden]) { display: none; } [part='base'] { display: flex; flex-wrap: wrap; align-items: center; gap: var(--_gap); box-sizing: border-box; padding: var(--_padding); border: var(--_border-width) solid var(--_border-color); border-radius: var(--_radius); background-color: var(--_bg); } [part='row'] { display: contents; } [part='overflow'][hidden], [part='toggle'][hidden] { display: none; } :host([orientation='vertical']) [part='base'] { flex-direction: column; flex-wrap: nowrap; align-items: stretch; } /* overflow=\"expand\" (decisions P and S): one row, then the overflow rows. */ :host([overflow='expand']:not([orientation='vertical'])) [part='base'] { flex-direction: column; flex-wrap: nowrap; align-items: stretch; } :host([overflow='expand']:not([orientation='vertical'])) [part='row'] { display: flex; flex-wrap: nowrap; align-items: center; gap: var(--_gap); min-inline-size: var(--minnow-space-0); } /* Children keep their own width on the row, so the measured widths are their real ones. */ :host([overflow='expand']:not([orientation='vertical'])) [part='row'] ::slotted(*) { flex: none; } [part='overflow'] { display: flex; flex-wrap: wrap; align-items: center; gap: var(--_gap); } /* The \"More controls\" button: quiet, as the toolbar's Buttons, at the row's inline end. */ [part='toggle'] { display: inline-flex; flex: none; align-items: center; justify-content: center; box-sizing: border-box; inline-size: var(--minnow-size-control-min); block-size: var(--minnow-size-control-min); margin: var(--minnow-space-0); margin-inline-start: auto; padding: var(--minnow-space-0); border: var(--minnow-border-width) solid transparent; border-radius: var(--minnow-radius-control); background-color: transparent; color: var(--minnow-color-text-subtle); font: inherit; cursor: pointer; } [part='toggle'] svg { inline-size: var(--minnow-control-size); block-size: var(--minnow-control-size); } @media (hover: hover) { [part='toggle']:hover { background-color: var(--minnow-color-surface-hover); } } [part='toggle'][aria-expanded='true'] { background-color: var(--_toggle-bg-open); } [part='toggle']:focus-visible { outline: var(--minnow-focus-ring-width) solid var(--minnow-focus-ring-color); outline-offset: var(--minnow-focus-ring-offset); } [part='toggle']:focus:not(:focus-visible) { outline-style: none; } /* A separator between groups: a line across the row, drawn by a border, 8px short of the row's edges (decision O). */ ::slotted([role='separator']) { align-self: stretch; box-sizing: border-box; inline-size: 0; margin: var(--minnow-space-2) var(--minnow-space-0); border: none; border-inline-start: var(--minnow-border-width) solid var(--_separator); } :host([orientation='vertical']) ::slotted([role='separator']) { inline-size: auto; block-size: 0; margin: var(--minnow-space-0) var(--minnow-space-2); border-inline-start: none; border-block-start: var(--minnow-border-width) solid var(--_separator); } @media (forced-colors: active) { :host { --_border-color: CanvasText; --_border-width: var(--minnow-border-width); --_separator: CanvasText; --_bg: Canvas; } [part='toggle'] { color: ButtonText; } } `",
+          "description": "Styles for minnow-toolbar. Every value is a `--minnow-toolbar-*` token with a semantic fallback\n(CLAUDE.md section 4, decision K), read once into a private `--_*` property on `:host`.\nLogical properties only.\n\nLook (amendment of 2026-12-08, decision L; toolbar.visual.md): a flat band in the raised\nsurface color with no border, 4px block and 8px inline padding, and a 4px gap. Controls keep\ntheir own sizes and focus rings; Buttons and Menu Buttons take their quiet look from their own\nstyles (decision M). The band has no focus style of its own.\n\nLayout: with `overflow=\"wrap\"` (the default), `base` is a wrapping row of the controls (a column\nwhen `orientation=\"vertical\"`) and `row` is `display: contents`. With `overflow=\"expand\"` on a\nhorizontal toolbar, `base` is a column: `row`, one line that doesn't wrap, ending in the \"More\ncontrols\" button; then `overflow`, a wrapping row, hidden while closed.\n\nSeparators: a `role=\"separator\"` child of the toolbar is drawn as a line across the row (a\nvertical line in a horizontal toolbar, a horizontal one in a vertical toolbar), by its border so\nforced colors keep it, stopping 8px short of the row's edges (decision O). `::slotted()` reaches\nonly the toolbar's children, so a separator inside a wrapper is the author's to style.\n\nForced colors: the band gets a CanvasText border so its edge returns; separators CanvasText;\nthe background Canvas. The open button's fill is forced away: its chevron and `aria-expanded`\ncarry the state. No `box-shadow` is used.\n\nMotion: none. Rows appear and disappear at once."
         }
       ],
       "exports": [
@@ -32633,23 +32605,23 @@
           "name": "MinnowToolbar",
           "cssProperties": [
             {
-              "description": "Space between the controls. Falls back to `--minnow-space-2`.",
+              "description": "Space between the controls and between rows. Falls back to `--minnow-space-1`.",
               "name": "--minnow-toolbar-gap"
             },
             {
-              "description": "Space inside the border. Falls back to `--minnow-space-1`.",
+              "description": "Space inside the band. Falls back to `--minnow-space-1` `--minnow-space-2` (block, inline).",
               "name": "--minnow-toolbar-padding"
             },
             {
-              "description": "Background. Falls back to `--minnow-color-surface`.",
+              "description": "The band's background. Falls back to `--minnow-color-surface-raised`.",
               "name": "--minnow-toolbar-bg"
             },
             {
-              "description": "Border. Falls back to `--minnow-color-border`.",
+              "description": "The band's border, when it has a width. Falls back to `--minnow-color-border`.",
               "name": "--minnow-toolbar-border-color"
             },
             {
-              "description": "Border width, and the separators' line width. Falls back to `--minnow-border-width`.",
+              "description": "The band's border width. Falls back to `--minnow-space-0` (no border).",
               "name": "--minnow-toolbar-border-width"
             },
             {
@@ -32657,14 +32629,30 @@
               "name": "--minnow-toolbar-radius"
             },
             {
-              "description": "Lines drawn for `role=\"separator\"` children. Falls back to `--minnow-color-border`.",
+              "description": "Lines drawn for `role=\"separator\"` children. Falls back to `--minnow-color-border-subtle`.",
               "name": "--minnow-toolbar-separator-color"
+            },
+            {
+              "description": "The \"More controls\" button's background while the overflow shows. Falls back to `--minnow-color-border-subtle`.",
+              "name": "--minnow-toolbar-toggle-bg-open"
             }
           ],
           "cssParts": [
             {
-              "description": "Around the slot: the row or column.",
+              "description": "The band: the row or column, and with `overflow=\"expand\"` the overflow rows.",
               "name": "base"
+            },
+            {
+              "description": "With `overflow=\"expand\"`, the first row and the \"More controls\" button.",
+              "name": "row"
+            },
+            {
+              "description": "The \"More controls\" button (a native `<button>`).",
+              "name": "toggle"
+            },
+            {
+              "description": "With `overflow=\"expand\"`, the rows of controls that don't fit.",
+              "name": "overflow"
             }
           ],
           "slots": [
@@ -32676,12 +32664,29 @@
           "members": [
             {
               "kind": "field",
+              "name": "shadowRootOptions",
+              "type": {
+                "text": "ShadowRootInit"
+              },
+              "static": true,
+              "default": "{ ...LitElement.shadowRootOptions, slotAssignment: 'manual', }",
+              "description": "Children are placed in the row or the overflow by script."
+            },
+            {
+              "kind": "field",
               "name": "internals",
               "type": {
                 "text": "ElementInternals"
               },
               "privacy": "private",
               "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "localize",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new LocalizeController(this)"
             },
             {
               "kind": "field",
@@ -32711,6 +32716,80 @@
               "description": "Which arrows move between the controls, and the layout.",
               "attribute": "orientation",
               "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "overflow",
+              "type": {
+                "text": "MinnowToolbarOverflow"
+              },
+              "default": "'wrap'",
+              "description": "`wrap`: every control shows, on as many rows as it needs. `expand`: one row, and what doesn't\nfit waits behind a \"More controls\" button. Horizontal toolbars only.",
+              "attribute": "overflow",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "moreLabel",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "The \"More controls\" button's name. `undefined` until set: the locale's `moreControls` term,\n\"More controls\".",
+              "attribute": "more-label"
+            },
+            {
+              "kind": "field",
+              "name": "isOverflowing",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false",
+              "description": "Whether some controls are in the overflow (the button shows only then)."
+            },
+            {
+              "kind": "field",
+              "name": "overflowing",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "With `overflow=\"expand\"`, whether some controls don't fit on the row.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "overflowed",
+              "privacy": "private",
+              "default": "new Set<Element>()",
+              "description": "The toolbar's children now in the overflow."
+            },
+            {
+              "kind": "field",
+              "name": "keptForFocus",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false",
+              "description": "A focused control kept in the row although it doesn't fit (decision R)."
+            },
+            {
+              "kind": "field",
+              "name": "measureFrame",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "private",
+              "default": "0",
+              "description": "The pending measuring frame."
+            },
+            {
+              "kind": "field",
+              "name": "resizeObserver",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new ResizeObserver(() => this.scheduleMeasure())",
+              "description": "Width changes, and controls that grow or shrink, re-measure the row (decision Q)."
             },
             {
               "kind": "field",
@@ -32762,8 +32841,58 @@
               "name": "observer",
               "privacy": "private",
               "readonly": true,
-              "default": "new MutationObserver((records) => { this.recoverFocus(records); this.sync(); })",
+              "default": "new MutationObserver((records) => { if (records.some((r) => r.type === 'childList' && r.target === this)) this.measure(); this.recoverFocus(records); this.sync(); })",
               "description": "Items come and go, and turn disabled or hidden: find them again."
+            },
+            {
+              "kind": "field",
+              "name": "expanding",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "description": "Whether the overflow applies: `expand` on a horizontal toolbar (decision S).",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "toggleButton",
+              "type": {
+                "text": "HTMLButtonElement | null"
+              },
+              "privacy": "private",
+              "description": "The \"More controls\" button.",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "topChild",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "Element"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "element",
+                  "type": {
+                    "text": "Element"
+                  }
+                }
+              ],
+              "description": "The toolbar's child that holds `element` (or `element` itself)."
+            },
+            {
+              "kind": "method",
+              "name": "stopItems",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "HTMLElement[]"
+                }
+              },
+              "description": "The items with the \"More controls\" button among them, while it shows: after the row's\ncontrols, before the overflow's (amendment, Semantics)."
             },
             {
               "kind": "field",
@@ -32792,6 +32921,62 @@
                 }
               ],
               "description": "Focuses the Tab stop: the control that last had focus, else the first enabled one."
+            },
+            {
+              "kind": "field",
+              "name": "focusInsideClosing",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false",
+              "description": "Set in `willUpdate` when the overflow closes with focus inside it."
+            },
+            {
+              "kind": "field",
+              "name": "hasMeasured",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false",
+              "description": "Whether the first update has measured the row."
+            },
+            {
+              "kind": "method",
+              "name": "scheduleMeasure",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Measures in the next frame, once however many changes ask (decision Q, Risks)."
+            },
+            {
+              "kind": "method",
+              "name": "measure",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Places each child in the row or the overflow (decision Q). With `overflow=\"expand\"`: whole\nchildren from the end move to the overflow until the rest and the button fit on one row; a\nfocused child stays while the overflow is closed (decision R); the separator where the row\nbreaks shows in neither row (it would start or end a line). Otherwise every child is in the\nrow. Synchronous: every child is put in the row, measured, and placed before the next paint."
+            },
+            {
+              "kind": "field",
+              "name": "handleFocusout",
+              "privacy": "private",
+              "readonly": true,
+              "description": "A control kept in the row for focus moves once focus leaves it (decision R)."
+            },
+            {
+              "kind": "field",
+              "name": "handleToggleClick",
+              "privacy": "private",
+              "readonly": true,
+              "description": "The user pressed \"More controls\": the open contract's events around the change."
             },
             {
               "kind": "method",
@@ -32953,6 +33138,115 @@
                 }
               },
               "description": "The toolbar's name: the `labelledby` element (in the toolbar's tree, linked by element\nreflection), else `label` (decision H), as Feed."
+            },
+            {
+              "kind": "field",
+              "name": "open",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Whether the content is shown. Reflects to the `open` attribute.",
+              "attribute": "open",
+              "reflects": true
+            },
+            {
+              "kind": "method",
+              "name": "show",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Opens without firing events."
+            },
+            {
+              "kind": "method",
+              "name": "hide",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Closes without firing events."
+            },
+            {
+              "kind": "method",
+              "name": "toggle",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "force",
+                  "optional": true,
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ],
+              "description": "Toggles, or sets to `force` when given, without firing events. Returns the new state."
+            },
+            {
+              "kind": "method",
+              "name": "requestOpen",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "next",
+                  "type": {
+                    "text": "boolean"
+                  }
+                },
+                {
+                  "name": "cancelable",
+                  "default": "true"
+                },
+                {
+                  "name": "afterApply",
+                  "optional": true,
+                  "type": {
+                    "text": "() => void"
+                  }
+                }
+              ]
+            }
+          ],
+          "events": [
+            {
+              "type": {
+                "text": "CustomEvent<MinnowOpenEventDetail>"
+              },
+              "description": "Cancelable. The user pressed \"More controls\" to show the overflow.",
+              "name": "minnow-before-open"
+            },
+            {
+              "type": {
+                "text": "CustomEvent<MinnowOpenEventDetail>"
+              },
+              "description": "Cancelable. The user pressed \"More controls\" to hide the overflow.",
+              "name": "minnow-before-close"
+            },
+            {
+              "type": {
+                "text": "CustomEvent<MinnowOpenEventDetail>"
+              },
+              "description": "The overflow is showing, after a user action.",
+              "name": "minnow-open"
+            },
+            {
+              "type": {
+                "text": "CustomEvent<MinnowOpenEventDetail>"
+              },
+              "description": "The overflow is hidden, after a user action.",
+              "name": "minnow-close"
             }
           ],
           "attributes": [
@@ -32980,13 +33274,45 @@
               "name": "orientation",
               "default": "'horizontal'",
               "fieldName": "orientation"
+            },
+            {
+              "type": {
+                "text": "MinnowToolbarOverflow"
+              },
+              "description": "`wrap`: every control shows, on as many rows as it needs. `expand`: one row, and what doesn't\nfit waits behind a \"More controls\" button. Horizontal toolbars only.",
+              "name": "overflow",
+              "default": "'wrap'",
+              "fieldName": "overflow"
+            },
+            {
+              "name": "open",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "With `overflow=\"expand\"`, whether the controls that don't fit show as more rows.",
+              "fieldName": "open"
+            },
+            {
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "The \"More controls\" button's name. `undefined` until set: the locale's `moreControls` term,\n\"More controls\".",
+              "name": "more-label",
+              "fieldName": "moreLabel"
+            }
+          ],
+          "cssStates": [
+            {
+              "description": "With `overflow=\"expand\"`, some controls don't fit on the row.",
+              "name": "overflowing"
             }
           ],
           "superclass": {
             "name": "LitElement",
             "package": "lit"
           },
-          "summary": "Toolbar. Spec: src/components/toolbar/toolbar.spec.md",
+          "summary": "Toolbar. Spec: src/components/toolbar/toolbar.spec.md\n\nButtons and Menu Buttons without a `variant` take a quiet look inside a toolbar: no fill until\nhovered, and a pressed toggle in the solid action color (amendment of 2026-12-08, decisions M\nand N). With `overflow=\"expand\"`, controls that don't fit on one row wait behind a \"More\ncontrols\" button at the row's end, which shows them as more rows inside the band (decisions\nP–S).",
           "tagName": "minnow-toolbar",
           "customElement": true
         },
@@ -33289,6 +33615,25 @@
                 }
               ],
               "description": "Toggles, or sets to `force` when given, without events. Returns the new state, which stays\n`false` without a trigger."
+            },
+            {
+              "kind": "method",
+              "name": "anchorElement",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "HTMLElement"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "trigger",
+                  "type": {
+                    "text": "HTMLElement"
+                  }
+                }
+              ],
+              "description": "What the tooltip points at: the one element it describes (a Minnow control's inner button,\nfield, or range, from its `[ariaTarget]()` hook) when that has a box, else the trigger. A\nhost can be wider than its control (stretched in a flex column, or a label above a field),\nand the tooltip would center on empty space. Several targets (Multi-Thumb Slider's two\nthumbs) anchor to the trigger."
             },
             {
               "kind": "method",
@@ -34101,13 +34446,13 @@
         {
           "kind": "variable",
           "name": "gridStyles",
-          "default": "css` :host { display: block; --_tg-fg: var(--minnow-treegrid-fg, var(--minnow-color-text)); --_tg-bg: var(--minnow-treegrid-bg, var(--minnow-color-surface)); --_tg-header-fg: var(--minnow-treegrid-header-fg, var(--minnow-color-text)); --_tg-header-bg: var(--minnow-treegrid-header-bg, var(--minnow-color-surface-raised)); --_tg-border-color: var(--minnow-treegrid-border-color, var(--minnow-color-border-subtle)); --_tg-border-width: var(--minnow-treegrid-border-width, var(--minnow-border-width)); --_tg-bg-hover: var(--minnow-treegrid-bg-hover, var(--minnow-color-surface-hover)); --_tg-bg-selected: var(--minnow-treegrid-bg-selected, var(--minnow-color-selected-bg)); --_tg-fg-selected: var(--minnow-treegrid-fg-selected, var(--minnow-color-selected-fg)); --_tg-indicator-color: var(--minnow-treegrid-indicator-color, var(--minnow-color-action-bg)); --_tg-indicator-width: var(--minnow-treegrid-indicator-width, var(--minnow-indicator-width)); --_tg-fg-disabled: var(--minnow-treegrid-fg-disabled, var(--minnow-color-disabled-fg)); --_tg-indent: var(--minnow-treegrid-indent, var(--minnow-space-6)); --_tg-pad-block: var(--minnow-treegrid-cell-padding-block, var(--minnow-space-2)); --_tg-pad-inline: var(--minnow-treegrid-cell-padding-inline, var(--minnow-space-3)); --_tg-row-min: var(--minnow-treegrid-row-min-size, var(--minnow-target-size-min)); --_tg-chevron-size: var(--minnow-treegrid-chevron-size, var(--minnow-control-size)); --_tg-ring-color: var(--minnow-treegrid-focus-ring-color, var(--minnow-focus-ring-color)); --_tg-ring-width: var(--minnow-treegrid-focus-ring-width, var(--minnow-focus-ring-width)); --_tg-ring-offset: var(--minnow-treegrid-focus-ring-offset, var(--minnow-focus-ring-offset)); color: var(--_tg-fg); } :host([hidden]) { display: none; } [part='base'] { display: grid; grid-template-columns: var(--minnow-treegrid-columns, var(--_columns)); max-block-size: var(--minnow-treegrid-max-block-size, none); overflow: auto; background-color: var(--_tg-bg); border-radius: var(--minnow-treegrid-radius, var(--minnow-radius-control)); } /* System colors are set only as token values (CLAUDE.md section 4). */ @media (forced-colors: active) { :host { --minnow-treegrid-bg: Canvas; --minnow-treegrid-fg: CanvasText; --minnow-treegrid-header-bg: Canvas; --minnow-treegrid-header-fg: CanvasText; --minnow-treegrid-border-color: CanvasText; --minnow-treegrid-bg-selected: Highlight; --minnow-treegrid-fg-selected: HighlightText; --minnow-treegrid-indicator-color: HighlightText; --minnow-treegrid-focus-ring-color: CanvasText; --minnow-treegrid-fg-disabled: GrayText; } } `",
-          "description": "Styles for minnow-treegrid, minnow-treegrid-row, and minnow-treegrid-cell (treegrid.spec.md\ndecisions K, L).\n\nLayout: the treegrid's base is a grid; each row's host, wrapper, and child container are\n`display: contents`, so every shadow row is a direct grid item spanning all columns with\n`subgrid`, and columns line up at every level (measured in Chromium, Firefox, and WebKit,\n2026-12-01). The base scrolls once `--minnow-treegrid-max-block-size` caps it.\n\nTokens: the treegrid host maps every component token (with its semantic fallback) to a private\n`--_tg-*` property, which rows and cells inherit (custom properties inherit through the flat\ntree, so a slotted cell inherits from its row's shadow `row` element, and a row from its parent).\nEvery value is a token; system colors appear only as token values in the forced-colors blocks,\nplus `forced-color-adjust` on selected rows (Treeview's finding). Logical properties only.\n\nStates: hover tints a body row (devices that hover); the header row has the header background\nand strong text; a selected row (while the treegrid has selection) has the selected background\nand a bar at its inline-start edge, so it isn't color alone; keyboard focus draws an outline\naround the whole row on a row, and a ring inside the cell on a cell; disabled rows use the\ndisabled color; a busy row shows a static three-dot indicator. The chevron points to the inline\nend when closed and down when open, turning over the short motion token (0s under reduced\nmotion), and its click target is at least 24px square."
+          "default": "css` :host { display: block; --_tg-fg: var(--minnow-treegrid-fg, var(--minnow-color-text)); --_tg-bg: var(--minnow-treegrid-bg, var(--minnow-color-surface)); --_tg-header-fg: var(--minnow-treegrid-header-fg, var(--minnow-color-text)); --_tg-header-bg: var(--minnow-treegrid-header-bg, var(--minnow-color-surface-raised)); --_tg-border-color: var(--minnow-treegrid-border-color, var(--minnow-color-border-subtle)); --_tg-border-width: var(--minnow-treegrid-border-width, var(--minnow-border-width)); --_tg-bg-hover: var(--minnow-treegrid-bg-hover, var(--minnow-color-surface-hover)); --_tg-bg-selected: var(--minnow-treegrid-bg-selected, var(--minnow-color-action-bg)); --_tg-fg-selected: var(--minnow-treegrid-fg-selected, var(--minnow-color-action-fg)); --_tg-fg-disabled: var(--minnow-treegrid-fg-disabled, var(--minnow-color-disabled-fg)); --_tg-indent: var(--minnow-treegrid-indent, var(--minnow-space-6)); --_tg-pad-block: var(--minnow-treegrid-cell-padding-block, var(--minnow-space-2)); --_tg-pad-inline: var(--minnow-treegrid-cell-padding-inline, var(--minnow-space-3)); --_tg-row-min: var(--minnow-treegrid-row-min-size, var(--minnow-target-size-min)); --_tg-chevron-size: var(--minnow-treegrid-chevron-size, var(--minnow-control-size)); --_tg-ring-color: var(--minnow-treegrid-focus-ring-color, var(--minnow-focus-ring-color)); --_tg-ring-width: var(--minnow-treegrid-focus-ring-width, var(--minnow-focus-ring-width)); --_tg-ring-offset: var(--minnow-treegrid-focus-ring-offset, var(--minnow-focus-ring-offset)); color: var(--_tg-fg); } :host([hidden]) { display: none; } [part='base'] { display: grid; grid-template-columns: var(--minnow-treegrid-columns, var(--_columns)); max-block-size: var(--minnow-treegrid-max-block-size, none); overflow: auto; background-color: var(--_tg-bg); border-radius: var(--minnow-treegrid-radius, var(--minnow-radius-control)); } /* System colors are set only as token values (CLAUDE.md section 4). */ @media (forced-colors: active) { :host { --minnow-treegrid-bg: Canvas; --minnow-treegrid-fg: CanvasText; --minnow-treegrid-header-bg: Canvas; --minnow-treegrid-header-fg: CanvasText; --minnow-treegrid-border-color: CanvasText; --minnow-treegrid-bg-selected: Highlight; --minnow-treegrid-fg-selected: HighlightText; --minnow-treegrid-focus-ring-color: CanvasText; --minnow-treegrid-fg-disabled: GrayText; } } `",
+          "description": "Styles for minnow-treegrid, minnow-treegrid-row, and minnow-treegrid-cell (treegrid.spec.md\ndecisions K, L).\n\nLayout: the treegrid's base is a grid; each row's host, wrapper, and child container are\n`display: contents`, so every shadow row is a direct grid item spanning all columns with\n`subgrid`, and columns line up at every level (measured in Chromium, Firefox, and WebKit,\n2026-12-01). The base scrolls once `--minnow-treegrid-max-block-size` caps it.\n\nTokens: the treegrid host maps every component token (with its semantic fallback) to a private\n`--_tg-*` property, which rows and cells inherit (custom properties inherit through the flat\ntree, so a slotted cell inherits from its row's shadow `row` element, and a row from its parent).\nEvery value is a token; system colors appear only as token values in the forced-colors blocks,\nplus `forced-color-adjust` on selected rows (Treeview's finding). Logical properties only.\n\nStates: hover tints a body row (devices that hover); the header row has the header background\nand strong text; a selected row (while the treegrid has selection) has a solid highlight in\nthe action colors, 3:1 or more, so it isn't color alone; keyboard focus draws an outline around\nthe whole row on a row, and a ring inside the cell on a cell (in the row's text color when the\nrow is selected); disabled rows use the\ndisabled color; a busy row shows a static three-dot indicator. The chevron points to the inline\nend when closed and down when open, turning over the short motion token (0s under reduced\nmotion), and its click target is at least 24px square."
         },
         {
           "kind": "variable",
           "name": "rowStyles",
-          "default": "css` :host, [part='base'], [part='group'] { display: contents; } :host([hidden]), [part='group'][hidden] { display: none; } [part='row'] { position: relative; display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; min-block-size: var(--_tg-row-min); border-block-end: var(--_tg-border-width) solid var(--_tg-border-color); color: var(--_tg-fg); outline: none; } /* The header row (decision J): a custom state, since header counts on the first row only. */ :host(:state(header)) [part='row'] { color: var(--_tg-header-fg); background-color: var(--_tg-header-bg); font-weight: var(--minnow-font-weight-strong); } @media (hover: hover) { :host(:not(:state(header))) [part='row']:hover { background-color: var(--_tg-bg-hover); } } /* Selected, only while the treegrid has selection (the row's selectable state). */ :host(:state(selectable)[selected]) [part='row'] { background-color: var(--_tg-bg-selected); color: var(--_tg-fg-selected); } :host(:state(selectable)[selected]) [part='row']::before { content: ''; position: absolute; inset-block: var(--minnow-space-1); inset-inline-start: var(--minnow-space-0); inline-size: var(--_tg-indicator-width); border-radius: var(--minnow-radius-full); background-color: var(--_tg-indicator-color); } /* Keyboard focus on the row: an outline around the whole row, inside its box. */ [part='row']:focus-visible { outline-style: solid; outline-width: var(--_tg-ring-width); outline-color: var(--_tg-ring-color); outline-offset: calc(-1 * var(--_tg-ring-width)); } :host([disabled]) [part='row'] { color: var(--_tg-fg-disabled); } @media (forced-colors: active) { /* Chromium paints its text backplate (Canvas) behind a selected row's HighlightText, hiding the text; the row's colors are already system colors, so opt the row out (Treeview). */ :host(:state(selectable)[selected]) [part='row'] { forced-color-adjust: none; } } `"
+          "default": "css` :host, [part='base'], [part='group'] { display: contents; } :host([hidden]), [part='group'][hidden] { display: none; } [part='row'] { position: relative; display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; min-block-size: var(--_tg-row-min); border-block-end: var(--_tg-border-width) solid var(--_tg-border-color); color: var(--_tg-fg); outline: none; } /* The header row (decision J): a custom state, since header counts on the first row only. */ :host(:state(header)) [part='row'] { color: var(--_tg-header-fg); background-color: var(--_tg-header-bg); font-weight: var(--minnow-font-weight-strong); } @media (hover: hover) { :host(:not(:state(header))) [part='row']:hover { background-color: var(--_tg-bg-hover); } } /* Selected, only while the treegrid has selection (the row's selectable state): a solid highlight in the action colors, 3:1 or more against the grid. On a selected row, focus rings (the row's and its cells', which inherit this) are the row's text color: the focus color would match the fill. */ :host(:state(selectable)[selected]) { --_tg-ring-color: var(--_tg-fg-selected); } :host(:state(selectable)[selected]) [part='row'] { background-color: var(--_tg-bg-selected); color: var(--_tg-fg-selected); } /* Keyboard focus on the row: an outline around the whole row, inside its box. */ [part='row']:focus-visible { outline-style: solid; outline-width: var(--_tg-ring-width); outline-color: var(--_tg-ring-color); outline-offset: calc(-1 * var(--_tg-ring-width)); } :host([disabled]) [part='row'] { color: var(--_tg-fg-disabled); } @media (forced-colors: active) { /* Chromium paints its text backplate (Canvas) behind a selected row's HighlightText, hiding the text; the row's colors are already system colors, so opt the row out (Treeview). */ :host(:state(selectable)[selected]) [part='row'] { forced-color-adjust: none; } } `"
         },
         {
           "kind": "variable",
@@ -34192,20 +34537,12 @@
               "name": "--minnow-treegrid-bg-hover"
             },
             {
-              "description": "Selected row; Highlight in forced colors. Falls back to `--minnow-color-selected-bg`.",
+              "description": "Selected row; Highlight in forced colors. Falls back to `--minnow-color-action-bg`.",
               "name": "--minnow-treegrid-bg-selected"
             },
             {
-              "description": "Selected row text; HighlightText in forced colors. Falls back to `--minnow-color-selected-fg`.",
+              "description": "Selected row text; HighlightText in forced colors. Falls back to `--minnow-color-action-fg`.",
               "name": "--minnow-treegrid-fg-selected"
-            },
-            {
-              "description": "Bar at a selected row's inline-start edge. Falls back to `--minnow-color-action-bg`.",
-              "name": "--minnow-treegrid-indicator-color"
-            },
-            {
-              "description": "Width of that bar. Falls back to `--minnow-indicator-width`.",
-              "name": "--minnow-treegrid-indicator-width"
             },
             {
               "description": "Disabled rows; GrayText in forced colors. Falls back to `--minnow-color-disabled-fg`.",
@@ -34935,20 +35272,12 @@
               "name": "--minnow-tree-bg-hover"
             },
             {
-              "description": "Selected row; Highlight in forced colors. Falls back to `--minnow-color-selected-bg`.",
+              "description": "Selected row; Highlight in forced colors. Falls back to `--minnow-color-action-bg`.",
               "name": "--minnow-tree-bg-selected"
             },
             {
-              "description": "Selected row text; HighlightText in forced colors. Falls back to `--minnow-color-selected-fg`.",
+              "description": "Selected row text; HighlightText in forced colors. Falls back to `--minnow-color-action-fg`.",
               "name": "--minnow-tree-fg-selected"
-            },
-            {
-              "description": "Bar at a selected row's inline-start edge. Falls back to `--minnow-color-action-bg`.",
-              "name": "--minnow-tree-indicator-color"
-            },
-            {
-              "description": "Width of that bar. Falls back to `--minnow-indicator-width`.",
-              "name": "--minnow-tree-indicator-width"
             },
             {
               "description": "Disabled items; GrayText in forced colors. Falls back to `--minnow-color-disabled-fg`.",
@@ -35332,12 +35661,12 @@
           "kind": "variable",
           "name": "treeStyles",
           "default": "css` :host { display: block; color: var(--minnow-tree-fg, var(--minnow-color-text)); } :host([hidden]) { display: none; } [part='base'] { display: block; } `",
-          "description": "Styles for minnow-tree and minnow-tree-item (decision L). Every value is a component token with\na semantic fallback (CLAUDE.md section 4); system colors appear only as token values inside the\nforced-colors blocks. Logical properties only, so indentation and the chevron follow the\ndirection.\n\nEach item's row is indented by `--minnow-tree-indent` × (level − 1); the item sets its depth on\nthe row. Parents show a chevron (pointing to the inline end when closed, down when open; mirrored\nin right-to-left), end nodes a spacer of the same width, so labels line up. The chevron turns\nover the short motion token (0s under reduced motion); nothing else moves.\n\nStates: hover tints the row (devices that hover); a selected item (while the tree has selection)\nhas the selected background and a bar at the row's inline-start edge, so it isn't color alone;\nkeyboard focus draws an outline on the row, not around the item's open subtree; disabled items\nuse the disabled color; a busy item shows a static three-dot indicator (no animation).\n\nForced colors: the selected row Highlight / HighlightText with the bar in HighlightText (the row\nopts out of forced-color adjustment, or Chromium's text backplate hides its label), the focus\noutline CanvasText, disabled GrayText; the chevron is `currentColor`."
+          "description": "Styles for minnow-tree and minnow-tree-item (decision L). Every value is a component token with\na semantic fallback (CLAUDE.md section 4); system colors appear only as token values inside the\nforced-colors blocks. Logical properties only, so indentation and the chevron follow the\ndirection.\n\nEach item's row is indented by `--minnow-tree-indent` × (level − 1); the item sets its depth on\nthe row. Parents show a chevron (pointing to the inline end when closed, down when open; mirrored\nin right-to-left), end nodes a spacer of the same width, so labels line up. The chevron turns\nover the short motion token (0s under reduced motion); nothing else moves.\n\nStates: hover tints the row (devices that hover); a selected item (while the tree has selection)\nhas a solid highlight in the action colors, 3:1 or more, so it isn't color alone;\nkeyboard focus draws an outline on the row (in the row's text color when selected), not around\nthe item's open subtree; disabled items\nuse the disabled color; a busy item shows a static three-dot indicator (no animation).\n\nForced colors: the selected row Highlight / HighlightText (the row\nopts out of forced-color adjustment, or Chromium's text backplate hides its label), the focus\noutline CanvasText, disabled GrayText; the chevron is `currentColor`."
         },
         {
           "kind": "variable",
           "name": "itemStyles",
-          "default": "css` :host { display: block; --_indent: var(--minnow-tree-indent, var(--minnow-space-6)); --_fg: var(--minnow-tree-fg, var(--minnow-color-text)); --_bg-hover: var(--minnow-tree-bg-hover, var(--minnow-color-surface-hover)); --_bg-selected: var(--minnow-tree-bg-selected, var(--minnow-color-selected-bg)); --_fg-selected: var(--minnow-tree-fg-selected, var(--minnow-color-selected-fg)); --_indicator-color: var(--minnow-tree-indicator-color, var(--minnow-color-action-bg)); --_indicator-width: var(--minnow-tree-indicator-width, var(--minnow-indicator-width)); --_fg-disabled: var(--minnow-tree-fg-disabled, var(--minnow-color-disabled-fg)); --_chevron-size: var(--minnow-tree-chevron-size, var(--minnow-control-size)); --_radius: var(--minnow-tree-radius, var(--minnow-radius-control)); --_ring-color: var(--minnow-tree-focus-ring-color, var(--minnow-focus-ring-color)); --_ring-width: var(--minnow-tree-focus-ring-width, var(--minnow-focus-ring-width)); --_ring-offset: var(--minnow-tree-focus-ring-offset, var(--minnow-focus-ring-offset)); outline: none; } :host([hidden]) { display: none; } [part='group'][hidden] { display: none; } [part='row'] { position: relative; display: flex; align-items: center; gap: var(--minnow-space-1); box-sizing: border-box; min-block-size: var(--minnow-tree-item-min-size, var(--minnow-target-size-min)); padding-block: var(--minnow-tree-item-padding-block, var(--minnow-space-1)); padding-inline-end: var(--minnow-tree-item-padding-inline, var(--minnow-space-2)); padding-inline-start: calc( var(--minnow-tree-item-padding-inline, var(--minnow-space-2)) + var(--_indent) * var(--_depth, 0) ); border-radius: var(--_radius); color: var(--_fg); cursor: pointer; user-select: none; } [part='chevron'], [part='spacer'] { display: inline-flex; flex: none; inline-size: var(--_chevron-size); block-size: var(--_chevron-size); } [part='chevron'] svg, [part='busy'] svg { display: block; inline-size: 100%; block-size: 100%; } [part='chevron'] { transition-property: transform; transition-duration: var(--minnow-motion-duration-short); transition-timing-function: var(--minnow-motion-easing); } :host(:dir(rtl)) [part='chevron'] { transform: scaleX(-1); } :host([open]) [part='chevron'] { transform: rotate(90deg); } [part='label'] { min-inline-size: var(--minnow-space-0); overflow-wrap: anywhere; } [part='busy'] { display: inline-flex; flex: none; inline-size: var(--_chevron-size); block-size: var(--_chevron-size); color: var(--minnow-color-text-subtle); } @media (hover: hover) { [part='row']:hover { background-color: var(--_bg-hover); } } /* Selected, only while the tree has selection (the item's selectable state). */ :host(:state(selectable)[selected]) [part='row'] { background-color: var(--_bg-selected); color: var(--_fg-selected); } :host(:state(selectable)[selected]) [part='row']::before { content: ''; position: absolute; inset-block: var(--minnow-space-1); inset-inline-start: var(--minnow-space-0); inline-size: var(--_indicator-width); border-radius: var(--minnow-radius-full); background-color: var(--_indicator-color); } /* Keyboard focus: an outline on the row only, not around the item's open subtree. */ :host(:focus-visible) [part='row'] { outline-style: solid; outline-width: var(--_ring-width); outline-color: var(--_ring-color); outline-offset: calc(-1 * var(--_ring-width)); } :host([disabled]) [part='row'] { color: var(--_fg-disabled); cursor: default; } /* System colors are set only as token values (CLAUDE.md section 4). */ @media (forced-colors: active) { :host { --minnow-tree-bg-selected: Highlight; --minnow-tree-fg-selected: HighlightText; --minnow-tree-indicator-color: HighlightText; --minnow-tree-focus-ring-color: CanvasText; --minnow-tree-fg-disabled: GrayText; } /* Chromium paints its text backplate (Canvas) behind the selected row's HighlightText, hiding the label; the row's colors are already system colors, so opt the row out. */ :host(:state(selectable)[selected]) [part='row'] { forced-color-adjust: none; } } `"
+          "default": "css` :host { display: block; --_indent: var(--minnow-tree-indent, var(--minnow-space-6)); --_fg: var(--minnow-tree-fg, var(--minnow-color-text)); --_bg-hover: var(--minnow-tree-bg-hover, var(--minnow-color-surface-hover)); --_bg-selected: var(--minnow-tree-bg-selected, var(--minnow-color-action-bg)); --_fg-selected: var(--minnow-tree-fg-selected, var(--minnow-color-action-fg)); --_fg-disabled: var(--minnow-tree-fg-disabled, var(--minnow-color-disabled-fg)); --_chevron-size: var(--minnow-tree-chevron-size, var(--minnow-control-size)); --_radius: var(--minnow-tree-radius, var(--minnow-radius-control)); --_ring-color: var(--minnow-tree-focus-ring-color, var(--minnow-focus-ring-color)); --_ring-width: var(--minnow-tree-focus-ring-width, var(--minnow-focus-ring-width)); --_ring-offset: var(--minnow-tree-focus-ring-offset, var(--minnow-focus-ring-offset)); outline: none; } :host([hidden]) { display: none; } [part='group'][hidden] { display: none; } [part='row'] { position: relative; display: flex; align-items: center; gap: var(--minnow-space-1); box-sizing: border-box; min-block-size: var(--minnow-tree-item-min-size, var(--minnow-target-size-min)); padding-block: var(--minnow-tree-item-padding-block, var(--minnow-space-1)); padding-inline-end: var(--minnow-tree-item-padding-inline, var(--minnow-space-2)); padding-inline-start: calc( var(--minnow-tree-item-padding-inline, var(--minnow-space-2)) + var(--_indent) * var(--_depth, 0) ); border-radius: var(--_radius); color: var(--_fg); cursor: pointer; user-select: none; } [part='chevron'], [part='spacer'] { display: inline-flex; flex: none; inline-size: var(--_chevron-size); block-size: var(--_chevron-size); } [part='chevron'] svg, [part='busy'] svg { display: block; inline-size: 100%; block-size: 100%; } [part='chevron'] { transition-property: transform; transition-duration: var(--minnow-motion-duration-short); transition-timing-function: var(--minnow-motion-easing); } :host(:dir(rtl)) [part='chevron'] { transform: scaleX(-1); } :host([open]) [part='chevron'] { transform: rotate(90deg); } [part='label'] { min-inline-size: var(--minnow-space-0); overflow-wrap: anywhere; } [part='busy'] { display: inline-flex; flex: none; inline-size: var(--_chevron-size); block-size: var(--_chevron-size); color: var(--minnow-color-text-subtle); } @media (hover: hover) { [part='row']:hover { background-color: var(--_bg-hover); } } /* Selected, only while the tree has selection (the item's selectable state): a solid highlight in the action colors, 3:1 or more against the tree. */ :host(:state(selectable)[selected]) [part='row'] { background-color: var(--_bg-selected); color: var(--_fg-selected); } /* Keyboard focus: an outline on the row only, not around the item's open subtree. */ :host(:focus-visible) [part='row'] { outline-style: solid; outline-width: var(--_ring-width); outline-color: var(--_ring-color); outline-offset: calc(-1 * var(--_ring-width)); } /* On a selected row the ring is the row's text color: the focus color would match the fill. */ :host(:state(selectable)[selected]:focus-visible) [part='row'] { outline-color: var(--_fg-selected); } :host([disabled]) [part='row'] { color: var(--_fg-disabled); cursor: default; } /* System colors are set only as token values (CLAUDE.md section 4). */ @media (forced-colors: active) { :host { --minnow-tree-bg-selected: Highlight; --minnow-tree-fg-selected: HighlightText; --minnow-tree-focus-ring-color: CanvasText; --minnow-tree-fg-disabled: GrayText; } /* Chromium paints its text backplate (Canvas) behind the selected row's HighlightText, hiding the label; the row's colors are already system colors, so opt the row out. */ :host(:state(selectable)[selected]) [part='row'] { forced-color-adjust: none; } } `"
         }
       ],
       "exports": [

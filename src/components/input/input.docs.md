@@ -8,6 +8,36 @@ chance, a show-password button, a clear button for search, and a look that follo
 
 Specification and design decisions: [`input.spec.md`](./input.spec.md).
 
+```html
+<!-- example: hero -->
+<form
+  class="mn-stack mn-gap--3 mn-align--stretch mn-nowrap mn-border mn-rounded--md mn-width--full"
+  style="padding: 1rem 1.25rem"
+  onsubmit="event.preventDefault()"
+>
+  <div class="mn-split mn-align--baseline">
+    <strong>Contact</strong>
+    <span class="mn-fg--subtle mn-text--sm">Step 2 of 3</span>
+  </div>
+  <minnow-input
+    name="email"
+    type="email"
+    autocomplete="email"
+    value="ada@example.com"
+    hint="We’ll send your receipt here."
+    label="Email"
+  ></minnow-input>
+  <minnow-input
+    name="phone"
+    type="tel"
+    autocomplete="tel"
+    hint="Only for delivery problems."
+    label="Phone (optional)"
+  ></minnow-input>
+  <div><minnow-button variant="primary" type="submit">Continue to payment</minnow-button></div>
+</form>
+```
+
 ## Usage
 
 With a bundler:
@@ -61,6 +91,32 @@ Every example on this page runs in plain HTML. Set up a test page once, as descr
   </minnow-input>
 </div>
 ```
+
+### Variants
+
+`variant` changes only the field's look: `outlined` (the default, a full border), `filled` (a
+raised background with a bottom edge), or `underlined` (a bottom edge only). Every state, the
+focus ring, and the error look the same in each.
+
+```html
+<!-- example: variants -->
+<div class="mn-stack">
+  <minnow-input name="v-outlined" label="Outlined" hint="The default"> </minnow-input>
+  <minnow-input name="v-filled" variant="filled" label="Filled"> </minnow-input>
+  <minnow-input name="v-underlined" variant="underlined" label="Underlined"> </minnow-input>
+  <minnow-input
+    name="v-error"
+    variant="underlined"
+    label="Underlined, with an error"
+    error="Enter a city."
+  >
+  </minnow-input>
+</div>
+```
+
+Use one variant per form. `underlined` is the hardest to recognize as a field, so keep it for
+dense forms people already know. An unknown value looks like `outlined`, and the console warns
+once.
 
 ### Types
 
@@ -130,7 +186,12 @@ belongs in the label too.
 
 ```html
 <!-- example: adornments -->
-<div class="mn-stack">
+<div
+  class="mn-stack mn-gap--3 mn-border mn-rounded--md mn-width--full"
+  style="padding: 1rem 1.25rem"
+>
+  <strong>List an item</strong>
+  <minnow-input name="title" value="Folding bicycle, barely used" label="Title"></minnow-input>
   <minnow-input name="price" value="42.50" inputmode="decimal" label="Price (US dollars)">
     <span slot="start" aria-hidden="true">$</span>
     <span slot="end" aria-hidden="true">USD</span>
@@ -204,32 +265,6 @@ is read with the field, and keeps the form from submitting until you clear it.
 </script>
 ```
 
-### Variants
-
-`variant` changes only the field's look: `outlined` (the default, a full border), `filled` (a
-raised background with a bottom edge), or `underlined` (a bottom edge only). Every state, the
-focus ring, and the error look the same in each.
-
-```html
-<!-- example: variants -->
-<div class="mn-stack">
-  <minnow-input name="v-outlined" label="Outlined" hint="The default"> </minnow-input>
-  <minnow-input name="v-filled" variant="filled" label="Filled"> </minnow-input>
-  <minnow-input name="v-underlined" variant="underlined" label="Underlined"> </minnow-input>
-  <minnow-input
-    name="v-error"
-    variant="underlined"
-    label="Underlined, with an error"
-    error="Enter a city."
-  >
-  </minnow-input>
-</div>
-```
-
-Use one variant per form. `underlined` is the hardest to recognize as a field, so keep it for
-dense forms people already know. An unknown value looks like `outlined`, and the console warns
-once.
-
 ### Read-only and disabled
 
 Read-only text can be focused, selected, and copied, and it's submitted. Disabled fields can't be
@@ -237,21 +272,23 @@ focused and aren't submitted.
 
 ```html
 <!-- example: states -->
-<div class="mn-stack">
-  <minnow-input name="account" value="ACC-2041" readonly label="Account number"> </minnow-input>
-  <minnow-input name="plan" value="Team" disabled hint="Change your plan in Billing." label="Plan">
-  </minnow-input>
-</div>
-```
-
-### Right-to-left
-
-The `start` slot sits on the right, and the text flows from the right.
-
-```html
-<!-- example: rtl -->
-<div class="mn-stack" dir="rtl" lang="ar">
-  <minnow-input name="city" hint="المدينة التي تعيش فيها" label="المدينة"> </minnow-input>
+<div
+  class="mn-stack mn-gap--3 mn-border mn-rounded--md mn-width--full"
+  style="padding: 1rem 1.25rem"
+>
+  <strong>Account</strong>
+  <minnow-input name="account" value="ACC-2041" readonly label="Account number"></minnow-input>
+  <div class="mn-stack mn-gap--1">
+    <minnow-input
+      name="plan"
+      value="Team"
+      disabled
+      hint="Change your plan in Billing."
+      label="Plan"
+    >
+    </minnow-input>
+    <a href="#">Go to Billing</a>
+  </div>
 </div>
 ```
 

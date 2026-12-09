@@ -8,6 +8,48 @@ changes, screen readers read it out while the user keeps doing what they were do
 
 Specification and design decisions: [`alert.spec.md`](./alert.spec.md).
 
+```html
+<!-- example: hero -->
+<section class="mn-stack mn-gap--4 mn-width--full">
+  <div class="mn-stack mn-gap--1">
+    <strong class="mn-text--lg">Account settings</strong>
+    <span class="mn-fg--subtle mn-text--sm">Harbourline · Ada Moreno</span>
+  </div>
+  <minnow-alert variant="success" polite>Your changes were saved.</minnow-alert>
+  <div class="mn-stack mn-gap--2">
+    <strong>Storage</strong>
+    <minnow-meter
+      value="92"
+      max="100"
+      low="60"
+      high="85"
+      optimum="20"
+      value-text="92 GB of 100 GB"
+      label="Storage used"
+      hide-label
+    ></minnow-meter>
+    <minnow-alert variant="warning">
+      <span slot="heading">Storage almost full</span>
+      You have used 92% of your space. Delete old files or upgrade your plan.
+    </minnow-alert>
+    <div><minnow-button size="s">Upgrade</minnow-button></div>
+  </div>
+  <div class="mn-stack mn-gap--2">
+    <div class="mn-split mn-align--center">
+      <div class="mn-stack mn-gap--1">
+        <strong>Billing</strong>
+        <span class="mn-fg--subtle mn-text--sm">Visa ending 4242</span>
+      </div>
+      <minnow-button size="s">Update card</minnow-button>
+    </div>
+    <minnow-alert variant="danger">
+      <span slot="heading">Payment failed</span>
+      Your card was declined. Update your billing details to keep your plan.
+    </minnow-alert>
+  </div>
+</section>
+```
+
 ## Usage
 
 With a bundler:
@@ -69,88 +111,6 @@ read the variant, so say what kind of message it is in the words.
 </div>
 ```
 
-### Show an alert when something happens
-
-Insert the whole alert, with its message, when the event happens. Screen readers announce it.
-
-```html
-<!-- example: insert -->
-<minnow-button id="save-button">Save</minnow-button>
-<div id="save-messages" style="margin-block-start: 0.75rem"></div>
-
-<script>
-  document.querySelector('#save-button').addEventListener('click', () => {
-    const alert = document.createElement('minnow-alert');
-    alert.variant = 'danger';
-    alert.textContent = "Couldn't save: the server didn't respond. Try again in a minute.";
-    document.querySelector('#save-messages').replaceChildren(alert);
-  });
-</script>
-```
-
-### A polite status
-
-`polite` makes it a status message: announced when the screen reader is free, without
-interrupting. Changing the text of an alert that is already on the page announces the new text.
-
-```html
-<!-- example: polite -->
-<minnow-button id="sync-button">Sync now</minnow-button>
-<minnow-alert id="sync-status" variant="success" polite style="margin-block-start: 0.75rem">
-  Last synced at 09:41.
-</minnow-alert>
-
-<script>
-  document.querySelector('#sync-button').addEventListener('click', () => {
-    const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-    document.querySelector('#sync-status').textContent = `Last synced at ${time}.`;
-  });
-</script>
-```
-
-### The same message again
-
-Screen readers don't announce a change that leaves the text the same. Call `announce()` to
-read the current message again, for example when the same error happens twice.
-
-```html
-<!-- example: announce -->
-<minnow-button id="retry-button">Try again</minnow-button>
-<minnow-alert id="retry-alert" variant="danger" style="margin-block-start: 0.75rem">
-  Still offline. Check your connection.
-</minnow-alert>
-
-<script>
-  document
-    .querySelector('#retry-button')
-    .addEventListener('click', () => document.querySelector('#retry-alert').announce());
-</script>
-```
-
-### Remove an alert
-
-Alerts don't close themselves: a message that disappears on a timer can vanish before someone
-has read it. To let people dismiss one, add your own button next to it, and move focus somewhere
-sensible before removing both, because a removed button can't keep focus.
-
-```html
-<!-- example: dismiss -->
-<div class="mn-cluster mn-gap--3 mn-align--start" id="notice">
-  <minnow-alert polite style="flex: 1"
-    >Maintenance is planned for Sunday, 02:00–04:00.</minnow-alert
-  >
-  <minnow-button id="notice-dismiss">Dismiss</minnow-button>
-</div>
-<p><a href="#" id="after-notice">Next link on the page</a></p>
-
-<script>
-  document.querySelector('#notice-dismiss').addEventListener('click', () => {
-    document.querySelector('#after-notice').focus();
-    document.querySelector('#notice').remove();
-  });
-</script>
-```
-
 ### Custom icon
 
 Replace the icon with the `icon` slot, and hide it from screen readers. Hide the icon entirely
@@ -177,15 +137,152 @@ with `::part(icon) { display: none; }`.
 </minnow-alert>
 ```
 
-### Right-to-left
+### Show an alert when something happens
 
-The icon sits at the start of the line, on the right in right-to-left text.
+Insert the whole alert, with its message, when the event happens. Screen readers announce it.
 
 ```html
-<!-- example: rtl -->
-<div dir="rtl" lang="ar">
-  <minnow-alert variant="success" polite>تم حفظ التغييرات.</minnow-alert>
+<!-- example: insert -->
+<form
+  class="mn-stack mn-gap--3 mn-align--stretch mn-nowrap mn-border mn-rounded--md mn-width--full"
+  style="padding: 1rem 1.25rem"
+  onsubmit="event.preventDefault()"
+>
+  <strong>Berth details</strong>
+  <minnow-input name="berth" value="B12" label="Berth" readonly></minnow-input>
+  <div class="mn-cluster">
+    <minnow-input name="boat" value="Sea Otter" label="Boat name"></minnow-input>
+    <minnow-input name="length" value="11 m" label="Length"></minnow-input>
+  </div>
+  <div><minnow-button id="save-button" type="submit" variant="primary">Save</minnow-button></div>
+  <div id="save-messages"></div>
+</form>
+
+<script>
+  document.querySelector('#save-button').addEventListener('click', () => {
+    const alert = document.createElement('minnow-alert');
+    alert.variant = 'danger';
+    alert.innerHTML =
+      '<span slot="heading">Couldn’t save</span>Check your connection and try again.';
+    document.querySelector('#save-messages').replaceChildren(alert);
+  });
+</script>
+```
+
+### A polite status
+
+`polite` makes it a status message: announced when the screen reader is free, without
+interrupting. Changing the text of an alert that is already on the page announces the new text.
+
+```html
+<!-- example: polite -->
+<section
+  class="mn-stack mn-gap--3 mn-border mn-rounded--md mn-width--full"
+  style="padding: 1rem 1.25rem"
+>
+  <div class="mn-split mn-align--center">
+    <div class="mn-stack mn-gap--1">
+      <strong>Berth bookings</strong>
+      <span class="mn-fg--subtle mn-text--sm">12 bookings this week</span>
+    </div>
+  </div>
+  <div class="mn-cluster mn-align--center">
+    <minnow-alert id="sync-status" variant="success" polite style="flex: 1">
+      Last synced at 09:41.
+    </minnow-alert>
+    <minnow-button id="sync-button">Sync now</minnow-button>
+  </div>
+  <ul class="mn-reset-list mn-stack mn-gap--2">
+    <li class="mn-split mn-align--center">
+      <span>Sea Otter</span>
+      <span class="mn-fg--subtle mn-text--sm">B12 · 12–15 Dec</span>
+    </li>
+    <li class="mn-split mn-align--center">
+      <span>Kittiwake</span>
+      <span class="mn-fg--subtle mn-text--sm">A7 · 13–14 Dec</span>
+    </li>
+  </ul>
+</section>
+
+<script>
+  document.querySelector('#sync-button').addEventListener('click', () => {
+    const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    document.querySelector('#sync-status').textContent = `Last synced at ${time}.`;
+  });
+</script>
+```
+
+### The same message again
+
+Screen readers don't announce a change that leaves the text the same. Call `announce()` to
+read the current message again, for example when the same error happens twice.
+
+```html
+<!-- example: announce -->
+<section
+  class="mn-stack mn-gap--3 mn-border mn-rounded--md mn-width--full"
+  style="padding: 1rem 1.25rem"
+>
+  <div class="mn-split mn-align--center">
+    <div class="mn-stack mn-gap--1">
+      <strong>Upload photos</strong>
+      <span class="mn-fg--subtle mn-text--sm">Pontoon C inspection</span>
+    </div>
+  </div>
+  <div class="mn-cluster mn-align--center">
+    <minnow-alert id="retry-alert" variant="danger" style="flex: 1">
+      Still offline. Check your connection.
+    </minnow-alert>
+    <minnow-button id="retry-button">Try again</minnow-button>
+  </div>
+  <ul class="mn-reset-list mn-stack mn-gap--2">
+    <li class="mn-split mn-align--center">
+      <span>pontoon-c.jpg</span>
+      <span class="mn-fg--subtle mn-text--sm">2.8 MB · waiting</span>
+    </li>
+    <li class="mn-split mn-align--center">
+      <span>slipway.jpg</span>
+      <span class="mn-fg--subtle mn-text--sm">2.2 MB · waiting</span>
+    </li>
+  </ul>
+</section>
+
+<script>
+  document
+    .querySelector('#retry-button')
+    .addEventListener('click', () => document.querySelector('#retry-alert').announce());
+</script>
+```
+
+### Remove an alert
+
+Alerts don't close themselves: a message that disappears on a timer can vanish before someone
+has read it. To let people dismiss one, add your own button next to it, and move focus somewhere
+sensible before removing both, because a removed button can't keep focus.
+
+```html
+<!-- example: dismiss -->
+<div class="mn-stack mn-gap--3 mn-width--full">
+  <div class="mn-cluster mn-gap--3 mn-align--start" id="notice">
+    <minnow-alert polite style="flex: 1">
+      Maintenance is planned for Sunday, 02:00–04:00. Bookings can’t be changed then.
+    </minnow-alert>
+    <minnow-button id="notice-dismiss">Dismiss</minnow-button>
+  </div>
+  <div class="mn-stack mn-gap--1">
+    <strong>Your bookings</strong>
+    <span>Sea Otter</span>
+    <span class="mn-fg--subtle mn-text--sm">Berth B12 · 12–15 December</span>
+  </div>
+  <p><a href="#" id="after-notice">Next link on the page</a></p>
 </div>
+
+<script>
+  document.querySelector('#notice-dismiss').addEventListener('click', () => {
+    document.querySelector('#after-notice').focus();
+    document.querySelector('#notice').remove();
+  });
+</script>
 ```
 
 ### Theming with tokens

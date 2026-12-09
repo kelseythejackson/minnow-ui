@@ -8,6 +8,17 @@ on a page that isn't HTTPS or localhost; the button then shows an alert icon and
 
 Specification and design decisions: [`copy-button.spec.md`](./copy-button.spec.md).
 
+```html
+<!-- example: hero -->
+<div
+  class="mn-split mn-nowrap mn-bg--raised mn-border mn-rounded--md mn-width--full"
+  style="padding: 0.375rem 0.375rem 0.375rem 1rem"
+>
+  <code>$ npm install minnow</code>
+  <minnow-copy-button value="npm install minnow" label="Copy install command"></minnow-copy-button>
+</div>
+```
+
 ## Usage
 
 With a bundler:
@@ -50,37 +61,14 @@ screen readers hear "Copied".
 
 ```html
 <!-- example: default -->
-<minnow-copy-button value="npm install minnow">Copy</minnow-copy-button>
-```
-
-### Copy from an element
-
-`from` takes the ID of an element on the page. The button copies its text, or the value of an
-`input`, `textarea`, `select`, or [`minnow-input`](/components/input/).
-
-```html
-<!-- example: from -->
-<pre id="cb-install"><code>npm install minnow</code></pre>
-<minnow-copy-button from="cb-install">Copy code</minnow-copy-button>
-```
-
-```html
-<!-- example: from-input -->
-<div class="mn-cluster mn-gap--3 mn-align--end">
-  <minnow-input
-    id="cb-link"
-    value="https://example.com/invite/4c7f"
-    readonly
-    style="flex: 1"
-    label="Share link"
-  >
-  </minnow-input>
-  <minnow-copy-button from="cb-link">Copy link</minnow-copy-button>
+<div class="mn-stack mn-gap--2 mn-border mn-rounded--md" style="padding: 1rem 1.25rem">
+  <strong>20% off your first berth</strong>
+  <div class="mn-cluster">
+    <code class="mn-text--lg">HARBOUR20</code>
+    <minnow-copy-button value="HARBOUR20">Copy code</minnow-copy-button>
+  </div>
 </div>
 ```
-
-The element must be in the same document or shadow root as the button. For an element anywhere
-else, set the `fromElement` property in script.
 
 ### Icon only
 
@@ -119,8 +107,146 @@ too, style the `status` part.
     font-size: 0.875em;
   }
 </style>
-<minnow-copy-button class="cb-visible" value="MINNOW-2026">Copy code</minnow-copy-button>
+<div class="mn-stack mn-gap--1">
+  <span class="mn-fg--subtle mn-text--sm">Wi-Fi password</span>
+  <div class="mn-cluster">
+    <code class="mn-text--lg">harbour-guest-24</code>
+    <minnow-copy-button class="cb-visible" value="harbour-guest-24">Copy</minnow-copy-button>
+  </div>
+</div>
 ```
+
+### Your own icons
+
+Replace any icon through its slot. Icons are decorative: the button hides them from screen
+readers, and they are sized with the text.
+
+```html
+<!-- example: icons -->
+<style>
+  .swatch {
+    inline-size: 2.5rem;
+    block-size: 2.5rem;
+    border-radius: var(--minnow-radius-control);
+    border: 1px solid var(--minnow-color-border-subtle);
+  }
+</style>
+<ul class="mn-reset-list mn-cluster mn-gap--6">
+  <li class="mn-cluster mn-gap--2">
+    <span class="swatch" style="background: #0f766e"></span>
+    <span class="mn-stack mn-gap--0">Tide <code class="mn-text--sm">#0F766E</code></span>
+    <minnow-copy-button value="#0F766E" label="Copy Tide, #0F766E">
+      <svg
+        slot="copy-icon"
+        viewBox="0 0 16 16"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+      >
+        <rect x="2.5" y="2.5" width="11" height="11" rx="2" />
+        <path d="M2.5 9.5h11" />
+      </svg>
+      <svg
+        slot="success-icon"
+        viewBox="0 0 16 16"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+      >
+        <path d="m3 8.5 3 3L13 5" />
+      </svg>
+    </minnow-copy-button>
+  </li>
+  <li class="mn-cluster mn-gap--2">
+    <span class="swatch" style="background: #e7d8b1"></span>
+    <span class="mn-stack mn-gap--0">Sand <code class="mn-text--sm">#E7D8B1</code></span>
+    <minnow-copy-button value="#E7D8B1" label="Copy Sand, #E7D8B1">
+      <svg
+        slot="copy-icon"
+        viewBox="0 0 16 16"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+      >
+        <rect x="2.5" y="2.5" width="11" height="11" rx="2" />
+        <path d="M2.5 9.5h11" />
+      </svg>
+      <svg
+        slot="success-icon"
+        viewBox="0 0 16 16"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+      >
+        <path d="m3 8.5 3 3L13 5" />
+      </svg>
+    </minnow-copy-button>
+  </li>
+  <li class="mn-cluster mn-gap--2">
+    <span class="swatch" style="background: #12324a"></span>
+    <span class="mn-stack mn-gap--0">Deep water <code class="mn-text--sm">#12324A</code></span>
+    <minnow-copy-button value="#12324A" label="Copy Deep water, #12324A">
+      <svg
+        slot="copy-icon"
+        viewBox="0 0 16 16"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+      >
+        <rect x="2.5" y="2.5" width="11" height="11" rx="2" />
+        <path d="M2.5 9.5h11" />
+      </svg>
+      <svg
+        slot="success-icon"
+        viewBox="0 0 16 16"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+      >
+        <path d="m3 8.5 3 3L13 5" />
+      </svg>
+    </minnow-copy-button>
+  </li>
+</ul>
+```
+
+### Copy from an element
+
+`from` takes the ID of an element on the page. The button copies its text, or the value of an
+`input`, `textarea`, `select`, or [`minnow-input`](/components/input/).
+
+```html
+<!-- example: from -->
+<div class="mn-bg--raised mn-border mn-rounded--md mn-width--full" style="position: relative">
+  <pre id="cb-install" style="margin: 0; padding: 1rem; overflow-x: auto"><code>&lt;script
+  type="module"
+  src="https://cdn.jsdelivr.net/npm/minnow/dist/cdn/autoloader.js"
+&gt;&lt;/script&gt;</code></pre>
+  <minnow-copy-button
+    from="cb-install"
+    style="position: absolute; inset-block-start: 0.5rem; inset-inline-end: 0.5rem"
+    >Copy code</minnow-copy-button
+  >
+</div>
+```
+
+```html
+<!-- example: from-input -->
+<div class="mn-cluster mn-gap--3 mn-align--end">
+  <minnow-input
+    id="cb-link"
+    value="https://example.com/invite/4c7f"
+    readonly
+    style="flex: 1"
+    label="Share link"
+  >
+  </minnow-input>
+  <minnow-copy-button from="cb-link">Copy link</minnow-copy-button>
+</div>
+```
+
+The element must be in the same document or shadow root as the button. For an element anywhere
+else, set the `fromElement` property in script.
 
 ### When copying fails
 
@@ -144,6 +270,19 @@ text and copy it."
 
 A disabled `<fieldset>` disables it too, like a native button.
 
+### In a toolbar
+
+Inside a [Toolbar](/components/toolbar/), a copy button matches the toolbar's buttons: no fill or
+edge until you hover it, 40px tall, and its icon after the label.
+
+```html
+<!-- example: toolbar -->
+<minnow-toolbar label="Share">
+  <minnow-button>Print</minnow-button>
+  <minnow-copy-button value="https://example.com/notes/42">Copy link</minnow-copy-button>
+</minnow-toolbar>
+```
+
 ### Translated messages
 
 `copied-label` and `error-label` change the announced text for one button; to translate every
@@ -160,35 +299,6 @@ when the button shows only an icon.
 >
   Copier
 </minnow-copy-button>
-```
-
-### Your own icons
-
-Replace any icon through its slot. Icons are decorative: the button hides them from screen
-readers, and they are sized with the text.
-
-```html
-<!-- example: icons -->
-<minnow-copy-button value="#121212">
-  <svg slot="copy-icon" viewBox="0 0 16 16" fill="currentColor">
-    <circle cx="8" cy="8" r="6" />
-  </svg>
-  <svg slot="success-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2">
-    <path d="m3 8.5 3 3L13 5" />
-  </svg>
-  Copy color
-</minnow-copy-button>
-```
-
-### Right-to-left
-
-The icon follows the reading direction.
-
-```html
-<!-- example: rtl -->
-<div dir="rtl" lang="ar">
-  <minnow-copy-button value="npm install minnow">انسخ الأمر</minnow-copy-button>
-</div>
 ```
 
 ### Theming with tokens

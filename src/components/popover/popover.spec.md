@@ -597,7 +597,7 @@ which cannot run screen readers. Every "Actual" and "Result" cell is for the hum
 ### Test page
 
 1. `npm install && npm run build`.
-2. `popover-example.html` in the repository root was generated on 2026-12-07 from the 13 examples
+2. `demos/popover-example.html` was generated on 2026-12-07 from the 13 examples
    in `popover.docs.md`, in order, plus a native baseline: a `popover="auto"` panel with
    `role="dialog"` opened by `popovertarget`. Each example has an `<h2>` ("Example: default");
    "Start here" and "End here" fields give Tab fixed ends; a Theme menu at the top switches light
@@ -618,7 +618,7 @@ which cannot run screen readers. Every "Actual" and "Result" cell is for the hum
      closed it at the popover's own `<p>`, so the panel was empty and its link was a stray Tab
      stop. The example now uses a `<div>`, and the docs' do / don't list warns about it.
 4. `python3 -m http.server 8000` from the repository root; open
-   `http://localhost:8000/popover-example.html` (on iOS, the computer's LAN address).
+   `http://localhost:8000/demos/popover-example.html` (on iOS, the computer's LAN address).
 
 ### How to read "Expected"
 
@@ -792,7 +792,7 @@ Defects and workarounds: <list, or "none">
 - JSDoc complete on `popover.ts`: the `open`, `for`, `label`, and `placement` attributes, the `trigger` property, `show()` / `hide()` / `toggle()` / `focus()`, the four `@fires` with their detail types (`cause` included), the `heading` and default slots, the `base`, `header`, and `body` parts, and 13 `@cssprop`. `custom-elements.json` regenerated (additions only).
 - `popover.docs.md` written: usage, when to pick Popover over Tooltip, Dialog, Disclosure, or Menu Button, plain-HTML setup, 13 runnable examples (filter panel, toggletip, share panel, native trigger, placement, events, keep open for one cause, opening from code, long content, inside a dialog, narrow screens, right-to-left, theming with tokens), keyboard table, API, accessibility notes, known limits (WebKit Tab order for slotted content, Firefox right-to-left mirroring, no invoker attributes), and do / don't.
 - Docs site: Popover moved from `planned` to `components` (Overlays, after Tooltip) in `site/src/data/components.mjs`; the page builds (`npm run docs:build`) and, in the dev server, all 16 popovers link to their triggers (`aria-expanded="false"`), the filter panel opens with focus on its first checkbox and Escape returns focus to the trigger, and the console shows no errors.
-- `popover-example.html` (repository root): the Stage 9 test page built from the docs examples, with a native `popovertarget` baseline.
+- `demos/popover-example.html`: the Stage 9 test page built from the docs examples, with a native `popovertarget` baseline.
 - `npm run lint`, `npm run typecheck`, `npm test` (three engines), `npm run check:types`, and `npm run check:cdn` pass.
 
 ## Amendment P1 (2026-12-07): placement words

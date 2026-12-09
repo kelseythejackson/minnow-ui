@@ -10,6 +10,31 @@ keeps to one open at a time.
 
 Specification and design decisions: [`accordion.spec.md`](./accordion.spec.md).
 
+```html
+<!-- example: hero -->
+<section class="mn-stack mn-gap--2 mn-width--full">
+  <h3 style="margin: 0">Shipping and returns</h3>
+  <minnow-accordion heading-level="4">
+    <minnow-accordion-item open>
+      <span slot="summary">How long does shipping take?</span>
+      <p>Orders ship in 2–3 working days. Tracking arrives by email.</p>
+    </minnow-accordion-item>
+    <minnow-accordion-item>
+      <span slot="summary">Can I return an item?</span>
+      <p>Yes, free of charge within 30 days.</p>
+    </minnow-accordion-item>
+    <minnow-accordion-item>
+      <span slot="summary">Do you ship abroad?</span>
+      <p>We ship across Europe and to the United States. Duties are shown at checkout.</p>
+    </minnow-accordion-item>
+    <minnow-accordion-item>
+      <span slot="summary">Can I change my order?</span>
+      <p>Until it ships. Reply to your order email and we’ll update it.</p>
+    </minnow-accordion-item>
+  </minnow-accordion>
+</section>
+```
+
 ## Usage
 
 With a bundler:
@@ -75,6 +100,26 @@ to use: they can compare sections without losing their place.
 </minnow-accordion>
 ```
 
+### Icon at the start
+
+The icon sits at the end of each header by default. Set `icon-placement="start"` to put it
+before the title: the icons then line up in a column, which suits sidebars and tree-style
+navigation. An item's own `icon-placement` wins over its accordion's.
+
+```html
+<!-- example: icon-placement -->
+<minnow-accordion icon-placement="start">
+  <minnow-accordion-item open>
+    <span slot="summary">Getting started</span>
+    <p>Install, then import the components you use.</p>
+  </minnow-accordion-item>
+  <minnow-accordion-item>
+    <span slot="summary">Theming</span>
+    <p>Tokens first, then parts.</p>
+  </minnow-accordion-item>
+</minnow-accordion>
+```
+
 ### Open from the start
 
 Add `open` to an item to show it when the page loads.
@@ -101,20 +146,32 @@ when people may want to compare them.
 
 ```html
 <!-- example: exclusive -->
-<minnow-accordion exclusive>
-  <minnow-accordion-item open>
-    <span slot="summary">Pay by card</span>
-    <p>Visa, Mastercard, and American Express.</p>
-  </minnow-accordion-item>
-  <minnow-accordion-item>
-    <span slot="summary">Pay by bank transfer</span>
-    <p>We email the details after you order.</p>
-  </minnow-accordion-item>
-  <minnow-accordion-item>
-    <span slot="summary">Pay on delivery</span>
-    <p>Cash or card, to the courier.</p>
-  </minnow-accordion-item>
-</minnow-accordion>
+<section class="mn-stack mn-gap--2 mn-width--full">
+  <h3 style="margin: 0">Payment</h3>
+  <minnow-accordion exclusive heading-level="4">
+    <minnow-accordion-item open>
+      <span slot="summary">Pay by card</span>
+      <div class="mn-stack mn-gap--3">
+        <p>Visa, Mastercard, and American Express. You enter your card on the next screen.</p>
+        <div><minnow-button variant="primary">Continue</minnow-button></div>
+      </div>
+    </minnow-accordion-item>
+    <minnow-accordion-item>
+      <span slot="summary">Pay by bank transfer</span>
+      <div class="mn-stack mn-gap--3">
+        <p>We email the bank details after you order. Your berth is held for three days.</p>
+        <div><minnow-button variant="primary">Continue</minnow-button></div>
+      </div>
+    </minnow-accordion-item>
+    <minnow-accordion-item>
+      <span slot="summary">Pay at the harbour office</span>
+      <div class="mn-stack mn-gap--3">
+        <p>Cash or card when you check in, before 18:00.</p>
+        <div><minnow-button variant="primary">Continue</minnow-button></div>
+      </div>
+    </minnow-accordion-item>
+  </minnow-accordion>
+</section>
 ```
 
 ### Heading level
@@ -167,49 +224,67 @@ belong to the form and are submitted with it.
 
 ```html
 <!-- example: form -->
-<form onsubmit="event.preventDefault()">
+<form
+  class="mn-stack mn-gap--3 mn-align--stretch mn-nowrap mn-width--full"
+  onsubmit="event.preventDefault()"
+>
   <minnow-accordion>
-    <minnow-accordion-item open>
-      <span slot="summary">Personal information</span>
+    <minnow-accordion-item>
+      <span slot="summary"
+        >1. Personal information
+        <span class="mn-fg--subtle mn-text--sm mn-weight--normal"
+          >Done · Ada Moreno, ada@example.com</span
+        ></span
+      >
       <div class="mn-stack">
-        <minnow-input name="name" autocomplete="name" label="Name"></minnow-input>
-        <minnow-input name="email" type="email" autocomplete="email" label="Email"></minnow-input>
+        <minnow-input
+          name="name"
+          autocomplete="name"
+          value="Ada Moreno"
+          label="Name"
+        ></minnow-input>
+        <minnow-input
+          name="email"
+          type="email"
+          autocomplete="email"
+          value="ada@example.com"
+          label="Email"
+        ></minnow-input>
+      </div>
+    </minnow-accordion-item>
+    <minnow-accordion-item open>
+      <span slot="summary">2. Delivery</span>
+      <div class="mn-stack">
+        <minnow-input
+          name="street"
+          autocomplete="street-address"
+          value="14 Quay Street"
+          label="Street"
+        ></minnow-input>
+        <minnow-input
+          name="town"
+          autocomplete="address-level2"
+          value="Penzance"
+          label="Town"
+        ></minnow-input>
+        <div>
+          <minnow-button variant="primary" type="submit">Continue to payment</minnow-button>
+        </div>
       </div>
     </minnow-accordion-item>
     <minnow-accordion-item>
-      <span slot="summary">Shipping address</span>
-      <div class="mn-stack">
-        <minnow-input name="street" autocomplete="street-address" label="Street"></minnow-input>
-        <minnow-input name="city" autocomplete="address-level2" label="City"></minnow-input>
-      </div>
+      <span slot="summary"
+        >3. Payment
+        <span class="mn-fg--subtle mn-text--sm mn-weight--normal">Not started</span></span
+      >
+      <p>Finish the delivery step first.</p>
     </minnow-accordion-item>
   </minnow-accordion>
-  <p><minnow-button type="submit">Continue</minnow-button></p>
 </form>
 ```
 
 When a section holds a required field, keep it open, or open it in code when the field is
 invalid: people can't fix a field they can't see.
-
-### Icon at the start
-
-The icon sits at the end of each header by default. Set `icon-placement="start"` to put it
-before the title: the icons then line up in a column, which suits sidebars and tree-style
-navigation. An item's own `icon-placement` wins over its accordion's.
-
-```html
-<!-- example: icon-placement -->
-<minnow-accordion icon-placement="start">
-  <minnow-accordion-item open>
-    <span slot="summary">Getting started</span>
-    <p>Install, then import the components you use.</p>
-  </minnow-accordion-item>
-  <minnow-accordion-item>
-    <span slot="summary">Theming</span>
-    <p>Tokens first, then parts.</p>
-  </minnow-accordion-item>
-</minnow-accordion>
-```
 
 ### Nested
 
@@ -238,27 +313,6 @@ line up.
     <p>Email only.</p>
   </minnow-accordion-item>
 </minnow-accordion>
-```
-
-### Right-to-left
-
-The accordion mirrors with the page: the icons move to the left end of each header and point left
-when closed.
-
-```html
-<!-- example: rtl -->
-<div dir="rtl" lang="ar">
-  <minnow-accordion>
-    <minnow-accordion-item open>
-      <span slot="summary">الشحن</span>
-      <p>يُشحن الطلب خلال يومين إلى ثلاثة أيام عمل.</p>
-    </minnow-accordion-item>
-    <minnow-accordion-item>
-      <span slot="summary">الإرجاع</span>
-      <p>إرجاع مجاني خلال ثلاثين يوماً.</p>
-    </minnow-accordion-item>
-  </minnow-accordion>
-</div>
 ```
 
 ### Theming with tokens

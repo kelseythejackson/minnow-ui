@@ -792,7 +792,10 @@ export const components = [
     native: 'None',
     forms: 'None; fields in panels belong to the page form',
     keys: [
-      [['Right', 'Left'], 'Next and previous tab, wrapping; selects it unless manual'],
+      [
+        ['Right', 'Left'],
+        'Next and previous tab, wrapping (swapped in right-to-left); selects it unless manual',
+      ],
       [['Down', 'Up'], 'The same, when vertical'],
       [['Home', 'End'], 'First and last tab'],
       [['Enter', 'Space'], 'Selects the focused tab (manual activation)'],

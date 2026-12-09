@@ -14,13 +14,13 @@ import { textFieldStyles } from '../../internal/text-field.styles.js';
  * while the list is open.
  *
  * The list is Select's: a raised popup under the field (anchored popup, start-aligned, as wide
- * as the field, scrolling), with options at least 24px tall, the active option a tinted
- * background with a bar at its inline-start edge (not color alone), disabled options in the
+ * as the field, scrolling), with options at least 24px tall, the active option a solid
+ * highlight in the action colors (3:1 or more, not color alone), disabled options in the
  * disabled color, and group headings small and subtle. Hover outlines an option without moving
  * the active one. The results status is visually hidden.
  *
  * Forced colors: the list's edge CanvasText and no shadow; the active option Highlight /
- * HighlightText with the bar in HighlightText; disabled options GrayText.
+ * HighlightText; disabled options GrayText.
  */
 const tokens = css`
   :host {
@@ -199,20 +199,10 @@ const own = css`
     }
   }
 
+  /* The active option: a solid highlight in the action colors, 3:1 or more against the list. */
   [part~='option-active'] {
-    background-color: var(--minnow-combobox-option-bg-active, var(--minnow-color-selected-bg));
-    color: var(--minnow-combobox-option-fg-active, var(--minnow-color-selected-fg));
-  }
-
-  /* The indicator bar: inset from the option's block edges, rounded, at inline-start. */
-  [part~='option-active']::before {
-    content: '';
-    position: absolute;
-    inset-block: var(--minnow-space-2);
-    inset-inline-start: var(--minnow-space-0);
-    inline-size: var(--minnow-combobox-option-indicator-width, var(--minnow-indicator-width));
-    border-radius: var(--minnow-radius-full);
-    background-color: var(--minnow-combobox-option-indicator-color, var(--minnow-color-action-bg));
+    background-color: var(--minnow-combobox-option-bg-active, var(--minnow-color-action-bg));
+    color: var(--minnow-combobox-option-fg-active, var(--minnow-color-action-fg));
   }
 
   [part~='option-disabled'] {
@@ -236,7 +226,6 @@ const own = css`
     :host {
       --minnow-combobox-option-bg-active: Highlight;
       --minnow-combobox-option-fg-active: HighlightText;
-      --minnow-combobox-option-indicator-color: HighlightText;
       --minnow-combobox-listbox-border-color: CanvasText;
       --minnow-combobox-listbox-shadow: none;
     }

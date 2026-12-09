@@ -561,6 +561,34 @@ kbd {
   border-block-end: 0;
 }
 
+/* On wide screens the sidebar, the content, and "On this page" are one block at most
+   --docs-layout-max wide, centered in the window: the extra width becomes equal margins at both
+   outer edges (--docs-layout-gutter), not a gap between the sidebar and the content. The header's
+   contents line up with the same edges. The sidebar is a fixed pane, so it is moved in by the
+   gutter; "On this page" sits at the end of the main frame, which stops a gutter short. */
+@media (min-width: 50rem) {
+  :root {
+    --docs-layout-max: 90rem;
+    --docs-layout-gutter: max(0px, (100vw - var(--docs-layout-max)) / 2);
+  }
+
+  .header {
+    padding-inline: calc(var(--sl-nav-pad-x) + var(--docs-layout-gutter));
+  }
+
+  :root[data-has-sidebar] {
+    --sl-content-inline-start: calc(var(--sl-sidebar-width) + var(--docs-layout-gutter));
+  }
+
+  .sidebar-pane {
+    inset-inline-start: var(--docs-layout-gutter);
+  }
+
+  [data-has-sidebar] .main-frame {
+    padding-inline-end: var(--docs-layout-gutter);
+  }
+}
+
 /* No rule between a component page's header and its content (Figma has none), and 28px from
    the header to the first section. */
 .main-pane:has(.docs-page-header) .content-panel:has(.docs-page-header) {
@@ -570,6 +598,12 @@ kbd {
 .main-pane:has(.docs-page-header) .content-panel + .content-panel {
   padding-block-start: 1.75rem;
   border-block-start: 0;
+}
+
+/* The header's search on pages without a sidebar (Header.astro): only its dialog shows, opened by
+   the home page's search button or the keyboard shortcut. */
+.docs-header__search site-search > button[data-open-modal] {
+  display: none;
 }
 
 .docs-header {
@@ -589,14 +623,14 @@ kbd {
   white-space: nowrap;
 }
 
+/* A <minnow-badge>, themed through its tokens to keep the header's outlined look. */
 .docs-header__badge {
-  padding: 0.0625rem 0.5rem 0.125rem;
-  border: 1px solid var(--minnow-color-border-subtle);
-  border-radius: var(--minnow-radius-control);
-  background-color: var(--minnow-color-surface);
-  font-size: 0.8125rem;
-  line-height: 1.5;
-  color: var(--minnow-color-text-subtle);
+  --minnow-badge-bg: var(--minnow-color-surface);
+  --minnow-badge-fg: var(--minnow-color-text-subtle);
+  --minnow-badge-border-color: var(--minnow-color-border-subtle);
+  --minnow-badge-radius: var(--minnow-radius-control);
+  --minnow-badge-padding-inline: var(--minnow-space-2);
+  --minnow-badge-font-weight: 400;
 }
 
 .docs-header__nav {
@@ -814,7 +848,7 @@ kbd {
   font-weight: 600;
 }
 
-.docs-sidebar__item .sl-badge {
+.docs-sidebar__item minnow-badge {
   margin-inline-start: auto;
 }
 
@@ -831,51 +865,15 @@ kbd {
   }
 }
 
-/* Component page header: a raised panel with a dot texture, the text, and the drawing on a
-   surface card. */
+/* Component page header (PageTitle.astro): crumb, title, the tag with badges, the lead. */
 .docs-page-header {
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 32.5rem) auto;
-  justify-content: space-between;
-  align-items: start;
-  gap: 2rem;
-  /* With the content panel's 1.5rem, the frame's 32px below the top bar. */
-  margin-block-start: 0.5rem;
-  /* Figma: the drawing card 30px from the top and inline end, 18px from the bottom; the text
-     40px in from the top and inline start (the text block adds the last 10px). */
-  padding: 1.875rem 1.875rem 1.125rem 2.5rem;
-  overflow: hidden;
-  border-radius: 1rem;
-  background-color: var(--minnow-color-surface-raised);
-}
-
-.docs-page-header__dots {
-  position: absolute;
-  inset: 0;
-  color: var(--docs-dot);
-  pointer-events: none;
-}
-
-.docs-page-header__dots svg {
-  display: block;
-  inline-size: 64.5rem;
-  block-size: 16.25rem;
-}
-
-.docs-page-header__text,
-.docs-page-header__art {
-  position: relative;
-}
-
-.docs-page-header__text {
   display: flex;
   flex-direction: column;
-  gap: 0.625rem;
-  padding-block-start: 0.625rem;
+  gap: 0.75rem;
+  margin-block-start: 0.5rem;
 }
 
-.docs-page-header__text > * {
+.docs-page-header > * {
   margin: 0;
 }
 
@@ -887,101 +885,164 @@ kbd {
 
 .docs-page-header h1#_top {
   margin: 0;
-  font-size: 3.5rem;
+  font-size: 3rem;
   font-weight: 700;
-  line-height: 1.05;
+  line-height: 1.1;
   letter-spacing: -0.02em;
   color: var(--minnow-color-text);
-}
-
-.docs-page-header__summary {
-  font-size: 1.0625rem;
-  line-height: 1.5;
-  color: var(--minnow-color-text-subtle);
 }
 
 .docs-page-header__meta {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.25rem 0.75rem;
-  margin: 0;
+  gap: 0.5rem;
   font-size: 0.875rem;
   line-height: 1.5;
   color: var(--minnow-color-text-subtle);
 }
 
-/* The status pill: a link to what each status means (Get started, Component status). */
-.docs-status {
+.docs-page-header__tag {
+  padding: 0;
+  background: none;
+  font-size: 0.9375rem;
+  color: var(--minnow-color-text-subtle);
+}
+
+.docs-page-header__pill {
   display: inline-flex;
   align-items: center;
   min-block-size: 1.5rem;
   padding-inline: 0.625rem;
-  border: 1px solid var(--_status-border);
-  border-radius: 999px;
-  background-color: var(--_status-bg);
-  color: var(--_status-fg);
-  font-weight: 600;
+  border: 1px solid var(--minnow-color-border-subtle);
+  border-radius: var(--minnow-radius-full);
+  font-weight: var(--minnow-font-weight-medium);
+  color: var(--minnow-color-text);
+}
+
+.docs-page-header__summary {
+  max-inline-size: 48rem;
+  font-size: 1.25rem;
+  line-height: 1.5;
+  color: var(--minnow-color-text);
+}
+
+.docs-page-header__aliases {
+  font-size: 0.875rem;
+  color: var(--minnow-color-text-subtle);
+}
+
+/* The status pill: a link to what each status means (Get started, Component status), around a
+   <minnow-badge> whose `variant` gives the tone. The badge's text isn't underlined by the link
+   (it's in a shadow root inside an inline-flex box), so hover underlines it through its part. */
+.docs-status {
+  display: inline-flex;
+  border-radius: var(--minnow-radius-full);
   text-decoration: none;
 }
 
-.docs-status:hover {
+.docs-status minnow-badge {
+  --minnow-badge-font-size: 1em;
+  /* 22px of text inside the 1px edge: a 24px pill, the old minimum (WCAG 2.5.8). */
+  --minnow-badge-line-height: 1.375rem;
+  --minnow-badge-font-weight: 600;
+  --minnow-badge-padding-inline: 0.625rem;
+}
+
+.docs-status minnow-badge[variant='success'] {
+  --minnow-badge-border-color: var(--minnow-color-success-border);
+}
+
+.docs-status minnow-badge[variant='info'] {
+  --minnow-badge-border-color: var(--minnow-color-info-border);
+}
+
+.docs-status minnow-badge[variant='warning'] {
+  --minnow-badge-border-color: var(--minnow-color-warning-border);
+}
+
+.docs-status minnow-badge[variant='danger'] {
+  --minnow-badge-border-color: var(--minnow-color-danger-border);
+}
+
+.docs-status:hover minnow-badge::part(base) {
   text-decoration: underline;
 }
 
-.docs-status--stable {
-  --_status-bg: var(--minnow-color-success-bg);
-  --_status-fg: var(--minnow-color-success-fg);
-  --_status-border: var(--minnow-color-success-border);
+/* Component page sections (sync-content.mjs): the contract table, closed "more" rows, API tables
+   with one set of column widths, and the history line. */
+.sl-markdown-content .docs-more-list {
+  border-block-start: 1px solid var(--minnow-color-border-subtle);
 }
 
-.docs-status--beta {
-  --_status-bg: var(--minnow-color-info-bg);
-  --_status-fg: var(--minnow-color-info-fg);
-  --_status-border: var(--minnow-color-info-border);
+.sl-markdown-content .docs-more {
+  display: block;
+  margin: 0;
+  border-block-end: 1px solid var(--minnow-color-border-subtle);
+  --minnow-disclosure-button-inline-size: 100%;
+  --minnow-disclosure-radius: 0;
+  --minnow-disclosure-padding-block: var(--minnow-space-3);
+  --minnow-disclosure-padding-inline: 0;
+  --minnow-disclosure-content-padding: 0 0 var(--minnow-space-4);
 }
 
-.docs-status--experimental {
-  --_status-bg: var(--minnow-color-warning-bg);
-  --_status-fg: var(--minnow-color-warning-fg);
-  --_status-border: var(--minnow-color-warning-border);
+.sl-markdown-content .docs-more > :not([slot]) {
+  margin-block: 0.75rem 0;
 }
 
-.docs-status--deprecated {
-  --_status-bg: var(--minnow-color-danger-bg);
-  --_status-fg: var(--minnow-color-danger-fg);
-  --_status-border: var(--minnow-color-danger-border);
+.sl-markdown-content .docs-more--api {
+  border-block-start: 0;
 }
 
-.docs-page-header__art {
-  padding: 1rem;
-  border-radius: 1rem;
-  background-color: var(--minnow-color-surface);
+.sl-markdown-content .docs-api table {
+  table-layout: fixed;
 }
 
-.docs-page-header__art .docs-illustration {
-  inline-size: 16.875rem;
-  max-inline-size: none;
+.sl-markdown-content .docs-api--two :is(th, td):first-child {
+  inline-size: 38%;
 }
 
-/* The drawing needs the frame's width; in a narrower column the header is text only. */
-.docs-page-header-wrap {
-  container-type: inline-size;
+.sl-markdown-content .docs-api--three :is(th, td):first-child {
+  inline-size: 30%;
 }
 
-@container (max-width: 44rem) {
-  .docs-page-header {
-    grid-template-columns: minmax(0, 1fr);
-    padding: 1.5rem;
-  }
+.sl-markdown-content .docs-api--three :is(th, td):last-child {
+  inline-size: 5.5rem;
+  text-align: center;
+}
 
-  .docs-page-header__art {
-    display: none;
-  }
+.sl-markdown-content .docs-api td {
+  overflow-wrap: anywhere;
+}
 
-  .docs-page-header h1#_top {
-    font-size: 2.5rem;
-  }
+.docs-api__fact {
+  font-size: 0.8125rem;
+  color: var(--minnow-color-text-subtle);
+}
+
+.sl-markdown-content .docs-import {
+  margin-block-start: 0.75rem;
+  --minnow-tab-panel-padding: 0;
+}
+
+/* Starlight spaces each element after another; the tabs sit in one row, so none of them is. */
+.sl-markdown-content .docs-import > minnow-tab {
+  margin-block-start: 0;
+}
+
+.sl-markdown-content .docs-import minnow-tab-panel > * {
+  margin-block-start: 0.75rem;
+}
+
+.sl-markdown-content .docs-history {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.75rem;
+  margin-block-start: 3rem;
+  padding: 1rem 1.25rem;
+  border-radius: var(--minnow-radius-lg);
+  background-color: var(--minnow-color-surface-raised);
+  font-size: 0.9375rem;
 }
 
 /* ---------- Tables: quiet rules, no zebra ---------- */
@@ -1018,8 +1079,13 @@ kbd {
   overflow-wrap: anywhere;
 }
 
-.minnow-table-scroll {
-  overflow-x: auto;
+/* <minnow-table> (SupportMatrix, TokenTable) is the scroll container. Starlight makes every
+   content table a block-level scroller of its own, which would leave the component's container
+   nothing to scroll, so give the table its table layout back. Starlight's cell padding and
+   borders still win over the component's zero-specificity styles. */
+.sl-markdown-content minnow-table > table {
+  display: table;
+  overflow: visible;
 }
 
 .minnow-matrix td[data-recorded='false'] {
@@ -1067,50 +1133,75 @@ kbd {
   color: var(--sl-color-gray-3);
 }
 
-/* ---------- Live examples: full width, the canvas sits directly on its code block ---------- */
-.minnow-example {
+/* ---------- Live examples: the canvas, then a bar with Code, right to left, and Copy ---------- */
+.sl-markdown-content .minnow-example {
   margin-block: 1.5rem 0;
   border: 1px solid var(--minnow-color-border-subtle);
-  border-block-end: 0;
-  border-start-start-radius: var(--minnow-radius-popup);
-  border-start-end-radius: var(--minnow-radius-popup);
-  overflow: hidden;
-}
-
-.minnow-example + .expressive-code {
-  margin-block-start: 0;
-}
-
-.minnow-example + .expressive-code .frame pre {
-  border-start-start-radius: 0;
-  border-start-end-radius: 0;
-}
-
-/* The example's source: a "Code" disclosure (closed by default) that closes the canvas's box;
-   open, the code block fills it edge to edge. */
-.minnow-example + .minnow-example__code {
-  display: block;
-  margin-block-start: 0;
-  border: 1px solid var(--minnow-color-border-subtle);
-  border-end-start-radius: var(--minnow-radius-popup);
-  border-end-end-radius: var(--minnow-radius-popup);
+  border-radius: var(--minnow-radius-popup);
   overflow: hidden;
   background-color: var(--minnow-color-surface);
-  --minnow-disclosure-button-inline-size: 100%;
-  --minnow-disclosure-radius: 0;
-  --minnow-disclosure-padding-block: var(--minnow-space-2);
-  --minnow-disclosure-padding-inline: var(--minnow-space-4);
-  --minnow-disclosure-content-padding: 0;
 }
 
-.minnow-example__code > * {
+/* The bar's items in one row: the disclosure's button, the tools, then (when open) the code on
+   a row of its own. The disclosure and its base part are display: contents so its button and
+   content are the row's items. */
+.sl-markdown-content .minnow-example__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
   margin: 0;
+  padding: var(--minnow-space-1) var(--minnow-space-2);
+  border-block-start: 1px solid var(--minnow-color-border-subtle);
+}
+
+.minnow-example__code,
+.minnow-example__code::part(base) {
+  display: contents;
+}
+
+.minnow-example__code {
+  --minnow-disclosure-radius: var(--minnow-radius-control);
+  --minnow-disclosure-padding-block: var(--minnow-space-1);
+  --minnow-disclosure-padding-inline: var(--minnow-space-2);
+  --minnow-disclosure-content-padding: 0;
+  --minnow-disclosure-icon-size: 1rem;
+}
+
+.minnow-example__code::part(content) {
+  order: 2;
+  /* Edge to edge: the bar's inline padding is pulled back on both sides. */
+  flex-basis: calc(100% + 2 * var(--minnow-space-2));
+  margin-inline: calc(-1 * var(--minnow-space-2));
+  margin-block-end: calc(-1 * var(--minnow-space-1));
+}
+
+.sl-markdown-content .minnow-example__code .expressive-code {
+  margin: var(--minnow-space-1) 0 0;
 }
 
 .minnow-example__code .expressive-code .frame pre {
   border: 0;
   border-block-start: 1px solid var(--minnow-color-border-subtle);
   border-radius: 0;
+}
+
+.minnow-example__tools {
+  order: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--minnow-space-1);
+}
+
+/* Quiet tools: no fill until hovered; the pressed switch keeps Button's pressed look. */
+.minnow-example__tool {
+  --minnow-button-bg: transparent;
+  --minnow-button-fg: var(--minnow-color-text);
+  --minnow-button-bg-hover: var(--minnow-color-surface-hover);
+  --minnow-button-bg-active: var(--minnow-color-surface-hover);
+  --minnow-copy-button-bg: transparent;
+  --minnow-copy-button-bg-hover: var(--minnow-color-surface-hover);
+  --minnow-copy-button-fg: var(--minnow-color-text);
 }
 
 /* Every top-level item in an example gets its own full-width row (stacked, stretched). */
@@ -1213,4 +1304,315 @@ kbd {
   clip-path: inset(50%);
   white-space: nowrap;
   border: 0;
+}
+
+/* Changelog (generated by sync-content.mjs; key and filters in ChangelogTools.astro). */
+.docs-cl-tools {
+  display: grid;
+  gap: 1.25rem;
+  margin-block: 1.5rem 0.5rem;
+}
+
+.docs-cl-key {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.25rem;
+  padding: 0.625rem 1rem;
+  border: 1px solid var(--minnow-color-border-subtle);
+  border-radius: var(--minnow-radius-md);
+  font-size: 0.8125rem;
+  color: var(--minnow-color-text-subtle);
+}
+
+.docs-cl-key__title {
+  margin: 0;
+  font-weight: var(--minnow-font-weight-strong);
+  color: var(--minnow-color-text);
+}
+
+.docs-cl-key ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.docs-cl-key li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  margin: 0;
+}
+
+.docs-cl-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.docs-cl-filters[hidden],
+.docs-cl-empty[hidden],
+.docs-cl-version[hidden],
+.docs-cl-group[hidden],
+.sl-markdown-content .docs-cl-entry[hidden],
+.docs-cl-chips > li[hidden] {
+  display: none;
+}
+
+/* Radios drawn as one segmented control; each keeps its native focus and keys. */
+.docs-cl-segmented {
+  display: inline-flex;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.docs-cl-segmented label {
+  position: relative;
+  display: inline-flex;
+}
+
+.docs-cl-segmented input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.docs-cl-segmented label > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-block-size: 2.25rem;
+  padding-inline: 0.75rem;
+  border: 1px solid var(--minnow-color-border);
+  margin-inline-start: -1px;
+  font-size: 0.875rem;
+  font-weight: var(--minnow-font-weight-medium);
+  color: var(--minnow-color-text);
+  background: var(--minnow-color-surface);
+}
+
+.docs-cl-segmented label:first-of-type > span {
+  margin-inline-start: 0;
+  border-start-start-radius: var(--minnow-radius-control);
+  border-end-start-radius: var(--minnow-radius-control);
+}
+
+.docs-cl-segmented label:last-of-type > span {
+  border-start-end-radius: var(--minnow-radius-control);
+  border-end-end-radius: var(--minnow-radius-control);
+}
+
+.docs-cl-segmented input:hover + span {
+  background: var(--minnow-color-surface-hover);
+}
+
+.docs-cl-segmented input:checked + span {
+  position: relative;
+  border-color: var(--minnow-color-surface-inverse);
+  background: var(--minnow-color-surface-inverse);
+  color: var(--minnow-color-text-inverse);
+}
+
+.docs-cl-segmented input:focus-visible + span {
+  position: relative;
+  z-index: 1;
+  outline: var(--minnow-focus-ring-width) solid var(--minnow-focus-ring-color);
+  outline-offset: var(--minnow-focus-ring-offset);
+}
+
+.docs-cl-segmented__count {
+  font-weight: var(--minnow-font-weight-normal);
+  opacity: 0.75;
+}
+
+.docs-cl-component {
+  min-inline-size: 12rem;
+}
+
+.docs-cl-empty {
+  margin: 0;
+  color: var(--minnow-color-text-subtle);
+}
+
+/* A version: its heading, a count line, then one section per type. */
+.docs-cl-version {
+  margin-block-start: 2.5rem;
+}
+
+.sl-markdown-content .docs-cl-version-meta {
+  margin-block-start: 0.375rem;
+  font-size: 0.875rem;
+  color: var(--minnow-color-text-subtle);
+}
+
+.docs-cl-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 0.625rem;
+  margin-block-start: 2rem;
+  padding-block-start: 1.5rem;
+  border-block-start: 1px solid var(--minnow-color-border-subtle);
+}
+
+.docs-cl-group > * {
+  margin-block-start: 0;
+}
+
+.sl-markdown-content .docs-cl-count {
+  display: inline-flex;
+  align-items: center;
+  min-inline-size: 1.5rem;
+  padding: 0 0.5rem;
+  border-radius: var(--minnow-radius-full);
+  background: var(--minnow-color-surface-raised);
+  font-size: 0.75rem;
+  line-height: 1.5rem;
+  justify-content: center;
+  color: var(--minnow-color-text-subtle);
+}
+
+.sl-markdown-content .docs-cl-note {
+  font-size: 0.8125rem;
+  color: var(--minnow-color-text-subtle);
+}
+
+.sl-markdown-content .docs-cl-list {
+  flex-basis: 100%;
+  display: grid;
+  gap: 1.25rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Breaking changes sit in a box, open, so nobody upgrades past them. */
+.docs-cl-group--breaking {
+  padding: 1.25rem 1.5rem 1.5rem;
+  border: 1px solid var(--minnow-color-text);
+  border-radius: var(--minnow-radius-lg);
+  background: var(--minnow-color-surface-raised);
+}
+
+.sl-markdown-content .docs-cl-entry {
+  display: grid;
+  grid-template-columns: 1rem minmax(0, 1fr);
+  column-gap: 0.75rem;
+  margin: 0;
+}
+
+.sl-markdown-content .docs-cl-entry > .docs-cl-body {
+  margin: 0;
+}
+
+.sl-markdown-content .docs-cl-entry > .docs-cl-icon {
+  margin-block-start: 0.3rem;
+  color: var(--minnow-color-text-subtle);
+}
+
+.docs-cl-group--breaking .docs-cl-icon {
+  color: var(--minnow-color-text);
+}
+
+.sl-markdown-content .docs-cl-summary {
+  margin: 0;
+  color: var(--minnow-color-text);
+}
+
+.sl-markdown-content .docs-cl-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 0.5rem;
+  margin-block-start: 0.375rem;
+}
+
+.sl-markdown-content .docs-cl-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sl-markdown-content .docs-cl-chips > li {
+  margin: 0;
+}
+
+.sl-markdown-content .docs-cl-chip {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 1.5rem;
+  padding-inline: 0.5rem;
+  border: 1px solid var(--minnow-color-border);
+  border-radius: var(--minnow-radius-full);
+  background: var(--minnow-color-surface);
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: var(--minnow-font-weight-medium);
+  color: var(--minnow-color-text);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.sl-markdown-content .docs-cl-chip:hover {
+  background: var(--minnow-color-surface-hover);
+}
+
+.sl-markdown-content .docs-cl-chip:focus-visible {
+  outline: var(--minnow-focus-ring-width) solid var(--minnow-focus-ring-color);
+  outline-offset: var(--minnow-focus-ring-offset);
+}
+
+/* The disclosure's button sits in the row after the chips; its content takes a row of its own. */
+.docs-cl-details,
+.docs-cl-details::part(base) {
+  display: contents;
+}
+
+.docs-cl-details {
+  --minnow-disclosure-font-weight: var(--minnow-font-weight-normal);
+  --minnow-disclosure-padding-inline: 0.375rem;
+  --minnow-disclosure-padding-block: 0;
+  --minnow-disclosure-gap: 0.25rem;
+  --minnow-disclosure-icon-size: 0.875rem;
+  --minnow-disclosure-content-padding: 0;
+  --minnow-disclosure-fg: var(--minnow-color-text-subtle);
+}
+
+.docs-cl-details::part(button) {
+  font-size: 0.8125rem;
+}
+
+.docs-cl-details::part(content) {
+  flex-basis: 100%;
+}
+
+.sl-markdown-content .docs-cl-details-body {
+  margin-block-start: 0.5rem;
+  font-size: 0.875rem;
+  color: var(--minnow-color-text-subtle);
+}
+
+.docs-cl-details-body > :first-child {
+  margin-block-start: 0;
+}
+
+.sl-markdown-content .docs-cl-more {
+  margin-block-start: 1.25rem;
+  margin-inline-start: 1.75rem;
+}
+
+.docs-cl-more[hidden] {
+  display: none;
 }

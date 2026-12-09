@@ -12,6 +12,28 @@ why a file wasn't added.
 Specification and design decisions: [`file-upload.spec.md`](./file-upload.spec.md). Visual
 specification: [`file-upload.visual.md`](./file-upload.visual.md).
 
+```html
+<!-- example: hero -->
+<form
+  class="mn-stack mn-gap--3 mn-align--stretch mn-nowrap mn-border mn-rounded--md mn-width--full"
+  style="padding: 1rem 1.25rem"
+  onsubmit="event.preventDefault()"
+>
+  <strong>Report a problem</strong>
+  <minnow-input name="subject" value="Broken cleat on berth B12" label="Subject"></minnow-input>
+  <minnow-file-upload
+    name="attachments"
+    label="Attachments"
+    hint="PDF, PNG, or JPG, up to 10 MB each, 5 files at most."
+    accept=".pdf,.png,.jpg,.jpeg"
+    max-file-size="10000000"
+    max-files="5"
+    multiple
+  ></minnow-file-upload>
+  <div><minnow-button variant="primary" type="submit">Send report</minnow-button></div>
+</form>
+```
+
 ## Usage
 
 With a bundler:
@@ -55,17 +77,76 @@ Every example on this page runs in plain HTML. Set up a test page once, as descr
 
 ```html
 <!-- example: default -->
-<div class="mn-stack mn-width--full">
-  <minnow-file-upload
-    name="photo"
-    label="Profile photo"
-    hint="A square PNG or JPG works best."
-    accept="image/png,image/jpeg"
-  ></minnow-file-upload>
+<div
+  class="mn-stack mn-gap--3 mn-border mn-rounded--md mn-width--full"
+  style="padding: 1rem 1.25rem"
+>
+  <strong>Profile</strong>
+  <div class="mn-cluster mn-align--start mn-gap--4 mn-nowrap">
+    <minnow-avatar initials="AM" style="--minnow-avatar-size: 56px"></minnow-avatar>
+    <div style="flex: 1">
+      <minnow-file-upload
+        name="photo"
+        label="Profile photo"
+        hint="A square PNG or JPG works best."
+        accept="image/png,image/jpeg"
+      ></minnow-file-upload>
+    </div>
+  </div>
 </div>
 ```
 
 Once a file is chosen the button reads "Replace file".
+
+### Narrow spaces
+
+Under 30rem wide (its own width, not the window's) the button moves under the status line and
+fills the width. On touch screens the empty status line says "No files chosen", since files can't
+be dragged in there.
+
+```html
+<!-- example: narrow -->
+<div class="mn-stack" style="max-inline-size: 20rem">
+  <minnow-file-upload
+    label="Receipts"
+    hint="Photos or PDFs, up to 10 MB."
+    accept="image/*,.pdf"
+    multiple
+  ></minnow-file-upload>
+</div>
+```
+
+### A button on its own
+
+For a compact field, hide the panel's frame and the status line with parts. The button, the list,
+and dropping still work; the hint stays.
+
+```html
+<!-- example: button-only -->
+<style>
+  .button-only::part(drop-zone) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--minnow-space-2);
+    border: none;
+    background: none;
+  }
+  .button-only::part(icon),
+  .button-only::part(drop-text) {
+    display: none;
+  }
+  .button-only::part(list) {
+    flex-basis: 100%;
+  }
+</style>
+<div class="mn-stack mn-width--full">
+  <minnow-file-upload
+    class="button-only"
+    label="Logo"
+    accept="image/svg+xml,.svg"
+  ></minnow-file-upload>
+</div>
+```
 
 ### Several files, with limits
 
@@ -196,31 +277,35 @@ alternative, or mark it decorative if the list already names it.
   <minnow-file-upload
     id="preview-upload"
     label="Photos"
+    hint="JPG or PNG. Previews appear as you add them."
     multiple
-    accept="image/*"
+    accept="image/png,image/jpeg"
   ></minnow-file-upload>
   <div id="previews" class="mn-cluster mn-gap--2"></div>
 </div>
 
 <script>
-  const previewUpload = document.querySelector('#preview-upload');
-  const previews = document.querySelector('#previews');
-  let urls = [];
-  previewUpload.addEventListener('change', () => {
-    urls.forEach((url) => URL.revokeObjectURL(url));
-    urls = [...previewUpload.files].map((file) => URL.createObjectURL(file));
-    previews.replaceChildren(
-      ...urls.map((url) => {
-        const img = document.createElement('img');
-        img.src = url;
-        img.alt = '';
-        img.width = 64;
-        img.height = 64;
-        img.style.objectFit = 'cover';
-        return img;
-      }),
-    );
-  });
+  {
+    const previewUpload = document.querySelector('#preview-upload');
+    const previews = document.querySelector('#previews');
+    let urls = [];
+    previewUpload.addEventListener('change', () => {
+      urls.forEach((url) => URL.revokeObjectURL(url));
+      urls = [...previewUpload.files].map((file) => URL.createObjectURL(file));
+      previews.replaceChildren(
+        ...urls.map((url) => {
+          const img = document.createElement('img');
+          img.src = url;
+          img.alt = '';
+          img.width = 96;
+          img.height = 96;
+          img.className = 'mn-rounded--md';
+          img.style.objectFit = 'cover';
+          return img;
+        }),
+      );
+    });
+  }
 </script>
 ```
 
@@ -271,70 +356,6 @@ it too.
   document.querySelector('#disabled-upload').files = signed.files;
 </script>
 ```
-
-### Narrow spaces
-
-Under 30rem wide (its own width, not the window's) the button moves under the status line and
-fills the width. On touch screens the empty status line says "No files chosen", since files can't
-be dragged in there.
-
-```html
-<!-- example: narrow -->
-<div class="mn-stack" style="max-inline-size: 20rem">
-  <minnow-file-upload
-    label="Receipts"
-    hint="Photos or PDFs, up to 10 MB."
-    accept="image/*,.pdf"
-    multiple
-  ></minnow-file-upload>
-</div>
-```
-
-### A button on its own
-
-For a compact field, hide the panel's frame and the status line with parts. The button, the list,
-and dropping still work; the hint stays.
-
-```html
-<!-- example: button-only -->
-<style>
-  .button-only::part(drop-zone) {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--minnow-space-2);
-    border: none;
-    background: none;
-  }
-  .button-only::part(icon),
-  .button-only::part(drop-text) {
-    display: none;
-  }
-  .button-only::part(list) {
-    flex-basis: 100%;
-  }
-</style>
-<div class="mn-stack mn-width--full">
-  <minnow-file-upload
-    class="button-only"
-    label="Logo"
-    accept="image/svg+xml,.svg"
-  ></minnow-file-upload>
-</div>
-```
-
-### Right-to-left
-
-The icon sits at the inline start and the buttons at the inline end; the arrows and × don't
-mirror. Sizes follow the element's language.
-
-```html
-<!-- example: rtl -->
-<div class="mn-stack mn-width--full" dir="rtl" lang="ar">
-  <minnow-file-upload label="المرفقات" multiple></minnow-file-upload>
-</div>
-```
-
-The built-in English text stays English until you register an Arabic translation.
 
 ### Theming with tokens
 

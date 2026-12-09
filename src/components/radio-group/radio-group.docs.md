@@ -10,6 +10,42 @@ native radios with one `name`.
 
 Specification and design decisions: [`radio-group.spec.md`](./radio-group.spec.md).
 
+```html
+<!-- example: hero -->
+<div
+  class="mn-stack mn-gap--3 mn-border mn-rounded--md mn-width--full"
+  style="padding: 1rem 1.25rem"
+>
+  <strong>Checkout</strong>
+  <minnow-radio-group
+    id="delivery"
+    name="shipping"
+    label="Delivery"
+    hint="Orders placed before 2 pm ship today."
+  >
+    <minnow-radio value="standard" checked hint="3 to 5 working days. Free.">Standard</minnow-radio>
+    <minnow-radio value="express" hint="Next working day. $4.95.">Express</minnow-radio>
+    <minnow-radio value="collect" hint="Ready in two hours.">Collect in store</minnow-radio>
+  </minnow-radio-group>
+  <div
+    class="mn-split mn-border"
+    style="border-inline: 0; border-block-end: 0; padding-block-start: 0.75rem"
+  >
+    <span>Total</span>
+    <strong id="delivery-total">$48.00</strong>
+  </div>
+</div>
+<script>
+  {
+    const group = document.querySelector('#delivery');
+    group.addEventListener('change', () => {
+      document.querySelector('#delivery-total').textContent =
+        group.value === 'express' ? '$52.95' : '$48.00';
+    });
+  }
+</script>
+```
+
 ## Usage
 
 With a bundler:
@@ -50,10 +86,32 @@ Every example on this page runs in plain HTML. Set up a test page once, as descr
 
 ```html
 <!-- example: default -->
-<minnow-radio-group name="size" label="Size">
-  <minnow-radio value="s">Small</minnow-radio>
-  <minnow-radio value="m" checked>Medium</minnow-radio>
-  <minnow-radio value="l">Large</minnow-radio>
+<div
+  class="mn-stack mn-gap--3 mn-border mn-rounded--md mn-width--full"
+  style="padding: 1rem 1.25rem"
+>
+  <div class="mn-stack mn-gap--1">
+    <strong>Fender, cylinder</strong>
+    <span class="mn-fg--subtle">From $24.00</span>
+  </div>
+  <minnow-radio-group name="size" label="Size" orientation="horizontal">
+    <minnow-radio value="s">Small</minnow-radio>
+    <minnow-radio value="m" checked>Medium</minnow-radio>
+    <minnow-radio value="l">Large</minnow-radio>
+  </minnow-radio-group>
+</div>
+```
+
+### In a row
+
+`orientation="horizontal"` lays the radios out in a row that wraps when it runs out of room. The
+arrow keys work the same either way. Keep rows short: two to four radios with short labels.
+
+```html
+<!-- example: horizontal -->
+<minnow-radio-group name="answer" label="Was this page helpful?" orientation="horizontal">
+  <minnow-radio value="yes">Yes</minnow-radio>
+  <minnow-radio value="no">No</minnow-radio>
 </minnow-radio-group>
 ```
 
@@ -99,19 +157,6 @@ A radio's content can hold markup; keep it to text formatting. When a radio has 
 </minnow-radio-group>
 ```
 
-### In a row
-
-`orientation="horizontal"` lays the radios out in a row that wraps when it runs out of room. The
-arrow keys work the same either way. Keep rows short: two to four radios with short labels.
-
-```html
-<!-- example: horizontal -->
-<minnow-radio-group name="answer" label="Was this page helpful?" orientation="horizontal">
-  <minnow-radio value="yes">Yes</minnow-radio>
-  <minnow-radio value="no">No</minnow-radio>
-</minnow-radio-group>
-```
-
 ### No visible label
 
 When the question is clear from the layout around it, set `label` and hide it with `hide-label`:
@@ -119,12 +164,27 @@ it stays the group's name.
 
 ```html
 <!-- example: hide-label -->
-<h3>Sort results</h3>
-<minnow-radio-group name="sort" label="Sort results" hide-label orientation="horizontal">
-  <minnow-radio value="relevance" checked>Relevance</minnow-radio>
-  <minnow-radio value="newest">Newest</minnow-radio>
-  <minnow-radio value="price">Price</minnow-radio>
-</minnow-radio-group>
+<div class="mn-stack mn-gap--3 mn-width--full">
+  <div class="mn-split mn-align--center">
+    <h3 style="margin: 0">Sort results</h3>
+    <minnow-radio-group name="sort" label="Sort results" hide-label orientation="horizontal">
+      <minnow-radio value="relevance" checked>Relevance</minnow-radio>
+      <minnow-radio value="newest">Newest</minnow-radio>
+      <minnow-radio value="price">Price</minnow-radio>
+    </minnow-radio-group>
+  </div>
+  <ul class="mn-reset-list mn-stack mn-gap--2">
+    <li class="mn-split mn-border mn-rounded--md" style="padding: 0.75rem 1rem">
+      <strong>Berth B12</strong><span class="mn-fg--subtle">12 m · $42/night</span>
+    </li>
+    <li class="mn-split mn-border mn-rounded--md" style="padding: 0.75rem 1rem">
+      <strong>Berth C3</strong><span class="mn-fg--subtle">10 m · $36/night</span>
+    </li>
+    <li class="mn-split mn-border mn-rounded--md" style="padding: 0.75rem 1rem">
+      <strong>Berth A7</strong><span class="mn-fg--subtle">14 m · $55/night</span>
+    </li>
+  </ul>
+</div>
 ```
 
 ### Disabled
@@ -215,22 +275,6 @@ radio marked `checked`.
     });
   }
 </script>
-```
-
-### Right-to-left
-
-The group follows the page or ancestor `dir`: the circles are on the right, and Right Arrow moves
-to the previous radio.
-
-```html
-<!-- example: rtl -->
-<div dir="rtl" lang="ar">
-  <minnow-radio-group name="size-ar" label="المقاس">
-    <minnow-radio value="s">صغير</minnow-radio>
-    <minnow-radio value="m" checked>متوسط</minnow-radio>
-    <minnow-radio value="l">كبير</minnow-radio>
-  </minnow-radio-group>
-</div>
 ```
 
 ### Theming with tokens

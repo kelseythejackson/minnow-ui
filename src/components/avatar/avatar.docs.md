@@ -13,6 +13,55 @@ nothing when pressed; put it in a link or button, which it then names.
 Specification and design decisions: [`avatar.spec.md`](./avatar.spec.md). Visual specification:
 [`avatar.visual.md`](./avatar.visual.md).
 
+```html
+<!-- example: hero -->
+<section
+  class="mn-stack mn-gap--3 mn-border mn-rounded--md mn-width--full"
+  style="padding: 1rem 1.25rem"
+>
+  <strong>Crew of Sea Otter</strong>
+  <ul class="mn-reset-list mn-stack mn-gap--3">
+    <li class="mn-cluster mn-gap--3 mn-align--center">
+      <minnow-avatar
+        label="Ada Moreno"
+        src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Crect width='80' height='80' fill='%23cfe5da'/%3E%3Cpath d='M12 80c0-17 12-26 28-26s28 9 28 26z' fill='%231f6f52'/%3E%3Ccircle cx='40' cy='34' r='15' fill='%23c68863'/%3E%3Cpath d='M24 32c0-11 7-17 16-17s16 6 16 17c-5-6-11-8-16-8s-11 2-16 8z' fill='%233b2a20'/%3E%3C/svg%3E"
+      >
+        <minnow-badge slot="badge" dot variant="success" label="Online"></minnow-badge>
+      </minnow-avatar>
+      <div class="mn-stack mn-gap--1" style="flex: 1">
+        <span>Ada Moreno</span>
+        <span class="mn-fg--subtle mn-text--sm">Skipper</span>
+      </div>
+    </li>
+    <li class="mn-cluster mn-gap--3 mn-align--center">
+      <minnow-avatar label="Sam Rivera">
+        <minnow-badge slot="badge" variant="danger" solid count="3" label="3 unread"></minnow-badge>
+      </minnow-avatar>
+      <div class="mn-stack mn-gap--1" style="flex: 1">
+        <span>Sam Rivera</span>
+        <span class="mn-fg--subtle mn-text--sm">Mate</span>
+      </div>
+    </li>
+    <li class="mn-cluster mn-gap--3 mn-align--center">
+      <minnow-avatar
+        src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Crect width='80' height='80' fill='%23dbe3f4'/%3E%3Cpath d='M12 80c0-17 12-26 28-26s28 9 28 26z' fill='%233451a1'/%3E%3Ccircle cx='40' cy='34' r='15' fill='%23f1c9a5'/%3E%3Cpath d='M24 32c0-11 7-17 16-17s16 6 16 17c-5-6-11-8-16-8s-11 2-16 8z' fill='%231d1d1f'/%3E%3C/svg%3E"
+      ></minnow-avatar>
+      <div class="mn-stack mn-gap--1" style="flex: 1">
+        <span>Kai Tanaka</span>
+        <span class="mn-fg--subtle mn-text--sm">Crew</span>
+      </div>
+    </li>
+    <li class="mn-cluster mn-gap--3 mn-align--center">
+      <minnow-avatar initials="HO" shape="square"></minnow-avatar>
+      <div class="mn-stack mn-gap--1" style="flex: 1">
+        <span>Harbour office</span>
+        <span class="mn-fg--subtle mn-text--sm">Contact</span>
+      </div>
+    </li>
+  </ul>
+</section>
+```
+
 ## Usage
 
 With a bundler:
@@ -52,12 +101,37 @@ choose them yourself.
 
 ```html
 <!-- example: initials -->
-<p class="mn-cluster">
-  <minnow-avatar label="Ana Silva"></minnow-avatar>
-  <minnow-avatar label="Bo Li"></minnow-avatar>
-  <minnow-avatar label="Kim"></minnow-avatar>
-  <minnow-avatar label="María José García" initials="MJ"></minnow-avatar>
-</p>
+<section
+  class="mn-stack mn-gap--3 mn-border mn-rounded--md mn-width--full"
+  style="padding: 1rem 1.25rem"
+>
+  <strong>Comments</strong>
+  <ul class="mn-reset-list mn-stack mn-gap--3">
+    <li class="mn-cluster mn-gap--3 mn-align--center">
+      <minnow-avatar label="Ana Silva"></minnow-avatar>
+      <div class="mn-stack mn-gap--1" style="flex: 1">
+        <span>Ana Silva · 2 h</span>
+        <span class="mn-fg--subtle mn-text--sm"
+          >Can we move to berth C14 for the extra length?</span
+        >
+      </div>
+    </li>
+    <li class="mn-cluster mn-gap--3 mn-align--center">
+      <minnow-avatar label="Bo Li"></minnow-avatar>
+      <div class="mn-stack mn-gap--1" style="flex: 1">
+        <span>Bo Li · 1 h</span>
+        <span class="mn-fg--subtle mn-text--sm">C14 is free from Friday.</span>
+      </div>
+    </li>
+    <li class="mn-cluster mn-gap--3 mn-align--center">
+      <minnow-avatar label="María José García" initials="MJ"></minnow-avatar>
+      <div class="mn-stack mn-gap--1" style="flex: 1">
+        <span>María José García · now</span>
+        <span class="mn-fg--subtle mn-text--sm">Thanks, booked.</span>
+      </div>
+    </li>
+  </ul>
+</section>
 ```
 
 Initials are built from whole characters, so accented letters, scripts without spaces ("李" for
@@ -71,49 +145,36 @@ shape.
 
 ```html
 <!-- example: photos -->
-<p class="mn-cluster">
-  <minnow-avatar
-    label="Ana Silva"
-    src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Crect width='80' height='80' fill='%23cfe5da'/%3E%3Cpath d='M12 80c0-17 12-26 28-26s28 9 28 26z' fill='%231f6f52'/%3E%3Ccircle cx='40' cy='34' r='15' fill='%23c68863'/%3E%3Cpath d='M24 32c0-11 7-17 16-17s16 6 16 17c-5-6-11-8-16-8s-11 2-16 8z' fill='%233b2a20'/%3E%3C/svg%3E"
-  ></minnow-avatar>
-  <minnow-avatar
-    label="Bo Li"
-    src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Crect width='80' height='80' fill='%23dbe3f4'/%3E%3Cpath d='M12 80c0-17 12-26 28-26s28 9 28 26z' fill='%233451a1'/%3E%3Ccircle cx='40' cy='34' r='15' fill='%23f1c9a5'/%3E%3Cpath d='M24 32c0-11 7-17 16-17s16 6 16 17c-5-6-11-8-16-8s-11 2-16 8z' fill='%231d1d1f'/%3E%3C/svg%3E"
-  ></minnow-avatar>
-</p>
+<section class="mn-stack mn-gap--3 mn-width--full">
+  <strong>Harbour team</strong>
+  <ul class="mn-grid mn-grid--cols-3 mn-gap--3 mn-reset-list" role="list">
+    <li class="mn-stack mn-gap--1 mn-align--center">
+      <minnow-avatar
+        src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Crect width='80' height='80' fill='%23f4e3d0'/%3E%3Cpath d='M12 80c0-17 12-26 28-26s28 9 28 26z' fill='%238a4b2a'/%3E%3Ccircle cx='40' cy='34' r='15' fill='%23e8b896'/%3E%3Cpath d='M24 32c0-11 7-17 16-17s16 6 16 17c-5-6-11-8-16-8s-11 2-16 8z' fill='%239a9a9a'/%3E%3C/svg%3E"
+        style="--minnow-avatar-size: 64px"
+      ></minnow-avatar>
+      <span>Grace Hopper</span><span class="mn-fg--subtle mn-text--sm">Harbour master</span>
+    </li>
+    <li class="mn-stack mn-gap--1 mn-align--center">
+      <minnow-avatar
+        src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Crect width='80' height='80' fill='%23e6e0f4'/%3E%3Cpath d='M12 80c0-17 12-26 28-26s28 9 28 26z' fill='%235a3f9a'/%3E%3Ccircle cx='40' cy='34' r='15' fill='%23a86f4c'/%3E%3Cpath d='M24 32c0-11 7-17 16-17s16 6 16 17c-5-6-11-8-16-8s-11 2-16 8z' fill='%232a1d14'/%3E%3C/svg%3E"
+        style="--minnow-avatar-size: 64px"
+      ></minnow-avatar>
+      <span>Tom Ellis</span><span class="mn-fg--subtle mn-text--sm">Dock hand</span>
+    </li>
+    <li class="mn-stack mn-gap--1 mn-align--center">
+      <minnow-avatar
+        src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Crect width='80' height='80' fill='%23f4dbe0'/%3E%3Cpath d='M12 80c0-17 12-26 28-26s28 9 28 26z' fill='%23a13451'/%3E%3Ccircle cx='40' cy='34' r='15' fill='%23f1c9a5'/%3E%3Cpath d='M24 32c0-11 7-17 16-17s16 6 16 17c-5-6-11-8-16-8s-11 2-16 8z' fill='%23b3542a'/%3E%3C/svg%3E"
+        style="--minnow-avatar-size: 64px"
+      ></minnow-avatar>
+      <span>Lena Park</span><span class="mn-fg--subtle mn-text--sm">Office</span>
+    </li>
+  </ul>
+</section>
 ```
 
 `loading="lazy"` waits until the avatar is near the screen, as on a native `<img>`; use it for
 long lists. `referrerpolicy` is passed to the image too.
-
-### When the photo fails
-
-If the photo can't load, the initials stay and the broken image is never drawn. With no `label`
-or `initials`, a person icon is shown instead.
-
-```html
-<!-- example: when-the-photo-fails -->
-<p class="mn-cluster">
-  <minnow-avatar label="Ana Silva" src="https://example.invalid/ana.jpg"></minnow-avatar>
-  <minnow-avatar src="https://example.invalid/unknown.jpg"></minnow-avatar>
-</p>
-```
-
-### Decorative, next to a name
-
-When the name is written beside the avatar, leave `label` off, so the name isn't read twice. Set
-`initials` if you still want letters.
-
-```html
-<!-- example: decorative-next-to-a-name -->
-<p class="mn-cluster">
-  <minnow-avatar
-    initials="AS"
-    src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Crect width='80' height='80' fill='%23cfe5da'/%3E%3Cpath d='M12 80c0-17 12-26 28-26s28 9 28 26z' fill='%231f6f52'/%3E%3Ccircle cx='40' cy='34' r='15' fill='%23c68863'/%3E%3Cpath d='M24 32c0-11 7-17 16-17s16 6 16 17c-5-6-11-8-16-8s-11 2-16 8z' fill='%233b2a20'/%3E%3C/svg%3E"
-  ></minnow-avatar>
-  <span>Ana Silva</span>
-</p>
-```
 
 ### Shapes
 
@@ -122,14 +183,31 @@ workspaces.
 
 ```html
 <!-- example: shapes -->
-<p class="mn-cluster">
-  <minnow-avatar label="Design team" shape="square"></minnow-avatar>
-  <minnow-avatar
-    label="Acme Corporation"
-    shape="square"
-    src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Crect width='80' height='80' fill='%231c43b3'/%3E%3Cpath d='M22 56l18-32 18 32z' fill='%23ffffff'/%3E%3C/svg%3E"
-  ></minnow-avatar>
-</p>
+<section
+  class="mn-stack mn-gap--3 mn-border mn-rounded--md mn-width--full"
+  style="padding: 1rem 1.25rem"
+>
+  <strong>Your clubs</strong>
+  <ul class="mn-reset-list mn-stack mn-gap--3">
+    <li class="mn-cluster mn-gap--3 mn-align--center">
+      <minnow-avatar initials="PS" shape="square"></minnow-avatar>
+      <div class="mn-stack mn-gap--1" style="flex: 1">
+        <span>Penzance Sailing Club</span>
+        <span class="mn-fg--subtle mn-text--sm">312 members</span>
+      </div>
+    </li>
+    <li class="mn-cluster mn-gap--3 mn-align--center">
+      <minnow-avatar
+        shape="square"
+        src="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 80 80%27%3E%3Crect width=%2780%27 height=%2780%27 fill=%27%231e2a44%27/%3E%3Ccircle cx=%2740%27 cy=%2736%27 r=%2714%27 fill=%27%23f4c542%27/%3E%3Crect y=%2756%27 width=%2780%27 height=%2724%27 fill=%27%23233a5a%27/%3E%3C/svg%3E"
+      ></minnow-avatar>
+      <div class="mn-stack mn-gap--1" style="flex: 1">
+        <span>Night watch</span>
+        <span class="mn-fg--subtle mn-text--sm">Team · 6 people</span>
+      </div>
+    </li>
+  </ul>
+</section>
 ```
 
 ### Sizes
@@ -160,60 +238,48 @@ and give a dot words with `label`. The badge is read after the avatar's name ("A
 
 ```html
 <!-- example: presence-and-counts -->
-<p class="mn-cluster">
-  <minnow-avatar
-    label="Ana Silva"
-    src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Crect width='80' height='80' fill='%23cfe5da'/%3E%3Cpath d='M12 80c0-17 12-26 28-26s28 9 28 26z' fill='%231f6f52'/%3E%3Ccircle cx='40' cy='34' r='15' fill='%23c68863'/%3E%3Cpath d='M24 32c0-11 7-17 16-17s16 6 16 17c-5-6-11-8-16-8s-11 2-16 8z' fill='%233b2a20'/%3E%3C/svg%3E"
-  >
-    <minnow-badge slot="badge" dot variant="success" label="Online"></minnow-badge>
-  </minnow-avatar>
-  <minnow-avatar label="Design team" shape="square">
-    <minnow-badge slot="badge" dot variant="warning" label="Away"></minnow-badge>
-  </minnow-avatar>
-  <minnow-avatar label="Bo Li" style="--minnow-avatar-size: 56px">
-    <minnow-badge slot="badge" variant="danger" solid count="125" label="125 unread"></minnow-badge>
-  </minnow-avatar>
-</p>
+<section
+  class="mn-stack mn-gap--3 mn-border mn-rounded--md mn-width--full"
+  style="padding: 1rem 1.25rem"
+>
+  <strong>Messages</strong>
+  <ul class="mn-reset-list mn-stack mn-gap--3">
+    <li class="mn-cluster mn-gap--3 mn-align--center">
+      <minnow-avatar
+        label="Grace Hopper"
+        src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Crect width='80' height='80' fill='%23f4e3d0'/%3E%3Cpath d='M12 80c0-17 12-26 28-26s28 9 28 26z' fill='%238a4b2a'/%3E%3Ccircle cx='40' cy='34' r='15' fill='%23e8b896'/%3E%3Cpath d='M24 32c0-11 7-17 16-17s16 6 16 17c-5-6-11-8-16-8s-11 2-16 8z' fill='%239a9a9a'/%3E%3C/svg%3E"
+      >
+        <minnow-badge slot="badge" dot variant="success" label="Online"></minnow-badge>
+      </minnow-avatar>
+      <div class="mn-stack mn-gap--1" style="flex: 1">
+        <span>Grace Hopper</span>
+        <span class="mn-fg--subtle mn-text--sm">Lamps are fixed</span>
+      </div>
+    </li>
+    <li class="mn-cluster mn-gap--3 mn-align--center">
+      <minnow-avatar label="Night watch" initials="NW" shape="square">
+        <minnow-badge slot="badge" dot variant="warning" label="Away"></minnow-badge>
+      </minnow-avatar>
+      <div class="mn-stack mn-gap--1" style="flex: 1">
+        <span>Night watch</span>
+        <span class="mn-fg--subtle mn-text--sm">Gate code changed</span>
+      </div>
+    </li>
+    <li class="mn-cluster mn-gap--3 mn-align--center">
+      <minnow-avatar label="Bo Li">
+        <minnow-badge slot="badge" variant="danger" solid count="2" label="2 unread"></minnow-badge>
+      </minnow-avatar>
+      <div class="mn-stack mn-gap--1" style="flex: 1">
+        <span>Bo Li</span>
+        <span class="mn-fg--subtle mn-text--sm">See you Friday</span>
+      </div>
+    </li>
+  </ul>
+</section>
 ```
 
 A count covers part of a small avatar: keep counts to avatars of 40px or more, and dots for smaller
 ones.
-
-### In a link or a button
-
-Wrap the avatar to make it do something. The avatar's `label` becomes part of the control's name,
-so write it to read well there ("Account: Ana Silva"). Inside a [Button](/components/button/), set
-`--minnow-avatar-size: 1.5em` so the button keeps its height at every size.
-
-```html
-<!-- example: in-a-link-or-a-button -->
-<p class="mn-cluster">
-  <a href="#profile" class="mn-rounded--full">
-    <minnow-avatar
-      label="Profile: Ana Silva"
-      src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Crect width='80' height='80' fill='%23cfe5da'/%3E%3Cpath d='M12 80c0-17 12-26 28-26s28 9 28 26z' fill='%231f6f52'/%3E%3Ccircle cx='40' cy='34' r='15' fill='%23c68863'/%3E%3Cpath d='M24 32c0-11 7-17 16-17s16 6 16 17c-5-6-11-8-16-8s-11 2-16 8z' fill='%233b2a20'/%3E%3C/svg%3E"
-    ></minnow-avatar>
-  </a>
-  <minnow-button size="s">
-    <minnow-avatar
-      style="--minnow-avatar-size: 1.5em"
-      src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Crect width='80' height='80' fill='%23dbe3f4'/%3E%3Cpath d='M12 80c0-17 12-26 28-26s28 9 28 26z' fill='%233451a1'/%3E%3Ccircle cx='40' cy='34' r='15' fill='%23f1c9a5'/%3E%3Cpath d='M24 32c0-11 7-17 16-17s16 6 16 17c-5-6-11-8-16-8s-11 2-16 8z' fill='%231d1d1f'/%3E%3C/svg%3E"
-    ></minnow-avatar>
-    Bo Li
-  </minnow-button>
-  <minnow-button>
-    <minnow-avatar
-      slot="start"
-      label="Account: Ana Silva"
-      style="--minnow-avatar-size: 1.5em"
-    ></minnow-avatar>
-  </minnow-button>
-</p>
-```
-
-In the second button the name is written out, so the avatar is decorative. The link draws its
-focus ring around the avatar; give it a full radius (`mn-rounded--full`) so the ring follows the
-circle.
 
 ### Your own icon
 
@@ -238,6 +304,85 @@ icon: a robot for a bot account, a building for a company. `label` still names t
   </svg>
 </minnow-avatar>
 ```
+
+### When the photo fails
+
+If the photo can't load, the initials stay and the broken image is never drawn. With no `label`
+or `initials`, a person icon is shown instead.
+
+```html
+<!-- example: when-the-photo-fails -->
+<p class="mn-cluster">
+  <minnow-avatar label="Ana Silva" src="https://example.invalid/ana.jpg"></minnow-avatar>
+  <minnow-avatar src="https://example.invalid/unknown.jpg"></minnow-avatar>
+</p>
+```
+
+### Decorative, next to a name
+
+When the name is written beside the avatar, leave `label` off, so the name isn't read twice. Set
+`initials` if you still want letters.
+
+```html
+<!-- example: decorative-next-to-a-name -->
+<article
+  class="mn-stack mn-gap--3 mn-border mn-rounded--md mn-width--full"
+  style="padding: 1rem 1.25rem"
+>
+  <strong>Harbour notice</strong>
+  <div class="mn-cluster mn-gap--2 mn-align--center">
+    <minnow-avatar
+      initials="AS"
+      src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Crect width='80' height='80' fill='%23cfe5da'/%3E%3Cpath d='M12 80c0-17 12-26 28-26s28 9 28 26z' fill='%231f6f52'/%3E%3Ccircle cx='40' cy='34' r='15' fill='%23c68863'/%3E%3Cpath d='M24 32c0-11 7-17 16-17s16 6 16 17c-5-6-11-8-16-8s-11 2-16 8z' fill='%233b2a20'/%3E%3C/svg%3E"
+    ></minnow-avatar>
+    <span>Ana Silva</span>
+    <span class="mn-fg--subtle mn-text--sm">· 3 December</span>
+  </div>
+  <p>The fuel dock closes at 16:00 on Sunday for maintenance.</p>
+</article>
+```
+
+### In a link or a button
+
+Wrap the avatar to make it do something. The avatar's `label` becomes part of the control's name,
+so write it to read well there ("Account: Ana Silva"). Inside a [Button](/components/button/), set
+`--minnow-avatar-size: 1.5em` so the button keeps its height at every size.
+
+```html
+<!-- example: in-a-link-or-a-button -->
+<header
+  class="mn-split mn-align--center mn-border mn-rounded--md mn-width--full"
+  style="padding: 0.75rem 1rem"
+>
+  <strong>Harbourline</strong>
+  <div class="mn-cluster mn-gap--2 mn-align--center">
+    <a href="#profile" class="mn-rounded--full">
+      <minnow-avatar
+        label="Profile: Ana Silva"
+        src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Crect width='80' height='80' fill='%23cfe5da'/%3E%3Cpath d='M12 80c0-17 12-26 28-26s28 9 28 26z' fill='%231f6f52'/%3E%3Ccircle cx='40' cy='34' r='15' fill='%23c68863'/%3E%3Cpath d='M24 32c0-11 7-17 16-17s16 6 16 17c-5-6-11-8-16-8s-11 2-16 8z' fill='%233b2a20'/%3E%3C/svg%3E"
+      ></minnow-avatar>
+    </a>
+    <minnow-button size="s">
+      <minnow-avatar
+        style="--minnow-avatar-size: 1.5em"
+        src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Crect width='80' height='80' fill='%23dbe3f4'/%3E%3Cpath d='M12 80c0-17 12-26 28-26s28 9 28 26z' fill='%233451a1'/%3E%3Ccircle cx='40' cy='34' r='15' fill='%23f1c9a5'/%3E%3Cpath d='M24 32c0-11 7-17 16-17s16 6 16 17c-5-6-11-8-16-8s-11 2-16 8z' fill='%231d1d1f'/%3E%3C/svg%3E"
+      ></minnow-avatar>
+      Kai
+    </minnow-button>
+    <minnow-button>
+      <minnow-avatar
+        slot="start"
+        label="Account: Ana Silva"
+        style="--minnow-avatar-size: 1.5em"
+      ></minnow-avatar>
+    </minnow-button>
+  </div>
+</header>
+```
+
+In the second button the name is written out, so the avatar is decorative. The link draws its
+focus ring around the avatar; give it a full radius (`mn-rounded--full`) so the ring follows the
+circle.
 
 ### Following the load
 
@@ -294,28 +439,36 @@ overlapping circles stay apart.
     --minnow-avatar-border-width: 2px;
   }
 </style>
-<ul class="people" role="list" aria-label="Editors">
-  <li>
-    <minnow-avatar
-      label="Ana Silva"
-      src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Crect width='80' height='80' fill='%23cfe5da'/%3E%3Cpath d='M12 80c0-17 12-26 28-26s28 9 28 26z' fill='%231f6f52'/%3E%3Ccircle cx='40' cy='34' r='15' fill='%23c68863'/%3E%3Cpath d='M24 32c0-11 7-17 16-17s16 6 16 17c-5-6-11-8-16-8s-11 2-16 8z' fill='%233b2a20'/%3E%3C/svg%3E"
-    ></minnow-avatar>
-  </li>
-  <li>
-    <minnow-avatar
-      label="Bo Li"
-      src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Crect width='80' height='80' fill='%23dbe3f4'/%3E%3Cpath d='M12 80c0-17 12-26 28-26s28 9 28 26z' fill='%233451a1'/%3E%3Ccircle cx='40' cy='34' r='15' fill='%23f1c9a5'/%3E%3Cpath d='M24 32c0-11 7-17 16-17s16 6 16 17c-5-6-11-8-16-8s-11 2-16 8z' fill='%231d1d1f'/%3E%3C/svg%3E"
-    ></minnow-avatar>
-  </li>
-  <li><minnow-avatar label="Kim Park"></minnow-avatar></li>
-  <li><minnow-avatar label="3 more people" initials="+3"></minnow-avatar></li>
-</ul>
+<section
+  class="mn-cluster mn-gap--3 mn-align--center mn-border mn-rounded--md mn-width--full"
+  style="padding: 1rem 1.25rem"
+>
+  <ul class="people" role="list" aria-label="Crew aboard">
+    <li>
+      <minnow-avatar
+        label="Ada Moreno"
+        src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Crect width='80' height='80' fill='%23cfe5da'/%3E%3Cpath d='M12 80c0-17 12-26 28-26s28 9 28 26z' fill='%231f6f52'/%3E%3Ccircle cx='40' cy='34' r='15' fill='%23c68863'/%3E%3Cpath d='M24 32c0-11 7-17 16-17s16 6 16 17c-5-6-11-8-16-8s-11 2-16 8z' fill='%233b2a20'/%3E%3C/svg%3E"
+      ></minnow-avatar>
+    </li>
+    <li>
+      <minnow-avatar
+        label="Kai Tanaka"
+        src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Crect width='80' height='80' fill='%23dbe3f4'/%3E%3Cpath d='M12 80c0-17 12-26 28-26s28 9 28 26z' fill='%233451a1'/%3E%3Ccircle cx='40' cy='34' r='15' fill='%23f1c9a5'/%3E%3Cpath d='M24 32c0-11 7-17 16-17s16 6 16 17c-5-6-11-8-16-8s-11 2-16 8z' fill='%231d1d1f'/%3E%3C/svg%3E"
+      ></minnow-avatar>
+    </li>
+    <li><minnow-avatar label="Sam Rivera"></minnow-avatar></li>
+    <li><minnow-avatar label="3 more people" initials="+3"></minnow-avatar></li>
+  </ul>
+  <div class="mn-stack mn-gap--1">
+    <strong>Sea Otter · 6 aboard</strong>
+    <span class="mn-fg--subtle mn-text--sm">Leaving 06:00 Saturday</span>
+  </div>
+</section>
 ```
 
-### Languages and right-to-left
+### Languages
 
-Initials are upper-cased for the avatar's language (Turkish "i" becomes "İ"), and a badge moves to
-the other side in right-to-left.
+Initials are upper-cased for the avatar's language (Turkish "i" becomes "İ").
 
 ```html
 <!-- example: languages-and-right-to-left -->

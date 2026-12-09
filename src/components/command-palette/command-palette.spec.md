@@ -751,3 +751,11 @@ The Chromium tree was read through CDP in Stage 4. The Firefox and WebKit trees,
 ## Cross-browser results
 
 (Stage 9.)
+
+## Amendment (2026-12-08): solid highlight, no bar
+
+The active item is now a solid highlight in the action colors (`--minnow-command-palette-item-bg-active` / `-fg-active` fall back to
+`--minnow-color-action-bg` / `-fg`): 5.5:1 against the surface in the light theme and 7.7:1 in
+dark, so it meets 3:1 and isn't shown by color alone. The bar at the inline-start edge is removed
+(requested by the maintainer), with `--minnow-command-palette-item-indicator-color` and `-width`, which were public tokens: a breaking change,
+recorded in the changelog. A focused disabled item keeps the disabled text and shows a ring inside its edge in the focus color instead of the highlight. Forced colors are unchanged (Highlight / HighlightText).

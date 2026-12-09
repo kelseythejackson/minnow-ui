@@ -7,6 +7,14 @@ keyboard activation (Enter and Space), focus, and the disabled state.
 
 Specification and design decisions: [`button.spec.md`](./button.spec.md).
 
+```html
+<!-- example: hero -->
+<form class="mn-cluster mn-align--end" onsubmit="event.preventDefault()">
+  <minnow-input label="Display name" value="Ada Moreno" name="display-name"></minnow-input>
+  <minnow-button variant="primary" type="submit">Save changes</minnow-button>
+</form>
+```
+
 ## Usage
 
 With a bundler:
@@ -26,60 +34,209 @@ Every example on this page runs in plain HTML. Set up a test page once, as descr
 
 ## Examples
 
-### Default
+### Variants
+
+`variant` changes the look only. `default` (no attribute) is the dark button; `primary` uses the
+action color; `success`, `warning`, and `danger` use the status hues. Color is never the only
+cue, so say what the button does in its label ("Delete project", not "OK").
+
+```html
+<!-- example: variants -->
+<div class="mn-cluster">
+  <minnow-button>Save draft</minnow-button>
+  <minnow-button variant="primary">Publish</minnow-button>
+  <minnow-button variant="success">Mark as paid</minnow-button>
+  <minnow-button variant="warning">Retry upload</minnow-button>
+  <minnow-button variant="danger">Delete project</minnow-button>
+</div>
+```
+
+### Sizes
+
+`size` sets the height, padding, and text size: `xs` (24px), `s` (32px), `m` (40px, the
+default), `l` (48px), and `xl` (56px). `small`, `medium`, and `large` are the same as `s`, `m`,
+and `l`. `m` keeps the page's text size, so a medium button lines up with text fields. `xs`
+stays at the 24px minimum target; use it only where space is tight.
+
+```html
+<!-- example: sizes -->
+<div class="mn-cluster">
+  <minnow-button size="xs">Extra small</minnow-button>
+  <minnow-button size="s">Small</minnow-button>
+  <minnow-button>Medium</minnow-button>
+  <minnow-button size="l">Large</minnow-button>
+  <minnow-button size="xl">Extra large</minnow-button>
+</div>
+```
+
+### Pill
+
+`pill` fully rounds the ends.
+
+```html
+<!-- example: pill -->
+<div class="mn-cluster">
+  <minnow-avatar initials="AM"></minnow-avatar>
+  <div class="mn-stack mn-gap--0">
+    <strong>Ada Moreno</strong>
+    <span class="mn-fg--subtle mn-text--sm">Harbour master, Westhaven</span>
+  </div>
+  <minnow-button pill>Follow</minnow-button>
+</div>
+```
+
+### Icon-only
+
+Give the button an accessible name with `label`, and hide the icon from assistive technology
+with `aria-hidden="true"`.
+
+```html
+<!-- example: icon-only -->
+<div
+  class="mn-split mn-nowrap mn-align--start mn-border mn-rounded--md mn-width--full"
+  style="padding: 1rem 1.25rem"
+>
+  <div class="mn-stack mn-gap--1">
+    <strong>Berth B12 is booked</strong>
+    <span class="mn-fg--subtle">Arrive after 14:00 and check in at the harbour office.</span>
+  </div>
+  <minnow-button label="Close" size="s">
+    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+      <path d="M3.3 2.3 8 7l4.7-4.7 1 1L9 8l4.7 4.7-1 1L8 9l-4.7 4.7-1-1L7 8 2.3 3.3z" />
+    </svg>
+  </minnow-button>
+</div>
+```
+
+### Start and end
+
+`start` and `end` follow the reading direction. Decorative icons get `aria-hidden="true"`;
+meaningful text in a slot (such as a count) is part of the accessible name.
+
+```html
+<!-- example: slots -->
+<div class="mn-cluster">
+  <minnow-button>
+    <svg
+      slot="start"
+      aria-hidden="true"
+      width="16"
+      height="16"
+      viewBox="0 0 16 16"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.5"
+      stroke-linecap="round"
+    >
+      <path d="M8 3v10M3 8h10" />
+    </svg>
+    New message
+  </minnow-button>
+  <minnow-button>
+    Inbox
+    <minnow-badge slot="end" count="3" label="3 unread"></minnow-badge>
+  </minnow-button>
+</div>
+```
+
+### Toggle button
+
+Add `toggle` to make a two-state button. Activation flips `pressed` and fires
+`minnow-toggle`. Keep the label the same in both states ("Mute", not "Mute"/"Unmute"); the
+pressed state is announced separately.
+
+```html
+<!-- example: toggle -->
+<div class="mn-stack mn-gap--2 mn-border mn-rounded--md" style="padding: 1rem 1.25rem">
+  <strong>Morning tide</strong>
+  <span class="mn-fg--subtle mn-text--sm">Harbour sounds · 1:24 / 3:42</span>
+  <minnow-progress label="Played" hide-label value="38" max="100"></minnow-progress>
+  <div class="mn-cluster">
+    <minnow-button toggle id="mute">
+      <svg
+        slot="start"
+        aria-hidden="true"
+        width="16"
+        height="16"
+        viewBox="0 0 16 16"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linejoin="round"
+      >
+        <path d="M2.5 6h2.5l3.5-3v10L5 10H2.5z" />
+      </svg>
+      Mute
+    </minnow-button>
+    <span id="status" class="mn-fg--subtle">Sound on</span>
+  </div>
+</div>
+<script>
+  document.querySelector('#mute').addEventListener('minnow-toggle', (event) => {
+    document.querySelector('#status').textContent = event.detail.pressed ? 'Muted' : 'Sound on';
+  });
+</script>
+```
+
+Setting `pressed` in code updates the state but does not fire `minnow-toggle`.
+
+Inside a [Toolbar](/components/toolbar/), a button with no `variant` is quiet: no fill until
+hovered, icons in the subtle text color, and a pressed toggle in the solid action color.
+
+### Disabled toggle
+
+```html
+<!-- example: toggle-disabled -->
+<minnow-button toggle pressed disabled>Bold</minnow-button>
+```
+
+### Plain action
 
 `type` defaults to `"button"`: it fires `click` and does nothing else, even inside a form.
 
 ```html
 <!-- example: default -->
-<minnow-button id="greet">Say hello</minnow-button>
-<script>
-  document.querySelector('#greet').addEventListener('click', () => alert('Hello'));
-</script>
-```
-
-### Submit a form
-
-Set `type="submit"`. Unlike a native `<button>`, this is not the default. `name` and `value`
-are sent with the form data only when this button submits the form.
-
-```html
-<!-- example: submit -->
-<form class="mn-stack" id="order">
-  <minnow-input name="item" value="Coffee" label="Item"></minnow-input>
-  <div class="mn-cluster mn-gap--3">
-    <minnow-button type="submit" name="action" value="buy">Buy</minnow-button>
-    <minnow-button type="submit" name="action" value="save">Save for later</minnow-button>
+<div class="mn-stack mn-gap--2">
+  <div class="mn-cluster">
+    <div class="mn-stack mn-gap--0">
+      <strong>Mooring line, 12 m</strong>
+      <span class="mn-fg--subtle">€48.00</span>
+    </div>
+    <minnow-button id="add-line">Add to basket</minnow-button>
   </div>
-</form>
-<output id="result"></output>
+  <p id="basket" class="mn-fg--subtle" style="margin: 0">Basket: empty</p>
+</div>
 <script>
-  const order = document.querySelector('#order');
-  order.addEventListener('submit', (event) => {
-    event.preventDefault();
-    const data = new URLSearchParams(new FormData(order)).toString();
-    document.querySelector('#result').textContent = data;
+  let items = 0;
+  document.querySelector('#add-line').addEventListener('click', () => {
+    items += 1;
+    document.querySelector('#basket').textContent =
+      `Basket: ${items} ${items === 1 ? 'item' : 'items'}`;
   });
 </script>
 ```
 
-### Reset a form
-
-```html
-<!-- example: reset -->
-<form class="mn-stack">
-  <minnow-input name="name" value="Ada" label="Name"></minnow-input>
-  <minnow-button type="reset">Reset</minnow-button>
-</form>
-```
-
 ### Disabled
 
-A disabled button cannot be activated and is removed from the tab order.
+A disabled button cannot be activated and is removed from the tab order. Say why next to it, and
+enable it as soon as the reason goes away.
 
 ```html
 <!-- example: disabled -->
-<minnow-button disabled>Unavailable</minnow-button>
+<div class="mn-stack mn-gap--2">
+  <minnow-checkbox id="accept-terms">I accept the berth terms</minnow-checkbox>
+  <div class="mn-cluster">
+    <minnow-button id="book-berth" variant="primary" disabled>Book berth</minnow-button>
+    <span id="book-reason" class="mn-fg--subtle">Accept the terms to book.</span>
+  </div>
+</div>
+<script>
+  document.querySelector('#accept-terms').addEventListener('change', (event) => {
+    const accepted = event.target.checked;
+    document.querySelector('#book-berth').disabled = !accepted;
+    document.querySelector('#book-reason').hidden = accepted;
+  });
+</script>
 ```
 
 ### Disabled by a fieldset
@@ -92,144 +249,20 @@ native buttons. Buttons inside the fieldset's first `<legend>` stay enabled.
 <form>
   <fieldset disabled>
     <legend>Shipping</legend>
-    <minnow-input name="address" autocomplete="street-address" label="Address"></minnow-input>
-    <minnow-button type="submit">Ship</minnow-button>
+    <div
+      class="mn-flex mn-flex--column mn-flex--row@md mn-align--end mn-justify--between mn-gap--4"
+      style="inline-size: 100%"
+    >
+      <minnow-input name="address" autocomplete="street-address" label="Address"></minnow-input>
+      <minnow-button type="submit">Ship</minnow-button>
+    </div>
   </fieldset>
 </form>
 ```
 
-### Icon-only
-
-Give the button an accessible name with `label`, and hide the icon from assistive technology
-with `aria-hidden="true"`.
-
-```html
-<!-- example: icon-only -->
-<minnow-button label="Close">
-  <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
-    <path d="M3.3 2.3 8 7l4.7-4.7 1 1L9 8l4.7 4.7-1 1L8 9l-4.7 4.7-1-1L7 8 2.3 3.3z" />
-  </svg>
-</minnow-button>
-```
-
-### Start and end adornments
-
-`start` and `end` follow the reading direction. Decorative icons get `aria-hidden="true"`;
-meaningful text in a slot (such as a count) is part of the accessible name.
-
-```html
-<!-- example: adornments -->
-<minnow-button>
-  <span slot="start" aria-hidden="true">+</span>
-  New message
-</minnow-button>
-<minnow-button>
-  Inbox
-  <span slot="end">3</span>
-</minnow-button>
-```
-
-### Toggle button
-
-Add `toggle` to make a two-state button. Activation flips `pressed` and fires
-`minnow-toggle`. Keep the label the same in both states ("Mute", not "Mute"/"Unmute"); the
-pressed state is announced separately.
-
-```html
-<!-- example: toggle -->
-<minnow-button toggle id="mute">Mute</minnow-button>
-<minnow-button toggle pressed>Bold</minnow-button>
-<p id="status">Sound on</p>
-<script>
-  document.querySelector('#mute').addEventListener('minnow-toggle', (event) => {
-    document.querySelector('#status').textContent = event.detail.pressed ? 'Muted' : 'Sound on';
-  });
-</script>
-```
-
-Setting `pressed` in code updates the state but does not fire `minnow-toggle`.
-
-### Disabled toggle
-
-```html
-<!-- example: toggle-disabled -->
-<minnow-button toggle pressed disabled>Bold</minnow-button>
-```
-
-### Associate with a form elsewhere on the page
-
-The `form` attribute links the button to a form by ID, as with native controls.
-
-```html
-<!-- example: form-attribute -->
-<form id="search" action="/" method="get">
-  <minnow-input type="search" name="q" label="Search" hide-label></minnow-input>
-</form>
-<minnow-button type="submit" form="search">Search</minnow-button>
-```
-
-### Right-to-left
-
-The button follows the page or ancestor `dir`. `start` content is on the right in RTL.
-
-```html
-<!-- example: rtl -->
-<div dir="rtl" lang="ar">
-  <minnow-button>
-    <span slot="start" aria-hidden="true">+</span>
-    رسالة جديدة
-  </minnow-button>
-</div>
-```
-
-### Variants
-
-`variant` changes the look only. `default` (no attribute) is the dark button; `primary` uses the
-action color; `success`, `warning`, and `danger` use the status hues. Color is never the only
-cue, so say what the button does in its label ("Delete project", not "OK").
-
-```html
-<!-- example: variants -->
-<minnow-button>Default</minnow-button>
-<minnow-button variant="primary">Primary</minnow-button>
-<minnow-button variant="success">Success</minnow-button>
-<minnow-button variant="warning">Warning</minnow-button>
-<minnow-button variant="danger">Delete</minnow-button>
-```
-
-### Sizes
-
-`size` sets the height, padding, and text size: `xs` (24px), `s` (32px), `m` (40px, the
-default), `l` (48px), and `xl` (56px). `small`, `medium`, and `large` are the same as `s`, `m`,
-and `l`. `m` keeps the page's text size, so a medium button lines up with text fields. `xs`
-stays at the 24px minimum target; use it only where space is tight.
-
-```html
-<!-- example: sizes -->
-<minnow-button size="xs">Extra small</minnow-button>
-<minnow-button size="s">Small</minnow-button>
-<minnow-button>Medium</minnow-button>
-<minnow-button size="l">Large</minnow-button>
-<minnow-button size="xl">Extra large</minnow-button>
-```
-
-### Pill
-
-`pill` fully rounds the ends.
-
-```html
-<!-- example: pill -->
-<minnow-button pill>Follow</minnow-button>
-<minnow-button pill label="Add">
-  <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
-    <path d="M7.25 2h1.5v5.25H14v1.5H8.75V14h-1.5V8.75H2v-1.5h5.25z" />
-  </svg>
-</minnow-button>
-```
-
 ### Theming with tokens
 
-Set component tokens on the element or any ancestor. See `docs/theming.md`.
+Set component tokens on the element or any ancestor. See `docs/guides/theming.md`.
 
 ```html
 <!-- example: theming-tokens -->
@@ -313,31 +346,32 @@ activates the button. Page `click` listeners run before the toggle, so they read
 
 ### CSS custom properties
 
-| Token                                  | Falls back to                                                                           |
-| -------------------------------------- | --------------------------------------------------------------------------------------- |
-| `--minnow-button-bg`                   | the variant's `--minnow-color-<tone>-solid-bg` (`--minnow-color-action-bg` for primary) |
-| `--minnow-button-bg-hover`             | the variant's `-solid-bg-hover`                                                         |
-| `--minnow-button-bg-active`            | the variant's `-solid-bg-pressed`                                                       |
-| `--minnow-button-bg-pressed`           | the variant's `-solid-bg-pressed`                                                       |
-| `--minnow-button-fg`                   | the variant's `-solid-fg`                                                               |
-| `--minnow-button-bg-disabled`          | `--minnow-color-disabled-bg`                                                            |
-| `--minnow-button-fg-disabled`          | `--minnow-color-disabled-fg`                                                            |
-| `--minnow-button-padding-block`        | `--minnow-space-1` (none at `xs`)                                                       |
-| `--minnow-button-padding-inline`       | the size's (`--minnow-space-4` at `m`)                                                  |
-| `--minnow-button-gap`                  | the size's (`--minnow-space-2` at `m`)                                                  |
-| `--minnow-button-font-size`            | the size's (`--minnow-font-size-xs` to `-xl`; the page's at `m`)                        |
-| `--minnow-button-line-height`          | `--minnow-type-label-md-line-height` (1.25), not the page's                             |
-| `--minnow-button-radius`               | `--minnow-radius-button`                                                                |
-| `--minnow-button-font-weight`          | `--minnow-font-weight-medium`                                                           |
-| `--minnow-button-border-width`         | `--minnow-border-width`                                                                 |
-| `--minnow-button-border-color`         | `transparent`                                                                           |
-| `--minnow-button-border-color-pressed` | the variant's text color                                                                |
-| `--minnow-button-focus-ring-color`     | `--minnow-focus-ring-color`                                                             |
-| `--minnow-button-focus-ring-width`     | `--minnow-focus-ring-width`                                                             |
-| `--minnow-button-focus-ring-offset`    | `--minnow-focus-ring-offset`                                                            |
-| `--minnow-button-min-size`             | the size's (`--minnow-size-control-xs` to `-xl`; `--minnow-size-control-min` at `m`)    |
-| `--minnow-button-shadow`               | `none`                                                                                  |
-| `--minnow-button-shadow-active`        | `none`                                                                                  |
+| Token                                  | Falls back to                                                                                 |
+| -------------------------------------- | --------------------------------------------------------------------------------------------- |
+| `--minnow-button-bg`                   | the variant's `--minnow-color-<tone>-solid-bg` (`--minnow-color-action-bg` for primary)       |
+| `--minnow-button-bg-hover`             | the variant's `-solid-bg-hover`                                                               |
+| `--minnow-button-bg-active`            | the variant's `-solid-bg-pressed`                                                             |
+| `--minnow-button-bg-pressed`           | the variant's `-solid-bg-pressed`                                                             |
+| `--minnow-button-fg`                   | the variant's `-solid-fg`                                                                     |
+| `--minnow-button-fg-pressed`           | `--minnow-button-fg`, then the variant's text color (`--minnow-color-action-fg` in a toolbar) |
+| `--minnow-button-bg-disabled`          | `--minnow-color-disabled-bg`                                                                  |
+| `--minnow-button-fg-disabled`          | `--minnow-color-disabled-fg`                                                                  |
+| `--minnow-button-padding-block`        | `--minnow-space-1` (none at `xs`)                                                             |
+| `--minnow-button-padding-inline`       | the size's (`--minnow-space-4` at `m`)                                                        |
+| `--minnow-button-gap`                  | the size's (`--minnow-space-2` at `m`)                                                        |
+| `--minnow-button-font-size`            | the size's (`--minnow-font-size-xs` to `-xl`; the page's at `m`)                              |
+| `--minnow-button-line-height`          | `--minnow-type-label-md-line-height` (1.25), not the page's                                   |
+| `--minnow-button-radius`               | `--minnow-radius-button`                                                                      |
+| `--minnow-button-font-weight`          | `--minnow-font-weight-medium`                                                                 |
+| `--minnow-button-border-width`         | `--minnow-border-width`                                                                       |
+| `--minnow-button-border-color`         | `transparent`                                                                                 |
+| `--minnow-button-border-color-pressed` | the variant's text color                                                                      |
+| `--minnow-button-focus-ring-color`     | `--minnow-focus-ring-color`                                                                   |
+| `--minnow-button-focus-ring-width`     | `--minnow-focus-ring-width`                                                                   |
+| `--minnow-button-focus-ring-offset`    | `--minnow-focus-ring-offset`                                                                  |
+| `--minnow-button-min-size`             | the size's (`--minnow-size-control-xs` to `-xl`; `--minnow-size-control-min` at `m`)          |
+| `--minnow-button-shadow`               | `none`                                                                                        |
+| `--minnow-button-shadow-active`        | `none`                                                                                        |
 
 ## Accessibility notes
 

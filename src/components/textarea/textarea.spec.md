@@ -502,7 +502,7 @@ Checks run:
 | Every APG key is implemented and tested                                             | Met             | No APG keyboard table: every key is native and Minnow adds none (decision E). Each row of the spec's keyboard table has a test with real keys, including Enter not submitting and the toolbar keeping keys                                                              |
 | Focus is visible, never lost, and restored where required                           | Met             | The shared field's ring (tested); one Tab stop; clicks on padding or the count focus the field; the caret survives re-renders. Nothing opens or closes                                                                                                                  |
 | axe passes for every state and variant in Chromium, Firefox, WebKit                 | Met             | Nine single-state runs, the status announcing, and three variants × four states × light and dark × both directions                                                                                                                                                      |
-| Screen reader results recorded for the full matrix                                  | **Open**        | Stage 9: the plan and `textarea-example.html` are ready, and every result cell is empty. The pass settles whether the shadow-root status is spoken in every pairing                                                                                                     |
+| Screen reader results recorded for the full matrix                                  | **Open**        | Stage 9: the plan and `demos/textarea-example.html` are ready, and every result cell is empty. The pass settles whether the shadow-root status is spoken in every pairing                                                                                               |
 | Only tokens in styles; parts documented; forced colors, RTL, reduced motion checked | Met             | `--minnow-textarea-*` tokens with semantic fallbacks (the only raw value is the documented 1px of the visually-hidden rule); 11 parts documented; forced colors, RTL, reduced motion, 200%, and reflow tested                                                           |
 | Works in plain HTML with no framework; form behavior tested                         | Met             | Every docs example is plain HTML; 11 form tests (submission with line breaks, disabled, read-only, reset, restore, validity, user-invalid timing, custom validity, moves)                                                                                               |
 | JSDoc complete; manifest regenerated; docs page has examples for all states         | Met             | No undocumented public member in the manifest; 11 examples cover the count, growing, the resize modes, errors, the shortcut, variants, read-only and disabled, RTL, and tokens                                                                                          |
@@ -550,7 +550,7 @@ which cannot run screen readers. Every "Actual" and "Result" cell is for the hum
 
 1. `npm install && npm run build` (the page loads `dist/index.js`; `dist/` was rebuilt
    2026-12-01 and exports Textarea).
-2. `textarea-example.html` in the repository root was generated on 2026-12-01 from the 11
+2. `demos/textarea-example.html` was generated on 2026-12-01 from the 11
    examples in `textarea.docs.md`, in order (`gen-textarea-page.py` in the session scratchpad).
    It adds two blocks: "Baseline: a native textarea", a native `<textarea>` with a `<label>`, a
    hint, and `maxlength`, to compare wording; and "Near the limit", a field 5 characters from a
@@ -559,7 +559,7 @@ which cannot run screen readers. Every "Actual" and "Result" cell is for the hum
    it), so open it once and check that the fields show their counts; the same examples were
    checked on the docs site.
 3. `python3 -m http.server 8000` from the repository root; open
-   `http://localhost:8000/textarea-example.html` (on iOS, the computer's LAN address).
+   `http://localhost:8000/demos/textarea-example.html` (on iOS, the computer's LAN address).
 4. Reload the page before each pairing.
 
 ### How to read "Expected"

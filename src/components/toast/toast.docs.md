@@ -12,6 +12,36 @@ has a button to press.
 Specification and design decisions: [`toast.spec.md`](./toast.spec.md). Visual specification:
 [`toast.visual.md`](./toast.visual.md).
 
+```html
+<!-- example: hero -->
+<section
+  class="mn-stack mn-gap--3 mn-border mn-rounded--md mn-width--full"
+  style="padding: 1rem 1.25rem"
+>
+  <div class="mn-split mn-align--center">
+    <strong>November occupancy</strong>
+    <div class="mn-cluster mn-gap--2">
+      <minnow-button id="hero-save">Save draft</minnow-button>
+      <minnow-button id="hero-export" variant="primary">Export report</minnow-button>
+    </div>
+  </div>
+  <p class="mn-fg--subtle">Berths 86% occupied, visitor nights up 12% on last year.</p>
+</section>
+<minnow-toast-region id="hero-toasts"></minnow-toast-region>
+<script>
+  {
+    const region = document.querySelector('#hero-toasts');
+    const show = (id, ...args) =>
+      document.querySelector(id).addEventListener('click', () => region.toast(...args));
+    show('#hero-save', 'Draft saved.');
+    show('#hero-export', 'November occupancy is ready to download.', {
+      variant: 'success',
+      heading: 'Export finished',
+    });
+  }
+</script>
+```
+
 ## Usage
 
 With a bundler:
@@ -129,25 +159,59 @@ toast can be closed without anyone reading it.
 
 ```html
 <!-- example: actions -->
-<minnow-button id="archive">Archive message</minnow-button>
+<section
+  class="mn-stack mn-gap--3 mn-border mn-rounded--md mn-width--full"
+  style="padding: 1rem 1.25rem"
+>
+  <strong>Inbox</strong>
+  <ul id="inbox" class="mn-reset-list mn-stack mn-gap--3">
+    <li class="mn-split mn-align--center mn-nowrap">
+      <div class="mn-stack mn-gap--1">
+        <strong>Grace Hopper</strong>
+        <span class="mn-fg--subtle mn-text--sm">Lamp posts on pontoon C</span>
+      </div>
+      <minnow-button size="s" label="Archive message from Grace Hopper" class="archive"
+        ><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+          <path d="M1 2h14v4H1zM2 7h12v8H2zm4 2v2h4V9z" /></svg
+      ></minnow-button>
+    </li>
+    <li class="mn-split mn-align--center mn-nowrap">
+      <div class="mn-stack mn-gap--1">
+        <strong>Sam Rivera</strong>
+        <span class="mn-fg--subtle mn-text--sm">Invoice for berth B12</span>
+      </div>
+      <minnow-button size="s" label="Archive message from Sam Rivera" class="archive"
+        ><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+          <path d="M1 2h14v4H1zM2 7h12v8H2zm4 2v2h4V9z" /></svg
+      ></minnow-button>
+    </li>
+  </ul>
+</section>
 <minnow-toast-region id="undo-toasts"></minnow-toast-region>
 <script>
-  document.querySelector('#archive').addEventListener('click', () => {
-    const toast = document.createElement('minnow-toast');
-    toast.innerHTML =
-      'Message archived.<minnow-button slot="actions" size="s">Undo</minnow-button>';
-    toast.querySelector('minnow-button').addEventListener('click', async () => {
-      // hide() moves focus on first (to the next toast, else back where it came from).
-      toast.hide();
-      await toast.updateComplete;
-      toast.remove();
-      document.querySelector('#undo-toasts').toast('Message restored.');
+  for (const button of document.querySelectorAll('#inbox .archive')) {
+    button.addEventListener('click', () => {
+      const row = button.closest('li');
+      const next = row.nextElementSibling ?? row.previousElementSibling;
+      row.hidden = true;
+      next?.querySelector('.archive').focus();
+      const toast = document.createElement('minnow-toast');
+      toast.innerHTML =
+        'Message archived.<minnow-button slot="actions" size="s">Undo</minnow-button>';
+      toast.querySelector('minnow-button').addEventListener('click', async () => {
+        // hide() moves focus on first (to the next toast, else back where it came from).
+        toast.hide();
+        await toast.updateComplete;
+        toast.remove();
+        row.hidden = false;
+        document.querySelector('#undo-toasts').toast('Message restored.');
+      });
+      // A toast you append stays on the page after it closes: remove it yourself.
+      toast.addEventListener('minnow-close', () => toast.remove());
+      document.querySelector('#undo-toasts').append(toast);
+      toast.show();
     });
-    // A toast you append stays on the page after it closes: remove it yourself.
-    toast.addEventListener('minnow-close', () => toast.remove());
-    document.querySelector('#undo-toasts').append(toast);
-    toast.show();
-  });
+  }
 </script>
 ```
 
@@ -162,13 +226,30 @@ Keep it for failures the person needs to know about now. Everything else stays p
 
 ```html
 <!-- example: assertive -->
-<minnow-button id="sync">Sync now</minnow-button>
+<section
+  class="mn-stack mn-gap--3 mn-border mn-rounded--md mn-width--full"
+  style="padding: 1rem 1.25rem"
+>
+  <div class="mn-split mn-align--center">
+    <div class="mn-stack mn-gap--1">
+      <strong>Berth bookings</strong>
+      <span class="mn-fg--subtle mn-text--sm">Last synced 2 hours ago</span>
+    </div>
+    <minnow-button id="sync">Sync now</minnow-button>
+  </div>
+</section>
 <minnow-toast-region id="sync-toasts"></minnow-toast-region>
 <script>
   document.querySelector('#sync').addEventListener('click', () => {
-    document
+    const toast = document
       .querySelector('#sync-toasts')
-      .toast("Couldn't sync. Check your connection.", { variant: 'danger', assertive: true });
+      .toast('Couldn’t sync. Check your connection.', { variant: 'danger', assertive: true });
+    const retry = document.createElement('minnow-button');
+    retry.slot = 'actions';
+    retry.size = 's';
+    retry.textContent = 'Retry';
+    retry.addEventListener('click', () => toast.hide());
+    toast.append(retry);
   });
 </script>
 ```
@@ -178,7 +259,8 @@ Keep it for failures the person needs to know about now. Everything else stays p
 `placement` puts the region in a corner or at the middle of the top or bottom edge:
 `top-start`, `top-center`, `top-end`, `bottom-start`, `bottom-center`, or `bottom-end` (the
 default). `start` and `end` follow the writing direction. On narrow screens (below 40em) every
-placement spans the width at its edge.
+placement spans the width at its edge. The region takes its direction from where it is: put it
+inside the element whose direction it should follow, or set `dir` on the page.
 
 Choose a place where toasts won't cover what people are working on, such as a chat's message
 field at the bottom. If a toast would hide the element that has focus entirely (on a phone, a
@@ -253,17 +335,24 @@ on the screen changes, and focus stays where it was.
 
 ```html
 <!-- example: dialog -->
-<minnow-button id="open-settings">Open settings</minnow-button>
-<minnow-dialog id="settings" label="Settings">
-  <p>Changes are saved as you make them.</p>
-  <minnow-button id="save-setting">Save a setting</minnow-button>
+<minnow-button id="open-settings">Settings</minnow-button>
+<minnow-dialog id="settings">
+  <h2 slot="heading">Settings</h2>
+  <div class="mn-stack mn-gap--2">
+    <minnow-switch
+      id="booking-emails"
+      checked
+      label="Email me when a booking changes"
+    ></minnow-switch>
+    <p class="mn-fg--subtle mn-text--sm">Changes are saved as you make them.</p>
+  </div>
 </minnow-dialog>
 <minnow-toast-region id="dialog-toasts"></minnow-toast-region>
 <script>
   document.querySelector('#open-settings').addEventListener('click', () => {
     document.querySelector('#settings').show();
   });
-  document.querySelector('#save-setting').addEventListener('click', () => {
+  document.querySelector('#booking-emails').addEventListener('change', () => {
     document.querySelector('#dialog-toasts').toast('Setting saved.', { variant: 'success' });
   });
 </script>
@@ -317,27 +406,6 @@ to turn it off. The close button is named "Close: " and the toast's heading, els
 
 If you change the hotkey, say so in `label`, as this example does: the name is where screen
 reader users find it.
-
-### Right-to-left
-
-The icon sits at the start of the toast (the right) and the close button at the end. `start`
-and `end` placements follow the page's direction. Icons aren't mirrored.
-
-```html
-<!-- example: rtl -->
-<div dir="rtl" lang="ar">
-  <minnow-button id="show-rtl">إظهار إشعار</minnow-button>
-  <minnow-toast-region id="rtl-toasts" placement="bottom-start"></minnow-toast-region>
-</div>
-<script>
-  document.querySelector('#show-rtl').addEventListener('click', () => {
-    document.querySelector('#rtl-toasts').toast('تم حفظ المسودة.', { variant: 'success' });
-  });
-</script>
-```
-
-The region takes its direction from where it is: put it inside the element whose direction it
-should follow, or set `dir` on the page.
 
 ### Theming with tokens
 

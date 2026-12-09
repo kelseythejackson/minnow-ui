@@ -12,6 +12,135 @@ Rows are `<minnow-treegrid-row>` elements, nested the way the hierarchy is: a ro
 
 Specification and design decisions: [`treegrid.spec.md`](./treegrid.spec.md).
 
+```html
+<!-- example: hero -->
+<minnow-treegrid label="Harbour office drive" selection="single">
+  <minnow-treegrid-row header>
+    <minnow-treegrid-cell>Name</minnow-treegrid-cell>
+    <minnow-treegrid-cell>Size</minnow-treegrid-cell>
+    <minnow-treegrid-cell>Edited</minnow-treegrid-cell>
+  </minnow-treegrid-row>
+  <minnow-treegrid-row open>
+    <minnow-treegrid-cell row-header
+      ><svg
+        aria-hidden="true"
+        width="16"
+        height="16"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linejoin="round"
+      >
+        <path d="M3 6a1 1 0 0 1 1-1h5l2 2h9a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z" />
+      </svg>
+      Bookings</minnow-treegrid-cell
+    >
+    <minnow-treegrid-cell>3 files</minnow-treegrid-cell>
+    <minnow-treegrid-cell>Today</minnow-treegrid-cell>
+    <minnow-treegrid-row selected>
+      <minnow-treegrid-cell row-header
+        ><svg
+          aria-hidden="true"
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linejoin="round"
+        >
+          <path d="M6 3h8l4 4v14H6z" />
+          <path d="M14 3v4h4" />
+        </svg>
+        Berth plan.pdf</minnow-treegrid-cell
+      >
+      <minnow-treegrid-cell>1.4 MB</minnow-treegrid-cell>
+      <minnow-treegrid-cell>Today, Grace Hopper</minnow-treegrid-cell>
+    </minnow-treegrid-row>
+    <minnow-treegrid-row>
+      <minnow-treegrid-cell row-header
+        ><svg
+          aria-hidden="true"
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linejoin="round"
+        >
+          <path d="M6 3h8l4 4v14H6z" />
+          <path d="M14 3v4h4" />
+        </svg>
+        Waiting list.xlsx</minnow-treegrid-cell
+      >
+      <minnow-treegrid-cell>220 KB</minnow-treegrid-cell>
+      <minnow-treegrid-cell>Monday, Sam Rivera</minnow-treegrid-cell>
+    </minnow-treegrid-row>
+    <minnow-treegrid-row>
+      <minnow-treegrid-cell row-header
+        ><svg
+          aria-hidden="true"
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linejoin="round"
+        >
+          <path d="M6 3h8l4 4v14H6z" />
+          <path d="M14 3v4h4" />
+        </svg>
+        Visitor form.pdf</minnow-treegrid-cell
+      >
+      <minnow-treegrid-cell>96 KB</minnow-treegrid-cell>
+      <minnow-treegrid-cell>2 December</minnow-treegrid-cell>
+    </minnow-treegrid-row>
+  </minnow-treegrid-row>
+  <minnow-treegrid-row>
+    <minnow-treegrid-cell row-header
+      ><svg
+        aria-hidden="true"
+        width="16"
+        height="16"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linejoin="round"
+      >
+        <path d="M3 6a1 1 0 0 1 1-1h5l2 2h9a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z" />
+      </svg>
+      Invoices</minnow-treegrid-cell
+    >
+    <minnow-treegrid-cell>48 files</minnow-treegrid-cell>
+    <minnow-treegrid-cell>Yesterday</minnow-treegrid-cell>
+    <minnow-treegrid-row>
+      <minnow-treegrid-cell row-header
+        ><svg
+          aria-hidden="true"
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linejoin="round"
+        >
+          <path d="M6 3h8l4 4v14H6z" />
+          <path d="M14 3v4h4" />
+        </svg>
+        November.pdf</minnow-treegrid-cell
+      >
+      <minnow-treegrid-cell>310 KB</minnow-treegrid-cell>
+      <minnow-treegrid-cell>Yesterday, Ada Moreno</minnow-treegrid-cell>
+    </minnow-treegrid-row>
+  </minnow-treegrid-row>
+</minnow-treegrid>
+```
+
 ## Usage
 
 With a bundler:
@@ -73,28 +202,30 @@ cell goes back to the row. Enter on a row with no children fires `minnow-activat
     <minnow-treegrid-cell>Received</minnow-treegrid-cell>
   </minnow-treegrid-row>
   <minnow-treegrid-row open>
-    <minnow-treegrid-cell row-header>Launch plan</minnow-treegrid-cell>
-    <minnow-treegrid-cell><a href="mailto:ana@example.com">Ana</a></minnow-treegrid-cell>
-    <minnow-treegrid-cell>Monday</minnow-treegrid-cell>
+    <minnow-treegrid-cell row-header>Lamp posts on pontoon C</minnow-treegrid-cell>
+    <minnow-treegrid-cell><a href="mailto:grace@example.com">Grace Hopper</a></minnow-treegrid-cell>
+    <minnow-treegrid-cell>Today</minnow-treegrid-cell>
     <minnow-treegrid-row>
-      <minnow-treegrid-cell row-header>Re: Launch plan</minnow-treegrid-cell>
-      <minnow-treegrid-cell><a href="mailto:ben@example.com">Ben</a></minnow-treegrid-cell>
-      <minnow-treegrid-cell>Tuesday</minnow-treegrid-cell>
+      <minnow-treegrid-cell row-header>Re: Lamp posts on pontoon C</minnow-treegrid-cell>
+      <minnow-treegrid-cell><a href="mailto:sam@example.com">Sam Rivera</a></minnow-treegrid-cell>
+      <minnow-treegrid-cell>Today</minnow-treegrid-cell>
     </minnow-treegrid-row>
     <minnow-treegrid-row>
-      <minnow-treegrid-cell row-header>Re: Launch plan</minnow-treegrid-cell>
-      <minnow-treegrid-cell><a href="mailto:cy@example.com">Cy</a></minnow-treegrid-cell>
-      <minnow-treegrid-cell>Wednesday</minnow-treegrid-cell>
+      <minnow-treegrid-cell row-header>Re: Lamp posts on pontoon C</minnow-treegrid-cell>
+      <minnow-treegrid-cell><a href="mailto:kai@example.com">Kai Tanaka</a></minnow-treegrid-cell>
+      <minnow-treegrid-cell>Today</minnow-treegrid-cell>
     </minnow-treegrid-row>
   </minnow-treegrid-row>
   <minnow-treegrid-row>
-    <minnow-treegrid-cell row-header>Team lunch</minnow-treegrid-cell>
-    <minnow-treegrid-cell><a href="mailto:di@example.com">Di</a></minnow-treegrid-cell>
-    <minnow-treegrid-cell>Thursday</minnow-treegrid-cell>
+    <minnow-treegrid-cell row-header>Winter rates</minnow-treegrid-cell>
+    <minnow-treegrid-cell><a href="mailto:ada@example.com">Ada Moreno</a></minnow-treegrid-cell>
+    <minnow-treegrid-cell>Monday</minnow-treegrid-cell>
     <minnow-treegrid-row>
-      <minnow-treegrid-cell row-header>Re: Team lunch</minnow-treegrid-cell>
-      <minnow-treegrid-cell><a href="mailto:ed@example.com">Ed</a></minnow-treegrid-cell>
-      <minnow-treegrid-cell>Friday</minnow-treegrid-cell>
+      <minnow-treegrid-cell row-header>Re: Winter rates</minnow-treegrid-cell>
+      <minnow-treegrid-cell
+        ><a href="mailto:grace@example.com">Grace Hopper</a></minnow-treegrid-cell
+      >
+      <minnow-treegrid-cell>Tuesday</minnow-treegrid-cell>
     </minnow-treegrid-row>
   </minnow-treegrid-row>
 </minnow-treegrid>
@@ -118,34 +249,34 @@ chosen; `selectedRows` lists it.
 
 ```html
 <!-- example: single -->
-<minnow-treegrid id="tg-single" label="Tasks" selection="single">
+<minnow-treegrid id="tg-single" label="Winter works" selection="single">
   <minnow-treegrid-row header>
     <minnow-treegrid-cell>Task</minnow-treegrid-cell>
     <minnow-treegrid-cell>Owner</minnow-treegrid-cell>
     <minnow-treegrid-cell>Due</minnow-treegrid-cell>
   </minnow-treegrid-row>
   <minnow-treegrid-row open>
-    <minnow-treegrid-cell row-header>Website refresh</minnow-treegrid-cell>
-    <minnow-treegrid-cell>Ana</minnow-treegrid-cell>
-    <minnow-treegrid-cell>March</minnow-treegrid-cell>
+    <minnow-treegrid-cell row-header>Pontoon C repairs</minnow-treegrid-cell>
+    <minnow-treegrid-cell>Grace Hopper</minnow-treegrid-cell>
+    <minnow-treegrid-cell>January</minnow-treegrid-cell>
     <minnow-treegrid-row selected>
-      <minnow-treegrid-cell row-header>New home page</minnow-treegrid-cell>
-      <minnow-treegrid-cell>Ben</minnow-treegrid-cell>
-      <minnow-treegrid-cell>February</minnow-treegrid-cell>
+      <minnow-treegrid-cell row-header>Replace decking</minnow-treegrid-cell>
+      <minnow-treegrid-cell>Sam Rivera</minnow-treegrid-cell>
+      <minnow-treegrid-cell>12 January</minnow-treegrid-cell>
     </minnow-treegrid-row>
     <minnow-treegrid-row>
-      <minnow-treegrid-cell row-header>Accessibility review</minnow-treegrid-cell>
-      <minnow-treegrid-cell>Cy</minnow-treegrid-cell>
-      <minnow-treegrid-cell>March</minnow-treegrid-cell>
+      <minnow-treegrid-cell row-header>New lamp posts</minnow-treegrid-cell>
+      <minnow-treegrid-cell>Kai Tanaka</minnow-treegrid-cell>
+      <minnow-treegrid-cell>20 January</minnow-treegrid-cell>
     </minnow-treegrid-row>
   </minnow-treegrid-row>
   <minnow-treegrid-row>
-    <minnow-treegrid-cell row-header>Hiring</minnow-treegrid-cell>
-    <minnow-treegrid-cell>Di</minnow-treegrid-cell>
-    <minnow-treegrid-cell>April</minnow-treegrid-cell>
+    <minnow-treegrid-cell row-header>Dredge the channel</minnow-treegrid-cell>
+    <minnow-treegrid-cell>Ada Moreno</minnow-treegrid-cell>
+    <minnow-treegrid-cell>February</minnow-treegrid-cell>
   </minnow-treegrid-row>
 </minnow-treegrid>
-<p id="tg-single-out">Selected: New home page</p>
+<p id="tg-single-out">Selected: Replace decking</p>
 <script>
   {
     const grid = document.querySelector('#tg-single');
@@ -165,32 +296,52 @@ selects everything, or clears it. On a cell, Shift + Space selects its row.
 
 ```html
 <!-- example: multiple -->
-<minnow-treegrid label="Files to share" selection="multiple">
-  <minnow-treegrid-row header>
-    <minnow-treegrid-cell>Name</minnow-treegrid-cell>
-    <minnow-treegrid-cell>Size</minnow-treegrid-cell>
-  </minnow-treegrid-row>
-  <minnow-treegrid-row open>
-    <minnow-treegrid-cell row-header>Reports</minnow-treegrid-cell>
-    <minnow-treegrid-cell>3 files</minnow-treegrid-cell>
-    <minnow-treegrid-row selected>
-      <minnow-treegrid-cell row-header>Q1.pdf</minnow-treegrid-cell>
-      <minnow-treegrid-cell>2 MB</minnow-treegrid-cell>
+<section
+  class="mn-stack mn-gap--3 mn-border mn-rounded--md mn-width--full"
+  style="padding: 1rem 1.25rem"
+>
+  <strong>Share files with the auditor</strong>
+  <minnow-treegrid id="tg-share" label="Files to share" selection="multiple">
+    <minnow-treegrid-row header>
+      <minnow-treegrid-cell>Name</minnow-treegrid-cell>
+      <minnow-treegrid-cell>Size</minnow-treegrid-cell>
+    </minnow-treegrid-row>
+    <minnow-treegrid-row open>
+      <minnow-treegrid-cell row-header>Reports</minnow-treegrid-cell>
+      <minnow-treegrid-cell>3 files</minnow-treegrid-cell>
+      <minnow-treegrid-row selected>
+        <minnow-treegrid-cell row-header>Accounts 2025.pdf</minnow-treegrid-cell>
+        <minnow-treegrid-cell>2 MB</minnow-treegrid-cell>
+      </minnow-treegrid-row>
+      <minnow-treegrid-row selected>
+        <minnow-treegrid-cell row-header>Berth income.xlsx</minnow-treegrid-cell>
+        <minnow-treegrid-cell>640 KB</minnow-treegrid-cell>
+      </minnow-treegrid-row>
+      <minnow-treegrid-row disabled>
+        <minnow-treegrid-cell row-header>Salaries.pdf (restricted)</minnow-treegrid-cell>
+        <minnow-treegrid-cell>1 MB</minnow-treegrid-cell>
+      </minnow-treegrid-row>
     </minnow-treegrid-row>
     <minnow-treegrid-row>
-      <minnow-treegrid-cell row-header>Q2.pdf</minnow-treegrid-cell>
-      <minnow-treegrid-cell>3 MB</minnow-treegrid-cell>
+      <minnow-treegrid-cell row-header>Notes.txt</minnow-treegrid-cell>
+      <minnow-treegrid-cell>4 KB</minnow-treegrid-cell>
     </minnow-treegrid-row>
-    <minnow-treegrid-row disabled>
-      <minnow-treegrid-cell row-header>Salaries.pdf (restricted)</minnow-treegrid-cell>
-      <minnow-treegrid-cell>1 MB</minnow-treegrid-cell>
-    </minnow-treegrid-row>
-  </minnow-treegrid-row>
-  <minnow-treegrid-row>
-    <minnow-treegrid-cell row-header>Notes.txt</minnow-treegrid-cell>
-    <minnow-treegrid-cell>4 KB</minnow-treegrid-cell>
-  </minnow-treegrid-row>
-</minnow-treegrid>
+  </minnow-treegrid>
+  <div class="mn-cluster mn-gap--2">
+    <minnow-button id="tg-share-button" variant="primary">Share 2 files</minnow-button>
+    <minnow-button>Cancel</minnow-button>
+  </div>
+</section>
+<script>
+  {
+    const grid = document.querySelector('#tg-share');
+    grid.addEventListener('minnow-select', () => {
+      const count = grid.selectedRows.length;
+      document.querySelector('#tg-share-button').textContent =
+        count === 1 ? 'Share 1 file' : `Share ${count} files`;
+    });
+  }
+</script>
 ```
 
 A disabled row can be reached (so people learn it exists) but not selected or activated.
@@ -205,33 +356,40 @@ focused, so Tab doesn't walk the whole grid.
 
 ```html
 <!-- example: widgets -->
-<minnow-treegrid id="tg-widgets" label="Projects">
+<minnow-treegrid id="tg-widgets" label="Pontoon alerts">
   <minnow-treegrid-row header>
-    <minnow-treegrid-cell>Project</minnow-treegrid-cell>
+    <minnow-treegrid-cell>Pontoon</minnow-treegrid-cell>
     <minnow-treegrid-cell>Notify</minnow-treegrid-cell>
     <minnow-treegrid-cell>Actions</minnow-treegrid-cell>
   </minnow-treegrid-row>
   <minnow-treegrid-row open>
-    <minnow-treegrid-cell row-header>Design system</minnow-treegrid-cell>
+    <minnow-treegrid-cell row-header>Pontoon C</minnow-treegrid-cell>
     <minnow-treegrid-cell
-      ><minnow-switch label="Notify about Design system"></minnow-switch
+      ><minnow-switch label="Notify about Pontoon C" checked></minnow-switch
     ></minnow-treegrid-cell>
     <minnow-treegrid-cell>
       <minnow-button>Open</minnow-button>
       <minnow-button>Archive</minnow-button>
     </minnow-treegrid-cell>
     <minnow-treegrid-row>
-      <minnow-treegrid-cell row-header>Tokens</minnow-treegrid-cell>
+      <minnow-treegrid-cell row-header>Berth C12</minnow-treegrid-cell>
       <minnow-treegrid-cell
-        ><minnow-switch label="Notify about Tokens" checked></minnow-switch
+        ><minnow-switch label="Notify about Berth C12" checked></minnow-switch
+      ></minnow-treegrid-cell>
+      <minnow-treegrid-cell><minnow-button>Open</minnow-button></minnow-treegrid-cell>
+    </minnow-treegrid-row>
+    <minnow-treegrid-row>
+      <minnow-treegrid-cell row-header>Berth C14</minnow-treegrid-cell>
+      <minnow-treegrid-cell
+        ><minnow-switch label="Notify about Berth C14"></minnow-switch
       ></minnow-treegrid-cell>
       <minnow-treegrid-cell><minnow-button>Open</minnow-button></minnow-treegrid-cell>
     </minnow-treegrid-row>
   </minnow-treegrid-row>
   <minnow-treegrid-row>
-    <minnow-treegrid-cell row-header>Docs site</minnow-treegrid-cell>
+    <minnow-treegrid-cell row-header>Pontoon D</minnow-treegrid-cell>
     <minnow-treegrid-cell
-      ><minnow-switch label="Notify about Docs site"></minnow-switch
+      ><minnow-switch label="Notify about Pontoon D"></minnow-switch
     ></minnow-treegrid-cell>
     <minnow-treegrid-cell><minnow-button>Open</minnow-button></minnow-treegrid-cell>
   </minnow-treegrid-row>
@@ -250,18 +408,22 @@ while it loads.
 
 ```html
 <!-- example: lazy -->
-<minnow-treegrid id="tg-lazy" label="Orders">
+<minnow-treegrid id="tg-lazy" label="Chandlery orders">
   <minnow-treegrid-row header>
     <minnow-treegrid-cell>Order</minnow-treegrid-cell>
     <minnow-treegrid-cell>Total</minnow-treegrid-cell>
   </minnow-treegrid-row>
-  <minnow-treegrid-row branch>
-    <minnow-treegrid-cell row-header>Order 1001</minnow-treegrid-cell>
-    <minnow-treegrid-cell>€84</minnow-treegrid-cell>
+  <minnow-treegrid-row branch data-lines="Mooring line, 12 m × 2|$96;Fender, cylinder|$24">
+    <minnow-treegrid-cell row-header>Order 1042 · Sam Rivera</minnow-treegrid-cell>
+    <minnow-treegrid-cell>$120</minnow-treegrid-cell>
   </minnow-treegrid-row>
-  <minnow-treegrid-row branch>
-    <minnow-treegrid-cell row-header>Order 1002</minnow-treegrid-cell>
-    <minnow-treegrid-cell>€19</minnow-treegrid-cell>
+  <minnow-treegrid-row branch data-lines="Boat hook|$32;Throw line|$16">
+    <minnow-treegrid-cell row-header>Order 1043 · Ada Moreno</minnow-treegrid-cell>
+    <minnow-treegrid-cell>$48</minnow-treegrid-cell>
+  </minnow-treegrid-row>
+  <minnow-treegrid-row branch data-lines="Boat hook|$32">
+    <minnow-treegrid-cell row-header>Order 1044 · Kai Tanaka</minnow-treegrid-cell>
+    <minnow-treegrid-cell>$32</minnow-treegrid-cell>
   </minnow-treegrid-row>
 </minnow-treegrid>
 <script>
@@ -270,10 +432,9 @@ while it loads.
     if (row.rows.length > 0) return; // already loaded
     row.busy = true;
     setTimeout(() => {
-      for (const [item, price] of [
-        ['Notebook', '€12'],
-        ['Pens', '€7'],
-      ]) {
+      // A stand-in for fetch(): each order's lines are in its data-lines attribute.
+      for (const line of row.dataset.lines.split(';')) {
+        const [item, price] = line.split('|');
         const child = document.createElement('minnow-treegrid-row');
         child.innerHTML = `<minnow-treegrid-cell row-header>${item}</minnow-treegrid-cell><minnow-treegrid-cell>${price}</minnow-treegrid-cell>`;
         row.append(child);
@@ -359,32 +520,6 @@ close every row, without events. A heading names this one through `labelledby`, 
 On a narrow screen the treegrid keeps words whole and scrolls sideways inside itself; the page
 doesn't scroll.
 
-### Right-to-left
-
-The treegrid follows the page or ancestor `dir`: columns run from the right, rows indent from the
-right, and the chevrons point left when closed. Left and Right follow the screen: Left opens a row
-and moves to the next cell, Right closes and moves back.
-
-```html
-<!-- example: rtl -->
-<div dir="rtl" lang="ar">
-  <minnow-treegrid label="الرسائل" selection="single">
-    <minnow-treegrid-row header>
-      <minnow-treegrid-cell>الموضوع</minnow-treegrid-cell>
-      <minnow-treegrid-cell>المرسل</minnow-treegrid-cell>
-    </minnow-treegrid-row>
-    <minnow-treegrid-row open>
-      <minnow-treegrid-cell row-header>خطة الإطلاق</minnow-treegrid-cell>
-      <minnow-treegrid-cell>آنا</minnow-treegrid-cell>
-      <minnow-treegrid-row>
-        <minnow-treegrid-cell row-header>رد: خطة الإطلاق</minnow-treegrid-cell>
-        <minnow-treegrid-cell>بن</minnow-treegrid-cell>
-      </minnow-treegrid-row>
-    </minnow-treegrid-row>
-  </minnow-treegrid>
-</div>
-```
-
 ### Themed
 
 Set component tokens on the treegrid or any ancestor; they reach every row and cell.
@@ -395,9 +530,8 @@ Set component tokens on the treegrid or any ancestor; they reach every row and c
   .tg-themed {
     --minnow-treegrid-header-bg: #111d45;
     --minnow-treegrid-header-fg: #ffffff;
-    --minnow-treegrid-bg-selected: #dce6fd;
-    --minnow-treegrid-fg-selected: #111d45;
-    --minnow-treegrid-indicator-color: #1c43b3;
+    --minnow-treegrid-bg-selected: #1c43b3;
+    --minnow-treegrid-fg-selected: #ffffff;
     --minnow-treegrid-cell-padding-block: 0.25rem;
     --minnow-treegrid-radius: 0;
   }
@@ -511,10 +645,8 @@ Nothing fires for changes made in code.
 | `--minnow-treegrid-border-color`        | `--minnow-color-border-subtle`  |
 | `--minnow-treegrid-border-width`        | `--minnow-border-width`         |
 | `--minnow-treegrid-bg-hover`            | `--minnow-color-surface-hover`  |
-| `--minnow-treegrid-bg-selected`         | `--minnow-color-selected-bg`    |
-| `--minnow-treegrid-fg-selected`         | `--minnow-color-selected-fg`    |
-| `--minnow-treegrid-indicator-color`     | `--minnow-color-action-bg`      |
-| `--minnow-treegrid-indicator-width`     | `--minnow-indicator-width`      |
+| `--minnow-treegrid-bg-selected`         | `--minnow-color-action-bg`      |
+| `--minnow-treegrid-fg-selected`         | `--minnow-color-action-fg`      |
 | `--minnow-treegrid-fg-disabled`         | `--minnow-color-disabled-fg`    |
 | `--minnow-treegrid-indent`              | `--minnow-space-6` (24px)       |
 | `--minnow-treegrid-cell-padding-block`  | `--minnow-space-2`              |
@@ -566,8 +698,9 @@ The cells' own API (generated from the manifest on the docs site):
 - **Widgets:** a cell's single widget takes the cell's focus. Tab reaches only the focused row's
   widgets; Minnow sets `tabindex="-1"` on widgets in other rows and puts your own value back when
   their row is focused or when they leave the treegrid.
-- **Selection:** never follows focus. Selected rows have a tinted background and a bar at their
-  leading edge (not color alone).
+- **Selection:** never follows focus. Selected rows have a solid background in the action
+  color, at least 3:1 against the grid (not color alone). Links and buttons in a selected row
+  sit on that color: check their contrast if you restyle them.
 - **Lazy loading:** a `branch` row is announced as collapsed before its children load, and as busy
   while `busy` is set.
 - **Name:** `labelledby` (a visible heading) or `label`. An `aria-label` on the element itself

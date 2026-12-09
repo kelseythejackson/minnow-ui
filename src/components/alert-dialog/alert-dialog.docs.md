@@ -9,6 +9,51 @@ and a click outside never closes it.
 
 Specification and design decisions: [`alert-dialog.spec.md`](./alert-dialog.spec.md).
 
+```html
+<!-- example: hero -->
+<section
+  class="mn-stack mn-gap--3 mn-border mn-rounded--md mn-width--full"
+  style="padding: 1rem 1.25rem"
+>
+  <div class="mn-split mn-align--center">
+    <div class="mn-stack mn-gap--1">
+      <strong>Website redesign</strong>
+      <span class="mn-fg--subtle mn-text--sm">12 files · 3 members</span>
+    </div>
+    <minnow-button id="hero-open" variant="danger">Delete project</minnow-button>
+  </div>
+  <ul class="mn-reset-list mn-stack mn-gap--3">
+    <li class="mn-split mn-align--center mn-nowrap">
+      <div class="mn-stack mn-gap--1">
+        <span>Home page.fig</span>
+        <span class="mn-fg--subtle mn-text--sm">Edited yesterday</span>
+      </div>
+    </li>
+    <li class="mn-split mn-align--center mn-nowrap">
+      <div class="mn-stack mn-gap--1">
+        <span>Style guide.pdf</span>
+        <span class="mn-fg--subtle mn-text--sm">Edited 3 days ago</span>
+      </div>
+    </li>
+  </ul>
+</section>
+
+<minnow-alert-dialog id="hero-dialog" no-close-button>
+  <h2 slot="heading">Delete “Website redesign”?</h2>
+  <p>The project and its 12 files will be deleted. You can’t undo this.</p>
+  <minnow-button slot="footer" data-value="cancel">Cancel</minnow-button>
+  <minnow-button slot="footer" data-value="delete" variant="danger">Delete project</minnow-button>
+</minnow-alert-dialog>
+
+<script>
+  const heroDialog = document.querySelector('#hero-dialog');
+  document.querySelector('#hero-open').addEventListener('click', () => heroDialog.show());
+  for (const button of heroDialog.querySelectorAll('[data-value]')) {
+    button.addEventListener('click', () => heroDialog.requestClose(button.dataset.value));
+  }
+</script>
+```
+
 ## Usage
 
 With a bundler:
@@ -83,10 +128,38 @@ Escape closes it too, with an empty `returnValue`; treat that as Cancel.
 
 ```html
 <!-- example: error -->
-<minnow-button id="upload-open">Upload report</minnow-button>
+<section
+  class="mn-stack mn-gap--3 mn-border mn-rounded--md mn-width--full"
+  style="padding: 1rem 1.25rem"
+>
+  <strong>Monthly reports</strong>
+  <div
+    class="mn-cluster mn-justify--center mn-align--center mn-rounded--md"
+    style="padding: 1.5rem; border: 1px dashed var(--minnow-color-border)"
+  >
+    <span class="mn-fg--subtle">Drop a report here, or</span>
+    <minnow-button id="upload-open">Upload report</minnow-button>
+  </div>
+</section>
 
 <minnow-alert-dialog id="upload-dialog" no-close-button>
-  <h2 slot="heading">Couldn't upload</h2>
+  <h2 slot="heading">
+    <svg
+      aria-hidden="true"
+      width="18"
+      height="18"
+      viewBox="0 0 16 16"
+      fill="none"
+      stroke="var(--minnow-color-danger-icon)"
+      stroke-width="1.5"
+      stroke-linecap="round"
+      style="vertical-align: -0.15em"
+    >
+      <circle cx="8" cy="8" r="6.5" />
+      <path d="M8 4.5v4M8 11h0" />
+    </svg>
+    Couldn’t upload
+  </h2>
   <p>“Report.pdf” is larger than 20 MB. Choose a smaller file and try again.</p>
   <minnow-button slot="footer" id="upload-ok">OK</minnow-button>
 </minnow-alert-dialog>
@@ -106,8 +179,33 @@ value; see Dialog's known limits).
 
 ```html
 <!-- example: form -->
-<minnow-button id="project-open">Delete project</minnow-button>
-<p id="project-result" role="status"></p>
+<section
+  class="mn-stack mn-gap--3 mn-border mn-rounded--md mn-width--full"
+  style="padding: 1rem 1.25rem"
+>
+  <strong>Atlas · Settings</strong>
+  <dl class="mn-stack mn-gap--2" style="margin: 0">
+    <div class="mn-split">
+      <dt class="mn-fg--subtle">Name</dt>
+      <dd style="margin: 0">Atlas</dd>
+    </div>
+    <div class="mn-split">
+      <dt class="mn-fg--subtle">Visibility</dt>
+      <dd style="margin: 0">Team</dd>
+    </div>
+  </dl>
+  <div
+    class="mn-split mn-align--center mn-border mn-border--danger mn-rounded--md"
+    style="padding: 0.75rem 1rem"
+  >
+    <div class="mn-stack mn-gap--1">
+      <strong>Delete project</strong>
+      <span class="mn-fg--subtle mn-text--sm">Deletes the project and its 128 files.</span>
+    </div>
+    <minnow-button id="project-open" variant="danger">Delete project</minnow-button>
+  </div>
+  <p id="project-result" role="status" class="mn-fg--subtle mn-text--sm"></p>
+</section>
 
 <minnow-alert-dialog id="project-dialog" no-close-button>
   <h2 slot="heading">Delete “Atlas”?</h2>
@@ -196,26 +294,6 @@ Give it a `label` instead. The message still describes it.
   document
     .querySelector('#leave-go')
     .addEventListener('click', () => leaveDialog.requestClose('leave'));
-</script>
-```
-
-### Right-to-left
-
-```html
-<!-- example: rtl -->
-<div dir="rtl" lang="ar">
-  <minnow-button id="rtl-open">حذف</minnow-button>
-  <minnow-alert-dialog id="rtl-dialog" close-label="إغلاق">
-    <h2 slot="heading">حذف الملف؟</h2>
-    <p>لا يمكن التراجع عن هذا الإجراء.</p>
-    <minnow-button slot="footer" id="rtl-cancel">إلغاء</minnow-button>
-  </minnow-alert-dialog>
-</div>
-
-<script>
-  const rtlDialog = document.querySelector('#rtl-dialog');
-  document.querySelector('#rtl-open').addEventListener('click', () => rtlDialog.show());
-  document.querySelector('#rtl-cancel').addEventListener('click', () => rtlDialog.requestClose());
 </script>
 ```
 

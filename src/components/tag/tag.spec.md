@@ -721,7 +721,7 @@ which cannot run screen readers. Every "Actual" and "Result" cell is for the hum
 ### Test page
 
 1. `npm install && npm run build`.
-2. `tag-example.html` in the repository root was generated on 2026-12-06 from the ten examples in
+2. `demos/tag-example.html` was generated on 2026-12-06 from the ten examples in
    `tag.docs.md`, in order (script: `gen-tag-page.py` in the session scratchpad). Two sections
    were added: a tag on its own, with no group, and a native baseline, a `<ul>` of items with
    native remove buttons that moves focus and announces the same way. Each example has an `<h2>`
@@ -730,7 +730,7 @@ which cannot run screen readers. Every "Actual" and "Result" cell is for the hum
 3. Automated pre-pass on that page, 2026-12-06: axe reports nothing in Chromium, Firefox, or
    WebKit, in light or dark; no console errors; every group has the expected tags.
 4. `python3 -m http.server 8000` from the repository root; open
-   `http://localhost:8000/tag-example.html` (on iOS, the computer's LAN address).
+   `http://localhost:8000/demos/tag-example.html` (on iOS, the computer's LAN address).
 5. **Reload the page before each pairing**: removed tags don't come back.
 
 ### How to read "Expected"

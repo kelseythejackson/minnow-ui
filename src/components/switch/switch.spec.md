@@ -34,7 +34,7 @@ changed to the alternative (extract the shared checked state now). See "Reviewer
 - Product requirements: none provided. One visual style; no size variants.
 - Native element: **none in every target browser.** `<input type="checkbox" switch>` exists in
   Safari 17.4+ only (MDN browser-compat-data 8.1.9, 2026-11-12: Chrome no, Firefox no), which
-  settles the "verify" in docs/shadow-dom-a11y.md section 5. The closest native control is a
+  settles the "verify" in docs/guides/shadow-dom-a11y.md section 5. The closest native control is a
   checkbox, which ARIA in HTML allows to take `role="switch"`.
 - What the native element already does: not applicable (no native switch). For the checkbox
   alternative in decision A, see `checkbox.spec.md`.
@@ -54,7 +54,7 @@ changed to the alternative (extract the shared checked state now). See "Reviewer
   Firefox 159–160, Safari 27.1–27.2).
 - Where browsers diverge (all **verify**, stage named):
   - Whether an external `<label for>` names a host whose role comes from `ElementInternals`, in
-    each engine and screen reader (docs/shadow-dom-a11y.md section 5): Stage 4 (Chromium via
+    each engine and screen reader (docs/guides/shadow-dom-a11y.md section 5): Stage 4 (Chromium via
     CDP), Stage 9 (screen readers).
   - How each screen reader announces `switch` (on / off, or checked / not checked): Stage 9.
   - Safari's default Tab order for a host with `tabindex="0"` compared with a native checkbox:
@@ -154,7 +154,7 @@ Kelsey Jackson), with the Switch, "All (testing)", and two "Checkbox, Switch" ro
 ## Semantics placement decision
 
 - Branch: **B, role and states on the host via `ElementInternals`** (decision A, approved),
-  matching the CLAUDE.md section 5 Switch row and docs/shadow-dom-a11y.md section 2.
+  matching the CLAUDE.md section 5 Switch row and docs/guides/shadow-dom-a11y.md section 2.
 - Why: HTML has no cross-browser switch element, so Branch A in its strict form (a native
   element that provides the semantics) is not available. A native checkbox with
   `role="switch"` is the nearest native element and is the alternative in decision A.
@@ -181,7 +181,7 @@ Kelsey Jackson), with the Switch, "All (testing)", and two "Checkbox, Switch" ro
 
 - **Role and states:** `internals.role = 'switch'` in the constructor; `ariaChecked`,
   `ariaDisabled`, `ariaRequired`, `ariaInvalid`, `ariaLabel` set in `updated()` from properties
-  (docs/shadow-dom-a11y.md section 3).
+  (docs/guides/shadow-dom-a11y.md section 3).
 - **Focusable:** `tabindex="0"` while enabled, removed while disabled (directly or by a
   fieldset), set in `updated()` from `isDisabled` (shared mixin).
 - **Keys:** one `keydown` listener and one `keyup` listener on the host, ignoring events whose
@@ -414,10 +414,10 @@ which cannot run screen readers. Every "Actual", "Role as switch?", "State as on
 ### Test page
 
 1. `npm install && npm run build`.
-2. Create `switch-example.html` in the repository root from the "Plain HTML setup" page in
+2. Create `demos/switch-example.html` from the "Plain HTML setup" page in
    `switch.docs.md`, and paste **all** examples from that file into `<main>`, in order.
 3. `python3 -m http.server 8000` from the repository root; open
-   `http://localhost:8000/switch-example.html`.
+   `http://localhost:8000/demos/switch-example.html`.
 4. Reload the page before each pairing so every switch starts from its default state.
 
 ### How to read "Expected"

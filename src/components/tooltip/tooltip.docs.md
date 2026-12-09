@@ -13,6 +13,33 @@ whether or not the tooltip is on screen.
 
 Specification and design decisions: [`tooltip.spec.md`](./tooltip.spec.md).
 
+```html
+<!-- example: hero -->
+<section
+  class="mn-stack mn-gap--3 mn-border mn-rounded--md mn-width--full"
+  style="padding: 1rem 1.25rem"
+>
+  <div class="mn-split mn-align--center">
+    <div class="mn-stack mn-gap--1">
+      <strong>Notice to berth holders</strong>
+      <span class="mn-fg--subtle mn-text--sm">Draft · saved 2 min ago</span>
+    </div>
+    <div class="mn-cluster mn-gap--2">
+      <minnow-button id="hero-archive" label="Archive"
+        ><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+          <path d="M1 2h14v4H1zM2 7h12v8H2zm4 2v2h4V9z" /></svg
+      ></minnow-button>
+      <minnow-tooltip for="hero-archive" placement="bottom">
+        Hides it from the inbox. Find it under Archived.
+      </minnow-tooltip>
+      <minnow-button id="hero-publish" variant="primary">Publish</minnow-button>
+      <minnow-tooltip for="hero-publish">Makes the post visible to everyone.</minnow-tooltip>
+    </div>
+  </div>
+  <p>The fuel dock closes for maintenance on 14 December.</p>
+</section>
+```
+
 ## Usage
 
 With a bundler:
@@ -89,21 +116,39 @@ screen readers would read it twice ("Delete, button, Delete").
 
 ```html
 <!-- example: icon-only -->
-<p>
-  <button type="button" id="tt-trash" aria-label="Delete">
-    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
-      <path d="M5 1h6v2h4v2H1V3h4zM2 6h12l-1 9H3z" />
-    </svg>
-  </button>
-  <minnow-tooltip for="tt-trash">Moves the file to the trash for 30 days.</minnow-tooltip>
-
-  <minnow-button id="tt-archive" label="Archive">
-    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
-      <path d="M1 2h14v4H1zM2 7h12v8H2zm4 2v2h4V9z" />
-    </svg>
-  </minnow-button>
-  <minnow-tooltip for="tt-archive">Hides it from the inbox. Find it under Archived.</minnow-tooltip>
-</p>
+<section
+  class="mn-stack mn-gap--3 mn-border mn-rounded--md mn-width--full"
+  style="padding: 1rem 1.25rem"
+>
+  <strong>Shared documents</strong>
+  <ul class="mn-reset-list mn-stack mn-gap--3">
+    <li class="mn-split mn-align--center mn-nowrap">
+      <div class="mn-stack mn-gap--1">
+        <span>Report.pdf</span>
+        <span class="mn-fg--subtle mn-text--sm">1.2 MB</span>
+      </div>
+      <button type="button" id="tt-trash" aria-label="Delete Report.pdf">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+          <path d="M5 1h6v2h4v2H1V3h4zM2 6h12l-1 9H3z" />
+        </svg>
+      </button>
+      <minnow-tooltip for="tt-trash">Moves the file to the trash for 30 days.</minnow-tooltip>
+    </li>
+    <li class="mn-split mn-align--center mn-nowrap">
+      <div class="mn-stack mn-gap--1">
+        <span>Tide tables.xlsx</span>
+        <span class="mn-fg--subtle mn-text--sm">84 KB</span>
+      </div>
+      <minnow-button id="tt-archive" label="Archive Tide tables.xlsx" size="s"
+        ><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+          <path d="M1 2h14v4H1zM2 7h12v8H2zm4 2v2h4V9z" /></svg
+      ></minnow-button>
+      <minnow-tooltip for="tt-archive"
+        >Hides it from the list. Find it under Archived.</minnow-tooltip
+      >
+    </li>
+  </ul>
+</section>
 ```
 
 ### Placement
@@ -137,33 +182,23 @@ tooltip.
 
 ```html
 <!-- example: delays -->
-<p>
-  <button type="button" id="tt-bold" aria-label="Bold"><b aria-hidden="true">B</b></button>
+<section class="mn-stack mn-gap--3 mn-width--full">
+  <minnow-toolbar label="Formatting">
+    <minnow-button id="tt-bold" label="Bold"><b aria-hidden="true">B</b></minnow-button>
+    <minnow-button id="tt-italic" label="Italic"><i aria-hidden="true">I</i></minnow-button>
+    <minnow-button id="tt-link">Link</minnow-button>
+  </minnow-toolbar>
   <minnow-tooltip for="tt-bold" hover-delay="200">Ctrl+B</minnow-tooltip>
-</p>
+  <minnow-tooltip for="tt-italic" hover-delay="200">Ctrl+I</minnow-tooltip>
+  <minnow-tooltip for="tt-link" hover-delay="200">Ctrl+K</minnow-tooltip>
+  <p>The fuel dock closes for maintenance on 14 December.</p>
+</section>
 ```
-
-### Right-to-left
-
-Placement follows the direction of the tooltip's surroundings: in a right-to-left page,
-`end` is on the left.
-
-```html
-<!-- example: rtl -->
-<div dir="rtl" lang="ar">
-  <button type="button" id="tt-rtl">حفظ</button>
-  <minnow-tooltip for="tt-rtl" placement="end">يحفظ مسودة دون نشرها.</minnow-tooltip>
-</div>
-```
-
-In Firefox, a tooltip inside a right-to-left section of a left-to-right page is placed in the
-wrong position (see "Known limits"). A page that is right-to-left as a whole
-(`<html dir="rtl">`) works in every browser.
 
 ### Theming
 
 Set component tokens on the tooltip or any ancestor, and use `::part(base)` for properties no
-token covers. See `docs/theming.md`.
+token covers. See `docs/guides/theming.md`.
 
 ```html
 <!-- example: themed -->

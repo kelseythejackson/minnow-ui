@@ -2,6 +2,9 @@
 /**
  * Screen reader status for every component and pairing, read from each spec's "Screen reader
  * results" tables by site/scripts/sync-content.mjs.
+ *
+ * <minnow-table> is the scroll container when the table is wider than the page: unlike a plain
+ * `overflow: auto` box, it is a Tab stop in Safari too, named by the caption, while it scrolls.
  */
 import { ordered } from '../data/components.mjs';
 import results from '../data/generated/screen-readers.json';
@@ -13,8 +16,9 @@ const pairings = [
 ] as const;
 ---
 
-<div class="minnow-table-scroll">
+<minnow-table>
   <table class="minnow-matrix">
+    <caption class="mn-visually-hidden">Screen reader testing status</caption>
     <thead>
       <tr>
         <th scope="col">Component</th>
@@ -37,4 +41,4 @@ const pairings = [
       }
     </tbody>
   </table>
-</div>
+</minnow-table>

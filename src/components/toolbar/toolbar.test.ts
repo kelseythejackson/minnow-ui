@@ -11,6 +11,7 @@ import '../select/select.js';
 import '../input/input.js';
 import '../spinbutton/spinbutton.js';
 import '../slider/slider.js';
+import '../copy-button/copy-button.js';
 import type { MinnowRadioGroup } from '../radio-group/radio-group.js';
 import type { MinnowMenuButton } from '../menu-button/menu-button.js';
 import type { MinnowSelect } from '../select/select.js';
@@ -123,12 +124,13 @@ describe('minnow-toolbar semantics', () => {
     await expect(attrs.join()).to.equal('');
   });
 
-  it('the controls keep their own semantics; no ARIA in the shadow root', async () => {
+  it('the controls keep their own semantics; no ARIA in the shadow root but the hidden toggle', async () => {
     const el = await toolbar(THREE);
-    const shadowAria = [...el.shadowRoot!.querySelectorAll('*')].flatMap((e) =>
-      e.getAttributeNames().filter((n) => n === 'role' || n.startsWith('aria-')),
-    );
-    await expect(shadowAria.join()).to.equal('');
+    const toggle = el.shadowRoot!.querySelector<HTMLButtonElement>('[part="toggle"]')!;
+    const shadowAria = [...el.shadowRoot!.querySelectorAll('*')]
+      .filter((e) => e !== toggle && !toggle.contains(e))
+      .flatMap((e) => e.getAttributeNames().filter((n) => n === 'role' || n.startsWith('aria-')));
+    await expect(`${shadowAria.join()}|${toggle.hidden}`).to.equal('|true');
     const inner = el.querySelector('minnow-button')!.shadowRoot!.querySelector('button')!;
     await expect(inner.getAttribute('aria-pressed')).to.equal('false');
   });
@@ -572,12 +574,15 @@ describe('minnow-toolbar styling', () => {
     <button id="q1">A</button><div id="sep" role="separator"></div><button id="q2">B</button>
   </minnow-toolbar>`;
 
-  it('a wrapping row with a gap, padding, a border, and rounded corners (tokens)', async () => {
+  it('a wrapping band: raised surface, 4px gap, 4px / 8px padding, no border, rounded (decision L)', async () => {
     const el = await toolbar(SEPARATED);
     const s = base(el);
     await expect(
-      [s.display, s.flexDirection, s.flexWrap, s.columnGap, s.paddingTop, s.borderTopStyle].join(),
-    ).to.equal('flex,row,wrap,8px,4px,solid');
+      [s.display, s.flexDirection, s.flexWrap, s.columnGap, s.paddingTop, s.paddingLeft].join(),
+    ).to.equal('flex,row,wrap,4px,4px,8px');
+    await expect(`${s.borderTopWidth}|${s.backgroundColor}`).to.equal(
+      `0px|${resolveColor('var(--minnow-color-surface-raised)')}`,
+    );
     await expect(Number.parseFloat(s.borderTopLeftRadius) > 0).to.equal(true);
   });
 
@@ -606,7 +611,10 @@ describe('minnow-toolbar styling', () => {
     );
     const line = sep.getBoundingClientRect();
     const button = document.getElementById('q1')!.getBoundingClientRect();
-    await expect(line.width <= 2 && line.height >= button.height).to.equal(true);
+    // 8px short of the row's edges at each end (decision O).
+    await expect(`${line.width <= 2} ${Math.round(button.height - line.height)}`).to.equal(
+      'true 16',
+    );
   });
 
   it('vertical: a column, and a separator is a horizontal line across it', async () => {
@@ -830,5 +838,337 @@ describe('minnow-toolbar axe, every state', () => {
       </minnow-radio-group></minnow-toolbar>`);
     await press('ax', ['ArrowDown']);
     await expect(el.parentElement).to.be.accessible();
+  });
+});
+
+/** Resolves a CSS color (a token or keyword) to its computed value. */
+function computedColor(value: string): string {
+  const probe = document.createElement('span');
+  probe.style.color = value;
+  document.body.append(probe);
+  const computed = getComputedStyle(probe).color;
+  probe.remove();
+  return computed;
+}
+
+const frames = (count = 2) =>
+  new Promise<void>((resolve) => {
+    let left = count;
+    const tick = () => (--left <= 0 ? resolve() : requestAnimationFrame(tick));
+    requestAnimationFrame(tick);
+  });
+
+describe('minnow-toolbar quiet buttons (decisions M and N)', () => {
+  const QUIET = `<minnow-toolbar label="T" style="--minnow-motion-duration-short: 0s">
+    <minnow-button id="m1">Cut</minnow-button>
+    <minnow-button id="m2" toggle pressed>Bold<span slot="end" id="m2i">B</span></minnow-button>
+    <minnow-button id="m3" variant="primary">Publish</minnow-button>
+    <minnow-menu-button id="m4" label="Font"><minnow-menu-item>Serif</minnow-menu-item></minnow-menu-button>
+  </minnow-toolbar>`;
+  const inner = (id: string) =>
+    getComputedStyle(document.getElementById(id)!.shadowRoot!.querySelector('[part="base"]')!);
+
+  it('a button with no variant has no fill and the text color; a variant keeps its look', async () => {
+    await toolbar(QUIET);
+    const m1 = document.getElementById('m1')!;
+    await expect(m1.matches(':state(in-toolbar)')).to.equal(true);
+    await expect(`${inner('m1').backgroundColor}|${inner('m1').color}`).to.equal(
+      `rgba(0, 0, 0, 0)|${computedColor('var(--minnow-color-text)')}`,
+    );
+    await expect(inner('m3').backgroundColor).to.equal(
+      computedColor('var(--minnow-color-action-bg)'),
+    );
+  });
+
+  it('a pressed toggle is the solid action color, with the action text color', async () => {
+    await toolbar(QUIET);
+    await expect(`${inner('m2').backgroundColor}|${inner('m2').color}`).to.equal(
+      `${computedColor('var(--minnow-color-action-bg)')}|${computedColor('var(--minnow-color-action-fg)')}`,
+    );
+  });
+
+  it('icons in the end slot are the subtle text color, except on a pressed fill', async () => {
+    await toolbar(QUIET);
+    const m2 = document.getElementById('m2') as HTMLElement & { pressed: boolean };
+    const end = () => getComputedStyle(m2.shadowRoot!.querySelector('[part="end"]')!).color;
+    await expect(end()).to.equal(computedColor('var(--minnow-color-action-fg)'));
+    m2.pressed = false;
+    await (m2 as unknown as { updateComplete: Promise<unknown> }).updateComplete;
+    await expect(end()).to.equal(computedColor('var(--minnow-color-text-subtle)'));
+  });
+
+  it('--minnow-button-fg-pressed sets a pressed toggle text color', async () => {
+    const el = await toolbar(QUIET);
+    el.style.setProperty('--minnow-button-fg-pressed', 'rgb(1, 2, 3)');
+    await expect(inner('m2').color).to.equal('rgb(1, 2, 3)');
+  });
+
+  it('a Menu Button with no variant is quiet too; leaving the toolbar ends it', async () => {
+    const el = await toolbar(QUIET);
+    const m4 = document.getElementById('m4')!;
+    const m1 = document.getElementById('m1')!;
+    await expect(`${m4.matches(':state(in-toolbar)')}`).to.equal('true');
+    await expect(inner('m4').backgroundColor).to.equal('rgba(0, 0, 0, 0)');
+    el.after(m1);
+    await frames(1);
+    await expect(m1.matches(':state(in-toolbar)')).to.equal(false);
+  });
+
+  it('outside a toolbar a button keeps its default fill', async () => {
+    const wrapper = await fixture<HTMLDivElement>(
+      html`<div><minnow-button id="m5">A</minnow-button></div>`,
+    );
+    await expect(
+      getComputedStyle(
+        wrapper.querySelector('minnow-button')!.shadowRoot!.querySelector('[part="base"]')!,
+      ).backgroundColor,
+    ).to.not.equal('rgba(0, 0, 0, 0)');
+  });
+});
+
+/** A toolbar in a box `width` px wide: 90px native buttons with a separator after the third. */
+async function expandBar(width: number, extra = ''): Promise<MinnowToolbar> {
+  const btn = (id: string) =>
+    `<button id="${id}" type="button" style="inline-size: 90px">${id}</button>`;
+  const wrapper = await fixture<HTMLDivElement>(html`<div></div>`);
+  wrapper.style.inlineSize = `${width}px`;
+  wrapper.innerHTML = `<minnow-toolbar id="xt" label="Editor" overflow="expand" ${extra}>
+    ${btn('x1')}${btn('x2')}${btn('x3')}<div id="xs" role="separator"></div>${btn('x4')}${btn('x5')}${btn('x6')}
+  </minnow-toolbar><input id="xafter" aria-label="after" />`;
+  const el = wrapper.querySelector('minnow-toolbar')!;
+  await el.updateComplete;
+  await frames();
+  return el;
+}
+
+const toggleOf = (el: MinnowToolbar) =>
+  el.shadowRoot!.querySelector<HTMLButtonElement>('[part="toggle"]')!;
+const shown = (id: string) => document.getElementById(id)!.getClientRects().length > 0;
+const shownIds = () => ['x1', 'x2', 'x3', 'xs', 'x4', 'x5', 'x6'].filter(shown).join();
+
+describe('minnow-toolbar overflow="expand"', () => {
+  it('defaults: overflow wrap (not reflected), closed, the locale name', async () => {
+    const el = await toolbar(THREE);
+    await expect(
+      `${el.overflow} ${el.hasAttribute('overflow')} ${el.open} ${el.moreLabel} ${el.overflowing}`,
+    ).to.equal('wrap false false undefined false');
+    await expect(toggleOf(el).getAttribute('aria-label')).to.equal('More controls');
+  });
+
+  it('wrap: every control shows, on as many rows as it needs', async () => {
+    const el = await expandBar(400);
+    el.overflow = 'wrap';
+    await el.updateComplete;
+    await expect(`${shownIds()}|${toggleOf(el).hidden}`).to.equal('x1,x2,x3,xs,x4,x5,x6|true');
+  });
+
+  it('what fits stays on the row; the rest waits behind the toggle; the boundary separator shows nowhere', async () => {
+    const el = await expandBar(400);
+    await expect(`${shownIds()}|${toggleOf(el).hidden}|${el.overflowing}`).to.equal(
+      'x1,x2,x3|false|true',
+    );
+    await expect(el.matches(':state(overflowing)')).to.equal(true);
+    const toggle = toggleOf(el);
+    await expect(
+      `${toggle.getAttribute('aria-expanded')} ${toggle.getAttribute('aria-controls')}`,
+    ).to.equal('false overflow');
+    const x3 = document.getElementById('x3')!.getBoundingClientRect();
+    await expect(toggle.getBoundingClientRect().left > x3.right).to.equal(true);
+  });
+
+  it('everything fits: no toggle, no overflow', async () => {
+    const el = await expandBar(1000);
+    await expect(`${shownIds()}|${toggleOf(el).hidden}|${el.overflowing}`).to.equal(
+      'x1,x2,x3,xs,x4,x5,x6|true|false',
+    );
+  });
+
+  it('pressing the toggle opens the overflow below the row, with the open contract events', async () => {
+    const el = await expandBar(400);
+    const seen: string[] = [];
+    for (const type of [
+      'minnow-before-open',
+      'minnow-open',
+      'minnow-before-close',
+      'minnow-close',
+    ]) {
+      el.addEventListener(type, (e) =>
+        seen.push(`${type}:${(e as CustomEvent<{ open: boolean }>).detail.open}`),
+      );
+    }
+    toggleOf(el).click();
+    await expect(`${el.open} ${el.hasAttribute('open')} ${shownIds()}`).to.equal(
+      'true true x1,x2,x3,x4,x5,x6',
+    );
+    await expect(toggleOf(el).getAttribute('aria-expanded')).to.equal('true');
+    const x1 = document.getElementById('x1')!.getBoundingClientRect();
+    const x4 = document.getElementById('x4')!.getBoundingClientRect();
+    await expect(x4.top >= x1.bottom).to.equal(true);
+    toggleOf(el).click();
+    await expect(`${el.open} ${shownIds()}`).to.equal('false x1,x2,x3');
+    await expect(seen.join()).to.equal(
+      'minnow-before-open:true,minnow-open:true,minnow-before-close:false,minnow-close:false',
+    );
+  });
+
+  it('canceling minnow-before-open keeps it closed; code changes fire nothing', async () => {
+    const el = await expandBar(400);
+    let fired = 0;
+    el.addEventListener('minnow-before-open', (e) => {
+      fired++;
+      e.preventDefault();
+    });
+    toggleOf(el).click();
+    await expect(`${el.open} ${fired}`).to.equal('false 1');
+    el.show();
+    await el.updateComplete;
+    el.toggle();
+    await el.updateComplete;
+    await expect(`${el.open} ${fired}`).to.equal('false 1');
+  });
+
+  it('keys: the arrows go through the row, then the toggle; End is the toggle while closed', async () => {
+    await expandBar(400);
+    await expect(await press('x3', ['ArrowRight', 'ArrowRight', 'ArrowLeft', 'End'])).to.equal(
+      'xt x1 xt xt',
+    );
+  });
+
+  it('keys: open, the toggle comes before the overflow; Enter toggles and keeps focus', async () => {
+    const el = await expandBar(400);
+    await expect(await press('x3', ['ArrowRight', 'Enter', 'ArrowRight', 'End'])).to.equal(
+      'xt xt x4 x6',
+    );
+    await expect(el.open).to.equal(true);
+    await expect(await press('x4', ['ArrowLeft', ' '])).to.equal('xt xt');
+    await expect(el.open).to.equal(false);
+  });
+
+  it('the toggle takes the Tab stop when it last had focus', async () => {
+    const el = await expandBar(400);
+    await press('x3', ['ArrowRight']);
+    await expect(
+      `${toggleOf(el).getAttribute('tabindex')} ${document.getElementById('x3')!.getAttribute('tabindex')}`,
+    ).to.equal('0 -1');
+  });
+
+  it('closing with focus in the overflow moves focus to the toggle', async () => {
+    const el = await expandBar(400);
+    el.show();
+    await el.updateComplete;
+    document.getElementById('x5')!.focus();
+    el.hide();
+    await el.updateComplete;
+    await expect(focused()).to.equal('xt');
+  });
+
+  it('resizing moves controls between the row and the overflow', async () => {
+    const el = await expandBar(400);
+    el.parentElement!.style.inlineSize = '1000px';
+    await frames(3);
+    await expect(`${shownIds()}|${el.overflowing}`).to.equal('x1,x2,x3,xs,x4,x5,x6|false');
+    el.parentElement!.style.inlineSize = '250px';
+    await frames(3);
+    await expect(`${shownIds()}|${el.overflowing}`).to.equal('x1,x2|true');
+  });
+
+  it('a focused control stays on the row while closed, then moves when focus leaves (decision R)', async () => {
+    const el = await expandBar(1000);
+    document.getElementById('x6')!.focus();
+    el.parentElement!.style.inlineSize = '400px';
+    await frames(3);
+    await expect(`${shown('x6')} ${focused()}`).to.equal('true x6');
+    document.getElementById('xafter')!.focus();
+    await frames(3);
+    await expect(shownIds()).to.equal('x1,x2,x3');
+  });
+
+  it('children added later are placed too', async () => {
+    const el = await expandBar(1000);
+    const extra = document.createElement('button');
+    extra.id = 'x7';
+    extra.style.inlineSize = '90px';
+    extra.textContent = 'x7';
+    el.append(extra);
+    await frames(3);
+    await expect(`${shown('x7')} ${el.overflowing}`).to.equal('true false');
+    el.parentElement!.style.inlineSize = '400px';
+    await frames(3);
+    await expect(`${shown('x7')} ${el.overflowing}`).to.equal('false true');
+  });
+
+  it('more-label names the toggle', async () => {
+    const el = await expandBar(400, 'more-label="Plus d’outils"');
+    await expect(toggleOf(el).getAttribute('aria-label')).to.equal('Plus d’outils');
+  });
+
+  it('vertical: always wraps, no toggle', async () => {
+    const el = await expandBar(400, 'orientation="vertical"');
+    await expect(`${shownIds()}|${toggleOf(el).hidden}`).to.equal('x1,x2,x3,xs,x4,x5,x6|true');
+  });
+
+  it('forced colors: the band gets a CanvasText border', async function () {
+    await emulateMedia({ forcedColors: 'active' }).catch(() => undefined);
+    try {
+      if (!matchMedia('(forced-colors: active)').matches) this.skip();
+      const el = await expandBar(400);
+      const s = getComputedStyle(el.shadowRoot!.querySelector('[part="base"]')!);
+      await expect(`${s.borderTopWidth}|${s.borderTopColor}`).to.equal(
+        `1px|${computedColor('CanvasText')}`,
+      );
+    } finally {
+      await emulateMedia({ forcedColors: 'none' }).catch(() => undefined);
+    }
+  });
+
+  it('axe: closed, open, and the toggle focused', async () => {
+    const el = await expandBar(400);
+    await expect(el.parentElement).to.be.accessible();
+    toggleOf(el).click();
+    await expect(el.parentElement).to.be.accessible();
+    await press('x3', ['ArrowRight']);
+    await expect(el.parentElement).to.be.accessible();
+  });
+});
+
+describe('minnow-toolbar quiet Copy Button', () => {
+  const part = (el: Element, name: string) =>
+    el.shadowRoot!.querySelector<HTMLElement>(`[part="${name}"]`)!;
+
+  it('in a toolbar: no fill or edge, 40px tall, the icon after the label in the subtle color', async () => {
+    await toolbar(`<minnow-toolbar label="T" style="--minnow-motion-duration-short: 0s">
+      <minnow-button>Cut</minnow-button>
+      <minnow-copy-button id="cb" value="x">Copy link</minnow-copy-button>
+    </minnow-toolbar>`);
+    const cb = document.getElementById('cb')!;
+    const base = getComputedStyle(part(cb, 'base'));
+    await expect(cb.matches(':state(in-toolbar)')).to.equal(true);
+    await expect(`${base.backgroundColor}|${base.borderTopColor}|${base.minBlockSize}`).to.equal(
+      'rgba(0, 0, 0, 0)|rgba(0, 0, 0, 0)|40px',
+    );
+    const icon = part(cb, 'icon').getBoundingClientRect();
+    const label = part(cb, 'label').getBoundingClientRect();
+    await expect(icon.left > label.left).to.equal(true);
+    await expect(getComputedStyle(part(cb, 'icon')).color).to.equal(
+      computedColor('var(--minnow-color-text-subtle)'),
+    );
+  });
+
+  it('its tokens still win, and outside a toolbar it keeps its key look', async () => {
+    const el = await toolbar(`<minnow-toolbar label="T">
+      <minnow-copy-button id="cb2" value="x" style="--minnow-motion-duration-short: 0s"
+        >Copy</minnow-copy-button
+      >
+    </minnow-toolbar>`);
+    const cb = document.getElementById('cb2')!;
+    cb.style.setProperty('--minnow-copy-button-bg', 'rgb(1, 2, 3)');
+    await expect(getComputedStyle(part(cb, 'base')).backgroundColor).to.equal('rgb(1, 2, 3)');
+    cb.style.removeProperty('--minnow-copy-button-bg');
+    el.after(cb);
+    await frames(1);
+    await expect(cb.matches(':state(in-toolbar)')).to.equal(false);
+    await expect(getComputedStyle(part(cb, 'base')).backgroundColor).to.equal(
+      computedColor('var(--minnow-color-surface-key)'),
+    );
   });
 });

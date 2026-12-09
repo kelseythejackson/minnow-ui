@@ -11,6 +11,53 @@ An icon takes no focus and does nothing when pressed. To make one do something, 
 Specification and design decisions: [`icon.spec.md`](./icon.spec.md). Visual specification:
 [`icon.visual.md`](./icon.visual.md).
 
+```html
+<!-- example: hero -->
+<section
+  class="mn-stack mn-gap--3 mn-border mn-rounded--md mn-width--full"
+  style="padding: 1rem 1.25rem"
+>
+  <strong>Booking B12 · 12–14 December</strong>
+  <ul class="mn-reset-list mn-stack mn-gap--3">
+    <li class="mn-cluster mn-gap--3 mn-align--start">
+      <minnow-icon name="success" style="color: var(--minnow-color-success-icon)"></minnow-icon>
+      <div class="mn-stack mn-gap--1">
+        <span>Payment received</span>
+        <span class="mn-fg--subtle mn-text--sm">$240 on 3 December</span>
+      </div>
+    </li>
+    <li class="mn-cluster mn-gap--3 mn-align--start">
+      <minnow-icon name="warning" style="color: var(--minnow-color-warning-icon)"></minnow-icon>
+      <div class="mn-stack mn-gap--1">
+        <span>Your card expires next month</span>
+        <span class="mn-fg--subtle mn-text--sm">Update it before the balance is due</span>
+      </div>
+    </li>
+    <li class="mn-cluster mn-gap--3 mn-align--start">
+      <minnow-icon name="info" style="color: var(--minnow-color-info-icon)"></minnow-icon>
+      <div class="mn-stack mn-gap--1">
+        <span>Arrive after 18:00?</span>
+        <span class="mn-fg--subtle mn-text--sm">Call the harbour office on channel 12</span>
+      </div>
+    </li>
+    <li class="mn-cluster mn-gap--3 mn-align--start">
+      <minnow-icon name="danger" style="color: var(--minnow-color-danger-icon)"></minnow-icon>
+      <div class="mn-stack mn-gap--1">
+        <span>Insurance certificate missing</span>
+        <span class="mn-fg--subtle mn-text--sm">Upload it before you arrive</span>
+      </div>
+    </li>
+  </ul>
+  <div class="mn-cluster">
+    <minnow-button variant="primary">
+      <minnow-icon slot="start" name="download"></minnow-icon>
+      Download receipt
+    </minnow-button>
+    <minnow-button label="More actions"><minnow-icon name="more"></minnow-icon></minnow-button>
+  </div>
+</section>
+```
+
 ## Usage
 
 With a bundler:
@@ -88,53 +135,6 @@ text color. ↔ marks the six that mirror in right-to-left.
 The names are also exported as `ICON_NAMES`, with the type `MinnowIconName`. An unknown name draws
 nothing, fires `error`, and logs one warning.
 
-### Decorative or named
-
-Without `label`, an icon is decorative: screen readers skip it, which is right when the words
-beside it say the same thing. With `label`, it is an image with that name. Name an icon when it
-carries meaning the text doesn't, such as a status with no word for it.
-
-```html
-<!-- example: decorative-or-named -->
-<div class="mn-stack">
-  <p><minnow-icon name="check"></minnow-icon> Saved</p>
-  <p>
-    <minnow-icon
-      name="warning"
-      label="Warning"
-      style="color: var(--minnow-color-warning-icon)"
-    ></minnow-icon>
-    Disk almost full
-  </p>
-</div>
-```
-
-The first is read as "Saved". In the second, screen readers also meet an image named "Warning" before the text.
-
-### In buttons
-
-Beside a button's text, leave the icon decorative. In a button with no text, name the button, not
-the icon: give [Button](/components/button/) a `label`, and give a native `<button>` an
-`aria-label`.
-
-```html
-<!-- example: in-buttons -->
-<p class="mn-cluster">
-  <minnow-button variant="primary">
-    <minnow-icon slot="start" name="download"></minnow-icon>
-    Download
-  </minnow-button>
-  <minnow-button>
-    Next
-    <minnow-icon slot="end" name="chevron-end"></minnow-icon>
-  </minnow-button>
-  <minnow-button label="More actions"><minnow-icon name="more"></minnow-icon></minnow-button>
-  <button type="button" aria-label="Close"><minnow-icon name="close"></minnow-icon></button>
-</p>
-```
-
-A named icon alone in a button names it too, but one name on the control is easier to keep right.
-
 ### Sizes
 
 An icon is 1em square: the size of the text it sits in. Change the text size, or set
@@ -160,28 +160,58 @@ are tokens: `--minnow-color-info-icon`, `-success-icon`, `-warning-icon`, and `-
 
 ```html
 <!-- example: colors -->
-<p class="mn-cluster">
-  <minnow-icon
-    name="info"
-    label="Information"
-    style="color: var(--minnow-color-info-icon)"
-  ></minnow-icon>
-  <minnow-icon
-    name="success"
-    label="Done"
-    style="color: var(--minnow-color-success-icon)"
-  ></minnow-icon>
-  <minnow-icon
-    name="warning"
-    label="Warning"
-    style="color: var(--minnow-color-warning-icon)"
-  ></minnow-icon>
-  <minnow-icon
-    name="danger"
-    label="Error"
-    style="color: var(--minnow-color-danger-icon)"
-  ></minnow-icon>
-</p>
+<section
+  class="mn-stack mn-gap--3 mn-border mn-rounded--md mn-width--full"
+  style="padding: 1rem 1.25rem"
+>
+  <strong>Harbour conditions</strong>
+  <ul class="mn-reset-list mn-grid mn-grid--cols-2 mn-gap--3">
+    <li class="mn-cluster mn-gap--3 mn-align--start">
+      <minnow-icon
+        name="info"
+        label="Information"
+        style="color: var(--minnow-color-info-icon)"
+      ></minnow-icon>
+      <div class="mn-stack mn-gap--1">
+        <span>Wind</span>
+        <span class="mn-fg--subtle mn-text--sm">SW 12 knots</span>
+      </div>
+    </li>
+    <li class="mn-cluster mn-gap--3 mn-align--start">
+      <minnow-icon
+        name="success"
+        label="Calm"
+        style="color: var(--minnow-color-success-icon)"
+      ></minnow-icon>
+      <div class="mn-stack mn-gap--1">
+        <span>Sea</span>
+        <span class="mn-fg--subtle mn-text--sm">Slight</span>
+      </div>
+    </li>
+    <li class="mn-cluster mn-gap--3 mn-align--start">
+      <minnow-icon
+        name="warning"
+        label="Warning"
+        style="color: var(--minnow-color-warning-icon)"
+      ></minnow-icon>
+      <div class="mn-stack mn-gap--1">
+        <span>Gale warning</span>
+        <span class="mn-fg--subtle mn-text--sm">From 18:00</span>
+      </div>
+    </li>
+    <li class="mn-cluster mn-gap--3 mn-align--start">
+      <minnow-icon
+        name="danger"
+        label="Closed"
+        style="color: var(--minnow-color-danger-icon)"
+      ></minnow-icon>
+      <div class="mn-stack mn-gap--1">
+        <span>Channel</span>
+        <span class="mn-fg--subtle mn-text--sm">Closed to 22:00</span>
+      </div>
+    </li>
+  </ul>
+</section>
 ```
 
 Each tone has its own shape, so the four aren't told apart by color alone. A named icon needs
@@ -202,7 +232,70 @@ backgrounds.
 </p>
 ```
 
-### Right-to-left
+### Decorative or named
+
+Without `label`, an icon is decorative: screen readers skip it, which is right when the words
+beside it say the same thing. With `label`, it is an image with that name. Name an icon when it
+carries meaning the text doesn't, such as a status with no word for it.
+
+```html
+<!-- example: decorative-or-named -->
+<section
+  class="mn-stack mn-gap--3 mn-border mn-rounded--md mn-width--full"
+  style="padding: 1rem 1.25rem"
+>
+  <strong>Before you arrive</strong>
+  <ul class="mn-reset-list mn-stack mn-gap--2">
+    <li><minnow-icon name="check"></minnow-icon> Booking confirmed</li>
+    <li><minnow-icon name="check"></minnow-icon> Gate code sent</li>
+    <li>
+      <minnow-icon
+        name="warning"
+        label="Warning"
+        style="color: var(--minnow-color-warning-icon)"
+      ></minnow-icon>
+      Insurance expires in 5 days
+    </li>
+  </ul>
+</section>
+```
+
+The first is read as "Saved". In the second, screen readers also meet an image named "Warning" before the text.
+
+### In buttons
+
+Beside a button's text, leave the icon decorative. In a button with no text, name the button, not
+the icon: give [Button](/components/button/) a `label`, and give a native `<button>` an
+`aria-label`.
+
+```html
+<!-- example: in-buttons -->
+<section
+  class="mn-split mn-align--center mn-border mn-rounded--md mn-width--full"
+  style="padding: 1rem 1.25rem"
+>
+  <div class="mn-stack mn-gap--1">
+    <strong>Berth plan.pdf</strong>
+    <span class="mn-fg--subtle mn-text--sm">PDF · 1.4 MB · page 1 of 3</span>
+  </div>
+  <div class="mn-cluster mn-gap--2">
+    <minnow-button variant="primary">
+      <minnow-icon slot="start" name="download"></minnow-icon>
+      Download
+    </minnow-button>
+    <minnow-button>
+      Next page
+      <minnow-icon slot="end" name="chevron-end"></minnow-icon>
+    </minnow-button>
+    <minnow-button label="More actions"><minnow-icon name="more"></minnow-icon></minnow-button>
+    <button type="button" aria-label="Close"><minnow-icon name="close"></minnow-icon></button>
+  </div>
+</section>
+```
+
+A named icon alone in a button names it too, but one name on the control is easier to keep right.
+
+### Mirroring
 
 `chevron-start`, `chevron-end`, `arrow-start`, `arrow-end`, `external`, and `new-tab` point the
 other way in right-to-left text, so "end" is always where the line ends. Add `mirror` to turn any
@@ -233,13 +326,17 @@ color. A file is fetched once per page, however many icons use it.
 
 ```html
 <!-- example: from-a-file -->
-<p>
-  <minnow-icon
-    src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linejoin='round'%3E%3Cpath d='M8 1.5l1.9 4.1 4.5.5-3.4 3 1 4.4L8 11.3l-4 2.2 1-4.4-3.4-3 4.5-.5z'/%3E%3C/svg%3E"
-    label="Favorite"
-  ></minnow-icon>
-  Favorite
-</p>
+<minnow-card>
+  <h3 slot="heading">Berth C12</h3>
+  <p class="mn-cluster mn-gap--2 mn-align--center">
+    12 m · power, water ·
+    <minnow-icon
+      src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linejoin='round'%3E%3Cpath d='M8 1.5l1.9 4.1 4.5.5-3.4 3 1 4.4L8 11.3l-4 2.2 1-4.4-3.4-3 4.5-.5z'/%3E%3C/svg%3E"
+      style="color: var(--minnow-color-warning-icon)"
+    ></minnow-icon>
+    Favorite
+  </p>
+</minnow-card>
 ```
 
 A file on another site needs CORS, and the page's `connect-src` must allow it. While it loads the

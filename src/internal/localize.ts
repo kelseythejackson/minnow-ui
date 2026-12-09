@@ -92,6 +92,8 @@ export interface MinnowTranslationTerms {
   noResults: string;
   /** A command palette's results status, given the number of matching items (decision H). */
   results: (count: number) => string;
+  /** A toolbar's overflow toggle name (toolbar.spec.md, amendment of 2026-12-08). */
+  moreControls: string;
 }
 
 /** A translation: its language tag and name, and any terms (the rest fall back). */
@@ -178,6 +180,7 @@ const ENGLISH: MinnowTranslation & MinnowTranslationTerms = {
   searchCommands: 'Search commands…',
   noResults: 'No results',
   results: (count) => (count === 0 ? 'No results' : count === 1 ? '1 result' : `${count} results`),
+  moreControls: 'More controls',
 };
 
 /** What a page shares, however many copies of Minnow it loads (decision E). */

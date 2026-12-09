@@ -948,6 +948,27 @@ describe('minnow-tooltip', () => {
       expect(Math.round(b.top - t.bottom)).to.be.within(0, 4);
       expect(Math.abs(t.left + t.width / 2 - (b.left + b.width / 2))).to.be.below(1);
     });
+
+    it('points at the control, not a host stretched wider than it', async () => {
+      // A flex column stretches its items: the host is 400px, its <button> keeps its own width
+      // (found on the docs site with an icon-only Menu Button).
+      const wrapper = await fixture<HTMLDivElement>(html`
+        <div style="display: flex; flex-direction: column; inline-size: 400px; padding: 80px">
+          <minnow-button id="t">Save</minnow-button>
+          <minnow-tooltip for="t" placement="bottom">Saves the draft</minnow-tooltip>
+        </div>
+      `);
+      const host = wrapper.querySelector<MinnowButton>('minnow-button')!;
+      const tip = wrapper.querySelector('minnow-tooltip')!;
+      await host.updateComplete;
+      const control = host.shadowRoot!.querySelector('button')!.getBoundingClientRect();
+      await expect(Math.round(host.getBoundingClientRect().width)).to.equal(400);
+      expect(control.width).to.be.below(200);
+      tip.show();
+      await tip.updateComplete;
+      const b = tip.shadowRoot!.querySelector('[part="base"]')!.getBoundingClientRect();
+      expect(Math.abs(control.left + control.width / 2 - (b.left + b.width / 2))).to.be.below(1);
+    });
   });
 
   describe('styling', () => {

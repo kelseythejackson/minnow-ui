@@ -9,6 +9,60 @@ the first tab shows the first panel, and so on.
 
 Specification and design decisions: [`tabs.spec.md`](./tabs.spec.md).
 
+```html
+<!-- example: hero -->
+<section class="mn-stack mn-gap--3 mn-width--full">
+  <div class="mn-stack mn-gap--1">
+    <h3 style="margin: 0">Order 1042</h3>
+    <span class="mn-fg--subtle mn-text--sm">Placed 2 December · Paid by card</span>
+  </div>
+  <minnow-tabs label="Order 1042">
+    <minnow-tab slot="tab">Summary</minnow-tab>
+    <minnow-tab slot="tab" selected>Items <span slot="end">(3)</span></minnow-tab>
+    <minnow-tab slot="tab">Delivery</minnow-tab>
+    <minnow-tab-panel><p>3 items, $125.00 with free delivery.</p></minnow-tab-panel>
+    <minnow-tab-panel>
+      <ul class="mn-reset-list mn-stack mn-gap--3">
+        <li class="mn-split mn-align--center">
+          <span class="mn-cluster mn-gap--3 mn-align--center">
+            <span
+              class="mn-rounded--md"
+              style="inline-size: 2.5rem; block-size: 2.5rem; background: var(--minnow-color-warning-bg)"
+              aria-hidden="true"
+            ></span>
+            Rain jacket
+          </span>
+          <span>$89.00</span>
+        </li>
+        <li class="mn-split mn-align--center">
+          <span class="mn-cluster mn-gap--3 mn-align--center">
+            <span
+              class="mn-rounded--md"
+              style="inline-size: 2.5rem; block-size: 2.5rem; background: var(--minnow-color-info-bg)"
+              aria-hidden="true"
+            ></span>
+            Wool socks
+          </span>
+          <span>$14.00</span>
+        </li>
+        <li class="mn-split mn-align--center">
+          <span class="mn-cluster mn-gap--3 mn-align--center">
+            <span
+              class="mn-rounded--md"
+              style="inline-size: 2.5rem; block-size: 2.5rem; background: var(--minnow-color-success-bg)"
+              aria-hidden="true"
+            ></span>
+            Water bottle
+          </span>
+          <span>$22.00</span>
+        </li>
+      </ul>
+    </minnow-tab-panel>
+    <minnow-tab-panel><p>Arrives Thursday by standard post.</p></minnow-tab-panel>
+  </minnow-tabs>
+</section>
+```
+
 ## Usage
 
 With a bundler:
@@ -51,94 +105,26 @@ The arrow keys move between tabs and select them; Tab moves on to the panel.
 
 ```html
 <!-- example: default -->
-<minnow-tabs label="Product details">
-  <minnow-tab slot="tab">Overview</minnow-tab>
-  <minnow-tab slot="tab">Specs</minnow-tab>
-  <minnow-tab slot="tab">Reviews</minnow-tab>
-  <minnow-tab-panel>
-    <p>A lightweight jacket for wind and light rain.</p>
-  </minnow-tab-panel>
-  <minnow-tab-panel>
-    <p>Weight 280 g. Packs into its own pocket.</p>
-  </minnow-tab-panel>
-  <minnow-tab-panel>
-    <p>4.6 out of 5, from 212 reviews.</p>
-  </minnow-tab-panel>
-</minnow-tabs>
-```
-
-### Named by a heading
-
-When the tabs have a visible title, point `labelledby` at it instead of repeating it in `label`.
-
-```html
-<!-- example: labelledby -->
-<section>
-  <h3 id="plan-title" style="margin-block: 0 0.5rem">Choose a plan</h3>
-  <minnow-tabs labelledby="plan-title">
-    <minnow-tab slot="tab">Monthly</minnow-tab>
-    <minnow-tab slot="tab" selected>Yearly</minnow-tab>
-    <minnow-tab-panel><p>€9 a month, cancel any time.</p></minnow-tab-panel>
-    <minnow-tab-panel><p>€90 a year: two months free.</p></minnow-tab-panel>
+<section class="mn-stack mn-gap--3 mn-width--full">
+  <div class="mn-stack mn-gap--1">
+    <h3 style="margin: 0">Lightweight rain jacket</h3>
+    <span>$89.00</span>
+  </div>
+  <minnow-tabs label="Product details">
+    <minnow-tab slot="tab">Overview</minnow-tab>
+    <minnow-tab slot="tab">Specs</minnow-tab>
+    <minnow-tab slot="tab">Reviews (12)</minnow-tab>
+    <minnow-tab-panel>
+      <p>A lightweight jacket for wind and light rain. Packs into its own pocket.</p>
+    </minnow-tab-panel>
+    <minnow-tab-panel>
+      <p>Weight 280 g. Recycled nylon shell. Taped seams.</p>
+    </minnow-tab-panel>
+    <minnow-tab-panel>
+      <p>4.6 out of 5, from 12 reviews.</p>
+    </minnow-tab-panel>
   </minnow-tabs>
 </section>
-```
-
-The second tab starts selected here, because it has `selected`.
-
-### Manual activation
-
-With `activation="manual"`, the arrow keys only move focus; Enter or Space selects. Use it when
-showing a panel is slow (for example, it loads data or draws a chart), so people can move past
-tabs without waiting.
-
-```html
-<!-- example: manual -->
-<minnow-tabs label="Reports" activation="manual">
-  <minnow-tab slot="tab">Daily</minnow-tab>
-  <minnow-tab slot="tab">Weekly</minnow-tab>
-  <minnow-tab slot="tab">Monthly</minnow-tab>
-  <minnow-tab-panel><p>Today's sales and visits.</p></minnow-tab-panel>
-  <minnow-tab-panel><p>This week compared with last week.</p></minnow-tab-panel>
-  <minnow-tab-panel><p>This month by day.</p></minnow-tab-panel>
-</minnow-tabs>
-```
-
-### Vertical
-
-`orientation="vertical"` puts the tabs in a column beside the panels; Up and Down move between
-them. It suits settings pages with several sections.
-
-```html
-<!-- example: vertical -->
-<minnow-tabs label="Settings" orientation="vertical">
-  <minnow-tab slot="tab">General</minnow-tab>
-  <minnow-tab slot="tab">Privacy</minnow-tab>
-  <minnow-tab slot="tab">Notifications</minnow-tab>
-  <minnow-tab-panel><p>Language, region, and time zone.</p></minnow-tab-panel>
-  <minnow-tab-panel><p>Who can see your profile.</p></minnow-tab-panel>
-  <minnow-tab-panel><p>Email and push messages.</p></minnow-tab-panel>
-</minnow-tabs>
-```
-
-### Disabled tab
-
-A disabled tab can still be reached with the arrow keys, so people know it exists, but it can't
-be selected. Say why somewhere nearby.
-
-```html
-<!-- example: disabled -->
-<div>
-  <minnow-tabs label="Order">
-    <minnow-tab slot="tab">Items</minnow-tab>
-    <minnow-tab slot="tab">Delivery</minnow-tab>
-    <minnow-tab slot="tab" disabled>Invoice</minnow-tab>
-    <minnow-tab-panel><p>Two items in your order.</p></minnow-tab-panel>
-    <minnow-tab-panel><p>Arrives Thursday.</p></minnow-tab-panel>
-    <minnow-tab-panel><p>Available once the order ships.</p></minnow-tab-panel>
-  </minnow-tabs>
-  <p style="font-size: 0.875em">The invoice is available once the order ships.</p>
-</div>
 ```
 
 ### Icons and counts
@@ -173,19 +159,109 @@ screen readers. For a tab that shows only an icon, give it a `label`.
 </minnow-tabs>
 ```
 
-### Right-to-left
+### Vertical
 
-The tabs follow the reading direction: they start on the right, and Left moves to the next tab.
+`orientation="vertical"` puts the tabs in a column beside the panels; Up and Down move between
+them. It suits settings pages with several sections.
 
 ```html
-<!-- example: rtl -->
-<div dir="rtl" lang="ar">
-  <minnow-tabs label="تفاصيل المنتج">
-    <minnow-tab slot="tab">نظرة عامة</minnow-tab>
-    <minnow-tab slot="tab">المواصفات</minnow-tab>
-    <minnow-tab-panel><p>سترة خفيفة للرياح والمطر الخفيف.</p></minnow-tab-panel>
-    <minnow-tab-panel><p>الوزن ٢٨٠ غراماً.</p></minnow-tab-panel>
+<!-- example: vertical -->
+<minnow-tabs label="Settings" orientation="vertical" class="mn-width--full">
+  <minnow-tab slot="tab">General</minnow-tab>
+  <minnow-tab slot="tab">Privacy</minnow-tab>
+  <minnow-tab slot="tab">Notifications</minnow-tab>
+  <minnow-tab-panel>
+    <div class="mn-stack mn-gap--3">
+      <minnow-select name="language" label="Language">
+        <minnow-option selected>English (UK)</minnow-option>
+        <minnow-option>English (US)</minnow-option>
+        <minnow-option>Français</minnow-option>
+      </minnow-select>
+      <minnow-select name="time-zone" label="Time zone">
+        <minnow-option selected>London (GMT)</minnow-option>
+        <minnow-option>Paris (CET)</minnow-option>
+        <minnow-option>New York (EST)</minnow-option>
+      </minnow-select>
+    </div>
+  </minnow-tab-panel>
+  <minnow-tab-panel>
+    <minnow-switch name="profile-public" label="Show my boat on the berth map"></minnow-switch>
+  </minnow-tab-panel>
+  <minnow-tab-panel>
+    <minnow-switch name="tide-alerts" checked label="Tide alerts by email"></minnow-switch>
+  </minnow-tab-panel>
+</minnow-tabs>
+```
+
+### Named by a heading
+
+When the tabs have a visible title, point `labelledby` at it instead of repeating it in `label`.
+
+```html
+<!-- example: labelledby -->
+<section
+  class="mn-stack mn-gap--3 mn-border mn-rounded--md mn-width--full"
+  style="padding: 1rem 1.25rem"
+>
+  <h3 id="plan-title" style="margin: 0">Choose a plan</h3>
+  <minnow-tabs labelledby="plan-title">
+    <minnow-tab slot="tab">Monthly</minnow-tab>
+    <minnow-tab slot="tab" selected>Yearly</minnow-tab>
+    <minnow-tab-panel>
+      <div class="mn-stack mn-gap--2">
+        <p><span class="mn-text--2xl mn-weight--strong">€9</span> a month</p>
+        <p class="mn-fg--subtle">Cancel any time.</p>
+        <div><minnow-button variant="primary">Choose Monthly</minnow-button></div>
+      </div>
+    </minnow-tab-panel>
+    <minnow-tab-panel>
+      <div class="mn-stack mn-gap--2">
+        <p><span class="mn-text--2xl mn-weight--strong">€90</span> a year</p>
+        <p class="mn-fg--subtle">Two months free compared with monthly.</p>
+        <div><minnow-button variant="primary">Choose Yearly</minnow-button></div>
+      </div>
+    </minnow-tab-panel>
   </minnow-tabs>
+</section>
+```
+
+The second tab starts selected here, because it has `selected`.
+
+### Manual activation
+
+With `activation="manual"`, the arrow keys only move focus; Enter or Space selects. Use it when
+showing a panel is slow (for example, it loads data or draws a chart), so people can move past
+tabs without waiting.
+
+```html
+<!-- example: manual -->
+<minnow-tabs label="Reports" activation="manual">
+  <minnow-tab slot="tab">Daily</minnow-tab>
+  <minnow-tab slot="tab">Weekly</minnow-tab>
+  <minnow-tab slot="tab">Monthly</minnow-tab>
+  <minnow-tab-panel><p>Today's sales and visits.</p></minnow-tab-panel>
+  <minnow-tab-panel><p>This week compared with last week.</p></minnow-tab-panel>
+  <minnow-tab-panel><p>This month by day.</p></minnow-tab-panel>
+</minnow-tabs>
+```
+
+### Disabled tab
+
+A disabled tab can still be reached with the arrow keys, so people know it exists, but it can't
+be selected. Say why somewhere nearby.
+
+```html
+<!-- example: disabled -->
+<div>
+  <minnow-tabs label="Order">
+    <minnow-tab slot="tab">Items</minnow-tab>
+    <minnow-tab slot="tab">Delivery</minnow-tab>
+    <minnow-tab slot="tab" disabled>Invoice</minnow-tab>
+    <minnow-tab-panel><p>Two items in your order.</p></minnow-tab-panel>
+    <minnow-tab-panel><p>Arrives Thursday.</p></minnow-tab-panel>
+    <minnow-tab-panel><p>Available once the order ships.</p></minnow-tab-panel>
+  </minnow-tabs>
+  <p style="font-size: 0.875em">The invoice is available once the order ships.</p>
 </div>
 ```
 

@@ -619,7 +619,7 @@ Checks run:
 | Every APG key is implemented and tested                                             | Met             | Every row of the keyboard table, including type-ahead, `*`, and the multiple-selection keys, with real key events in three engines                                                                                         |
 | Focus is visible, never lost, and restored where required                           | Met             | The row-only focus outline (tested, with contrast). A branch closing around focus focuses its item, and a removed focused item gives focus to the next. Tab returns to the last focused item                               |
 | axe passes for every state and variant in Chromium, Firefox, WebKit                 | Met             | 9 axe runs in three engines: none / single / multiple selection, a closed branch, disabled and busy, `labelledby`, focused deep, a multiple range, right-to-left                                                           |
-| Screen reader results recorded for the full matrix                                  | **Open**        | Stage 9: the plan and `treeview-example.html` are ready, and every result cell is empty. The pass settles declared levels in Firefox and WebKit, `aria-busy`, and the right-to-left arrow question                         |
+| Screen reader results recorded for the full matrix                                  | **Open**        | Stage 9: the plan and `demos/treeview-example.html` are ready, and every result cell is empty. The pass settles declared levels in Firefox and WebKit, `aria-busy`, and the right-to-left arrow question                   |
 | Only tokens in styles; parts documented; forced colors, RTL, reduced motion checked | Met             | 16 `--minnow-tree-*` tokens, documented and matching the styles; 6 parts on the item and 1 on the tree; forced colors (including the backplate fix), RTL, and reduced motion tested                                        |
 | Works in plain HTML with no framework; form behavior tested                         | Partly          | Not form-associated. The docs examples run in plain HTML on the docs site; the test page is run in Stage 9                                                                                                                 |
 | JSDoc complete; manifest regenerated; docs page has examples for all states         | Met             | Both elements are in `custom-elements.json`. 7 examples cover no selection, single, multiple with a disabled item, lazy and busy, script control with `labelledby`, RTL, and tokens                                        |
@@ -659,14 +659,14 @@ which cannot run screen readers. Every "Actual" and "Result" cell is for the hum
 
 1. `npm install && npm run build` (the page loads `dist/index.js`; `dist/` was rebuilt
    2026-11-30).
-2. `treeview-example.html` in the repository root was generated on 2026-11-30 from the 7 examples
+2. `demos/treeview-example.html` was generated on 2026-11-30 from the 7 examples
    in `treeview.docs.md`, in order, and loads the utility stylesheets the examples use. Each
    example has an `<h2>` label under the page's `<h1>`; a "Start here" field at the top and an "End
    here" field at the bottom give Tab fixed points. If the docs examples change, regenerate it the
    same way. The build agent couldn't serve this page (local servers are blocked for it), so open
    it once and check that the trees render; the same examples were checked on the docs site.
 3. `python3 -m http.server 8000` from the repository root; open
-   `http://localhost:8000/treeview-example.html` (on iOS, the computer's LAN address).
+   `http://localhost:8000/demos/treeview-example.html` (on iOS, the computer's LAN address).
 4. Reload the page before each pairing.
 
 ### How to read "Expected"
@@ -811,3 +811,11 @@ Versions tested: iOS \_\_\_, device \_\_\_
 | 200% zoom / reflow | Zoom to 200%, and separately narrow the window to 320 CSS px: long labels wrap, nothing scrolls sideways                                                                              |        |      |         |                |              |
 
 Defects and workarounds: <list, or "none">
+
+## Amendment (2026-12-08): solid highlight, no bar
+
+A selected row is now a solid highlight in the action colors (`--minnow-tree-bg-selected` / `-fg-selected` fall back to
+`--minnow-color-action-bg` / `-fg`): 5.5:1 against the surface in the light theme and 7.7:1 in
+dark, so it meets 3:1 and isn't shown by color alone. The bar at the inline-start edge is removed
+(requested by the maintainer), with `--minnow-tree-indicator-color` and `-width`, which were public tokens: a breaking change,
+recorded in the changelog. On a selected row the focus ring is drawn in the row's text color, since the focus color matches the fill. Forced colors are unchanged (Highlight / HighlightText).

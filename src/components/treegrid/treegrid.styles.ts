@@ -16,9 +16,10 @@ import { css } from 'lit';
  * plus `forced-color-adjust` on selected rows (Treeview's finding). Logical properties only.
  *
  * States: hover tints a body row (devices that hover); the header row has the header background
- * and strong text; a selected row (while the treegrid has selection) has the selected background
- * and a bar at its inline-start edge, so it isn't color alone; keyboard focus draws an outline
- * around the whole row on a row, and a ring inside the cell on a cell; disabled rows use the
+ * and strong text; a selected row (while the treegrid has selection) has a solid highlight in
+ * the action colors, 3:1 or more, so it isn't color alone; keyboard focus draws an outline around
+ * the whole row on a row, and a ring inside the cell on a cell (in the row's text color when the
+ * row is selected); disabled rows use the
  * disabled color; a busy row shows a static three-dot indicator. The chevron points to the inline
  * end when closed and down when open, turning over the short motion token (0s under reduced
  * motion), and its click target is at least 24px square.
@@ -33,10 +34,8 @@ export const gridStyles = css`
     --_tg-border-color: var(--minnow-treegrid-border-color, var(--minnow-color-border-subtle));
     --_tg-border-width: var(--minnow-treegrid-border-width, var(--minnow-border-width));
     --_tg-bg-hover: var(--minnow-treegrid-bg-hover, var(--minnow-color-surface-hover));
-    --_tg-bg-selected: var(--minnow-treegrid-bg-selected, var(--minnow-color-selected-bg));
-    --_tg-fg-selected: var(--minnow-treegrid-fg-selected, var(--minnow-color-selected-fg));
-    --_tg-indicator-color: var(--minnow-treegrid-indicator-color, var(--minnow-color-action-bg));
-    --_tg-indicator-width: var(--minnow-treegrid-indicator-width, var(--minnow-indicator-width));
+    --_tg-bg-selected: var(--minnow-treegrid-bg-selected, var(--minnow-color-action-bg));
+    --_tg-fg-selected: var(--minnow-treegrid-fg-selected, var(--minnow-color-action-fg));
     --_tg-fg-disabled: var(--minnow-treegrid-fg-disabled, var(--minnow-color-disabled-fg));
     --_tg-indent: var(--minnow-treegrid-indent, var(--minnow-space-6));
     --_tg-pad-block: var(--minnow-treegrid-cell-padding-block, var(--minnow-space-2));
@@ -72,7 +71,6 @@ export const gridStyles = css`
       --minnow-treegrid-border-color: CanvasText;
       --minnow-treegrid-bg-selected: Highlight;
       --minnow-treegrid-fg-selected: HighlightText;
-      --minnow-treegrid-indicator-color: HighlightText;
       --minnow-treegrid-focus-ring-color: CanvasText;
       --minnow-treegrid-fg-disabled: GrayText;
     }
@@ -115,20 +113,17 @@ export const rowStyles = css`
     }
   }
 
-  /* Selected, only while the treegrid has selection (the row's selectable state). */
+  /* Selected, only while the treegrid has selection (the row's selectable state): a solid
+     highlight in the action colors, 3:1 or more against the grid. On a selected row, focus rings
+     (the row's and its cells', which inherit this) are the row's text color: the focus color
+     would match the fill. */
+  :host(:state(selectable)[selected]) {
+    --_tg-ring-color: var(--_tg-fg-selected);
+  }
+
   :host(:state(selectable)[selected]) [part='row'] {
     background-color: var(--_tg-bg-selected);
     color: var(--_tg-fg-selected);
-  }
-
-  :host(:state(selectable)[selected]) [part='row']::before {
-    content: '';
-    position: absolute;
-    inset-block: var(--minnow-space-1);
-    inset-inline-start: var(--minnow-space-0);
-    inline-size: var(--_tg-indicator-width);
-    border-radius: var(--minnow-radius-full);
-    background-color: var(--_tg-indicator-color);
   }
 
   /* Keyboard focus on the row: an outline around the whole row, inside its box. */

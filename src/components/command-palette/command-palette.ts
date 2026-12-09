@@ -177,12 +177,10 @@ function isDisabled(item: MinnowCommandPaletteItem): boolean {
  * @cssprop --minnow-command-palette-field-focus-ring-color - The field's focus ring. Falls back to `--minnow-input-focus-ring-color`, then `--minnow-focus-ring-color`.
  * @cssprop --minnow-command-palette-item-padding-block - Space above and below an item's content. Falls back to `--minnow-space-2`.
  * @cssprop --minnow-command-palette-item-padding-inline - Space at an item's and a group heading's inline edges. Falls back to `--minnow-space-3`.
- * @cssprop --minnow-command-palette-item-indicator-color - The active item's bar. Falls back to `--minnow-color-action-bg`; `HighlightText` in forced colors.
- * @cssprop --minnow-command-palette-item-indicator-width - The active item's bar. Falls back to `--minnow-indicator-width`.
  * @cssprop --minnow-command-palette-item-description-font-size - Descriptions and shortcut hints. Falls back to `--minnow-type-body-sm-font-size`.
  * @cssprop --minnow-command-palette-item-description-line-height - Descriptions and shortcut hints. Falls back to `--minnow-type-body-sm-line-height`.
- * @cssprop --minnow-command-palette-item-bg-active - The active item's background. Falls back to `--minnow-color-selected-bg`.
- * @cssprop --minnow-command-palette-item-fg-active - The active item's text. Falls back to `--minnow-color-selected-fg`.
+ * @cssprop --minnow-command-palette-item-bg-active - The active item's background. Falls back to `--minnow-color-action-bg`.
+ * @cssprop --minnow-command-palette-item-fg-active - The active item's text. Falls back to `--minnow-color-action-fg`.
  * @cssprop --minnow-command-palette-item-description-fg - Description and shortcut hint text. Falls back to `--minnow-color-text-subtle`.
  * @cssprop --minnow-command-palette-group-label-fg - Group headings. Falls back to `--minnow-color-text-subtle`.
  * @cssprop --minnow-command-palette-empty-fg - The empty state. Falls back to `--minnow-color-text-subtle`.

@@ -9,6 +9,75 @@ pauses for the mouse, and new slides announced while it isn't rotating.
 
 Specification and design decisions: [`carousel.spec.md`](./carousel.spec.md).
 
+```html
+<!-- example: hero -->
+<minnow-carousel label="Featured" picker="tabs" class="mn-width--full">
+  <minnow-carousel-slide label="Winter offer">
+    <div
+      class="mn-grid mn-grid--cols-2 mn-gap--4 mn-align--center mn-border mn-rounded--md"
+      style="padding: 1.25rem"
+    >
+      <div class="mn-stack mn-gap--2">
+        <span class="mn-fg--subtle mn-text--sm">Winter offer</span>
+        <strong class="mn-text--lg">20% off winter berths</strong>
+        <p>Book by 31 December for stays until March.</p>
+        <div><minnow-button variant="primary">See winter rates</minnow-button></div>
+      </div>
+      <img
+        alt=""
+        width="400"
+        height="200"
+        class="mn-rounded--md"
+        style="inline-size: 100%; block-size: auto"
+        src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 200'%3E%3Crect width='400' height='200' fill='%23cfe0f0'/%3E%3Ccircle cx='300' cy='60' r='26' fill='%23f2c46d'/%3E%3Cpath d='M0 120q100-40 200 0v80H0z' fill='%235f8f6e'/%3E%3Crect y='136' width='400' height='64' fill='%234f7fa6'/%3E%3Cpath d='M220 136h60l-10 12h-40z' fill='%23ffffff'/%3E%3Cpath d='M248 136v-40l22 36z' fill='%23ffffff'/%3E%3C/svg%3E"
+      />
+    </div>
+  </minnow-carousel-slide>
+  <minnow-carousel-slide label="New pontoon">
+    <div
+      class="mn-grid mn-grid--cols-2 mn-gap--4 mn-align--center mn-border mn-rounded--md"
+      style="padding: 1.25rem"
+    >
+      <div class="mn-stack mn-gap--2">
+        <span class="mn-fg--subtle mn-text--sm">New pontoon</span>
+        <strong class="mn-text--lg">Pontoon C is open</strong>
+        <p>Twenty new berths with shore power and water.</p>
+        <div><minnow-button variant="primary">Book a berth</minnow-button></div>
+      </div>
+      <img
+        alt=""
+        width="400"
+        height="200"
+        class="mn-rounded--md"
+        style="inline-size: 100%; block-size: auto"
+        src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 200'%3E%3Crect width='400' height='200' fill='%23d9e6ee'/%3E%3Ccircle cx='300' cy='60' r='26' fill='%23f2c46d'/%3E%3Cpath d='M0 120q100-40 200 0v80H0z' fill='%236d8c5a'/%3E%3Crect y='136' width='400' height='64' fill='%233d6b8f'/%3E%3C/svg%3E"
+      />
+    </div>
+  </minnow-carousel-slide>
+  <minnow-carousel-slide label="Free Wi-Fi">
+    <div
+      class="mn-grid mn-grid--cols-2 mn-gap--4 mn-align--center mn-border mn-rounded--md"
+      style="padding: 1.25rem"
+    >
+      <div class="mn-stack mn-gap--2">
+        <span class="mn-fg--subtle mn-text--sm">Free Wi-Fi</span>
+        <strong class="mn-text--lg">Free Wi-Fi on every pontoon</strong>
+        <p>Join Harbourline-Guest; no password needed.</p>
+        <div><minnow-button variant="primary">How to connect</minnow-button></div>
+      </div>
+      <img
+        alt=""
+        width="400"
+        height="200"
+        class="mn-rounded--md"
+        style="inline-size: 100%; block-size: auto"
+        src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 200'%3E%3Crect width='400' height='200' fill='%23f6d7b0'/%3E%3Ccircle cx='300' cy='60' r='26' fill='%23f29a5b'/%3E%3Cpath d='M0 120q100-40 200 0v80H0z' fill='%237a9a6e'/%3E%3Crect y='136' width='400' height='64' fill='%234f7fa6'/%3E%3Cpath d='M220 136h60l-10 12h-40z' fill='%23ffffff'/%3E%3Cpath d='M248 136v-40l22 36z' fill='%23ffffff'/%3E%3C/svg%3E"
+      />
+    </div>
+  </minnow-carousel-slide>
+</minnow-carousel>
+```
+
 ## Usage
 
 With a bundler:
@@ -54,21 +123,63 @@ Previous and next buttons; the carousel wraps from the last slide to the first.
 <!-- example: default -->
 <minnow-carousel label="Getting started" class="mn-width--full">
   <minnow-carousel-slide labelledby="step-1">
-    <div class="mn-stack mn-border mn-rounded--md" style="padding: 1.5rem">
-      <h3 id="step-1">Create an account</h3>
-      <p>It takes a minute, and you only need an email address.</p>
+    <div
+      class="mn-grid mn-grid--cols-2 mn-gap--4 mn-align--center mn-border mn-rounded--md"
+      style="padding: 1.25rem"
+    >
+      <div class="mn-stack mn-gap--2">
+        <span class="mn-fg--subtle mn-text--sm">Step 1 of 3</span>
+        <h3 id="step-1">Create an account</h3>
+        <p>It takes a minute, and you only need an email address.</p>
+      </div>
+      <img
+        alt=""
+        width="400"
+        height="200"
+        class="mn-rounded--md"
+        style="inline-size: 100%; block-size: auto"
+        src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 200'%3E%3Crect width='400' height='200' fill='%23cfe0f0'/%3E%3Ccircle cx='300' cy='60' r='26' fill='%23f2c46d'/%3E%3Cpath d='M0 120q100-40 200 0v80H0z' fill='%235f8f6e'/%3E%3Crect y='136' width='400' height='64' fill='%234f7fa6'/%3E%3Cpath d='M220 136h60l-10 12h-40z' fill='%23ffffff'/%3E%3Cpath d='M248 136v-40l22 36z' fill='%23ffffff'/%3E%3C/svg%3E"
+      />
     </div>
   </minnow-carousel-slide>
   <minnow-carousel-slide labelledby="step-2">
-    <div class="mn-stack mn-border mn-rounded--md" style="padding: 1.5rem">
-      <h3 id="step-2">Invite your team</h3>
-      <p>Send invitations from the settings page.</p>
+    <div
+      class="mn-grid mn-grid--cols-2 mn-gap--4 mn-align--center mn-border mn-rounded--md"
+      style="padding: 1.25rem"
+    >
+      <div class="mn-stack mn-gap--2">
+        <span class="mn-fg--subtle mn-text--sm">Step 2 of 3</span>
+        <h3 id="step-2">Add your boat</h3>
+        <p>Its name and length, so we can offer the right berths.</p>
+      </div>
+      <img
+        alt=""
+        width="400"
+        height="200"
+        class="mn-rounded--md"
+        style="inline-size: 100%; block-size: auto"
+        src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 200'%3E%3Crect width='400' height='200' fill='%23d9e6ee'/%3E%3Ccircle cx='300' cy='60' r='26' fill='%23f2c46d'/%3E%3Cpath d='M0 120q100-40 200 0v80H0z' fill='%236d8c5a'/%3E%3Crect y='136' width='400' height='64' fill='%233d6b8f'/%3E%3C/svg%3E"
+      />
     </div>
   </minnow-carousel-slide>
   <minnow-carousel-slide labelledby="step-3">
-    <div class="mn-stack mn-border mn-rounded--md" style="padding: 1.5rem">
-      <h3 id="step-3">Start your first project</h3>
-      <p>Pick a template, or start from a blank page.</p>
+    <div
+      class="mn-grid mn-grid--cols-2 mn-gap--4 mn-align--center mn-border mn-rounded--md"
+      style="padding: 1.25rem"
+    >
+      <div class="mn-stack mn-gap--2">
+        <span class="mn-fg--subtle mn-text--sm">Step 3 of 3</span>
+        <h3 id="step-3">Book your first berth</h3>
+        <p>Choose dates and a pontoon, and pay at the office or online.</p>
+      </div>
+      <img
+        alt=""
+        width="400"
+        height="200"
+        class="mn-rounded--md"
+        style="inline-size: 100%; block-size: auto"
+        src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 200'%3E%3Crect width='400' height='200' fill='%23f6d7b0'/%3E%3Ccircle cx='300' cy='60' r='26' fill='%23f29a5b'/%3E%3Cpath d='M0 120q100-40 200 0v80H0z' fill='%237a9a6e'/%3E%3Crect y='136' width='400' height='64' fill='%234f7fa6'/%3E%3Cpath d='M220 136h60l-10 12h-40z' fill='%23ffffff'/%3E%3Cpath d='M248 136v-40l22 36z' fill='%23ffffff'/%3E%3C/svg%3E"
+      />
     </div>
   </minnow-carousel-slide>
 </minnow-carousel>
@@ -83,19 +194,43 @@ between them and show each slide.
 <!-- example: tabs -->
 <minnow-carousel label="Gallery" picker="tabs" class="mn-width--full">
   <minnow-carousel-slide label="Harbour at dawn">
-    <div class="mn-border mn-rounded--md" style="padding: 3rem 1.5rem; text-align: center">
-      Harbour at dawn
-    </div>
+    <figure class="mn-stack mn-gap--2" style="margin: 0">
+      <img
+        alt="Harbour at dawn"
+        width="400"
+        height="200"
+        class="mn-rounded--md"
+        style="inline-size: 100%; block-size: 14rem; object-fit: cover"
+        src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 200'%3E%3Crect width='400' height='200' fill='%23f6d7b0'/%3E%3Ccircle cx='300' cy='60' r='26' fill='%23f29a5b'/%3E%3Cpath d='M0 120q100-40 200 0v80H0z' fill='%237a9a6e'/%3E%3Crect y='136' width='400' height='64' fill='%234f7fa6'/%3E%3Cpath d='M220 136h60l-10 12h-40z' fill='%23ffffff'/%3E%3Cpath d='M248 136v-40l22 36z' fill='%23ffffff'/%3E%3C/svg%3E"
+      />
+      <figcaption class="mn-fg--subtle mn-text--sm">Harbour at dawn</figcaption>
+    </figure>
   </minnow-carousel-slide>
-  <minnow-carousel-slide label="Market street">
-    <div class="mn-border mn-rounded--md" style="padding: 3rem 1.5rem; text-align: center">
-      Market street
-    </div>
+  <minnow-carousel-slide label="Pontoon C">
+    <figure class="mn-stack mn-gap--2" style="margin: 0">
+      <img
+        alt="Pontoon C"
+        width="400"
+        height="200"
+        class="mn-rounded--md"
+        style="inline-size: 100%; block-size: 14rem; object-fit: cover"
+        src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 200'%3E%3Crect width='400' height='200' fill='%23d9e6ee'/%3E%3Ccircle cx='300' cy='60' r='26' fill='%23f2c46d'/%3E%3Cpath d='M0 120q100-40 200 0v80H0z' fill='%236d8c5a'/%3E%3Crect y='136' width='400' height='64' fill='%233d6b8f'/%3E%3C/svg%3E"
+      />
+      <figcaption class="mn-fg--subtle mn-text--sm">Pontoon C</figcaption>
+    </figure>
   </minnow-carousel-slide>
-  <minnow-carousel-slide label="Lighthouse">
-    <div class="mn-border mn-rounded--md" style="padding: 3rem 1.5rem; text-align: center">
-      Lighthouse
-    </div>
+  <minnow-carousel-slide label="The lighthouse">
+    <figure class="mn-stack mn-gap--2" style="margin: 0">
+      <img
+        alt="The lighthouse"
+        width="400"
+        height="200"
+        class="mn-rounded--md"
+        style="inline-size: 100%; block-size: 14rem; object-fit: cover"
+        src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 200'%3E%3Crect width='400' height='200' fill='%231e2a44'/%3E%3Ccircle cx='300' cy='60' r='26' fill='%23e8e8f0'/%3E%3Cpath d='M0 120q100-40 200 0v80H0z' fill='%232c4a33'/%3E%3Crect y='136' width='400' height='64' fill='%23233a5a'/%3E%3Cpath d='M220 136h60l-10 12h-40z' fill='%23ffffff'/%3E%3Cpath d='M248 136v-40l22 36z' fill='%23ffffff'/%3E%3C/svg%3E"
+      />
+      <figcaption class="mn-fg--subtle mn-text--sm">The lighthouse</figcaption>
+    </figure>
   </minnow-carousel-slide>
 </minnow-carousel>
 ```
@@ -110,19 +245,64 @@ carousel and while the page is hidden. It starts stopped for people who prefer r
 ```html
 <!-- example: autoplay -->
 <minnow-carousel label="This week" autoplay picker="tabs" class="mn-width--full">
-  <minnow-carousel-slide label="Spring sale">
-    <div class="mn-border mn-rounded--md" style="padding: 2rem 1.5rem">
-      <strong>Spring sale.</strong> 20% off garden tools until Sunday.
+  <minnow-carousel-slide label="Fireworks">
+    <div
+      class="mn-grid mn-grid--cols-2 mn-gap--4 mn-align--center mn-border mn-rounded--md"
+      style="padding: 1.25rem"
+    >
+      <div class="mn-stack mn-gap--2">
+        <span class="mn-fg--subtle mn-text--sm">This week</span>
+        <strong class="mn-text--lg">Fireworks over the harbour</strong>
+        <p>31 December, 23:30, from the outer wall.</p>
+      </div>
+      <img
+        alt=""
+        width="400"
+        height="200"
+        class="mn-rounded--md"
+        style="inline-size: 100%; block-size: auto"
+        src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 200'%3E%3Crect width='400' height='200' fill='%231e2a44'/%3E%3Ccircle cx='300' cy='60' r='26' fill='%23e8e8f0'/%3E%3Cpath d='M0 120q100-40 200 0v80H0z' fill='%232c4a33'/%3E%3Crect y='136' width='400' height='64' fill='%23233a5a'/%3E%3Cpath d='M220 136h60l-10 12h-40z' fill='%23ffffff'/%3E%3Cpath d='M248 136v-40l22 36z' fill='%23ffffff'/%3E%3C/svg%3E"
+      />
     </div>
   </minnow-carousel-slide>
-  <minnow-carousel-slide label="New in store">
-    <div class="mn-border mn-rounded--md" style="padding: 2rem 1.5rem">
-      <strong>New in store.</strong> Hand-thrown mugs from local makers.
+  <minnow-carousel-slide label="Winter offer">
+    <div
+      class="mn-grid mn-grid--cols-2 mn-gap--4 mn-align--center mn-border mn-rounded--md"
+      style="padding: 1.25rem"
+    >
+      <div class="mn-stack mn-gap--2">
+        <span class="mn-fg--subtle mn-text--sm">This week</span>
+        <strong class="mn-text--lg">20% off winter berths</strong>
+        <p>Book by 31 December for stays until March.</p>
+      </div>
+      <img
+        alt=""
+        width="400"
+        height="200"
+        class="mn-rounded--md"
+        style="inline-size: 100%; block-size: auto"
+        src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 200'%3E%3Crect width='400' height='200' fill='%23cfe0f0'/%3E%3Ccircle cx='300' cy='60' r='26' fill='%23f2c46d'/%3E%3Cpath d='M0 120q100-40 200 0v80H0z' fill='%235f8f6e'/%3E%3Crect y='136' width='400' height='64' fill='%234f7fa6'/%3E%3Cpath d='M220 136h60l-10 12h-40z' fill='%23ffffff'/%3E%3Cpath d='M248 136v-40l22 36z' fill='%23ffffff'/%3E%3C/svg%3E"
+      />
     </div>
   </minnow-carousel-slide>
-  <minnow-carousel-slide label="Free returns">
-    <div class="mn-border mn-rounded--md" style="padding: 2rem 1.5rem">
-      <strong>Free returns.</strong> Thirty days, no questions asked.
+  <minnow-carousel-slide label="Free Wi-Fi">
+    <div
+      class="mn-grid mn-grid--cols-2 mn-gap--4 mn-align--center mn-border mn-rounded--md"
+      style="padding: 1.25rem"
+    >
+      <div class="mn-stack mn-gap--2">
+        <span class="mn-fg--subtle mn-text--sm">This week</span>
+        <strong class="mn-text--lg">Free Wi-Fi on every pontoon</strong>
+        <p>Join Harbourline-Guest; no password needed.</p>
+      </div>
+      <img
+        alt=""
+        width="400"
+        height="200"
+        class="mn-rounded--md"
+        style="inline-size: 100%; block-size: auto"
+        src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 200'%3E%3Crect width='400' height='200' fill='%23f6d7b0'/%3E%3Ccircle cx='300' cy='60' r='26' fill='%23f29a5b'/%3E%3Cpath d='M0 120q100-40 200 0v80H0z' fill='%237a9a6e'/%3E%3Crect y='136' width='400' height='64' fill='%234f7fa6'/%3E%3Cpath d='M220 136h60l-10 12h-40z' fill='%23ffffff'/%3E%3Cpath d='M248 136v-40l22 36z' fill='%23ffffff'/%3E%3C/svg%3E"
+      />
     </div>
   </minnow-carousel-slide>
 </minnow-carousel>
@@ -138,19 +318,74 @@ someone presses the rotation button.
 <!-- example: events -->
 <minnow-carousel id="tour" label="Tour" class="mn-width--full">
   <minnow-carousel-slide label="Welcome">
-    <p class="mn-border mn-rounded--md" style="padding: 1.5rem; margin: 0">Welcome.</p>
+    <div
+      class="mn-grid mn-grid--cols-2 mn-gap--4 mn-align--center mn-border mn-rounded--md"
+      style="padding: 1.25rem"
+    >
+      <div class="mn-stack mn-gap--2">
+        <span class="mn-fg--subtle mn-text--sm">Tour · 1 of 3</span>
+        <strong class="mn-text--lg">Welcome to Harbourline</strong>
+        <p>Book berths, pay fees, and get harbour news in one place.</p>
+      </div>
+      <img
+        alt=""
+        width="400"
+        height="200"
+        class="mn-rounded--md"
+        style="inline-size: 100%; block-size: auto"
+        src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 200'%3E%3Crect width='400' height='200' fill='%23cfe0f0'/%3E%3Ccircle cx='300' cy='60' r='26' fill='%23f2c46d'/%3E%3Cpath d='M0 120q100-40 200 0v80H0z' fill='%235f8f6e'/%3E%3Crect y='136' width='400' height='64' fill='%234f7fa6'/%3E%3Cpath d='M220 136h60l-10 12h-40z' fill='%23ffffff'/%3E%3Cpath d='M248 136v-40l22 36z' fill='%23ffffff'/%3E%3C/svg%3E"
+      />
+    </div>
   </minnow-carousel-slide>
-  <minnow-carousel-slide label="Your dashboard">
-    <p class="mn-border mn-rounded--md" style="padding: 1.5rem; margin: 0">Your dashboard.</p>
+  <minnow-carousel-slide label="Your bookings">
+    <div
+      class="mn-grid mn-grid--cols-2 mn-gap--4 mn-align--center mn-border mn-rounded--md"
+      style="padding: 1.25rem"
+    >
+      <div class="mn-stack mn-gap--2">
+        <span class="mn-fg--subtle mn-text--sm">Tour · 2 of 3</span>
+        <strong class="mn-text--lg">Your bookings</strong>
+        <p>Every berth you have booked, with its dates and receipt.</p>
+      </div>
+      <img
+        alt=""
+        width="400"
+        height="200"
+        class="mn-rounded--md"
+        style="inline-size: 100%; block-size: auto"
+        src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 200'%3E%3Crect width='400' height='200' fill='%23d9e6ee'/%3E%3Ccircle cx='300' cy='60' r='26' fill='%23f2c46d'/%3E%3Cpath d='M0 120q100-40 200 0v80H0z' fill='%236d8c5a'/%3E%3Crect y='136' width='400' height='64' fill='%233d6b8f'/%3E%3C/svg%3E"
+      />
+    </div>
+  </minnow-carousel-slide>
+  <minnow-carousel-slide label="Harbour news">
+    <div
+      class="mn-grid mn-grid--cols-2 mn-gap--4 mn-align--center mn-border mn-rounded--md"
+      style="padding: 1.25rem"
+    >
+      <div class="mn-stack mn-gap--2">
+        <span class="mn-fg--subtle mn-text--sm">Tour · 3 of 3</span>
+        <strong class="mn-text--lg">Harbour news</strong>
+        <p>Works, events, and weather warnings, as they happen.</p>
+      </div>
+      <img
+        alt=""
+        width="400"
+        height="200"
+        class="mn-rounded--md"
+        style="inline-size: 100%; block-size: auto"
+        src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 200'%3E%3Crect width='400' height='200' fill='%23f6d7b0'/%3E%3Ccircle cx='300' cy='60' r='26' fill='%23f29a5b'/%3E%3Cpath d='M0 120q100-40 200 0v80H0z' fill='%237a9a6e'/%3E%3Crect y='136' width='400' height='64' fill='%234f7fa6'/%3E%3Cpath d='M220 136h60l-10 12h-40z' fill='%23ffffff'/%3E%3Cpath d='M248 136v-40l22 36z' fill='%23ffffff'/%3E%3C/svg%3E"
+      />
+    </div>
   </minnow-carousel-slide>
 </minnow-carousel>
-<p id="tour-status">Showing: Welcome</p>
+<p id="tour-status">Showing “Welcome”.</p>
 <script>
   {
     const tour = document.querySelector('#tour');
     tour.addEventListener('minnow-select', (event) => {
+      const by = event.detail.cause === 'user' ? 'chosen by you' : event.detail.cause;
       document.querySelector('#tour-status').textContent =
-        `Showing: ${event.detail.slide.label} (${event.detail.cause})`;
+        `Showing “${event.detail.slide.label}” (${by}).`;
     });
   }
 </script>
@@ -164,14 +399,91 @@ landmark list.
 
 ```html
 <!-- example: group -->
-<minnow-carousel label="Related products" group class="mn-width--full">
-  <minnow-carousel-slide label="Watering can">
-    <p class="mn-border mn-rounded--md" style="padding: 1.5rem; margin: 0">Watering can</p>
-  </minnow-carousel-slide>
-  <minnow-carousel-slide label="Trowel">
-    <p class="mn-border mn-rounded--md" style="padding: 1.5rem; margin: 0">Trowel</p>
-  </minnow-carousel-slide>
-</minnow-carousel>
+<section class="mn-stack mn-gap--3 mn-width--full">
+  <h3>You might also need</h3>
+  <minnow-carousel label="Related products" group>
+    <minnow-carousel-slide label="Lines and fenders">
+      <div class="mn-grid mn-grid--cols-3 mn-gap--3">
+        <div class="mn-stack mn-gap--1">
+          <img
+            alt=""
+            width="400"
+            height="200"
+            class="mn-rounded--md"
+            style="inline-size: 100%; block-size: auto"
+            src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 200'%3E%3Crect width='400' height='200' fill='%23cfe0f0'/%3E%3Ccircle cx='300' cy='60' r='26' fill='%23f2c46d'/%3E%3Cpath d='M0 120q100-40 200 0v80H0z' fill='%235f8f6e'/%3E%3Crect y='136' width='400' height='64' fill='%234f7fa6'/%3E%3Cpath d='M220 136h60l-10 12h-40z' fill='%23ffffff'/%3E%3Cpath d='M248 136v-40l22 36z' fill='%23ffffff'/%3E%3C/svg%3E"
+          />
+          <span>Mooring line, 12 m</span>
+          <span class="mn-fg--subtle mn-text--sm">$48</span>
+        </div>
+        <div class="mn-stack mn-gap--1">
+          <img
+            alt=""
+            width="400"
+            height="200"
+            class="mn-rounded--md"
+            style="inline-size: 100%; block-size: auto"
+            src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 200'%3E%3Crect width='400' height='200' fill='%23d9e6ee'/%3E%3Ccircle cx='300' cy='60' r='26' fill='%23f2c46d'/%3E%3Cpath d='M0 120q100-40 200 0v80H0z' fill='%236d8c5a'/%3E%3Crect y='136' width='400' height='64' fill='%233d6b8f'/%3E%3C/svg%3E"
+          />
+          <span>Fender, cylinder</span>
+          <span class="mn-fg--subtle mn-text--sm">$24</span>
+        </div>
+        <div class="mn-stack mn-gap--1">
+          <img
+            alt=""
+            width="400"
+            height="200"
+            class="mn-rounded--md"
+            style="inline-size: 100%; block-size: auto"
+            src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 200'%3E%3Crect width='400' height='200' fill='%23f6d7b0'/%3E%3Ccircle cx='300' cy='60' r='26' fill='%23f29a5b'/%3E%3Cpath d='M0 120q100-40 200 0v80H0z' fill='%237a9a6e'/%3E%3Crect y='136' width='400' height='64' fill='%234f7fa6'/%3E%3Cpath d='M220 136h60l-10 12h-40z' fill='%23ffffff'/%3E%3Cpath d='M248 136v-40l22 36z' fill='%23ffffff'/%3E%3C/svg%3E"
+          />
+          <span>Boat hook</span>
+          <span class="mn-fg--subtle mn-text--sm">$32</span>
+        </div>
+      </div>
+    </minnow-carousel-slide>
+    <minnow-carousel-slide label="Safety">
+      <div class="mn-grid mn-grid--cols-3 mn-gap--3">
+        <div class="mn-stack mn-gap--1">
+          <img
+            alt=""
+            width="400"
+            height="200"
+            class="mn-rounded--md"
+            style="inline-size: 100%; block-size: auto"
+            src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 200'%3E%3Crect width='400' height='200' fill='%231e2a44'/%3E%3Ccircle cx='300' cy='60' r='26' fill='%23e8e8f0'/%3E%3Cpath d='M0 120q100-40 200 0v80H0z' fill='%232c4a33'/%3E%3Crect y='136' width='400' height='64' fill='%23233a5a'/%3E%3Cpath d='M220 136h60l-10 12h-40z' fill='%23ffffff'/%3E%3Cpath d='M248 136v-40l22 36z' fill='%23ffffff'/%3E%3C/svg%3E"
+          />
+          <span>Life jacket</span>
+          <span class="mn-fg--subtle mn-text--sm">$85</span>
+        </div>
+        <div class="mn-stack mn-gap--1">
+          <img
+            alt=""
+            width="400"
+            height="200"
+            class="mn-rounded--md"
+            style="inline-size: 100%; block-size: auto"
+            src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 200'%3E%3Crect width='400' height='200' fill='%23cfe0f0'/%3E%3Ccircle cx='300' cy='60' r='26' fill='%23f2c46d'/%3E%3Cpath d='M0 120q100-40 200 0v80H0z' fill='%235f8f6e'/%3E%3Crect y='136' width='400' height='64' fill='%234f7fa6'/%3E%3Cpath d='M220 136h60l-10 12h-40z' fill='%23ffffff'/%3E%3Cpath d='M248 136v-40l22 36z' fill='%23ffffff'/%3E%3C/svg%3E"
+          />
+          <span>Throw line</span>
+          <span class="mn-fg--subtle mn-text--sm">$36</span>
+        </div>
+        <div class="mn-stack mn-gap--1">
+          <img
+            alt=""
+            width="400"
+            height="200"
+            class="mn-rounded--md"
+            style="inline-size: 100%; block-size: auto"
+            src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 200'%3E%3Crect width='400' height='200' fill='%23d9e6ee'/%3E%3Ccircle cx='300' cy='60' r='26' fill='%23f2c46d'/%3E%3Cpath d='M0 120q100-40 200 0v80H0z' fill='%236d8c5a'/%3E%3Crect y='136' width='400' height='64' fill='%233d6b8f'/%3E%3C/svg%3E"
+          />
+          <span>Hand flare</span>
+          <span class="mn-fg--subtle mn-text--sm">$18</span>
+        </div>
+      </div>
+    </minnow-carousel-slide>
+  </minnow-carousel>
+</section>
 ```
 
 ### Another language
@@ -206,30 +518,6 @@ Every word the carousel adds is an attribute, and `slideLabelFormatter` names un
     document.querySelector('#es').slideLabelFormatter = (n, total) => `${n} de ${total}`;
   });
 </script>
-```
-
-### Right-to-left
-
-The carousel follows the page or ancestor `dir`: the row starts at the right, the chevrons point
-the other way, and in the dots Left moves to the next slide.
-
-```html
-<!-- example: rtl -->
-<div dir="rtl" lang="ar" class="mn-width--full">
-  <minnow-carousel
-    label="معرض"
-    picker="tabs"
-    role-description="عرض شرائح"
-    slide-role-description="شريحة"
-  >
-    <minnow-carousel-slide label="الميناء">
-      <p class="mn-border mn-rounded--md" style="padding: 1.5rem; margin: 0">الميناء</p>
-    </minnow-carousel-slide>
-    <minnow-carousel-slide label="السوق">
-      <p class="mn-border mn-rounded--md" style="padding: 1.5rem; margin: 0">السوق</p>
-    </minnow-carousel-slide>
-  </minnow-carousel>
-</div>
 ```
 
 ### Theming with tokens

@@ -9,6 +9,43 @@ words for the value, a visible value, and a look that follows your tokens.
 
 Specification and design decisions: [`slider.spec.md`](./slider.spec.md).
 
+```html
+<!-- example: hero -->
+<div class="mn-stack mn-gap--3 mn-width--full">
+  <div class="mn-border mn-rounded--md" style="overflow: hidden">
+    <svg
+      id="zoom-picture"
+      viewBox="0 0 320 140"
+      role="img"
+      aria-label="Chart of Westhaven harbour: two breakwaters around the moorings"
+      style="display: block; inline-size: 100%; block-size: auto; transform-origin: center"
+    >
+      <rect width="320" height="140" fill="var(--minnow-color-info-bg)" />
+      <path d="M0 140V95q60-10 90 0L90 140z" fill="var(--minnow-color-success-border)" />
+      <path d="M320 140V80q-70 0-110 25l0 35z" fill="var(--minnow-color-success-border)" />
+      <path d="M90 100h50M210 105h-40" stroke="var(--minnow-color-text)" stroke-width="3" />
+    </svg>
+  </div>
+  <minnow-slider
+    id="zoom"
+    name="zoom"
+    min="50"
+    max="200"
+    step="10"
+    value="100"
+    label="Zoom (%)"
+  ></minnow-slider>
+</div>
+<script>
+  {
+    const zoom = document.querySelector('#zoom');
+    zoom.addEventListener('input', () => {
+      document.querySelector('#zoom-picture').style.scale = zoom.value / 100;
+    });
+  }
+</script>
+```
+
 ## Usage
 
 With a bundler:
@@ -42,52 +79,48 @@ Every example on this page runs in plain HTML. Set up a test page once, as descr
 
 ```html
 <!-- example: default -->
-<div>
-  <minnow-slider name="volume" value="40" label="Volume"> </minnow-slider>
+<div
+  class="mn-stack mn-gap--3 mn-border mn-rounded--md mn-width--full"
+  style="padding: 1rem 1.25rem"
+>
+  <div class="mn-stack mn-gap--1">
+    <strong>Morning tide</strong>
+    <span class="mn-fg--subtle mn-text--sm">Harbour sounds · 1:24 / 3:42</span>
+  </div>
+  <minnow-slider name="volume" value="40" label="Volume">
+    <svg
+      slot="start"
+      aria-hidden="true"
+      width="16"
+      height="16"
+      viewBox="0 0 16 16"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.5"
+      stroke-linejoin="round"
+    >
+      <path d="M2 6h2.5L8 3v10L4.5 10H2z" />
+    </svg>
+    <svg
+      slot="end"
+      aria-hidden="true"
+      width="16"
+      height="16"
+      viewBox="0 0 16 16"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.5"
+      stroke-linejoin="round"
+    >
+      <path d="M2 6h2.5L8 3v10L4.5 10H2z" />
+      <path d="M10.5 5.5a3.5 3.5 0 0 1 0 5M12.5 3.5a6.5 6.5 0 0 1 0 9" />
+    </svg>
+  </minnow-slider>
 </div>
 ```
 
 The value shows at the end of the label row. Screen readers read the slider's own value, so the
 visible one is hidden from them.
-
-### Range and step
-
-```html
-<!-- example: range -->
-<div>
-  <minnow-slider name="zoom" min="50" max="200" step="10" value="100" label="Zoom (%)">
-  </minnow-slider>
-</div>
-```
-
-Arrow keys move one step; Page Up and Page Down move a tenth of the range (here 20), or
-`page-step`; Home and End go to the ends.
-
-### Words for the value
-
-When a number alone isn't clear, give words. `value-text` sets fixed words; `valueFormatter` is a
-function that builds them from the value, so they stay right as it changes. Either is read
-instead of the number and shown as the value.
-
-```html
-<!-- example: value-text -->
-<div>
-  <minnow-slider
-    id="rating-slider"
-    name="rating"
-    min="1"
-    max="5"
-    value="4"
-    hint="1 is not at all, 5 is very likely."
-    label="How likely are you to recommend us?"
-  >
-  </minnow-slider>
-</div>
-
-<script>
-  document.querySelector('#rating-slider').valueFormatter = (value) => `${value} of 5`;
-</script>
-```
 
 ### Icons at the ends
 
@@ -130,6 +163,74 @@ readers; what the ends mean belongs in the label or the hint.
 </div>
 ```
 
+### Vertical
+
+`orientation="vertical"` stands the slider up, with the minimum at the bottom. Up and Right
+increase the value, Down and Left decrease it.
+
+```html
+<!-- example: vertical -->
+<div class="mn-cluster mn-gap--8" role="group" aria-label="Equalizer">
+  <minnow-slider orientation="vertical" min="-12" max="12" value="3" label="Bass"></minnow-slider>
+  <minnow-slider orientation="vertical" min="-12" max="12" value="0" label="Mid"></minnow-slider>
+  <minnow-slider
+    orientation="vertical"
+    min="-12"
+    max="12"
+    value="-2"
+    label="Treble"
+  ></minnow-slider>
+</div>
+```
+
+### Range and step
+
+```html
+<!-- example: range -->
+<div>
+  <minnow-slider name="zoom" min="50" max="200" step="10" value="100" label="Zoom (%)">
+  </minnow-slider>
+</div>
+```
+
+Arrow keys move one step; Page Up and Page Down move a tenth of the range (here 20), or
+`page-step`; Home and End go to the ends.
+
+### Words for the value
+
+When a number alone isn't clear, give words. `value-text` sets fixed words; `valueFormatter` is a
+function that builds them from the value, so they stay right as it changes. Either is read
+instead of the number and shown as the value.
+
+```html
+<!-- example: value-text -->
+<div
+  class="mn-stack mn-gap--3 mn-border mn-rounded--md mn-width--full"
+  style="padding: 1rem 1.25rem"
+>
+  <div class="mn-stack mn-gap--1">
+    <strong>Rate your stay</strong>
+    <span class="mn-fg--subtle mn-text--sm">Westhaven Marina, 4–7 December</span>
+  </div>
+  <minnow-slider
+    id="rating-slider"
+    name="rating"
+    min="1"
+    max="5"
+    value="4"
+    hint="Your rating is shown with your review."
+    label="Rating"
+  ></minnow-slider>
+</div>
+<script>
+  {
+    const words = ['Poor', 'Fair', 'OK', 'Good', 'Excellent'];
+    document.querySelector('#rating-slider').valueFormatter = (value) =>
+      `${value} of 5, ${words[value - 1]}`;
+  }
+</script>
+```
+
 ### Reacting to changes
 
 `input` fires as the value changes (each key, and while dragging); `change` fires when the user
@@ -152,26 +253,6 @@ lets go or after a key.
 </script>
 ```
 
-### Vertical
-
-`orientation="vertical"` stands the slider up, with the minimum at the bottom. Up and Right
-increase the value, Down and Left decrease it.
-
-```html
-<!-- example: vertical -->
-<div class="mn-cluster mn-gap--8" role="group" aria-label="Equalizer">
-  <minnow-slider orientation="vertical" min="-12" max="12" value="3" label="Bass"></minnow-slider>
-  <minnow-slider orientation="vertical" min="-12" max="12" value="0" label="Mid"></minnow-slider>
-  <minnow-slider
-    orientation="vertical"
-    min="-12"
-    max="12"
-    value="-2"
-    label="Treble"
-  ></minnow-slider>
-</div>
-```
-
 ### Disabled
 
 ```html
@@ -179,17 +260,6 @@ increase the value, Down and Left decrease it.
 <div>
   <minnow-slider value="30" disabled hint="Turn on alarms to change this." label="Alarm volume">
   </minnow-slider>
-</div>
-```
-
-### Right-to-left
-
-The fill grows from the right. Right Arrow moves the thumb right, toward the minimum.
-
-```html
-<!-- example: rtl -->
-<div dir="rtl" lang="ar">
-  <minnow-slider value="30" value-text="٣٠٪" label="مستوى الصوت"> </minnow-slider>
 </div>
 ```
 

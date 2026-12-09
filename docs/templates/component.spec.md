@@ -70,7 +70,7 @@ New difficulties must also be added to CLAUDE.md section 5 in the same PR. -->
 
 ## Semantics placement decision
 
-<!-- CLAUDE.md 3.3 and docs/shadow-dom-a11y.md section 2. -->
+<!-- CLAUDE.md 3.3 and docs/guides/shadow-dom-a11y.md section 2. -->
 
 - Branch: <A: native element in shadow root | B: role and states on host via ElementInternals>
 - Why: <...>

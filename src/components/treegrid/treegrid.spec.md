@@ -809,7 +809,7 @@ Checks run:
 | Every APG key is implemented and tested                                             | Met             | Every row of the keyboard summary, on rows and on cells, with real key events in three engines. The pattern's optional cell and column selection keys are out of scope (decision G)                                                                                           |
 | Focus is visible, never lost, and restored where required                           | Met             | A row outline and a cell ring (tested, with contrast). A row closing around focus focuses it; a removed focused row gives focus to the next; Shift + Tab returns to the last focused row or cell                                                                              |
 | axe passes for every state and variant in Chromium, Firefox, WebKit                 | Met             | 10 axe runs in three engines: none / single / multiple selection, a closed row, disabled and busy, `labelledby`, a deep cell focused, a multiple range, a widget focused, right-to-left                                                                                       |
-| Screen reader results recorded for the full matrix                                  | **Open**        | Stage 9: the plan and `treegrid-example.html` are ready, and every result cell is empty. The pass settles the Firefox and WebKit trees, header announcements, `aria-busy`, NVDA's focus mode, and the right-to-left arrow question                                            |
+| Screen reader results recorded for the full matrix                                  | **Open**        | Stage 9: the plan and `demos/treegrid-example.html` are ready, and every result cell is empty. The pass settles the Firefox and WebKit trees, header announcements, `aria-busy`, NVDA's focus mode, and the right-to-left arrow question                                      |
 | Only tokens in styles; parts documented; forced colors, RTL, reduced motion checked | Met             | 23 `--minnow-treegrid-*` tokens, documented and matching the styles; 1 part on the treegrid, 3 on the row, 5 on the cell; forced colors (including the backplate opt-out), RTL, reduced motion, and the 320px width tested                                                    |
 | Works in plain HTML with no framework; form behavior tested                         | Partly          | Not form-associated. The docs examples run in plain HTML on the docs site; the test page is run in Stage 9                                                                                                                                                                    |
 | JSDoc complete; manifest regenerated; docs page has examples for all states         | Met             | All three elements are in `custom-elements.json`, nothing undocumented. 8 examples cover no selection, single, multiple with a disabled row, widgets, lazy and busy, scrolling and script control with `labelledby`, RTL, and tokens                                          |
@@ -853,7 +853,7 @@ which cannot run screen readers. Every "Actual" and "Result" cell is for the hum
 
 1. `npm install && npm run build` (the page loads `dist/index.js`; `dist/` was rebuilt
    2026-12-01 and exports the treegrid).
-2. `treegrid-example.html` in the repository root was generated on 2026-12-01 from the 8 examples
+2. `demos/treegrid-example.html` was generated on 2026-12-01 from the 8 examples
    in `treegrid.docs.md`, in order, and loads the utility stylesheets the examples use
    (`mn-width--full`). Each example has an `<h2>` label under the page's `<h1>`; a "Start here"
    field at the top and an "End here" field at the bottom give Tab fixed points. If the docs
@@ -862,7 +862,7 @@ which cannot run screen readers. Every "Actual" and "Result" cell is for the hum
    open it once and check that the treegrids render; the same examples were checked on the docs
    site.
 3. `python3 -m http.server 8000` from the repository root; open
-   `http://localhost:8000/treegrid-example.html` (on iOS, the computer's LAN address).
+   `http://localhost:8000/demos/treegrid-example.html` (on iOS, the computer's LAN address).
 4. Reload the page before each pairing.
 
 ### How to read "Expected"
@@ -1030,3 +1030,11 @@ Versions tested: iOS \_\_\_, device \_\_\_
 | 200% zoom / reflow | Zoom to 200%, and separately narrow the window to 320 CSS px: words stay whole, the treegrid scrolls sideways inside itself, and the page doesn't scroll sideways                                      |        |      |         |                |              |
 
 Defects and workarounds: <list, or "none">
+
+## Amendment (2026-12-08): solid highlight, no bar
+
+A selected row is now a solid highlight in the action colors (`--minnow-treegrid-bg-selected` / `-fg-selected` fall back to
+`--minnow-color-action-bg` / `-fg`): 5.5:1 against the surface in the light theme and 7.7:1 in
+dark, so it meets 3:1 and isn't shown by color alone. The bar at the inline-start edge is removed
+(requested by the maintainer), with `--minnow-treegrid-indicator-color` and `-width`, which were public tokens: a breaking change,
+recorded in the changelog. On a selected row the focus ring is drawn in the row's text color, since the focus color matches the fill. Forced colors are unchanged (Highlight / HighlightText).

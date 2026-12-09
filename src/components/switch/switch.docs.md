@@ -7,6 +7,19 @@ than "checked". Space and Enter toggle it. It takes part in forms like a native 
 
 Specification and design decisions: [`switch.spec.md`](./switch.spec.md).
 
+```html
+<!-- example: hero -->
+<div class="mn-border mn-rounded--md mn-width--full" style="padding: 1rem 1.25rem">
+  <fieldset class="mn-reset-fieldset mn-stack mn-gap--3 mn-align--stretch mn-nowrap">
+    <legend class="mn-weight--strong">Connections</legend>
+    <p class="mn-fg--subtle mn-text--sm" style="margin: 0">Changes apply at once.</p>
+    <minnow-switch name="wifi" checked label="Wi-Fi"></minnow-switch>
+    <minnow-switch name="bluetooth" label="Bluetooth"></minnow-switch>
+    <minnow-switch name="location" checked label="Location services"></minnow-switch>
+  </fieldset>
+</div>
+```
+
 ## Usage
 
 With a bundler:
@@ -64,8 +77,14 @@ form data. The thumb still shows whether it is on or off.
 
 ```html
 <!-- example: disabled -->
-<minnow-switch disabled label="Airplane mode"></minnow-switch>
-<minnow-switch disabled checked label="Location services"></minnow-switch>
+<div class="mn-border mn-rounded--md mn-width--full" style="padding: 1rem 1.25rem">
+  <fieldset class="mn-reset-fieldset mn-stack mn-gap--3 mn-align--stretch mn-nowrap">
+    <legend class="mn-weight--strong">Device</legend>
+    <minnow-switch disabled label="Airplane mode"></minnow-switch>
+    <minnow-switch disabled checked label="Location services"></minnow-switch>
+    <p class="mn-fg--subtle mn-text--sm" style="margin: 0">Managed by your organization.</p>
+  </fieldset>
+</div>
 ```
 
 ### Required, in a form
@@ -120,14 +139,33 @@ with `checked` already updated. They do not fire when your code sets `checked`.
 
 ```html
 <!-- example: change-event -->
-<minnow-switch id="dark-mode" label="Dark mode"></minnow-switch>
-<p id="dark-mode-status">Dark mode is off.</p>
+<style>
+  .theme-preview {
+    padding: 1rem;
+    border: 1px solid var(--minnow-color-border);
+    border-radius: var(--minnow-radius-md);
+    background: var(--minnow-color-surface);
+    color: var(--minnow-color-text);
+  }
+  .theme-preview.dark {
+    background: var(--minnow-color-surface-inverse);
+    color: var(--minnow-color-text-inverse);
+  }
+</style>
+<div class="mn-cluster mn-gap--4">
+  <minnow-switch id="dark-mode" label="Dark mode"></minnow-switch>
+  <div id="theme-preview" class="theme-preview">
+    <span class="mn-text--xl">Aa</span>
+    <span id="dark-mode-status">Preview: light</span>
+  </div>
+</div>
 <script>
   {
     const control = document.querySelector('#dark-mode');
     control.addEventListener('change', () => {
+      document.querySelector('#theme-preview').classList.toggle('dark', control.checked);
       document.querySelector('#dark-mode-status').textContent =
-        `Dark mode is ${control.checked ? 'on' : 'off'}.`;
+        `Preview: ${control.checked ? 'dark' : 'light'}`;
     });
   }
 </script>
@@ -174,22 +212,9 @@ and `aria-describedby` on the element.
 <p id="bluetooth-hint">Turning Bluetooth off disconnects your headphones.</p>
 ```
 
-### Right-to-left
-
-The switch follows the page or ancestor `dir`. The track is on the right of the label, and
-"on" moves the thumb to the left.
-
-```html
-<!-- example: rtl -->
-<div dir="rtl" lang="ar">
-  <minnow-switch label="الإشعارات"></minnow-switch>
-  <minnow-switch checked label="الوضع الداكن"></minnow-switch>
-</div>
-```
-
 ### Theming with tokens
 
-Set component tokens on the element or any ancestor. See `docs/theming.md`.
+Set component tokens on the element or any ancestor. See `docs/guides/theming.md`.
 
 ```html
 <!-- example: theming-tokens -->

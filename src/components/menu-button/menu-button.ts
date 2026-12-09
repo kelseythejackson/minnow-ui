@@ -74,10 +74,8 @@ export interface MinnowMenuSelectEventDetail {
  * @cssprop --minnow-menu-item-padding-inline - Item inline padding. Falls back to `--minnow-space-3`.
  * @cssprop --minnow-menu-item-radius - Item corners. Falls back to `--minnow-radius-control`.
  * @cssprop --minnow-menu-item-bg-hover - Item background on hover. Falls back to `--minnow-color-surface-hover`.
- * @cssprop --minnow-menu-item-bg-focus - Focused item background. Falls back to `--minnow-color-selected-bg`; `Highlight` in forced colors.
- * @cssprop --minnow-menu-item-fg-focus - Focused item text. Falls back to `--minnow-color-selected-fg`; `HighlightText` in forced colors.
- * @cssprop --minnow-menu-item-indicator-color - The focused item's bar. Falls back to `--minnow-color-action-bg`.
- * @cssprop --minnow-menu-item-indicator-width - Thickness of the bar. Falls back to `--minnow-indicator-width`.
+ * @cssprop --minnow-menu-item-bg-focus - Focused item background. Falls back to `--minnow-color-action-bg`; `Highlight` in forced colors.
+ * @cssprop --minnow-menu-item-fg-focus - Focused item text. Falls back to `--minnow-color-action-fg`; `HighlightText` in forced colors.
  * @cssprop --minnow-menu-item-fg-disabled - Disabled item text. Falls back to `--minnow-color-disabled-fg`; `GrayText` in forced colors.
  * @cssprop --minnow-menu-item-hint-fg - The `end` shortcut hint. Falls back to `--minnow-color-text-subtle`.
  * @cssprop --minnow-menu-group-label-fg - Group headings. Falls back to `--minnow-color-text-subtle`.
@@ -356,10 +354,13 @@ export class MinnowMenuButton extends OpenContractMixin(LitElement) {
   /** @internal Toolbar hook: the open menu keeps every key; closed, the toolbar's keys move on. */
   [toolbarItem](context: ToolbarContext): ToolbarItemHandle {
     this.toolbarOrientation = context.orientation;
+    // The quiet look, as Button's (decision M of toolbar.spec.md; the styles are Button's).
+    this.internals.states.add('in-toolbar');
     return {
       keeps: () => this.open,
       leave: () => {
         this.toolbarOrientation = undefined;
+        this.internals.states.delete('in-toolbar');
       },
     };
   }

@@ -189,10 +189,8 @@ function optionsOf(host: Element): MinnowOption[] {
  * @cssprop --minnow-combobox-listbox-shadow - List elevation; none in forced colors. Falls back to `--minnow-shadow-raised`.
  * @cssprop --minnow-combobox-listbox-max-block-size - List height before it scrolls; never taller than the space available. Falls back to `--minnow-popup-max-block-size`.
  * @cssprop --minnow-combobox-listbox-offset - Gap between the field and the list. Falls back to `--minnow-space-1`.
- * @cssprop --minnow-combobox-option-bg-active - Active option background; Highlight in forced colors. Falls back to `--minnow-color-selected-bg`.
- * @cssprop --minnow-combobox-option-fg-active - Active option text; HighlightText in forced colors. Falls back to `--minnow-color-selected-fg`.
- * @cssprop --minnow-combobox-option-indicator-color - Bar at the active option's inline-start edge. Falls back to `--minnow-color-action-bg`.
- * @cssprop --minnow-combobox-option-indicator-width - Width of that bar. Falls back to `--minnow-indicator-width`.
+ * @cssprop --minnow-combobox-option-bg-active - Active option background; Highlight in forced colors. Falls back to `--minnow-color-action-bg`.
+ * @cssprop --minnow-combobox-option-fg-active - Active option text; HighlightText in forced colors. Falls back to `--minnow-color-action-fg`.
  * @cssprop --minnow-combobox-group-label-fg - Group heading text. Falls back to `--minnow-color-text-subtle`.
  */
 @customElement('minnow-combobox')

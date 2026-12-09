@@ -8,8 +8,7 @@ import { css } from 'lit';
  *
  * The bar (decision M): a row of items (a column when vertical), with `--minnow-menubar-*`
  * tokens for its background, gap, padding, border, and corners. Items keep Menu Button's item
- * styles; in the bar, an item in a row has its focus bar along its block end, and its chevron
- * points down (the item's `:state(in-row)`, set by the menubar).
+ * styles; in the bar, an item in a row has its chevron pointing down (the item's `:state(in-row)`, set by the menubar).
  *
  * Menus reuse Menu Button's `--minnow-menu-*` tokens (decision M): the same panel (padding,
  * border, corners, background, shadow) and separators, so one theme covers both. Each menu is a

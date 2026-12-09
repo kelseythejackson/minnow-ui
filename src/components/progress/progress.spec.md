@@ -292,7 +292,7 @@ States: `:state(indeterminate)` on the host, for author styling.
 - **Locale:** the `loading` term ("Loading") in `MinnowTranslationTerms`, the built-in English,
   the French test translation, the docs' term table, and `docs/localization.spec.md`.
 - **Token:** `--minnow-motion-duration-loop` (1.5s) over a new global `--minnow-scale-duration-1500`;
-  not zeroed under reduced motion (decision H). Recorded in `docs/theming.md`, section 5.
+  not zeroed under reduced motion (decision H). Recorded in `docs/guides/theming.md`, section 5.
 
 ### Stage 4: semantics (2026-12-02)
 
@@ -406,7 +406,7 @@ Not the Stage 10 review: Stage 9 is not done.
 | axe passes for every state and variant in Chromium, Firefox, WebKit                 | Met      | Bar and ring, determinate and indeterminate, labeled and not, dark, RTL                                               |
 | Screen reader results recorded for the full matrix                                  | **Open** | Stage 9: plan and test page ready; every result cell is empty                                                         |
 | Only tokens in styles; parts documented; forced colors, RTL, reduced motion checked | Met      | Drawing proportions recorded (Stage 6); six parts; forced colors, RTL, reduced motion tested                          |
-| Works in plain HTML with no framework; form behavior tested                         | Partly   | Not a form control; `progress-example.html` loads in all three engines (Playwright), to run by hand in Stage 9        |
+| Works in plain HTML with no framework; form behavior tested                         | Partly   | Not a form control; `demos/progress-example.html` loads in all three engines (Playwright), to run by hand in Stage 9  |
 | JSDoc complete; manifest regenerated; docs page has examples for all states         | Met      | Manifest has every item; seven examples cover determinate, indeterminate, value text, ring, update, RTL, tokens       |
 | No breaking change without a changelog entry                                        | Met      | New component; `.changeset/progress.md` lists the new token and term                                                  |
 | Section 5 updated with any new difficulty                                           | Met      | A Progress row and the WebKit shadow-stylesheet media row                                                             |
@@ -419,12 +419,12 @@ readers. Every "Actual" and "Result" cell is for the human tester. -->
 ### Test page
 
 1. `npm install && npm run build`.
-2. `progress-example.html` in the repository root was generated on 2026-12-02 from every example
+2. `demos/progress-example.html` was generated on 2026-12-02 from every example
    in `progress.docs.md`, in order, plus a native baseline. It loads in Chromium, Firefox, and
    WebKit with every element defined (checked with Playwright). If the examples change,
    regenerate it the same way.
 3. `python3 -m http.server 8000` from the repository root; open
-   `http://localhost:8000/progress-example.html`. Reload before each pairing.
+   `http://localhost:8000/demos/progress-example.html`. Reload before each pairing.
 
 ### How to read "Expected"
 

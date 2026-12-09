@@ -475,7 +475,7 @@ skipped (background tab); `npm run typecheck` clean; `npm run lint` clean for Mi
 | Every APG key is implemented and tested                                             | Met         | Tab, Space, Down / Right, Up / Left, with real key events in three engines, wrapping, disabled radios, right-to-left, horizontal; Enter (native parity) and the modifier rule tested too                                                                                                                                                          |
 | Focus is visible, never lost, and restored where required                           | Met         | A ring around the whole row; `focus()` and Tab land on the checked radio, else the first enabled one; a removed focused radio leaves focus on the one in its place, or the last; a radio disabled while focused follows native (3.5 exception, documented)                                                                                        |
 | axe passes for every state and variant in Chromium, Firefox, WebKit                 | Met         | 14 axe runs in three engines: checked, none checked, slots, hints, disabled radio and group, a disabled fieldset, `hide-label`, horizontal, right-to-left, error, user-invalid, required, markup, keyboard focus                                                                                                                                  |
-| Screen reader results recorded for the full matrix                                  | **Open**    | Stage 9: the plan and `radio-group-example.html` are ready; every result cell is empty. Two questions ride on it: the group's hint on entering, and "2 of 3" through the shadow root                                                                                                                                                              |
+| Screen reader results recorded for the full matrix                                  | **Open**    | Stage 9: the plan and `demos/radio-group-example.html` are ready; every result cell is empty. Two questions ride on it: the group's hint on entering, and "2 of 3" through the shadow root                                                                                                                                                        |
 | Only tokens in styles; parts documented; forced colors, RTL, reduced motion checked | Met         | 21 tokens (Checkbox fallbacks, then semantic); 11 parts documented; forced colors, reduced motion, RTL tested; reflow at 320 px seen in a screenshot                                                                                                                                                                                              |
 | Works in plain HTML with no framework; form behavior tested                         | Partly      | Form value, required, validity, `error`, reset, restore, Enter tested; the plain-HTML test page and back / forward restore are checked in Stage 9                                                                                                                                                                                                 |
 | JSDoc complete; manifest regenerated; docs page has examples for all states         | Met         | Both elements' public items in `custom-elements.json`; 13 examples cover default, none checked, hints, markup, horizontal, `hide-label`, disabled, error, a form, `change`, RTL, tokens, parts                                                                                                                                                    |
@@ -495,14 +495,14 @@ which cannot run screen readers. Every "Actual" and "Result" cell is for the hum
 ### Test page
 
 1. `npm install && npm run build` (the page loads `dist/index.js`).
-2. `radio-group-example.html` in the repository root was generated on 2026-11-30 from the 13
+2. `demos/radio-group-example.html` was generated on 2026-11-30 from the 13
    examples in `radio-group.docs.md`, in order, and loads the utility stylesheets the examples use.
    Each example has an `<h2>` label under the page's `<h1>`; a "Start here" field at the top and an
    "End here" field at the bottom give Tab fixed points. If the docs examples change, regenerate it
    the same way. The build agent couldn't serve this page (local servers are blocked for it), so
    open it once and check that the radios render; the same examples were checked on the docs site.
 3. `python3 -m http.server 8000` from the repository root; open
-   `http://localhost:8000/radio-group-example.html` (on iOS, the computer's LAN address).
+   `http://localhost:8000/demos/radio-group-example.html` (on iOS, the computer's LAN address).
 4. Reload the page before each pairing (the scenarios start from the examples' defaults).
 
 ### How to read "Expected"

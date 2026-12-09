@@ -9,6 +9,74 @@ follow the other, and the keys, words, and look work as in [Slider](/components/
 
 Specification and design decisions: [`multi-thumb-slider.spec.md`](./multi-thumb-slider.spec.md).
 
+```html
+<!-- example: hero -->
+<div class="mn-cluster mn-align--start mn-gap--6 mn-width--full">
+  <div
+    class="mn-stack mn-gap--3 mn-border mn-rounded--md"
+    style="padding: 1rem 1.25rem; flex: 1 1 16rem"
+  >
+    <strong>Filters</strong>
+    <minnow-multi-thumb-slider
+      id="price-filter"
+      name="price"
+      max="400"
+      step="10"
+      lower-value="100"
+      upper-value="250"
+      hint="Before taxes."
+      label="Price per night (US dollars)"
+    ></minnow-multi-thumb-slider>
+    <minnow-checkbox name="power" label="Shore power"></minnow-checkbox>
+    <minnow-checkbox name="showers" label="Near the showers"></minnow-checkbox>
+    <div><minnow-button id="price-show" variant="primary">Show 3 berths</minnow-button></div>
+  </div>
+  <ul id="price-results" class="mn-reset-list mn-stack mn-gap--2" style="flex: 1 1 14rem">
+    <li data-price="120">
+      <div class="mn-split mn-border mn-rounded--md" style="padding: 0.75rem 1rem">
+        <strong>Berth B12</strong>
+        <span class="mn-fg--subtle">$120 a night · 12 m</span>
+      </div>
+    </li>
+    <li data-price="210">
+      <div class="mn-split mn-border mn-rounded--md" style="padding: 0.75rem 1rem">
+        <strong>Berth A7</strong>
+        <span class="mn-fg--subtle">$210 a night · 14 m</span>
+      </div>
+    </li>
+    <li data-price="100">
+      <div class="mn-split mn-border mn-rounded--md" style="padding: 0.75rem 1rem">
+        <strong>Berth C3</strong>
+        <span class="mn-fg--subtle">$100 a night · 10 m</span>
+      </div>
+    </li>
+    <li data-price="320">
+      <div class="mn-split mn-border mn-rounded--md" style="padding: 0.75rem 1rem">
+        <strong>Berth D4</strong>
+        <span class="mn-fg--subtle">$320 a night · 18 m</span>
+      </div>
+    </li>
+  </ul>
+</div>
+<script>
+  {
+    const filter = document.querySelector('#price-filter');
+    const update = () => {
+      let shown = 0;
+      document.querySelectorAll('#price-results li').forEach((li) => {
+        const price = Number(li.dataset.price);
+        li.hidden = price < filter.lowerValue || price > filter.upperValue;
+        if (!li.hidden) shown += 1;
+      });
+      document.querySelector('#price-show').textContent =
+        `Show ${shown} berth${shown === 1 ? '' : 's'}`;
+    };
+    filter.addEventListener('input', update);
+    customElements.whenDefined('minnow-multi-thumb-slider').then(update);
+  }
+</script>
+```
+
 ## Usage
 
 With a bundler:
@@ -71,6 +139,30 @@ Every example on this page runs in plain HTML. Set up a test page once, as descr
 The values show at the end of the label row. `valueFormatter` gives the words for each value,
 read by screen readers instead of the number and shown in the row.
 
+### Icons at the ends
+
+The `start` and `end` slots hold an icon or word at each end. Hide decorative icons from screen
+readers.
+
+```html
+<!-- example: adornments -->
+<div>
+  <minnow-multi-thumb-slider
+    max="10"
+    lower-value="2"
+    upper-value="8"
+    hide-value
+    label="Spice level"
+  >
+    <span slot="start" aria-hidden="true">Mild</span>
+    <span slot="end" aria-hidden="true">Hot</span>
+  </minnow-multi-thumb-slider>
+</div>
+```
+
+With the values hidden, put what matters in a formatter or the label, since only screen readers
+hear the numbers.
+
 ### Thumb words and a minimum gap
 
 Each thumb's name is the label plus its word, "Minimum" and "Maximum" unless you set
@@ -79,20 +171,35 @@ night.
 
 ```html
 <!-- example: gap -->
-<div>
+<div
+  class="mn-stack mn-gap--3 mn-border mn-rounded--md mn-width--full"
+  style="padding: 1rem 1.25rem"
+>
+  <strong>Flexible dates</strong>
   <minnow-multi-thumb-slider
+    id="stay-length"
     min="1"
     max="14"
     min-gap="1"
     lower-value="3"
     upper-value="7"
-    lower-label="Check-in"
-    upper-label="Check-out"
-    hint="Nights from today."
-    label="Stay"
-  >
-  </minnow-multi-thumb-slider>
+    lower-label="Shortest stay"
+    upper-label="Longest stay"
+    label="Length of stay (nights)"
+  ></minnow-multi-thumb-slider>
+  <p id="stay-summary" class="mn-fg--subtle" style="margin: 0">
+    Stays of 3 to 7 nights from Friday 12 December.
+  </p>
 </div>
+<script>
+  {
+    const stay = document.querySelector('#stay-length');
+    stay.addEventListener('input', () => {
+      document.querySelector('#stay-summary').textContent =
+        `Stays of ${stay.lowerValue} to ${stay.upperValue} nights from Friday 12 December.`;
+    });
+  }
+</script>
 ```
 
 ### Reacting to changes
@@ -158,30 +265,6 @@ Both values are submitted under `name`, low first (`price=100&price=250`). For t
 </script>
 ```
 
-### Icons at the ends
-
-The `start` and `end` slots hold an icon or word at each end. Hide decorative icons from screen
-readers.
-
-```html
-<!-- example: adornments -->
-<div>
-  <minnow-multi-thumb-slider
-    max="10"
-    lower-value="2"
-    upper-value="8"
-    hide-value
-    label="Spice level"
-  >
-    <span slot="start" aria-hidden="true">Mild</span>
-    <span slot="end" aria-hidden="true">Hot</span>
-  </minnow-multi-thumb-slider>
-</div>
-```
-
-With the values hidden, put what matters in a formatter or the label, since only screen readers
-hear the numbers.
-
 ### Disabled
 
 ```html
@@ -193,25 +276,6 @@ hear the numbers.
     upper-value="60"
     hint="Pick a delivery date first."
     label="Delivery window"
-  >
-  </minnow-multi-thumb-slider>
-</div>
-```
-
-### Right-to-left
-
-The track runs from the right: the low thumb starts there, and Right Arrow moves a thumb right,
-toward the minimum.
-
-```html
-<!-- example: rtl -->
-<div dir="rtl" lang="ar">
-  <minnow-multi-thumb-slider
-    lower-value="20"
-    upper-value="60"
-    lower-label="الحد الأدنى"
-    upper-label="الحد الأقصى"
-    label="السعر"
   >
   </minnow-multi-thumb-slider>
 </div>

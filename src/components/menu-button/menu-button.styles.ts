@@ -15,9 +15,9 @@ import { css } from 'lit';
  * the button, and scrolling within `--minnow-menu-max-block-size`.
  *
  * Items: tokens set on `<minnow-menu-button>` reach slotted items by inheritance (slotted
- * elements inherit from their slot). The focused item gets the selected colors plus an indicator
- * bar at its inline start, Select's active-option style, so focus isn't shown by a background
- * alone. Items are focused by script for both mouse and keyboard, so `:focus` (not
+ * elements inherit from their slot). The focused item gets a solid highlight in the action colors,
+ * Select's active-option style, 3:1 or more against the menu; a focused disabled item gets a ring
+ * instead. Items are focused by script for both mouse and keyboard, so `:focus` (not
  * `:focus-visible`) draws it; the UA outline is replaced by that style.
  *
  * Motion: item backgrounds ease over `--minnow-motion-duration-short` (0s under reduced motion);
@@ -136,41 +136,23 @@ export const menuItemStyles = css`
     }
   }
 
-  /* Focus: the selected colors and an indicator bar, inset from the block edges. */
+  /* Focus: a solid highlight in the action colors, 3:1 or more against the menu. */
   :host(:focus) {
-    background-color: var(--minnow-menu-item-bg-focus, var(--minnow-color-selected-bg));
-    color: var(--minnow-menu-item-fg-focus, var(--minnow-color-selected-fg));
+    background-color: var(--minnow-menu-item-bg-focus, var(--minnow-color-action-bg));
+    color: var(--minnow-menu-item-fg-focus, var(--minnow-color-action-fg));
   }
 
   :host(:focus) [part='end'] {
     color: inherit;
   }
 
-  :host(:focus)::before {
-    content: '';
-    position: absolute;
-    inset-block: var(--minnow-space-2);
-    inset-inline-start: var(--minnow-space-0);
-    inline-size: var(--minnow-menu-item-indicator-width, var(--minnow-indicator-width));
-    border-radius: var(--minnow-radius-full);
-    background-color: var(--minnow-menu-item-indicator-color, var(--minnow-color-action-bg));
-  }
-
   /*
    * In a menubar (menubar.spec.md, Stage 6): an item whose menu is open keeps a background while
-   * focus is in its menu; a menubar item in a row has its focus bar along its block end, not its
-   * inline start. The submenu chevron points to the inline end (mirrored in right-to-left), and
+   * focus is in its menu. The submenu chevron points to the inline end (mirrored in right-to-left), and
    * down on a menubar item in a row, where its menu opens below.
    */
   :host(:state(expanded):not(:focus)) {
     background-color: var(--minnow-menubar-item-bg-open, var(--minnow-color-surface-hover));
-  }
-
-  :host(:state(in-row):focus)::before {
-    inset-block: auto var(--minnow-space-0);
-    inset-inline: var(--minnow-space-2);
-    inline-size: auto;
-    block-size: var(--minnow-menu-item-indicator-width, var(--minnow-indicator-width));
   }
 
   [part='submenu-indicator'] {
@@ -203,16 +185,19 @@ export const menuItemStyles = css`
     cursor: default;
   }
 
-  /* A focused disabled item keeps the disabled text color, so it still reads as unavailable. */
+  /* A focused disabled item keeps the disabled text color, so it still reads as unavailable, and
+     shows focus with a ring inside its edge instead of the highlight. */
   :host([disabled]:focus) {
+    background-color: transparent;
     color: var(--minnow-menu-item-fg-disabled, var(--minnow-color-disabled-fg));
+    outline: var(--minnow-focus-ring-width) solid var(--minnow-focus-ring-color);
+    outline-offset: calc(-1 * var(--minnow-focus-ring-width));
   }
 
   @media (forced-colors: active) {
     :host {
       --minnow-menu-item-bg-focus: Highlight;
       --minnow-menu-item-fg-focus: HighlightText;
-      --minnow-menu-item-indicator-color: HighlightText;
       --minnow-menu-item-fg-disabled: GrayText;
       --minnow-menu-item-hint-fg: CanvasText;
     }

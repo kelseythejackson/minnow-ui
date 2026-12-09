@@ -14,6 +14,42 @@ Options are `<minnow-option>` elements (the same as Select's and Listbox's), opt
 
 Specification and design decisions: [`combobox.spec.md`](./combobox.spec.md).
 
+```html
+<!-- example: hero -->
+<form
+  class="mn-stack mn-gap--3 mn-align--stretch mn-nowrap mn-border mn-rounded--md mn-width--full"
+  style="padding: 1rem 1.25rem"
+  onsubmit="event.preventDefault()"
+>
+  <strong>Shipping address</strong>
+  <minnow-input
+    name="street"
+    label="Street"
+    value="14 Quay Street"
+    autocomplete="address-line1"
+  ></minnow-input>
+  <minnow-input
+    name="town"
+    label="Town"
+    value="Penzance"
+    autocomplete="address-level2"
+  ></minnow-input>
+  <minnow-combobox name="country" label="Country" hint="Type to narrow the list.">
+    <minnow-option>Argentina</minnow-option>
+    <minnow-option>Australia</minnow-option>
+    <minnow-option>Brazil</minnow-option>
+    <minnow-option>Canada</minnow-option>
+    <minnow-option>Cape Verde</minnow-option>
+    <minnow-option>Cayman Islands</minnow-option>
+    <minnow-option>Côte d’Ivoire</minnow-option>
+    <minnow-option>Japan</minnow-option>
+    <minnow-option>New Zealand</minnow-option>
+    <minnow-option>United Kingdom</minnow-option>
+    <minnow-option>United States</minnow-option>
+  </minnow-combobox>
+</form>
+```
+
 ## Usage
 
 With a bundler:
@@ -114,14 +150,36 @@ suggestions. Down Arrow or the button opens it.
 
 ```html
 <!-- example: none -->
-<minnow-combobox name="q" label="Search" completion="none" placeholder="Search the help center">
-  <span slot="start" aria-hidden="true">⌕</span>
-  <minnow-option-group label="Recent searches">
-    <minnow-option>reset password</minnow-option>
-    <minnow-option>change email</minnow-option>
-    <minnow-option>delete account</minnow-option>
-  </minnow-option-group>
-</minnow-combobox>
+<div class="mn-stack mn-gap--3 mn-width--full">
+  <h3 style="margin: 0">How can we help?</h3>
+  <minnow-combobox
+    name="q"
+    label="Search"
+    hide-label
+    completion="none"
+    placeholder="Search the help center"
+  >
+    <svg
+      slot="start"
+      aria-hidden="true"
+      width="16"
+      height="16"
+      viewBox="0 0 16 16"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.5"
+      stroke-linecap="round"
+    >
+      <circle cx="7" cy="7" r="4.5" />
+      <path d="m10.5 10.5 3 3" />
+    </svg>
+    <minnow-option-group label="Recent searches">
+      <minnow-option>reset password</minnow-option>
+      <minnow-option>change email</minnow-option>
+      <minnow-option>delete account</minnow-option>
+    </minnow-option-group>
+  </minnow-combobox>
+</div>
 ```
 
 ### Groups and disabled options
@@ -131,16 +189,26 @@ is hidden. Disabled options are shown but skipped, and never completed inline.
 
 ```html
 <!-- example: groups -->
-<minnow-combobox name="airport" label="Airport" hint="Type a city or a code.">
-  <minnow-option-group label="Canada">
-    <minnow-option value="YVR">Vancouver (YVR)</minnow-option>
-    <minnow-option value="YYZ">Toronto (YYZ)</minnow-option>
-  </minnow-option-group>
-  <minnow-option-group label="Australia">
-    <minnow-option value="SYD">Sydney (SYD)</minnow-option>
-    <minnow-option value="MEL" disabled>Melbourne (MEL), closed</minnow-option>
-  </minnow-option-group>
-</minnow-combobox>
+<form
+  class="mn-stack mn-gap--3 mn-align--stretch mn-nowrap mn-border mn-rounded--md mn-width--full"
+  style="padding: 1rem 1.25rem"
+  onsubmit="event.preventDefault()"
+>
+  <strong>Find a flight</strong>
+  <div class="mn-cluster mn-align--start">
+    <minnow-input name="from" label="From" value="Vancouver (YVR)"></minnow-input>
+    <minnow-combobox name="to" label="To" hint="Type a city or a code.">
+      <minnow-option-group label="Australia">
+        <minnow-option value="SYD">Sydney (SYD)</minnow-option>
+        <minnow-option value="MEL" disabled>Melbourne (MEL), closed</minnow-option>
+      </minnow-option-group>
+      <minnow-option-group label="Canada">
+        <minnow-option value="YQY">Sydney, Nova Scotia (YQY)</minnow-option>
+        <minnow-option value="YYZ">Toronto (YYZ)</minnow-option>
+      </minnow-option-group>
+    </minnow-combobox>
+  </div>
+</form>
 ```
 
 ### Only the listed values (`restrict`), in a form
@@ -235,19 +303,37 @@ nothing.
 
 ```html
 <!-- example: events -->
-<minnow-combobox id="cb-events" name="team" label="Assign to">
-  <minnow-option value="u1">Ada Lovelace</minnow-option>
-  <minnow-option value="u2">Grace Hopper</minnow-option>
-  <minnow-option value="u3">Katherine Johnson</minnow-option>
-</minnow-combobox>
-<p id="cb-events-out">Nobody chosen yet.</p>
+<div
+  class="mn-stack mn-gap--3 mn-border mn-rounded--md mn-width--full"
+  style="padding: 1rem 1.25rem"
+>
+  <div class="mn-stack mn-gap--1">
+    <strong>Fix the lights on pontoon C</strong>
+    <span class="mn-fg--subtle mn-text--sm">Maintenance · due Friday</span>
+  </div>
+  <p style="margin: 0">Reported by the night watch. Two lamp posts at the far end are out.</p>
+  <minnow-combobox id="cb-events" name="assignee" label="Assign to">
+    <minnow-option value="u1">Ada Lovelace</minnow-option>
+    <minnow-option value="u2">Grace Hopper</minnow-option>
+    <minnow-option value="u3">Katherine Johnson</minnow-option>
+  </minnow-combobox>
+  <div class="mn-cluster mn-gap--2 mn-align--center">
+    <minnow-avatar id="cb-events-avatar" hidden></minnow-avatar>
+    <span id="cb-events-out" class="mn-fg--subtle">Nobody assigned yet.</span>
+  </div>
+</div>
 <script>
   {
     const combobox = document.querySelector('#cb-events');
     combobox.addEventListener('minnow-select', (event) => {
-      const option = event.detail.option;
-      document.querySelector('#cb-events-out').textContent =
-        `Chose ${option.textContent} (${option.value}).`;
+      const name = event.detail.option.textContent.trim();
+      const avatar = document.querySelector('#cb-events-avatar');
+      avatar.initials = name
+        .split(' ')
+        .map((part) => part[0])
+        .join('');
+      avatar.hidden = false;
+      document.querySelector('#cb-events-out').textContent = `Assigned to ${name}.`;
     });
   }
 </script>
@@ -272,11 +358,10 @@ nothing.
 </div>
 ```
 
-### Another language, right-to-left
+### Another language
 
 Every word the combobox adds can be changed: the Open button's name (`button-label`, the label by
-default), the `restrict-message`, and the results status (`resultsFormatter`). The field follows
-the page or ancestor `dir`.
+default), the `restrict-message`, and the results status (`resultsFormatter`).
 
 ```html
 <!-- example: localized -->
@@ -312,9 +397,8 @@ a theme for Input covers the combobox too.
     --minnow-input-radius: 1rem;
     --minnow-input-border-color: #1c43b3;
     --minnow-combobox-listbox-radius: 1rem;
-    --minnow-combobox-option-bg-active: #dce6fd;
-    --minnow-combobox-option-fg-active: #111d45;
-    --minnow-combobox-option-indicator-color: #1c43b3;
+    --minnow-combobox-option-bg-active: #1c43b3;
+    --minnow-combobox-option-fg-active: #ffffff;
   }
 </style>
 <div class="cb-themed">
@@ -415,8 +499,7 @@ The field: `--minnow-combobox-bg`, `-fg`, `-placeholder-fg`, `-border-color`,
 
 The list: `--minnow-combobox-listbox-bg`, `-listbox-border-color`, `-listbox-radius`,
 `-listbox-padding`, `-listbox-shadow`, `-listbox-max-block-size` (20rem),
-`-listbox-offset`, `-option-bg-active`, `-option-fg-active`, `-option-indicator-color`,
-`-option-indicator-width`, `-group-label-fg`.
+`-listbox-offset`, `-option-bg-active`, `-option-fg-active`, `-group-label-fg`.
 
 ## Accessibility notes
 
@@ -439,7 +522,7 @@ The list: `--minnow-combobox-listbox-bg`, `-listbox-border-color`, `-listbox-rad
   keys; on phones, screen reader users swipe through the open list.
 - **Forced colors:** the highlighted option uses the system highlight colors and the list has a
   solid edge.
-- **Highlight, not color alone:** the highlighted option also has a bar at its leading edge.
+- **Highlight, not color alone:** the highlighted option is a solid fill in the action color, at least 3:1 against the list.
 - **Reduced motion:** the field's edge changes color instantly; the list never animates.
 
 ## Known limits

@@ -10,7 +10,7 @@ import { css } from 'lit';
  *
  * Right-to-left (decision G): `scale: -1 1` on `base` for `mirror` and for the directional
  * built-ins (`base` carries the `directional` class for those). A transform is the one physical
- * rule here, as `docs/theming.md` section 7 prescribes.
+ * rule here, as `docs/guides/theming.md` section 7 prescribes.
  *
  * Forced colors: no rules. The drawing is `currentColor`, which follows the forced text color
  * (CanvasText, or ButtonText in a button). Nothing moves, so reduced motion changes nothing.

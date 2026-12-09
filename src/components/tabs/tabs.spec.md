@@ -573,12 +573,12 @@ which cannot run screen readers. Every "Actual" and "Result" cell is for the hum
 ### Test page
 
 1. `npm install && npm run build`.
-2. `tabs-example.html` in the repository root was generated on 2026-11-29 from every example in
+2. `demos/tabs-example.html` was generated on 2026-11-29 from every example in
    `tabs.docs.md`, in order. Each example has an `<h2>` label under the page's `<h1>`, and a
    "Start here" field at the top gives Tab a fixed starting point. If the docs examples change,
    regenerate it the same way.
 3. `python3 -m http.server 8000` from the repository root; open
-   `http://localhost:8000/tabs-example.html`.
+   `http://localhost:8000/demos/tabs-example.html`.
 4. Reload the page before each pairing, so every example starts with its default tab.
 
 ### How to read "Expected"

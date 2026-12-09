@@ -714,7 +714,7 @@ Done 2026-12-05.
 
 ## Stage 9 automated pre-pass
 
-Run 2026-12-05 by the build agent on `file-upload-example.html` with Playwright 1.65 in Chromium,
+Run 2026-12-05 by the build agent on `demos/file-upload-example.html` with Playwright 1.65 in Chromium,
 Firefox, and WebKit (a temporary script; the page served from the repository root). It doesn't
 replace the manual pass below: Playwright drives a file chooser without showing the OS picker,
 can't cancel one, can't drag from the desktop, and its forced-colors emulation doesn't force
@@ -750,13 +750,13 @@ which cannot run screen readers. Every "Actual" and "Result" cell is for the hum
 ### Test page
 
 1. `npm install && npm run build`.
-2. `file-upload-example.html` in the repository root was generated on 2026-12-05 from the twelve
+2. `demos/file-upload-example.html` was generated on 2026-12-05 from the twelve
    examples in `file-upload.docs.md`, in order (script: `gen-file-upload-page.py` in the session
    scratchpad), plus a native `<input type="file" multiple required>` baseline with a label and a
    hint. Each example has an `<h2>` label; "Start here" and "End here" fields give Tab fixed ends;
    a Theme menu at the top switches light and dark. The automated pre-pass above ran on it.
 3. `python3 -m http.server 8000` from the repository root; open
-   `http://localhost:8000/file-upload-example.html` (on iOS, the computer's LAN address).
+   `http://localhost:8000/demos/file-upload-example.html` (on iOS, the computer's LAN address).
 4. Keep a few files at hand: a small PNG, two small PDFs, a `.txt` file, and a `.doc` file.
 5. Reload the page before each pairing.
 

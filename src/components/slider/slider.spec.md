@@ -1,6 +1,6 @@
 # `minnow-slider` specification
 
-**Status:** Stage 8 done 2026-11-30; Stage 9 plan and test page ready (`slider-example.html`), manual pass next
+**Status:** Stage 8 done 2026-11-30; Stage 9 plan and test page ready (`demos/slider-example.html`), manual pass next
 **Approval:** Kelsey Jackson, 2026-11-29, in chat: "Approve as drafted" (decisions A–K, each the
 recommended option). Requested the same day ("build the slider"); backlog row 20, built ahead
 of Link (16) and Landmarks (17), as Breadcrumb and Meter were.
@@ -383,7 +383,7 @@ section 7). It runs the section 8 checklist early, to find gaps before the revie
 | Every APG key is implemented and tested                                             | Met         | All eight APG keys, with real key events in three engines; Page Up / Page Down and Left / Right implemented by Minnow so every engine agrees (Stage 5)                                                         |
 | Focus is visible, never lost, and restored where required                           | Met         | A ring around the slider on `:focus-visible`; one Tab stop where a native range is one (Safari's defaults leave it out, like buttons); nothing is removed while focused                                        |
 | axe passes for every state and variant in Chromium, Firefox, WebKit                 | Met         | 9 axe tests (label slot and attribute, value text and hint, vertical, disabled, adornments, dark, RTL, a labeled group with formatters); axe on the nine docs examples in light and dark: no violations        |
-| Screen reader results recorded for the full matrix                                  | **Open**    | Stage 9: the plan and `slider-example.html` are ready; every result cell is empty. The iOS swipe check decides whether the native choice did its job (APG warning)                                             |
+| Screen reader results recorded for the full matrix                                  | **Open**    | Stage 9: the plan and `demos/slider-example.html` are ready; every result cell is empty. The iOS swipe check decides whether the native choice did its job (APG warning)                                       |
 | Only tokens in styles; parts documented; forced colors, RTL, reduced motion checked | Met         | Tokens throughout; the thumb edge falls back to the global `--minnow-scale-border-width-2` (decision K). Nine parts and 18 tokens documented; forced colors, RTL, vertical tested; no motion                   |
 | Works in plain HTML with no framework; form behavior tested                         | Partly      | Form behavior: submit, reset, restore, decimals, custom validity (Stage 7). The plain-HTML test page is run in Stage 9                                                                                         |
 | JSDoc complete; manifest regenerated; docs page has examples for all states         | Met         | Every public item in `custom-elements.json` (regenerates identically); nine examples cover range and step, value text, adornments, events, vertical, disabled, RTL, tokens                                     |
@@ -400,14 +400,14 @@ which cannot run screen readers. Every "Actual" and "Result" cell is for the hum
 ### Test page
 
 1. `npm install && npm run build`.
-2. `slider-example.html` in the repository root was generated on 2026-11-30 from the nine
+2. `demos/slider-example.html` was generated on 2026-11-30 from the nine
    examples in `slider.docs.md`, in order. Each example has an `<h2>` label under the page's
    `<h1>`, and a "Start here" field at the top gives Tab a fixed starting point. If the docs
    examples change, regenerate it the same way. The build agent couldn't serve this page (local
    servers are blocked for it), so open it once and check that the sliders render; the same
    examples were checked on the docs site.
 3. `python3 -m http.server 8000` from the repository root; open
-   `http://localhost:8000/slider-example.html` (on iOS, the computer's LAN address).
+   `http://localhost:8000/demos/slider-example.html` (on iOS, the computer's LAN address).
 4. Reload the page before each pairing.
 
 ### How to read "Expected"

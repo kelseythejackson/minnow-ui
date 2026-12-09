@@ -1,6 +1,6 @@
 # `minnow-multi-thumb-slider` specification
 
-**Status:** Stage 8 done 2026-11-30 (docs page, site entry, changeset; examples checked in the docs site); Stage 9 plan and test page (`multi-thumb-slider-example.html`) written 2026-11-30, manual results pending; Stage 10 dry run 2026-11-30 (one item open: Stage 9); section 5 updated 2026-11-30
+**Status:** Stage 8 done 2026-11-30 (docs page, site entry, changeset; examples checked in the docs site); Stage 9 plan and test page (`demos/multi-thumb-slider-example.html`) written 2026-11-30, manual results pending; Stage 10 dry run 2026-11-30 (one item open: Stage 9); section 5 updated 2026-11-30
 **Approval:** Kelsey Jackson, 2026-11-30, in chat: "Approve as drafted" (decisions A–L, each the
 recommended option). Requested the same day ("build multi thumb slider"); backlog row 21, next
 after Slider (20), which it builds on.
@@ -475,7 +475,7 @@ twice.
 | Every APG key is implemented and tested                                             | Met         | All eight slider keys on each thumb, with real key events in three engines; Tab order constant (APG); the shared `rangeKeyDelta()` with Slider                                                                                                                                                                |
 | Focus is visible, never lost, and restored where required                           | Met         | A ring around the focused thumb, raised over the other; nothing is removed while focused; a track press focuses the thumb it moves; `focus()` goes to the low thumb                                                                                                                                           |
 | axe passes for every state and variant in Chromium, Firefox, WebKit                 | Met         | 11 axe variants in three engines; the eight docs examples in light and dark: no violations                                                                                                                                                                                                                    |
-| Screen reader results recorded for the full matrix                                  | **Open**    | Stage 9: the plan and `multi-thumb-slider-example.html` are ready; every result cell is empty. The iOS swipe check decides whether each native range adjusts and stops at the other thumb                                                                                                                     |
+| Screen reader results recorded for the full matrix                                  | **Open**    | Stage 9: the plan and `demos/multi-thumb-slider-example.html` are ready; every result cell is empty. The iOS swipe check decides whether each native range adjusts and stops at the other thumb                                                                                                               |
 | Only tokens in styles; parts documented; forced colors, RTL, reduced motion checked | Met         | 17 tokens, each through Slider's then a semantic token (decision L); the 1px visually-hidden technique as Copy Button's; ten parts documented; forced colors and RTL tested; no motion                                                                                                                        |
 | Works in plain HTML with no framework; form behavior tested                         | Partly      | Form: both values, separate names, reset, restore, validity, decimals, disabled (Stage 7). The plain-HTML test page is run in Stage 9                                                                                                                                                                         |
 | JSDoc complete; manifest regenerated; docs page has examples for all states         | Met         | Every public item in `custom-elements.json`; eight examples cover values with words, gap and words, events, forms, adornments with hidden values, disabled, RTL, tokens                                                                                                                                       |
@@ -493,14 +493,14 @@ which cannot run screen readers. Every "Actual" and "Result" cell is for the hum
 ### Test page
 
 1. `npm install && npm run build`.
-2. `multi-thumb-slider-example.html` in the repository root was generated on 2026-11-30 from the
+2. `demos/multi-thumb-slider-example.html` was generated on 2026-11-30 from the
    eight examples in `multi-thumb-slider.docs.md`, in order. Each example has an `<h2>` label
    under the page's `<h1>`; a "Start here" field at the top and an "End here" field at the bottom
    give Tab fixed points. If the docs examples change, regenerate it the same way. The build agent
    couldn't serve this page (local servers are blocked for it), so open it once and check that the
    sliders render; the same examples were checked on the docs site.
 3. `python3 -m http.server 8000` from the repository root; open
-   `http://localhost:8000/multi-thumb-slider-example.html` (on iOS, the computer's LAN address).
+   `http://localhost:8000/demos/multi-thumb-slider-example.html` (on iOS, the computer's LAN address).
 4. Reload the page before each pairing (the scenarios start from the examples' values).
 
 On a Mac keyboard, Page Up is `fn+Up Arrow`, Page Down `fn+Down Arrow`, Home `fn+Left Arrow`,

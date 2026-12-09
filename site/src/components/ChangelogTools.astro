@@ -1,0 +1,165 @@
+---
+/**
+ * The changelog page's key and filters (site/scripts/sync-content.mjs writes the page and its
+ * props). The key names each type's icon; the filters narrow the entries to one type and one
+ * component. Long groups show their first entries and a "Show N more" button.
+ *
+ * Every entry renders without JavaScript: the filters stay hidden, and long groups show
+ * everything, until the script runs.
+ */
+type ChangeType = { key: string; label: string; icon: string; count: number };
+type Named = { name: string; title: string };
+interface Props {
+  types: ChangeType[];
+  components: Named[];
+  total: number;
+}
+const { types, components, total } = Astro.props;
+---
+
+<div class="docs-cl-tools not-content">
+  <div class="docs-cl-key">
+    <p class="docs-cl-key__title">Key</p>
+    <ul role="list">
+      {
+        types.map((t) => (
+          <li>
+            <minnow-icon name={t.icon} />
+            {t.label}
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+
+  <div class="docs-cl-filters" data-cl-filters hidden>
+    <fieldset class="docs-cl-segmented">
+      <legend class="mn-visually-hidden">Change type</legend>
+      <label>
+        <input type="radio" name="docs-cl-type" value="" checked />
+        <span>All <span class="docs-cl-segmented__count">{total}</span></span>
+      </label>
+      {
+        types.map((t) => (
+          <label>
+            <input type="radio" name="docs-cl-type" value={t.key} />
+            <span>
+              {t.label} <span class="docs-cl-segmented__count">{t.count}</span>
+            </span>
+          </label>
+        ))
+      }
+    </fieldset>
+    <minnow-select class="docs-cl-component" label="Component" data-cl-component>
+      <minnow-option value="">Any</minnow-option>
+      {components.map((c) => <minnow-option value={c.name}>{c.title}</minnow-option>)}
+    </minnow-select>
+    <p class="mn-visually-hidden" role="status" data-cl-status></p>
+  </div>
+  <p class="docs-cl-empty" data-cl-empty hidden>No change matches these filters.</p>
+</div>
+
+<script>
+  const filters = document.querySelector<HTMLElement>('[data-cl-filters]');
+  if (filters) {
+    // Shown only once the script can make the filters work.
+    filters.hidden = false;
+    const select = filters.querySelector<HTMLElement & { value: string }>('[data-cl-component]')!;
+    const status = filters.querySelector<HTMLElement>('[data-cl-status]')!;
+    const empty = document.querySelector<HTMLElement>('[data-cl-empty]')!;
+    const versions = [...document.querySelectorAll<HTMLElement>('[data-cl-version]')];
+    const groups = [...document.querySelectorAll<HTMLElement>('[data-cl-group]')];
+    const entries = [...document.querySelectorAll<HTMLElement>('[data-cl-entry]')];
+    const expanded = new Set<HTMLElement>();
+    const CHIPS = 3;
+
+    // Entries naming many components show the first few chips and a button for the rest.
+    for (const entry of entries) {
+      const chips = [...entry.querySelectorAll<HTMLElement>('.docs-cl-chips > li')];
+      if (chips.length <= CHIPS + 1) continue;
+      const rest = chips.slice(CHIPS);
+      for (const chip of rest) chip.hidden = true;
+      const item = document.createElement('li');
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'docs-cl-chip docs-cl-chip--more';
+      button.textContent = `+${rest.length} more`;
+      button.addEventListener('click', () => {
+        for (const chip of rest) chip.hidden = false;
+        item.remove();
+        rest[0].querySelector('a')?.focus();
+      });
+      item.append(button);
+      chips[CHIPS - 1].after(item);
+    }
+
+    const update = (announce: boolean) => {
+      const type = filters.querySelector<HTMLInputElement>('input:checked')?.value ?? '';
+      const component = select.value ?? '';
+      const filtering = Boolean(type || component);
+      let shown = 0;
+      for (const group of groups) {
+        let inGroup = 0;
+        for (const entry of group.querySelectorAll<HTMLElement>('[data-cl-entry]')) {
+          const match =
+            (!type || entry.dataset.type === type) &&
+            (!component || (entry.dataset.components ?? '').split(' ').includes(component));
+          const capped = !filtering && !expanded.has(group) && entry.hasAttribute('data-cl-extra');
+          entry.hidden = !match || capped;
+          if (match) inGroup++;
+        }
+        group.hidden = inGroup === 0;
+        shown += inGroup;
+        const more = group.querySelector<HTMLElement>('[data-cl-more]');
+        if (more) more.hidden = filtering || expanded.has(group);
+      }
+      for (const version of versions) {
+        version.hidden = !version.querySelector('[data-cl-group]:not([hidden])');
+      }
+      empty.hidden = shown > 0;
+      // Announced politely after each change of filter; empty until the first one.
+      if (announce) {
+        status.textContent = !filtering
+          ? `Showing all ${entries.length} changes.`
+          : shown === 0
+            ? 'No change matches these filters.'
+            : `Showing ${shown} of ${entries.length} changes.`;
+      }
+    };
+
+    for (const group of groups) {
+      group.querySelector('[data-cl-more]')?.addEventListener('click', () => {
+        expanded.add(group);
+        const first = group.querySelector<HTMLElement>('[data-cl-extra]');
+        update(false);
+        // The button is gone, so focus goes to the first entry it showed.
+        if (first) {
+          first.tabIndex = -1;
+          first.focus();
+        }
+      });
+    }
+    filters.addEventListener('change', () => update(true));
+    update(false);
+
+    // A component page's History line links here with ?component=<name> (and ?type= works too).
+    const params = new URLSearchParams(location.search);
+    const wantedType = params.get('type');
+    const wantedComponent = params.get('component');
+    if (wantedType) {
+      const radio = filters.querySelector<HTMLInputElement>(
+        `input[value="${CSS.escape(wantedType)}"]`,
+      );
+      if (radio) radio.checked = true;
+    }
+    if (wantedType || wantedComponent) {
+      customElements.whenDefined('minnow-select').then(async () => {
+        if (wantedComponent && select.querySelector(`[value="${CSS.escape(wantedComponent)}"]`)) {
+          select.value = wantedComponent;
+          await (select as HTMLElement & { updateComplete?: Promise<unknown> }).updateComplete;
+        }
+        update(false);
+      });
+    }
+  }
+</script>

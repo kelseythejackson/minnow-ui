@@ -9,7 +9,6 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-const BUMPS = { major: 'Breaking changes', minor: 'New features', patch: 'Fixes' };
 const BUMP_ORDER = ['major', 'minor', 'patch'];
 
 /**
@@ -36,6 +35,30 @@ export function componentsIn(text, owners) {
     if (owner && !found.includes(owner)) found.push(owner);
   }
   return found;
+}
+
+/**
+ * The components a change names by title (`[title, name]` pairs), in the order first named.
+ * Longer titles are matched first, so "Multi-Thumb Slider" doesn't also count as Slider.
+ */
+export function componentsTitled(text, titles) {
+  let rest = text.replace(/`[^`\n]*`/g, ' ');
+  const found = [];
+  for (const [title, name] of [...titles].sort((a, b) => b[0].length - a[0].length)) {
+    const pattern = new RegExp(
+      `(?<![\\w-])${title.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\w-])`,
+      'g',
+    );
+    let match;
+    while ((match = pattern.exec(rest))) {
+      found.push([match.index, name]);
+      rest =
+        rest.slice(0, match.index) +
+        ' '.repeat(title.length) +
+        rest.slice(match.index + title.length);
+    }
+  }
+  return [...new Set(found.sort((a, b) => a[0] - b[0]).map(([, name]) => name))];
 }
 
 /** The date a file was first committed (YYYY-MM-DD), or undefined when it isn't committed. */
@@ -125,25 +148,63 @@ export function addedIn(name, released) {
   return undefined;
 }
 
-/**
- * Makes changeset markdown safe inside MDX: outside code spans and fences, `<`, `{`, and `}`
- * would start JSX, so they become entities.
- */
-export function mdxSafe(markdown) {
-  return markdown
-    .split(/(```[\s\S]*?```|`[^`\n]*`)/g)
-    .map((part, i) =>
-      i % 2 ? part : part.replace(/</g, '&lt;').replace(/\{/g, '&#123;').replace(/\}/g, '&#125;'),
-    )
-    .join('');
-}
-
 /** The first paragraph of a change, for short lists. */
 export const firstParagraph = (text) => text.split(/\n\s*\n/)[0].trim();
 
-/** Changes grouped by bump, as `[heading, changes]`, breaking changes first. */
-export function byBump(changes) {
-  return BUMP_ORDER.map((b) => [BUMPS[b], changes.filter((c) => c.bump === b)]).filter(
-    ([, list]) => list.length,
-  );
+/**
+ * Change types for the changelog page, in the order they are listed. A change's type comes from
+ * its text and bump (`changeType`); breaking changes come first so nobody misses them.
+ */
+export const TYPES = [
+  { key: 'breaking', label: 'Breaking', icon: 'warning', more: 'breaking changes' },
+  { key: 'added', label: 'Added', icon: 'plus', more: 'additions' },
+  { key: 'changed', label: 'Changed', icon: 'arrow-end', more: 'changes' },
+  { key: 'fixed', label: 'Fixed', icon: 'check', more: 'fixes' },
+  { key: 'deprecated', label: 'Deprecated', icon: 'minus', more: 'deprecations' },
+];
+
+const PREFIX = /^\*\*(Breaking|Deprecated):?\*\*:?\s*/i;
+
+/**
+ * A change's type: a major bump or a `**Breaking:**` prefix is breaking, a `**Deprecated:**`
+ * prefix deprecated, a patch bump fixed, text starting "Add" (or the initial release) added, and
+ * any other minor bump changed.
+ */
+export function changeType({ bump, text }) {
+  const prefix = text.match(PREFIX)?.[1]?.toLowerCase();
+  if (bump === 'major' || prefix === 'breaking') return 'breaking';
+  if (prefix === 'deprecated') return 'deprecated';
+  if (bump === 'patch') return 'fixed';
+  if (/^(Add|Adds|Added)\b|^Initial release\b/.test(text)) return 'added';
+  return 'changed';
+}
+
+/**
+ * Splits a change into its first sentence (the summary, without a Breaking or Deprecated prefix)
+ * and the rest (the details, or '' when there are none). Periods inside code spans don't end it.
+ */
+export function splitSummary(text) {
+  const body = text.replace(PREFIX, '');
+  const capitalized = body.charAt(0).toUpperCase() + body.slice(1);
+  const para = capitalized.split(/\n\s*\n/)[0];
+  // Mask code spans so their periods and spaces don't count.
+  const masked = para.replace(/`[^`\n]*`/g, (m) => 'X'.repeat(m.length));
+  const end = masked.search(/[.!?](?=["”)]?\s+["“(`*]*[A-Z])|[.!?:](?=["”)]?\s*$)/);
+  const cut = end === -1 ? para.length : end + 1 + (masked.slice(end + 1).match(/^["”)]/) ? 1 : 0);
+  const summary = para.slice(0, cut).replace(/\s+/g, ' ').trim();
+  const details = capitalized.slice(cut).trim();
+  return { summary, details };
+}
+
+/**
+ * The version `changeset version` would write next from the current one and the pending bumps,
+ * or undefined when nothing is pending.
+ */
+export function nextVersion(current, changes) {
+  const bump = BUMP_ORDER.find((b) => changes.some((c) => c.bump === b));
+  if (!bump) return undefined;
+  const [major, minor, patch] = current.split('.').map(Number);
+  if (bump === 'major') return `${major + 1}.0.0`;
+  if (bump === 'minor') return `${major}.${minor + 1}.0`;
+  return `${major}.${minor}.${patch + 1}`;
 }

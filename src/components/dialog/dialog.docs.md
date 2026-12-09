@@ -8,6 +8,48 @@ content in the default slot, and actions in the `footer` slot.
 
 Specification and design decisions: [`dialog.spec.md`](./dialog.spec.md).
 
+```html
+<!-- example: hero -->
+<section
+  class="mn-stack mn-gap--3 mn-border mn-rounded--md mn-width--full"
+  style="padding: 1rem 1.25rem"
+>
+  <div class="mn-split mn-align--center">
+    <div class="mn-stack mn-gap--1">
+      <strong>Website redesign</strong>
+      <span class="mn-fg--subtle mn-text--sm">24 files · edited yesterday</span>
+    </div>
+  </div>
+  <div
+    class="mn-split mn-align--center mn-border mn-border--danger mn-rounded--md"
+    style="padding: 0.75rem 1rem"
+  >
+    <div class="mn-stack mn-gap--1">
+      <strong>Delete this project</strong>
+      <span class="mn-fg--subtle mn-text--sm">Deletes every file and comment in it.</span>
+    </div>
+    <minnow-button id="hero-open" variant="danger">Delete project</minnow-button>
+  </div>
+</section>
+
+<minnow-dialog id="hero-dialog">
+  <h2 slot="heading">Delete “Website redesign”?</h2>
+  <p>Its 24 files and all their comments will be deleted. You can’t undo this.</p>
+  <minnow-button slot="footer" autofocus>Cancel</minnow-button>
+  <minnow-button slot="footer" variant="danger">Delete project</minnow-button>
+</minnow-dialog>
+
+<script>
+  {
+    const dialog = document.querySelector('#hero-dialog');
+    document.querySelector('#hero-open').addEventListener('click', () => dialog.show());
+    for (const button of dialog.querySelectorAll('[slot="footer"]')) {
+      button.addEventListener('click', () => dialog.requestClose());
+    }
+  }
+</script>
+```
+
 ## Usage
 
 With a bundler:
@@ -54,25 +96,65 @@ through `detail.returnValue`.
 
 ```html
 <!-- example: default -->
-<minnow-button id="confirm-open">Delete file</minnow-button>
-<p id="confirm-result" role="status"></p>
+<section
+  class="mn-stack mn-gap--3 mn-border mn-rounded--md mn-width--full"
+  style="padding: 1rem 1.25rem"
+>
+  <strong>Shared documents</strong>
+  <ul id="confirm-files" class="mn-reset-list mn-stack mn-gap--3">
+    <li class="mn-split mn-align--center mn-nowrap">
+      <div class="mn-stack mn-gap--1">
+        <span>Report.pdf</span>
+        <span class="mn-fg--subtle mn-text--sm">1.2 MB · Ada Moreno</span>
+      </div>
+      <minnow-button size="s" data-file="Report.pdf">Delete</minnow-button>
+    </li>
+    <li class="mn-split mn-align--center mn-nowrap">
+      <div class="mn-stack mn-gap--1">
+        <span>Tide tables.xlsx</span>
+        <span class="mn-fg--subtle mn-text--sm">84 KB · Grace Hopper</span>
+      </div>
+      <minnow-button size="s" data-file="Tide tables.xlsx">Delete</minnow-button>
+    </li>
+    <li class="mn-split mn-align--center mn-nowrap">
+      <div class="mn-stack mn-gap--1">
+        <span>Berth map.png</span>
+        <span class="mn-fg--subtle mn-text--sm">3.4 MB · Sam Rivera</span>
+      </div>
+      <minnow-button size="s" data-file="Berth map.png">Delete</minnow-button>
+    </li>
+  </ul>
+  <p id="confirm-result" role="status" class="mn-fg--subtle mn-text--sm"></p>
+</section>
 
 <minnow-dialog id="confirm-dialog">
   <h2 slot="heading">Delete file?</h2>
-  <p>“Report.pdf” will be deleted. You can't undo this.</p>
+  <p>“<span id="confirm-name">Report.pdf</span>” will be deleted. You can’t undo this.</p>
   <minnow-button slot="footer" data-value="cancel">Cancel</minnow-button>
-  <minnow-button slot="footer" data-value="delete">Delete</minnow-button>
+  <minnow-button slot="footer" data-value="delete" variant="danger">Delete</minnow-button>
 </minnow-dialog>
 
 <script>
   const confirmDialog = document.querySelector('#confirm-dialog');
-  document.querySelector('#confirm-open').addEventListener('click', () => confirmDialog.show());
+  let confirmRow;
+  for (const button of document.querySelectorAll('#confirm-files [data-file]')) {
+    button.addEventListener('click', () => {
+      confirmRow = button.closest('li');
+      document.querySelector('#confirm-name').textContent = button.dataset.file;
+      confirmDialog.show();
+    });
+  }
   for (const button of confirmDialog.querySelectorAll('[data-value]')) {
     button.addEventListener('click', () => confirmDialog.requestClose(button.dataset.value));
   }
   confirmDialog.addEventListener('minnow-close', (event) => {
     const value = event.detail.returnValue || 'dismissed';
     document.querySelector('#confirm-result').textContent = `Closed: ${value}`;
+    // The row is gone, so its button can't take focus back: give it to the list.
+    if (value === 'delete') {
+      confirmRow.remove();
+      document.querySelector('#confirm-files [data-file]')?.focus();
+    }
   });
 </script>
 ```
@@ -85,13 +167,25 @@ footer, then the close button.
 
 ```html
 <!-- example: autofocus -->
-<minnow-button id="discard-open">Discard draft</minnow-button>
+<section
+  class="mn-stack mn-gap--3 mn-border mn-rounded--md mn-width--full"
+  style="padding: 1rem 1.25rem"
+>
+  <div class="mn-split mn-align--center">
+    <div class="mn-stack mn-gap--1">
+      <strong>Notice to berth holders</strong>
+      <span class="mn-fg--subtle mn-text--sm">Draft · saved 10 min ago</span>
+    </div>
+    <minnow-button id="discard-open">Discard draft</minnow-button>
+  </div>
+  <p>The fuel dock closes for maintenance on 14 December. Pontoon C stays open throughout.</p>
+</section>
 
 <minnow-dialog id="discard-dialog">
   <h2 slot="heading">Discard draft?</h2>
   <p>Your changes since the last save will be lost.</p>
   <minnow-button slot="footer" autofocus id="discard-keep">Keep editing</minnow-button>
-  <minnow-button slot="footer" id="discard-yes">Discard</minnow-button>
+  <minnow-button slot="footer" id="discard-yes" variant="danger">Discard</minnow-button>
 </minnow-dialog>
 
 <script>
@@ -114,8 +208,19 @@ A `<form method="dialog">` inside closes the dialog when submitted, as it does i
 
 ```html
 <!-- example: form -->
-<minnow-button id="rename-open">Rename</minnow-button>
-<p id="rename-result" role="status"></p>
+<section
+  class="mn-stack mn-gap--3 mn-border mn-rounded--md mn-width--full"
+  style="padding: 1rem 1.25rem"
+>
+  <div class="mn-split mn-align--center">
+    <div class="mn-stack mn-gap--1">
+      <strong id="rename-current">Atlas</strong>
+      <span class="mn-fg--subtle mn-text--sm">Project · 128 files</span>
+    </div>
+    <minnow-button id="rename-open">Rename</minnow-button>
+  </div>
+  <p id="rename-result" role="status" class="mn-fg--subtle mn-text--sm"></p>
+</section>
 
 <minnow-dialog id="rename-dialog">
   <h2 slot="heading">Rename project</h2>
@@ -136,6 +241,7 @@ A `<form method="dialog">` inside closes the dialog when submitted, as it does i
   renameDialog.addEventListener('minnow-close', (event) => {
     if (event.detail.returnValue !== 'save') return;
     const name = new FormData(renameForm).get('name');
+    document.querySelector('#rename-current').textContent = name;
     document.querySelector('#rename-result').textContent = `Renamed to ${name}`;
   });
 </script>
@@ -190,15 +296,35 @@ information.
 
 ```html
 <!-- example: light-dismiss -->
-<minnow-button id="shortcuts-open">Keyboard shortcuts</minnow-button>
+<section
+  class="mn-stack mn-gap--3 mn-border mn-rounded--md mn-width--full"
+  style="padding: 1rem 1.25rem"
+>
+  <div class="mn-split mn-align--center">
+    <div class="mn-stack mn-gap--1">
+      <strong>Notice to berth holders</strong>
+      <span class="mn-fg--subtle mn-text--sm">Draft · saved 2 min ago</span>
+    </div>
+    <minnow-button id="shortcuts-open">Keyboard shortcuts</minnow-button>
+  </div>
+  <p>The fuel dock closes for maintenance on 14 December.</p>
+</section>
 
 <minnow-dialog id="shortcuts-dialog" light-dismiss>
   <h2 slot="heading">Keyboard shortcuts</h2>
-  <dl>
-    <dt>Ctrl+S</dt>
-    <dd>Save</dd>
-    <dt>Ctrl+Z</dt>
-    <dd>Undo</dd>
+  <dl class="mn-stack mn-gap--2" style="margin: 0">
+    <div class="mn-split">
+      <dt>Save</dt>
+      <dd style="margin: 0"><kbd>Ctrl+S</kbd></dd>
+    </div>
+    <div class="mn-split">
+      <dt>Undo</dt>
+      <dd style="margin: 0"><kbd>Ctrl+Z</kbd></dd>
+    </div>
+    <div class="mn-split">
+      <dt>Bold</dt>
+      <dd style="margin: 0"><kbd>Ctrl+B</kbd></dd>
+    </div>
   </dl>
 </minnow-dialog>
 
@@ -259,8 +385,6 @@ The close button is named "Close" in English. To translate every Minnow componen
     .addEventListener('click', () => rtlDialog.requestClose('cancel'));
 </script>
 ```
-
-In right-to-left text, the close button sits on the left and the footer actions start there.
 
 ### Keep it open
 

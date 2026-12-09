@@ -18,7 +18,7 @@ Link, Treeview, Treegrid, and Carousel.
 - Items marked **measured** were run on 2026-12-08 with Playwright 1.65.0 in Chromium, Firefox,
   and WebKit, with axe-core 4.14.0 (script: the session scratchpad, `icon-probe.mjs`, using stand-in
   elements that render the two candidate structures). Not Minnow icon code.
-- Read: CLAUDE.md, `docs/backlog.md`, `docs/templates/component.spec.md`, `docs/theming.md`
+- Read: CLAUDE.md, `docs/backlog.md`, `docs/templates/component.spec.md`, `docs/guides/theming.md`
   sections 6–7, `src/tokens/tokens.css`, `src/internal/tone-icons.ts`, `src/internal/field.ts`,
   `avatar.spec.md` (decisions B and F), `badge.spec.md`, and every `<svg>` drawn in
   `src/components/*/*.ts` (inventory below).
@@ -119,7 +119,7 @@ House style, where most agree: 16×16 viewBox, stroke 1.5, round caps and joins,
     Firefox kept CanvasText. WebKit under Playwright applied no forced colors to either (CLAUDE.md
     section 5, "Forced colors" row): Stage 9 checks a real Windows Contrast theme.
   - `:dir(rtl)` on a host matched in all three engines (**measured**). This settles the **verify**
-    in `docs/theming.md` section 7.
+    in `docs/guides/theming.md` section 7.
 
 ## Deviations
 
@@ -308,7 +308,7 @@ is ignored with one warning.
 | `--minnow-icon-vertical-align` | `--minnow-space-icon-baseline` (new, `-0.125em`; amendment V4) | `vertical-align` of the host, in a line of text      | —                                      |
 
 `--minnow-size-icon` sits next to `--minnow-size-icon-inline` (0.875em, Link's hints), which stays
-for text-run hints. Three new semantic tokens (with V4) need adding to `tokens.css` and `docs/theming.md`.
+for text-run hints. Three new semantic tokens (with V4) need adding to `tokens.css` and `docs/guides/theming.md`.
 
 ### Form behavior
 
@@ -394,7 +394,7 @@ Follow-up, not an amendment: File Upload's 24px drop-zone icon becomes `upload` 
 - Variants: none (decision I).
 - Right-to-left: `:host(:dir(rtl))` flips `base` with `scale: -1 1` for `mirror` and directional
   built-ins. A transform is the one physical rule here; CLAUDE.md section 4's logical-only rule
-  covers box properties, and `docs/theming.md` section 7 prescribes this.
+  covers box properties, and `docs/guides/theming.md` section 7 prescribes this.
 - Reduced motion: nothing moves.
 - Forced colors: no rules needed; `currentColor` follows the forced text color.
 - Display: `:host { display: inline-block; }`, `[hidden]` honored, square box of

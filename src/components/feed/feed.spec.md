@@ -1,6 +1,6 @@
 # `minnow-feed` specification
 
-**Status:** Stage 8 done 2026-11-30 (docs page, site entry, changeset; examples checked in the docs site); Stage 9 plan and test page (`feed-example.html`) written 2026-11-30, manual results pending; Stage 10 dry run 2026-11-30 (one item open: Stage 9); section 5 updated 2026-11-30
+**Status:** Stage 8 done 2026-11-30 (docs page, site entry, changeset; examples checked in the docs site); Stage 9 plan and test page (`demos/feed-example.html`) written 2026-11-30, manual results pending; Stage 10 dry run 2026-11-30 (one item open: Stage 9); section 5 updated 2026-11-30
 **Approval:** Kelsey Jackson, 2026-11-30, in chat: "Approve as drafted" (decisions A–I, each the
 recommended option, including the two Card additions in decision H). Requested the same day
 ("build the feed"); backlog row 27, built ahead of the rows before it, as Breadcrumb, Meter, and
@@ -349,7 +349,7 @@ identically.
 | Every APG key is implemented and tested                                             | Met         | All four APG keys with real key events in three engines, plus widgets keeping their Page keys (Stage 5)                                                                                                                                                                                                                                                                                                                   |
 | Focus is visible, never lost, and restored where required                           | Met (fixed) | A ring around the focused card (3:1, Highlight in forced colors); a removed focused article hands focus to its neighbor (tested). The docs loading example hid "Load more" while focused; fixed while writing the Stage 9 plan                                                                                                                                                                                            |
 | axe passes for every state and variant in Chromium, Firefox, WebKit                 | Met         | 7 axe variants in three engines (three cards; complete with a total and busy; focused article light and dark; empty busy feed; right-to-left); the five docs examples in light and dark: no violations                                                                                                                                                                                                                    |
-| Screen reader results recorded for the full matrix                                  | **Open**    | Stage 9: the plan and `feed-example.html` are ready; every result cell is empty. This decides the "screen reader support" risk: what NVDA and VoiceOver do with a feed                                                                                                                                                                                                                                                    |
+| Screen reader results recorded for the full matrix                                  | **Open**    | Stage 9: the plan and `demos/feed-example.html` are ready; every result cell is empty. This decides the "screen reader support" risk: what NVDA and VoiceOver do with a feed                                                                                                                                                                                                                                              |
 | Only tokens in styles; parts documented; forced colors, RTL, reduced motion checked | Met         | `--minnow-feed-gap` and Card's three focus-ring tokens, each with a semantic fallback; the `base` part documented; forced colors and RTL tested; no motion (scrolling into view is instant)                                                                                                                                                                                                                               |
 | Works in plain HTML with no framework; form behavior tested if applicable           | Partly      | Not form-associated (no value). The docs examples are plain HTML with a plain script; the plain-HTML test page is run in Stage 9                                                                                                                                                                                                                                                                                          |
 | JSDoc complete; manifest regenerated; docs page has examples for all states         | Met         | Every public item in `custom-elements.json`, including `updateArticles()` and `minnow-load`; examples for a complete feed, loading (busy, unknown size, complete), a known total, RTL, and tokens                                                                                                                                                                                                                         |
@@ -367,7 +367,7 @@ which cannot run screen readers. Every "Actual" and "Result" cell is for the hum
 ### Test page
 
 1. `npm install && npm run build`.
-2. `feed-example.html` in the repository root was generated on 2026-11-30 from the five examples
+2. `demos/feed-example.html` was generated on 2026-11-30 from the five examples
    in `feed.docs.md`, in order. Each example has an `<h2>` label under the page's `<h1>`; a
    "Start here" field at the top and an "End here" field at the bottom give Tab and Control +
    Home / End fixed points. In "total" and "theming", which have no feed title, the card
@@ -376,7 +376,7 @@ which cannot run screen readers. Every "Actual" and "Result" cell is for the hum
    servers are blocked for it), so open it once and check that the feeds render; the same
    examples were checked on the docs site.
 3. `python3 -m http.server 8000` from the repository root; open
-   `http://localhost:8000/feed-example.html` (on iOS, the computer's LAN address).
+   `http://localhost:8000/demos/feed-example.html` (on iOS, the computer's LAN address).
 4. Reload the page before each pairing (the loading example only loads once).
 
 On a Mac keyboard, Page Down is `fn+Down Arrow`, Page Up `fn+Up Arrow`, Control + End

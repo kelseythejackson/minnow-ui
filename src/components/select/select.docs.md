@@ -12,6 +12,29 @@ Options are `<minnow-option>` elements. They hold data only: the select draws th
 
 Specification and design decisions: [`select.spec.md`](./select.spec.md).
 
+```html
+<!-- example: hero -->
+<div
+  class="mn-stack mn-gap--3 mn-border mn-rounded--md mn-width--full"
+  style="padding: 1rem 1.25rem"
+>
+  <strong>Delivery</strong>
+  <div class="mn-cluster mn-align--end">
+    <minnow-input
+      name="postcode"
+      label="Postcode"
+      value="TR18 4AA"
+      autocomplete="postal-code"
+    ></minnow-input>
+    <minnow-select name="shipping" label="Shipping">
+      <minnow-option value="standard">Standard (5–7 days)</minnow-option>
+      <minnow-option value="express" selected>Express (2 days)</minnow-option>
+      <minnow-option value="overnight">Overnight</minnow-option>
+    </minnow-select>
+  </div>
+</div>
+```
+
 ## Usage
 
 With a bundler:
@@ -65,11 +88,23 @@ With no `selected` option, the first option that is not disabled is selected.
 
 ```html
 <!-- example: default -->
-<minnow-select name="size" label="Size">
-  <minnow-option>Small</minnow-option>
-  <minnow-option>Medium</minnow-option>
-  <minnow-option>Large</minnow-option>
-</minnow-select>
+<div
+  class="mn-stack mn-gap--3 mn-border mn-rounded--md mn-width--full"
+  style="padding: 1rem 1.25rem"
+>
+  <div class="mn-stack mn-gap--1">
+    <strong>Mooring line</strong>
+    <span class="mn-fg--subtle">$4.00 per metre</span>
+  </div>
+  <div class="mn-cluster mn-align--end">
+    <minnow-select name="size" label="Size">
+      <minnow-option>Small</minnow-option>
+      <minnow-option>Medium</minnow-option>
+      <minnow-option>Large</minnow-option>
+    </minnow-select>
+    <minnow-button variant="primary">Add to basket</minnow-button>
+  </div>
+</div>
 ```
 
 ### Placeholder with `required`
@@ -130,11 +165,14 @@ clicking it does nothing.
 
 ```html
 <!-- example: disabled-option -->
-<minnow-select name="time" label="Delivery time">
-  <minnow-option>Morning</minnow-option>
-  <minnow-option disabled>Afternoon (full)</minnow-option>
-  <minnow-option>Evening</minnow-option>
-</minnow-select>
+<div class="mn-stack mn-gap--1">
+  <minnow-select name="time" label="Delivery time">
+    <minnow-option>Morning</minnow-option>
+    <minnow-option disabled>Afternoon (full)</minnow-option>
+    <minnow-option>Evening</minnow-option>
+  </minnow-select>
+  <span class="mn-fg--subtle mn-text--sm">Tomorrow, 9 December</span>
+</div>
 ```
 
 ### In a form
@@ -226,30 +264,10 @@ Set `value` to change the selection, and listen for `change` to react to the use
 </script>
 ```
 
-### Right-to-left
-
-The select follows the page or ancestor `dir`: the icon sits on the left, and the list lines
-up with the select's right edge.
-
-```html
-<!-- example: rtl -->
-<div dir="rtl" lang="ar">
-  <minnow-select name="city" label="المدينة">
-    <minnow-option selected>القاهرة</minnow-option>
-    <minnow-option>عمّان</minnow-option>
-    <minnow-option>بيروت</minnow-option>
-  </minnow-select>
-</div>
-```
-
-In Firefox, the list of a select inside a right-to-left section of a left-to-right page is
-placed in the wrong position (see "Known limits"). A page that is right-to-left as a whole
-(`<html dir="rtl">`) works in every browser.
-
 ### Themed
 
 Set component tokens on the select or any ancestor, then use `::part()` for properties no
-token covers. See `docs/theming.md`.
+token covers. See `docs/guides/theming.md`.
 
 ```html
 <!-- example: themed -->
@@ -354,10 +372,8 @@ selected. Native `click`, `focus`, `blur`, and `keydown` pass through from the c
 | `--minnow-select-listbox-shadow`         | `--minnow-shadow-raised`                                                         |
 | `--minnow-select-listbox-max-block-size` | `--minnow-popup-max-block-size`                                                  |
 | `--minnow-select-listbox-offset`         | `--minnow-space-1`                                                               |
-| `--minnow-select-option-bg-active`       | `--minnow-color-selected-bg`                                                     |
-| `--minnow-select-option-fg-active`       | `--minnow-color-selected-fg`                                                     |
-| `--minnow-select-option-indicator-color` | `--minnow-color-action-bg`                                                       |
-| `--minnow-select-option-indicator-width` | `--minnow-indicator-width`                                                       |
+| `--minnow-select-option-bg-active`       | `--minnow-color-action-bg`                                                       |
+| `--minnow-select-option-fg-active`       | `--minnow-color-action-fg`                                                       |
 | `--minnow-select-option-radius`          | `--minnow-radius-control`                                                        |
 | `--minnow-select-focus-ring-color`       | `--minnow-focus-ring-color`                                                      |
 | `--minnow-select-focus-ring-width`       | `--minnow-focus-ring-width`                                                      |
@@ -417,8 +433,8 @@ The generated API above covers `<minnow-select>`. Its methods and the `<minnow-o
   are at least 24×24 CSS px.
 - **Forced colors** (e.g. Windows Contrast themes): the active option uses the system highlight
   colors; the current value has a check mark in the text color; the list has a solid border.
-- **Active option:** a tinted background and a bar at its inline-start edge (the right edge in
-  RTL), so it is not shown by color alone.
+- **Active option:** a solid fill in the action color, at least 3:1 against the list, so it
+  stands out by lightness, not only by color.
 - **Reduced motion:** the trigger's border color changes instantly instead of easing. Moving
   through options is never animated.
 

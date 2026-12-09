@@ -12,11 +12,12 @@ import { css } from 'lit';
  * over the short motion token (0s under reduced motion); nothing else moves.
  *
  * States: hover tints the row (devices that hover); a selected item (while the tree has selection)
- * has the selected background and a bar at the row's inline-start edge, so it isn't color alone;
- * keyboard focus draws an outline on the row, not around the item's open subtree; disabled items
+ * has a solid highlight in the action colors, 3:1 or more, so it isn't color alone;
+ * keyboard focus draws an outline on the row (in the row's text color when selected), not around
+ * the item's open subtree; disabled items
  * use the disabled color; a busy item shows a static three-dot indicator (no animation).
  *
- * Forced colors: the selected row Highlight / HighlightText with the bar in HighlightText (the row
+ * Forced colors: the selected row Highlight / HighlightText (the row
  * opts out of forced-color adjustment, or Chromium's text backplate hides its label), the focus
  * outline CanvasText, disabled GrayText; the chevron is `currentColor`.
  */
@@ -41,10 +42,8 @@ export const itemStyles = css`
     --_indent: var(--minnow-tree-indent, var(--minnow-space-6));
     --_fg: var(--minnow-tree-fg, var(--minnow-color-text));
     --_bg-hover: var(--minnow-tree-bg-hover, var(--minnow-color-surface-hover));
-    --_bg-selected: var(--minnow-tree-bg-selected, var(--minnow-color-selected-bg));
-    --_fg-selected: var(--minnow-tree-fg-selected, var(--minnow-color-selected-fg));
-    --_indicator-color: var(--minnow-tree-indicator-color, var(--minnow-color-action-bg));
-    --_indicator-width: var(--minnow-tree-indicator-width, var(--minnow-indicator-width));
+    --_bg-selected: var(--minnow-tree-bg-selected, var(--minnow-color-action-bg));
+    --_fg-selected: var(--minnow-tree-fg-selected, var(--minnow-color-action-fg));
     --_fg-disabled: var(--minnow-tree-fg-disabled, var(--minnow-color-disabled-fg));
     --_chevron-size: var(--minnow-tree-chevron-size, var(--minnow-control-size));
     --_radius: var(--minnow-tree-radius, var(--minnow-radius-control));
@@ -129,20 +128,11 @@ export const itemStyles = css`
     }
   }
 
-  /* Selected, only while the tree has selection (the item's selectable state). */
+  /* Selected, only while the tree has selection (the item's selectable state): a solid
+     highlight in the action colors, 3:1 or more against the tree. */
   :host(:state(selectable)[selected]) [part='row'] {
     background-color: var(--_bg-selected);
     color: var(--_fg-selected);
-  }
-
-  :host(:state(selectable)[selected]) [part='row']::before {
-    content: '';
-    position: absolute;
-    inset-block: var(--minnow-space-1);
-    inset-inline-start: var(--minnow-space-0);
-    inline-size: var(--_indicator-width);
-    border-radius: var(--minnow-radius-full);
-    background-color: var(--_indicator-color);
   }
 
   /* Keyboard focus: an outline on the row only, not around the item's open subtree. */
@@ -151,6 +141,11 @@ export const itemStyles = css`
     outline-width: var(--_ring-width);
     outline-color: var(--_ring-color);
     outline-offset: calc(-1 * var(--_ring-width));
+  }
+
+  /* On a selected row the ring is the row's text color: the focus color would match the fill. */
+  :host(:state(selectable)[selected]:focus-visible) [part='row'] {
+    outline-color: var(--_fg-selected);
   }
 
   :host([disabled]) [part='row'] {
@@ -163,7 +158,6 @@ export const itemStyles = css`
     :host {
       --minnow-tree-bg-selected: Highlight;
       --minnow-tree-fg-selected: HighlightText;
-      --minnow-tree-indicator-color: HighlightText;
       --minnow-tree-focus-ring-color: CanvasText;
       --minnow-tree-fg-disabled: GrayText;
     }

@@ -1,6 +1,6 @@
 # `minnow-window-splitter` specification
 
-**Status:** Stage 8 done 2026-11-30 (docs page, site entry, changeset; examples checked in the docs site); Stage 9 plan and test page (`window-splitter-example.html`) written 2026-11-30, manual results pending; Stage 10 dry run 2026-11-30 (one item open: Stage 9); section 5 updated 2026-11-30
+**Status:** Stage 8 done 2026-11-30 (docs page, site entry, changeset; examples checked in the docs site); Stage 9 plan and test page (`demos/window-splitter-example.html`) written 2026-11-30, manual results pending; Stage 10 dry run 2026-11-30 (one item open: Stage 9); section 5 updated 2026-11-30
 **Approval:** Kelsey Jackson, 2026-11-30, in chat: "Approve as drafted" (decisions A–L, each the
 recommended option). Requested the same day ("build the window splitter"); backlog row 23, after
 Spinbutton (22). It puts Slider's range model (`src/internal/range.ts`) on a focusable separator.
@@ -394,7 +394,7 @@ skipped (background tab); `npm run typecheck` clean; `npm run lint` clean for Mi
 | Every APG key is implemented and tested                                             | Met         | Left / Right, Up / Down, Enter, Home, End with real key events in three engines, for both orientations, both primary positions, and right-to-left; F6 (optional) left out (decision H)                                                                                                                             |
 | Focus is visible, never lost, and restored where required                           | Met         | A ring around the hit area; collapsing moves focus from the pane to the splitter; a scrolling pane with nothing focusable is a Tab stop with a ring (Stage 8)                                                                                                                                                      |
 | axe passes for every state and variant in Chromium, Firefox, WebKit                 | Met (fixed) | 7 axe variants in three engines (four in a loop), including a scrolling pane of plain text; the nine docs examples in light and dark: no violations after the Stage 8 fixes                                                                                                                                        |
-| Screen reader results recorded for the full matrix                                  | **Open**    | Stage 9: the plan and `window-splitter-example.html` are ready; every result cell is empty. With no APG example, these are the first record of how screen readers treat this separator                                                                                                                             |
+| Screen reader results recorded for the full matrix                                  | **Open**    | Stage 9: the plan and `demos/window-splitter-example.html` are ready; every result cell is empty. With no APG example, these are the first record of how screen readers treat this separator                                                                                                                       |
 | Only tokens in styles; parts documented; forced colors, RTL, reduced motion checked | Met         | 7 tokens with semantic fallbacks; 5 parts documented; forced colors tested; RTL by logical properties and the key rules; no motion                                                                                                                                                                                 |
 | Works in plain HTML with no framework; form behavior tested                         | Partly      | Not form-associated (no value to submit). The plain-HTML test page is run in Stage 9                                                                                                                                                                                                                               |
 | JSDoc complete; manifest regenerated; docs page has examples for all states         | Met         | Every public item in `custom-elements.json`; nine examples cover both orientations, the end position, fixed and collapsed, events with words, nesting, disabled, RTL, tokens                                                                                                                                       |
@@ -412,7 +412,7 @@ which cannot run screen readers. Every "Actual" and "Result" cell is for the hum
 ### Test page
 
 1. `npm install && npm run build`.
-2. `window-splitter-example.html` in the repository root was generated on 2026-11-30 from the nine
+2. `demos/window-splitter-example.html` was generated on 2026-11-30 from the nine
    examples in `window-splitter.docs.md`, in order, and loads the utility stylesheets the examples
    use. Each example has an `<h2>` label under the page's `<h1>`; a "Start here" field at the top
    and an "End here" field at the bottom give Tab fixed points. If the docs examples change,
@@ -420,7 +420,7 @@ which cannot run screen readers. Every "Actual" and "Result" cell is for the hum
    for it), so open it once and check that the panes render; the same examples were checked on the
    docs site.
 3. `python3 -m http.server 8000` from the repository root; open
-   `http://localhost:8000/window-splitter-example.html` (on iOS, the computer's LAN address).
+   `http://localhost:8000/demos/window-splitter-example.html` (on iOS, the computer's LAN address).
 4. Reload the page before each pairing (the scenarios start from the examples' values).
 
 On a Mac keyboard, Home is `fn+Left Arrow` and End `fn+Right Arrow`.

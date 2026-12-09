@@ -9,6 +9,28 @@ reader users as they near it.
 
 Specification and design decisions: [`textarea.spec.md`](./textarea.spec.md).
 
+```html
+<!-- example: hero -->
+<form
+  class="mn-stack mn-gap--3 mn-align--stretch mn-nowrap mn-border mn-rounded--md mn-width--full"
+  style="padding: 1rem 1.25rem"
+  onsubmit="event.preventDefault()"
+>
+  <div class="mn-stack mn-gap--1">
+    <strong>How was your stay?</strong>
+    <span class="mn-fg--subtle mn-text--sm">Westhaven Marina, 4–7 December</span>
+  </div>
+  <minnow-textarea
+    name="hero-feedback"
+    label="Feedback"
+    hint="What worked well, and what could be better?"
+    maxlength="280"
+    value="The checkout was quick, but I couldn’t find the delivery date."
+  ></minnow-textarea>
+  <div><minnow-button variant="primary" type="submit">Send feedback</minnow-button></div>
+</form>
+```
+
 ## Usage
 
 With a bundler:
@@ -50,7 +72,7 @@ Every example on this page runs in plain HTML. Set up a test page once, as descr
 
 ```html
 <!-- example: default -->
-<div class="mn-stack mn-width--md">
+<div class="mn-stack">
   <minnow-textarea
     name="message"
     label="Message"
@@ -58,6 +80,27 @@ Every example on this page runs in plain HTML. Set up a test page once, as descr
   ></minnow-textarea>
 </div>
 ```
+
+### Variants
+
+`variant` changes only the field's look, as on Input: `outlined` (the default), `filled`, or
+`underlined`. Every state, the focus ring, and the count look the same in each.
+
+```html
+<!-- example: variants -->
+<div class="mn-stack">
+  <minnow-textarea name="v-outlined" label="Outlined" rows="2"></minnow-textarea>
+  <minnow-textarea name="v-filled" variant="filled" label="Filled" rows="2"></minnow-textarea>
+  <minnow-textarea
+    name="v-underlined"
+    variant="underlined"
+    label="Underlined"
+    rows="2"
+  ></minnow-textarea>
+</div>
+```
+
+Use one variant per form, and the same one as the form's Inputs.
 
 ### A character limit
 
@@ -68,7 +111,7 @@ limit color when it's reached; the numbers say so too. Add `hide-count` to leave
 
 ```html
 <!-- example: count -->
-<div class="mn-stack mn-width--md">
+<div class="mn-stack">
   <minnow-textarea
     name="bio"
     label="Short bio"
@@ -92,15 +135,26 @@ growing; after that it scrolls.
 
 ```html
 <!-- example: growing -->
-<div class="mn-stack mn-width--md">
+<form
+  class="mn-stack mn-gap--3 mn-align--stretch mn-nowrap mn-border mn-rounded--md mn-width--full"
+  style="padding: 1rem 1.25rem"
+  onsubmit="event.preventDefault()"
+>
+  <div class="mn-cluster mn-gap--2 mn-align--center">
+    <minnow-avatar initials="AM"></minnow-avatar>
+    <strong>Ada Moreno</strong>
+    <span class="mn-fg--subtle mn-text--sm">2 h</span>
+  </div>
+  <p style="margin: 0">Can we move the crew briefing to 08:30?</p>
   <minnow-textarea
-    name="notes"
-    label="Notes"
+    name="reply"
+    label="Reply"
     rows="2"
     max-rows="6"
     hint="Grows up to six lines."
   ></minnow-textarea>
-</div>
+  <div><minnow-button variant="primary" type="submit">Post reply</minnow-button></div>
+</form>
 ```
 
 `resize="vertical"` keeps the field `rows` lines tall and adds a handle to drag it taller;
@@ -108,39 +162,11 @@ growing; after that it scrolls.
 
 ```html
 <!-- example: resize -->
-<div class="mn-stack mn-width--md">
+<div class="mn-stack">
   <minnow-textarea name="r-vertical" label="Drag to resize" resize="vertical" rows="3">
   </minnow-textarea>
   <minnow-textarea name="r-none" label="Fixed height" resize="none" rows="3"> </minnow-textarea>
 </div>
-```
-
-### Errors after submitting
-
-The browser's checks (`required`, `minlength`) show their messages once the user leaves a field
-they changed, or when they try to submit. Enter adds a line in a textarea; it never submits the
-form. Press Submit with the field empty.
-
-```html
-<!-- example: validation -->
-<form class="mn-stack mn-width--md" id="feedback-form">
-  <minnow-textarea
-    name="feedback"
-    required
-    minlength="20"
-    label="Feedback"
-    hint="At least 20 characters."
-  ></minnow-textarea>
-  <minnow-button type="submit">Send</minnow-button>
-  <p id="feedback-status" role="status"></p>
-</form>
-
-<script>
-  document.querySelector('#feedback-form').addEventListener('submit', (event) => {
-    event.preventDefault();
-    document.querySelector('#feedback-status').textContent = 'Sent.';
-  });
-</script>
 ```
 
 ### Your own error message
@@ -150,7 +176,17 @@ read with the field, and keeps the form from submitting until you clear it.
 
 ```html
 <!-- example: error -->
-<div class="mn-stack mn-width--md">
+<div
+  class="mn-stack mn-gap--3 mn-border mn-rounded--md mn-width--full"
+  style="padding: 1rem 1.25rem"
+>
+  <div class="mn-stack mn-gap--1">
+    <strong
+      ><span role="img" aria-label="4 out of 5 stars">★★★★☆</span> Lovely spot, noisy at
+      night</strong
+    >
+    <span class="mn-fg--subtle mn-text--sm">Guest review, 3 December</span>
+  </div>
   <minnow-textarea
     name="reply"
     label="Reply"
@@ -160,61 +196,6 @@ read with the field, and keeps the form from submitting until you clear it.
 </div>
 ```
 
-### Sending with Control or Command + Enter
-
-Textarea has no built-in shortcut to submit, since Enter adds a line. If your app wants one, add
-it yourself and say so in the hint:
-
-```html
-<!-- example: shortcut -->
-<form class="mn-stack mn-width--md" id="chat-form">
-  <minnow-textarea
-    id="chat-message"
-    name="chat"
-    label="Message"
-    rows="2"
-    hint="Press Control + Enter (Command + Enter on a Mac) to send."
-  ></minnow-textarea>
-  <minnow-button type="submit">Send</minnow-button>
-  <p id="chat-status" role="status"></p>
-</form>
-
-<script>
-  const chatForm = document.querySelector('#chat-form');
-  document.querySelector('#chat-message').addEventListener('keydown', (event) => {
-    if (event.key === 'Enter' && (event.ctrlKey || event.metaKey)) {
-      event.preventDefault();
-      chatForm.requestSubmit();
-    }
-  });
-  chatForm.addEventListener('submit', (event) => {
-    event.preventDefault();
-    document.querySelector('#chat-status').textContent = 'Sent.';
-  });
-</script>
-```
-
-### Variants
-
-`variant` changes only the field's look, as on Input: `outlined` (the default), `filled`, or
-`underlined`. Every state, the focus ring, and the count look the same in each.
-
-```html
-<!-- example: variants -->
-<div class="mn-stack mn-width--md">
-  <minnow-textarea name="v-outlined" label="Outlined" rows="2"></minnow-textarea>
-  <minnow-textarea name="v-filled" variant="filled" label="Filled" rows="2"></minnow-textarea>
-  <minnow-textarea
-    name="v-underlined"
-    variant="underlined"
-    label="Underlined"
-    rows="2"
-  ></minnow-textarea>
-</div>
-```
-
-Use one variant per form, and the same one as the form's Inputs.
-
 ### Read-only and disabled
 
 Read-only text can be focused, selected, and copied, and it's submitted. Disabled fields can't be
@@ -222,7 +203,7 @@ focused and aren't submitted. Neither has a resize handle.
 
 ```html
 <!-- example: states -->
-<div class="mn-stack mn-width--md">
+<div class="mn-stack">
   <minnow-textarea
     name="terms"
     label="Terms you agreed to"
@@ -240,23 +221,7 @@ focused and aren't submitted. Neither has a resize handle.
 </div>
 ```
 
-### Right-to-left
-
-The text flows from the right, the count sits at the left, and the count's numbers keep their
-order ("12 / 200").
-
-```html
-<!-- example: rtl -->
-<div class="mn-stack mn-width--md" dir="rtl" lang="ar">
-  <minnow-textarea
-    name="comment"
-    label="تعليق"
-    hint="اكتب رأيك هنا."
-    maxlength="200"
-    value="خدمة ممتازة"
-  ></minnow-textarea>
-</div>
-```
+### Your own count words
 
 The count's words ("12 of 200 characters", "20 characters left") come from the locale registry
 (the `characterCount` and `charactersLeft` terms); see [Translating Minnow](/localization/). Set
@@ -281,7 +246,7 @@ document.querySelector('minnow-textarea').countFormatter = (count, max, left) =>
     --minnow-textarea-count-fg-limit: var(--minnow-color-blue-600);
   }
 </style>
-<div class="mn-stack mn-width--md">
+<div class="mn-stack">
   <minnow-textarea
     class="soft-textarea"
     name="story"

@@ -118,7 +118,7 @@ A badge isn't interactive, so it has no hover, focus, active, or disabled state.
 
 Motion: `--minnow-motion-duration-loop` (1.5s) × 3 with `--minnow-motion-easing`; bounce comes down
 with `ease-in` and rests for the last third of each run. Reduced motion swaps both for the ring
-fade (`docs/theming.md` section 5, second exception).
+fade (`docs/guides/theming.md` section 5, second exception).
 
 ## 4. Layout and variants
 

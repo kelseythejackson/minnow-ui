@@ -844,7 +844,7 @@ describe('minnow-treegrid styling', () => {
     ).to.equal('solid true');
   });
 
-  it('selected rows: the selected colors (4.5:1) and a bar, only while the treegrid has selection, in light and dark', async () => {
+  it('selected rows: a solid highlight (3:1 against the surface, 4.5:1 text), no bar, only while the treegrid has selection, in light and dark', async () => {
     for (const scheme of ['light', 'dark'] as const) {
       await emulateMedia({ colorScheme: scheme });
       const el = await treegrid(MAIL().replace('id="c"', 'id="c" selected'));
@@ -859,15 +859,19 @@ describe('minnow-treegrid styling', () => {
         false,
       );
       await expect(cs.backgroundColor, scheme).to.equal(
-        resolveColor('var(--minnow-color-selected-bg)'),
+        resolveColor('var(--minnow-color-action-bg)'),
       );
+      await expect(
+        contrast(cs.backgroundColor, resolveColor('var(--minnow-color-surface)')) >= 3,
+        scheme,
+      ).to.equal(true);
       await expect(contrast(cs.color, cs.backgroundColor) >= 4.5, scheme).to.equal(true);
       // Cells take the row's text color.
       await expect(
         getComputedStyle(el.querySelector<MinnowTreegridRow>('#c')!.cells[1]).color,
         scheme,
       ).to.equal(cs.color);
-      await expect(`${bar.position} ${bar.insetInlineStart}`, scheme).to.equal('absolute 0px');
+      await expect(bar.content, scheme).to.equal('none');
     }
   });
 

@@ -1,6 +1,6 @@
 # `minnow-spinbutton` specification
 
-**Status:** Stage 8 done 2026-11-30 (docs page, site entry, changeset; examples checked in the docs site); Stage 9 plan and test page (`spinbutton-example.html`) written 2026-11-30, manual results pending; Stage 10 dry run 2026-11-30 (one item open: Stage 9); section 5 updated 2026-11-30
+**Status:** Stage 8 done 2026-11-30 (docs page, site entry, changeset; examples checked in the docs site); Stage 9 plan and test page (`demos/spinbutton-example.html`) written 2026-11-30, manual results pending; Stage 10 dry run 2026-11-30 (one item open: Stage 9); section 5 updated 2026-11-30
 **Approval:** Kelsey Jackson, 2026-11-30, in chat: "Approve as drafted" (decisions A–L, each the
 recommended option). Requested the same day ("build the spinbutton"); backlog row 22, next after
 Multi-Thumb Slider (21). It brings Slider's range model (`src/internal/range.ts`) to a text
@@ -442,7 +442,7 @@ tab).
   theming), the keyboard table, the API, accessibility notes, known limits, and do/don't.
 - **Site:** listed under Form controls after Slider, with an illustration; removed from Planned; the
   home page counts twenty-one built, twelve planned. `--minnow-size-spinbutton` is in the theming
-  guide (`docs/theming.md`). `npm run docs:build` succeeds.
+  guide (`docs/guides/theming.md`). `npm run docs:build` succeeds.
 - **Examples checked** on the docs site (Chromium, 1440px): all nine render with their values
   ("3 nights" as the words); + on the tickets example updated the total ($75); submitting the
   rooms form empty showed "Please fill out this field." and didn't submit; with 2 it submitted
@@ -468,7 +468,7 @@ twice.
 | Every APG key is implemented and tested                                             | Met         | Up, Down, Home, End, Page Up, Page Down, text editing, and Enter, with real key events in three engines (Stage 5)                                                                                                                                                                                                                           |
 | Focus is visible, never lost, and restored where required                           | Met (fixed) | The field's ring while the number field has focus; one Tab stop; a mouse press on a button keeps or moves focus to the field. Found in Stage 7: delegated focus landed on the − button; fixed with the DOM order                                                                                                                            |
 | axe passes for every state and variant in Chromium, Firefox, WebKit                 | Met         | 12 axe variants in three engines; the nine docs examples in light and dark: no violations                                                                                                                                                                                                                                                   |
-| Screen reader results recorded for the full matrix                                  | **Open**    | Stage 9: the plan and `spinbutton-example.html` are ready; every result cell is empty. It also settles whether VoiceOver on iOS adjusts a number field and what is read for a field without limits (CDP shows 0 and 0)                                                                                                                      |
+| Screen reader results recorded for the full matrix                                  | **Open**    | Stage 9: the plan and `demos/spinbutton-example.html` are ready; every result cell is empty. It also settles whether VoiceOver on iOS adjusts a number field and what is read for a field without limits (CDP shows 0 and 0)                                                                                                                |
 | Only tokens in styles; parts documented; forced colors, RTL, reduced motion checked | Met         | 25 tokens through Input's then semantic tokens (decision L) and a new `--minnow-size-spinbutton`; the status region's 1px is the visually-hidden technique; 11 parts documented; forced colors and RTL tested; only the shared edge-color ease, which reduced motion turns off                                                              |
 | Works in plain HTML with no framework; form behavior tested                         | Partly      | Form: the text as submitted, required and limits, custom validity, reset, restore, Enter (Stages 4, 5, 7). The plain-HTML test page is run in Stage 9                                                                                                                                                                                       |
 | JSDoc complete; manifest regenerated; docs page has examples for all states         | Met         | Every public item in `custom-elements.json` (the shared field's reset callback now internal); nine examples cover limits and renamed buttons, words, decimals, events, a form with validation, no buttons, read-only and disabled, RTL, tokens                                                                                              |
@@ -486,14 +486,14 @@ which cannot run screen readers. Every "Actual" and "Result" cell is for the hum
 ### Test page
 
 1. `npm install && npm run build`.
-2. `spinbutton-example.html` in the repository root was generated on 2026-11-30 from the nine
+2. `demos/spinbutton-example.html` was generated on 2026-11-30 from the nine
    examples in `spinbutton.docs.md`, in order. Each example has an `<h2>` label under the page's
    `<h1>`; a "Start here" field at the top and an "End here" field at the bottom give Tab fixed
    points. If the docs examples change, regenerate it the same way. The build agent couldn't serve
    this page (local servers are blocked for it), so open it once and check that the fields render;
    the same examples were checked on the docs site.
 3. `python3 -m http.server 8000` from the repository root; open
-   `http://localhost:8000/spinbutton-example.html` (on iOS, the computer's LAN address).
+   `http://localhost:8000/demos/spinbutton-example.html` (on iOS, the computer's LAN address).
 4. Reload the page before each pairing (the scenarios start from the examples' values).
 
 On a Mac keyboard, Page Up is `fn+Up Arrow`, Page Down `fn+Down Arrow`, Home `fn+Left Arrow`, and

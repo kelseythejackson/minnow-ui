@@ -103,7 +103,7 @@ export default defineConfig({
         // Generated from CLAUDE.md and docs/ by site/scripts/sync-content.mjs.
         {
           label: 'Contribute',
-          items: ['contribute/shadow-dom-a11y', 'contribute/templates', 'contribute/decisions'],
+          items: ['contribute/shadow-dom-a11y'],
         },
         // Generated from Changesets by site/scripts/sync-content.mjs.
         { label: 'Changelog', link: '/changelog/' },

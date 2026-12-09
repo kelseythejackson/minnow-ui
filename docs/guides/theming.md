@@ -266,7 +266,7 @@ Interaction states use pseudo-classes on the part:
 | Disabled       | `:host([disabled])`, or `[part='base']:disabled` (below)  |
 | Pattern states | `:host([checked])`, `:host([open])`, `:host(:state(...))` |
 
-For a component that renders a native element (Branch A in `docs/shadow-dom-a11y.md`), style
+For a component that renders a native element (Branch A in `docs/guides/shadow-dom-a11y.md`), style
 the disabled state with `:disabled` on that element rather than `:host([disabled])`. The inner
 element is also disabled by an ancestor `<fieldset disabled>`, which does not set the host's
 `disabled` attribute, so `:host([disabled])` would miss that case.
@@ -373,7 +373,7 @@ the user's palette.
 
 3. **Host-role components need explicit system colors.** "User agents choose system colors
    based on native element semantics, not on added ARIA roles" (MDN). A Branch B component
-   (see `docs/shadow-dom-a11y.md`) such as Switch or Tab does not get `ButtonText` /
+   (see `docs/guides/shadow-dom-a11y.md`) such as Switch or Tab does not get `ButtonText` /
    `ButtonFace` automatically, so set them.
 4. **Never carry state in `box-shadow` or background alone.** Shadows disappear and
    backgrounds are flattened. Add a transparent border, sized by `--minnow-border-width`, that

@@ -9,6 +9,51 @@ keyboard behavior of its own.
 
 Specification and design decisions: [`card.spec.md`](./card.spec.md).
 
+```html
+<!-- example: hero -->
+<section class="mn-stack mn-gap--3 mn-width--full">
+  <h3>Weekend trips by boat</h3>
+  <div class="mn-grid mn-grid--cols-3 mn-gap--3">
+    <minnow-card>
+      <h4 slot="heading">A weekend in Penzance</h4>
+      <img
+        slot="media"
+        alt=""
+        width="400"
+        height="200"
+        src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 200'%3E%3Crect width='400' height='200' fill='%23cfe0f0'/%3E%3Ccircle cx='300' cy='60' r='26' fill='%23f2c46d'/%3E%3Cpath d='M0 120q100-40 200 0v80H0z' fill='%235f8f6e'/%3E%3Crect y='136' width='400' height='64' fill='%234f7fa6'/%3E%3Cpath d='M220 136h60l-10 12h-40z' fill='%23ffffff'/%3E%3Cpath d='M248 136v-40l22 36z' fill='%23ffffff'/%3E%3C/svg%3E"
+      />
+      <p>Harbour walks, the lido, and fish by the quay.</p>
+      <p class="mn-fg--subtle mn-text--sm">2 nights · from $240</p>
+    </minnow-card>
+    <minnow-card>
+      <h4 slot="heading">Scilly in a day</h4>
+      <img
+        slot="media"
+        alt=""
+        width="400"
+        height="200"
+        src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 200'%3E%3Crect width='400' height='200' fill='%23f6d7b0'/%3E%3Ccircle cx='300' cy='60' r='26' fill='%23f29a5b'/%3E%3Cpath d='M0 120q100-40 200 0v80H0z' fill='%237a9a6e'/%3E%3Crect y='136' width='400' height='64' fill='%234f7fa6'/%3E%3Cpath d='M220 136h60l-10 12h-40z' fill='%23ffffff'/%3E%3Cpath d='M248 136v-40l22 36z' fill='%23ffffff'/%3E%3C/svg%3E"
+      />
+      <p>Leave at dawn, back by the evening tide.</p>
+      <p class="mn-fg--subtle mn-text--sm">Day trip · from $90</p>
+    </minnow-card>
+    <minnow-card>
+      <h4 slot="heading">Falmouth by sail</h4>
+      <img
+        slot="media"
+        alt=""
+        width="400"
+        height="200"
+        src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 200'%3E%3Crect width='400' height='200' fill='%23d9e6ee'/%3E%3Ccircle cx='300' cy='60' r='26' fill='%23f2c46d'/%3E%3Cpath d='M0 120q100-40 200 0v80H0z' fill='%236d8c5a'/%3E%3Crect y='136' width='400' height='64' fill='%233d6b8f'/%3E%3Cpath d='M220 136h60l-10 12h-40z' fill='%23ffffff'/%3E%3Cpath d='M248 136v-40l22 36z' fill='%23ffffff'/%3E%3C/svg%3E"
+      />
+      <p>A gentle passage along the Lizard coast.</p>
+      <p class="mn-fg--subtle mn-text--sm">3 nights · from $380</p>
+    </minnow-card>
+  </div>
+</section>
+```
+
 ## Usage
 
 With a bundler:
@@ -55,10 +100,23 @@ The smallest card: a heading and a description.
 
 ```html
 <!-- example: default -->
-<minnow-card>
-  <h3 slot="heading">Theming guide</h3>
-  <p>Change colors, corners, and spacing for every component at once.</p>
-</minnow-card>
+<section class="mn-stack mn-gap--3 mn-width--full">
+  <h3>Help topics</h3>
+  <div class="mn-grid mn-grid--cols-3 mn-gap--3">
+    <minnow-card>
+      <h4 slot="heading">Booking a berth</h4>
+      <p>Dates, boat length, and what to bring.</p>
+    </minnow-card>
+    <minnow-card>
+      <h4 slot="heading">Paying and refunds</h4>
+      <p>Cards we take and how refunds work.</p>
+    </minnow-card>
+    <minnow-card>
+      <h4 slot="heading">Arriving by night</h4>
+      <p>Lights, the channel, and who to call.</p>
+    </minnow-card>
+  </div>
+</section>
 ```
 
 ### With an image
@@ -68,17 +126,23 @@ The image sits at the top, edge to edge, but screen readers reach the heading fi
 
 ```html
 <!-- example: media -->
-<minnow-card>
-  <h3 slot="heading">Token reference</h3>
-  <img
-    slot="media"
-    alt=""
-    width="400"
-    height="200"
-    src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 2'%3E%3Crect width='4' height='2' fill='%23d6d6d6'/%3E%3C/svg%3E"
-  />
-  <p>Every color token, with its light and dark value.</p>
-</minnow-card>
+<section class="mn-grid mn-grid--cols-2 mn-gap--4 mn-align--center mn-width--full">
+  <div class="mn-stack mn-gap--2">
+    <h3>Our pontoons</h3>
+    <p>Four pontoons, 120 berths, and a fuel dock at the harbour mouth.</p>
+  </div>
+  <minnow-card>
+    <h4 slot="heading">Pontoon C</h4>
+    <img
+      slot="media"
+      alt=""
+      width="400"
+      height="200"
+      src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 200'%3E%3Crect width='400' height='200' fill='%23bcd6e6'/%3E%3Ccircle cx='300' cy='60' r='26' fill='%23f7e3a1'/%3E%3Cpath d='M0 120q100-40 200 0v80H0z' fill='%238aa37a'/%3E%3Crect y='136' width='400' height='64' fill='%2335688f'/%3E%3Cpath d='M220 136h60l-10 12h-40z' fill='%23ffffff'/%3E%3Cpath d='M248 136v-40l22 36z' fill='%23ffffff'/%3E%3C/svg%3E"
+    />
+    <p>Berths for boats up to 14 m, with shore power and water.</p>
+  </minnow-card>
+</section>
 ```
 
 ### With actions
@@ -87,11 +151,20 @@ Actions sit at the bottom, so cards of different lengths line up in a row.
 
 ```html
 <!-- example: actions -->
-<minnow-card>
-  <h3 slot="heading">Weekly summary</h3>
-  <p>A digest of what changed in your projects, every Monday.</p>
-  <minnow-button slot="actions">Subscribe</minnow-button>
-</minnow-card>
+<div class="mn-grid mn-grid--cols-3 mn-gap--4 mn-width--full">
+  <section class="mn-stack mn-gap--2" style="grid-column: span 2">
+    <span class="mn-fg--subtle mn-text--sm">Account · Notifications</span>
+    <h3>Notifications</h3>
+    <p>Choose what we send you.</p>
+    <minnow-switch checked>Booking confirmations</minnow-switch>
+    <minnow-switch>Berth openings near you</minnow-switch>
+  </section>
+  <minnow-card>
+    <h4 slot="heading">Weekly harbour news</h4>
+    <p>Berth openings, works, and events, every Monday.</p>
+    <minnow-button slot="actions" variant="primary">Subscribe</minnow-button>
+  </minnow-card>
+</div>
 ```
 
 ### Whole card clickable
@@ -188,26 +261,21 @@ with their position, and take focus with a ring (`--minnow-card-focus-ring-*` to
 
 ```html
 <!-- example: article -->
-<minnow-card article>
-  <h3 slot="heading">Release notes: Ink</h3>
-  <p>A black, white, and gray palette for every component, with a dark theme.</p>
-  <p><time datetime="2026-11-28">28 November 2026</time></p>
-</minnow-card>
-```
-
-### Right-to-left
-
-The card mirrors with the page: the image bleeds to both edges and actions start on the right.
-
-```html
-<!-- example: rtl -->
-<div dir="rtl" lang="ar">
-  <minnow-card>
-    <h3 slot="heading">دليل السمات</h3>
-    <p>غيّر الألوان والزوايا والمسافات لكل المكونات مرة واحدة.</p>
-    <minnow-button slot="actions">احفظ</minnow-button>
-  </minnow-card>
-</div>
+<section class="mn-stack mn-gap--3 mn-width--full">
+  <h3>Harbour news</h3>
+  <div class="mn-grid mn-grid--cols-2 mn-gap--3">
+    <minnow-card article>
+      <h4 slot="heading">Fuel dock reopens</h4>
+      <p>New pumps and a longer pontoon for bigger boats.</p>
+      <p class="mn-fg--subtle mn-text--sm"><time datetime="2026-11-28">28 November 2026</time></p>
+    </minnow-card>
+    <minnow-card article>
+      <h4 slot="heading">Winter rates announced</h4>
+      <p>Lower nightly prices from 1 November to 31 March.</p>
+      <p class="mn-fg--subtle mn-text--sm"><time datetime="2026-11-14">14 November 2026</time></p>
+    </minnow-card>
+  </div>
+</section>
 ```
 
 ### Theming with tokens

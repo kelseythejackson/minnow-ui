@@ -1,6 +1,8 @@
 # `minnow-toolbar` specification
 
 **Status:** Stage 8 done 2026-11-30 (documentation); Stage 9 plan and test page written 2026-11-30, manual pass pending (human tester)
+**Amendment approved 2026-12-08:** the reference look and an expanding overflow (decisions L–S,
+at the end), with `toolbar.visual.md`.
 **Approval:** Kelsey Jackson, 2026-11-30, in chat: "Approve as drafted" (decisions A–K, each the
 recommended option). Requested the same day ("build the toolbar"); backlog row 25, after Radio
 Group (24). It puts Tabs' roving tabindex (`src/internal/roving-tabindex.ts`) over other Minnow
@@ -440,7 +442,7 @@ skipped (background tab); `npm run typecheck` clean; `npm run lint` clean for Mi
 | Every APG key is implemented and tested                                             | Met         | Tab (with focus memory), Left / Right (wrapping, right-to-left), Home / End, vertical Up / Down, with real key events in three engines; each control's own keys tested inside a toolbar (Radio Group, Menu Button, Select, Input, Spinbutton, Slider, native fields) |
 | Focus is visible, never lost, and restored where required                           | Met         | Each control's own ring; one stop that remembers the last control; a stop that's removed, disabled, or hidden moves to its neighbor, and a removed focused control passes focus there (tested)                                                                       |
 | axe passes for every state and variant in Chromium, Firefox, WebKit                 | Met         | 7 axe runs in three engines: `label` and `labelledby`, native controls with a separator, vertical and grouped, every kind of Minnow control, disabled and right-to-left, keyboard focus, a focused unchecked radio                                                   |
-| Screen reader results recorded for the full matrix                                  | **Open**    | Stage 9: the plan and `toolbar-example.html` are ready; every result cell is empty. Open question: which mode each screen reader uses inside a toolbar                                                                                                               |
+| Screen reader results recorded for the full matrix                                  | **Open**    | Stage 9: the plan and `demos/toolbar-example.html` are ready; every result cell is empty. Open question: which mode each screen reader uses inside a toolbar                                                                                                         |
 | Only tokens in styles; parts documented; forced colors, RTL, reduced motion checked | Met         | 7 tokens with semantic fallbacks; one part; forced colors and RTL tested; no motion                                                                                                                                                                                  |
 | Works in plain HTML with no framework; form behavior tested                         | Partly      | Not form-associated (each control keeps its own form behavior, tested in their files). The plain-HTML test page is run in Stage 9                                                                                                                                    |
 | JSDoc complete; manifest regenerated; docs page has examples for all states         | Met         | Every public item in `custom-elements.json`; 9 examples cover toggles, groups and separators, every kind of control, `labelledby`, vertical, a text field last, disabled, RTL, tokens                                                                                |
@@ -460,14 +462,14 @@ which cannot run screen readers. Every "Actual" and "Result" cell is for the hum
 ### Test page
 
 1. `npm install && npm run build` (the page loads `dist/index.js`).
-2. `toolbar-example.html` in the repository root was generated on 2026-11-30 from the 9 examples
+2. `demos/toolbar-example.html` was generated on 2026-11-30 from the 9 examples
    in `toolbar.docs.md`, in order, and loads the utility stylesheets the examples use. Each example
    has an `<h2>` label under the page's `<h1>`; a "Start here" field at the top and an "End here"
    field at the bottom give Tab fixed points. If the docs examples change, regenerate it the same
    way. The build agent couldn't serve this page (local servers are blocked for it), so open it once
    and check that the toolbars render; the same examples were checked on the docs site.
 3. `python3 -m http.server 8000` from the repository root; open
-   `http://localhost:8000/toolbar-example.html` (on iOS, the computer's LAN address).
+   `http://localhost:8000/demos/toolbar-example.html` (on iOS, the computer's LAN address).
 4. Reload the page before each pairing (the scenarios start from the examples' defaults).
 
 ### How to read "Expected"
@@ -641,3 +643,130 @@ Approved as drafted on 2026-11-30: each decision below is the recommended option
   `role="separator"` children drawn as a line across the row**, all from `--minnow-toolbar-*`
   tokens. No focus style on the container (each control shows its own ring). Alternative: no
   border or padding by default (a bare row).
+
+## Amendment (approved 2026-12-08): the reference look and an expanding overflow
+
+**Status:** approved 2026-12-08 by Kelsey Jackson, in chat: "Approve L–S" (each the recommended
+option). Requested 2026-12-08 in chat
+with a screenshot of a word-processor toolbar ("it should resemble and behave like the attached
+screen shot"); four iterations were drawn on the Figma page "Toolbar – spec mockup" (Minnow UI
+file), and the maintainer chose A, "as the reference". Visual spec: `toolbar.visual.md`.
+
+What the reference shows:
+
+- A flat band (a light fill, no border) holding quiet buttons: a label with its icon after it, no
+  fill until hovered.
+- Groups separated by short, light vertical lines.
+- Fields (a text field, a select) keep their own borders.
+- One row by default. At its inline end, a chevron button shows the controls that didn't fit as
+  more rows inside the same band, pushing the content below down; pressed again, it hides them.
+
+Two parts, which can be approved separately: the look (L–O) and the overflow (P–S).
+
+### API additions
+
+| Property    | Attribute    | Type                 | Default  | Reflects | Description                                                                                                                                            |
+| ----------- | ------------ | -------------------- | -------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `overflow`  | `overflow`   | `'wrap' \| 'expand'` | `'wrap'` | Yes      | `wrap`: today's behavior, every control on as many rows as it needs. `expand`: one row; what doesn't fit waits behind a toggle at the row's inline end |
+| `open`      | `open`       | `boolean`            | `false`  | Yes      | With `overflow="expand"`, whether the overflow rows show (the open contract, CLAUDE.md section 6)                                                      |
+| `moreLabel` | `more-label` | `string`             | none     | No       | The toggle's name; reads `undefined` until set, else the locale's `moreControls` term, "More controls" (CLAUDE.md section 6, Built-in text)            |
+
+Methods: `show()`, `hide()`, `toggle(force?)` (no events, as every open-state component).
+Read-only: `overflowing` (whether any control is in the overflow; the toggle shows only then).
+
+Events (open contract): cancelable `minnow-before-open` / `minnow-before-close`, then
+`minnow-open` / `minnow-close`, all `detail: { open }`, only when the user presses the toggle.
+
+Parts: `row` (the first row and the toggle), `toggle` (the toggle's native `<button>`), `overflow`
+(the container of the overflow rows). `base` stays the band.
+
+Tokens (new, each with a semantic fallback): `--minnow-toolbar-toggle-bg-open`
+(`--minnow-color-border-subtle`, the toggle while open).
+
+Locale term (new): `moreControls`, "More controls".
+
+### Semantics (overflow)
+
+- The toggle is a native `<button>` in the toolbar's shadow root, with `aria-expanded` and
+  `aria-controls` pointing at the `overflow` container in the same shadow tree (no reflection
+  needed), named by `more-label` or the `moreControls` term. Its chevron is `aria-hidden`
+  (`chevron-down` closed, `chevron-up` open, from `src/internal/icons.ts`).
+- The overflow container is `hidden` while closed, so the controls in it leave the Tab order, the
+  arrow order, and the accessibility tree.
+- The toggle is a toolbar stop: the roving set is the first row's controls, the toggle, then the
+  overflow's controls when open. This is the visual reading order.
+- Nothing is written onto the author's elements. Which row each child shows in is decided by
+  manual slot assignment into two slots (`row` and `overflow`), as Tree view and Random Content do.
+
+### Keyboard (overflow)
+
+| Key                         | Action                                                                           |
+| --------------------------- | -------------------------------------------------------------------------------- |
+| Right / Left Arrow          | Through the first row, then the toggle, then the overflow when open; wrapping    |
+| Home / End                  | The first / last control that shows (End is the toggle while closed)             |
+| Enter / Space on the toggle | Opens or closes the overflow; focus stays on the toggle                          |
+| Escape                      | Not handled (the overflow isn't a popup; Escape stays with the page or a dialog) |
+
+Focus: closing the overflow with focus inside it moves focus to the toggle (the open contract's
+documented target).
+
+### Reviewer decisions (approved 2026-12-08)
+
+Look:
+
+- **L. Default look.** **The reference's look becomes the toolbar's default**: a flat band in
+  `--minnow-color-surface-raised` (#f3f4f4 light, #1d2120 dark) with no border, the
+  `--minnow-radius-box` corners, padding 4px block / 8px inline, and a 4px gap. This amends
+  decision K; the token names don't change, only their defaults, so it's a visual change recorded
+  in the changelog, not a breaking one. Alternative: keep today's bordered row and offer the
+  reference as a recipe.
+- **M. Quiet buttons inside a toolbar.** _Extended 2026-12-08 to Copy Button_ (Kelsey Jackson, in
+  chat: "Yes, make it quiet"): no fill or edge at rest, 40px tall, and its icon drawn after the
+  label, so "Copy link" matches the Buttons beside it.
+  **A Minnow Button or Menu Button with no `variant`
+  inside a toolbar takes a quiet look**: no fill or border at rest, the hover background
+  (`--minnow-color-surface-hover`) on hover, text in `--minnow-color-text`, and the icon in
+  `--minnow-color-text-subtle`. Done through the existing package-internal `toolbarItem` hook
+  (decision I), which sets a custom state the button's own styles read. A button with an explicit
+  `variant` (a primary "Publish") keeps it. Alternatives: (b) a new `variant="tertiary"` on Button
+  that authors put on every toolbar button, explicit but repetitive, and the default toolbar would
+  still look like today's; (c) the toolbar sets `--minnow-button-*` tokens on itself, which would
+  also flatten a primary button inside it.
+- **N. Pressed toggles.** **A pressed toggle in the quiet look is the solid action color**
+  (`--minnow-color-action-bg` with `--minnow-color-action-fg` text): 5.0:1 against the band in
+  light, 7.7:1 in dark, matching the solid highlight adopted for menus on 2026-12-08. This needs a
+  new Button token, `--minnow-button-fg-pressed` (falling back to the tone's text color), because
+  Button has no pressed text color today: a Button amendment, minor. Alternative: Button's own
+  pressed look (the pressed fill with an inner ring) unchanged.
+- **O. Separators.** **Lighter and shorter**: `--minnow-toolbar-separator-color` falls back to
+  `--minnow-color-border-subtle` (was `--minnow-color-border`), and the line stops 8px short of
+  the band's edges (24px tall beside a 40px control). Separators are decorative: they mark groups,
+  and screen readers announce `role="separator"`, so no contrast minimum applies.
+
+Overflow:
+
+- **P. Turning it on.** **`overflow="expand"`, opt-in**; the default stays `wrap` (decision J),
+  so existing toolbars don't change behavior. Alternative: `expand` by default.
+- **Q. What moves.** **Whole children of the toolbar, from the end**: a group (a wrapper) moves as
+  one, never split, and a separator moves with the group after it. The toolbar measures with a
+  `ResizeObserver` after each layout, keeping room for the toggle, and moves the last children to
+  the overflow until the row fits. The page doesn't choose. Alternative: a `priority` attribute on
+  children, a later addition if asked for.
+- **R. Focused control moving into a closed overflow.** **It stays in the row until it loses
+  focus**, then moves (a resize while someone is typing in the font-size field mustn't take the
+  field away). Alternative: focus moves to the toggle.
+- **S. Vertical toolbars.** **`overflow="expand"` applies only to horizontal toolbars**; a
+  vertical toolbar always wraps into a column (a tool rail has the height it needs). Documented,
+  with a console warning once per page when both are set.
+
+### Risks (overflow)
+
+- A `ResizeObserver` loop: moving children changes the row's width, which fires the observer
+  again. Measure once per frame and stop when nothing moved. A test covers a width at the boundary.
+- Fields measured before their component upgrades have no width yet. Re-measure on each child's
+  `updateComplete` (CLAUDE.md section 5, child upgrade order).
+- Manual slot assignment drops children that aren't assigned. Every child is assigned to one of
+  the two slots, including text and separators.
+- Screen readers announce the toggle as "More controls, collapsed, button". Whether hidden
+  controls are found through a screen reader's virtual cursor (they shouldn't be, since `hidden`)
+  is checked in Stage 9.

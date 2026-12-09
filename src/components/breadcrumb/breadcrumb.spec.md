@@ -377,14 +377,14 @@ which cannot run screen readers. Every "Actual" and "Result" cell is for the hum
 ### Test page
 
 1. `npm install && npm run build`.
-2. `breadcrumb-example.html` in the repository root was generated on 2026-11-29 from every
+2. `demos/breadcrumb-example.html` was generated on 2026-11-29 from every
    example in `breadcrumb.docs.md` (the item-based design), in order. Each example has an `<h2>`
    label under the page's `<h1>`, and a "Start here" field at the top gives Tab a fixed starting
    point. If the docs examples change, regenerate it the same way. The build agent couldn't serve
    this page (local servers are blocked for it), so open it once and check that the trails
    render; the same examples were checked on the docs site.
 3. `python3 -m http.server 8000` from the repository root; open
-   `http://localhost:8000/breadcrumb-example.html`. The links point at paths that don't exist on
+   `http://localhost:8000/demos/breadcrumb-example.html`. The links point at paths that don't exist on
    this server; don't follow them.
 4. Reload the page before each pairing.
 

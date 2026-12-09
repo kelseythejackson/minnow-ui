@@ -1,6 +1,6 @@
 # Minnow utility classes: specification
 
-**Status:** built 2026-11-29 (tokens, `style.css`, `layout.css`, tests, docs); Stage 9 plan and test page ready (`utilities-example.html`); results pending
+**Status:** built 2026-11-29 (tokens, `style.css`, `layout.css`, tests, docs); Stage 9 plan and test page ready (`demos/utilities-example.html`); results pending
 **Approval:** Kelsey Jackson, 2026-11-29, in chat ("Approve as drafted"): the class list and all twelve
 Reviewer decisions, A–L, as recommended.
 
@@ -65,7 +65,7 @@ action, selected, disabled, the four status tones); `--minnow-font-weight-{norma
 
 Global tier first (`--minnow-scale-font-*`, `--minnow-scale-leading-*`), semantic names pointing at
 them, contrast for the link colors added to the `tokens.css` header and rows to
-`docs/theming.md`, as CLAUDE.md requires.
+`docs/guides/theming.md`, as CLAUDE.md requires.
 
 ## Breakpoints
 
@@ -80,7 +80,7 @@ Mobile first: a class without `@` applies everywhere; `@<bp>` applies from that 
 | `xl` | 80em      | Wide screens            |
 
 CSS can't read custom properties in a media query, so these are fixed numbers, written once in each
-stylesheet and listed in the docs and `docs/theming.md` (decision D). Responsive variants exist only
+stylesheet and listed in the docs and `docs/guides/theming.md` (decision D). Responsive variants exist only
 for the utilities marked "@" below (decision E), which keeps the files small.
 
 ## Layout utilities (`layout.css`)
@@ -178,11 +178,11 @@ section 7). It runs the section 8 checklist early, adapted to plain CSS (CLAUDE.
 | Every APG key is implemented and tested                                             | n/a      | No keys. Tab order checked instead: in all three engines (WebKit with Option-Tab), Tab follows the visual order across every example                                                                                                                                                                                                                                                         |
 | Focus is visible, never lost, and restored where required                           | Met      | Every Tab stop on the examples has a visible outline in all three engines, including the reset button; the skip link is shown while focused and back to 1px after; tested in `utilities.test.ts`                                                                                                                                                                                             |
 | axe passes for every state and variant in Chromium, Firefox, WebKit                 | Met      | axe tests for resets, prose (light and dark), and visually hidden in all three engines; axe on all 18 docs-site examples in light and dark: no violations                                                                                                                                                                                                                                    |
-| Screen reader results recorded for the full matrix                                  | **Open** | Stage 9: the plan and `utilities-example.html` are ready; every result cell is empty                                                                                                                                                                                                                                                                                                         |
+| Screen reader results recorded for the full matrix                                  | **Open** | Stage 9: the plan and `demos/utilities-example.html` are ready; every result cell is empty                                                                                                                                                                                                                                                                                                   |
 | Only tokens in styles; parts documented; forced colors, RTL, reduced motion checked | Met      | Tokens throughout, except structural values recorded as such: the visually-hidden 1px box, ratios, `1fr` / `minmax(0, 1fr)`, the flank's 999 grow and 50% default, `100%` caps. No parts (no shadow DOM). Forced colors (`mn-border` stays solid, prose links underlined; WebKit's emulation keeps author colors, as in the Card row), RTL, and `mn-loading` tested; utilities add no motion |
 | Works in plain HTML with no framework; form behavior tested                         | Partly   | Plain CSS with no script; the plain-HTML test page is run in Stage 9. Not form controls; `mn-reset-input` and `mn-reset-fieldset` keep native behavior                                                                                                                                                                                                                                       |
 | JSDoc complete; manifest regenerated; docs page has examples for all states         | Met      | No JSDoc or manifest entry for CSS (the analyzer reads only the TypeScript sources). `utilities.docs.md` documents every class; the site page builds (`npm run docs:build`, 2026-11-29) with 18 live examples                                                                                                                                                                                |
-| No breaking change without a changelog entry                                        | Met      | `.changeset/utilities.md` (minor) lists both files and every new token; `docs/theming.md` lists the tokens. The site's example canvas rules now sit in `:where()` (docs site only, not public API)                                                                                                                                                                                           |
+| No breaking change without a changelog entry                                        | Met      | `.changeset/utilities.md` (minor) lists both files and every new token; `docs/guides/theming.md` lists the tokens. The site's example canvas rules now sit in `:where()` (docs site only, not public API)                                                                                                                                                                                    |
 | Section 5 updated with any new difficulty                                           | Met      | Applied 2026-11-29 after the diff was approved: the Utilities (`mn-defined`) row                                                                                                                                                                                                                                                                                                             |
 
 **Automated pre-check of the Stage 9 rows** (2026-11-29, Playwright on the docs-site examples, not
@@ -212,7 +212,7 @@ and expected results written 2026-11-29 by the build agent, which cannot run scr
 ### Test page
 
 1. `npm install && npm run build` (the examples use `minnow-button`).
-2. `utilities-example.html` in the repository root was generated on 2026-11-29 from all 18
+2. `demos/utilities-example.html` was generated on 2026-11-29 from all 18
    examples in `utilities.docs.md`, in order, with the token and both utility stylesheets. Each
    example has an `<h2>` label under the page's `<h1>`, and a "Start here" field at the top gives
    Tab a fixed starting point. Two examples have their own headings ("stack" an `<h3>`, "prose" an
@@ -221,7 +221,7 @@ and expected results written 2026-11-29 by the build agent, which cannot run scr
    blocked for it), so open it once and check that the examples render; the same examples were
    checked on the docs site.
 3. `python3 -m http.server 8000` from the repository root; open
-   `http://localhost:8000/utilities-example.html`.
+   `http://localhost:8000/demos/utilities-example.html`.
 4. Reload the page before each pairing.
 
 ### How to read "Expected"
@@ -336,7 +336,7 @@ xs–xl"):
 
 - **Tokens:** semantic `--minnow-width-{xs,sm,md,lg,xl}` (16, 20, 24, 32, 36rem), on new global
   `--minnow-scale-size-384` and `-576` and the existing 256, 320, and 512; listed in
-  `docs/theming.md`.
+  `docs/guides/theming.md`.
 - **Classes** (`layout.css`): `mn-width--{xs..xl}` sets `inline-size: min(100%, size)`, so it never
   overflows a narrow container; `mn-width--full` is `100%`; `mn-max-width--{xs..xl}` sets
   `max-inline-size`; `mn-max-width--measure` uses `--minnow-measure`. No breakpoint variants

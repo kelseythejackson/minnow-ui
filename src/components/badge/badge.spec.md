@@ -24,7 +24,7 @@ the competitive review.
   proposed shadow structure). Not Minnow badge code.
 - Read: CLAUDE.md, `docs/backlog.md`, `docs/templates/component.spec.md`, `tag.spec.md` and
   `tag.ts` (tone converter, neutral default), `docs/text-field-type-variant.plan.md` section 3,
-  `docs/theming.md` section 5, `src/internal/variant.ts`, `src/internal/localize.ts`,
+  `docs/guides/theming.md` section 5, `src/internal/variant.ts`, `src/internal/localize.ts`,
   `src/tokens/tokens.css`, `button.styles.ts`.
 - Not read: the Figma file (Stage 2b comes after approval).
 
@@ -126,7 +126,7 @@ control's keys alone.
 - **Motion (2.2.2, 2.3.1, 2.3.3):** pulse and bounce stop within 5 seconds (three runs of
   `--minnow-motion-duration-loop`, 1.5 s: 4.5 s); one cycle per 1.5 s is far under three flashes a
   second. Under `prefers-reduced-motion: reduce` neither moves nor scales: both fade the ring in and
-  out in place. This is the second exception to "nothing moves on its own" (`docs/theming.md`
+  out in place. This is the second exception to "nothing moves on its own" (`docs/guides/theming.md`
   section 5, decision G, applied 2026-12-07).
 - axe has no rule about badges (**measured**: no violations from either probe). Color-only dots are
   caught by the component's warning and the docs, not by axe.
@@ -233,7 +233,7 @@ properties, so the component tokens still win.
 | `--minnow-badge-corner-outline-width`                                            | 2 × `--minnow-border-width`                                                                  | Corner outline (V2)             | —                            |
 
 Motion reads `--minnow-motion-duration-loop` and `--minnow-motion-easing` directly (no component
-duration tokens, `docs/theming.md` section 5). No new semantic tokens.
+duration tokens, `docs/guides/theming.md` section 5). No new semantic tokens.
 
 ### Form behavior
 
@@ -307,16 +307,16 @@ Not form-associated: a badge has no value.
 
 ## Decisions carried over from A–H
 
-| Was                                              | Now                                                                                  |
-| ------------------------------------------------ | ------------------------------------------------------------------------------------ |
-| A: utility classes                               | Reversed by the reviewer 2026-12-07: a component                                     |
-| B: `--solid`                                     | `solid` attribute                                                                    |
-| C: dots always solid                             | Unchanged: `dot` uses the solid tone                                                 |
-| D: corner classes                                | `corner` attribute (decision L for the target)                                       |
-| E: soft neutral default                          | Unchanged: no `variant` is soft neutral                                              |
-| F: CLAUDE.md and backlog wording for a utility   | Withdrawn and undone; CLAUDE.md row 40 and `docs/backlog.md` now say "a component"   |
-| G: pulse and bounce, `docs/theming.md` exception | Unchanged, through `attention` (applied 2026-12-07, wording now names the attribute) |
-| H: three runs, no `infinite`                     | Unchanged                                                                            |
+| Was                                                     | Now                                                                                  |
+| ------------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| A: utility classes                                      | Reversed by the reviewer 2026-12-07: a component                                     |
+| B: `--solid`                                            | `solid` attribute                                                                    |
+| C: dots always solid                                    | Unchanged: `dot` uses the solid tone                                                 |
+| D: corner classes                                       | `corner` attribute (decision L for the target)                                       |
+| E: soft neutral default                                 | Unchanged: no `variant` is soft neutral                                              |
+| F: CLAUDE.md and backlog wording for a utility          | Withdrawn and undone; CLAUDE.md row 40 and `docs/backlog.md` now say "a component"   |
+| G: pulse and bounce, `docs/guides/theming.md` exception | Unchanged, through `attention` (applied 2026-12-07, wording now names the attribute) |
+| H: three runs, no `infinite`                            | Unchanged                                                                            |
 
 ## Considered and left out
 

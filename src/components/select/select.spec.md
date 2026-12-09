@@ -661,7 +661,7 @@ scenario: opening, each arrow move, type-ahead, commit, Escape, and Tab. -->
 ### Test page
 
 1. `npm install && npm run build`.
-2. Create `select-example.html` in the repository root from the "Plain HTML setup" page in
+2. Create `demos/select-example.html` from the "Plain HTML setup" page in
    `select.docs.md`, and paste **all** examples from that file into `<main>`, in order.
 3. After the last example, also paste this snippet. It adds a 25-option list (PageUp /
    PageDown), a native `<select>` for comparison, a select in a modal dialog, a select in a
@@ -748,7 +748,7 @@ scenario: opening, each arrow move, type-ahead, commit, Escape, and Tab. -->
    ```
 
 4. `python3 -m http.server 8000` from the repository root; open
-   `http://localhost:8000/select-example.html`.
+   `http://localhost:8000/demos/select-example.html`.
 5. Reload the page before each pairing so every select starts from its default value.
 
 ### How to read "Expected"
@@ -919,3 +919,11 @@ Defects and workarounds: three known engine defects, all found by automated test
 Safari keep the list visible when the select is scrolled out of a scroll box; WebKit opens a long
 list squeezed below near the bottom of the viewport. No workaround for any. Manual rows above are
 still to be checked.
+
+## Amendment (2026-12-08): solid highlight, no bar
+
+The active option is now a solid highlight in the action colors (`--minnow-select-option-bg-active` / `-fg-active` fall back to
+`--minnow-color-action-bg` / `-fg`): 5.5:1 against the surface in the light theme and 7.7:1 in
+dark, so it meets 3:1 and isn't shown by color alone. The bar at the inline-start edge is removed
+(requested by the maintainer), with `--minnow-select-option-indicator-color` and `-width`, which were public tokens: a breaking change,
+recorded in the changelog. Forced colors are unchanged (Highlight / HighlightText).

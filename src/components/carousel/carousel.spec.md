@@ -434,7 +434,7 @@ gives the same file twice, and lists only the two public events (not the interna
 | Every APG key is implemented and tested                                             | Met         | Tab order (rotation first), Enter / Space on the buttons with focus staying, the picker's Tabs keys (Left / Right wrapping and swapped in RTL, Home / End), with real key events in three engines                                                                                                                                                     |
 | Focus is visible, never lost, and restored where required                           | Met         | Button's focus ring on the buttons and dots; a slide hidden or removed with focus inside moves focus to the next button (tested); buttons never move focus                                                                                                                                                                                            |
 | axe passes for every state and variant in Chromium, Firefox, WebKit                 | Met         | 8 axe runs in three engines (basic, autoplay, tabs, group, autoplay with tabs, RTL, a heading-labeled slide, stopped with a tab focused)                                                                                                                                                                                                              |
-| Screen reader results recorded for the full matrix                                  | **Open**    | Stage 9: the plan and `carousel-example.html` are ready; every result cell is empty. Settles whether slides shown inside the shadow live region are announced                                                                                                                                                                                         |
+| Screen reader results recorded for the full matrix                                  | **Open**    | Stage 9: the plan and `demos/carousel-example.html` are ready; every result cell is empty. Settles whether slides shown inside the shadow live region are announced                                                                                                                                                                                   |
 | Only tokens in styles; parts documented; forced colors, RTL, reduced motion checked | Met         | 5 `--minnow-carousel-*` tokens and Button's `--minnow-button-*`; 8 parts on the carousel, 1 on the slide; forced colors, RTL (mirrored chevrons, swapped keys), and reduced motion (no fade, rotation starts stopped) tested                                                                                                                          |
 | Works in plain HTML with no framework; form behavior tested                         | Partly      | Not form-associated (no value). The plain-HTML test page is run in Stage 9                                                                                                                                                                                                                                                                            |
 | JSDoc complete; manifest regenerated; docs page has examples for all states         | Met         | Both elements in `custom-elements.json`; 8 examples cover basic, dots, autoplay, events, group, localization, RTL, tokens                                                                                                                                                                                                                             |
@@ -454,7 +454,7 @@ which cannot run screen readers. Every "Actual" and "Result" cell is for the hum
 ### Test page
 
 1. `npm install && npm run build` (the page loads `dist/index.js`).
-2. `carousel-example.html` in the repository root was generated on 2026-11-30 from the 8
+2. `demos/carousel-example.html` was generated on 2026-11-30 from the 8
    examples in `carousel.docs.md`, in order, and loads the utility stylesheets the examples use.
    Each example has an `<h2>` label under the page's `<h1>`; a "Start here" field at the top and an
    "End here" field at the bottom give Tab fixed points. If the docs examples change, regenerate it
@@ -462,7 +462,7 @@ which cannot run screen readers. Every "Actual" and "Result" cell is for the hum
    open it once and check that the carousels render; the same examples were checked on the docs
    site.
 3. `python3 -m http.server 8000` from the repository root; open
-   `http://localhost:8000/carousel-example.html` (on iOS, the computer's LAN address).
+   `http://localhost:8000/demos/carousel-example.html` (on iOS, the computer's LAN address).
 4. Reload the page before each pairing. The "autoplay" example rotates on load unless the device
    prefers reduced motion: note the setting.
 

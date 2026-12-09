@@ -6,77 +6,77 @@
       {
         "rule": "flat-type-hierarchy",
         "value": "*",
-        "files": ["accordion-example.html"],
+        "files": ["demos/accordion-example.html"],
         "createdAt": "2026-11-29T23:02:10.725Z",
         "reason": "Claude: generated Stage 9 screen-reader test fixture using browser default type; not a designed page"
       },
       {
         "rule": "flat-type-hierarchy",
         "value": "*",
-        "files": ["tabs-example.html"],
+        "files": ["demos/tabs-example.html"],
         "createdAt": "2026-11-29T23:31:38.185Z",
         "reason": "Claude: generated Stage 9 screen-reader test fixture using browser default type; not a designed page"
       },
       {
         "rule": "flat-type-hierarchy",
         "value": "*",
-        "files": ["dialog-example.html"],
+        "files": ["demos/dialog-example.html"],
         "createdAt": "2026-11-30T00:21:07.000Z",
         "reason": "Claude: generated Stage 9 screen-reader test fixture using browser default type; not a designed page"
       },
       {
         "rule": "flat-type-hierarchy",
         "value": "*",
-        "files": ["menu-button-example.html"],
+        "files": ["demos/menu-button-example.html"],
         "createdAt": "2026-11-30T01:05:51.000Z",
         "reason": "Claude: generated Stage 9 screen-reader test fixture using browser default type; not a designed page"
       },
       {
         "rule": "flat-type-hierarchy",
         "value": "*",
-        "files": ["alert-example.html"],
+        "files": ["demos/alert-example.html"],
         "createdAt": "2026-11-30T01:33:24.000Z",
         "reason": "Claude: generated Stage 9 screen-reader test fixture using browser default type; not a designed page"
       },
       {
         "rule": "flat-type-hierarchy",
         "value": "*",
-        "files": ["alert-dialog-example.html"],
+        "files": ["demos/alert-dialog-example.html"],
         "createdAt": "2026-11-30T02:07:04.000Z",
         "reason": "Claude: generated Stage 9 screen-reader test fixture using browser default type; not a designed page"
       },
       {
         "rule": "flat-type-hierarchy",
         "value": "*",
-        "files": ["breadcrumb-example.html"],
+        "files": ["demos/breadcrumb-example.html"],
         "createdAt": "2026-11-30T02:50:16.000Z",
         "reason": "Claude: generated Stage 9 screen-reader test fixture using browser default type; not a designed page"
       },
       {
         "rule": "flat-type-hierarchy",
         "value": "*",
-        "files": ["meter-example.html"],
+        "files": ["demos/meter-example.html"],
         "createdAt": "2026-11-30T03:32:06.000Z",
         "reason": "Claude: generated Stage 9 screen-reader test fixture using browser default type; not a designed page"
       },
       {
         "rule": "flat-type-hierarchy",
         "value": "*",
-        "files": ["utilities-example.html"],
+        "files": ["demos/utilities-example.html"],
         "createdAt": "2026-11-30T04:10:00.000Z",
         "reason": "Claude: generated Stage 9 screen-reader test fixture using browser default type; not a designed page"
       },
       {
         "rule": "flat-type-hierarchy",
         "value": "*",
-        "files": ["input-example.html"],
+        "files": ["demos/input-example.html"],
         "createdAt": "2026-11-30T05:40:00.000Z",
         "reason": "Claude: generated Stage 9 screen-reader test fixture using browser default type; not a designed page"
       },
       {
         "rule": "flat-type-hierarchy",
         "value": "*",
-        "files": ["slider-example.html"],
+        "files": ["demos/slider-example.html"],
         "createdAt": "2026-11-30T06:20:00.000Z",
         "reason": "Claude: generated Stage 9 screen-reader test fixture using browser default type; not a designed page"
       }

@@ -681,7 +681,7 @@ Checks run:
 | Every APG key is implemented and tested                                             | Met         | Every row of the pattern's keyboard table, in both models of single selection and the recommended multi-select model, with real key events in three engines; Page Up / Page Down and Enter from native, documented                                                                                                         |
 | Focus is visible, never lost, and restored where required                           | Met         | Keyboard ring on the listbox; outline on the active option while focused (CanvasText, inset, in forced colors); a removed or disabled active option is replaced; focus stays on the listbox; disabling a focused listbox drops focus as native (CLAUDE.md 3.5 exception, documented)                                       |
 | axe passes for every state and variant in Chromium, Firefox, WebKit                 | Met         | 12 axe runs in three engines: single, multiple with groups, disabled, required and user-invalid, hide-label, label attribute, empty, and 5 while in use (focused single, manual, multiple; a disabled group; a scrolled long list)                                                                                         |
-| Screen reader results recorded for the full matrix                                  | **Open**    | Stage 9: the plan and `listbox-example.html` are ready, and every result cell is empty. The pass settles whether each pairing follows `aria-activedescendant`, and how "not selected" and group names are spoken                                                                                                           |
+| Screen reader results recorded for the full matrix                                  | **Open**    | Stage 9: the plan and `demos/listbox-example.html` are ready, and every result cell is empty. The pass settles whether each pairing follows `aria-activedescendant`, and how "not selected" and group names are spoken                                                                                                     |
 | Only tokens in styles; parts documented; forced colors, RTL, reduced motion checked | Met         | 20 `--minnow-listbox-*` tokens and the new `--minnow-size-listbox`; 7 parts; forced colors (including the inset active ring), RTL (check mark on the right), and no motion, all tested                                                                                                                                     |
 | Works in plain HTML with no framework; form behavior tested                         | Partly      | Form behavior tested: value in both modes, one entry per option, `name`, disabled, fieldset, `required`, reset, restore, Enter. The plain-HTML test page is run in Stage 9                                                                                                                                                 |
 | JSDoc complete; manifest regenerated; docs page has examples for all states         | Met         | Both elements are in `custom-elements.json` with every attribute, event, slot, part, and token. 11 examples cover single, multiple, groups, manual, disabled, form and required, hidden label, script, long list, RTL, and tokens                                                                                          |
@@ -719,7 +719,7 @@ which cannot run screen readers. Every "Actual" and "Result" cell is for the hum
 
 1. Run `npm install && npm run build`. The page loads `dist/index.js`; `dist/` was rebuilt on
    2026-11-30.
-2. `listbox-example.html` is in the repository root. It was generated on 2026-11-30 from the 11
+2. `demos/listbox-example.html` is in `demos/`. It was generated on 2026-11-30 from the 11
    examples in `listbox.docs.md` (12 listboxes), in order, and loads the utility stylesheets the
    examples use.
    - Each example has an `<h2>` label under the page's `<h1>`.
@@ -728,7 +728,7 @@ which cannot run screen readers. Every "Actual" and "Result" cell is for the hum
    - The build agent couldn't serve this page (local servers are blocked for it), so open it
      once and check that the listboxes render. The same examples were checked on the docs site.
 3. Run `python3 -m http.server 8000` from the repository root, then open
-   `http://localhost:8000/listbox-example.html` (on iOS, use the computer's LAN address).
+   `http://localhost:8000/demos/listbox-example.html` (on iOS, use the computer's LAN address).
 4. Reload the page before each pairing.
 
 ### How to read "Expected"

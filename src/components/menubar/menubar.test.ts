@@ -707,11 +707,10 @@ describe('minnow-menubar styling', () => {
     await expect(getComputedStyle(byId('file')).backgroundColor === before).to.equal(false);
   });
 
-  it('a menubar item in a row: its focus bar along its block end; its chevron points down', async () => {
+  it('a menubar item in a row: focused, a solid highlight and no bar; its chevron points down', async () => {
     await menubar(EDITOR);
     byId('file').focus();
-    const bar = getComputedStyle(byId('file'), '::before');
-    await expect(`${bar.content} ${bar.bottom}`).to.equal('"" 0px');
+    await expect(getComputedStyle(byId('file'), '::before').content).to.equal('none');
     const svg = (id: string) =>
       getComputedStyle(byId(id).shadowRoot!.querySelector('[part="submenu-indicator"] svg')!)
         .transform;
@@ -929,6 +928,16 @@ describe('minnow-menubar properties and edges', () => {
 });
 
 describe('minnow-menubar axe, more states', () => {
+  // A focused item eases into its highlight; axe run mid-fade measures blended colors
+  // (CLAUDE.md section 5), so these checks run with motion at 0s.
+  let still: HTMLStyleElement;
+  before(() => {
+    still = document.createElement('style');
+    still.textContent = ':root { --minnow-motion-duration-short: 0s; }';
+    document.head.append(still);
+  });
+  after(() => still.remove());
+
   it('passes with focus in an open submenu', async () => {
     const el = await menubar(EDITOR);
     byId('file').focus();

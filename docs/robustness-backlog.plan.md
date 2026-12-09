@@ -2,7 +2,7 @@
 
 Drafted 2026-12-08. An audit of the 48 component folders in `src/components/`, the shared code in
 `src/internal/`, and the planning docs (`CLAUDE.md`, `docs/backlog.md`,
-`docs/design-system-guide.md`), followed by additions to the backlog. **Approved 2026-12-08:** the component rows are CLAUDE.md
+`docs/guides/design-system-guide.md`), followed by additions to the backlog. **Approved 2026-12-08:** the component rows are CLAUDE.md
 section 9 rows 50–57 (section 7 below); the utilities, Spinbutton amendment, and virtualizer are
 tracked in `docs/backlog.md`.
 

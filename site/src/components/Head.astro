@@ -9,7 +9,7 @@ import Default from '@astrojs/starlight/components/Head.astro';
 <Default />
 
 <script is:inline>
-  // Minnow's dark theme follows the site's light/dark toggle (docs/theming.md, "Dark theme").
+  // Minnow's dark theme follows the site's light/dark toggle (docs/guides/theming.md, "Dark theme").
   // Inline, so components never render light on a dark page while the module loads.
   (() => {
     const root = document.documentElement;
@@ -39,7 +39,9 @@ import Default from '@astrojs/starlight/components/Head.astro';
   // own element, so `from` (which copies textContent) would join the lines into one; innerText
   // keeps the line breaks. It is read again just before each press, in case the block was
   // hidden (no layout, so no line breaks) when the page loaded.
+  // An example's code has its own Copy button in the example's bar (Example.astro).
   for (const frame of document.querySelectorAll<HTMLElement>('.expressive-code .frame')) {
+    if (frame.closest('.minnow-example')) continue;
     const pre = frame.querySelector('pre');
     if (!pre) continue;
 

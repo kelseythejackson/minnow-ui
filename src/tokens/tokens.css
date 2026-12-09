@@ -7,7 +7,7 @@
  * change when a real token source (e.g. Figma Variables) is adopted (docs/decisions.md,
  * decision 6); re-run the contrast checks below whenever a value changes.
  *
- * Tiers (CLAUDE.md section 4, docs/theming.md):
+ * Tiers (CLAUDE.md section 4, docs/guides/theming.md):
  *   Global    raw palette and scales; no meaning. Components never read these.
  *   Semantic  UI roles; always reference a global token.
  *   Component not defined here; read in <name>.styles.ts with a semantic fallback.
@@ -560,7 +560,7 @@
   --minnow-color-action-bg-pressed: var(--minnow-color-green-800);
   --minnow-color-action-fg: var(--minnow-color-gray-0);
 
-  /* Selected item in a list (with the inline-start indicator in action-bg) */
+  /* A selected tint (listbox options); highlighted list items use the action colors */
   --minnow-color-selected-bg: var(--minnow-color-green-100);
   --minnow-color-selected-fg: var(--minnow-color-green-800);
 
@@ -648,7 +648,7 @@
   --minnow-color-action-bg-pressed: var(--minnow-color-green-300);
   --minnow-color-action-fg: var(--minnow-color-gray-950);
 
-  /* Selected item in a list (with the inline-start indicator in action-bg) */
+  /* A selected tint (listbox options); highlighted list items use the action colors */
   --minnow-color-selected-bg: var(--minnow-color-green-900);
   --minnow-color-selected-fg: var(--minnow-color-green-200);
 
@@ -733,7 +733,7 @@
     --minnow-color-action-bg-pressed: var(--minnow-color-green-300);
     --minnow-color-action-fg: var(--minnow-color-gray-950);
 
-    /* Selected item in a list (with the inline-start indicator in action-bg) */
+    /* A selected tint (listbox options); highlighted list items use the action colors */
     --minnow-color-selected-bg: var(--minnow-color-green-900);
     --minnow-color-selected-fg: var(--minnow-color-green-200);
 

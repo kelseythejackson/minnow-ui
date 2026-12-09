@@ -8,6 +8,33 @@ every browser and follows your tokens.
 
 Specification and design decisions: [`meter.spec.md`](./meter.spec.md).
 
+```html
+<!-- example: hero -->
+<section
+  class="mn-stack mn-gap--3 mn-border mn-rounded--md mn-width--full"
+  style="padding: 1rem 1.25rem"
+>
+  <div class="mn-split mn-align--center">
+    <div class="mn-stack mn-gap--1">
+      <strong>Sea Otter</strong>
+      <span class="mn-fg--subtle mn-text--sm">Berth B12 · connected to shore power</span>
+    </div>
+  </div>
+  <div class="mn-grid mn-grid--cols-2 mn-gap--4">
+    <minnow-meter value="0.85" label="Battery"></minnow-meter>
+    <minnow-meter
+      value="92"
+      max="100"
+      low="60"
+      high="85"
+      optimum="20"
+      value-text="92 GB of 100 GB, almost full"
+      label="Storage"
+    ></minnow-meter>
+  </div>
+</section>
+```
+
 ## Usage
 
 With a bundler:
@@ -42,7 +69,19 @@ Every example on this page runs in plain HTML. Set up a test page once, as descr
 
 ```html
 <!-- example: default -->
-<minnow-meter value="0.6" label="Battery"> </minnow-meter>
+<section
+  class="mn-stack mn-gap--3 mn-border mn-rounded--md mn-width--full"
+  style="padding: 1rem 1.25rem"
+>
+  <div class="mn-split mn-align--center">
+    <div class="mn-stack mn-gap--1">
+      <strong>House battery</strong>
+      <span class="mn-fg--subtle mn-text--sm">Sea Otter · last reading 2 min ago</span>
+    </div>
+  </div>
+  <minnow-meter value="0.6" label="Battery"></minnow-meter>
+  <p class="mn-fg--subtle mn-text--sm">About 9 hours left at the current load.</p>
+</section>
 ```
 
 ### Words for the value
@@ -52,8 +91,27 @@ Screen readers usually read a meter's value as a percentage. When words say more
 
 ```html
 <!-- example: value-text -->
-<minnow-meter value="72" max="100" value-text="72 GB of 100 GB used" label="Storage">
-</minnow-meter>
+<section
+  class="mn-stack mn-gap--3 mn-border mn-rounded--md mn-width--full"
+  style="padding: 1rem 1.25rem"
+>
+  <div class="mn-split mn-align--center">
+    <div class="mn-stack mn-gap--1">
+      <strong>Your plan</strong>
+      <span class="mn-fg--subtle mn-text--sm">Harbourline Plus · renews 1 January</span>
+    </div>
+  </div>
+  <minnow-meter
+    value="72"
+    max="100"
+    value-text="72 GB of 100 GB used"
+    label="Storage"
+  ></minnow-meter>
+  <div class="mn-split mn-align--center">
+    <span class="mn-fg--subtle mn-text--sm">28 GB free</span>
+    <minnow-button size="s">Upgrade plan</minnow-button>
+  </div>
+</section>
 ```
 
 ### Good, fair, and poor
@@ -107,18 +165,30 @@ Give the meter a `label` when the text around it already says what it measures.
 
 ```html
 <!-- example: label -->
-<p>
-  Password strength
-  <minnow-meter
-    value="2"
-    max="4"
-    low="2"
-    high="3"
-    optimum="4"
-    label="Password strength"
-    value-text="Fair"
-  ></minnow-meter>
-</p>
+<form
+  class="mn-stack mn-gap--3 mn-align--stretch mn-nowrap mn-border mn-rounded--md mn-width--full"
+  style="padding: 1rem 1.25rem"
+  onsubmit="event.preventDefault()"
+>
+  <strong>Create an account</strong>
+  <minnow-input type="email" name="email" value="ada@example.com" label="Email"></minnow-input>
+  <minnow-input type="password" name="password" value="harbour1" label="Password"></minnow-input>
+  <div class="mn-stack mn-gap--1">
+    <p>Password strength</p>
+    <minnow-meter
+      value="2"
+      max="4"
+      low="2"
+      high="3"
+      optimum="4"
+      label="Password strength"
+      hide-label
+      value-text="Fair"
+    ></minnow-meter>
+    <p class="mn-fg--subtle mn-text--sm">Add a number or a symbol to make it stronger.</p>
+  </div>
+  <div><minnow-button type="submit" variant="primary">Create account</minnow-button></div>
+</form>
 ```
 
 ### Updating the value
@@ -129,9 +199,21 @@ matters, use an [Alert](/components/alert/).
 
 ```html
 <!-- example: update -->
-<minnow-meter id="signal-meter" value="3" max="5" value-text="3 of 5 bars" label="Signal">
-</minnow-meter>
-<minnow-button id="signal-button">Move closer</minnow-button>
+<section
+  class="mn-stack mn-gap--3 mn-border mn-rounded--md mn-width--full"
+  style="padding: 1rem 1.25rem"
+>
+  <div class="mn-split mn-align--center">
+    <div class="mn-stack mn-gap--1">
+      <strong>Shore Wi-Fi</strong>
+      <span class="mn-fg--subtle mn-text--sm">Network: Harbourline-Guest</span>
+    </div>
+  </div>
+  <minnow-meter id="signal-meter" value="3" max="5" value-text="3 of 5 bars" label="Signal">
+  </minnow-meter>
+  <p class="mn-fg--subtle mn-text--sm">Moving nearer the harbour office improves the signal.</p>
+  <div><minnow-button id="signal-button">Move closer</minnow-button></div>
+</section>
 
 <script>
   const signalMeter = document.querySelector('#signal-meter');
@@ -140,17 +222,6 @@ matters, use an [Alert](/components/alert/).
     signalMeter.valueText = `${signalMeter.value} of ${signalMeter.max} bars`;
   });
 </script>
-```
-
-### Right-to-left
-
-The bar fills from the right.
-
-```html
-<!-- example: rtl -->
-<div dir="rtl" lang="ar">
-  <minnow-meter value="0.4" value-text="٤٠٪" label="البطارية"> </minnow-meter>
-</div>
 ```
 
 ### Theming with tokens

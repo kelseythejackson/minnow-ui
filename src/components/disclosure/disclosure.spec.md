@@ -480,7 +480,7 @@ which cannot run screen readers. Every "Actual" and "Result" cell is for the hum
 ### Test page
 
 1. `npm install && npm run build`.
-2. Create `disclosure-example.html` in the repository root from the "Plain HTML setup" page in
+2. Create `demos/disclosure-example.html` from the "Plain HTML setup" page in
    `disclosure.docs.md`, and paste **all** examples from that file into `<main>`, in order.
 3. After the last example, also paste this snippet (test page only: Escape inside its content
    closes it from script, so scenario S10 can check where focus goes):
@@ -498,7 +498,7 @@ which cannot run screen readers. Every "Actual" and "Result" cell is for the hum
    ```
 
 4. `python3 -m http.server 8000` from the repository root; open
-   `http://localhost:8000/disclosure-example.html`.
+   `http://localhost:8000/demos/disclosure-example.html`.
 5. Reload the page before each pairing so every disclosure starts from its default state.
 
 ### How to read "Expected"

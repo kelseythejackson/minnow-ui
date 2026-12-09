@@ -138,6 +138,7 @@ Approved as drafted on 2026-12-01: each decision below is the recommended option
   | `searchCommands`    | Search commands…                                                                   | Command Palette (added 2026-12-08) |
   | `noResults`         | No results                                                                         | Command Palette (added 2026-12-08) |
   | `results`           | `(count) => …` ("No results", "1 result", "5 results")                             | Command Palette (added 2026-12-08) |
+  | `moreControls`      | More controls                                                                      | Toolbar (added 2026-12-08)         |
 
   Functions take the numbers or words they need, so a translation can handle plurals and word
   order (`Intl.PluralRules` is available to them).

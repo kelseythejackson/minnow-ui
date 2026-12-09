@@ -559,7 +559,7 @@ which cannot run screen readers. Every "Actual" and "Result" cell is for the hum
 ### Test page
 
 1. `npm install && npm run build`.
-2. `menu-button-example.html` in the repository root was generated on 2026-11-29 from every
+2. `demos/menu-button-example.html` was generated on 2026-11-29 from every
    example in `menu-button.docs.md`, in order (regenerated 2026-11-29 after the dry run added the
    disabled example). Each example has an `<h2>` label under the page's
    `<h1>`. A "Start here" field at the top gives Tab a fixed starting point, and an "After the
@@ -567,7 +567,7 @@ which cannot run screen readers. Every "Actual" and "Result" cell is for the hum
    build agent couldn't serve this page (local servers are blocked for it), so open it once and
    check that each menu opens; the same examples were checked on the docs site.
 3. `python3 -m http.server 8000` from the repository root; open
-   `http://localhost:8000/menu-button-example.html`.
+   `http://localhost:8000/demos/menu-button-example.html`.
 4. Reload the page before each pairing, so checkbox and radio items start as written.
 
 ### How to read "Expected"
@@ -799,3 +799,11 @@ Approved as drafted on 2026-11-29: each decision below is the recommended option
   every variant and size. The chevron follows the size's text size (12px at `xs` to 20px at
   `xl`); at `m` it keeps `--minnow-control-size`. Unknown values show the default and warn, naming
   `minnow-menu-button`. Recorded as an exception in CLAUDE.md section 6.
+
+## Amendment (2026-12-08): solid highlight, no bar
+
+The focused item is now a solid highlight in the action colors (`--minnow-menu-item-bg-focus` / `-fg-focus` fall back to
+`--minnow-color-action-bg` / `-fg`): 5.5:1 against the surface in the light theme and 7.7:1 in
+dark, so it meets 3:1 and isn't shown by color alone. The bar at the inline-start edge is removed
+(requested by the maintainer), with `--minnow-menu-item-indicator-color` and `-width`, which were public tokens: a breaking change,
+recorded in the changelog. A focused disabled item keeps the disabled text and shows a ring inside its edge in the focus color instead of the highlight. Forced colors are unchanged (Highlight / HighlightText).

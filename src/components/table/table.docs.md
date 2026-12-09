@@ -10,6 +10,52 @@ APG prefers: your `<table>` stays in the page as you wrote it, with all its nati
 
 Specification and design decisions: [`table.spec.md`](./table.spec.md).
 
+```html
+<!-- example: hero -->
+<minnow-table striped>
+  <table>
+    <caption>
+      Tonight’s arrivals
+      <span class="mn-visually-hidden">, column headers with buttons are sortable</span>
+    </caption>
+    <thead>
+      <tr>
+        <th data-sort aria-sort="ascending">Boat</th>
+        <th data-sort>Skipper</th>
+        <th>Berth</th>
+        <th data-sort>Arrives</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">Kittiwake</th>
+        <td>Kai Tanaka</td>
+        <td>D4</td>
+        <td>17:40</td>
+      </tr>
+      <tr>
+        <th scope="row">Morwenna</th>
+        <td>Grace Hopper</td>
+        <td>C12</td>
+        <td>18:15</td>
+      </tr>
+      <tr>
+        <th scope="row">Sea Otter</th>
+        <td>Sam Rivera</td>
+        <td>B12</td>
+        <td>19:05</td>
+      </tr>
+      <tr>
+        <th scope="row">Tern</th>
+        <td>Ada Moreno</td>
+        <td>A3</td>
+        <td>20:30</td>
+      </tr>
+    </tbody>
+  </table>
+</minnow-table>
+```
+
 ## Usage
 
 With a bundler:
@@ -71,40 +117,49 @@ Every example on this page runs in plain HTML. Set up a test page once, as descr
 ### Default
 
 Row headers (`<th scope="row">`) make each row's first cell its title, so screen readers say
-"Ada Lovelace" as people move along the row.
+"Monday to Friday" as people move along the row.
 
 ```html
 <!-- example: default -->
-<minnow-table>
-  <table>
-    <caption>
-      Opening hours
-    </caption>
-    <thead>
-      <tr>
-        <th>Day</th>
-        <th>Opens</th>
-        <th>Closes</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <th scope="row">Monday to Friday</th>
-        <td>9:00</td>
-        <td>17:30</td>
-      </tr>
-      <tr>
-        <th scope="row">Saturday</th>
-        <td>10:00</td>
-        <td>16:00</td>
-      </tr>
-      <tr>
-        <th scope="row">Sunday</th>
-        <td colspan="2">Closed</td>
-      </tr>
-    </tbody>
-  </table>
-</minnow-table>
+<div class="mn-grid mn-grid--cols-2 mn-gap--4 mn-align--start mn-width--full">
+  <div class="mn-stack mn-gap--2">
+    <strong>Harbour office</strong>
+    <span>The Quay, Penzance</span>
+    <span class="mn-fg--subtle mn-text--sm">VHF channel 12</span>
+    <div><minnow-button size="s">Get directions</minnow-button></div>
+  </div>
+  <minnow-table>
+    <table>
+      <caption>
+        Opening hours
+      </caption>
+      <thead>
+        <tr>
+          <th>Day</th>
+          <th>Opens</th>
+          <th>Closes</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Monday to Friday</th>
+          <td>07:00</td>
+          <td>19:00</td>
+        </tr>
+        <tr>
+          <th scope="row">Saturday</th>
+          <td>08:00</td>
+          <td>18:00</td>
+        </tr>
+        <tr>
+          <th scope="row">Sunday</th>
+          <td>09:00</td>
+          <td>16:00</td>
+        </tr>
+      </tbody>
+    </table>
+  </minnow-table>
+</div>
 ```
 
 ### Sortable columns
@@ -120,40 +175,40 @@ explains the buttons once, here as visually hidden text.
 <minnow-table>
   <table>
     <caption>
-      Team
+      Berth rates
       <span class="mn-visually-hidden">, column headers with buttons are sortable</span>
     </caption>
     <thead>
       <tr>
-        <th data-sort>Name</th>
-        <th>Role</th>
-        <th data-sort="number">Age</th>
-        <th data-sort="number">Salary</th>
+        <th data-sort>Pontoon</th>
+        <th data-sort="number">Max length</th>
+        <th data-sort="number" aria-sort="descending">Nightly</th>
+        <th data-sort="number">Weekly</th>
       </tr>
     </thead>
     <tbody>
       <tr>
-        <th scope="row">Ada Lovelace</th>
-        <td>Engineer</td>
-        <td>36</td>
-        <td data-sort-value="125000">$125k</td>
+        <th scope="row">C (shore power)</th>
+        <td data-sort-value="14">14 m</td>
+        <td data-sort-value="120">$120</td>
+        <td data-sort-value="720">$720</td>
       </tr>
       <tr>
-        <th scope="row">Grace Hopper</th>
-        <td>Admiral</td>
-        <td>85</td>
-        <td data-sort-value="98000">$98k</td>
+        <th scope="row">B</th>
+        <td data-sort-value="12">12 m</td>
+        <td data-sort-value="95">$95</td>
+        <td data-sort-value="570">$570</td>
       </tr>
       <tr>
-        <th scope="row">Katherine Johnson</th>
-        <td>Mathematician</td>
-        <td>101</td>
-        <td data-sort-value="132000">$132k</td>
+        <th scope="row">A (visitors)</th>
+        <td data-sort-value="10">10 m</td>
+        <td data-sort-value="80">$80</td>
+        <td data-sort-value="480">$480</td>
       </tr>
       <tr>
-        <th scope="row">Alan Turing</th>
-        <td>Researcher</td>
-        <td>41</td>
+        <th scope="row">D (day boats)</th>
+        <td data-sort-value="8">8 m</td>
+        <td data-sort-value="45">$45</td>
         <td></td>
       </tr>
     </tbody>
@@ -216,45 +271,67 @@ own).
 
 ```html
 <!-- example: wide -->
-<div style="max-inline-size: 22rem">
+<div
+  class="mn-stack mn-gap--2 mn-border mn-rounded--md"
+  style="inline-size: 18rem; max-inline-size: 100%; padding: 1rem"
+>
+  <strong>Harbourline</strong>
   <minnow-table>
     <table>
       <caption>
-        Monthly visitors
+        Visitor nights
       </caption>
       <thead>
         <tr>
-          <th>Site</th>
+          <th>Pontoon</th>
           <th>Jan</th>
           <th>Feb</th>
           <th>Mar</th>
           <th>Apr</th>
           <th>May</th>
           <th>Jun</th>
+          <th>Jul</th>
+          <th>Aug</th>
         </tr>
       </thead>
       <tbody>
         <tr>
-          <th scope="row">Docs</th>
-          <td>12,400</td>
-          <td>13,100</td>
-          <td>15,800</td>
-          <td>14,200</td>
-          <td>16,900</td>
-          <td>18,300</td>
+          <th scope="row">A</th>
+          <td>120</td>
+          <td>140</td>
+          <td>210</td>
+          <td>380</td>
+          <td>520</td>
+          <td>690</td>
+          <td>820</td>
+          <td>910</td>
         </tr>
         <tr>
-          <th scope="row">Blog</th>
-          <td>3,100</td>
-          <td>2,900</td>
-          <td>3,600</td>
-          <td>4,000</td>
-          <td>3,800</td>
-          <td>4,400</td>
+          <th scope="row">B</th>
+          <td>90</td>
+          <td>105</td>
+          <td>160</td>
+          <td>290</td>
+          <td>410</td>
+          <td>560</td>
+          <td>700</td>
+          <td>760</td>
+        </tr>
+        <tr>
+          <th scope="row">C</th>
+          <td>60</td>
+          <td>72</td>
+          <td>110</td>
+          <td>230</td>
+          <td>360</td>
+          <td>480</td>
+          <td>610</td>
+          <td>650</td>
         </tr>
       </tbody>
     </table>
   </minnow-table>
+  <p class="mn-fg--subtle mn-text--sm">Scroll the table sideways for more months.</p>
 </div>
 ```
 
@@ -268,95 +345,112 @@ stays in view.
 <minnow-table sticky-header striped>
   <table>
     <caption>
-      Elements
+      Vessel register
     </caption>
     <thead>
       <tr>
         <th data-sort="number">No.</th>
         <th data-sort>Name</th>
-        <th>Symbol</th>
+        <th>Type</th>
+        <th data-sort="number">Length</th>
       </tr>
     </thead>
     <tbody>
       <tr>
-        <td>1</td>
-        <th scope="row">Hydrogen</th>
-        <td>H</td>
+        <td>101</td>
+        <th scope="row">Kittiwake</th>
+        <td>Day boat</td>
+        <td data-sort-value="8">8 m</td>
       </tr>
       <tr>
-        <td>2</td>
-        <th scope="row">Helium</th>
-        <td>He</td>
+        <td>102</td>
+        <th scope="row">Morwenna</th>
+        <td>Ketch</td>
+        <td data-sort-value="14">14 m</td>
       </tr>
       <tr>
-        <td>3</td>
-        <th scope="row">Lithium</th>
-        <td>Li</td>
+        <td>103</td>
+        <th scope="row">Sea Otter</th>
+        <td>Sloop</td>
+        <td data-sort-value="10">10 m</td>
       </tr>
       <tr>
-        <td>4</td>
-        <th scope="row">Beryllium</th>
-        <td>Be</td>
+        <td>104</td>
+        <th scope="row">Tern</th>
+        <td>Motor launch</td>
+        <td data-sort-value="9">9 m</td>
       </tr>
       <tr>
-        <td>5</td>
-        <th scope="row">Boron</th>
-        <td>B</td>
+        <td>105</td>
+        <th scope="row">Curlew</th>
+        <td>Cutter</td>
+        <td data-sort-value="11">11 m</td>
       </tr>
       <tr>
-        <td>6</td>
-        <th scope="row">Carbon</th>
-        <td>C</td>
+        <td>106</td>
+        <th scope="row">Gannet</th>
+        <td>Sloop</td>
+        <td data-sort-value="9">9 m</td>
       </tr>
       <tr>
-        <td>7</td>
-        <th scope="row">Nitrogen</th>
-        <td>N</td>
+        <td>107</td>
+        <th scope="row">Puffin</th>
+        <td>Dinghy</td>
+        <td data-sort-value="6">6 m</td>
       </tr>
       <tr>
-        <td>8</td>
-        <th scope="row">Oxygen</th>
-        <td>O</td>
+        <td>108</td>
+        <th scope="row">Bluefin</th>
+        <td>Motor boat</td>
+        <td data-sort-value="12">12 m</td>
       </tr>
       <tr>
-        <td>9</td>
-        <th scope="row">Fluorine</th>
-        <td>F</td>
+        <td>109</td>
+        <th scope="row">Shearwater</th>
+        <td>Yawl</td>
+        <td data-sort-value="13">13 m</td>
       </tr>
       <tr>
-        <td>10</td>
-        <th scope="row">Neon</th>
-        <td>Ne</td>
+        <td>110</td>
+        <th scope="row">Merlin</th>
+        <td>Sloop</td>
+        <td data-sort-value="10">10 m</td>
       </tr>
       <tr>
-        <td>11</td>
-        <th scope="row">Sodium</th>
-        <td>Na</td>
+        <td>111</td>
+        <th scope="row">Petrel</th>
+        <td>Day boat</td>
+        <td data-sort-value="7">7 m</td>
       </tr>
       <tr>
-        <td>12</td>
-        <th scope="row">Magnesium</th>
-        <td>Mg</td>
+        <td>112</td>
+        <th scope="row">Fulmar</th>
+        <td>Ketch</td>
+        <td data-sort-value="15">15 m</td>
       </tr>
       <tr>
-        <td>13</td>
-        <th scope="row">Aluminium</th>
-        <td>Al</td>
+        <td>113</td>
+        <th scope="row">Dunlin</th>
+        <td>Dinghy</td>
+        <td data-sort-value="5">5 m</td>
       </tr>
       <tr>
-        <td>14</td>
-        <th scope="row">Silicon</th>
-        <td>Si</td>
+        <td>114</td>
+        <th scope="row">Osprey</th>
+        <td>Cutter</td>
+        <td data-sort-value="12">12 m</td>
       </tr>
       <tr>
-        <td>15</td>
-        <th scope="row">Phosphorus</th>
-        <td>P</td>
+        <td>115</td>
+        <th scope="row">Razorbill</th>
+        <td>Motor launch</td>
+        <td data-sort-value="9">9 m</td>
       </tr>
       <tr>
-        <td>16</td>
-        <th scope="row">Sulfur</th>
-        <td>S</td>
+        <td>116</td>
+        <th scope="row">Skua</th>
+        <td>Sloop</td>
+        <td data-sort-value="11">11 m</td>
       </tr>
     </tbody>
   </table>
@@ -468,9 +562,9 @@ screen reader users "Sorted by Age, ascending". Change its words with `sortForma
 </script>
 ```
 
-### Another language, right-to-left
+### Another language
 
-Text sorts in the table's language (`lang`), and the layout follows `dir`. Translate the status
+Text sorts in the table's language (`lang`). Translate the status
 for every table with the `sortedBy` term ([Translating Minnow](/localization/)), or for one
 with `sortFormatter`.
 

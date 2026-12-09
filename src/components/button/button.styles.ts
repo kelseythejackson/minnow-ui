@@ -33,6 +33,9 @@ export const styles = css`
     --_minnow-button-tone-bg-hover: var(--minnow-color-neutral-solid-bg-hover);
     --_minnow-button-tone-bg-pressed: var(--minnow-color-neutral-solid-bg-pressed);
     --_minnow-button-tone-fg: var(--minnow-color-neutral-solid-fg);
+    /* Pressed toggle text and the :active fill: the variant's, unless the quiet look sets them. */
+    --_minnow-button-tone-fg-pressed: var(--minnow-button-fg, var(--_minnow-button-tone-fg));
+    --_minnow-button-tone-bg-active: var(--_minnow-button-tone-bg-pressed);
     --_minnow-button-size-block: var(--minnow-size-control-min);
     --_minnow-button-size-padding-inline: var(--minnow-space-4);
     --_minnow-button-size-padding-block: var(--minnow-space-1);
@@ -67,6 +70,22 @@ export const styles = css`
     --_minnow-button-tone-bg-hover: var(--minnow-color-danger-solid-bg-hover);
     --_minnow-button-tone-bg-pressed: var(--minnow-color-danger-solid-bg-pressed);
     --_minnow-button-tone-fg: var(--minnow-color-danger-solid-fg);
+  }
+
+  /*
+   * Quiet (toolbar.spec.md decision M): a button with no variant inside a <minnow-toolbar> (the
+   * toolbar hook sets :state(in-toolbar)). No fill at rest, the hover background on hover, a
+   * pressed toggle in the solid action colors (decision N), icons in the subtle text color. An
+   * explicit variant keeps its own look. Declared before the sizes so a size attribute wins.
+   */
+  :host(:state(in-toolbar):not([variant])) {
+    --_minnow-button-tone-bg: transparent;
+    --_minnow-button-tone-bg-hover: var(--minnow-color-surface-hover);
+    --_minnow-button-tone-bg-active: var(--minnow-color-border-subtle);
+    --_minnow-button-tone-bg-pressed: var(--minnow-color-action-bg);
+    --_minnow-button-tone-fg: var(--minnow-color-text);
+    --_minnow-button-tone-fg-pressed: var(--minnow-color-action-fg);
+    --_minnow-button-size-padding-inline: var(--minnow-space-3);
   }
 
   :host([size='xs']) {
@@ -160,7 +179,7 @@ export const styles = css`
   }
 
   [part='base']:active {
-    background-color: var(--minnow-button-bg-active, var(--_minnow-button-tone-bg-pressed));
+    background-color: var(--minnow-button-bg-active, var(--_minnow-button-tone-bg-active));
     box-shadow: var(--minnow-button-shadow-active, none);
   }
 
@@ -170,6 +189,20 @@ export const styles = css`
     border-color: var(--minnow-button-border-color-pressed, var(--_minnow-button-tone-fg));
     background-color: var(--minnow-button-bg-pressed, var(--_minnow-button-tone-bg-pressed));
     box-shadow: var(--minnow-button-shadow-active, none);
+    color: var(--minnow-button-fg-pressed, var(--_minnow-button-tone-fg-pressed));
+  }
+
+  /* A quiet pressed toggle is a solid fill: its ring is the fill's own color (no inner ring). */
+  :host(:state(in-toolbar):not([variant])[toggle][pressed]) [part='base'] {
+    border-color: var(--minnow-button-border-color-pressed, var(--_minnow-button-tone-bg-pressed));
+  }
+
+  /* Quiet icons (the start and end slots) are the subtle text color, except on a pressed fill and
+     when disabled, where they follow the text. */
+  :host(:state(in-toolbar):not([variant]):not([toggle][pressed]))
+    [part='base']:not(:disabled)
+    :is([part='start'], [part='end']) {
+    color: var(--minnow-color-text-subtle);
   }
 
   /* Focus: replace the UA ring only where a visible replacement is drawn (CLAUDE.md 3.5). */
@@ -222,6 +255,12 @@ export const styles = css`
     :host([toggle][pressed]) {
       --minnow-button-bg-pressed: Highlight;
       --minnow-button-fg: HighlightText;
+      --minnow-button-fg-pressed: HighlightText;
+    }
+
+    /* Quiet icons follow the forced text color. */
+    :host(:state(in-toolbar)) [part='base'] :is([part='start'], [part='end']) {
+      color: inherit;
     }
   }
 `;

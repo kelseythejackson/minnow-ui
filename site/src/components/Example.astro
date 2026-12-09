@@ -1,8 +1,9 @@
 ---
 /**
  * A live example: renders the example's HTML (including its inline scripts) on a Minnow
- * surface. The source is shown by the code block that follows it on the page, which the
- * canvas joins visually.
+ * surface, then a bar with the example's "Code" disclosure (the slot: a closed
+ * <minnow-disclosure> around the highlighted source, written by sync-content.mjs), a
+ * right-to-left switch for the canvas, and a button that copies the source.
  *
  * The canvas uses Minnow's surface tokens, which follow the site theme through
  * `data-minnow-theme` (set in Head.astro), so component contrast is the verified light or dark
@@ -20,9 +21,41 @@ interface Props {
 const { name, code, layout } = Astro.props;
 ---
 
-<div class="minnow-example not-content" role="group" aria-label="Live example" data-example={name}>
+<div class="minnow-example" data-example={name}>
   <div
-    class:list={['minnow-example__canvas', layout && `minnow-example__canvas--${layout}`]}
+    class:list={['minnow-example__canvas', 'not-content', layout && `minnow-example__canvas--${layout}`]}
+    role="group"
+    aria-label="Live example"
     set:html={code}
   />
+  <div class="minnow-example__bar">
+    <slot />
+    <div class="minnow-example__tools not-content">
+      <minnow-button
+        class="minnow-example__tool"
+        toggle
+        size="s"
+        label="Right to left"
+        data-example-dir
+      >
+        <minnow-icon name="arrow-start"></minnow-icon>
+      </minnow-button>
+      <minnow-copy-button class="minnow-example__tool" value={code}>
+        Copy<span class="mn-visually-hidden"> code</span>
+      </minnow-copy-button>
+    </div>
+  </div>
 </div>
+
+<script>
+  // The right-to-left switch sets `dir` on its example's canvas, so every component in it
+  // follows (start and end swap, arrows mirror), and takes it off again.
+  document.addEventListener('minnow-toggle', (event) => {
+    const button = event.target as HTMLElement & { pressed: boolean };
+    if (!button.matches?.('[data-example-dir]')) return;
+    const canvas = button.closest('.minnow-example')?.querySelector('.minnow-example__canvas');
+    if (!canvas) return;
+    if (button.pressed) canvas.setAttribute('dir', 'rtl');
+    else canvas.removeAttribute('dir');
+  });
+</script>

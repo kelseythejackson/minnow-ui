@@ -280,8 +280,8 @@ export const commandPaletteStyles = [tokens, textFieldStyles, own];
 /**
  * Styles for minnow-command-palette-item: Combobox's option (visual spec, assumption 5) with the
  * item's slots. At least 24px tall; the `start` icon, then the name with the description under
- * it, then the `end` hint at the inline end, vertically centered. Active: a tinted background, the
- * selected text color, and a bar at the inline-start edge (not color alone). Hover (on devices
+ * it, then the `end` hint at the inline end, vertically centered. Active: a solid highlight in
+ * the action colors, 3:1 or more against the list (not color alone). Hover (on devices
  * that hover) outlines an enabled item in the field's edge color without moving the active item.
  * Disabled items use the disabled color. Filtered-out items leave the layout and the tree.
  *
@@ -292,7 +292,7 @@ export const commandPaletteStyles = [tokens, textFieldStyles, own];
  */
 export const itemStyles = css`
   :host {
-    --_fg-active: var(--minnow-command-palette-item-fg-active, var(--minnow-color-selected-fg));
+    --_fg-active: var(--minnow-command-palette-item-fg-active, var(--minnow-color-action-fg));
     --_secondary-fg: var(
       --minnow-command-palette-item-description-fg,
       var(--minnow-color-text-subtle)
@@ -365,23 +365,15 @@ export const itemStyles = css`
     }
   }
 
-  :host(:state(active)) [part='base'] {
-    background-color: var(--minnow-command-palette-item-bg-active, var(--minnow-color-selected-bg));
-    color: var(--_fg-active);
+  /* The active item: a solid highlight in the action colors, 3:1 or more against the list; its
+     description and shortcut hint take the highlight's text color. */
+  :host(:state(active)) {
+    --_secondary-fg: var(--_fg-active);
   }
 
-  /* The bar: inset from the item's block edges, rounded, at the inline start. */
-  :host(:state(active)) [part='base']::before {
-    content: '';
-    position: absolute;
-    inset-block: var(--minnow-space-2);
-    inset-inline-start: var(--minnow-space-0);
-    inline-size: var(--minnow-command-palette-item-indicator-width, var(--minnow-indicator-width));
-    border-radius: var(--minnow-radius-full);
-    background-color: var(
-      --minnow-command-palette-item-indicator-color,
-      var(--minnow-color-action-bg)
-    );
+  :host(:state(active)) [part='base'] {
+    background-color: var(--minnow-command-palette-item-bg-active, var(--minnow-color-action-bg));
+    color: var(--_fg-active);
   }
 
   :host(:state(disabled)) {
@@ -393,11 +385,18 @@ export const itemStyles = css`
     cursor: default;
   }
 
+  /* An active disabled item keeps the disabled text, so it still reads as unavailable, and shows
+     it is active with a ring inside its edge instead of the highlight. */
+  :host(:state(active):state(disabled)) [part='base'] {
+    background-color: transparent;
+    outline: var(--minnow-focus-ring-width) solid var(--minnow-focus-ring-color);
+    outline-offset: calc(-1 * var(--minnow-focus-ring-width));
+  }
+
   @media (forced-colors: active) {
     :host {
       --minnow-command-palette-item-bg-active: Highlight;
       --minnow-command-palette-item-fg-active: HighlightText;
-      --minnow-command-palette-item-indicator-color: HighlightText;
       --minnow-command-palette-item-description-fg: CanvasText;
       --_fg-disabled: GrayText;
     }

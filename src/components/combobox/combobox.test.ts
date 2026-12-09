@@ -980,7 +980,7 @@ describe('minnow-combobox styling', () => {
     await expect(box.height <= 320 + 1 && lb.scrollHeight > lb.clientHeight).to.equal(true);
   });
 
-  it('options: at least 24px tall; the active one tinted with a bar at inline-start, 4.5:1, in light and dark', async () => {
+  it('options: at least 24px tall; the active one a solid highlight, 3:1 against the list and 4.5:1 text, in light and dark', async () => {
     for (const scheme of ['light', 'dark'] as const) {
       await emulateMedia({ colorScheme: scheme });
       const el = await combobox(LIST());
@@ -992,11 +992,12 @@ describe('minnow-combobox styling', () => {
       const active = parts(el, 'option-active')[0];
       const cs = getComputedStyle(active);
       await expect(cs.backgroundColor, scheme).to.equal(
-        resolveColor('var(--minnow-color-selected-bg)'),
+        resolveColor('var(--minnow-color-action-bg)'),
       );
       await expect(contrast(cs.color, cs.backgroundColor) >= 4.5, scheme).to.equal(true);
-      const bar = getComputedStyle(active, '::before');
-      await expect(`${bar.position} ${bar.insetInlineStart}`, scheme).to.equal('absolute 0px');
+      const listBg = getComputedStyle(part(el, 'listbox')).backgroundColor;
+      await expect(contrast(cs.backgroundColor, listBg) >= 3, scheme).to.equal(true);
+      await expect(getComputedStyle(active, '::before').content, scheme).to.equal('none');
       el.hide();
       await el.updateComplete;
     }
@@ -1029,7 +1030,7 @@ describe('minnow-combobox styling', () => {
     await expect(getComputedStyle(part(el, 'field')).outlineStyle).to.equal('solid');
   });
 
-  it('right-to-left: the Open button on the left, the active bar on the right', async () => {
+  it('right-to-left: the Open button on the left', async () => {
     const el = await combobox(LIST());
     el.dir = 'rtl';
     el.show();
@@ -1037,10 +1038,6 @@ describe('minnow-combobox styling', () => {
     const b = part(el, 'button').getBoundingClientRect();
     const input = part(el, 'input').getBoundingClientRect();
     await expect(b.right <= input.left + 1).to.equal(true);
-    const active = parts(el, 'option-active')[0];
-    const bar = getComputedStyle(active, '::before');
-    await expect(bar.insetInlineStart).to.equal('0px');
-    await expect(Math.round(Number.parseFloat(bar.right))).to.equal(0);
   });
 
   it('reduced motion: the field edge doesn’t ease; options never animate', async () => {

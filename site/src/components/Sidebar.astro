@@ -15,7 +15,6 @@
  */
 import Search from 'virtual:starlight/components/Search';
 import MobileMenuFooter from 'virtual:starlight/components/MobileMenuFooter';
-import { Badge } from '@astrojs/starlight/components';
 import { currentSection, repository, sections } from '../data/nav.mjs';
 
 const { sidebar } = Astro.locals.starlightRoute;
@@ -135,7 +134,9 @@ const iconFor = (label: string) =>
                 aria-current={link.isCurrent ? 'page' : undefined}
               >
                 {link.label}
-                {link.badge && <Badge variant={link.badge.variant} text={link.badge.text} />}
+                {link.badge && (
+                  <minnow-badge label={`${link.badge.text} components`}>{link.badge.text}</minnow-badge>
+                )}
               </a>
             </li>
           ))}

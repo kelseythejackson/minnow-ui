@@ -512,7 +512,7 @@ Checks run:
 | Every APG key is implemented and tested                                             | Met             | Enter and Tab are the native link's, tested with real keys against a native baseline. Shift + F10 opens the browser's menu, which tests can't reach: Stage 9                                    |
 | Focus is visible, never lost, and restored where required                           | Met             | The focus ring (tested, with contrast); focus stays on the link while Minnow writes to it. Nothing opens or closes                                                                              |
 | axe passes for every state and variant in Chromium, Firefox, WebKit                 | Met             | 2 axe runs covering plain, new tab, external, download, current, right-to-left, `auto`, overridden labels, an author's `aria-current`, and no link                                              |
-| Screen reader results recorded for the full matrix                                  | **Open**        | Stage 9: the plan and `link-example.html` are ready, and every result cell is empty. The pass settles the hint in links lists, visited announcements, and `aria-current` from `auto`            |
+| Screen reader results recorded for the full matrix                                  | **Open**        | Stage 9: the plan and `demos/link-example.html` are ready, and every result cell is empty. The pass settles the hint in links lists, visited announcements, and `aria-current` from `auto`      |
 | Only tokens in styles; parts documented; forced colors, RTL, reduced motion checked | Met             | 12 `--minnow-link-*` tokens and 2 new semantic tokens, documented and matching the styles; 1 part; forced colors and RTL tested; nothing animates                                               |
 | Works in plain HTML with no framework; form behavior tested                         | Met             | Not form-associated. The examples run in plain HTML, and the link works before (or without) JavaScript (measured in Stage 1; the no-JavaScript check is in Stage 9)                             |
 | JSDoc complete; manifest regenerated; docs page has examples for all states         | Met             | Nothing undocumented in the manifest; 8 examples cover every hint, the current page, translated labels, RTL, and tokens, plus a router snippet                                                  |
@@ -546,15 +546,15 @@ which cannot run screen readers. Every "Actual" and "Result" cell is for the hum
 
 1. `npm install && npm run build` (the page loads `dist/index.js`; `dist/` was rebuilt
    2026-12-01 and exports Link).
-2. `link-example.html` in the repository root was generated on 2026-12-01 from the 8 examples in
+2. `demos/link-example.html` was generated on 2026-12-01 from the 8 examples in
    `link.docs.md`, in order (`gen-link-page.py` in the session scratchpad). One change from the
-   docs: in "current", the "Link" item points at `/link-example.html`, so `current="auto"` marks
+   docs: in "current", the "Link" item points at `/demos/link-example.html`, so `current="auto"` marks
    it on the test page as it does on the docs site. Each example has an `<h2>` label; "Start here"
    and "End here" fields give Tab fixed points. The build agent couldn't serve this page (local
    servers are blocked for it), so open it once and check that the links show their icons; the
    same examples were checked on the docs site.
 3. `python3 -m http.server 8000` from the repository root; open
-   `http://localhost:8000/link-example.html` (on iOS, the computer's LAN address).
+   `http://localhost:8000/demos/link-example.html` (on iOS, the computer's LAN address).
 4. Reload the page before each pairing. Links to other sites open real pages: use the browser's
    Back button, or close the new tab.
 

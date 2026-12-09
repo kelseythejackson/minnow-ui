@@ -10,6 +10,34 @@ the end, and you append the next cards.
 
 Specification and design decisions: [`feed.spec.md`](./feed.spec.md).
 
+```html
+<!-- example: hero -->
+<div class="mn-stack mn-width--full">
+  <h3 id="hero-feed-title">Community posts</h3>
+  <minnow-feed labelledby="hero-feed-title" complete>
+    <minnow-card>
+      <div class="mn-cluster mn-gap--2 mn-align--center">
+        <minnow-avatar initials="GH"></minnow-avatar>
+        <span>Grace Hopper</span>
+        <span class="mn-fg--subtle mn-text--sm">2 h</span>
+      </div>
+      <h4 slot="heading">Our first catch from the new pontoon</h4>
+      <p>Two mackerel and a lot of seaweed. The new lights make night fishing easy.</p>
+    </minnow-card>
+    <minnow-card>
+      <div class="mn-cluster mn-gap--2 mn-align--center">
+        <minnow-avatar initials="SR"></minnow-avatar>
+        <span>Sam Rivera</span>
+        <span class="mn-fg--subtle mn-text--sm">Yesterday</span>
+      </div>
+      <h4 slot="heading">Lost and found: blue boat hook</h4>
+      <p>Left on pontoon C near berth 12. It is in the harbour office.</p>
+    </minnow-card>
+  </minnow-feed>
+  <p class="mn-fg--subtle mn-text--sm">You’re all caught up.</p>
+</div>
+```
+
 ## Usage
 
 With a bundler:
@@ -51,23 +79,28 @@ Every example on this page runs in plain HTML. Set up a test page once, as descr
 
 ```html
 <!-- example: default -->
-<div>
-  <h3 id="feed-default-title" style="margin: 0 0 1rem">Restaurant reviews</h3>
+<div class="mn-stack mn-width--full">
+  <h3 id="feed-default-title">Reviews of Penzance Harbour</h3>
   <minnow-feed labelledby="feed-default-title" complete>
     <minnow-card>
-      <h4 slot="heading">Trattoria Nonna</h4>
-      <p>Crisp crust, slow service, worth the wait.</p>
-      <minnow-button slot="actions">Save</minnow-button>
+      <div class="mn-cluster mn-gap--2 mn-align--center">
+        <minnow-avatar initials="AM"></minnow-avatar>
+        <span>Ada Moreno</span>
+        <span class="mn-fg--subtle mn-text--sm">3 December</span>
+      </div>
+      <h4 slot="heading">Friendly and well run</h4>
+      <p aria-label="5 out of 5 stars">★★★★★</p>
+      <p>Helpful staff on the radio, and clean showers.</p>
     </minnow-card>
     <minnow-card>
-      <h4 slot="heading">Pho Saigon</h4>
-      <p>Bright broth and a short queue at lunch.</p>
-      <minnow-button slot="actions">Save</minnow-button>
-    </minnow-card>
-    <minnow-card>
-      <h4 slot="heading">The Green Fork</h4>
-      <p>Seasonal plates; book ahead on weekends.</p>
-      <minnow-button slot="actions">Save</minnow-button>
+      <div class="mn-cluster mn-gap--2 mn-align--center">
+        <minnow-avatar initials="KT"></minnow-avatar>
+        <span>Kai Tanaka</span>
+        <span class="mn-fg--subtle mn-text--sm">28 November</span>
+      </div>
+      <h4 slot="heading">Busy in August</h4>
+      <p aria-label="4 out of 5 stars">★★★★☆</p>
+      <p>Book early; the visitor pontoon fills by noon.</p>
     </minnow-card>
   </minnow-feed>
 </div>
@@ -85,41 +118,68 @@ the page after it can always be reached.
 
 ```html
 <!-- example: loading -->
-<div class="mn-stack">
-  <h3 id="feed-loading-title" style="margin: 0">Latest posts</h3>
+<div class="mn-stack mn-width--full">
+  <h3 id="feed-loading-title">Latest posts</h3>
   <minnow-feed id="post-feed" labelledby="feed-loading-title" load-threshold="1">
-    <minnow-card
-      ><h4 slot="heading">Post 1</h4>
-      <p>The first post.</p></minnow-card
-    >
-    <minnow-card
-      ><h4 slot="heading">Post 2</h4>
-      <p>The second post.</p></minnow-card
-    >
+    <minnow-card>
+      <div class="mn-cluster mn-gap--2 mn-align--center">
+        <minnow-avatar initials="GH"></minnow-avatar>
+        <span>Grace Hopper</span>
+        <span class="mn-fg--subtle mn-text--sm">2 h</span>
+      </div>
+      <h4 slot="heading">Lamp posts fixed on pontoon C</h4>
+      <p>The night watch says all six are working again.</p>
+    </minnow-card>
+    <minnow-card>
+      <div class="mn-cluster mn-gap--2 mn-align--center">
+        <minnow-avatar initials="SR"></minnow-avatar>
+        <span>Sam Rivera</span>
+        <span class="mn-fg--subtle mn-text--sm">5 h</span>
+      </div>
+      <h4 slot="heading">Crane bookings open</h4>
+      <p>Book a winter lift-out from the harbour office.</p>
+    </minnow-card>
   </minnow-feed>
-  <p id="post-status" role="status" style="margin: 0"></p>
-  <minnow-button id="post-more">Load more</minnow-button>
+  <p id="post-status" role="status" class="mn-fg--subtle mn-text--sm"></p>
+  <div><minnow-button id="post-more">Load more</minnow-button></div>
 </div>
 
 <script>
   const postFeed = document.querySelector('#post-feed');
   const postStatus = document.querySelector('#post-status');
   const postMore = document.querySelector('#post-more');
-  const lastPost = 8;
+  const morePosts = [
+    [
+      'AM',
+      'Ada Moreno',
+      'Yesterday',
+      'Visitor pontoon full on Saturday',
+      'Raft up on the outer wall.',
+    ],
+    ['KT', 'Kai Tanaka', 'Yesterday', 'Fuel dock hours', 'Open 07:00 to 19:00 all winter.'],
+    ['GH', 'Grace Hopper', '2 days', 'Seal in the inner basin', 'Please keep dogs on a lead.'],
+    ['SR', 'Sam Rivera', '3 days', 'New showers open', 'By the harbour office, code at the desk.'],
+  ];
 
   async function loadPosts() {
     if (postFeed.busy || postFeed.complete) return;
     postStatus.textContent = 'Loading more posts…';
     await postFeed.updateArticles(async () => {
       await new Promise((resolve) => setTimeout(resolve, 600)); // a stand-in for fetch()
-      const from = postFeed.articles.length + 1;
-      for (let n = from; n < from + 2 && n <= lastPost; n++) {
+      for (const [initials, name, when, title, text] of morePosts.splice(0, 2)) {
         const card = document.createElement('minnow-card');
-        card.innerHTML = `<h4 slot="heading">Post ${n}</h4><p>Post number ${n}.</p>`;
+        card.innerHTML = `
+          <div class="mn-cluster mn-gap--2 mn-align--center">
+            <minnow-avatar initials="${initials}"></minnow-avatar>
+            <span>${name}</span>
+            <span class="mn-fg--subtle mn-text--sm">${when}</span>
+          </div>
+          <h4 slot="heading">${title}</h4>
+          <p>${text}</p>`;
         postFeed.append(card);
       }
     });
-    postFeed.complete = postFeed.articles.length >= lastPost;
+    postFeed.complete = morePosts.length === 0;
     postStatus.textContent = postFeed.complete ? 'All posts loaded.' : '';
     if (postFeed.complete && document.activeElement === postMore) {
       postFeed.articles.at(-1).focus(); // don't lose focus when the button goes away
@@ -145,35 +205,33 @@ even before they've all loaded. Without it, the count is unknown until `complete
 
 ```html
 <!-- example: total -->
-<div>
+<div class="mn-stack mn-width--full">
+  <minnow-input
+    type="search"
+    label="Search the harbour"
+    hide-label
+    value="winter berth"
+  ></minnow-input>
+  <p class="mn-fg--subtle mn-text--sm">120 results</p>
   <minnow-feed label="Search results" total="120">
-    <minnow-card
-      ><h4 slot="heading">Result 1</h4>
-      <p>The best match.</p></minnow-card
-    >
-    <minnow-card
-      ><h4 slot="heading">Result 2</h4>
-      <p>Also relevant.</p></minnow-card
-    >
-  </minnow-feed>
-</div>
-```
-
-### Right-to-left
-
-```html
-<!-- example: rtl -->
-<div dir="rtl" lang="ar">
-  <h3 id="feed-rtl-title" style="margin: 0 0 1rem">مراجعات المطاعم</h3>
-  <minnow-feed labelledby="feed-rtl-title" complete>
-    <minnow-card
-      ><h4 slot="heading">مطعم البحر</h4>
-      <p>سمك طازج وخدمة سريعة.</p></minnow-card
-    >
-    <minnow-card
-      ><h4 slot="heading">بيت الشاي</h4>
-      <p>مكان هادئ للقراءة.</p></minnow-card
-    >
+    <minnow-card>
+      <div class="mn-cluster mn-gap--2 mn-align--center">
+        <minnow-avatar initials="HO"></minnow-avatar>
+        <span>Harbour office</span>
+        <span class="mn-fg--subtle mn-text--sm">Guide</span>
+      </div>
+      <h4 slot="heading">Winter berthing rates</h4>
+      <p>Lower nightly prices from 1 November to 31 March.</p>
+    </minnow-card>
+    <minnow-card>
+      <div class="mn-cluster mn-gap--2 mn-align--center">
+        <minnow-avatar initials="HO"></minnow-avatar>
+        <span>Harbour office</span>
+        <span class="mn-fg--subtle mn-text--sm">Guide</span>
+      </div>
+      <h4 slot="heading">Lifting out for the winter</h4>
+      <p>Book the crane two weeks ahead.</p>
+    </minnow-card>
   </minnow-feed>
 </div>
 ```

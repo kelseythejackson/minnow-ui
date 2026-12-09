@@ -1,6 +1,6 @@
 # `minnow-input` specification
 
-**Status:** Stage 8 done 2026-11-29; Stage 9 plan and test page ready (`input-example.html`), manual pass next
+**Status:** Stage 8 done 2026-11-29; Stage 9 plan and test page ready (`demos/input-example.html`), manual pass next
 **Approval:** Kelsey Jackson, 2026-11-29, in chat: "Approve as drafted" (decisions A–M, each
 the recommended option). Earlier the same day: the CLAUDE.md section 1 exception (Input) and
 section 9 row 15 ("Apply and start Stage 1"), and the scope, single-line text types only.
@@ -447,7 +447,7 @@ section 7). It runs the section 8 checklist early, to find gaps before the revie
 | Every APG key is implemented and tested                                             | Met         | No APG table. The native keys are untouched; Enter (implicit submission, lost in a shadow root) and Escape (search, missing in WebKit) are implemented; one real-key test per row, Stage 5                                                                                |
 | Focus is visible, never lost, and restored where required                           | Met         | The field draws the ring while the input has focus; the buttons have their own; the clear button and the show-password button keep focus in the field; disabled while focused behaves like native (docs)                                                                  |
 | axe passes for every state and variant in Chromium, Firefox, WebKit                 | Met         | 13 axe tests (every type, label slot and attribute, hint and error, a browser error, disabled, read-only, adornments, dark, RTL); axe on the ten docs examples in light and dark: no violations                                                                           |
-| Screen reader results recorded for the full matrix                                  | **Open**    | Stage 9: the plan, autofill table, and `input-example.html` are ready; every result cell is empty                                                                                                                                                                         |
+| Screen reader results recorded for the full matrix                                  | **Open**    | Stage 9: the plan, autofill table, and `demos/input-example.html` are ready; every result cell is empty                                                                                                                                                                   |
 | Only tokens in styles; parts documented; forced colors, RTL, reduced motion checked | Met         | Tokens throughout; the 16px floor uses the global `--minnow-scale-font-16` on purpose (iOS zoom). Eleven parts and 23 tokens documented; forced colors, RTL, reduced motion, and reflow tested. One new token (`--minnow-input-button-bg-hover`) awaits reviewer sign-off |
 | Works in plain HTML with no framework; form behavior tested                         | Partly      | Form behavior: 16 tests (submit, reset, restore, validity, Enter). The plain-HTML test page is run in Stage 9                                                                                                                                                             |
 | JSDoc complete; manifest regenerated; docs page has examples for all states         | Met         | Every public item in `custom-elements.json` (regenerates identically); ten examples cover every type, adornments, hint, browser and custom errors, read-only, disabled, RTL, and tokens                                                                                   |
@@ -470,7 +470,7 @@ which cannot run screen readers. Every "Actual" and "Result" cell is for the hum
 ### Test page
 
 1. `npm install && npm run build`.
-2. `input-example.html` in the repository root was generated on 2026-11-29 from the ten examples
+2. `demos/input-example.html` was generated on 2026-11-29 from the ten examples
    in `input.docs.md`, in order, plus three forms added for the autofill checks (a sign-in form
    with Input, the same form with native inputs for comparison, and a contact form). Each
    example has an `<h2>` label under the page's `<h1>`, and a "Start here" field at the top gives
@@ -478,7 +478,7 @@ which cannot run screen readers. Every "Actual" and "Result" cell is for the hum
    agent couldn't serve this page (local servers are blocked for it), so open it once and check
    that the fields render; the same examples were checked on the docs site.
 3. `python3 -m http.server 8000` from the repository root; open
-   `http://localhost:8000/input-example.html`. For the autofill checks, use the computer's LAN
+   `http://localhost:8000/demos/input-example.html`. For the autofill checks, use the computer's LAN
    address or `localhost`; some password managers won't save on plain `http` (record that).
 4. Reload the page before each pairing.
 

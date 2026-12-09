@@ -11,6 +11,75 @@ the badge shows.
 Specification and design decisions: [`badge.spec.md`](./badge.spec.md). Visual specification:
 [`badge.visual.md`](./badge.visual.md).
 
+```html
+<!-- example: hero -->
+<div class="mn-grid mn-grid--cols-3 mn-gap--4 mn-align--start mn-width--full">
+  <nav aria-label="App">
+    <ul class="mn-reset-list mn-stack mn-gap--2">
+      <li>
+        <a href="#" class="mn-split mn-align--center">
+          <span>Inbox</span>
+          <minnow-badge variant="danger" solid count="12" label="12 unread"></minnow-badge>
+        </a>
+      </li>
+      <li>
+        <a href="#" class="mn-split mn-align--center">
+          <span>Bookings</span>
+          <minnow-badge count="3" label="3 new"></minnow-badge>
+        </a>
+      </li>
+      <li>
+        <a href="#" class="mn-split mn-align--center">
+          <span>Berths</span>
+        </a>
+      </li>
+      <li>
+        <a href="#" class="mn-split mn-align--center">
+          <span>Alerts</span>
+          <minnow-badge dot variant="danger" label="new alerts"></minnow-badge>
+        </a>
+      </li>
+    </ul>
+  </nav>
+  <section class="mn-stack mn-gap--3" style="grid-column: span 2">
+    <div class="mn-cluster mn-gap--2 mn-align--center">
+      <h3>Invoices</h3>
+      <minnow-badge variant="info">Beta</minnow-badge>
+    </div>
+    <ul class="mn-reset-list mn-stack mn-gap--2">
+      <li class="mn-split mn-align--center">
+        <div class="mn-stack mn-gap--1">
+          <span>INV-301 · Sam Rivera</span>
+          <span class="mn-fg--subtle mn-text--sm">$120</span>
+        </div>
+        <minnow-badge variant="success">Paid</minnow-badge>
+      </li>
+      <li class="mn-split mn-align--center">
+        <div class="mn-stack mn-gap--1">
+          <span>INV-302 · Ada Moreno</span>
+          <span class="mn-fg--subtle mn-text--sm">$48</span>
+        </div>
+        <minnow-badge variant="warning">Due soon</minnow-badge>
+      </li>
+      <li class="mn-split mn-align--center">
+        <div class="mn-stack mn-gap--1">
+          <span>INV-303 · Kai Tanaka</span>
+          <span class="mn-fg--subtle mn-text--sm">$310</span>
+        </div>
+        <minnow-badge variant="danger" solid>Overdue</minnow-badge>
+      </li>
+      <li class="mn-split mn-align--center">
+        <div class="mn-stack mn-gap--1">
+          <span>INV-304 · Tom Ellis</span>
+          <span class="mn-fg--subtle mn-text--sm">$90</span>
+        </div>
+        <minnow-badge>Draft</minnow-badge>
+      </li>
+    </ul>
+  </section>
+</div>
+```
+
 ## Usage
 
 With a bundler:
@@ -49,13 +118,31 @@ Every example on this page runs in plain HTML. Set up a test page once, as descr
 
 ```html
 <!-- example: statuses -->
-<p>
-  <minnow-badge>Draft</minnow-badge>
-  <minnow-badge variant="info">Beta</minnow-badge>
-  <minnow-badge variant="success">Paid</minnow-badge>
-  <minnow-badge variant="warning">Due soon</minnow-badge>
-  <minnow-badge variant="danger">Overdue</minnow-badge>
-</p>
+<section
+  class="mn-stack mn-gap--3 mn-border mn-rounded--md mn-width--full"
+  style="padding: 1rem 1.25rem"
+>
+  <strong>Bookings</strong>
+  <ul class="mn-reset-list mn-stack mn-gap--2">
+    <li class="mn-split mn-align--center">
+      <span>Sea Otter · B12 · 12–14 Dec</span
+      ><minnow-badge variant="success">Confirmed</minnow-badge>
+    </li>
+    <li class="mn-split mn-align--center">
+      <span>Kittiwake · D4 · 15 Dec</span><minnow-badge variant="info">Pending</minnow-badge>
+    </li>
+    <li class="mn-split mn-align--center">
+      <span>Morwenna · C12 · 18–20 Dec</span
+      ><minnow-badge variant="warning">Balance due</minnow-badge>
+    </li>
+    <li class="mn-split mn-align--center">
+      <span>Tern · A3 · 2 Dec</span><minnow-badge variant="danger">Cancelled</minnow-badge>
+    </li>
+    <li class="mn-split mn-align--center">
+      <span>Curlew · not yet placed</span><minnow-badge>Draft</minnow-badge>
+    </li>
+  </ul>
+</section>
 ```
 
 No `variant` is neutral. A tone is decoration: it isn't announced and disappears in forced colors,
@@ -76,6 +163,42 @@ so the words must say the status.
 </p>
 ```
 
+### With an icon
+
+Put a decorative icon in the `start` or `end` slot and hide it from screen readers.
+
+```html
+<!-- example: with-an-icon -->
+<section class="mn-cluster mn-gap--3 mn-align--center mn-width--full">
+  <minnow-avatar
+    src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Crect width='80' height='80' fill='%23f4e3d0'/%3E%3Cpath d='M12 80c0-17 12-26 28-26s28 9 28 26z' fill='%238a4b2a'/%3E%3Ccircle cx='40' cy='34' r='15' fill='%23e8b896'/%3E%3Cpath d='M24 32c0-11 7-17 16-17s16 6 16 17c-5-6-11-8-16-8s-11 2-16 8z' fill='%239a9a9a'/%3E%3C/svg%3E"
+    style="--minnow-avatar-size: 56px"
+  ></minnow-avatar>
+  <div class="mn-stack mn-gap--1">
+    <div class="mn-cluster mn-gap--2 mn-align--center">
+      <strong>Grace Hopper</strong>
+      <minnow-badge variant="success">
+        <svg
+          slot="start"
+          aria-hidden="true"
+          viewBox="0 0 16 16"
+          width="12"
+          height="12"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+        >
+          <path d="M3 8.5l3 3 7-7" />
+        </svg>
+        Verified skipper
+      </minnow-badge>
+    </div>
+    <span class="mn-fg--subtle mn-text--sm">Morwenna · 14 m ketch · 31 visits</span>
+  </div>
+</section>
+```
+
 ### Counts
 
 `count` shows a number, formatted for the page's language ("1,250", or "1.250" in German). Above
@@ -83,17 +206,17 @@ so the words must say the status.
 
 ```html
 <!-- example: counts -->
-<p>
+<nav aria-label="Sections" class="mn-cluster mn-gap--2 mn-width--full">
   <minnow-button
     >Inbox <minnow-badge slot="end" count="3" label="3 unread"></minnow-badge
   ></minnow-button>
   <minnow-button
-    >Inbox <minnow-badge slot="end" count="125" label="125 unread"></minnow-badge
+    >Requests <minnow-badge slot="end" count="125" label="125 unread"></minnow-badge
   ></minnow-button>
   <minnow-button
     >Tasks <minnow-badge slot="end" count="1250" max="9999" variant="info"></minnow-badge
   ></minnow-button>
-</p>
+</nav>
 ```
 
 At 0 the badge hides itself; add `show-zero` to show "0". A count is rendered inside the badge,
@@ -108,12 +231,26 @@ warning.
 
 ```html
 <!-- example: dots -->
-<p>
-  <minnow-button
-    >Messages <minnow-badge slot="end" dot variant="danger">new</minnow-badge></minnow-button
-  >
-  Kim <minnow-badge dot variant="success" label="online"></minnow-badge>
-</p>
+<section
+  class="mn-stack mn-gap--3 mn-border mn-rounded--md mn-width--full"
+  style="padding: 1rem 1.25rem"
+>
+  <strong>Crew online</strong>
+  <ul class="mn-reset-list mn-stack mn-gap--2">
+    <li class="mn-cluster mn-gap--2 mn-align--center">
+      <span>Grace Hopper</span> <minnow-badge dot variant="success">Online</minnow-badge>
+      <span class="mn-fg--subtle mn-text--sm" aria-hidden="true">Online</span>
+    </li>
+    <li class="mn-cluster mn-gap--2 mn-align--center">
+      <span>Sam Rivera</span> <minnow-badge dot variant="warning">Away</minnow-badge>
+      <span class="mn-fg--subtle mn-text--sm" aria-hidden="true">Away</span>
+    </li>
+    <li class="mn-cluster mn-gap--2 mn-align--center">
+      <span>Kai Tanaka</span> <minnow-badge dot label="Offline"></minnow-badge>
+      <span class="mn-fg--subtle mn-text--sm" aria-hidden="true">Offline</span>
+    </li>
+  </ul>
+</section>
 ```
 
 ### On a corner
@@ -125,10 +262,22 @@ no pointer events, so it never gets in the way of the control's own clicks.
 
 ```html
 <!-- example: on-a-corner -->
-<span style="position: relative; display: inline-block; inline-size: fit-content">
-  <minnow-button>Alerts</minnow-button>
-  <minnow-badge corner variant="danger" solid count="3" label="3 new"></minnow-badge>
-</span>
+<header
+  class="mn-split mn-align--center mn-border mn-rounded--md mn-width--full"
+  style="padding: 0.75rem 1rem"
+>
+  <strong>Harbourline</strong>
+  <div class="mn-cluster mn-gap--3 mn-align--center">
+    <span style="position: relative; display: inline-block; inline-size: fit-content">
+      <minnow-button>Alerts</minnow-button>
+      <minnow-badge corner variant="danger" solid count="3" label="3 new"></minnow-badge>
+    </span>
+    <minnow-avatar
+      label="Account: Ada Moreno"
+      src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Crect width='80' height='80' fill='%23cfe5da'/%3E%3Cpath d='M12 80c0-17 12-26 28-26s28 9 28 26z' fill='%231f6f52'/%3E%3Ccircle cx='40' cy='34' r='15' fill='%23c68863'/%3E%3Cpath d='M24 32c0-11 7-17 16-17s16 6 16 17c-5-6-11-8-16-8s-11 2-16 8z' fill='%233b2a20'/%3E%3C/svg%3E"
+    ></minnow-avatar>
+  </div>
+</header>
 ```
 
 Put the badge after the control, as above, so it's read after the control's name. Right-to-left,
@@ -181,49 +330,21 @@ polite [Alert](/components/alert/) where the message should also be seen:
 </script>
 ```
 
-### With an icon
-
-Put a decorative icon in the `start` or `end` slot and hide it from screen readers.
-
-```html
-<!-- example: with-an-icon -->
-<minnow-badge variant="success">
-  <svg
-    slot="start"
-    aria-hidden="true"
-    viewBox="0 0 16 16"
-    width="12"
-    height="12"
-    fill="none"
-    stroke="currentColor"
-    stroke-width="2"
-    stroke-linecap="round"
-  >
-    <path d="M3 8.5l3 3 7-7" />
-  </svg>
-  Verified
-</minnow-badge>
-```
-
 ### Narrow spaces
 
 A long status wraps inside the badge instead of running out of its container. Counts never wrap.
 
 ```html
 <!-- example: narrow-spaces -->
-<div style="max-inline-size: 12rem">
-  <minnow-badge variant="warning">Partially refunded, awaiting bank confirmation</minnow-badge>
-</div>
+<section
+  class="mn-stack mn-gap--2 mn-border mn-rounded--md"
+  style="inline-size: 12rem; max-inline-size: 100%; padding: 1rem"
+>
+  <strong>Order 1045</strong>
+  <span class="mn-fg--subtle mn-text--sm">Mooring line, 12 m × 2</span>
+  <minnow-badge variant="warning">Partly refunded, awaiting bank</minnow-badge>
+</section>
 ```
-
-### Right-to-left
-
-```html
-<!-- example: right-to-left -->
-<p dir="rtl" lang="ar">الرسائل <minnow-badge count="12" variant="danger" solid></minnow-badge></p>
-```
-
-The count is formatted for the badge's language, and the corner placement mirrors.
 
 ### Your own words
 

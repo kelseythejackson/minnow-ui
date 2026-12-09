@@ -798,25 +798,31 @@ describe('minnow-menu-button styling', () => {
     }
   });
 
-  it('marks the focused item with the selected colors and an indicator bar at 3:1 or more', async () => {
+  it('marks the focused item with a solid highlight at 3:1 or more, and no bar', async () => {
     const { el } = await openStyled();
     const item = itemById(el, 'rename');
     const cs = getComputedStyle(item);
-    const bar = getComputedStyle(item, '::before');
-    await expect(cs.backgroundColor).to.equal(resolve('var(--minnow-color-selected-bg)'));
-    await expect(bar.content !== 'none' && parseFloat(bar.inlineSize) > 0).to.equal(true);
+    await expect(cs.backgroundColor).to.equal(resolve('var(--minnow-color-action-bg)'));
+    await expect(cs.color).to.equal(resolve('var(--minnow-color-action-fg)'));
     const menuBg = getComputedStyle(part(el, 'menu')!).backgroundColor;
-    await expect(contrast(bar.backgroundColor, menuBg) >= 3).to.equal(true);
-    // An unfocused item has neither.
+    await expect(contrast(cs.backgroundColor, menuBg) >= 3).to.equal(true);
+    await expect(contrast(cs.color, cs.backgroundColor) >= 4.5).to.equal(true);
+    await expect(getComputedStyle(item, '::before').content).to.equal('none');
+    // An unfocused item keeps the menu's background.
     const other = itemById(el, 'delete');
-    await expect(getComputedStyle(other, '::before').content).to.equal('none');
+    await expect(getComputedStyle(other).backgroundColor).to.not.equal(cs.backgroundColor);
   });
 
   it('dims a disabled item, also when focused', async () => {
     const { el } = await openStyled();
     await sendKeys({ press: 'ArrowDown' });
     const disabled = resolve('var(--minnow-color-disabled-fg)');
-    await expect(getComputedStyle(itemById(el, 'share')).color).to.equal(disabled);
+    const share = getComputedStyle(itemById(el, 'share'));
+    await expect(share.color).to.equal(disabled);
+    // Focused, it shows a ring in the focus color instead of the highlight.
+    await expect(share.outlineStyle).to.equal('solid');
+    await expect(share.outlineColor).to.equal(resolve('var(--minnow-focus-ring-color)'));
+    await expect(share.backgroundColor).to.not.equal(resolve('var(--minnow-color-action-bg)'));
   });
 
   it('gives items a 24px target, a separator line, and a subtle group heading', async () => {
@@ -873,9 +879,6 @@ describe('minnow-menu-button styling', () => {
       part(el, 'menu')!.getBoundingClientRect(),
     ];
     await expect(Math.round(b.right - m.right)).to.equal(0);
-    // The focus bar sits at the item's inline start: its right edge in RTL.
-    const item = itemById(el, 'rename');
-    await expect(getComputedStyle(item, '::before').right).to.equal('0px');
   });
 
   it('reduced motion: items change color instantly', async () => {

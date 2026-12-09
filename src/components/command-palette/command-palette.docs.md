@@ -14,6 +14,38 @@ description, and a shortcut hint, written as markup.
 
 Specification and design decisions: [`command-palette.spec.md`](./command-palette.spec.md).
 
+```html
+<!-- example: hero -->
+<minnow-button id="hero-open">Commands</minnow-button>
+
+<minnow-command-palette id="hero-palette" label="Commands">
+  <minnow-command-palette-group label="File">
+    <minnow-command-palette-item>
+      <minnow-icon slot="start" name="upload"></minnow-icon>
+      Open file
+      <span slot="description">Choose a file from your computer</span>
+    </minnow-command-palette-item>
+    <minnow-command-palette-item>
+      <minnow-icon slot="start" name="download"></minnow-icon>
+      Export
+      <span slot="description">Save a copy as a PDF</span>
+    </minnow-command-palette-item>
+  </minnow-command-palette-group>
+  <minnow-command-palette-group label="Edit">
+    <minnow-command-palette-item>
+      <minnow-icon slot="start" name="copy"></minnow-icon>
+      Copy link
+    </minnow-command-palette-item>
+  </minnow-command-palette-group>
+</minnow-command-palette>
+
+<script>
+  document
+    .querySelector('#hero-open')
+    .addEventListener('click', () => document.querySelector('#hero-palette').show());
+</script>
+```
+
 ## Usage
 
 With a bundler:
@@ -150,6 +182,38 @@ arrow keys, and never chosen; `disabled` on a group disables all its items.
 
 Write each shortcut hint with `dir="ltr"`, so its keys keep their order in right-to-left pages.
 Use the platform's names: "⌘ O" on macOS, "Ctrl O" elsewhere.
+
+### Visible label, a search icon, and a footer
+
+The label is hidden by default, since the dialog's purpose is clear; it still names the dialog,
+the field, and the list. `show-label` shows it. The `start` slot puts an adornment in the field,
+and the `footer` slot shows hints or links under the list.
+
+```html
+<!-- example: label-footer -->
+<minnow-button id="footer-open">Jump to</minnow-button>
+
+<minnow-command-palette id="footer-palette" label="Jump to a project" show-label>
+  <svg slot="start" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16">
+    <circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.5" />
+    <path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.5" />
+  </svg>
+  <minnow-command-palette-item>Website redesign</minnow-command-palette-item>
+  <minnow-command-palette-item>Annual report</minnow-command-palette-item>
+  <minnow-command-palette-item>Mobile app</minnow-command-palette-item>
+  <p slot="footer">
+    <kbd>↑</kbd> <kbd>↓</kbd> to move, <kbd>Enter</kbd> to open, <kbd>Esc</kbd> to close
+  </p>
+</minnow-command-palette>
+
+<script>
+  document
+    .querySelector('#footer-open')
+    .addEventListener('click', () => document.querySelector('#footer-palette').show());
+</script>
+```
+
+Footer content that can take focus (a link) is reached with Tab from the field.
 
 ### Open with Ctrl + K
 
@@ -375,44 +439,12 @@ text and the highlight instead, with the text selected so typing replaces it.
 </script>
 ```
 
-### Visible label, a search icon, and a footer
-
-The label is hidden by default, since the dialog's purpose is clear; it still names the dialog,
-the field, and the list. `show-label` shows it. The `start` slot puts an adornment in the field,
-and the `footer` slot shows hints or links under the list.
-
-```html
-<!-- example: label-footer -->
-<minnow-button id="footer-open">Jump to</minnow-button>
-
-<minnow-command-palette id="footer-palette" label="Jump to a project" show-label>
-  <svg slot="start" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16">
-    <circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.5" />
-    <path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.5" />
-  </svg>
-  <minnow-command-palette-item>Website redesign</minnow-command-palette-item>
-  <minnow-command-palette-item>Annual report</minnow-command-palette-item>
-  <minnow-command-palette-item>Mobile app</minnow-command-palette-item>
-  <p slot="footer">
-    <kbd>↑</kbd> <kbd>↓</kbd> to move, <kbd>Enter</kbd> to open, <kbd>Esc</kbd> to close
-  </p>
-</minnow-command-palette>
-
-<script>
-  document
-    .querySelector('#footer-open')
-    .addEventListener('click', () => document.querySelector('#footer-palette').show());
-</script>
-```
-
-Footer content that can take focus (a link) is reached with Tab from the field.
-
-### Another language, right-to-left
+### Another language
 
 Every word the palette adds can be changed: its name (`label`), the placeholder, the empty state
 (`empty` slot), and the results status (`resultsFormatter`). Or register a translation for the
 `commandPalette`, `searchCommands`, `noResults`, and `results` terms once for the whole page (see
-[Localization](/localization/)). The palette follows the page or ancestor `dir`.
+[Localization](/localization/)).
 
 ```html
 <!-- example: localized -->
@@ -469,9 +501,8 @@ over. Set palette tokens to change only the palette.
     --minnow-command-palette-inline-size: 40rem;
     --minnow-command-palette-radius: 1rem;
     --minnow-command-palette-field-radius: 0.75rem;
-    --minnow-command-palette-item-bg-active: #dce6fd;
-    --minnow-command-palette-item-fg-active: #111d45;
-    --minnow-command-palette-item-indicator-color: #1c43b3;
+    --minnow-command-palette-item-bg-active: #1c43b3;
+    --minnow-command-palette-item-fg-active: #ffffff;
   }
 </style>
 <minnow-button id="themed-open">Commands</minnow-button>
@@ -583,7 +614,7 @@ Attributes `label`, `disabled`; slots default and `label`; parts `base`, `label`
   button: Escape and a click outside close it, and choosing an item does.
 - **Forced colors:** the box has a solid edge, and the highlighted item uses the system highlight
   colors.
-- **Highlight, not color alone:** the highlighted item also has a bar at its leading edge.
+- **Highlight, not color alone:** the highlighted item is a solid fill in the action color, at least 3:1 against the list.
 - **Reduced motion:** the loading line fades instead of moving. Opening and closing don't animate.
 - **Safari:** with default settings Safari leaves buttons and links out of the Tab order, so Tab
   may skip footer content there.

@@ -15,7 +15,7 @@ import { css } from 'lit';
  * one-line height, so one line is a pill and wrapped text has rounded corners (amendment V1); the
  * minimum width is the same height, so one character is a circle.
  *
- * Motion (decisions G, H; docs/theming.md section 5, second exception): three runs of
+ * Motion (decisions G, H; docs/guides/theming.md section 5, second exception): three runs of
  * `--minnow-motion-duration-loop`, then still. Reduced motion swaps both for a ring that fades in
  * place, 2px outside the badge (amendment V3), so nothing moves or scales.
  */

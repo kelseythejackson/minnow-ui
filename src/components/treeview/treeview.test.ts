@@ -606,7 +606,7 @@ describe('minnow-tree styling', () => {
     ).to.equal('0s');
   });
 
-  it('selected rows: the selected colors (4.5:1) and a bar, only while the tree has selection, in light and dark', async () => {
+  it('selected rows: a solid highlight (3:1 against the surface, 4.5:1 text), no bar, only while the tree has selection, in light and dark', async () => {
     for (const scheme of ['light', 'dark'] as const) {
       await emulateMedia({ colorScheme: scheme });
       const el = await tree(BIG().replace('id="herbs"', 'id="herbs" selected'));
@@ -621,10 +621,14 @@ describe('minnow-tree styling', () => {
         false,
       );
       await expect(cs.backgroundColor, scheme).to.equal(
-        resolveColor('var(--minnow-color-selected-bg)'),
+        resolveColor('var(--minnow-color-action-bg)'),
       );
+      await expect(
+        contrast(cs.backgroundColor, resolveColor('var(--minnow-color-surface)')) >= 3,
+        scheme,
+      ).to.equal(true);
       await expect(contrast(cs.color, cs.backgroundColor) >= 4.5, scheme).to.equal(true);
-      await expect(`${bar.position} ${bar.insetInlineStart}`, scheme).to.equal('absolute 0px');
+      await expect(bar.content, scheme).to.equal('none');
     }
   });
 

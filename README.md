@@ -111,8 +111,8 @@ The documentation site has usage, live examples, and the full API for every comp
 **<docs-url>** <!-- TODO: replace with the hosted docs URL once the Netlify site exists. -->
 
 In the repository, the same site runs locally with `npm run docs:dev`, and the guides are in
-[`docs/`](docs/): [Theming](docs/theming.md) and
-[Shadow DOM and accessibility](docs/shadow-dom-a11y.md).
+[`docs/`](docs/): [Theming](docs/guides/theming.md) and
+[Shadow DOM and accessibility](docs/guides/shadow-dom-a11y.md).
 
 ## Browser support
 

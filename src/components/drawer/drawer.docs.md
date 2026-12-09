@@ -10,6 +10,57 @@ closes it. Only its position, size, and motion differ.
 
 Specification and design decisions: [`drawer.spec.md`](./drawer.spec.md).
 
+```html
+<!-- example: hero -->
+<section class="mn-stack mn-gap--3 mn-width--full">
+  <div class="mn-split mn-align--center">
+    <strong>24 berths</strong>
+    <minnow-button id="hero-open">Filters</minnow-button>
+  </div>
+  <ul class="mn-reset-list mn-grid mn-grid--fit mn-gap--2">
+    <li class="mn-stack mn-gap--1 mn-border mn-rounded--md" style="padding: 0.75rem 1rem">
+      <strong>Berth B12</strong><span class="mn-fg--subtle mn-text--sm">$120 a night</span>
+    </li>
+    <li class="mn-stack mn-gap--1 mn-border mn-rounded--md" style="padding: 0.75rem 1rem">
+      <strong>Berth A7</strong><span class="mn-fg--subtle mn-text--sm">$210 a night</span>
+    </li>
+    <li class="mn-stack mn-gap--1 mn-border mn-rounded--md" style="padding: 0.75rem 1rem">
+      <strong>Berth C3</strong><span class="mn-fg--subtle mn-text--sm">$100 a night</span>
+    </li>
+    <li class="mn-stack mn-gap--1 mn-border mn-rounded--md" style="padding: 0.75rem 1rem">
+      <strong>Berth D1</strong><span class="mn-fg--subtle mn-text--sm">$140 a night</span>
+    </li>
+    <li class="mn-stack mn-gap--1 mn-border mn-rounded--md" style="padding: 0.75rem 1rem">
+      <strong>Berth A2</strong><span class="mn-fg--subtle mn-text--sm">$190 a night</span>
+    </li>
+    <li class="mn-stack mn-gap--1 mn-border mn-rounded--md" style="padding: 0.75rem 1rem">
+      <strong>Berth C9</strong><span class="mn-fg--subtle mn-text--sm">$95 a night</span>
+    </li>
+  </ul>
+</section>
+
+<minnow-drawer id="hero-drawer">
+  <h2 slot="heading">Filters</h2>
+  <div class="mn-stack mn-gap--3">
+    <minnow-checkbox name="stock" checked>In stock</minnow-checkbox>
+    <minnow-checkbox name="sale">On sale</minnow-checkbox>
+    <minnow-checkbox name="shipping">Free shipping</minnow-checkbox>
+  </div>
+  <minnow-button slot="footer" variant="primary">Apply</minnow-button>
+  <minnow-button slot="footer">Clear</minnow-button>
+</minnow-drawer>
+
+<script>
+  {
+    const drawer = document.querySelector('#hero-drawer');
+    document.querySelector('#hero-open').addEventListener('click', () => drawer.show());
+    for (const button of drawer.querySelectorAll('[slot="footer"]')) {
+      button.addEventListener('click', () => drawer.requestClose());
+    }
+  }
+</script>
+```
+
 ## Usage
 
 With a bundler:
@@ -93,13 +144,43 @@ unsaved input. With no visible heading, give it a `label`.
 
 ```html
 <!-- example: navigation -->
-<minnow-button id="menu-open">Menu</minnow-button>
+<section
+  class="mn-stack mn-gap--3 mn-border mn-rounded--md mn-width--full"
+  style="padding: 1rem 1.25rem"
+>
+  <header class="mn-split mn-align--center">
+    <div class="mn-cluster mn-gap--2 mn-align--center">
+      <minnow-button id="menu-open" label="Menu" size="s"
+        ><svg
+          aria-hidden="true"
+          width="16"
+          height="16"
+          viewBox="0 0 16 16"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+        >
+          <path d="M2 4h12M2 8h12M2 12h12" /></svg
+      ></minnow-button>
+      <strong>Harbourline</strong>
+    </div>
+    <minnow-button size="s">Sign in</minnow-button>
+  </header>
+  <div class="mn-stack mn-gap--1">
+    <strong class="mn-text--xl">Moorings for every boat</strong>
+    <span class="mn-fg--subtle">Book a berth for a night or a season.</span>
+  </div>
+</section>
 
 <minnow-drawer id="menu" placement="start" label="Site navigation" light-dismiss>
   <nav aria-label="Site">
-    <ul>
-      <li><a href="#home">Home</a></li>
-      <li><a href="#products">Products</a></li>
+    <ul class="mn-reset-list mn-stack mn-gap--3">
+      <li>
+        <a href="#home" aria-current="page"><strong>Home</strong></a>
+      </li>
+      <li><a href="#berths">Berths</a></li>
+      <li><a href="#services">Services</a></li>
       <li><a href="#support">Support</a></li>
     </ul>
   </nav>
@@ -152,54 +233,98 @@ can take focus, the body itself joins the Tab order so keyboard users can scroll
 
 ```html
 <!-- example: details -->
-<minnow-button id="order-open">Order 1042</minnow-button>
+<section
+  class="mn-stack mn-gap--3 mn-border mn-rounded--md mn-width--full"
+  style="padding: 1rem 1.25rem"
+>
+  <strong>Orders</strong>
+  <ul id="order-list" class="mn-reset-list mn-stack mn-gap--2">
+    <li class="mn-split mn-align--center mn-nowrap">
+      <minnow-button
+        size="s"
+        data-order="1042"
+        data-customer="Sam Rivera"
+        data-total="$120.00"
+        data-placed="2 December"
+        data-items="3"
+        >Order 1042</minnow-button
+      >
+      <span class="mn-fg--subtle">Sam Rivera</span>
+      <span>$120.00</span>
+    </li>
+    <li class="mn-split mn-align--center mn-nowrap">
+      <minnow-button
+        size="s"
+        data-order="1041"
+        data-customer="Ada Moreno"
+        data-total="$48.00"
+        data-placed="1 December"
+        data-items="1"
+        >Order 1041</minnow-button
+      >
+      <span class="mn-fg--subtle">Ada Moreno</span>
+      <span>$48.00</span>
+    </li>
+    <li class="mn-split mn-align--center mn-nowrap">
+      <minnow-button
+        size="s"
+        data-order="1040"
+        data-customer="Grace Hopper"
+        data-total="$310.00"
+        data-placed="30 November"
+        data-items="5"
+        >Order 1040</minnow-button
+      >
+      <span class="mn-fg--subtle">Grace Hopper</span>
+      <span>$310.00</span>
+    </li>
+  </ul>
+</section>
 
 <minnow-drawer id="order">
-  <h2 slot="heading" autofocus tabindex="-1">Order 1042</h2>
-  <dl>
-    <dt>Customer</dt>
-    <dd>Sam Rivera</dd>
-    <dt>Placed</dt>
-    <dd>3 December</dd>
-    <dt>Items</dt>
-    <dd>2 notebooks, 1 pen</dd>
-    <dt>Status</dt>
-    <dd>Shipped</dd>
+  <h2 slot="heading" autofocus tabindex="-1" id="order-title">Order 1042</h2>
+  <dl class="mn-stack mn-gap--2" style="margin: 0">
+    <div class="mn-split">
+      <dt class="mn-fg--subtle">Customer</dt>
+      <dd style="margin: 0" id="order-customer"></dd>
+    </div>
+    <div class="mn-split">
+      <dt class="mn-fg--subtle">Placed</dt>
+      <dd style="margin: 0" id="order-placed"></dd>
+    </div>
+    <div class="mn-split">
+      <dt class="mn-fg--subtle">Items</dt>
+      <dd style="margin: 0" id="order-items"></dd>
+    </div>
+    <div class="mn-split">
+      <dt class="mn-fg--subtle">Total</dt>
+      <dd style="margin: 0" id="order-total"></dd>
+    </div>
   </dl>
+  <minnow-button slot="footer">Refund</minnow-button>
+  <minnow-button slot="footer" variant="primary">Mark shipped</minnow-button>
 </minnow-drawer>
 
 <script>
-  document
-    .querySelector('#order-open')
-    .addEventListener('click', () => document.querySelector('#order').show());
+  {
+    const drawer = document.querySelector('#order');
+    for (const button of document.querySelectorAll('#order-list [data-order]')) {
+      button.addEventListener('click', () => {
+        const { order, customer, placed, items, total } = button.dataset;
+        document.querySelector('#order-title').textContent = `Order ${order}`;
+        document.querySelector('#order-customer').textContent = customer;
+        document.querySelector('#order-placed').textContent = placed;
+        document.querySelector('#order-items').textContent = items;
+        document.querySelector('#order-total').textContent = total;
+        drawer.show();
+      });
+    }
+    for (const button of drawer.querySelectorAll('[slot="footer"]')) {
+      button.addEventListener('click', () => drawer.requestClose());
+    }
+  }
 </script>
 ```
-
-### Right-to-left text
-
-`start` and `end` follow the writing direction, so in right-to-left text the default drawer opens
-on the left. The close button sits at the inline end of the header (the left).
-
-```html
-<!-- example: rtl -->
-<div dir="rtl" lang="ar">
-  <minnow-button id="rtl-open">عوامل التصفية</minnow-button>
-  <minnow-drawer id="rtl-drawer" close-label="إغلاق">
-    <h2 slot="heading">عوامل التصفية</h2>
-    <minnow-checkbox>متوفر</minnow-checkbox>
-  </minnow-drawer>
-</div>
-
-<script>
-  document
-    .querySelector('#rtl-open')
-    .addEventListener('click', () => document.querySelector('#rtl-drawer').show());
-</script>
-```
-
-The close button is named "Close" in English. To translate every Minnow component at once,
-register a translation (see [Translating Minnow](/localization/)); `close-label` changes one
-element.
 
 ### Keep it open
 

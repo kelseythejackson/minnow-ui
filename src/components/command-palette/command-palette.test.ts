@@ -867,7 +867,7 @@ describe('minnow-command-palette styling (Stage 6)', () => {
     await expect(part(el, 'field').getBoundingClientRect().height >= 40).to.equal(true);
   });
 
-  it('items: at least 24px tall; the active item tinted with a bar; disabled dimmed', async () => {
+  it('items: at least 24px tall; the active item a solid highlight, no bar; disabled dimmed', async () => {
     const { el } = await openFromInvoker();
     const open = el.querySelector('#open')!;
     const save = el.querySelector('#save')!;
@@ -876,41 +876,35 @@ describe('minnow-command-palette styling (Stage 6)', () => {
       await expect(item.getBoundingClientRect().height >= 24).to.equal(true);
     }
     const active = getComputedStyle(itemBase(open));
-    await expect(active.backgroundColor).to.equal(resolve('--minnow-color-selected-bg'));
-    await expect(active.color).to.equal(resolve('--minnow-color-selected-fg'));
+    await expect(active.backgroundColor).to.equal(resolve('--minnow-color-action-bg'));
+    await expect(active.color).to.equal(resolve('--minnow-color-action-fg'));
     await expect(contrast(active.color, active.backgroundColor) >= 4.5).to.equal(true);
-    const bar = getComputedStyle(itemBase(open), '::before');
-    await expect(bar.backgroundColor).to.equal(resolve('--minnow-color-action-bg'));
-    await expect(contrast(bar.backgroundColor, active.backgroundColor) >= 3).to.equal(true);
-    await expect(getComputedStyle(itemBase(theme), '::before').content).to.equal('none');
+    await expect(getComputedStyle(itemBase(open), '::before').content).to.equal('none');
     await expect(getComputedStyle(itemBase(theme)).backgroundColor).to.equal('rgba(0, 0, 0, 0)');
     await expect(getComputedStyle(itemBase(save)).color).to.equal(
       resolve('--minnow-color-disabled-fg'),
     );
   });
 
-  it('the active bar is at the inline start, in both directions', async () => {
-    for (const dir of ['ltr', 'rtl']) {
-      const { el } = await openFromInvoker(`label="Commands" dir="${dir}"`);
-      const base = itemBase(el.querySelector('#open')!);
-      const bar = getComputedStyle(base, '::before');
-      const side = dir === 'ltr' ? bar.left : bar.right;
-      await expect(`${dir}:${side}`).to.equal(`${dir}:0px`);
-      el.hide();
-    }
-  });
-
-  it('descriptions and hints: small, subtle, readable on the active tint', async () => {
+  it('descriptions and hints: small and subtle, in the highlight text color on the active item', async () => {
     const { el } = await openPalette();
     const open = el.querySelector('#open')!;
     const description = getComputedStyle(open.shadowRoot!.querySelector('[part="description"]')!);
     const end = getComputedStyle(open.shadowRoot!.querySelector('[part="end"]')!);
-    await expect(description.color).to.equal(resolve('--minnow-color-text-subtle'));
-    await expect(end.color).to.equal(description.color);
     await expect(description.fontSize).to.equal(resolveSize('--minnow-type-body-sm-font-size'));
     await expect(description.fontSize).to.equal('14px');
+    // Active: the highlight's text color, readable on it.
+    await expect(description.color).to.equal(resolve('--minnow-color-action-fg'));
+    await expect(end.color).to.equal(description.color);
     const bg = getComputedStyle(itemBase(open)).backgroundColor;
     await expect(contrast(description.color, bg) >= 4.5).to.equal(true);
+    // Not active: subtle.
+    await sendKeys({ press: 'ArrowDown' });
+    await nextFrame();
+    await expect(el.querySelector('#open')!.matches(':state(active)')).to.equal(false);
+    await expect(
+      getComputedStyle(open.shadowRoot!.querySelector('[part="description"]')!).color,
+    ).to.equal(resolve('--minnow-color-text-subtle'));
   });
 
   function resolveSize(token: string): string {

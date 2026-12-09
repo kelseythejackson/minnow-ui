@@ -793,7 +793,7 @@ Reviewed: commit `71ff206` ("toast"); Toast's files are unchanged since.
 | axe passes for every state and variant in Chromium, Firefox, WebKit                 | Pass                    | Every tone, heading, actions, assertive, queued, paused, no toast, outside a region, right-to-left, modal dialog, dark theme                                                                                                                                                                                                                                                                   |
 | Screen reader results recorded for the full matrix                                  | **Open**                | Stage 9: 0 of 54 rows recorded. S1 (is the message spoken at all) can change decision C                                                                                                                                                                                                                                                                                                        |
 | Only tokens in styles; parts documented; forced-colors, RTL, reduced motion checked | Pass; manual part open  | Every value is a token, except `100%` in a `calc()` and the `40em` breakpoint, which a media query can't read from a token (the utilities' `sm`). Parts and 21 tokens are documented. Forced colors, right-to-left, and reduced motion are tested. A real Windows contrast theme is a Stage 9 check                                                                                            |
-| Works in plain HTML with no framework; form behavior tested if applicable           | Pass                    | The docs examples and `toast-example.html` are plain HTML, run in three engines with no console errors; not form-associated                                                                                                                                                                                                                                                                    |
+| Works in plain HTML with no framework; form behavior tested if applicable           | Pass                    | The docs examples and `demos/toast-example.html` are plain HTML, run in three engines with no console errors; not form-associated                                                                                                                                                                                                                                                              |
 | JSDoc complete; manifest regenerated; docs page has examples for all states         | Pass                    | Every public item is in the manifest and on the site page (checked). `queued`, `in-dialog`, and the tones have live examples; `paused` and `flipped` are described, not shown (flipped needs a 320px window; the test page's "phone" section shows it)                                                                                                                                         |
 | No breaking change to public API, parts, or tokens without a changelog entry        | Pass                    | New elements; the shared changes only add things: Alert's internals moved to `live-reveal.ts` and `tone-icons.ts` (its tests pass), Dialog's `toasts` slot is package-internal (not in the manifest), a new `--minnow-size-toast` token, and two locale terms. The repository has no changelog file                                                                                            |
 | Section 5 updated with any new difficulty                                           | Pass                    | The Toast row covers the modal-dialog moves, focus through moves, Chromium's late `close`, the closing motion, and the 2.4.11 move; the Random Content row names `pause.ts`; the All (testing) row adds axe during a fade                                                                                                                                                                      |
@@ -824,7 +824,7 @@ which cannot run screen readers. Every "Actual" and "Result" cell is for the hum
 ### Test page
 
 1. `npm install && npm run build`.
-2. `toast-example.html` in the repository root was generated on 2026-12-07 from the eleven
+2. `demos/toast-example.html` was generated on 2026-12-07 from the eleven
    examples in `toast.docs.md`, in order (script: `gen-toast-page.py` in the session scratchpad),
    plus five sections:
    - "Extra: the same message twice" (the Copy Button risk).
@@ -839,7 +839,7 @@ which cannot run screen readers. Every "Actual" and "Result" cell is for the hum
    `landmark-unique`: the page has a region per example, all named "Notifications (F8)", which is
    why the docs say one region per page.
 4. `python3 -m http.server 8000` from the repository root; open
-   `http://localhost:8000/toast-example.html` (on iOS, the computer's LAN address).
+   `http://localhost:8000/demos/toast-example.html` (on iOS, the computer's LAN address).
 5. **Close every toast (or reload) before each scenario.** With toasts showing in two regions, F8
    goes to the first of them on the page.
 

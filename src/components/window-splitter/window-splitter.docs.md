@@ -9,6 +9,38 @@ arrow keys or by dragging, and Enter collapses and restores the primary pane.
 
 Specification and design decisions: [`window-splitter.spec.md`](./window-splitter.spec.md).
 
+```html
+<!-- example: hero -->
+<div class="mn-width--full mn-border mn-rounded--md" style="block-size: 16rem; overflow: hidden">
+  <minnow-window-splitter labelledby="hero-folders" value="30" min="20" max="50">
+    <nav
+      slot="primary"
+      aria-labelledby="hero-folders"
+      class="mn-stack mn-gap--2"
+      style="padding: 1rem"
+    >
+      <h3 id="hero-folders">Folders</h3>
+      <a href="#" class="mn-split" aria-current="page"><span>Inbox</span><span>4</span></a>
+      <a href="#" class="mn-split"><span>Bookings</span><span>12</span></a>
+      <a href="#">Invoices</a>
+      <a href="#">Harbour notices</a>
+    </nav>
+    <article slot="secondary" class="mn-stack mn-gap--2" style="padding: 1rem">
+      <div class="mn-cluster mn-gap--2 mn-align--center">
+        <minnow-avatar initials="GH"></minnow-avatar>
+        <span>Grace Hopper</span>
+        <span class="mn-fg--subtle mn-text--sm">Today, 09:12</span>
+      </div>
+      <h3>Lamp posts on pontoon C</h3>
+      <p>
+        The night watch reports that all six lamps on pontoon C are working again. Thanks to
+        everyone who reported them.
+      </p>
+    </article>
+  </minnow-window-splitter>
+</div>
+```
+
 ## Usage
 
 With a bundler:
@@ -88,11 +120,15 @@ with Up and Down.
 <div class="mn-width--full mn-border mn-rounded--md" style="block-size: 18rem; overflow: hidden">
   <minnow-window-splitter label="Files" orientation="horizontal" value="40">
     <ul slot="primary" class="mn-reset-list mn-stack mn-gap--1" style="padding: 1rem">
-      <li>index.html</li>
-      <li>styles.css</li>
-      <li>app.js</li>
+      <li><strong>berths.html</strong></li>
+      <li>tides.css</li>
+      <li>booking.js</li>
     </ul>
-    <pre slot="secondary" style="margin: 0; padding: 1rem">console.log('Hello');</pre>
+    <pre slot="secondary" style="margin: 0; padding: 1rem">
+&lt;h1&gt;Berths&lt;/h1&gt;
+&lt;minnow-feed label="Free berths"&gt;
+  &lt;minnow-card&gt;…&lt;/minnow-card&gt;
+&lt;/minnow-feed&gt;</pre>
   </minnow-window-splitter>
 </div>
 ```
@@ -105,11 +141,38 @@ so Left makes an end pane bigger.
 
 ```html
 <!-- example: end -->
-<div class="mn-width--full mn-border mn-rounded--md" style="block-size: 14rem; overflow: hidden">
+<div class="mn-width--full mn-border mn-rounded--md" style="block-size: 16rem; overflow: hidden">
   <minnow-window-splitter labelledby="inspector-title" primary-position="end" value="35">
-    <div slot="secondary" style="padding: 1rem">Canvas</div>
-    <aside slot="primary" style="padding: 1rem">
-      <h3 id="inspector-title" style="margin: 0">Inspector</h3>
+    <div slot="secondary" class="mn-stack mn-gap--2" style="padding: 1rem">
+      <strong>Pontoon C</strong>
+      <ul class="mn-grid mn-grid--cols-3 mn-gap--2 mn-reset-list" role="list">
+        <li class="mn-border mn-rounded--md" style="padding: 0.5rem">C11</li>
+        <li class="mn-border mn-border--strong mn-rounded--md" style="padding: 0.5rem">
+          <strong>C12</strong>
+        </li>
+        <li class="mn-border mn-rounded--md" style="padding: 0.5rem">C13</li>
+        <li class="mn-border mn-rounded--md" style="padding: 0.5rem">C14</li>
+        <li class="mn-border mn-rounded--md" style="padding: 0.5rem">C15</li>
+        <li class="mn-border mn-rounded--md" style="padding: 0.5rem">C16</li>
+      </ul>
+    </div>
+    <aside slot="primary" class="mn-stack mn-gap--2" style="padding: 1rem">
+      <h3 id="inspector-title">Inspector</h3>
+      <strong>Berth C12</strong>
+      <dl class="mn-stack mn-gap--1 mn-text--sm">
+        <div class="mn-split">
+          <dt>Length</dt>
+          <dd>12 m</dd>
+        </div>
+        <div class="mn-split">
+          <dt>Power</dt>
+          <dd>16 A</dd>
+        </div>
+        <div class="mn-split">
+          <dt>Status</dt>
+          <dd>Booked</dd>
+        </div>
+      </dl>
     </aside>
   </minnow-window-splitter>
 </div>
@@ -122,10 +185,28 @@ arrow keys. Start it collapsed with `collapsed`.
 
 ```html
 <!-- example: fixed -->
-<div class="mn-width--full mn-border mn-rounded--md" style="block-size: 12rem; overflow: hidden">
+<div class="mn-width--full mn-border mn-rounded--md" style="block-size: 14rem; overflow: hidden">
   <minnow-window-splitter label="Filters" fixed collapsed value="30">
-    <div slot="primary" style="padding: 1rem">Filters</div>
-    <div slot="secondary" style="padding: 1rem">Results. Click the line to show the filters.</div>
+    <div slot="primary" class="mn-stack mn-gap--2" style="padding: 1rem">
+      <strong>Filters</strong>
+      <minnow-checkbox checked>Shore power</minnow-checkbox>
+      <minnow-checkbox>Water</minnow-checkbox>
+    </div>
+    <div slot="secondary" class="mn-stack mn-gap--2" style="padding: 1rem">
+      <span class="mn-fg--subtle mn-text--sm">24 berths free tonight · filters hidden</span>
+      <ul class="mn-reset-list mn-stack mn-gap--1">
+        <li class="mn-split">
+          <span>Berth B12</span><span class="mn-fg--subtle mn-text--sm">10 m · power</span>
+        </li>
+        <li class="mn-split">
+          <span>Berth C12</span><span class="mn-fg--subtle mn-text--sm">12 m · power, water</span>
+        </li>
+        <li class="mn-split">
+          <span>Berth D4</span><span class="mn-fg--subtle mn-text--sm">8 m</span>
+        </li>
+      </ul>
+      <p class="mn-fg--subtle mn-text--sm">Select the line at the start to show the filters.</p>
+    </div>
   </minnow-window-splitter>
 </div>
 ```
@@ -169,11 +250,26 @@ A pane can hold another splitter, for three panes or more.
 ```html
 <!-- example: nested -->
 <div class="mn-width--full mn-border mn-rounded--md" style="block-size: 18rem; overflow: hidden">
-  <minnow-window-splitter label="Navigation" value="25">
-    <nav slot="primary" aria-label="Site" style="padding: 1rem">Navigation</nav>
-    <minnow-window-splitter slot="secondary" label="Preview" orientation="horizontal" value="60">
-      <div slot="primary" style="padding: 1rem">Editor</div>
-      <div slot="secondary" style="padding: 1rem">Preview</div>
+  <minnow-window-splitter label="Pages" value="25">
+    <nav slot="primary" aria-label="Pages" class="mn-stack mn-gap--2" style="padding: 1rem">
+      <strong>Pages</strong>
+      <a href="#">Home</a>
+      <a href="#" aria-current="page">Berths</a>
+      <a href="#">Weather</a>
+    </nav>
+    <minnow-window-splitter slot="secondary" label="Preview" orientation="horizontal" value="55">
+      <div slot="primary" class="mn-stack mn-gap--2" style="padding: 1rem">
+        <span class="mn-fg--subtle mn-text--sm">Editor</span>
+        <pre style="margin: 0">
+# Berths
+
+24 berths free tonight.</pre>
+      </div>
+      <div slot="secondary" class="mn-stack mn-gap--2" style="padding: 1rem">
+        <span class="mn-fg--subtle mn-text--sm">Preview</span>
+        <strong class="mn-text--lg">Berths</strong>
+        <p>24 berths free tonight.</p>
+      </div>
     </minnow-window-splitter>
   </minnow-window-splitter>
 </div>
@@ -187,25 +283,6 @@ A pane can hold another splitter, for three panes or more.
   <minnow-window-splitter label="Sidebar" value="30" disabled>
     <div slot="primary" style="padding: 1rem">Sidebar</div>
     <div slot="secondary" style="padding: 1rem">The layout is locked while editing.</div>
-  </minnow-window-splitter>
-</div>
-```
-
-### Right-to-left
-
-The start is the right: the primary pane sits there, and Left makes it bigger.
-
-```html
-<!-- example: rtl -->
-<div
-  dir="rtl"
-  lang="ar"
-  class="mn-width--full mn-border mn-rounded--md"
-  style="block-size: 10rem; overflow: hidden"
->
-  <minnow-window-splitter label="المحتويات" value="30">
-    <nav slot="primary" aria-label="المحتويات" style="padding: 1rem">المحتويات</nav>
-    <article slot="secondary" style="padding: 1rem">النص</article>
   </minnow-window-splitter>
 </div>
 ```

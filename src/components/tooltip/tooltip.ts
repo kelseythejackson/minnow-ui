@@ -186,7 +186,7 @@ export class MinnowTooltip extends OpenContractMixin(LitElement) {
         // One at a time (B9): opening this one closes any other, as the same user action.
         if (registry.open && registry.open !== this) registry.open.closeForAnother();
         registry.open = this;
-        showAnchored(popover, this.trigger);
+        showAnchored(popover, this.anchorElement(this.trigger));
         this.watchWhileOpen();
       } else {
         hideAnchored(popover);
@@ -194,6 +194,21 @@ export class MinnowTooltip extends OpenContractMixin(LitElement) {
         if (registry.open === this) registry.open = null;
       }
     }
+  }
+
+  /**
+   * What the tooltip points at: the one element it describes (a Minnow control's inner button,
+   * field, or range, from its `[ariaTarget]()` hook) when that has a box, else the trigger. A
+   * host can be wider than its control (stretched in a flex column, or a label above a field),
+   * and the tooltip would center on empty space. Several targets (Multi-Thumb Slider's two
+   * thumbs) anchor to the trigger.
+   */
+  private anchorElement(trigger: HTMLElement): HTMLElement {
+    const [target, ...rest] = this.linkedTargets;
+    if (!rest.length && target instanceof HTMLElement && target.getClientRects().length) {
+      return target;
+    }
+    return trigger;
   }
 
   /** Closed because another tooltip opened (B9): immediate, with the open contract's events. */

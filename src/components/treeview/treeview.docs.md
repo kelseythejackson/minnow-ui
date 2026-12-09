@@ -11,6 +11,167 @@ label, and the items inside it are its children.
 
 Specification and design decisions: [`treeview.spec.md`](./treeview.spec.md).
 
+```html
+<!-- example: hero -->
+<div class="mn-grid mn-grid--cols-2 mn-gap--4 mn-align--start mn-width--full">
+  <minnow-tree id="tv-hero" label="Harbour office" selection="single">
+    <minnow-tree-item open>
+      <svg
+        aria-hidden="true"
+        width="16"
+        height="16"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linejoin="round"
+      >
+        <path d="M3 6a1 1 0 0 1 1-1h5l2 2h9a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z" />
+      </svg>
+      Bookings
+      <minnow-tree-item open>
+        <svg
+          aria-hidden="true"
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linejoin="round"
+        >
+          <path d="M3 6a1 1 0 0 1 1-1h5l2 2h9a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z" />
+        </svg>
+        Winter 2026
+        <minnow-tree-item selected
+          ><svg
+            aria-hidden="true"
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linejoin="round"
+          >
+            <path d="M6 3h8l4 4v14H6z" />
+            <path d="M14 3v4h4" />
+          </svg>
+          Berth plan.pdf</minnow-tree-item
+        >
+        <minnow-tree-item
+          ><svg
+            aria-hidden="true"
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linejoin="round"
+          >
+            <path d="M6 3h8l4 4v14H6z" />
+            <path d="M14 3v4h4" />
+          </svg>
+          Waiting list.xlsx</minnow-tree-item
+        >
+      </minnow-tree-item>
+      <minnow-tree-item
+        ><svg
+          aria-hidden="true"
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linejoin="round"
+        >
+          <path d="M6 3h8l4 4v14H6z" />
+          <path d="M14 3v4h4" />
+        </svg>
+        Visitor form.pdf</minnow-tree-item
+      >
+    </minnow-tree-item>
+    <minnow-tree-item>
+      <svg
+        aria-hidden="true"
+        width="16"
+        height="16"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linejoin="round"
+      >
+        <path d="M3 6a1 1 0 0 1 1-1h5l2 2h9a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z" />
+      </svg>
+      Invoices
+      <minnow-tree-item
+        ><svg
+          aria-hidden="true"
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linejoin="round"
+        >
+          <path d="M6 3h8l4 4v14H6z" />
+          <path d="M14 3v4h4" />
+        </svg>
+        November.pdf</minnow-tree-item
+      >
+    </minnow-tree-item>
+    <minnow-tree-item>
+      <svg
+        aria-hidden="true"
+        width="16"
+        height="16"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linejoin="round"
+      >
+        <path d="M3 6a1 1 0 0 1 1-1h5l2 2h9a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z" />
+      </svg>
+      Harbour notices
+      <minnow-tree-item
+        ><svg
+          aria-hidden="true"
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linejoin="round"
+        >
+          <path d="M6 3h8l4 4v14H6z" />
+          <path d="M14 3v4h4" />
+        </svg>
+        Winter works.pdf</minnow-tree-item
+      >
+    </minnow-tree-item>
+  </minnow-tree>
+  <section class="mn-stack mn-gap--2 mn-border mn-rounded--md" style="padding: 1rem">
+    <strong id="tv-hero-name">Berth plan.pdf</strong>
+    <span class="mn-fg--subtle mn-text--sm">PDF · 1.4 MB · edited today by Grace Hopper</span>
+    <div><minnow-button size="s">Download</minnow-button></div>
+  </section>
+</div>
+<script>
+  {
+    const tree = document.querySelector('#tv-hero');
+    tree.addEventListener('minnow-select', () => {
+      document.querySelector('#tv-hero-name').textContent = tree.selectedItems[0]?.labelText ?? '';
+    });
+  }
+</script>
+```
+
 ## Usage
 
 With a bundler:
@@ -91,26 +252,42 @@ chosen; `selectedItems` lists it.
 
 ```html
 <!-- example: single -->
-<minnow-tree id="tv-single" label="Categories" selection="single">
-  <minnow-tree-item open>
-    Clothing
-    <minnow-tree-item>Coats</minnow-tree-item>
-    <minnow-tree-item selected>Shirts</minnow-tree-item>
-    <minnow-tree-item>Shoes</minnow-tree-item>
-  </minnow-tree-item>
-  <minnow-tree-item>
-    Home
-    <minnow-tree-item>Kitchen</minnow-tree-item>
-    <minnow-tree-item>Garden</minnow-tree-item>
-  </minnow-tree-item>
-</minnow-tree>
-<p id="tv-single-out">Selected: Shirts</p>
+<div class="mn-grid mn-grid--cols-2 mn-gap--4 mn-align--start mn-width--full">
+  <minnow-tree id="tv-single" label="Categories" selection="single">
+    <minnow-tree-item open>
+      Clothing
+      <minnow-tree-item>Jackets</minnow-tree-item>
+      <minnow-tree-item selected>Boots</minnow-tree-item>
+      <minnow-tree-item>Gloves</minnow-tree-item>
+    </minnow-tree-item>
+    <minnow-tree-item>
+      Deck gear
+      <minnow-tree-item>Lines</minnow-tree-item>
+      <minnow-tree-item>Fenders</minnow-tree-item>
+    </minnow-tree-item>
+    <minnow-tree-item>Safety</minnow-tree-item>
+  </minnow-tree>
+  <section class="mn-stack mn-gap--2">
+    <strong id="tv-single-out">Boots · 12 products</strong>
+    <ul class="mn-reset-list mn-stack mn-gap--2">
+      <li class="mn-split">
+        <span>Deck boot</span><span class="mn-fg--subtle mn-text--sm">$89</span>
+      </li>
+      <li class="mn-split">
+        <span>Sea boot</span><span class="mn-fg--subtle mn-text--sm">$120</span>
+      </li>
+      <li class="mn-split">
+        <span>Dinghy shoe</span><span class="mn-fg--subtle mn-text--sm">$45</span>
+      </li>
+    </ul>
+  </section>
+</div>
 <script>
   {
     const tree = document.querySelector('#tv-single');
     tree.addEventListener('minnow-select', () => {
       document.querySelector('#tv-single-out').textContent =
-        `Selected: ${tree.selectedItems.map((i) => i.firstChild.textContent.trim()).join(', ')}`;
+        `${tree.selectedItems.map((item) => item.labelText).join(', ')} · 12 products`;
     });
   }
 </script>
@@ -124,19 +301,32 @@ selects everything, or clears it.
 
 ```html
 <!-- example: multiple -->
-<minnow-tree label="Permissions" selection="multiple">
-  <minnow-tree-item open>
-    Projects
-    <minnow-tree-item selected>Read</minnow-tree-item>
-    <minnow-tree-item>Write</minnow-tree-item>
-    <minnow-tree-item>Delete</minnow-tree-item>
-  </minnow-tree-item>
-  <minnow-tree-item open>
-    Billing
-    <minnow-tree-item>View invoices</minnow-tree-item>
-    <minnow-tree-item disabled>Change plan (owners only)</minnow-tree-item>
-  </minnow-tree-item>
-</minnow-tree>
+<section
+  class="mn-stack mn-gap--3 mn-border mn-rounded--md mn-width--full"
+  style="padding: 1rem 1.25rem"
+>
+  <div class="mn-cluster mn-gap--2 mn-align--center">
+    <minnow-avatar initials="KT"></minnow-avatar>
+    <div class="mn-stack mn-gap--1">
+      <strong>Kai Tanaka</strong>
+      <span class="mn-fg--subtle mn-text--sm">Dock hand · what Kai can do</span>
+    </div>
+  </div>
+  <minnow-tree label="Kai Tanaka’s access" selection="multiple">
+    <minnow-tree-item open>
+      Bookings
+      <minnow-tree-item selected>View</minnow-tree-item>
+      <minnow-tree-item selected>Change</minnow-tree-item>
+      <minnow-tree-item>Cancel</minnow-tree-item>
+    </minnow-tree-item>
+    <minnow-tree-item open>
+      Billing
+      <minnow-tree-item>View invoices</minnow-tree-item>
+      <minnow-tree-item disabled>Change rates (owners only)</minnow-tree-item>
+    </minnow-tree-item>
+  </minnow-tree>
+  <div><minnow-button variant="primary">Save access</minnow-button></div>
+</section>
 ```
 
 A disabled item can be reached (so people learn it exists) but not selected.
@@ -149,19 +339,33 @@ loads, and as busy while it loads.
 
 ```html
 <!-- example: lazy -->
-<minnow-tree id="tv-lazy" label="Archive">
-  <minnow-tree-item branch>2024</minnow-tree-item>
-  <minnow-tree-item branch>2025</minnow-tree-item>
-</minnow-tree>
+<section
+  class="mn-stack mn-gap--3 mn-border mn-rounded--md mn-width--full"
+  style="padding: 1rem 1.25rem"
+>
+  <div class="mn-stack mn-gap--1">
+    <strong id="tv-lazy-heading">Logbook archive</strong>
+    <span class="mn-fg--subtle mn-text--sm">Open a year to load its months.</span>
+  </div>
+  <minnow-tree id="tv-lazy" labelledby="tv-lazy-heading">
+    <minnow-tree-item branch>2024</minnow-tree-item>
+    <minnow-tree-item branch>2025</minnow-tree-item>
+    <minnow-tree-item branch>2026</minnow-tree-item>
+  </minnow-tree>
+</section>
 <script>
   document.querySelector('#tv-lazy').addEventListener('minnow-open', (event) => {
     const item = event.target;
     if (item.items.length > 0) return; // already loaded
     item.busy = true;
     setTimeout(() => {
-      for (const month of ['January', 'February', 'March']) {
+      for (const [month, entries] of [
+        ['January', 42],
+        ['February', 38],
+        ['March', 51],
+      ]) {
         const child = document.createElement('minnow-tree-item');
-        child.textContent = month;
+        child.textContent = `${month} · ${entries} entries`;
         item.append(child);
       }
       item.busy = false;
@@ -177,26 +381,38 @@ them fires events.
 
 ```html
 <!-- example: controlled -->
-<p>
-  <minnow-button id="tv-open-all">Open all</minnow-button>
-  <minnow-button id="tv-close-all">Close all</minnow-button>
-</p>
-<h3 id="tv-outline-heading">Outline</h3>
-<minnow-tree id="tv-outline" labelledby="tv-outline-heading">
-  <minnow-tree-item>
-    Introduction
-    <minnow-tree-item>Why trees</minnow-tree-item>
-    <minnow-tree-item>Who this is for</minnow-tree-item>
-  </minnow-tree-item>
-  <minnow-tree-item>
-    Getting started
-    <minnow-tree-item>
-      Install
-      <minnow-tree-item>With a bundler</minnow-tree-item>
-      <minnow-tree-item>In plain HTML</minnow-tree-item>
-    </minnow-tree-item>
-  </minnow-tree-item>
-</minnow-tree>
+<div class="mn-grid mn-grid--cols-3 mn-gap--4 mn-align--start mn-width--full">
+  <nav aria-labelledby="tv-outline-heading" class="mn-stack mn-gap--2">
+    <h3 id="tv-outline-heading">Berth holder handbook</h3>
+    <div class="mn-cluster mn-gap--2">
+      <minnow-button id="tv-open-all" size="s">Open all</minnow-button>
+      <minnow-button id="tv-close-all" size="s">Close all</minnow-button>
+    </div>
+    <minnow-tree id="tv-outline" labelledby="tv-outline-heading">
+      <minnow-tree-item>
+        Arriving
+        <minnow-tree-item>Calling the office</minnow-tree-item>
+        <minnow-tree-item>Finding your berth</minnow-tree-item>
+      </minnow-tree-item>
+      <minnow-tree-item>
+        Staying
+        <minnow-tree-item>
+          Power and water
+          <minnow-tree-item>Shore power</minnow-tree-item>
+          <minnow-tree-item>Water points</minnow-tree-item>
+        </minnow-tree-item>
+      </minnow-tree-item>
+      <minnow-tree-item>Leaving</minnow-tree-item>
+    </minnow-tree>
+  </nav>
+  <section class="mn-stack mn-gap--2" style="grid-column: span 2">
+    <strong>Finding your berth</strong>
+    <p>
+      Pontoons are lettered from the harbour mouth. Your berth number is on your booking and on the
+      post at the end of the finger.
+    </p>
+  </section>
+</div>
 <script>
   {
     const tree = document.querySelector('#tv-outline');
@@ -208,25 +424,6 @@ them fires events.
 
 The heading names the tree through `labelledby`.
 
-### Right-to-left
-
-The tree follows the page or ancestor `dir`: rows indent from the right, the chevrons point left
-when closed, and Right / Left keep their meaning (Right opens, Left closes).
-
-```html
-<!-- example: rtl -->
-<div dir="rtl" lang="ar">
-  <minnow-tree label="الملفات" selection="single">
-    <minnow-tree-item open>
-      المستندات
-      <minnow-tree-item>التقرير</minnow-tree-item>
-      <minnow-tree-item>الميزانية</minnow-tree-item>
-    </minnow-tree-item>
-    <minnow-tree-item>الصور</minnow-tree-item>
-  </minnow-tree>
-</div>
-```
-
 ### Themed
 
 Set component tokens on the tree or any ancestor; they reach every item.
@@ -236,9 +433,8 @@ Set component tokens on the tree or any ancestor; they reach every item.
 <style>
   .tv-themed {
     --minnow-tree-indent: 1rem;
-    --minnow-tree-bg-selected: #dce6fd;
-    --minnow-tree-fg-selected: #111d45;
-    --minnow-tree-indicator-color: #1c43b3;
+    --minnow-tree-bg-selected: #1c43b3;
+    --minnow-tree-fg-selected: #ffffff;
     --minnow-tree-radius: 0;
   }
 </style>
@@ -273,6 +469,8 @@ When you change colors, check that text meets 4.5:1 on the selected row and the 
 | Shift + Space                               | Several: select from the last selected item to here                                    |
 | Control + Shift + Home / End (Command, Mac) | Several: select to the first / last visible item                                       |
 | Control + A (Command + A, Mac)              | Several: select all, or clear all                                                      |
+
+Right and Left keep their meaning in right-to-left: Right opens, Left closes.
 
 ## API
 
@@ -318,10 +516,8 @@ Nothing fires for changes made in code.
 | `--minnow-tree-item-padding-inline` | `--minnow-space-2`             |
 | `--minnow-tree-item-min-size`       | `--minnow-target-size-min`     |
 | `--minnow-tree-bg-hover`            | `--minnow-color-surface-hover` |
-| `--minnow-tree-bg-selected`         | `--minnow-color-selected-bg`   |
-| `--minnow-tree-fg-selected`         | `--minnow-color-selected-fg`   |
-| `--minnow-tree-indicator-color`     | `--minnow-color-action-bg`     |
-| `--minnow-tree-indicator-width`     | `--minnow-indicator-width`     |
+| `--minnow-tree-bg-selected`         | `--minnow-color-action-bg`     |
+| `--minnow-tree-fg-selected`         | `--minnow-color-action-fg`     |
 | `--minnow-tree-fg-disabled`         | `--minnow-color-disabled-fg`   |
 | `--minnow-tree-chevron-size`        | `--minnow-control-size`        |
 | `--minnow-tree-radius`              | `--minnow-radius-control`      |
@@ -356,7 +552,8 @@ Methods: `show()`, `hide()`, and `toggle(force?)` open and close its branch with
 - **Focus:** one Tab stop. Closing a branch with focus inside moves focus to the branch; removing
   the focused item moves focus to the item now in its place.
 - **Selection:** never follows focus, so people can move freely; Enter, Space, or a click selects.
-  Selected items have a tinted row and a bar at their leading edge (not color alone).
+  Selected items have a solid row in the action color, at least 3:1 against the tree (not color
+  alone).
 - **Lazy loading:** a `branch` item is announced as collapsed before its children load, and as
   busy while `busy` is set.
 - **Name:** `labelledby` (a visible heading) or `label`. An `aria-label` on the element itself

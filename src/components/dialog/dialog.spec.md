@@ -522,7 +522,7 @@ which cannot run screen readers. Every "Actual" and "Result" cell is for the hum
 ### Test page
 
 1. `npm install && npm run build`.
-2. `dialog-example.html` in the repository root was generated on 2026-11-29 from every example
+2. `demos/dialog-example.html` was generated on 2026-11-29 from every example
    in `dialog.docs.md`, in order. Each example has an `<h2>` label under the page's `<h1>`. A
    "Start here" field at the top gives Tab a fixed starting point. A link after the examples,
    "Page link after the examples", is there to prove the page behind is unreachable. If the docs
@@ -530,7 +530,7 @@ which cannot run screen readers. Every "Actual" and "Result" cell is for the hum
    servers are blocked for it), so open it once and check that each dialog opens before testing;
    the same examples were checked on the docs site.
 3. `python3 -m http.server 8000` from the repository root; open
-   `http://localhost:8000/dialog-example.html`.
+   `http://localhost:8000/demos/dialog-example.html`.
 4. Reload the page before each pairing.
 
 ### How to read "Expected"

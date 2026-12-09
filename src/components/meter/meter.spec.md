@@ -309,7 +309,7 @@ All pass three times in Chromium, Firefox, and WebKit.
 
 **Departures from the approved spec (for the reviewer):** decision H said no new semantic tokens;
 `--minnow-size-meter` and the global `--minnow-scale-size-160` were added for fix 2 (recorded in
-`docs/theming.md`). `fit-content(40%)` is a layout proportion, not a theme value.
+`docs/guides/theming.md`). `fit-content(40%)` is a layout proportion, not a theme value.
 
 **Checked in the browser pane:** every example renders with the expected value, range, region,
 and name; the update button moves the value, `aria-valuetext`, and the fill together; after the
@@ -334,7 +334,7 @@ section 7). It runs the section 8 checklist early, to find gaps before the revie
 | Only tokens in styles; parts documented; forced colors, RTL, reduced motion checked | Met         | Tokens throughout, except the visually-hidden 1px box (Copy Button's technique) and the value column's `fit-content(40%)` (a layout proportion), both recorded. Eight parts documented. Forced colors, RTL, and reduced motion tested                       |
 | Works in plain HTML with no framework; form behavior tested                         | Partly      | Not a form control. The plain-HTML test page is run in Stage 9                                                                                                                                                                                              |
 | JSDoc complete; manifest regenerated; docs page has examples for all states         | Met         | Every public item described; the manifest regenerates byte for byte; seven examples cover no region, all three regions, value text, `label`, an update, RTL, and tokens                                                                                     |
-| No breaking change without a changelog entry                                        | Met         | `.changeset/meter.md` (minor), including the new `--minnow-size-meter` token; `docs/theming.md` lists it                                                                                                                                                    |
+| No breaking change without a changelog entry                                        | Met         | `.changeset/meter.md` (minor), including the new `--minnow-size-meter` token; `docs/guides/theming.md` lists it                                                                                                                                             |
 | Section 5 updated with any new difficulty                                           | Met (fixed) | Applied 2026-11-29 after the diff was approved: the All (testing) row (CDP doesn't report `aria-valuetext`), a new All (visually hidden native controls) row, and a new Meter row                                                                           |
 
 **Also open for the reviewer to accept:** the departures from the approved spec: the naming
@@ -349,14 +349,14 @@ which cannot run screen readers. Every "Actual" and "Result" cell is for the hum
 ### Test page
 
 1. `npm install && npm run build`.
-2. `meter-example.html` in the repository root was generated on 2026-11-29 from every example in
+2. `demos/meter-example.html` was generated on 2026-11-29 from every example in
    `meter.docs.md`, in order. Each example has an `<h2>` label under the page's `<h1>`, and a
    "Start here" field at the top gives Tab a fixed starting point. If the docs examples change,
    regenerate it the same way. The build agent couldn't serve this page (local servers are
    blocked for it), so open it once and check that the meters render; the same examples were
    checked on the docs site.
 3. `python3 -m http.server 8000` from the repository root; open
-   `http://localhost:8000/meter-example.html`.
+   `http://localhost:8000/demos/meter-example.html`.
 4. Reload the page before each pairing.
 
 ### How to read "Expected"

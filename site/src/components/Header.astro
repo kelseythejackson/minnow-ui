@@ -5,16 +5,22 @@
  * the top of the sidebar (Sidebar.astro). The theme picker isn't in the Figma frame; it stays at
  * the end so the light and dark themes can still be chosen. Below 50rem the links move into the
  * sidebar's menu, as Starlight does with its own header items.
+ *
+ * Pages without a sidebar (the home page) have no search there, so the header renders Starlight's
+ * Search with its button hidden: its dialog and ⌘K / Ctrl+K still work, and the home page's
+ * large search button (Hero.astro) opens it.
  */
+import Search from 'virtual:starlight/components/Search';
 import ThemeSelect from 'virtual:starlight/components/ThemeSelect';
 import { currentSection, repository, sections } from '../data/nav.mjs';
 
 const current = currentSection(Astro.url.pathname);
+const { hasSidebar } = Astro.locals.starlightRoute;
 ---
 
 <div class="docs-header">
   <a class="docs-header__title" href="/">Minnow</a>
-  <span class="docs-header__badge">Docs</span>
+  <minnow-badge class="docs-header__badge">Docs</minnow-badge>
   <nav class="docs-header__nav" aria-label="Sections">
     <ul>
       {
@@ -30,4 +36,11 @@ const current = currentSection(Astro.url.pathname);
     </ul>
   </nav>
   <div class="docs-header__theme"><ThemeSelect /></div>
+  {
+    !hasSidebar && (
+      <div class="docs-header__search">
+        <Search />
+      </div>
+    )
+  }
 </div>

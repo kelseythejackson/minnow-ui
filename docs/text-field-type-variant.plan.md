@@ -16,7 +16,7 @@ Scale system, and a Variant attribute mechanism.
 - **Theming:** three tiers of CSS custom properties, all `--minnow-` prefixed: global (raw
   values), semantic (roles), component (hooks, unset by default). Components read component
   tokens with a semantic fallback. `::part()` comes second; selectors that reach into shadow roots
-  are never used (CLAUDE.md section 4, `docs/theming.md`).
+  are never used (CLAUDE.md section 4, `docs/guides/theming.md`).
 - **Utilities:** plain CSS classes `mn-<utility>[--<modifier>][@<bp>]` in `src/utilities/`, with
   breakpoints `sm` 40em, `md` 48em, `lg` 64em, `xl` 80em (`utilities.spec.md`).
 - **Starting point.** All three features are partly built already, so this plan covers what is
@@ -400,7 +400,7 @@ an exhaustive `switch` over the type with `never` checks. The changeset says so.
 **Should a new look be a variant at all?** Only if it needs a structural or multi-token change
 that authors can't make with tokens (the underlined field removes three borders and the inline
 padding). Pure color changes stay tokens and classes in the consumer's own design system
-(`docs/design-system-guide.md`, section 3.2).
+(`docs/guides/design-system-guide.md`, section 3.2).
 
 ---
 
@@ -520,10 +520,10 @@ shared foundations, Follow-ups).
 - **Type roles:** global steps (font 22, 28, 36, 40, 48; four fluid sizes; leading 110, 125,
   130, 140), 52 role tokens, `mn-type--<role>` with breakpoint variants. The role table on the
   token reference page is left for phase 4 with `mn-prose`; roles are listed in the utilities
-  page and `docs/theming.md` section 8.
+  page and `docs/guides/theming.md` section 8.
 - **Found:** role tokens follow a semantic step only when it is overridden on `:root` (`var()`
   resolves where the role is declared); section 2.1's "a theme that changes weights changes the
-  roles too" holds for `:root` overrides only. Documented in `docs/theming.md` and tested.
+  roles too" holds for `:root` overrides only. Documented in `docs/guides/theming.md` and tested.
 - **Resolved from section 3.5:** editor data didn't expand aliased unions (Alert's variant had no
   completions either); `scripts/build-types.mjs` now resolves them.
 - **Tests:** full suite green in Chromium, Firefox, and WebKit.

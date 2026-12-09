@@ -8,6 +8,46 @@ across the bar and through the menus, type-ahead, and checkbox and radio items.
 
 Specification and design decisions: [`menubar.spec.md`](./menubar.spec.md).
 
+```html
+<!-- example: hero -->
+<div class="mn-stack mn-gap--2 mn-width--full">
+  <minnow-menubar label="Editor">
+    <minnow-menu-item>File</minnow-menu-item>
+    <minnow-menu>
+      <minnow-menu-item>New</minnow-menu-item>
+      <minnow-menu-item>Open…</minnow-menu-item>
+      <hr />
+      <minnow-menu-item>Export as PDF…</minnow-menu-item>
+    </minnow-menu>
+    <minnow-menu-item>Edit</minnow-menu-item>
+    <minnow-menu>
+      <minnow-menu-item>Undo<span slot="end">Ctrl+Z</span></minnow-menu-item>
+      <minnow-menu-item>Redo<span slot="end">Ctrl+Y</span></minnow-menu-item>
+      <hr />
+      <minnow-menu-item>Cut<span slot="end">Ctrl+X</span></minnow-menu-item>
+      <minnow-menu-item>Copy<span slot="end">Ctrl+C</span></minnow-menu-item>
+      <minnow-menu-item>Paste<span slot="end">Ctrl+V</span></minnow-menu-item>
+    </minnow-menu>
+    <minnow-menu-item>View</minnow-menu-item>
+    <minnow-menu>
+      <minnow-menu-item type="checkbox" checked>Ruler</minnow-menu-item>
+      <minnow-menu-item type="checkbox">Word count</minnow-menu-item>
+    </minnow-menu>
+    <minnow-menu-item>Help</minnow-menu-item>
+  </minnow-menubar>
+  <div class="mn-stack mn-gap--2 mn-border mn-rounded--md" style="padding: 1rem 1.25rem">
+    <strong>Arrival notes</strong>
+    <p style="margin: 0">
+      Visitors’ berths are on the west pontoon. Check in at the harbour office before 18:00.
+    </p>
+    <p style="margin: 0">
+      Fresh water and shore power are at every berth; showers are by the office.
+    </p>
+    <p style="margin: 0">Quiet hours are 22:00 to 07:00.</p>
+  </div>
+</div>
+```
+
 ## Usage
 
 With a bundler:
@@ -90,24 +130,42 @@ hovering opens it, Left or Escape closes it.
 
 ```html
 <!-- example: submenus -->
-<minnow-menubar label="Document">
-  <minnow-menu-item>File</minnow-menu-item>
-  <minnow-menu>
-    <minnow-menu-item>New</minnow-menu-item>
-    <minnow-menu-item>Open recent</minnow-menu-item>
+<div class="mn-stack mn-gap--2 mn-width--full">
+  <minnow-menubar label="Document">
+    <minnow-menu-item>File</minnow-menu-item>
     <minnow-menu>
-      <minnow-menu-item>Quarterly report.pdf</minnow-menu-item>
-      <minnow-menu-item>Budget.xlsx</minnow-menu-item>
-      <minnow-menu-item>Team photo.jpg</minnow-menu-item>
+      <minnow-menu-item>New</minnow-menu-item>
+      <minnow-menu-item>Open recent</minnow-menu-item>
+      <minnow-menu>
+        <minnow-menu-item>Q3 harbour report.pdf</minnow-menu-item>
+        <minnow-menu-item>Berth plan.xlsx</minnow-menu-item>
+        <minnow-menu-item>Crew list.docx</minnow-menu-item>
+      </minnow-menu>
+      <minnow-menu-item>Share</minnow-menu-item>
+      <minnow-menu>
+        <minnow-menu-item>Copy link</minnow-menu-item>
+        <minnow-menu-item>Email…</minnow-menu-item>
+      </minnow-menu>
+      <hr />
+      <minnow-menu-item>Export as PDF…</minnow-menu-item>
     </minnow-menu>
-    <minnow-menu-item>Share</minnow-menu-item>
+    <minnow-menu-item>Edit</minnow-menu-item>
     <minnow-menu>
-      <minnow-menu-item>Copy link</minnow-menu-item>
-      <minnow-menu-item>Email…</minnow-menu-item>
+      <minnow-menu-item>Undo</minnow-menu-item>
+      <minnow-menu-item>Redo</minnow-menu-item>
     </minnow-menu>
-  </minnow-menu>
-  <minnow-menu-item>Help</minnow-menu-item>
-</minnow-menubar>
+    <minnow-menu-item>View</minnow-menu-item>
+    <minnow-menu>
+      <minnow-menu-item type="checkbox" checked>Ruler</minnow-menu-item>
+    </minnow-menu>
+  </minnow-menubar>
+  <div class="mn-stack mn-gap--2 mn-border mn-rounded--md" style="padding: 1rem 1.25rem">
+    <strong>Q3 harbour report</strong>
+    <p style="margin: 0">
+      Berth occupancy rose to 86% over the summer, with visitor nights up 12% on last year.
+    </p>
+  </div>
+</div>
 ```
 
 ### Checkbox and radio items
@@ -117,18 +175,64 @@ without closing the menu; Enter or a click toggles and closes it.
 
 ```html
 <!-- example: checkable -->
-<minnow-menubar label="Viewer">
-  <minnow-menu-item>View</minnow-menu-item>
-  <minnow-menu>
-    <minnow-menu-item type="checkbox" checked>Ruler</minnow-menu-item>
-    <minnow-menu-item type="checkbox">Grid</minnow-menu-item>
-    <minnow-menu-group label="Zoom">
-      <minnow-menu-item type="radio">50%</minnow-menu-item>
-      <minnow-menu-item type="radio" checked>100%</minnow-menu-item>
-      <minnow-menu-item type="radio">200%</minnow-menu-item>
-    </minnow-menu-group>
-  </minnow-menu>
-</minnow-menubar>
+<style>
+  .chart {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    background: var(--minnow-color-info-bg);
+  }
+  .chart .grid {
+    display: none;
+    stroke: var(--minnow-color-info-border);
+  }
+  .chart.show-grid .grid {
+    display: inline;
+  }
+</style>
+<div class="mn-stack mn-gap--2 mn-width--full">
+  <minnow-menubar id="viewer-menu" label="Viewer">
+    <minnow-menu-item>View</minnow-menu-item>
+    <minnow-menu>
+      <minnow-menu-item type="checkbox" value="ruler" checked>Ruler</minnow-menu-item>
+      <minnow-menu-item type="checkbox" value="grid" checked>Grid</minnow-menu-item>
+      <minnow-menu-group label="Zoom">
+        <minnow-menu-item type="radio" value="50%">50%</minnow-menu-item>
+        <minnow-menu-item type="radio" value="100%" checked>100%</minnow-menu-item>
+        <minnow-menu-item type="radio" value="200%">200%</minnow-menu-item>
+      </minnow-menu-group>
+    </minnow-menu>
+  </minnow-menubar>
+  <figure class="mn-stack mn-gap--1" style="margin: 0">
+    <svg
+      id="harbour-chart"
+      class="chart show-grid mn-rounded--md"
+      viewBox="0 0 320 140"
+      role="img"
+      aria-label="Chart of Westhaven harbour: two breakwaters around the moorings"
+    >
+      <g class="grid" stroke-width="0.5">
+        <path d="M40 0v140M80 0v140M120 0v140M160 0v140M200 0v140M240 0v140M280 0v140" />
+        <path d="M0 35h320M0 70h320M0 105h320" />
+      </g>
+      <path d="M0 140V95q60-10 90 0L90 140z" fill="var(--minnow-color-success-border)" />
+      <path d="M320 140V80q-70 0-110 25l0 35z" fill="var(--minnow-color-success-border)" />
+      <path d="M90 100h50M210 105h-40" stroke="var(--minnow-color-text)" stroke-width="3" />
+    </svg>
+    <figcaption id="chart-caption" class="mn-fg--subtle mn-text--sm">
+      Harbour chart · 100%
+    </figcaption>
+  </figure>
+</div>
+<script>
+  document.querySelector('#viewer-menu').addEventListener('minnow-select', (event) => {
+    const { value, checked } = event.detail;
+    if (value === 'grid')
+      document.querySelector('#harbour-chart').classList.toggle('show-grid', checked);
+    if (value.endsWith('%') && checked)
+      document.querySelector('#chart-caption').textContent = `Harbour chart · ${value}`;
+  });
+</script>
 ```
 
 ### Reacting to a choice
@@ -183,39 +287,31 @@ disabled menubar item doesn't open its menu.
 
 ```html
 <!-- example: vertical -->
-<minnow-menubar label="Tools" orientation="vertical">
-  <minnow-menu-item>Shapes</minnow-menu-item>
-  <minnow-menu>
-    <minnow-menu-item>Rectangle</minnow-menu-item>
-    <minnow-menu-item>Ellipse</minnow-menu-item>
-  </minnow-menu>
-  <minnow-menu-item>Text</minnow-menu-item>
-  <minnow-menu>
-    <minnow-menu-item>Heading</minnow-menu-item>
-    <minnow-menu-item>Paragraph</minnow-menu-item>
-  </minnow-menu>
-</minnow-menubar>
-```
-
-### Right-to-left
-
-The menubar follows the page or ancestor `dir`: Left moves to the next item, and submenus open to
-the left. Firefox currently places right-to-left menus on the wrong side (see Known limits).
-
-```html
-<!-- example: rtl -->
-<div dir="rtl" lang="ar">
-  <minnow-menubar label="المحرر">
-    <minnow-menu-item>ملف</minnow-menu-item>
+<div class="mn-flex mn-gap--3 mn-width--full">
+  <minnow-menubar label="Tools" orientation="vertical">
+    <minnow-menu-item>Shapes</minnow-menu-item>
     <minnow-menu>
-      <minnow-menu-item>جديد</minnow-menu-item>
-      <minnow-menu-item>فتح…</minnow-menu-item>
+      <minnow-menu-item>Rectangle</minnow-menu-item>
+      <minnow-menu-item>Ellipse</minnow-menu-item>
+      <minnow-menu-item>Polygon</minnow-menu-item>
     </minnow-menu>
-    <minnow-menu-item>تحرير</minnow-menu-item>
+    <minnow-menu-item>Text</minnow-menu-item>
     <minnow-menu>
-      <minnow-menu-item>تراجع</minnow-menu-item>
+      <minnow-menu-item>Heading</minnow-menu-item>
+      <minnow-menu-item>Paragraph</minnow-menu-item>
+    </minnow-menu>
+    <minnow-menu-item>Lines</minnow-menu-item>
+    <minnow-menu>
+      <minnow-menu-item>Straight</minnow-menu-item>
+      <minnow-menu-item>Curved</minnow-menu-item>
     </minnow-menu>
   </minnow-menubar>
+  <div
+    class="mn-bg--raised mn-border mn-rounded--md mn-fg--subtle"
+    style="flex: 1; min-block-size: 10rem; padding: 1rem"
+  >
+    Canvas: berth plan, pontoon C
+  </div>
 </div>
 ```
 

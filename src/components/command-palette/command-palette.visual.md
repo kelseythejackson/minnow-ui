@@ -312,3 +312,9 @@ Parts for `::part()`: `dialog`, `base`, `label`, `field`, `start`, `input`, `lis
    "Open file" does.
 6. Follow-up: re-sync the Figma Loft variables from `tokens.css` (assumption 4; also open in the
    other visual specs).
+
+## Amendment (2026-12-08): solid highlight, no bar
+
+The active item is a solid highlight in the action colors (`action-bg` with `action-fg` text,
+description and hint included) instead of `selected-bg` with a 3px `action-bg` bar; the
+`--minnow-command-palette-item-indicator-*` tokens are removed. See the spec's amendment.

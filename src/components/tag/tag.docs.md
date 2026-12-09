@@ -10,6 +10,31 @@ tag, so it works with any framework that owns its own markup.
 Specification and design decisions: [`tag.spec.md`](./tag.spec.md). Visual specification:
 [`tag.visual.md`](./tag.visual.md).
 
+```html
+<!-- example: hero -->
+<section
+  class="mn-stack mn-gap--3 mn-border mn-rounded--md mn-width--full"
+  style="padding: 1rem 1.25rem"
+>
+  <div class="mn-stack mn-gap--1">
+    <strong>Berth request #2041</strong>
+    <span class="mn-fg--subtle mn-text--sm">Sea Otter · 10 m · 12–14 December</span>
+  </div>
+  <minnow-tag-group id="hero-tags" label="Labels">
+    <minnow-tag removable value="review" variant="info">Needs review</minnow-tag>
+    <minnow-tag removable value="long" variant="warning">Over 12 m</minnow-tag>
+    <minnow-tag removable value="power">Power hookup</minnow-tag>
+    <minnow-tag removable value="paid" variant="success">Paid</minnow-tag>
+    <minnow-tag removable value="rejected" variant="danger">Rejected before</minnow-tag>
+  </minnow-tag-group>
+</section>
+<script>
+  document
+    .querySelector('#hero-tags')
+    .addEventListener('minnow-remove', (event) => event.target.remove());
+</script>
+```
+
 ## Usage
 
 With a bundler:
@@ -68,19 +93,23 @@ Every example on this page runs in plain HTML. Set up a test page once, as descr
 ### Applied filters
 
 Press Tab to reach a remove button, then Enter or Space. Focus moves to the next tag's button (or
-the previous one's, after the last), and screen readers hear "Color: red removed". When the last
+the previous one's, after the last), and screen readers hear "Pontoon: C removed". When the last
 removable tag goes, focus moves to the group itself.
 
 ```html
 <!-- example: default -->
-<div class="mn-stack mn-gap--2">
-  <h3 id="applied" style="margin: 0">Applied filters</h3>
-  <minnow-tag-group id="applied-filter-tags" aria-labelledby="applied">
-    <minnow-tag removable value="color-red">Color: red</minnow-tag>
-    <minnow-tag removable value="size-m">Size: M</minnow-tag>
-    <minnow-tag removable value="in-stock">In stock</minnow-tag>
-    <minnow-tag removable value="under-50">Under $50</minnow-tag>
-  </minnow-tag-group>
+<div class="mn-stack mn-gap--3 mn-width--full">
+  <minnow-input type="search" label="Search berths" hide-label value="berth"></minnow-input>
+  <div class="mn-stack mn-gap--2">
+    <h3 id="applied">Applied filters</h3>
+    <minnow-tag-group id="applied-filter-tags" aria-labelledby="applied">
+      <minnow-tag removable value="pontoon-c">Pontoon: C</minnow-tag>
+      <minnow-tag removable value="length">Length: 10–12 m</minnow-tag>
+      <minnow-tag removable value="power">Shore power</minnow-tag>
+      <minnow-tag removable value="under-120">Under $120</minnow-tag>
+    </minnow-tag-group>
+  </div>
+  <p class="mn-fg--subtle mn-text--sm">9 berths match</p>
 </div>
 <script>
   document
@@ -98,11 +127,18 @@ group can mix fixed and removable tags; Tab skips the fixed ones.
 
 ```html
 <!-- example: fixed -->
-<minnow-tag-group label="Keywords">
-  <minnow-tag>Accessibility</minnow-tag>
-  <minnow-tag>Web components</minnow-tag>
-  <minnow-tag>Design systems</minnow-tag>
-</minnow-tag-group>
+<article
+  class="mn-stack mn-gap--3 mn-border mn-rounded--md mn-width--full"
+  style="padding: 1rem 1.25rem"
+>
+  <strong>Arriving at night</strong>
+  <p>Leading lights, the channel, and who to call after the office closes.</p>
+  <minnow-tag-group label="Topics">
+    <minnow-tag>Night arrival</minnow-tag>
+    <minnow-tag>Navigation</minnow-tag>
+    <minnow-tag>Safety</minnow-tag>
+  </minnow-tag-group>
+</article>
 ```
 
 ### Tones
@@ -113,13 +149,48 @@ readers, so the text must say what the tone means (WCAG 1.4.1).
 
 ```html
 <!-- example: tones -->
-<minnow-tag-group label="Order status">
-  <minnow-tag>Draft</minnow-tag>
-  <minnow-tag variant="info">In review</minnow-tag>
-  <minnow-tag variant="success">Paid</minnow-tag>
-  <minnow-tag variant="warning">Ships late</minnow-tag>
-  <minnow-tag variant="danger">Payment failed</minnow-tag>
-</minnow-tag-group>
+<section
+  class="mn-stack mn-gap--3 mn-border mn-rounded--md mn-width--full"
+  style="padding: 1rem 1.25rem"
+>
+  <ul class="mn-reset-list mn-stack mn-gap--2">
+    <li class="mn-split mn-align--center">
+      <div class="mn-stack mn-gap--1">
+        <span>Order 1042</span>
+        <span class="mn-fg--subtle mn-text--sm">Sam Rivera</span>
+      </div>
+      <minnow-tag variant="success">Paid</minnow-tag>
+    </li>
+    <li class="mn-split mn-align--center">
+      <div class="mn-stack mn-gap--1">
+        <span>Order 1043</span>
+        <span class="mn-fg--subtle mn-text--sm">Ada Moreno</span>
+      </div>
+      <minnow-tag variant="info">In review</minnow-tag>
+    </li>
+    <li class="mn-split mn-align--center">
+      <div class="mn-stack mn-gap--1">
+        <span>Order 1044</span>
+        <span class="mn-fg--subtle mn-text--sm">Kai Tanaka</span>
+      </div>
+      <minnow-tag variant="warning">Ships late</minnow-tag>
+    </li>
+    <li class="mn-split mn-align--center">
+      <div class="mn-stack mn-gap--1">
+        <span>Order 1045</span>
+        <span class="mn-fg--subtle mn-text--sm">Grace Hopper</span>
+      </div>
+      <minnow-tag variant="danger">Payment failed</minnow-tag>
+    </li>
+    <li class="mn-split mn-align--center">
+      <div class="mn-stack mn-gap--1">
+        <span>Order 1046</span>
+        <span class="mn-fg--subtle mn-text--sm">Tom Ellis</span>
+      </div>
+      <minnow-tag>Draft</minnow-tag>
+    </li>
+  </ul>
+</section>
 ```
 
 ### With an icon
@@ -129,36 +200,39 @@ readers with `aria-hidden="true"`; it isn't part of the remove button's name eit
 
 ```html
 <!-- example: icon -->
-<minnow-tag-group label="Recipients" id="recipients">
-  <minnow-tag removable value="ana">
-    <svg
-      slot="start"
-      aria-hidden="true"
-      viewBox="0 0 16 16"
-      width="14"
-      height="14"
-      fill="currentColor"
-    >
-      <circle cx="8" cy="5.5" r="3" />
-      <path d="M2.5 14a5.5 5.5 0 0 1 11 0z" />
-    </svg>
-    Ana Lima
-  </minnow-tag>
-  <minnow-tag removable value="sam" variant="info">
-    <svg
-      slot="start"
-      aria-hidden="true"
-      viewBox="0 0 16 16"
-      width="14"
-      height="14"
-      fill="currentColor"
-    >
-      <circle cx="8" cy="5.5" r="3" />
-      <path d="M2.5 14a5.5 5.5 0 0 1 11 0z" />
-    </svg>
-    Sam Okafor
-  </minnow-tag>
-</minnow-tag-group>
+<form
+  class="mn-stack mn-gap--3 mn-align--stretch mn-nowrap mn-border mn-rounded--md mn-width--full"
+  style="padding: 1rem 1.25rem"
+  onsubmit="event.preventDefault()"
+>
+  <div class="mn-cluster mn-gap--2 mn-align--center">
+    <span id="to-label">To</span>
+    <minnow-tag-group aria-labelledby="to-label" id="recipients">
+      <minnow-tag removable value="grace">
+        <minnow-icon slot="start" name="person"></minnow-icon>
+        Grace Hopper
+      </minnow-tag>
+      <minnow-tag removable value="office" variant="info">
+        <svg
+          slot="start"
+          aria-hidden="true"
+          viewBox="0 0 16 16"
+          width="14"
+          height="14"
+          fill="currentColor"
+        >
+          <circle cx="5.5" cy="5.5" r="2.5" />
+          <circle cx="11" cy="6" r="2" />
+          <path d="M1 14a4.5 4.5 0 0 1 9 0zM9.5 14a4 4 0 0 1 5.5-3.7V14z" />
+        </svg>
+        Harbour office
+      </minnow-tag>
+    </minnow-tag-group>
+  </div>
+  <span class="mn-fg--subtle mn-text--sm">Subject: Late arrival, Sea Otter</span>
+  <p>We expect to reach the harbour around 23:00…</p>
+  <div><minnow-button type="submit" variant="primary">Send</minnow-button></div>
+</form>
 <script>
   document
     .querySelector('#recipients')
@@ -234,31 +308,19 @@ Keep tags short anyway: a few words.
 
 ```html
 <!-- example: narrow -->
-<div style="inline-size: 16rem; max-inline-size: 100%">
+<section
+  class="mn-stack mn-gap--3 mn-border mn-rounded--md"
+  style="inline-size: 16rem; max-inline-size: 100%; padding: 1rem"
+>
+  <strong>Filters</strong>
   <minnow-tag-group label="Categories">
-    <minnow-tag removable>Garden tools and outdoor equipment</minnow-tag>
+    <minnow-tag removable>Mooring lines, fenders and deck fittings</minnow-tag>
     <minnow-tag removable>Lighting</minnow-tag>
     <minnow-tag>Sale</minnow-tag>
   </minnow-tag-group>
-</div>
+  <minnow-button variant="primary">Show 24 products</minnow-button>
+</section>
 ```
-
-### Right-to-left
-
-The remove button follows the writing direction, at the end of the tag. The × isn't mirrored.
-
-```html
-<!-- example: rtl -->
-<div dir="rtl" lang="ar">
-  <minnow-tag-group label="عوامل التصفية">
-    <minnow-tag removable>اللون: أحمر</minnow-tag>
-    <minnow-tag removable variant="info">المقاس: متوسط</minnow-tag>
-  </minnow-tag-group>
-</div>
-```
-
-In Arabic the button is named from the registered translation, or "Remove …" until one is
-registered.
 
 ### Theming with tokens
 

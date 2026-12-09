@@ -10,6 +10,36 @@ WAI-ARIA APG pagination pattern; its parts follow the
 
 Specification and design decisions: [`pagination.spec.md`](./pagination.spec.md).
 
+```html
+<!-- example: hero -->
+<div class="mn-stack mn-gap--4 mn-width--full">
+  <ul class="mn-grid mn-grid--cols-4 mn-gap--2 mn-reset-list" role="list">
+    <li class="mn-stack mn-gap--1 mn-border mn-rounded--md" style="padding: 0.75rem">
+      <span>Coastal shell</span>
+      <span class="mn-fg--subtle mn-text--sm">$89</span>
+    </li>
+    <li class="mn-stack mn-gap--1 mn-border mn-rounded--md" style="padding: 0.75rem">
+      <span>Harbour parka</span>
+      <span class="mn-fg--subtle mn-text--sm">$140</span>
+    </li>
+    <li class="mn-stack mn-gap--1 mn-border mn-rounded--md" style="padding: 0.75rem">
+      <span>Deck smock</span>
+      <span class="mn-fg--subtle mn-text--sm">$65</span>
+    </li>
+    <li class="mn-stack mn-gap--1 mn-border mn-rounded--md" style="padding: 0.75rem">
+      <span>Light shell</span>
+      <span class="mn-fg--subtle mn-text--sm">$75</span>
+    </li>
+  </ul>
+  <minnow-pagination label="Products" page="4" total-pages="20"></minnow-pagination>
+  <section class="mn-stack mn-gap--2">
+    <strong>Reviews</strong>
+    <p>★★★★☆ “Kept me dry in a force 6.” · Sam Rivera</p>
+    <minnow-pagination label="Reviews" compact page="2" total-pages="6"></minnow-pagination>
+  </section>
+</div>
+```
+
 ## Usage
 
 With a bundler:
@@ -72,10 +102,31 @@ Every example on this page runs in plain HTML. Set up a test page once, as descr
 
 ```html
 <!-- example: buttons -->
-<div class="mn-stack mn-width--full">
+<section
+  class="mn-stack mn-gap--3 mn-border mn-rounded--md mn-width--full"
+  style="padding: 1rem 1.25rem"
+>
+  <strong>Orders</strong>
+  <ul class="mn-reset-list mn-stack mn-gap--2">
+    <li class="mn-split mn-align--center">
+      <span>Order 1042</span>
+      <span class="mn-fg--subtle mn-text--sm">Sam Rivera</span>
+      <span>$120.00</span>
+    </li>
+    <li class="mn-split mn-align--center">
+      <span>Order 1041</span>
+      <span class="mn-fg--subtle mn-text--sm">Ada Moreno</span>
+      <span>$48.00</span>
+    </li>
+    <li class="mn-split mn-align--center">
+      <span>Order 1040</span>
+      <span class="mn-fg--subtle mn-text--sm">Grace Hopper</span>
+      <span>$310.00</span>
+    </li>
+  </ul>
+  <p id="orders-shown" class="mn-fg--subtle mn-text--sm">Showing orders 1 to 10 of 120</p>
   <minnow-pagination id="orders-pages" label="Orders" total-pages="12"></minnow-pagination>
-  <p id="orders-shown">Showing orders 1 to 10 of 120</p>
-</div>
+</section>
 <script>
   document.querySelector('#orders-pages').addEventListener('minnow-select', (event) => {
     const first = (event.detail.page - 1) * 10 + 1;
@@ -88,56 +139,6 @@ Every example on this page runs in plain HTML. Set up a test page once, as descr
 Focus stays on the control that was pressed, and a status says "Page 2 of 12" a moment later, so
 screen reader users know the page changed. If the control disappears (Next on the last page),
 focus moves to the current page.
-
-### Links: pages the server renders
-
-```html
-<!-- example: links -->
-<div class="mn-width--full">
-  <minnow-pagination
-    label="Search results"
-    page="10"
-    total-pages="20"
-    href="#search-page-{page}"
-  ></minnow-pagination>
-</div>
-```
-
-This example's links only change the address's `#`; on a real site, `href` is the page's URL
-(`/search?q=owls&page={page}`). Previous and Next get `rel="prev"` and `rel="next"`. The current
-page still links to itself.
-
-### With a router
-
-In a single-page app, cancel `minnow-before-select` and let the router go to `event.detail.href`.
-Then set `page` yourself. Setting it in code fires nothing and announces nothing: show the new
-results and say so as your router does for any page change.
-
-```html
-<!-- example: router -->
-<div class="mn-width--full">
-  <minnow-pagination
-    id="article-pages"
-    label="Articles"
-    page="2"
-    total-pages="8"
-    href="#articles-{page}"
-  ></minnow-pagination>
-</div>
-<script>
-  {
-    const pages = document.querySelector('#article-pages');
-    pages.addEventListener('minnow-before-select', (event) => {
-      event.preventDefault(); // the browser doesn't follow the link
-      history.pushState(null, '', event.detail.href);
-      pages.page = event.detail.page;
-    });
-  }
-</script>
-```
-
-Modified clicks (Control, Command, Shift, or a middle click) are left alone in link mode, so
-people can still open a page in a new tab.
 
 ### Which pages show
 
@@ -186,8 +187,24 @@ phone.
 
 ```html
 <!-- example: compact -->
-<div class="mn-stack mn-width--full">
-  <minnow-pagination label="Compact" compact page="3" total-pages="20"></minnow-pagination>
+<div class="mn-cluster mn-gap--4 mn-align--start mn-width--full">
+  <section
+    class="mn-stack mn-gap--3 mn-border mn-rounded--md"
+    style="inline-size: 20rem; max-inline-size: 100%; padding: 1rem"
+  >
+    <strong>Messages</strong>
+    <ul class="mn-reset-list mn-stack mn-gap--2">
+      <li class="mn-stack mn-gap--1">
+        <span>Grace Hopper</span>
+        <span class="mn-fg--subtle mn-text--sm">Lamp posts on pontoon C</span>
+      </li>
+      <li class="mn-stack mn-gap--1">
+        <span>Sam Rivera</span>
+        <span class="mn-fg--subtle mn-text--sm">Invoice for berth B12</span>
+      </li>
+    </ul>
+    <minnow-pagination label="Messages" compact page="3" total-pages="20"></minnow-pagination>
+  </section>
   <div style="inline-size: 20rem; max-inline-size: 100%">
     <minnow-pagination label="In a narrow box" page="3" total-pages="20"></minnow-pagination>
   </div>
@@ -205,6 +222,70 @@ second line only when it has to.
   <minnow-pagination label="Archive" page="1500" total-pages="3000"></minnow-pagination>
 </div>
 ```
+
+### Links: pages the server renders
+
+```html
+<!-- example: links -->
+<section class="mn-stack mn-gap--3 mn-width--full">
+  <div class="mn-stack mn-gap--1">
+    <strong>winter berth</strong>
+    <span class="mn-fg--subtle mn-text--sm">Page 10 of 20 · 196 results</span>
+  </div>
+  <ul class="mn-reset-list mn-stack mn-gap--3">
+    <li class="mn-stack mn-gap--1">
+      <a href="#">Winter berthing rates</a>
+      <span class="mn-fg--subtle mn-text--sm">harbourline.example/rates</span>
+    </li>
+    <li class="mn-stack mn-gap--1">
+      <a href="#">Lifting out for the winter</a>
+      <span class="mn-fg--subtle mn-text--sm">harbourline.example/lift-out</span>
+    </li>
+  </ul>
+  <minnow-pagination
+    label="Search results"
+    page="10"
+    total-pages="20"
+    href="#search-page-{page}"
+  ></minnow-pagination>
+</section>
+```
+
+This example's links only change the address's `#`; on a real site, `href` is the page's URL
+(`/search?q=owls&page={page}`). Previous and Next get `rel="prev"` and `rel="next"`. The current
+page still links to itself.
+
+### With a router
+
+In a single-page app, cancel `minnow-before-select` and let the router go to `event.detail.href`.
+Then set `page` yourself. Setting it in code fires nothing and announces nothing: show the new
+results and say so as your router does for any page change.
+
+```html
+<!-- example: router -->
+<div class="mn-width--full">
+  <minnow-pagination
+    id="article-pages"
+    label="Articles"
+    page="2"
+    total-pages="8"
+    href="#articles-{page}"
+  ></minnow-pagination>
+</div>
+<script>
+  {
+    const pages = document.querySelector('#article-pages');
+    pages.addEventListener('minnow-before-select', (event) => {
+      event.preventDefault(); // the browser doesn't follow the link
+      history.pushState(null, '', event.detail.href);
+      pages.page = event.detail.page;
+    });
+  }
+</script>
+```
+
+Modified clicks (Control, Command, Shift, or a middle click) are left alone in link mode, so
+people can still open a page in a new tab.
 
 ### Your own words
 
@@ -245,10 +326,28 @@ When choosing a page should take people to the new results, move focus there you
 
 ```html
 <!-- example: quiet -->
-<div class="mn-stack mn-width--full">
+<section class="mn-stack mn-gap--3 mn-width--full">
   <h3 id="photos-heading" tabindex="-1">Photos, page 1</h3>
+  <div class="mn-grid mn-grid--cols-4 mn-gap--2" aria-hidden="true">
+    <div
+      class="mn-rounded--md"
+      style="block-size: 4rem; background: var(--minnow-color-info-bg)"
+    ></div>
+    <div
+      class="mn-rounded--md"
+      style="block-size: 4rem; background: var(--minnow-color-success-bg)"
+    ></div>
+    <div
+      class="mn-rounded--md"
+      style="block-size: 4rem; background: var(--minnow-color-warning-bg)"
+    ></div>
+    <div
+      class="mn-rounded--md"
+      style="block-size: 4rem; background: var(--minnow-color-border-subtle)"
+    ></div>
+  </div>
   <minnow-pagination id="photo-pages" label="Photos" total-pages="9" quiet></minnow-pagination>
-</div>
+</section>
 <script>
   {
     const heading = document.querySelector('#photos-heading');
@@ -259,25 +358,6 @@ When choosing a page should take people to the new results, move focus there you
   }
 </script>
 ```
-
-### Right-to-left
-
-Previous sits at the right and the chevrons point the other way; numbers keep their own order.
-
-```html
-<!-- example: rtl -->
-<div dir="rtl" lang="ar" class="mn-width--full">
-  <minnow-pagination
-    label="ترقيم الصفحات"
-    previous-label="الصفحة السابقة"
-    next-label="الصفحة التالية"
-    page="4"
-    total-pages="9"
-  ></minnow-pagination>
-</div>
-```
-
-Register an Arabic translation to change the visible "Previous" and "Next" too.
 
 ### Theming
 

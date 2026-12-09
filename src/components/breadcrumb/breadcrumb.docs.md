@@ -9,6 +9,39 @@ there are. Separators are drawn, so they're never read out.
 
 Specification and design decisions: [`breadcrumb.spec.md`](./breadcrumb.spec.md).
 
+```html
+<!-- example: hero -->
+<div
+  class="mn-stack mn-gap--3 mn-border mn-rounded--md mn-width--full"
+  style="padding: 1rem 1.25rem"
+>
+  <div
+    class="mn-split mn-align--center"
+    style="padding-block-end: 0.75rem; border-block-end: 1px solid var(--minnow-color-border-subtle)"
+  >
+    <strong>Harbourline</strong>
+    <ul class="mn-cluster mn-gap--4 mn-reset-list mn-text--sm" role="list">
+      <li><a href="#">Berths</a></li>
+      <li><a href="#">Services</a></li>
+      <li><a href="#">Account</a></li>
+    </ul>
+  </div>
+  <minnow-breadcrumb>
+    <minnow-breadcrumb-item href="/">Home</minnow-breadcrumb-item>
+    <minnow-breadcrumb-item href="#">Pontoon C</minnow-breadcrumb-item>
+    <minnow-breadcrumb-item>Berth C12</minnow-breadcrumb-item>
+  </minnow-breadcrumb>
+  <div class="mn-stack mn-gap--1">
+    <strong>Berth C12</strong>
+    <span class="mn-fg--subtle mn-text--sm">12 m · shore power · near the showers</span>
+  </div>
+  <div class="mn-split mn-align--center">
+    <strong>$120 a night</strong>
+    <minnow-button variant="primary">Book this berth</minnow-button>
+  </div>
+</div>
+```
+
 ## Usage
 
 With a bundler:
@@ -43,11 +76,30 @@ Every example on this page runs in plain HTML. Set up a test page once, as descr
 
 ```html
 <!-- example: default -->
-<minnow-breadcrumb>
-  <minnow-breadcrumb-item href="/">Home</minnow-breadcrumb-item>
-  <minnow-breadcrumb-item href="/components/">Components</minnow-breadcrumb-item>
-  <minnow-breadcrumb-item href="/components/breadcrumb/">Breadcrumb</minnow-breadcrumb-item>
-</minnow-breadcrumb>
+<div
+  class="mn-stack mn-gap--3 mn-border mn-rounded--md mn-width--full"
+  style="padding: 1rem 1.25rem"
+>
+  <div
+    class="mn-split mn-align--center"
+    style="padding-block-end: 0.75rem; border-block-end: 1px solid var(--minnow-color-border-subtle)"
+  >
+    <strong>Harbourline</strong>
+    <ul class="mn-cluster mn-gap--4 mn-reset-list mn-text--sm" role="list">
+      <li><a href="#">Berths</a></li>
+      <li><a href="#">Services</a></li>
+      <li><a href="#">Account</a></li>
+    </ul>
+  </div>
+  <minnow-breadcrumb>
+    <minnow-breadcrumb-item href="/">Home</minnow-breadcrumb-item>
+    <minnow-breadcrumb-item href="/components/breadcrumb/">Fuel dock</minnow-breadcrumb-item>
+  </minnow-breadcrumb>
+  <div class="mn-stack mn-gap--1">
+    <strong>Fuel dock</strong>
+    <span class="mn-fg--subtle mn-text--sm">Open 07:00–19:00 · diesel and petrol</span>
+  </div>
+</div>
 ```
 
 The last item, the current page, is marked `aria-current="page"`, so screen readers say "current
@@ -60,11 +112,32 @@ page.
 
 ```html
 <!-- example: text -->
-<minnow-breadcrumb>
-  <minnow-breadcrumb-item href="/">Home</minnow-breadcrumb-item>
-  <minnow-breadcrumb-item href="/shop/">Shop</minnow-breadcrumb-item>
-  <minnow-breadcrumb-item>Rain jackets</minnow-breadcrumb-item>
-</minnow-breadcrumb>
+<div
+  class="mn-stack mn-gap--3 mn-border mn-rounded--md mn-width--full"
+  style="padding: 1rem 1.25rem"
+>
+  <div
+    class="mn-split mn-align--center"
+    style="padding-block-end: 0.75rem; border-block-end: 1px solid var(--minnow-color-border-subtle)"
+  >
+    <strong>Harbourline</strong>
+    <ul class="mn-cluster mn-gap--4 mn-reset-list mn-text--sm" role="list">
+      <li><a href="#">Shop</a></li>
+      <li><a href="#">Account</a></li>
+    </ul>
+  </div>
+  <minnow-breadcrumb>
+    <minnow-breadcrumb-item href="/">Home</minnow-breadcrumb-item>
+    <minnow-breadcrumb-item>Rain jackets</minnow-breadcrumb-item>
+  </minnow-breadcrumb>
+  <strong>Rain jackets</strong>
+  <ul class="mn-grid mn-grid--cols-2 mn-gap--2 mn-reset-list" role="list">
+    <li class="mn-border mn-rounded--md" style="padding: 0.5rem 0.75rem">Coastal shell</li>
+    <li class="mn-border mn-rounded--md" style="padding: 0.5rem 0.75rem">Harbour parka</li>
+    <li class="mn-border mn-rounded--md" style="padding: 0.5rem 0.75rem">Deck smock</li>
+    <li class="mn-border mn-rounded--md" style="padding: 0.5rem 0.75rem">Light shell</li>
+  </ul>
+</div>
 ```
 
 ### Marking the current page
@@ -74,11 +147,29 @@ search result is in, add `current` to it. Then the last item isn't marked.
 
 ```html
 <!-- example: authored-current -->
-<minnow-breadcrumb>
-  <minnow-breadcrumb-item href="/">Home</minnow-breadcrumb-item>
-  <minnow-breadcrumb-item href="/guides/" current>Guides</minnow-breadcrumb-item>
-  <minnow-breadcrumb-item href="/guides/theming/">Theming</minnow-breadcrumb-item>
-</minnow-breadcrumb>
+<div
+  class="mn-stack mn-gap--3 mn-border mn-rounded--md mn-width--full"
+  style="padding: 1rem 1.25rem"
+>
+  <div
+    class="mn-split mn-align--center"
+    style="padding-block-end: 0.75rem; border-block-end: 1px solid var(--minnow-color-border-subtle)"
+  >
+    <strong>Harbourline</strong>
+    <ul class="mn-cluster mn-gap--4 mn-reset-list mn-text--sm" role="list">
+      <li><a href="#">Guides</a></li>
+      <li><a href="#">Support</a></li>
+    </ul>
+  </div>
+  <minnow-breadcrumb>
+    <minnow-breadcrumb-item href="/">Home</minnow-breadcrumb-item>
+    <minnow-breadcrumb-item href="/guides/" current>Guides</minnow-breadcrumb-item>
+    <minnow-breadcrumb-item href="/guides/#theming">Theming</minnow-breadcrumb-item>
+  </minnow-breadcrumb>
+  <p class="mn-fg--subtle mn-text--sm">
+    Theming is a section of this page; Guides is the page you are on.
+  </p>
+</div>
 ```
 
 ### Translating the name
@@ -102,7 +193,11 @@ it.
 
 ```html
 <!-- example: wrap -->
-<div class="mn-max-width--xs">
+<div
+  class="mn-stack mn-gap--3 mn-border mn-rounded--md"
+  style="inline-size: 20rem; max-inline-size: 100%; padding: 1rem"
+>
+  <strong>Harbourline</strong>
   <minnow-breadcrumb>
     <minnow-breadcrumb-item href="/">Home</minnow-breadcrumb-item>
     <minnow-breadcrumb-item href="/accessibility/">Accessibility</minnow-breadcrumb-item>
@@ -111,21 +206,7 @@ it.
       >Exceptions</minnow-breadcrumb-item
     >
   </minnow-breadcrumb>
-</div>
-```
-
-### Right-to-left
-
-The separators point the other way in right-to-left text.
-
-```html
-<!-- example: rtl -->
-<div dir="rtl" lang="ar">
-  <minnow-breadcrumb label="مسار التنقل">
-    <minnow-breadcrumb-item href="/ar/">الرئيسية</minnow-breadcrumb-item>
-    <minnow-breadcrumb-item href="/ar/docs/">المستندات</minnow-breadcrumb-item>
-    <minnow-breadcrumb-item href="/ar/docs/breadcrumb/">مسار التنقل</minnow-breadcrumb-item>
-  </minnow-breadcrumb>
+  <p class="mn-fg--subtle mn-text--sm">Keys that work differently on this site.</p>
 </div>
 ```
 

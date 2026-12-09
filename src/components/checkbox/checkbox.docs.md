@@ -9,6 +9,19 @@ part in forms like a native checkbox.
 
 Specification and design decisions: [`checkbox.spec.md`](./checkbox.spec.md).
 
+```html
+<!-- example: hero -->
+<fieldset>
+  <legend>Email me about</legend>
+  <div class="mn-stack mn-gap--2">
+    <minnow-checkbox name="email" value="orders" checked label="Order updates"></minnow-checkbox>
+    <minnow-checkbox name="email" value="features" label="New features"></minnow-checkbox>
+    <minnow-checkbox name="email" value="tips" label="Tips and tutorials"></minnow-checkbox>
+    <minnow-checkbox disabled checked label="Security alerts (always on)"></minnow-checkbox>
+  </div>
+</fieldset>
+```
+
 ## Usage
 
 With a bundler:
@@ -35,7 +48,19 @@ Every example on this page runs in plain HTML. Set up a test page once, as descr
 
 ```html
 <!-- example: default -->
-<minnow-checkbox label="Email me about new features"></minnow-checkbox>
+<form
+  class="mn-stack mn-gap--3 mn-align--stretch mn-nowrap mn-border mn-rounded--md mn-width--full"
+  style="padding: 1rem 1.25rem"
+  onsubmit="event.preventDefault()"
+>
+  <div class="mn-stack mn-gap--1">
+    <strong>Get harbour news</strong>
+    <span class="mn-fg--subtle mn-text--sm">Tide tables and event dates, once a month.</span>
+  </div>
+  <minnow-input type="email" name="email" label="Email" value="ada@example.com"></minnow-input>
+  <minnow-checkbox name="features" label="Email me about new features"></minnow-checkbox>
+  <div><minnow-button variant="primary" type="submit">Subscribe</minnow-button></div>
+</form>
 ```
 
 ### Checked by default
@@ -46,7 +71,20 @@ goes back to it.
 
 ```html
 <!-- example: checked -->
-<minnow-checkbox checked label="Remember me"></minnow-checkbox>
+<form
+  class="mn-stack mn-gap--3 mn-align--stretch mn-nowrap mn-border mn-rounded--md mn-width--full"
+  style="padding: 1rem 1.25rem"
+  onsubmit="event.preventDefault()"
+>
+  <strong>Sign in</strong>
+  <minnow-input type="email" name="email" label="Email" value="ada@example.com"></minnow-input>
+  <minnow-input type="password" name="password" label="Password"></minnow-input>
+  <div class="mn-split mn-align--center">
+    <minnow-checkbox name="remember" checked label="Remember me"></minnow-checkbox>
+    <a href="#">Forgot password?</a>
+  </div>
+  <minnow-button variant="primary" type="submit">Sign in</minnow-button>
+</form>
 ```
 
 ### Mixed (indeterminate)
@@ -94,8 +132,19 @@ form data.
 
 ```html
 <!-- example: disabled -->
-<minnow-checkbox disabled label="Unavailable option"></minnow-checkbox>
-<minnow-checkbox disabled checked label="Included in every plan"></minnow-checkbox>
+<div class="mn-border mn-rounded--md mn-width--full" style="padding: 1rem 1.25rem">
+  <fieldset class="mn-reset-fieldset mn-stack mn-gap--3 mn-align--stretch mn-nowrap">
+    <legend class="mn-weight--strong">Plan extras</legend>
+    <minnow-checkbox checked label="Harbour office account"></minnow-checkbox>
+    <minnow-checkbox label="Extra storage, 100 GB"></minnow-checkbox>
+    <minnow-checkbox disabled label="Priority support (Team plan only)"></minnow-checkbox>
+    <minnow-checkbox
+      disabled
+      checked
+      label="Daily backups (included in every plan)"
+    ></minnow-checkbox>
+  </fieldset>
+</div>
 ```
 
 ### A group, and disabled by a fieldset
@@ -156,14 +205,23 @@ your code sets `checked` or `indeterminate`.
 
 ```html
 <!-- example: change-event -->
-<minnow-checkbox id="dark-mode" label="Dark mode"></minnow-checkbox>
-<p id="dark-mode-status">Dark mode is off.</p>
+<div
+  class="mn-stack mn-gap--3 mn-border mn-rounded--md mn-width--full"
+  style="padding: 1rem 1.25rem"
+>
+  <div class="mn-split mn-align--baseline">
+    <strong>Mooring line, 12 m</strong>
+    <span id="line-price" class="mn-text--lg">€48.00 incl. VAT</span>
+  </div>
+  <minnow-checkbox id="vat" checked label="Show prices with VAT"></minnow-checkbox>
+</div>
 <script>
   {
-    const box = document.querySelector('#dark-mode');
+    const box = document.querySelector('#vat');
     box.addEventListener('change', () => {
-      document.querySelector('#dark-mode-status').textContent =
-        `Dark mode is ${box.checked ? 'on' : 'off'}.`;
+      document.querySelector('#line-price').textContent = box.checked
+        ? '€48.00 incl. VAT'
+        : '€40.00 excl. VAT';
     });
   }
 </script>
@@ -206,20 +264,9 @@ The `form` attribute links the checkbox to a form by ID, as with native controls
 <minnow-checkbox form="preferences" name="sounds" checked label="Play sounds"></minnow-checkbox>
 ```
 
-### Right-to-left
-
-The checkbox follows the page or ancestor `dir`; the box is on the right in RTL.
-
-```html
-<!-- example: rtl -->
-<div dir="rtl" lang="ar">
-  <minnow-checkbox label="أوافق على الشروط"></minnow-checkbox>
-</div>
-```
-
 ### Theming with tokens
 
-Set component tokens on the element or any ancestor. See `docs/theming.md`.
+Set component tokens on the element or any ancestor. See `docs/guides/theming.md`.
 
 ```html
 <!-- example: theming-tokens -->

@@ -1,7 +1,8 @@
 ---
 /**
  * Semantic color tokens with their light and dark values, read from src/tokens/tokens.css so
- * the table cannot drift from the source.
+ * the table cannot drift from the source. Each table is in a <minnow-table>, the scroll
+ * container (keyboard-scrollable in every browser) named by the table's caption.
  */
 import css from '../../../src/tokens/tokens.css?raw';
 
@@ -41,8 +42,9 @@ const grouped = Object.entries(Object.groupBy(light, (r) => r.group));
   grouped.map(([group, rows]) => (
     <section class="minnow-tokens">
       <h2>{group}</h2>
-      <div class="minnow-table-scroll">
+      <minnow-table>
         <table>
+          <caption class="mn-visually-hidden">{group} color tokens</caption>
           <thead>
             <tr>
               <th scope="col">Token</th>
@@ -68,7 +70,7 @@ const grouped = Object.entries(Object.groupBy(light, (r) => r.group));
             ))}
           </tbody>
         </table>
-      </div>
+      </minnow-table>
     </section>
   ))
 }

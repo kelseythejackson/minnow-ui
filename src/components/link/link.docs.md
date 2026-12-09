@@ -9,6 +9,36 @@ context menu, copying the address, history, and visited colors.
 
 Specification and design decisions: [`link.spec.md`](./link.spec.md).
 
+```html
+<!-- example: hero -->
+<article
+  class="mn-stack mn-gap--3 mn-border mn-rounded--md mn-width--full"
+  style="padding: 1rem 1.25rem"
+>
+  <div class="mn-stack mn-gap--1">
+    <strong>Getting started with Harbourline</strong>
+    <span class="mn-fg--subtle mn-text--sm">Help center · 4 min read</span>
+  </div>
+  <p>
+    Read the <minnow-link><a href="/get-started/">Get started guide</a></minnow-link
+    >, the
+    <minnow-link external
+      ><a href="https://example.org/harbour-bylaws">harbour bylaws</a></minnow-link
+    >, and the
+    <minnow-link><a href="https://github.com/" target="_blank">release notes</a></minnow-link
+    >, or get the
+    <minnow-link file-info="PDF, 2 MB"
+      ><a href="/price-list.pdf" download>price list</a></minnow-link
+    >
+    before you book your first berth.
+  </p>
+  <p class="mn-fg--subtle mn-text--sm">
+    Questions? <minnow-link><a href="#">Contact the harbour office</a></minnow-link
+    >.
+  </p>
+</article>
+```
+
 ## Usage
 
 With a bundler:
@@ -52,12 +82,22 @@ Visited links change color.
 
 ```html
 <!-- example: default -->
-<p>
-  Start with the
-  <minnow-link><a href="/get-started/">Get started guide</a></minnow-link
-  >, then read about <minnow-link><a href="/theming/guide/">theming</a></minnow-link
-  >.
-</p>
+<section
+  class="mn-stack mn-gap--3 mn-border mn-rounded--md mn-width--full"
+  style="padding: 1rem 1.25rem"
+>
+  <div class="mn-stack mn-gap--1">
+    <strong>Welcome aboard, Ada</strong>
+    <span class="mn-fg--subtle mn-text--sm">Your account is ready</span>
+  </div>
+  <p>
+    Start with the
+    <minnow-link><a href="/get-started/">Get started guide</a></minnow-link
+    >, then <minnow-link><a href="#">set up berth alerts</a></minnow-link> so you hear when a space
+    opens.
+  </p>
+  <div><minnow-button variant="primary">Book a berth</minnow-button></div>
+</section>
 ```
 
 ### Opens in a new tab
@@ -68,11 +108,20 @@ G201).
 
 ```html
 <!-- example: new-tab -->
-<p>
-  See the
-  <minnow-link><a href="https://github.com/" target="_blank">release notes</a></minnow-link> for
-  what changed.
-</p>
+<section
+  class="mn-stack mn-gap--3 mn-border mn-rounded--md mn-width--full"
+  style="padding: 1rem 1.25rem"
+>
+  <div class="mn-stack mn-gap--1">
+    <strong>What’s new</strong>
+    <span class="mn-fg--subtle mn-text--sm">Version 2.4 · 2 December</span>
+  </div>
+  <p>
+    Bookings can now be shared with your crew. See the
+    <minnow-link><a href="https://github.com/" target="_blank">release notes</a></minnow-link> for
+    what changed.
+  </p>
+</section>
 ```
 
 ### Another site
@@ -82,12 +131,30 @@ automatic, since what counts as "another site" is yours to decide.
 
 ```html
 <!-- example: external -->
-<p>
-  The pattern comes from the
-  <minnow-link external
-    ><a href="https://www.w3.org/WAI/ARIA/apg/">ARIA Authoring Practices</a></minnow-link
-  >.
-</p>
+<section
+  class="mn-stack mn-gap--3 mn-border mn-rounded--md mn-width--full"
+  style="padding: 1rem 1.25rem"
+>
+  <strong>Tide times, Penzance</strong>
+  <ul class="mn-reset-list mn-stack mn-gap--2">
+    <li class="mn-split mn-align--center">
+      <span>Today</span>
+      <span class="mn-fg--subtle mn-text--sm">High 06:12 · 4.8 m</span>
+      <span>Low 12:31 · 0.9 m</span>
+    </li>
+    <li class="mn-split mn-align--center">
+      <span>Tomorrow</span>
+      <span class="mn-fg--subtle mn-text--sm">High 06:58 · 4.7 m</span>
+      <span>Low 13:15 · 1.0 m</span>
+    </li>
+  </ul>
+  <p class="mn-fg--subtle mn-text--sm">
+    Tide data from the
+    <minnow-link external
+      ><a href="https://www.admiralty.co.uk/">UK Hydrographic Office</a></minnow-link
+    >.
+  </p>
+</section>
 ```
 
 ### Downloads
@@ -97,11 +164,32 @@ format and size, which is read after it: "Price list (download) (PDF, 2 MB)".
 
 ```html
 <!-- example: download -->
-<p>
-  Get the
-  <minnow-link file-info="PDF, 2 MB"><a href="/price-list.pdf" download>price list</a></minnow-link
-  >.
-</p>
+<section
+  class="mn-stack mn-gap--3 mn-border mn-rounded--md mn-width--full"
+  style="padding: 1rem 1.25rem"
+>
+  <strong>Harbour fees</strong>
+  <ul class="mn-reset-list mn-stack mn-gap--2">
+    <li class="mn-split mn-align--center">
+      <span>Overnight berth, up to 12 m</span>
+      <span class="mn-fg--subtle mn-text--sm">$120</span>
+    </li>
+    <li class="mn-split mn-align--center">
+      <span>Shore power, per night</span>
+      <span class="mn-fg--subtle mn-text--sm">$8</span>
+    </li>
+    <li class="mn-split mn-align--center">
+      <span>Fuel dock</span>
+      <span class="mn-fg--subtle mn-text--sm">Market rate</span>
+    </li>
+  </ul>
+  <p>
+    Get the full
+    <minnow-link file-info="PDF, 2 MB"
+      ><a href="/price-list.pdf" download>price list</a></minnow-link
+    >.
+  </p>
+</section>
 ```
 
 The hint is visually hidden. When the size matters to everyone, also show it in the text.
@@ -114,22 +202,34 @@ trailing slash, the query, and the hash), and checks again on Back, Forward, and
 
 ```html
 <!-- example: current -->
-<nav aria-label="Guides">
-  <ul class="mn-cluster mn-gap--4 mn-reset-list" role="list">
-    <li>
-      <minnow-link current="auto"><a href="/components/link/">Link</a></minnow-link>
-    </li>
-    <li>
-      <minnow-link current="auto"><a href="/components/button/">Button</a></minnow-link>
-    </li>
-    <li>
-      <minnow-link current="auto"><a href="/components/breadcrumb/">Breadcrumb</a></minnow-link>
-    </li>
-  </ul>
-</nav>
+<div
+  class="mn-stack mn-gap--3 mn-border mn-rounded--md mn-width--full"
+  style="padding: 1rem 1.25rem"
+>
+  <div class="mn-split mn-align--center">
+    <strong>Harbourline</strong>
+    <nav aria-label="Harbourline">
+      <ul class="mn-cluster mn-gap--4 mn-reset-list" role="list">
+        <li>
+          <minnow-link current="auto"><a href="/components/link/">Berths</a></minnow-link>
+        </li>
+        <li>
+          <minnow-link current="auto"><a href="/components/button/">Services</a></minnow-link>
+        </li>
+        <li>
+          <minnow-link current="auto"><a href="/components/breadcrumb/">Weather</a></minnow-link>
+        </li>
+        <li>
+          <minnow-link current="auto"><a href="/components/pagination/">Account</a></minnow-link>
+        </li>
+      </ul>
+    </nav>
+  </div>
+  <p>24 berths free tonight.</p>
+</div>
 ```
 
-On this page, "Link" is the current one. `current` also takes `aria-current`'s other values
+"Berths" points at this page, so it is the current one. `current` also takes `aria-current`'s other values
 (`step`, `location`, `date`, `time`, `true`) for steps in a process or a date in a calendar.
 
 ### Apps that change the address themselves
@@ -165,25 +265,6 @@ or set `new-tab-label`, `external-label`, or `download-label` on one link.
   ou téléchargez le
   <minnow-link download-label="(téléchargement)" file-info="PDF, 2 Mo"
     ><a href="/guide.pdf" download>guide</a></minnow-link
-  >.
-</p>
-```
-
-### Right-to-left
-
-The link follows the page or ancestor `dir`; the new-tab and external arrows mirror to point
-toward the end of the line. The hints are translated with the label attributes, as above.
-
-```html
-<!-- example: rtl -->
-<p dir="rtl" lang="ar">
-  اقرأ
-  <minnow-link new-tab-label="(يفتح في علامة تبويب جديدة)"
-    ><a href="https://github.com/" target="_blank">ملاحظات الإصدار</a></minnow-link
-  >
-  أو
-  <minnow-link external external-label="(موقع خارجي)"
-    ><a href="https://www.w3.org/">موقع W3C</a></minnow-link
   >.
 </p>
 ```

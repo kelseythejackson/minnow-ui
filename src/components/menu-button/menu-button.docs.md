@@ -8,6 +8,87 @@ to an item, and Escape closes the menu and returns to the button. Put the button
 
 Specification and design decisions: [`menu-button.spec.md`](./menu-button.spec.md).
 
+```html
+<!-- example: hero -->
+<ul class="mn-reset-list mn-stack mn-gap--0 mn-width--full">
+  <li class="mn-split mn-nowrap" style="padding-block: 0.75rem">
+    <span class="mn-stack mn-gap--0">
+      <strong>Harbour fees 2026.pdf</strong>
+      <span class="mn-fg--subtle mn-text--sm">PDF · 2.1 MB · Edited today</span>
+    </span>
+    <minnow-menu-button label="More actions for Harbour fees 2026.pdf" size="s">
+      <svg
+        slot="button"
+        aria-hidden="true"
+        width="16"
+        height="16"
+        viewBox="0 0 16 16"
+        fill="currentColor"
+      >
+        <circle cx="3" cy="8" r="1.5" />
+        <circle cx="8" cy="8" r="1.5" />
+        <circle cx="13" cy="8" r="1.5" />
+      </svg>
+      <minnow-menu-item value="rename">Rename…</minnow-menu-item>
+      <minnow-menu-item value="duplicate">Duplicate</minnow-menu-item>
+      <minnow-menu-item value="move">Move to…</minnow-menu-item>
+      <hr />
+      <minnow-menu-item value="delete">Delete</minnow-menu-item>
+    </minnow-menu-button>
+  </li>
+  <li class="mn-split mn-nowrap" style="padding-block: 0.75rem">
+    <span class="mn-stack mn-gap--0">
+      <strong>Berth plan.xlsx</strong>
+      <span class="mn-fg--subtle mn-text--sm">Spreadsheet · 340 KB · Edited yesterday</span>
+    </span>
+    <minnow-menu-button label="More actions for Berth plan.xlsx" size="s">
+      <svg
+        slot="button"
+        aria-hidden="true"
+        width="16"
+        height="16"
+        viewBox="0 0 16 16"
+        fill="currentColor"
+      >
+        <circle cx="3" cy="8" r="1.5" />
+        <circle cx="8" cy="8" r="1.5" />
+        <circle cx="13" cy="8" r="1.5" />
+      </svg>
+      <minnow-menu-item value="rename">Rename…</minnow-menu-item>
+      <minnow-menu-item value="duplicate">Duplicate</minnow-menu-item>
+      <minnow-menu-item value="move">Move to…</minnow-menu-item>
+      <hr />
+      <minnow-menu-item value="delete">Delete</minnow-menu-item>
+    </minnow-menu-button>
+  </li>
+  <li class="mn-split mn-nowrap" style="padding-block: 0.75rem">
+    <span class="mn-stack mn-gap--0">
+      <strong>Crew list.docx</strong>
+      <span class="mn-fg--subtle mn-text--sm">Document · 88 KB · Edited 3 Dec</span>
+    </span>
+    <minnow-menu-button label="More actions for Crew list.docx" size="s">
+      <svg
+        slot="button"
+        aria-hidden="true"
+        width="16"
+        height="16"
+        viewBox="0 0 16 16"
+        fill="currentColor"
+      >
+        <circle cx="3" cy="8" r="1.5" />
+        <circle cx="8" cy="8" r="1.5" />
+        <circle cx="13" cy="8" r="1.5" />
+      </svg>
+      <minnow-menu-item value="rename">Rename…</minnow-menu-item>
+      <minnow-menu-item value="duplicate">Duplicate</minnow-menu-item>
+      <minnow-menu-item value="move">Move to…</minnow-menu-item>
+      <hr />
+      <minnow-menu-item value="delete">Delete</minnow-menu-item>
+    </minnow-menu-button>
+  </li>
+</ul>
+```
+
 ## Usage
 
 With a bundler:
@@ -52,15 +133,26 @@ The menu closes after an action, and focus returns to the button.
 
 ```html
 <!-- example: default -->
-<minnow-menu-button id="actions-menu">
-  <span slot="button">Actions</span>
-  <minnow-menu-item value="rename">Rename</minnow-menu-item>
-  <minnow-menu-item value="duplicate">Duplicate</minnow-menu-item>
-  <minnow-menu-item value="archive">Archive</minnow-menu-item>
-  <hr />
-  <minnow-menu-item value="delete">Delete</minnow-menu-item>
-</minnow-menu-button>
-<p id="actions-result" role="status"></p>
+<div class="mn-stack mn-gap--2 mn-width--full">
+  <div
+    class="mn-split mn-nowrap mn-align--start mn-border mn-rounded--md"
+    style="padding: 1rem 1.25rem"
+  >
+    <span class="mn-stack mn-gap--0">
+      <strong>Q3 harbour report</strong>
+      <span class="mn-fg--subtle mn-text--sm">Updated 2 hours ago by Ada Moreno</span>
+    </span>
+    <minnow-menu-button id="actions-menu">
+      <span slot="button">Actions</span>
+      <minnow-menu-item value="rename">Rename</minnow-menu-item>
+      <minnow-menu-item value="duplicate">Duplicate</minnow-menu-item>
+      <minnow-menu-item value="archive">Archive</minnow-menu-item>
+      <hr />
+      <minnow-menu-item value="delete">Delete</minnow-menu-item>
+    </minnow-menu-button>
+  </div>
+  <p id="actions-result" role="status" class="mn-fg--subtle" style="margin: 0"></p>
+</div>
 
 <script>
   document.querySelector('#actions-menu').addEventListener('minnow-select', (event) => {
@@ -72,6 +164,175 @@ The menu closes after an action, and focus returns to the button.
 An `<hr>` between items is a separator. It groups items visually and screen readers announce
 it, but it can't be focused.
 
+### Variants
+
+`variant` sets the button's look, with the same values as `<minnow-button>`: `default` (dark),
+`primary`, `success`, `warning`, and `danger`. The menu looks the same in each. Color is never the
+only cue, so the button's text still says what the menu is for.
+
+```html
+<!-- example: variants -->
+<div class="mn-cluster">
+  <minnow-menu-button>
+    <span slot="button">Default</span>
+    <minnow-menu-item value="one">One</minnow-menu-item>
+  </minnow-menu-button>
+  <minnow-menu-button variant="primary">
+    <span slot="button">Primary</span>
+    <minnow-menu-item value="one">One</minnow-menu-item>
+  </minnow-menu-button>
+  <minnow-menu-button variant="success">
+    <span slot="button">Success</span>
+    <minnow-menu-item value="one">One</minnow-menu-item>
+  </minnow-menu-button>
+  <minnow-menu-button variant="warning">
+    <span slot="button">Warning</span>
+    <minnow-menu-item value="one">One</minnow-menu-item>
+  </minnow-menu-button>
+  <minnow-menu-button variant="danger">
+    <span slot="button">Delete</span>
+    <minnow-menu-item value="file">This file</minnow-menu-item>
+    <minnow-menu-item value="folder">The whole folder</minnow-menu-item>
+  </minnow-menu-button>
+</div>
+```
+
+### Sizes and pill
+
+`size` takes `xs` (24px), `s` (32px), `m` (40px, the default), `l` (48px), or `xl` (56px), or the
+aliases `small`, `medium`, and `large`. The chevron follows the text size; the menu's items keep
+their size. `pill` fully rounds the button's ends.
+
+```html
+<!-- example: sizes -->
+<div class="mn-cluster">
+  <minnow-menu-button size="xs">
+    <span slot="button">Extra small</span>
+    <minnow-menu-item value="one">One</minnow-menu-item>
+  </minnow-menu-button>
+  <minnow-menu-button size="s">
+    <span slot="button">Small</span>
+    <minnow-menu-item value="one">One</minnow-menu-item>
+  </minnow-menu-button>
+  <minnow-menu-button>
+    <span slot="button">Medium</span>
+    <minnow-menu-item value="one">One</minnow-menu-item>
+  </minnow-menu-button>
+  <minnow-menu-button size="l">
+    <span slot="button">Large</span>
+    <minnow-menu-item value="one">One</minnow-menu-item>
+  </minnow-menu-button>
+  <minnow-menu-button size="xl" variant="primary" pill>
+    <span slot="button">Extra large pill</span>
+    <minnow-menu-item value="one">One</minnow-menu-item>
+  </minnow-menu-button>
+</div>
+```
+
+### Icons
+
+Put an icon in an item's `start` slot, and hide decorative icons from screen readers.
+
+```html
+<!-- example: icons -->
+<div class="mn-split mn-width--full">
+  <span class="mn-stack mn-gap--0">
+    <strong class="mn-text--lg">Westhaven tide table</strong>
+    <span class="mn-fg--subtle">December 2026</span>
+  </span>
+  <minnow-menu-button>
+    <span slot="button">Share</span>
+    <minnow-menu-item value="link">
+      <svg
+        slot="start"
+        aria-hidden="true"
+        width="16"
+        height="16"
+        viewBox="0 0 16 16"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+      >
+        <path
+          d="M7 9a3 3 0 0 0 4 0l2-2a3 3 0 0 0-4-4l-1 1M9 7a3 3 0 0 0-4 0l-2 2a3 3 0 0 0 4 4l1-1"
+        />
+      </svg>
+      Copy link
+    </minnow-menu-item>
+    <minnow-menu-item value="email">
+      <svg
+        slot="start"
+        aria-hidden="true"
+        width="16"
+        height="16"
+        viewBox="0 0 16 16"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+      >
+        <path d="M2 4h12v8H2zM2 4l6 5 6-5" />
+      </svg>
+      Email
+    </minnow-menu-item>
+    <minnow-menu-item value="embed">
+      <svg
+        slot="start"
+        aria-hidden="true"
+        width="16"
+        height="16"
+        viewBox="0 0 16 16"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+      >
+        <path d="M5.5 4.5 2 8l3.5 3.5M10.5 4.5 14 8l-3.5 3.5" />
+      </svg>
+      Embed
+    </minnow-menu-item>
+  </minnow-menu-button>
+</div>
+```
+
+### Icon-only button
+
+A button that shows only an icon needs a `label`. A [Tooltip](/components/tooltip/) shows the
+same words to sighted mouse and keyboard users.
+
+```html
+<!-- example: icon-only -->
+<article
+  class="mn-stack mn-gap--2 mn-border mn-rounded--md mn-width--full"
+  style="padding: 1rem 1.25rem"
+>
+  <div class="mn-split mn-nowrap">
+    <span class="mn-cluster mn-gap--2">
+      <minnow-avatar initials="AM"></minnow-avatar>
+      <strong>Ada Moreno</strong>
+      <span class="mn-fg--subtle mn-text--sm">2 h</span>
+    </span>
+    <minnow-menu-button id="more-menu" label="More actions" size="s">
+      <svg
+        slot="button"
+        aria-hidden="true"
+        width="16"
+        height="16"
+        viewBox="0 0 16 16"
+        fill="currentColor"
+      >
+        <circle cx="3" cy="8" r="1.5" />
+        <circle cx="8" cy="8" r="1.5" />
+        <circle cx="13" cy="8" r="1.5" />
+      </svg>
+      <minnow-menu-item value="reply">Reply</minnow-menu-item>
+      <minnow-menu-item value="copy-link">Copy link</minnow-menu-item>
+      <minnow-menu-item value="report">Report</minnow-menu-item>
+    </minnow-menu-button>
+    <minnow-tooltip for="more-menu">More actions</minnow-tooltip>
+  </div>
+  <p style="margin: 0">The lights on pontoon C are out again. I’ve logged it with maintenance.</p>
+</article>
+```
+
 ### Checkbox and radio items
 
 `type="checkbox"` items turn an option on and off. `type="radio"` items pick one option from a
@@ -81,23 +342,58 @@ the menu.
 
 ```html
 <!-- example: checkable -->
-<minnow-menu-button id="view-menu">
-  <span slot="button">View</span>
-  <minnow-menu-item type="checkbox" value="wrap" checked>Word wrap</minnow-menu-item>
-  <minnow-menu-item type="checkbox" value="numbers">Line numbers</minnow-menu-item>
-  <hr />
-  <minnow-menu-group label="Sort by">
-    <minnow-menu-item type="radio" value="name" checked>Name</minnow-menu-item>
-    <minnow-menu-item type="radio" value="date">Date modified</minnow-menu-item>
-    <minnow-menu-item type="radio" value="size">Size</minnow-menu-item>
-  </minnow-menu-group>
-</minnow-menu-button>
-<p id="view-result" role="status"></p>
+<div class="mn-stack mn-gap--3 mn-width--full">
+  <div class="mn-split">
+    <h3 id="docs-heading" style="margin: 0">Documents</h3>
+    <minnow-menu-button id="view-menu">
+      <span slot="button">View</span>
+      <minnow-menu-item type="checkbox" value="types">Show file types</minnow-menu-item>
+      <minnow-menu-item type="checkbox" value="hidden">Show hidden files</minnow-menu-item>
+      <hr />
+      <minnow-menu-group label="Sort by">
+        <minnow-menu-item type="radio" value="name" checked>Name</minnow-menu-item>
+        <minnow-menu-item type="radio" value="date">Date modified</minnow-menu-item>
+        <minnow-menu-item type="radio" value="size">Size</minnow-menu-item>
+      </minnow-menu-group>
+    </minnow-menu-button>
+  </div>
+  <ul id="doc-list" class="mn-reset-list mn-stack mn-gap--2" aria-labelledby="docs-heading">
+    <li data-name="Berth plan" data-date="2" data-size="340">
+      Berth plan<span class="ext" hidden>.xlsx</span>
+      <span class="mn-fg--subtle mn-text--sm">· Edited yesterday · 340 KB</span>
+    </li>
+    <li data-name="Crew list" data-date="1" data-size="88">
+      Crew list<span class="ext" hidden>.docx</span>
+      <span class="mn-fg--subtle mn-text--sm">· Edited 3 Dec · 88 KB</span>
+    </li>
+    <li data-name="Harbour fees 2026" data-date="3" data-size="2100">
+      Harbour fees 2026<span class="ext" hidden>.pdf</span>
+      <span class="mn-fg--subtle mn-text--sm">· Edited today · 2.1 MB</span>
+    </li>
+    <li data-name=".notes" data-date="0" data-size="4" hidden>
+      .notes<span class="ext" hidden>.txt</span>
+      <span class="mn-fg--subtle mn-text--sm">· Edited 1 Nov · 4 KB</span>
+    </li>
+  </ul>
+</div>
 
 <script>
+  const list = document.querySelector('#doc-list');
   document.querySelector('#view-menu').addEventListener('minnow-select', (event) => {
     const { value, checked } = event.detail;
-    document.querySelector('#view-result').textContent = `${value}: ${checked ? 'on' : 'off'}`;
+    const items = [...list.children];
+    if (value === 'types') items.forEach((li) => (li.querySelector('.ext').hidden = !checked));
+    else if (value === 'hidden') list.querySelector('[data-name=".notes"]').hidden = !checked;
+    else if (checked) {
+      const key = { name: 'name', date: 'date', size: 'size' }[value];
+      items
+        .sort((a, b) =>
+          key === 'name'
+            ? a.dataset.name.localeCompare(b.dataset.name)
+            : b.dataset[key] - a.dataset[key],
+        )
+        .forEach((li) => list.append(li));
+    }
   });
 </script>
 ```
@@ -116,145 +412,28 @@ can't be chosen.
 
 ```html
 <!-- example: shortcuts -->
-<minnow-menu-button>
-  <span slot="button">Edit</span>
-  <minnow-menu-item value="undo">Undo<span slot="end">Ctrl+Z</span></minnow-menu-item>
-  <minnow-menu-item value="redo" disabled>Redo<span slot="end">Ctrl+Y</span></minnow-menu-item>
-  <hr />
-  <minnow-menu-item value="cut">Cut<span slot="end">Ctrl+X</span></minnow-menu-item>
-  <minnow-menu-item value="copy">Copy<span slot="end">Ctrl+C</span></minnow-menu-item>
-  <minnow-menu-item value="paste">Paste<span slot="end">Ctrl+V</span></minnow-menu-item>
-</minnow-menu-button>
-```
-
-### Icons
-
-Put an icon in an item's `start` slot, and hide decorative icons from screen readers.
-
-```html
-<!-- example: icons -->
-<minnow-menu-button>
-  <span slot="button">Share</span>
-  <minnow-menu-item value="link">
-    <svg
-      slot="start"
-      aria-hidden="true"
-      width="16"
-      height="16"
-      viewBox="0 0 16 16"
-      fill="none"
-      stroke="currentColor"
-      stroke-width="1.5"
-    >
-      <path
-        d="M7 9a3 3 0 0 0 4 0l2-2a3 3 0 0 0-4-4l-1 1M9 7a3 3 0 0 0-4 0l-2 2a3 3 0 0 0 4 4l1-1"
-      />
-    </svg>
-    Copy link
-  </minnow-menu-item>
-  <minnow-menu-item value="email">
-    <svg
-      slot="start"
-      aria-hidden="true"
-      width="16"
-      height="16"
-      viewBox="0 0 16 16"
-      fill="none"
-      stroke="currentColor"
-      stroke-width="1.5"
-    >
-      <path d="M2 4h12v8H2zM2 4l6 5 6-5" />
-    </svg>
-    Email
-  </minnow-menu-item>
-</minnow-menu-button>
-```
-
-### Icon-only button
-
-A button that shows only an icon needs a `label`. A [Tooltip](/components/tooltip/) shows the
-same words to sighted mouse and keyboard users.
-
-```html
-<!-- example: icon-only -->
-<minnow-menu-button id="more-menu" label="More actions">
-  <svg
-    slot="button"
-    aria-hidden="true"
-    width="16"
-    height="16"
-    viewBox="0 0 16 16"
-    fill="currentColor"
-  >
-    <circle cx="3" cy="8" r="1.5" />
-    <circle cx="8" cy="8" r="1.5" />
-    <circle cx="13" cy="8" r="1.5" />
-  </svg>
-  <minnow-menu-item value="pin">Pin</minnow-menu-item>
-  <minnow-menu-item value="mute">Mute</minnow-menu-item>
-</minnow-menu-button>
-<minnow-tooltip for="more-menu">More actions</minnow-tooltip>
-```
-
-### Variants
-
-`variant` sets the button's look, with the same values as `<minnow-button>`: `default` (dark),
-`primary`, `success`, `warning`, and `danger`. The menu looks the same in each. Color is never the
-only cue, so the button's text still says what the menu is for.
-
-```html
-<!-- example: variants -->
-<minnow-menu-button>
-  <span slot="button">Default</span>
-  <minnow-menu-item value="one">One</minnow-menu-item>
-</minnow-menu-button>
-<minnow-menu-button variant="primary">
-  <span slot="button">Primary</span>
-  <minnow-menu-item value="one">One</minnow-menu-item>
-</minnow-menu-button>
-<minnow-menu-button variant="success">
-  <span slot="button">Success</span>
-  <minnow-menu-item value="one">One</minnow-menu-item>
-</minnow-menu-button>
-<minnow-menu-button variant="warning">
-  <span slot="button">Warning</span>
-  <minnow-menu-item value="one">One</minnow-menu-item>
-</minnow-menu-button>
-<minnow-menu-button variant="danger">
-  <span slot="button">Delete</span>
-  <minnow-menu-item value="file">This file</minnow-menu-item>
-  <minnow-menu-item value="folder">The whole folder</minnow-menu-item>
-</minnow-menu-button>
-```
-
-### Sizes and pill
-
-`size` takes `xs` (24px), `s` (32px), `m` (40px, the default), `l` (48px), or `xl` (56px), or the
-aliases `small`, `medium`, and `large`. The chevron follows the text size; the menu's items keep
-their size. `pill` fully rounds the button's ends.
-
-```html
-<!-- example: sizes -->
-<minnow-menu-button size="xs">
-  <span slot="button">Extra small</span>
-  <minnow-menu-item value="one">One</minnow-menu-item>
-</minnow-menu-button>
-<minnow-menu-button size="s">
-  <span slot="button">Small</span>
-  <minnow-menu-item value="one">One</minnow-menu-item>
-</minnow-menu-button>
-<minnow-menu-button>
-  <span slot="button">Medium</span>
-  <minnow-menu-item value="one">One</minnow-menu-item>
-</minnow-menu-button>
-<minnow-menu-button size="l">
-  <span slot="button">Large</span>
-  <minnow-menu-item value="one">One</minnow-menu-item>
-</minnow-menu-button>
-<minnow-menu-button size="xl" variant="primary" pill>
-  <span slot="button">Extra large pill</span>
-  <minnow-menu-item value="one">One</minnow-menu-item>
-</minnow-menu-button>
+<div class="mn-stack mn-gap--2 mn-width--full">
+  <div>
+    <minnow-menu-button>
+      <span slot="button">Edit</span>
+      <minnow-menu-item value="undo">Undo<span slot="end">Ctrl+Z</span></minnow-menu-item>
+      <minnow-menu-item value="redo" disabled>Redo<span slot="end">Ctrl+Y</span></minnow-menu-item>
+      <hr />
+      <minnow-menu-item value="cut">Cut<span slot="end">Ctrl+X</span></minnow-menu-item>
+      <minnow-menu-item value="copy">Copy<span slot="end">Ctrl+C</span></minnow-menu-item>
+      <minnow-menu-item value="paste">Paste<span slot="end">Ctrl+V</span></minnow-menu-item>
+    </minnow-menu-button>
+  </div>
+  <div class="mn-stack mn-gap--2 mn-border mn-rounded--md" style="padding: 1rem 1.25rem">
+    <strong>Arrival notes</strong>
+    <p style="margin: 0">
+      Visitors’ berths are on the west pontoon. Check in at the harbour office before 18:00.
+    </p>
+    <p style="margin: 0">
+      Fresh water and shore power are at every berth; showers are by the office.
+    </p>
+  </div>
+</div>
 ```
 
 ### Disabled
@@ -263,7 +442,7 @@ A disabled menu button can't be focused or opened. Say nearby why it's unavailab
 
 ```html
 <!-- example: disabled -->
-<div>
+<div class="mn-stack">
   <minnow-menu-button disabled>
     <span slot="button">Export</span>
     <minnow-menu-item value="pdf">PDF</minnow-menu-item>
@@ -308,23 +487,6 @@ extra code: when the dialog closes, focus returns to the menu button.
     .querySelector('#file-confirm')
     .addEventListener('click', () => fileDialog.requestClose('delete'));
 </script>
-```
-
-### Right-to-left
-
-The menu lines up with the button's start edge, so in right-to-left text it lines up with the
-button's right edge, and its items mirror.
-
-```html
-<!-- example: rtl -->
-<div dir="rtl" lang="ar">
-  <minnow-menu-button>
-    <span slot="button">إجراءات</span>
-    <minnow-menu-item value="rename">إعادة تسمية</minnow-menu-item>
-    <minnow-menu-item value="duplicate">تكرار</minnow-menu-item>
-    <minnow-menu-item value="delete">حذف</minnow-menu-item>
-  </minnow-menu-button>
-</div>
 ```
 
 ### Theming with tokens

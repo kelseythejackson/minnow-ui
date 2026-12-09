@@ -16,15 +16,14 @@ import { css } from 'lit';
  * (`content: '✓' / ''`), so it is not part of the option's accessible name, and it uses
  * currentColor, so it stays visible in forced colors.
  *
- * The active option has a tinted background and an indicator bar at its inline-start edge
- * (a `::before`, so it flips sides in RTL), so it is not shown by color alone.
+ * The active option is a solid highlight in the action colors, 3:1 or more against the list, so
+ * it is not shown by color alone (amended 2026-12-08: it was a tint plus a bar at the start).
  *
  * Motion: only the combobox border eases, over `--minnow-motion-duration-short` (0s under
  * prefers-reduced-motion). Moving the active option is never animated, so keyboard movement
  * is instant.
  *
- * Forced colors: trigger border ButtonText; active option Highlight / HighlightText with the
- * indicator in HighlightText; disabled text GrayText; listbox border CanvasText and no shadow
+ * Forced colors: trigger border ButtonText; active option Highlight / HighlightText; disabled text GrayText; listbox border CanvasText and no shadow
  * (the border carries the edge).
  */
 export const styles = css`
@@ -186,20 +185,10 @@ export const styles = css`
     color: currentColor;
   }
 
+  /* The active option: a solid highlight in the action colors, 3:1 or more against the list. */
   [part~='option-active'] {
-    background-color: var(--minnow-select-option-bg-active, var(--minnow-color-selected-bg));
-    color: var(--minnow-select-option-fg-active, var(--minnow-color-selected-fg));
-  }
-
-  /* The indicator bar: inset from the option's block edges, rounded, at inline-start. */
-  [part~='option-active']::before {
-    content: '';
-    position: absolute;
-    inset-block: var(--minnow-space-2);
-    inset-inline-start: var(--minnow-space-0);
-    inline-size: var(--minnow-select-option-indicator-width, var(--minnow-indicator-width));
-    border-radius: var(--minnow-radius-full);
-    background-color: var(--minnow-select-option-indicator-color, var(--minnow-color-action-bg));
+    background-color: var(--minnow-select-option-bg-active, var(--minnow-color-action-bg));
+    color: var(--minnow-select-option-fg-active, var(--minnow-color-action-fg));
   }
 
   [part~='option-disabled'] {
@@ -214,7 +203,6 @@ export const styles = css`
       --minnow-select-border-color-hover: ButtonText;
       --minnow-select-option-bg-active: Highlight;
       --minnow-select-option-fg-active: HighlightText;
-      --minnow-select-option-indicator-color: HighlightText;
       --minnow-select-listbox-border-color: CanvasText;
       --minnow-select-fg-disabled: GrayText;
       --minnow-select-listbox-shadow: none;

@@ -3,7 +3,7 @@
 **Status:** Approved 2026-12-05 (Stage 2), amended the same day (decision N: no built-in rotation
 button) and 2026-12-06 (the examples put the page's pause button after the element); Stage 2b
 (visual mockup) approved 2026-12-06; Stage 3 (scaffold) done 2026-12-06; Stage 4 (semantics) done 2026-12-06; Stage 5 (keyboard, focus, rotation) done 2026-12-06 (decision C amended); Stage 6 (styling,
-entrance animation) done 2026-12-06; Stage 7 (tests) done 2026-12-06; Stage 8 (docs) done 2026-12-06; Stage 9 plan written 2026-12-06 (`random-content-example.html`), manual pass next; Stage 10 checklist dry run 2026-12-06
+entrance animation) done 2026-12-06; Stage 7 (tests) done 2026-12-06; Stage 8 (docs) done 2026-12-06; Stage 9 plan written 2026-12-06 (`demos/random-content-example.html`), manual pass next; Stage 10 checklist dry run 2026-12-06
 **Approval:** Kelsey Jackson, 2026-12-05, in chat: "Approve as recommended" (decisions A–I and
 K–M, each the recommended option); decision J chosen earlier the same day as J2 ("add
 minnow-select event"). The CLAUDE.md changes are applied: section 3.1's no-APG list, section 6's
@@ -700,7 +700,7 @@ This is not the Stage 10 review: Stage 9 is not done, so Stage 10 cannot start (
 section 7). It runs the section 8 checklist early, to find gaps before the review. Checks re-run
 for it on 2026-12-06: `npm test` (Chromium 2478 and WebKit 2478 passed; Firefox 2473 passed, 5
 skipped by the background-tab drag rule), typecheck, lint (only the two `.impeccable` files and
-`comparison-example.html`, not this component's), `docs:manifest` (regenerates identically),
+`demos/comparison-example.html`, not this component's), `docs:manifest` (regenerates identically),
 `docs:build` (52 pages), `build:cdn` and `check:cdn` (every check passed), and `build:types` and
 `check:types` (every check passed after the fix below).
 
@@ -712,7 +712,7 @@ skipped by the background-tab drag rule), typecheck, lint (only the two `.impecc
 | Every APG key is implemented and tested                                             | Met      | No keys of its own (spec, Keyboard); Tab reaching only the shown items' controls is tested in three engines                                                                                                                                                                    |
 | Focus is visible, never lost, and restored where required                           | Met      | Focus pauses rotation; a change from code that hides the focused item moves focus to the new item's control, else the item (decision C, amended), tested in three engines; no focus ring of its own to draw                                                                    |
 | axe passes for every state and variant in Chromium, Firefox, WebKit                 | Met      | axe with links, rotating and paused, several items, no items, each mode, and mid-entrance, in three engines. No `variant` (decision: behavior attributes only)                                                                                                                 |
-| Screen reader results recorded for the full matrix                                  | **Open** | Stage 9: the plan, S1–S15, the cross-browser table, and `random-content-example.html` are ready; every result cell is empty, and the page still needs one check that it renders (the build agent couldn't serve it)                                                            |
+| Screen reader results recorded for the full matrix                                  | **Open** | Stage 9: the plan, S1–S15, the cross-browser table, and `demos/random-content-example.html` are ready; every result cell is empty, and the page still needs one check that it renders (the build agent couldn't serve it)                                                      |
 | Only tokens in styles; parts documented; forced colors, RTL, reduced motion checked | Met      | Three animation tokens with motion and space fallbacks; one part (`base`); forced colors: nothing drawn; RTL: `fade-start` / `fade-end` tested both ways; reduced motion: no entrance, rotation starts paused (tested)                                                         |
 | Works in plain HTML with no framework; form behavior tested                         | Partly   | Not form-associated (decided at Stage 2); the form limit (a `required` field in an unchosen item) is tested and documented. `check:cdn` loads the no-build files in three engines; the plain-HTML test page is run in Stage 9                                                  |
 | JSDoc complete; manifest regenerated; docs page has examples for all states         | Met      | Every public item in `custom-elements.json`; twelve docs examples covering each mode, every animation value, autoplay with the page's pause button, `selected-index`, the event, the no-JS rule, the empty state, RTL, and tokens; checked on the built site                   |
@@ -741,7 +741,7 @@ which cannot run screen readers. Every "Actual" and "Result" cell is for the hum
 ### Test page
 
 1. `npm install && npm run build`.
-2. `random-content-example.html` in the repository root was generated on 2026-12-06 from the
+2. `demos/random-content-example.html` was generated on 2026-12-06 from the
    twelve examples in `random-content.docs.md`, in order (script: `gen-random-content-page.py` in
    the session scratchpad), plus five test sections: T1 rotating links, T2 and T3 focus moving
    after a change from code (decision C), T4 unshown links, words, and lazy images (inserted after
@@ -752,7 +752,7 @@ which cannot run screen readers. Every "Actual" and "Result" cell is for the hum
    examples were checked on the built docs site, and the page parses with no unclosed tags or
    duplicate IDs.
 3. `python3 -m http.server 8000` from the repository root; open
-   `http://localhost:8000/random-content-example.html` (on iOS, the computer's LAN address).
+   `http://localhost:8000/demos/random-content-example.html` (on iOS, the computer's LAN address).
 4. Reload the page before each pairing. Most examples choose at random, so the text you hear
    differs from load to load: record what was said, and check that it is one item only.
 

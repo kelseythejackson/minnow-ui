@@ -8,6 +8,60 @@ Minnow's **open contract**, which later components with an open state follow.
 
 Specification and design decisions: [`disclosure.spec.md`](./disclosure.spec.md).
 
+```html
+<!-- example: hero -->
+<div class="mn-stack mn-gap--3 mn-width--full">
+  <div class="mn-split mn-align--center">
+    <div class="mn-cluster mn-gap--3 mn-align--center">
+      <svg
+        class="mn-rounded--md"
+        viewBox="0 0 120 120"
+        role="img"
+        aria-label="A coil of blue mooring line on a wooden pontoon"
+        style="display: block; inline-size: 5rem; flex: none; block-size: auto"
+      >
+        <rect width="120" height="120" fill="var(--minnow-color-warning-bg)" />
+        <circle
+          cx="60"
+          cy="62"
+          r="40"
+          fill="none"
+          stroke="var(--minnow-color-info-border)"
+          stroke-width="10"
+        />
+        <circle
+          cx="60"
+          cy="62"
+          r="22"
+          fill="none"
+          stroke="var(--minnow-color-info-border)"
+          stroke-width="10"
+        />
+      </svg>
+      <div class="mn-stack mn-gap--1">
+        <strong class="mn-text--lg">Mooring line, 12 m</strong>
+        <span>$48.00</span>
+      </div>
+    </div>
+    <minnow-button variant="primary">Add to basket</minnow-button>
+  </div>
+  <div>
+    <minnow-disclosure open>
+      <span slot="summary">Shipping details</span>
+      <p>Orders ship within two business days. Tracking arrives by email.</p>
+    </minnow-disclosure>
+    <minnow-disclosure>
+      <span slot="summary">Return policy</span>
+      <p>Return unused items within 30 days for a full refund.</p>
+    </minnow-disclosure>
+    <minnow-disclosure>
+      <span slot="summary">Care instructions</span>
+      <p>Rinse in fresh water after use and dry it out of direct sun.</p>
+    </minnow-disclosure>
+  </div>
+</div>
+```
+
 ## Usage
 
 With a bundler:
@@ -57,10 +111,22 @@ Every example on this page runs in plain HTML. Set up a test page once, as descr
 
 ```html
 <!-- example: default -->
-<minnow-disclosure>
-  <span slot="summary">Shipping details</span>
-  <p>Orders ship within two business days. Tracking arrives by email.</p>
-</minnow-disclosure>
+<form
+  class="mn-stack mn-gap--3 mn-align--stretch mn-nowrap mn-border mn-rounded--md mn-width--full"
+  style="padding: 1rem 1.25rem"
+  onsubmit="event.preventDefault()"
+>
+  <strong>Book a berth</strong>
+  <div class="mn-cluster">
+    <minnow-input name="arrival" value="12 Dec" label="Arrival"></minnow-input>
+    <minnow-input name="length" value="11 m" label="Boat length"></minnow-input>
+  </div>
+  <minnow-disclosure>
+    <span slot="summary">Add a note for the harbour office</span>
+    <minnow-textarea name="note" label="Note" rows="2"></minnow-textarea>
+  </minnow-disclosure>
+  <div><minnow-button variant="primary" type="submit">Request berth</minnow-button></div>
+</form>
 ```
 
 ### Open by default
@@ -74,6 +140,45 @@ or removed, so `minnow-disclosure[open]` always matches the current state.
   <span slot="summary">Return policy</span>
   <p>Return unused items within 30 days for a full refund.</p>
 </minnow-disclosure>
+```
+
+### Rich content
+
+The content slot takes any content. Keep the summary short; it becomes the button's name.
+
+```html
+<!-- example: rich-content -->
+<div class="mn-width--full">
+  <minnow-disclosure open>
+    <span slot="summary">Order <em>#1042</em> · 2 December</span>
+    <table class="mn-width--full">
+      <caption class="mn-visually-hidden">
+        Items in order 1042
+      </caption>
+      <tr>
+        <th scope="row" style="text-align: start; font-weight: normal">Mooring line, 12 m × 2</th>
+        <td style="text-align: end">$96.00</td>
+      </tr>
+      <tr>
+        <th scope="row" style="text-align: start; font-weight: normal">Fender, cylinder × 1</th>
+        <td style="text-align: end">$24.00</td>
+      </tr>
+      <tr>
+        <th scope="row" style="text-align: start">Total</th>
+        <td style="text-align: end"><strong>$120.00</strong></td>
+      </tr>
+    </table>
+    <p><a href="#receipt">Download the receipt</a></p>
+  </minnow-disclosure>
+  <minnow-disclosure>
+    <span slot="summary">Order <em>#1031</em> · 14 November</span>
+    <p>Shackle, stainless × 4. Total $18.00.</p>
+  </minnow-disclosure>
+  <minnow-disclosure>
+    <span slot="summary">Order <em>#1017</em> · 30 October</span>
+    <p>Boat hook, telescopic × 1. Total $36.00.</p>
+  </minnow-disclosure>
+</div>
 ```
 
 ### Controlled from script
@@ -119,11 +224,22 @@ bubble, cross shadow roots, and have `detail: { open }`.
 
 ```html
 <!-- example: events -->
-<minnow-disclosure id="draft">
-  <span slot="summary">Draft reply</span>
-  <label>Reply <textarea id="reply-text"></textarea></label>
-</minnow-disclosure>
-<p id="draft-status">Closed.</p>
+<div
+  class="mn-stack mn-gap--3 mn-border mn-rounded--md mn-width--full"
+  style="padding: 1rem 1.25rem"
+>
+  <div class="mn-cluster mn-gap--2 mn-align--center">
+    <minnow-avatar initials="AM"></minnow-avatar>
+    <strong>Ada Moreno</strong>
+    <span class="mn-fg--subtle mn-text--sm">09:12</span>
+  </div>
+  <p>Can we move the crew briefing to 08:30 tomorrow?</p>
+  <minnow-disclosure id="draft">
+    <span slot="summary">Draft reply</span>
+    <minnow-textarea id="reply-text" label="Reply" rows="2"></minnow-textarea>
+  </minnow-disclosure>
+  <p id="draft-status" class="mn-fg--subtle mn-text--sm">Closed.</p>
+</div>
 <script>
   {
     const draft = document.querySelector('#draft');
@@ -141,36 +257,6 @@ bubble, cross shadow roots, and have `detail: { open }`.
 </script>
 ```
 
-### Rich content
-
-The content slot takes any content. Keep the summary short; it becomes the button's name.
-
-```html
-<!-- example: rich-content -->
-<minnow-disclosure>
-  <span slot="summary">Order <em>#1042</em></span>
-  <h3>Items</h3>
-  <ul>
-    <li>Coffee, 250 g</li>
-    <li>Tea, 100 g</li>
-  </ul>
-  <table>
-    <caption>
-      Totals
-    </caption>
-    <tr>
-      <th scope="row">Subtotal</th>
-      <td>12.00</td>
-    </tr>
-    <tr>
-      <th scope="row">Shipping</th>
-      <td>3.50</td>
-    </tr>
-  </table>
-  <p><a href="#receipt">Download the receipt</a></p>
-</minnow-disclosure>
-```
-
 ### As a section heading
 
 `heading-level` puts the button inside a real heading of that level, so the section shows up in
@@ -185,24 +271,9 @@ named by the button, which helps when it holds headings or a form.
 </minnow-disclosure>
 ```
 
-### Right-to-left
-
-The disclosure follows the page or ancestor `dir`. The closed marker points to the inline end
-(left in RTL); open, it points down.
-
-```html
-<!-- example: rtl -->
-<div dir="rtl" lang="ar">
-  <minnow-disclosure>
-    <span slot="summary">تفاصيل الشحن</span>
-    <p>يتم الشحن خلال يومي عمل.</p>
-  </minnow-disclosure>
-</div>
-```
-
 ### Theming with tokens
 
-Set component tokens on the element or any ancestor. See `docs/theming.md`.
+Set component tokens on the element or any ancestor. See `docs/guides/theming.md`.
 
 ```html
 <!-- example: theming-tokens -->

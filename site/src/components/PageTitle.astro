@@ -1,16 +1,13 @@
 ---
 /**
- * Starlight PageTitle override. Component pages get the header from Figma ("Chosen: Search
- * first, offset fill", Component page: Card, "Header (dots aria-hidden)"): a raised panel with a
- * dot texture, the section and group, the title, the one-line summary, the status and other names
- * (docs/information-architecture.plan.md, phases 1 and 2), and the component's illustration on a
- * surface card. The status and the version it was added in (once released) are worked out by
+ * Starlight PageTitle override. Component pages get a plain header (Figma, "Button – component
+ * page mockup", modelled on Web Awesome's component pages): the section and group, the title, the
+ * element's tag with the status, group, and release as badges, the one-line summary as a lead,
+ * and other names. The status and the version it was added in (once released) are worked out by
  * site/scripts/sync-content.mjs. Other pages keep Starlight's title. The h1 keeps Starlight's
  * id, so the "Overview" link in the table of contents still lands on it.
  */
 import Default from '@astrojs/starlight/components/PageTitle.astro';
-import Illustration from './Illustration.astro';
-import dots from '../assets/nav/header-dots.svg?raw';
 import { components } from '../data/components.mjs';
 import pageMeta from '../data/generated/page-meta.json';
 
@@ -19,6 +16,13 @@ const statusLabels: Record<string, string> = {
   beta: 'Beta',
   experimental: 'Experimental',
   deprecated: 'Deprecated',
+};
+// The status pill is a <minnow-badge> in the shared tones; the words say the status.
+const statusTones: Record<string, string> = {
+  stable: 'success',
+  beta: 'info',
+  experimental: 'warning',
+  deprecated: 'danger',
 };
 
 const { entry } = Astro.locals.starlightRoute;
@@ -32,32 +36,27 @@ const status = facts?.status;
 
 {
   meta ? (
-    <div class="docs-page-header-wrap">
-      <header class="docs-page-header">
-        <div class="docs-page-header__dots" aria-hidden="true" set:html={dots} />
-        <div class="docs-page-header__text">
-          <p class="docs-page-header__crumb">Components / {meta.group}</p>
-          <h1 id="_top">{entry.data.title}</h1>
-          <p class="docs-page-header__summary">{meta.summary}</p>
-          <p class="docs-page-header__meta">
-            {status && (
-              <a
-                class={`docs-status docs-status--${status}`}
-                href={`/get-started/#component-status`}
-              >
-                <span class="mn-visually-hidden">Status: </span>
-                {statusLabels[status]}
-              </a>
-            )}
-            {facts?.addedIn && <span>Added in {facts.addedIn}</span>}
-            {meta.aliases.length > 0 && <span>Also called {meta.aliases.join(', ')}</span>}
-          </p>
-        </div>
-        <div class="docs-page-header__art">
-          <Illustration name={meta.name} />
-        </div>
-      </header>
-    </div>
+    <header class="docs-page-header">
+      <p class="docs-page-header__crumb">Components / {meta.group}</p>
+      <h1 id="_top">{entry.data.title}</h1>
+      <p class="docs-page-header__meta">
+        <code class="docs-page-header__tag">&lt;{meta.tag ?? `minnow-${meta.name}`}&gt;</code>
+        {status && (
+          <a class="docs-status" href={`/get-started/#component-status`}>
+            <span class="mn-visually-hidden">Status: </span>
+            <minnow-badge variant={statusTones[status]}>{statusLabels[status]}</minnow-badge>
+          </a>
+        )}
+        <span class="docs-page-header__pill">{meta.group}</span>
+        <span class="docs-page-header__pill">
+          {facts?.addedIn ? `Added in ${facts.addedIn}` : 'Not released yet'}
+        </span>
+      </p>
+      <p class="docs-page-header__summary">{meta.summary}</p>
+      {meta.aliases.length > 0 && (
+        <p class="docs-page-header__aliases">Also called {meta.aliases.join(', ')}.</p>
+      )}
+    </header>
   ) : (
     <Default />
   )

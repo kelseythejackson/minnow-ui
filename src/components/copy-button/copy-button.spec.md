@@ -5,6 +5,12 @@
 Reviewer decisions as recommended, and the CLAUDE.md changes that admit Copy Button (section 5
 row, section 9 row 6).
 
+**Amendment 2026-12-08 (Kelsey Jackson, in chat: "Yes, make it quiet"):** inside a
+`<minnow-toolbar>`, Copy Button takes the toolbar's quiet look (toolbar.spec.md decision M): no
+fill or edge at rest, the hover background on hover, 40px tall, and its icon drawn after the label
+in the subtle text color (visual order only; the icon is `aria-hidden`). Through the toolbar's
+package-internal `toolbarItem` hook, which sets `:state(in-toolbar)`. Component tokens still win.
+
 Items marked **verify** were not confirmed by fetching the source or testing for this draft
 (2026-11-29).
 
@@ -525,13 +531,13 @@ which cannot run screen readers. Every "Actual" and "Result" cell is for the hum
 ### Test page
 
 1. `npm install && npm run build`.
-2. `copy-button-example.html` in the repository root was generated on 2026-11-29 from every
+2. `demos/copy-button-example.html` was generated on 2026-11-29 from every
    example in `copy-button.docs.md`, in order. Each example has an `<h2>` label under the page's
    `<h1>`, and the page ends with a "Paste here" field for checking what was copied. If the docs
    examples change, regenerate it the same way, or build it by hand from the "Use in plain HTML"
    page in Get started.
 3. `python3 -m http.server 8000` from the repository root; open
-   `http://localhost:8000/copy-button-example.html`. Copying needs a secure context, and
+   `http://localhost:8000/demos/copy-button-example.html`. Copying needs a secure context, and
    `localhost` is one.
 4. Reload the page before each pairing.
 

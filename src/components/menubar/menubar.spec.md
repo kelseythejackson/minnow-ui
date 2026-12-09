@@ -472,7 +472,7 @@ only about the two `.impeccable/` design-tool files); `npm run build` succeeds;
 | Every APG key is implemented and tested                                             | Met                       | Every row of the Keyboard table (Tab, Enter, Space, the four arrows in the bar and in menus, Home / End, type-ahead, Escape) with real key events in three engines, plus right-to-left, vertical, and modifiers                                                                                                                                                          |
 | Focus is visible, never lost, and restored where required                           | Met                       | Focused items show the selected colors and a bar; Escape and Left return to the opening item; activation focuses the menubar item before the action; a menu closed in code with focus inside gives focus to its item; Tab closes menus first (tested)                                                                                                                    |
 | axe passes for every state and variant in Chromium, Firefox, WebKit                 | Met                       | 7 axe runs in three engines (closed, open with a submenu, vertical with a disabled item, focus in a submenu, checkable items in a group, right-to-left, a disabled parent)                                                                                                                                                                                               |
-| Screen reader results recorded for the full matrix                                  | **Open**                  | Stage 9: the plan and `menubar-example.html` are ready; every result cell is empty. First record of how screen readers treat internals menubar and menu roles                                                                                                                                                                                                            |
+| Screen reader results recorded for the full matrix                                  | **Open**                  | Stage 9: the plan and `demos/menubar-example.html` are ready; every result cell is empty. First record of how screen readers treat internals menubar and menu roles                                                                                                                                                                                                      |
 | Only tokens in styles; parts documented; forced colors, RTL, reduced motion checked | Met (with a known defect) | 7 `--minnow-menubar-*` tokens and Menu Button's `--minnow-menu-*`; parts documented (base on both, the item's new `submenu-indicator`); forced colors tested; RTL correct in Chromium and WebKit, **Firefox mirrors right-to-left menus** (the known Anchored popups defect, asserted in a test and documented); motion only the items' easing (0s under reduced motion) |
 | Works in plain HTML with no framework; form behavior tested                         | Partly                    | Not form-associated (no value). The plain-HTML test page is run in Stage 9                                                                                                                                                                                                                                                                                               |
 | JSDoc complete; manifest regenerated; docs page has examples for all states         | Met                       | Both elements in `custom-elements.json`; 8 examples cover the editor menubar, submenus, checkable items, events, disabled, vertical, RTL, tokens                                                                                                                                                                                                                         |
@@ -492,7 +492,7 @@ which cannot run screen readers. Every "Actual" and "Result" cell is for the hum
 ### Test page
 
 1. `npm install && npm run build` (the page loads `dist/index.js`).
-2. `menubar-example.html` in the repository root was generated on 2026-11-30 from the 8 examples
+2. `demos/menubar-example.html` was generated on 2026-11-30 from the 8 examples
    in `menubar.docs.md`, in order, and loads the utility stylesheets the examples use. Each example
    has an `<h2>` label under the page's `<h1>`; a "Start here" field at the top and an "End here"
    field at the bottom give Tab fixed points. If the docs examples change, regenerate it the same
@@ -500,7 +500,7 @@ which cannot run screen readers. Every "Actual" and "Result" cell is for the hum
    once and check that the menubars render and their menus open; the same examples were checked on
    the docs site.
 3. `python3 -m http.server 8000` from the repository root; open
-   `http://localhost:8000/menubar-example.html` (on iOS, the computer's LAN address).
+   `http://localhost:8000/demos/menubar-example.html` (on iOS, the computer's LAN address).
 4. Reload the page before each pairing (the scenarios start from the examples' defaults).
 
 ### How to read "Expected"
@@ -676,3 +676,11 @@ Approved as drafted on 2026-11-30: each decision below is the recommended option
 - **P. Submenus in Menu Button.** **Not in this version**: `<minnow-menu>` inside a menu button's
   menu is unsupported until Menu Button adopts it. Alternative: add it now (Menu Button's menu
   would have to change to host `<minnow-menu>` children).
+
+## Amendment (2026-12-08): solid highlight, no bar
+
+A focused item, in a menu or in the bar, is now a solid highlight in the action colors (`--minnow-menu-item-bg-focus` / `-fg-focus` fall back to
+`--minnow-color-action-bg` / `-fg`): 5.5:1 against the surface in the light theme and 7.7:1 in
+dark, so it meets 3:1 and isn't shown by color alone. The bar at the inline-start edge is removed
+(requested by the maintainer), with Menu Button's `--minnow-menu-item-indicator-*` tokens, which were public tokens: a breaking change,
+recorded in the changelog. Forced colors are unchanged (Highlight / HighlightText).

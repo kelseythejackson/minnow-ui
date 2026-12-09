@@ -5,6 +5,7 @@ import { actAfterClick, forwardHostClick } from '../../internal/activation.js';
 import type { PropertyValues } from 'lit';
 import { FormAssociatedMixin } from '../../internal/form-associated.js';
 import { ariaTarget } from '../../internal/describedby-controller.js';
+import { toolbarItem, type ToolbarItemHandle } from '../../internal/toolbar-item.js';
 import { styles } from './copy-button.styles.js';
 
 /** Detail of the `minnow-copy` event. */
@@ -91,20 +92,20 @@ function hasValue(el: Element): el is Element & { value: string } {
  * @csspart label - Container for the default slot; hidden when empty.
  * @csspart status - The `role="status"` live region. Visually hidden by default.
  *
- * @cssprop --minnow-copy-button-bg - Background. Falls back to `--minnow-color-surface-key`.
+ * @cssprop --minnow-copy-button-bg - Background. Falls back to `--minnow-color-surface-key` (none in a toolbar).
  * @cssprop --minnow-copy-button-shadow - An optional shadow. None by default, and always none in forced colors.
  * @cssprop --minnow-copy-button-shadow-active - An optional shadow while pressed. None by default.
  * @cssprop --minnow-copy-button-bg-hover - Background on hover. Falls back to `--minnow-color-surface-hover`.
  * @cssprop --minnow-copy-button-fg - Text and `currentColor` icon color. Falls back to `--minnow-color-text`.
  * @cssprop --minnow-copy-button-fg-disabled - Text and icon color when disabled. Falls back to `--minnow-color-disabled-fg`.
  * @cssprop --minnow-copy-button-border-width - Edge width. Falls back to `--minnow-border-width`.
- * @cssprop --minnow-copy-button-border-color - Edge color. Falls back to `--minnow-color-border-subtle`; `ButtonBorder` in forced colors.
+ * @cssprop --minnow-copy-button-border-color - Edge color. Falls back to `--minnow-color-border-subtle` (none in a toolbar); `ButtonBorder` in forced colors.
  * @cssprop --minnow-copy-button-radius - Corner radius. Falls back to `--minnow-radius-button`.
  * @cssprop --minnow-copy-button-padding-block - Block padding. Falls back to `--minnow-space-1`.
  * @cssprop --minnow-copy-button-padding-inline - Inline padding. Falls back to `--minnow-space-3`.
  * @cssprop --minnow-copy-button-gap - Space between icon and label. Falls back to `--minnow-space-2`.
  * @cssprop --minnow-copy-button-icon-size - Icon width and height. Defaults to `1em`.
- * @cssprop --minnow-copy-button-min-size - Minimum block and inline size (24×24 CSS px target). Falls back to `--minnow-target-size-min`.
+ * @cssprop --minnow-copy-button-min-size - Minimum block and inline size (24×24 CSS px target). Falls back to `--minnow-target-size-min` (`--minnow-size-control-min`, 40px, in a toolbar).
  * @cssprop --minnow-copy-button-focus-ring-color - Focus outline color. Falls back to `--minnow-focus-ring-color`.
  */
 @customElement('minnow-copy-button')
@@ -194,6 +195,15 @@ export class MinnowCopyButton extends FormAssociatedMixin(LitElement) {
     super.updated(changed);
     this.setCustomState('copied', this.feedback === 'copied');
     this.setCustomState('error', this.feedback === 'error');
+  }
+
+  /**
+   * @internal Toolbar hook (toolbar.spec.md, decisions I and M): while in a toolbar the button is
+   * quiet (`:state(in-toolbar)`, read by its styles). The toolbar roves the host's `tabindex`.
+   */
+  [toolbarItem](): ToolbarItemHandle {
+    this.internals.states.add('in-toolbar');
+    return { leave: () => this.internals.states.delete('in-toolbar') };
   }
 
   override render() {

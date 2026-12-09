@@ -13,6 +13,42 @@ date.
 Specification and design decisions: [`popover.spec.md`](./popover.spec.md). Visual
 specification: [`popover.visual.md`](./popover.visual.md).
 
+```html
+<!-- example: hero -->
+<section class="mn-stack mn-gap--3 mn-width--full">
+  <div class="mn-split mn-align--center">
+    <strong>24 berths</strong>
+    <div class="mn-cluster mn-gap--2">
+      <minnow-menu-button>
+        <span slot="button">Sort: Price</span>
+        <minnow-menu-item type="radio" checked>Price</minnow-menu-item>
+        <minnow-menu-item type="radio">Length</minnow-menu-item>
+      </minnow-menu-button>
+      <minnow-button id="hero-filters">Filters</minnow-button>
+      <minnow-popover for="hero-filters">
+        <h3 slot="heading" style="margin: 0">Filter results</h3>
+        <div class="mn-stack mn-gap--2">
+          <minnow-checkbox checked>In stock</minnow-checkbox>
+          <minnow-checkbox>On sale</minnow-checkbox>
+          <minnow-checkbox>Free delivery</minnow-checkbox>
+        </div>
+      </minnow-popover>
+    </div>
+  </div>
+  <ul class="mn-reset-list mn-stack mn-gap--2">
+    <li class="mn-split mn-border mn-rounded--md" style="padding: 0.75rem 1rem">
+      <strong>Berth B12</strong><span class="mn-fg--subtle">$120 a night</span>
+    </li>
+    <li class="mn-split mn-border mn-rounded--md" style="padding: 0.75rem 1rem">
+      <strong>Berth A7</strong><span class="mn-fg--subtle">$210 a night</span>
+    </li>
+    <li class="mn-split mn-border mn-rounded--md" style="padding: 0.75rem 1rem">
+      <strong>Berth C3</strong><span class="mn-fg--subtle">$100 a night</span>
+    </li>
+  </ul>
+</section>
+```
+
 ## Usage
 
 With a bundler:
@@ -86,64 +122,6 @@ press outside the panel, or Tab past the Done button to close it; focus goes bac
 `hide()` is a change made by code, so it fires no events. React to the Done button's own
 `click`, as here, if your page needs to know.
 
-### Explanation behind a button (toggletip)
-
-A short explanation with a link, opened by a "What's this?" button. With no heading, `label`
-names the panel. The panel takes focus itself only when nothing inside it can; here focus goes to
-the link.
-
-```html
-<!-- example: toggletip -->
-<div class="mn-cluster mn-gap--2">
-  Delivery estimate: 2–4 days
-  <minnow-button id="estimate-trigger" size="s">What's this?</minnow-button>
-  <minnow-popover for="estimate-trigger" label="About delivery estimates">
-    <p style="margin: 0">
-      Estimates count working days from dispatch.
-      <a href="#delivery">Delivery times by region</a>
-    </p>
-  </minnow-popover>
-</div>
-```
-
-### Share panel
-
-A field and a copy button. Both are ordinary Minnow controls; the popover adds nothing to them.
-
-```html
-<!-- example: share -->
-<minnow-button id="share-trigger">Share</minnow-button>
-<minnow-popover for="share-trigger">
-  <h3 slot="heading" style="margin: 0">Share this page</h3>
-  <div class="mn-stack mn-gap--2">
-    <minnow-input
-      id="share-link"
-      label="Link"
-      readonly
-      value="https://example.com/p/42"
-    ></minnow-input>
-    <minnow-copy-button from="share-link">Copy link</minnow-copy-button>
-  </div>
-</minnow-popover>
-```
-
-### A plain button as the trigger
-
-Any button works. The popover writes `aria-expanded` and `aria-controls` onto it; it removes them
-when it's taken out of the page. If you've written `aria-expanded` yourself, the popover leaves it
-alone and warns in the console.
-
-```html
-<!-- example: native-trigger -->
-<button id="native-trigger" type="button">Options</button>
-<minnow-popover for="native-trigger" label="Options">
-  <div class="mn-stack mn-gap--2">
-    <label><input type="checkbox" /> Compact rows</label>
-    <label><input type="checkbox" checked /> Show images</label>
-  </div>
-</minnow-popover>
-```
-
 ### Placement
 
 `placement` picks the side of the trigger: `bottom` (the default), `top`, `start`, or `end`
@@ -168,6 +146,112 @@ is centered on the trigger and moves to the other side when there's no room.
 </div>
 ```
 
+### Explanation behind a button (toggletip)
+
+A short explanation with a link, opened by an icon-only info button. With no heading, `label`
+names the panel. The panel takes focus itself only when nothing inside it can; here focus goes to
+the link.
+
+```html
+<!-- example: toggletip -->
+<section
+  class="mn-stack mn-gap--3 mn-border mn-rounded--md mn-width--full"
+  style="padding: 1rem 1.25rem"
+>
+  <strong>Order summary</strong>
+  <div class="mn-split"><span>Mooring line, 12 m × 2</span><span>$96.00</span></div>
+  <div class="mn-split"><span>Fender, cylinder × 1</span><span>$24.00</span></div>
+  <div class="mn-split mn-align--center">
+    <span class="mn-cluster mn-gap--1 mn-align--center">
+      Delivery estimate: 2–4 days
+      <minnow-button id="estimate-trigger" size="xs" label="About delivery estimates"
+        ><svg
+          aria-hidden="true"
+          width="16"
+          height="16"
+          viewBox="0 0 16 16"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+        >
+          <circle cx="8" cy="8" r="6.5" />
+          <path d="M8 7v4M8 5h0" /></svg
+      ></minnow-button>
+      <minnow-popover for="estimate-trigger" label="About delivery estimates">
+        <p style="margin: 0">
+          Estimates count working days from dispatch.
+          <a href="#delivery">Delivery times by region</a>
+        </p>
+      </minnow-popover>
+    </span>
+    <span>Free</span>
+  </div>
+  <div
+    class="mn-split mn-border"
+    style="border-inline: 0; border-block-end: 0; padding-block-start: 0.75rem"
+  >
+    <strong>Total</strong><strong>$120.00</strong>
+  </div>
+</section>
+```
+
+### Share panel
+
+A field and a copy button. Both are ordinary Minnow controls; the popover adds nothing to them.
+
+```html
+<!-- example: share -->
+<article
+  class="mn-stack mn-gap--3 mn-border mn-rounded--md mn-width--full"
+  style="padding: 1rem 1.25rem"
+>
+  <div class="mn-split mn-align--center">
+    <div class="mn-stack mn-gap--1">
+      <strong>Winter berthing rates</strong>
+      <span class="mn-fg--subtle mn-text--sm">Harbour office · 2 December</span>
+    </div>
+    <minnow-button id="share-trigger">Share</minnow-button>
+  </div>
+  <minnow-popover for="share-trigger">
+    <h3 slot="heading" style="margin: 0">Share this page</h3>
+    <div class="mn-stack mn-gap--2">
+      <minnow-input
+        id="share-link"
+        label="Link"
+        readonly
+        value="https://harbourline.example/rates"
+      ></minnow-input>
+      <div class="mn-cluster mn-gap--2">
+        <minnow-copy-button from="share-link">Copy link</minnow-copy-button>
+        <a
+          href="mailto:?subject=Winter%20berthing%20rates&amp;body=https%3A%2F%2Fharbourline.example%2Frates"
+          >Email</a
+        >
+      </div>
+    </div>
+  </minnow-popover>
+  <p>Winter rates apply from 1 November to 31 March.</p>
+</article>
+```
+
+### A plain button as the trigger
+
+Any button works. The popover writes `aria-expanded` and `aria-controls` onto it; it removes them
+when it's taken out of the page. If you've written `aria-expanded` yourself, the popover leaves it
+alone and warns in the console.
+
+```html
+<!-- example: native-trigger -->
+<button id="native-trigger" type="button">Options</button>
+<minnow-popover for="native-trigger" label="Options">
+  <div class="mn-stack mn-gap--2">
+    <label><input type="checkbox" /> Compact rows</label>
+    <label><input type="checkbox" checked /> Show images</label>
+  </div>
+</minnow-popover>
+```
+
 ### Reacting to opening and closing
 
 The user opening or closing it fires `minnow-before-open` / `minnow-before-close` (cancelable),
@@ -176,14 +260,38 @@ press outside, or another popover opening), or `focus` (focus moved away).
 
 ```html
 <!-- example: events -->
-<div class="mn-stack mn-gap--2">
-  <div>
-    <minnow-button id="events-trigger">Notifications</minnow-button>
-    <minnow-popover for="events-trigger" id="events-popover" label="Notifications">
-      <p style="margin: 0">No new notifications. <a href="#settings">Settings</a></p>
-    </minnow-popover>
+<div class="mn-stack mn-gap--3 mn-width--full">
+  <header class="mn-split mn-align--center mn-border mn-rounded--md" style="padding: 0.5rem 1rem">
+    <strong>Harbourline</strong>
+    <div>
+      <minnow-button id="events-trigger" label="Notifications" size="s"
+        ><svg
+          aria-hidden="true"
+          width="16"
+          height="16"
+          viewBox="0 0 16 16"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linejoin="round"
+        >
+          <path d="M4 11V7a4 4 0 0 1 8 0v4l1.5 1.5h-11zM6.5 14h3" /></svg
+      ></minnow-button>
+      <minnow-popover
+        for="events-trigger"
+        id="events-popover"
+        placement="bottom"
+        label="Notifications"
+      >
+        <p style="margin: 0">No new notifications. <a href="#settings">Notification settings</a></p>
+      </minnow-popover>
+    </div>
+  </header>
+  <div class="mn-stack mn-gap--1">
+    <strong>Your bookings</strong>
+    <span class="mn-fg--subtle">Berth B12 · 12–15 December</span>
   </div>
-  <output id="events-log">Closed</output>
+  <output id="events-log" class="mn-fg--subtle mn-text--sm">Closed</output>
 </div>
 <script>
   {
@@ -317,23 +425,6 @@ its trigger is at an edge.
   </minnow-popover>
 </div>
 ```
-
-### Right-to-left
-
-Placement and spacing are logical, so `end` is on the left in a right-to-left page.
-
-```html
-<!-- example: rtl -->
-<div dir="rtl" lang="ar">
-  <minnow-button id="rtl-trigger">خيارات</minnow-button>
-  <minnow-popover for="rtl-trigger" placement="end" label="خيارات">
-    <p style="margin: 0">يظهر بعد الزر في اتجاه القراءة.</p>
-  </minnow-popover>
-</div>
-```
-
-Known Firefox defect: in a right-to-left section of a left-to-right page, Firefox draws the panel
-on the far side of the trigger. A whole right-to-left page is placed correctly.
 
 ### Theming with tokens
 

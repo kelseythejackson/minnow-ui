@@ -1403,12 +1403,12 @@ describe('minnow-select', () => {
       await expect(l.boxShadow).to.not.equal('none');
       const active = getComputedStyle(part(el, 'option-active'));
       await expect([active.backgroundColor, active.color]).to.deep.equal([
-        'rgb(227, 243, 236)',
-        'rgb(5, 90, 65)',
+        'rgb(4, 120, 87)', // a solid highlight in the action color, 3:1 or more on the list
+        'rgb(255, 255, 255)',
       ]);
-      // The indicator bar: a shape at inline-start, so the active option is not color alone.
-      const bar = getComputedStyle(part(el, 'option-active'), '::before');
-      await expect([bar.width, bar.backgroundColor]).to.deep.equal(['3px', 'rgb(4, 120, 87)']);
+      await expect(getComputedStyle(part(el, 'option-active'), '::before').content).to.equal(
+        'none',
+      );
     });
 
     it('component tokens override the defaults', async () => {

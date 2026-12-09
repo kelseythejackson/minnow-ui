@@ -1,6 +1,6 @@
 # `minnow-comparison` specification
 
-**Status:** Stage 1 done 2026-12-01; Stage 2 approved 2026-12-01; Stage 3 done 2026-12-01; Stage 4 done 2026-12-01; Stage 5 done 2026-12-01; Stage 6 done 2026-12-01; Stage 7 done 2026-12-01; Stage 8 done 2026-12-01; Stage 9 plan and test page (`comparison-example.html`) written 2026-12-01, manual pass next; Stage 10 checklist dry run 2026-12-01 (CLAUDE.md diff applied 2026-12-01)
+**Status:** Stage 1 done 2026-12-01; Stage 2 approved 2026-12-01; Stage 3 done 2026-12-01; Stage 4 done 2026-12-01; Stage 5 done 2026-12-01; Stage 6 done 2026-12-01; Stage 7 done 2026-12-01; Stage 8 done 2026-12-01; Stage 9 plan and test page (`demos/comparison-example.html`) written 2026-12-01, manual pass next; Stage 10 checklist dry run 2026-12-01 (CLAUDE.md diff applied 2026-12-01)
 **Approval:** Kelsey Jackson, 2026-12-01, in chat: "Approve as drafted" (decisions A–J; F, Shift +
 Arrow, decided by Minnow's rules: not added).
 **Requested:** Kelsey Jackson, 2026-12-01, in chat ("build a image comparison component"), with
@@ -511,7 +511,7 @@ files, not Minnow's).
 | Every APG key is implemented and tested                                             | Met         | All eight Slider keys with real key events in three engines; Page keys and Left / Right through `rangeKeyDelta()`; vertical Up / Down handled by Minnow (deviation); Page Up increases when vertical (decided "Keep")                                                                             |
 | Focus is visible, never lost, and restored where required                           | Met         | Two-tone ring on the handle on the range's `:focus-visible`; one Tab stop where a native range is one (Safari's defaults leave it out); nothing focusable is removed                                                                                                                              |
 | axe passes for every state and variant in Chromium, Firefox, WebKit                 | Met         | 11 axe tests (default, label and captions, caption slots, vertical, at an end, custom handle, dark, right-to-left vertical, keyboard focus with a formatter, markup captions with a handle, forced colors), in all three engines                                                                  |
-| Screen reader results recorded for the full matrix                                  | **Open**    | Stage 9: the plan, S1–S14, and `comparison-example.html` are ready; every result cell is empty                                                                                                                                                                                                    |
+| Screen reader results recorded for the full matrix                                  | **Open**    | Stage 9: the plan, S1–S14, and `demos/comparison-example.html` are ready; every result cell is empty                                                                                                                                                                                              |
 | Only tokens in styles; parts documented; forced colors, RTL, reduced motion checked | Met         | Tokens throughout (the handle falls back to `--minnow-target-size-min`, a departure below); 8 parts and 21 custom properties documented; forced colors, RTL, vertical, reduced motion (caption fade) tested; screenshots in three engines, dark, and 320px                                        |
 | Works in plain HTML with no framework; form behavior tested                         | Partly      | Not form-associated, so no form behavior (decided at Stage 2). The plain-HTML test page is run in Stage 9; `check:cdn` loads the no-build files in three engines                                                                                                                                  |
 | JSDoc complete; manifest regenerated; docs page has examples for all states         | Met         | Every public item in `custom-elements.json` (regenerates identically); seven examples: captions, caption slots, vertical, name / value words / events, custom handle, RTL, tokens; `docs:build` passes                                                                                            |
@@ -532,7 +532,7 @@ which cannot run screen readers. Every "Actual" and "Result" cell is for the hum
 ### Test page
 
 1. `npm install && npm run build`.
-2. `comparison-example.html` in the repository root was generated on 2026-12-01 from the seven
+2. `demos/comparison-example.html` was generated on 2026-12-01 from the seven
    examples in `comparison.docs.md`, in order (script: `gen-comparison-page.py` in the session
    scratchpad), plus a native range baseline with the same value text and a comparison of two
    `<img>` elements with alt text. Each example has an `<h2>` label; "Start here" and "End here"
@@ -540,7 +540,7 @@ which cannot run screen readers. Every "Actual" and "Result" cell is for the hum
    couldn't serve this page (local servers are blocked for it), so open it once and check that
    the pictures and dividers render; the same examples were checked on the docs site.
 3. `python3 -m http.server 8000` from the repository root; open
-   `http://localhost:8000/comparison-example.html` (on iOS, the computer's LAN address).
+   `http://localhost:8000/demos/comparison-example.html` (on iOS, the computer's LAN address).
 4. Reload the page before each pairing.
 
 ### How to read "Expected"

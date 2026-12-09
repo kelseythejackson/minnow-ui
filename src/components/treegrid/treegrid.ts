@@ -132,10 +132,8 @@ function rowsUnder(root: Element, visible: boolean): MinnowTreegridRow[] {
  * @cssprop --minnow-treegrid-border-color - Row borders; CanvasText in forced colors. Falls back to `--minnow-color-border-subtle`.
  * @cssprop --minnow-treegrid-border-width - Row borders. Falls back to `--minnow-border-width`.
  * @cssprop --minnow-treegrid-bg-hover - A body row on hover. Falls back to `--minnow-color-surface-hover`.
- * @cssprop --minnow-treegrid-bg-selected - Selected row; Highlight in forced colors. Falls back to `--minnow-color-selected-bg`.
- * @cssprop --minnow-treegrid-fg-selected - Selected row text; HighlightText in forced colors. Falls back to `--minnow-color-selected-fg`.
- * @cssprop --minnow-treegrid-indicator-color - Bar at a selected row's inline-start edge. Falls back to `--minnow-color-action-bg`.
- * @cssprop --minnow-treegrid-indicator-width - Width of that bar. Falls back to `--minnow-indicator-width`.
+ * @cssprop --minnow-treegrid-bg-selected - Selected row; Highlight in forced colors. Falls back to `--minnow-color-action-bg`.
+ * @cssprop --minnow-treegrid-fg-selected - Selected row text; HighlightText in forced colors. Falls back to `--minnow-color-action-fg`.
  * @cssprop --minnow-treegrid-fg-disabled - Disabled rows; GrayText in forced colors. Falls back to `--minnow-color-disabled-fg`.
  * @cssprop --minnow-treegrid-indent - Indent per level, in the first cell. Falls back to `--minnow-space-6` (24px).
  * @cssprop --minnow-treegrid-cell-padding-block - Cell block padding. Falls back to `--minnow-space-2`.

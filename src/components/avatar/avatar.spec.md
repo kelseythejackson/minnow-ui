@@ -487,7 +487,7 @@ which cannot run screen readers. Every "Actual" and "Result" cell is for the hum
 ### Test page
 
 1. `npm install && npm run build`.
-2. `avatar-example.html` in the repository root was generated on 2026-12-08 from every example in
+2. `demos/avatar-example.html` was generated on 2026-12-08 from every example in
    `avatar.docs.md`, in order (after amendment J1). Each example has an `<h2>` label under the
    page's `<h1>`; "Start here" and "End here" fields give Tab fixed ends; a theme menu switches
    light and dark. If the docs examples change, regenerate it the same way. The build agent
@@ -495,8 +495,8 @@ which cannot run screen readers. Every "Actual" and "Result" cell is for the hum
    that the photos show and the two load buttons work; the same examples were checked on the docs
    site.
 3. `python3 -m http.server 8000` from the repository root; open
-   `http://localhost:8000/avatar-example.html`. On iOS, open the same address from a Mac on the
-   same network (`http://<the Mac's address>:8000/avatar-example.html`).
+   `http://localhost:8000/demos/avatar-example.html`. On iOS, open the same address from a Mac on the
+   same network (`http://<the Mac's address>:8000/demos/avatar-example.html`).
 4. Reload the page before each pairing.
 
 ### How to read "Must convey"

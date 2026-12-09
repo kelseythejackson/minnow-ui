@@ -109,7 +109,7 @@ No `role` or `aria-*` attribute ever appears on `<minnow-switch>` in the DOM. Va
 `aria-*` attribute on the host can still override them, which is intended.
 
 Note: in Branch B we own the whole behavior: focusability (`tabindex` management), keyboard
-(Space toggles per the APG Switch pattern), and forced-colors styling (see `docs/theming.md`
+(Space toggles per the APG Switch pattern), and forced-colors styling (see `docs/guides/theming.md`
 section 6, because browsers do not apply native system colors to ARIA roles).
 
 ## 3. Using `ElementInternals` for role and states
@@ -124,7 +124,7 @@ property (`role`, `ariaChecked`, `ariaExpanded`, `ariaSelected`, `ariaDisabled`,
 3. Set states in `updated()` from properties, so the accessibility tree always mirrors the
    property. ARIA states are strings: `String(this.checked)`, or `'mixed'` for indeterminate.
 4. Pair visual state with `internals.states` so CSS can use `:state(...)`
-   (see `docs/theming.md` section 4).
+   (see `docs/guides/theming.md` section 4).
 5. For form-associated components, the same object provides `setFormValue`, `setValidity`,
    `form`, and `labels` (CLAUDE.md section 6, "Forms").
 6. Do not use `internals` on a component that renders a native element (Branch A) to add a

@@ -9,6 +9,36 @@ no APG pattern for progress bars; it follows the ARIA
 
 Specification and design decisions: [`progress.spec.md`](./progress.spec.md).
 
+```html
+<!-- example: hero -->
+<section
+  class="mn-stack mn-gap--3 mn-border mn-rounded--md mn-width--full"
+  style="padding: 1rem 1.25rem"
+>
+  <div class="mn-split mn-align--center">
+    <div class="mn-stack mn-gap--1">
+      <strong>Pontoon C inspection</strong>
+      <span class="mn-fg--subtle mn-text--sm">Uploading 10 photos</span>
+    </div>
+  </div>
+  <minnow-progress value="0.6" label="Uploading photos"></minnow-progress>
+  <minnow-progress value="3" max="10" value-text="3 of 10 files" label="Syncing"></minnow-progress>
+  <minnow-progress label="Loading your files"></minnow-progress>
+  <div class="mn-split mn-align--center">
+    <div class="mn-cluster mn-gap--4">
+      <minnow-progress shape="ring" label="Saving"></minnow-progress>
+      <minnow-progress
+        shape="ring"
+        value="0.6"
+        value-text="60%"
+        label="Exporting"
+      ></minnow-progress>
+    </div>
+    <minnow-button size="s">Cancel</minnow-button>
+  </div>
+</section>
+```
+
 ## Usage
 
 With a bundler:
@@ -46,7 +76,36 @@ Every example on this page runs in plain HTML. Set up a test page once, as descr
 
 ```html
 <!-- example: default -->
-<minnow-progress value="0.3" label="Uploading photos"></minnow-progress>
+<section
+  class="mn-stack mn-gap--3 mn-border mn-rounded--md mn-width--full"
+  style="padding: 1rem 1.25rem"
+>
+  <strong>Add photos to “Pontoon C”</strong>
+  <div class="mn-grid mn-grid--cols-4 mn-gap--2">
+    <div
+      class="mn-rounded--md"
+      style="block-size: 4rem; background: var(--minnow-color-info-bg)"
+      role="img"
+      aria-label="Pontoon C from the slipway"
+    ></div>
+    <div
+      class="mn-rounded--md"
+      style="block-size: 4rem; background: var(--minnow-color-border-subtle)"
+      aria-hidden="true"
+    ></div>
+    <div
+      class="mn-rounded--md"
+      style="block-size: 4rem; background: var(--minnow-color-border-subtle)"
+      aria-hidden="true"
+    ></div>
+    <div
+      class="mn-rounded--md"
+      style="block-size: 4rem; background: var(--minnow-color-border-subtle)"
+      aria-hidden="true"
+    ></div>
+  </div>
+  <minnow-progress value="0.3" label="Uploading photos"></minnow-progress>
+</section>
 ```
 
 ### Still loading
@@ -56,7 +115,27 @@ reduced motion turned on, it stays still and fades in and out instead.
 
 ```html
 <!-- example: indeterminate -->
-<minnow-progress label="Loading your files"></minnow-progress>
+<section
+  class="mn-stack mn-gap--3 mn-border mn-rounded--md mn-width--full"
+  style="padding: 1rem 1.25rem"
+>
+  <strong>Documents</strong>
+  <minnow-progress label="Loading your files"></minnow-progress>
+  <div class="mn-stack mn-gap--3" aria-hidden="true">
+    <div
+      class="mn-rounded--sm"
+      style="block-size: 1rem; inline-size: 60%; background: var(--minnow-color-border-subtle)"
+    ></div>
+    <div
+      class="mn-rounded--sm"
+      style="block-size: 1rem; inline-size: 45%; background: var(--minnow-color-border-subtle)"
+    ></div>
+    <div
+      class="mn-rounded--sm"
+      style="block-size: 1rem; inline-size: 70%; background: var(--minnow-color-border-subtle)"
+    ></div>
+  </div>
+</section>
 ```
 
 ### Words for the value
@@ -66,7 +145,28 @@ it's read instead of the percentage and shown next to the bar.
 
 ```html
 <!-- example: value-text -->
-<minnow-progress value="3" max="10" value-text="3 of 10 files" label="Uploading"> </minnow-progress>
+<section
+  class="mn-stack mn-gap--3 mn-border mn-rounded--md mn-width--full"
+  style="padding: 1rem 1.25rem"
+>
+  <strong>Monthly reports</strong>
+  <minnow-progress
+    value="3"
+    max="10"
+    value-text="3 of 10 files"
+    label="Uploading"
+  ></minnow-progress>
+  <ul class="mn-reset-list mn-stack mn-gap--2">
+    <li class="mn-split mn-align--center">
+      <span>November.pdf</span>
+      <span class="mn-fg--subtle mn-text--sm">Uploaded</span>
+    </li>
+    <li class="mn-split mn-align--center">
+      <span>December.pdf</span>
+      <span class="mn-fg--subtle mn-text--sm">Uploading…</span>
+    </li>
+  </ul>
+</section>
 ```
 
 ### A spinner
@@ -76,10 +176,22 @@ words around it already say what's happening; the label is still its name.
 
 ```html
 <!-- example: ring -->
-<div class="mn-cluster">
-  <minnow-progress shape="ring" label="Saving"></minnow-progress>
-  <minnow-progress shape="ring" label="Saving" hide-label></minnow-progress>
-  <minnow-progress shape="ring" value="0.6" value-text="60%" label="Syncing"></minnow-progress>
+<div class="mn-stack mn-gap--3 mn-width--full">
+  <div class="mn-cluster mn-align--center">
+    <minnow-button>Save draft</minnow-button>
+    <minnow-progress shape="ring" label="Saving"></minnow-progress>
+    <minnow-progress shape="ring" label="Saving" hide-label></minnow-progress>
+  </div>
+  <section class="mn-split mn-align--center mn-border mn-rounded--md" style="padding: 1rem 1.25rem">
+    <div class="mn-stack mn-gap--1">
+      <strong>Export report</strong>
+      <span class="mn-fg--subtle mn-text--sm">November occupancy</span>
+    </div>
+    <div class="mn-cluster mn-align--center">
+      <minnow-progress shape="ring" value="0.6" value-text="60%" label="Syncing"></minnow-progress>
+      <minnow-button size="s">Cancel</minnow-button>
+    </div>
+  </section>
 </div>
 ```
 
@@ -94,13 +206,32 @@ an [Alert](/components/alert/) (one inserted after the page loads is announced).
 
 ```html
 <!-- example: update -->
-<div class="mn-stack">
-  <minnow-button id="upload-start">Upload files</minnow-button>
-  <section id="upload-list" aria-label="Uploaded files">
+<section
+  class="mn-stack mn-gap--3 mn-border mn-rounded--md mn-width--full"
+  style="padding: 1rem 1.25rem"
+>
+  <div class="mn-split mn-align--center">
+    <div class="mn-stack mn-gap--1">
+      <strong>Uploaded files</strong>
+      <span class="mn-fg--subtle mn-text--sm">Berth paperwork</span>
+    </div>
+    <minnow-button id="upload-start">Upload files</minnow-button>
+  </div>
+  <section id="upload-list" class="mn-stack mn-gap--2" aria-label="Uploaded files">
     <minnow-progress id="upload-progress" value="0" max="10" label="Uploading" hidden>
     </minnow-progress>
+    <ul class="mn-reset-list mn-stack mn-gap--2">
+      <li class="mn-split mn-align--center">
+        <span>insurance.pdf</span>
+        <span class="mn-fg--subtle mn-text--sm">1.1 MB</span>
+      </li>
+      <li class="mn-split mn-align--center">
+        <span>registration.pdf</span>
+        <span class="mn-fg--subtle mn-text--sm">0.8 MB</span>
+      </li>
+    </ul>
   </section>
-</div>
+</section>
 
 <script>
   const uploadProgress = document.querySelector('#upload-progress');
@@ -130,18 +261,6 @@ an [Alert](/components/alert/) (one inserted after the page loads is announced).
     }, 500);
   });
 </script>
-```
-
-### Right-to-left
-
-The bar fills, and the loading segment sweeps, from the right; the ring fills counter-clockwise.
-
-```html
-<!-- example: rtl -->
-<div dir="rtl" lang="ar" class="mn-stack">
-  <minnow-progress value="0.4" value-text="٤٠٪" label="التحميل"></minnow-progress>
-  <minnow-progress label="جارٍ التحميل"></minnow-progress>
-</div>
 ```
 
 ### Theming with tokens

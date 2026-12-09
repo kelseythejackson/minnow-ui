@@ -9,6 +9,82 @@ buttons, words for the value, and a field the mouse wheel doesn't change.
 
 Specification and design decisions: [`spinbutton.spec.md`](./spinbutton.spec.md).
 
+```html
+<!-- example: hero -->
+<div
+  class="mn-stack mn-gap--3 mn-border mn-rounded--md mn-width--full"
+  style="padding: 1rem 1.25rem"
+>
+  <strong>Your basket</strong>
+  <ul id="basket-lines" class="mn-reset-list mn-stack mn-gap--3">
+    <li class="mn-split mn-align--center">
+      <div class="mn-stack mn-gap--1">
+        <strong>Mooring line, 12 m</strong>
+        <span class="mn-fg--subtle mn-text--sm">$48.00 each</span>
+      </div>
+      <div class="mn-cluster mn-align--center mn-gap--4">
+        <minnow-spinbutton
+          class="qty"
+          data-price="48"
+          name="qty-1"
+          min="1"
+          max="10"
+          value="2"
+          decrement-label="Remove one"
+          increment-label="Add one"
+          label="Quantity, Mooring line, 12 m"
+          hide-label
+        ></minnow-spinbutton>
+        <span class="line-total" style="min-inline-size: 4rem; text-align: end">$96.00</span>
+      </div>
+    </li>
+    <li class="mn-split mn-align--center">
+      <div class="mn-stack mn-gap--1">
+        <strong>Fender, cylinder</strong>
+        <span class="mn-fg--subtle mn-text--sm">$24.00 each</span>
+      </div>
+      <div class="mn-cluster mn-align--center mn-gap--4">
+        <minnow-spinbutton
+          class="qty"
+          data-price="24"
+          name="qty-2"
+          min="1"
+          max="10"
+          value="1"
+          decrement-label="Remove one"
+          increment-label="Add one"
+          label="Quantity, Fender, cylinder"
+          hide-label
+        ></minnow-spinbutton>
+        <span class="line-total" style="min-inline-size: 4rem; text-align: end">$24.00</span>
+      </div>
+    </li>
+  </ul>
+  <div
+    class="mn-split mn-border"
+    style="border-inline: 0; border-block-end: 0; padding-block-start: 0.75rem"
+  >
+    <span>Subtotal</span>
+    <strong id="basket-subtotal">$120.00</strong>
+  </div>
+</div>
+<script>
+  {
+    const lines = document.querySelector('#basket-lines');
+    lines.addEventListener('input', () => {
+      let subtotal = 0;
+      lines.querySelectorAll('li').forEach((li) => {
+        const qty = li.querySelector('.qty');
+        const total = (qty.value ?? 0) * Number(qty.dataset.price);
+        li.querySelector('.line-total').textContent = `$${total.toFixed(2)}`;
+        subtotal += total;
+      });
+      document.querySelector('#basket-subtotal').textContent = `$${subtotal.toFixed(2)}`;
+    });
+  }
+</script>
+```
+
 ## Usage
 
 With a bundler:
@@ -44,36 +120,51 @@ Every example on this page runs in plain HTML. Set up a test page once, as descr
 
 ```html
 <!-- example: default -->
-<fieldset class="mn-reset-fieldset mn-stack">
-  <legend class="mn-weight--strong" style="margin-block-end: 0.5rem">Guests</legend>
-  <minnow-spinbutton
-    name="adults"
-    min="1"
-    max="8"
-    value="1"
-    decrement-label="Remove adult"
-    increment-label="Add adult"
-    hint="1 to 8"
-    label="Adults"
-  >
-  </minnow-spinbutton>
-  <minnow-spinbutton
-    name="kids"
-    min="0"
-    max="8"
-    value="0"
-    decrement-label="Remove kid"
-    increment-label="Add kid"
-    hint="0 to 8"
-    label="Kids"
-  >
-  </minnow-spinbutton>
-</fieldset>
+<form
+  class="mn-stack mn-gap--3 mn-align--stretch mn-nowrap mn-border mn-rounded--md mn-width--full"
+  style="padding: 1rem 1.25rem"
+  onsubmit="event.preventDefault()"
+>
+  <strong>Book a stay</strong>
+  <div class="mn-cluster mn-align--start">
+    <minnow-input name="dates" value="12 – 15 Dec" label="Dates"></minnow-input>
+    <minnow-spinbutton
+      name="adults"
+      min="1"
+      max="8"
+      value="2"
+      decrement-label="Remove adult"
+      increment-label="Add adult"
+      label="Adults"
+    ></minnow-spinbutton>
+    <minnow-spinbutton
+      name="children"
+      min="0"
+      max="8"
+      value="0"
+      decrement-label="Remove child"
+      increment-label="Add child"
+      hint="Under 12"
+      label="Children"
+    ></minnow-spinbutton>
+  </div>
+  <div><minnow-button variant="primary" type="submit">Search</minnow-button></div>
+</form>
 ```
 
 Name the buttons for what they do (`decrement-label`, `increment-label`): "Add adult" says more
 to a screen reader or voice control user than "Increase". At a limit, that button is shown
 unavailable but stays reachable.
+
+### Without buttons
+
+`no-buttons` leaves a plain number field; the keys still work.
+
+```html
+<!-- example: no-buttons -->
+<minnow-spinbutton name="year" min="1900" max="2100" value="2026" no-buttons label="Year">
+</minnow-spinbutton>
+```
 
 ### Words for the value
 
@@ -125,18 +216,34 @@ when the field is empty or doesn't hold a number.
 
 ```html
 <!-- example: events -->
-<div class="mn-stack">
-  <minnow-spinbutton id="ticket-count" min="1" max="10" value="2" label="Tickets">
-  </minnow-spinbutton>
-  <p id="ticket-total" style="margin: 0">Total: $50</p>
+<div
+  class="mn-stack mn-gap--3 mn-border mn-rounded--md mn-width--full"
+  style="padding: 1rem 1.25rem"
+>
+  <div class="mn-stack mn-gap--1">
+    <strong>Harbour fireworks</strong>
+    <span class="mn-fg--subtle mn-text--sm">31 December, 23:30 · $25 each</span>
+  </div>
+  <div class="mn-cluster mn-align--end">
+    <minnow-spinbutton
+      id="ticket-count"
+      min="1"
+      max="10"
+      value="2"
+      label="Tickets"
+    ></minnow-spinbutton>
+    <p id="ticket-total" style="margin: 0; padding-block-end: 0.6rem">Total: $50</p>
+  </div>
+  <div><minnow-button variant="primary">Buy tickets</minnow-button></div>
 </div>
-
 <script>
-  const tickets = document.querySelector('#ticket-count');
-  tickets.addEventListener('input', () => {
-    const count = tickets.value ?? 0;
-    document.querySelector('#ticket-total').textContent = `Total: $${count * 25}`;
-  });
+  {
+    const tickets = document.querySelector('#ticket-count');
+    tickets.addEventListener('input', () => {
+      const count = tickets.value ?? 0;
+      document.querySelector('#ticket-total').textContent = `Total: $${count * 25}`;
+    });
+  }
 </script>
 ```
 
@@ -172,16 +279,6 @@ shows under the field once the user has left it or tried to submit; `error` show
 
 Enter in the field submits the form, as in a native field.
 
-### Without buttons
-
-`no-buttons` leaves a plain number field; the keys still work.
-
-```html
-<!-- example: no-buttons -->
-<minnow-spinbutton name="year" min="1900" max="2100" value="2026" no-buttons label="Year">
-</minnow-spinbutton>
-```
-
 ### Read-only and disabled
 
 ```html
@@ -196,25 +293,6 @@ Enter in the field submits the form, as in a native field.
 
 A read-only field is focusable and submitted; its buttons are unavailable. A disabled one is
 skipped and not submitted.
-
-### Right-to-left
-
-The − button stays at the start of the field, on the right.
-
-```html
-<!-- example: rtl -->
-<div dir="rtl" lang="ar">
-  <minnow-spinbutton
-    min="1"
-    max="8"
-    value="2"
-    decrement-label="إنقاص"
-    increment-label="زيادة"
-    label="عدد الضيوف"
-  >
-  </minnow-spinbutton>
-</div>
-```
 
 ### Theming with tokens
 
