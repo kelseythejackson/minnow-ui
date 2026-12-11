@@ -2,7 +2,12 @@
   "extends": "./tsconfig.json",
   "compilerOptions": {
     "noEmit": false,
-    "types": []
+    "types": [],
+    // The package ships dist/ but not src/: each .js.map carries its source, so debugging works
+    // from an install. No .d.ts.map: it would point "Go to definition" at a .ts file that isn't
+    // published, where the .d.ts is the better target.
+    "inlineSources": true,
+    "declarationMap": false
   },
   "include": ["src/**/*.ts"],
   "exclude": ["src/**/*.test.ts"]
