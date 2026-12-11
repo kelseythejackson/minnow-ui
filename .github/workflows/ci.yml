@@ -62,3 +62,23 @@ jobs:
             echo "::error file=custom-elements.json::custom-elements.json is out of date. Run 'npm run docs:manifest' and commit the result."
             exit 1
           fi
+
+      # The no-build files: bundled with esbuild, then loaded from a pretend CDN origin in
+      # Chromium, Firefox, and WebKit (scripts/check-cdn.mjs).
+      - name: Build CDN files
+        run: npm run build:cdn
+
+      - name: Check CDN files (Chromium, Firefox, WebKit)
+        run: npm run check:cdn
+
+      # Framework typings and editor data from the manifest, compiled against React, Preact,
+      # Solid, Vue, and Svelte's own types (scripts/check-types.mjs, type-tests/).
+      - name: Build framework typings
+        run: npm run build:types
+
+      - name: Check framework typings
+        run: npm run check:types
+
+      # The docs site: syncs the generated pages, then builds every page with Astro.
+      - name: Build docs site
+        run: npm run docs:build
