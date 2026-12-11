@@ -92,7 +92,9 @@ root (`python3 -m http.server 8000`) and open `http://localhost:8000/demos/`: th
 `/dist/` and `/src/` by absolute path.
 
 **Commands** (npm)
-- `npm run build`: compile `src/` to `dist/` (ESM + declarations) via `tsconfig.build.json`; tests excluded.
+- `npm run build`: empty `dist/` (`npm run clean`), then compile `src/` to `dist/` (ESM + declarations)
+  via `tsconfig.build.json`; tests excluded. Source maps embed their sources (`src/` isn't
+  published), and there are no declaration maps.
 - `npm run typecheck`: type-check all sources, including tests, without emitting.
 - `npm run lint`: ESLint (TypeScript + Lit rules), then Prettier check.
 - `npm run format`: rewrite files with Prettier.
@@ -111,6 +113,9 @@ root (`python3 -m http.server 8000`) and open `http://localhost:8000/demos/`: th
 - `npm run build:types`: generate the framework typings (`dist/types/`) and editor data from
   `custom-elements.json` (`scripts/build-types.mjs`); `npm run check:types` compiles
   `type-tests/` against React, Preact, Solid, Vue, and Svelte's own types.
+- `npm run check:package`: after `build:cdn` and `build:types`, pack the tarball and check it: publint,
+  arethetypeswrong (ESM), its contents, and an empty project that imports, type-checks, and bundles
+  it (`scripts/check-package.mjs`).
 
 ## 3. Accessibility requirements
 

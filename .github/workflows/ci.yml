@@ -79,6 +79,11 @@ jobs:
       - name: Check framework typings
         run: npm run check:types
 
+      # The tarball a user installs: publint, arethetypeswrong, its contents, and a consumer
+      # project that imports, type-checks, and bundles it (scripts/check-package.mjs).
+      - name: Check package
+        run: npm run check:package
+
       # The docs site: syncs the generated pages, then builds every page with Astro.
       - name: Build docs site
         run: npm run docs:build
