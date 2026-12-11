@@ -22,8 +22,8 @@ Specification and design decisions: [`select.spec.md`](./select.spec.md).
   <div class="mn-cluster mn-align--end">
     <minnow-input
       name="postcode"
-      label="Postcode"
-      value="TR18 4AA"
+      label="ZIP code"
+      value="02139"
       autocomplete="postal-code"
     ></minnow-input>
     <minnow-select name="shipping" label="Shipping">
@@ -410,7 +410,8 @@ The generated API above covers `<minnow-select>`. Its methods and the `<minnow-o
   value, and whether it is expanded.
 - **Focus stays on the combobox** while the list is open. The active option is announced
   through `aria-activedescendant` and scrolled into view. Support for this varies between
-  screen readers, so the Stage 9 results in the spec record each pairing.
+  screen readers, so [Screen reader support](/accessibility/screen-readers/) lists results for
+  each pairing.
 - **Keyboard:** Down Arrow, Enter, or Space opens on the current value; Up Arrow and Home open
   on the first option, End on the last; typing a letter opens on the first match. While open:
   the arrows, Home, End, PageUp, and PageDown move; typing jumps to a match; Enter, Space, or

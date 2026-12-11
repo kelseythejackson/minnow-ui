@@ -507,8 +507,8 @@ The list: `--minnow-combobox-listbox-bg`, `-listbox-border-color`, `-listbox-rad
   by their headings. The label names both. Screen readers announce the name, "combo box"
   (wording varies), the text, whether the list is expanded, and the hint.
 - **Focus stays in the field.** The highlighted option is announced through
-  `aria-activedescendant` and scrolled into view. Support varies between screen readers, so the
-  spec's Stage 9 results record each pairing.
+  `aria-activedescendant` and scrolled into view. Support varies between screen readers, so
+  [Screen reader support](/accessibility/screen-readers/) lists results for each pairing.
 - **Results status:** a second after people stop typing, a polite status says how many
   suggestions there are ("5 suggestions", "No suggestions"), so screen reader users know the list
   changed. Change the words with `resultsFormatter`.

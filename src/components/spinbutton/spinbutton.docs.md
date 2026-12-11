@@ -106,7 +106,7 @@ the buttons stop there. Without `value`, the field starts empty.
 - **A [Slider](/components/slider/)** when where the value sits in a range matters more than the
   exact number.
 - **An [Input](/components/input/)** for numbers that aren't quantities: phone numbers, card
-  numbers, postcodes, years of birth. A spinbutton's keys and buttons would change them by
+  numbers, ZIP codes, years of birth. A spinbutton's keys and buttons would change them by
   accident. Use `inputmode="numeric"` on the Input.
 
 ### Plain HTML setup
@@ -381,7 +381,7 @@ Events: `input` and `change`, shaped like a native field's. Slots: `label`, `hin
 - **Do** give the buttons names that say what they change.
 - **Do** say the limits in the hint ("1 to 8"), so everyone knows them before trying.
 - **Do** use `valueFormatter` when a unit matters to the meaning.
-- **Don't** use a spinbutton for numbers that aren't quantities (phone, card, postcode); use an
+- **Don't** use a spinbutton for numbers that aren't quantities (phone, card, ZIP code); use an
   Input with `inputmode="numeric"`.
 - **Don't** use it for a wide range people scan (a price from 0 to 10,000); use a Slider or a
   Multi-Thumb Slider.

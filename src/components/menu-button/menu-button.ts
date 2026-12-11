@@ -180,7 +180,7 @@ export class MinnowMenuButton extends OpenContractMixin(LitElement) {
     return this.renderRoot?.querySelector<HTMLButtonElement>('[part="base"]') ?? null;
   }
 
-  /** Focuses the button (CLAUDE.md: `focus()` reaches the inner control). */
+  /** Focuses the button, as `focus()` on a host reaches its inner control (CLAUDE.md section 5). */
   override focus(options?: FocusOptions): void {
     this.button?.focus(options);
   }

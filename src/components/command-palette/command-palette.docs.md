@@ -597,8 +597,8 @@ Attributes `label`, `disabled`; slots default and `label`; parts `base`, `label`
   `option`s, in `group`s named by their headings. `label` (or "Command palette") names all three.
   The placeholder is never the name.
 - **Focus stays in the field.** The highlighted item is announced through
-  `aria-activedescendant` and scrolled into view. Support varies between screen readers; the
-  spec's Stage 9 results record each pairing.
+  `aria-activedescendant` and scrolled into view. Support varies between screen readers;
+  [Screen reader support](/accessibility/screen-readers/) lists results for each pairing.
 - **Item names** are every visible part, separated by commas: the name, the description, then
   the shortcut hint. An icon is not part of it; mark it `aria-hidden` or use an unlabeled Icon.
 - **Results status:** a second after people stop typing, a polite status says how many results
@@ -632,8 +632,7 @@ Attributes `label`, `disabled`; slots default and `label`; parts `base`, `label`
 - **Removing an open palette** from the page closes it without events.
 - **Don't remove items in `minnow-close`.** `minnow-select` comes after it and is dispatched on
   the chosen item, so a removed item's event never reaches the palette or the page.
-- **Firefox and Safari** haven't yet been checked with screen readers for the highlighted item
-  (Stage 9).
+- **Firefox and Safari** haven't yet been checked with screen readers for the highlighted item.
 
 ## Do and don't
 

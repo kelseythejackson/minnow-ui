@@ -3,8 +3,8 @@
 `<minnow-copy-button>` copies text to the clipboard, shows a check for a moment, and announces
 "Copied" to screen readers. It implements the
 [WAI-ARIA APG Button pattern](https://www.w3.org/WAI/ARIA/apg/patterns/button/) with a native
-`<button>`, and adds a status message so everyone learns whether the copy worked. Copying fails
-on a page that isn't HTTPS or localhost; the button then shows an alert icon and says so.
+`<button>`, and adds a status message, so screen readers announce whether the copy worked. Copying
+fails on a page that isn't HTTPS or localhost; the button then shows an alert icon and says so.
 
 Specification and design decisions: [`copy-button.spec.md`](./copy-button.spec.md).
 
@@ -437,8 +437,8 @@ an external `<label for>` copies. Page `click` listeners run before the copy sta
 - **Safari:** with default settings Safari leaves buttons out of the Tab order, as it does for
   native buttons; keyboard users who turn on "Press Tab to highlight each item" reach it as
   usual.
-- **Announcements are being verified** in each screen reader (the Stage 9 checks); see Screen
-  reader support for the current results.
+- **Announcements are still being checked** in each screen reader; see Screen reader support for
+  the current results.
 
 ## Known limits
 

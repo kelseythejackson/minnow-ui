@@ -68,8 +68,9 @@ export class MinnowDialogBase extends OpenContractMixin(LitElement) {
   }
 
   /**
-   * The element to focus on open, ahead of decision F's search, or `null` for the search. Command
-   * Palette returns its field (command-palette.spec.md, Focus rules).
+   * The element to focus on open, checked before the search for a slotted `autofocus` or first
+   * tabbable control (dialog.spec.md decision F), or `null` for that search. Command Palette
+   * returns its field (command-palette.spec.md, Focus rules).
    */
   protected initialFocusTarget(): HTMLElement | null {
     return null;

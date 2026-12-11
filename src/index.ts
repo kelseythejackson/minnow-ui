@@ -85,7 +85,11 @@ export {
   MinnowRadio,
   type MinnowRadioGroupOrientation,
 } from './components/radio-group/radio-group.js';
-export { MinnowToolbar, type MinnowToolbarOrientation } from './components/toolbar/toolbar.js';
+export {
+  MinnowToolbar,
+  type MinnowToolbarOrientation,
+  type MinnowToolbarOverflow,
+} from './components/toolbar/toolbar.js';
 export {
   MinnowMenubar,
   MinnowMenu,

@@ -73,11 +73,76 @@ function omitInherited() {
   };
 }
 
+/**
+ * Removes contributor notes from the text readers see. JSDoc cites the spec, its decisions, and
+ * CLAUDE.md for contributors ("(decision C)", "(CLAUDE.md section 4)", "Spec: …spec.md"), but the
+ * manifest feeds the docs site's API tables and the editor hovers, where those notes mean nothing.
+ * The source comments keep them.
+ *
+ * - A parenthetical that starts with a reference is dropped whole: "(decision C)",
+ *   "(tag.spec.md, Deviations)", "(CLAUDE.md section 6, Labels)", "(measured, Stage 5)".
+ * - A reference at the end of a parenthetical with other content is cut from it:
+ *   "(`rowheader`, decision C)" becomes "(`rowheader`)".
+ * - A trailing ", decision D." or " in Stage 5." loses the reference.
+ * - A `@summary` of "<Name>. Spec: <path>" keeps only what follows the path, and is dropped when
+ *   nothing does, so editors show the description.
+ *
+ * References are decisions, amendments, `*.spec.md` / `*.visual.md` / `docs/*.md` paths,
+ * CLAUDE.md, build stages, and "measured" / "found in" notes. Write reader-facing text without
+ * them, and put a reference in parentheses (or after a comma or semicolon at the end of one) so
+ * it is stripped.
+ */
+const S = String.raw`\s+`;
+const REF = String.raw`(?:spec,?${S}(?:and${S})?)?(?:decisions?${S}[A-Z]\d?\b|[\w./-]+\.(?:spec|visual)\.md|CLAUDE\.md|docs/[\w./-]+\.md|Stage${S}\d|measured\b|found${S}(?:in|\d)|amendments?\b|spec\b)`;
+/** Also "(Combobox decision J)" and "(Treeview's decision H)": another component's decision. */
+const LEADING_REF = new RegExp(
+  String.raw`\s?\((?:[A-Z][\w-]*(?:'s)?${S}(?=decision))?${REF}[^()]*\)`,
+  'g',
+);
+const TRAILING_REF = new RegExp(
+  String.raw`([,;:]${S}(?:and${S})?(?:Keyboard${S}and${S})?${REF}[^()]*)(?=\))`,
+  'g',
+);
+const BARE_REF = new RegExp(
+  String.raw`,?${S}(?:decision${S}[A-Z]\d?|in${S}Stage${S}\d)(?=\.)`,
+  'g',
+);
+const SPEC_IN_SUMMARY = /\s*Spec:\s+\S+/;
+
+function stripContributorNotes() {
+  const clean = (text) =>
+    text
+      .replace(LEADING_REF, '')
+      .replace(TRAILING_REF, '')
+      .replace(BARE_REF, '')
+      .replace(/ +([.,;:])(?!\.)/g, '$1');
+  const walk = (node) => {
+    if (Array.isArray(node)) return node.forEach(walk);
+    if (!node || typeof node !== 'object') return;
+    if (typeof node.summary === 'string' && SPEC_IN_SUMMARY.test(node.summary)) {
+      // "Toolbar. Spec: <path>" says nothing a hover needs; keep any text after the path.
+      const rest = node.summary.replace(/^[^.]+\.\s*Spec:\s+\S+\s*/, '').trim();
+      if (rest) node.summary = rest;
+      else delete node.summary;
+    }
+    for (const key of ['description', 'summary', 'deprecated']) {
+      if (typeof node[key] === 'string') node[key] = clean(node[key]);
+    }
+    for (const value of Object.values(node)) walk(value);
+  };
+  return {
+    name: 'minnow-strip-contributor-notes',
+    packageLinkPhase({ customElementsManifest }) {
+      walk(customElementsManifest.modules);
+    },
+  };
+}
+
 export default {
   globs: ['src/**/*.ts'],
   exclude: ['src/**/*.test.ts'],
   outdir: '.',
   litelement: true,
   packagejson: false,
-  plugins: [omitInherited(), dropInternalModules()],
+  plugins: [omitInherited(), dropInternalModules(), stripContributorNotes()],
 };

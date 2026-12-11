@@ -528,8 +528,8 @@ The same element as in Select: `value`, `selected` (the default selection; the l
   marked multi-selectable, and every option says whether it is selected. Screen readers announce
   the name, "list box" (wording varies), and each option's name, selected state, and position.
 - **Focus stays on the listbox.** The highlighted option is announced through
-  `aria-activedescendant` and scrolled into view. Support varies between screen readers, so the
-  spec's Stage 9 results record each pairing.
+  `aria-activedescendant` and scrolled into view. Support varies between screen readers, so
+  [Screen reader support](/accessibility/screen-readers/) lists results for each pairing.
 - **Selection isn't color alone:** selected options have a check mark and a tinted background;
   the highlighted option has an outline while the listbox has focus.
 - **Name:** the visible label, from `label` or the `label` slot (the slot wins); `hide-label`

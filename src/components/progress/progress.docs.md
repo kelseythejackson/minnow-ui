@@ -1,6 +1,6 @@
 # Progress
 
-`<minnow-progress>` shows how far a task has got, such as an upload or a set of steps, or that
+`<minnow-progress>` shows how far along a task is, such as an upload or a set of steps, or that
 something is loading when nobody knows how long it will take. It's drawn as a bar or, with
 `shape="ring"`, as a spinner. A native `<progress>` inside gives screen readers its name and
 value, and the drawn indicator looks the same in every browser and follows your tokens. There's
@@ -59,7 +59,7 @@ no label at all it's named "Loading".
 
 ### Progress or something else?
 
-- **Progress** suits how far a task has got (an upload, steps done), or a wait of unknown length.
+- **Progress** suits how far along a task is (an upload, steps done), or a wait of unknown length.
 - **A [meter](/components/meter/)** suits a measurement within a range: storage used, signal
   strength, a score.
 - **A message** suits a wait that's over in a moment: a spinner that flashes for a quarter of a

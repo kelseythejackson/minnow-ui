@@ -20,11 +20,10 @@ whole agreement about how a product looks, behaves, and evolves. The library is 
 | Guidelines | When to use what, content style, do/don't, accessibility notes             | **You**; Minnow's per-component docs are a starting point      |
 | Governance | How changes are proposed, reviewed, versioned, and released                | **You**; Minnow's own process is a model you can copy          |
 
-Minnow deliberately stops at the component layer. It has no layout primitives, page templates,
-or product-specific components (see "Non-goals" in Minnow's `CLAUDE.md`). That boundary is the
-point: Minnow owns the parts that are hardest to get right and easiest to share (keyboard
-behavior, screen reader semantics, form participation, forced colors, RTL), and leaves the parts
-that make your product yours to you.
+Minnow deliberately stops at the component layer. It has no layout primitives, page templates, or
+product-specific components. That boundary is the point: Minnow owns the parts that are hardest to
+get right and easiest to share (keyboard behavior, screen reader semantics, form participation,
+forced colors, RTL), and leaves the parts that make your product yours to you.
 
 What you inherit by building on Minnow:
 
@@ -250,7 +249,7 @@ Before building anything on top, put one of every component on a test page in ea
 - Hover, pressed, checked, selected, and disabled states are all distinguishable.
 - Forced colors still work (Chromium DevTools > Rendering > Emulate CSS forced-colors). Minnow
   handles forced colors with system colors set inside its own styles, so your brand colors
-  should simply disappear there; if they don't, you are overriding something you shouldn't be.
+  shouldn't show there; if they do, you are overriding something you shouldn't be.
 - `dir="rtl"` on `<html>` mirrors layouts correctly.
 
 ## 3. Customization workflow
@@ -311,7 +310,7 @@ minnow-button.acme-secondary {
 </div>
 ```
 
-Two details make this robust:
+Two details keep this working:
 
 - Variants set **tokens**, not `background` or `color` directly, so hover, pressed, disabled,
   and forced-colors states keep working. Minnow's forced-colors styles replace component tokens

@@ -97,7 +97,7 @@ export const components = [
         note: 'Button’s activation, plus the clipboard and a status message',
       },
     ],
-    summary: 'Copies text to the clipboard and tells everyone whether it worked.',
+    summary: 'Copies text to the clipboard and confirms it on screen and to screen readers.',
     pattern: { name: 'Button', url: 'https://www.w3.org/WAI/ARIA/apg/patterns/button/' },
     native: 'None: a <button> plus the Clipboard API',
     forms: 'Sends nothing; a disabled fieldset disables it',
@@ -309,7 +309,7 @@ export const components = [
         when: 'Select when there are many options or little space',
       },
     ],
-    summary: 'Picks one option from a short set, all shown at once.',
+    summary: 'Lets people pick one option from a short list, all shown at once.',
     pattern: { name: 'Radio Group', url: 'https://www.w3.org/WAI/ARIA/apg/patterns/radio/' },
     native: 'Native <input type="radio"> elements in a shadow fieldset, one per <minnow-radio>',
     forms: 'Submits name=value of the checked radio; required, reset, restore',
@@ -613,7 +613,8 @@ export const components = [
         when: 'Multi-Thumb Slider to choose a range with a lower and an upper value',
       },
     ],
-    summary: 'Picks a number from a range by dragging the thumb or with the arrow keys.',
+    summary:
+      'Lets people pick a number in a range by dragging the thumb or pressing the arrow keys.',
     pattern: { name: 'Slider', url: 'https://www.w3.org/WAI/ARIA/apg/patterns/slider/' },
     native: '<input type="range">, kept for screen readers and touch, drawn the same everywhere',
     forms: 'Submits name=value; reset and restored like a native range',
@@ -683,7 +684,7 @@ export const components = [
       { name: 'slider', rel: 'extends', note: 'Slider’s range model, keys, and track' },
       { name: 'slider', rel: 'alternative', when: 'Slider for a single value' },
     ],
-    summary: 'Picks a range, such as a minimum and maximum price, with two thumbs.',
+    summary: 'Lets people pick a range, such as a minimum and maximum price, with two thumbs.',
     pattern: {
       name: 'Slider (Multi-Thumb)',
       url: 'https://www.w3.org/WAI/ARIA/apg/patterns/slider-multithumb/',
@@ -1076,7 +1077,7 @@ export const components = [
       },
     ],
     summary:
-      'Short notifications in one region, announced without moving focus, with time to read them that people can extend.',
+      'Short notifications that screen readers announce without moving focus. They wait while people hover over or focus them.',
     pattern: {
       name: 'None; announced as in the Alert pattern',
       url: 'https://www.w3.org/WAI/ARIA/apg/patterns/alert/',
@@ -1106,7 +1107,7 @@ export const components = [
     group: 'Feedback',
     aliases: ['gauge', 'level indicator', 'usage bar'],
     related: [
-      { name: 'progress', rel: 'alternative', when: 'Progress for how far a task has got' },
+      { name: 'progress', rel: 'alternative', when: 'Progress for how far along a task is' },
     ],
     summary: 'A value within a known range, such as disk use or battery level.',
     pattern: { name: 'Meter', url: 'https://www.w3.org/WAI/ARIA/apg/patterns/meter/' },
@@ -1135,7 +1136,7 @@ export const components = [
       },
     ],
     summary:
-      'How far a task has got, or that something is loading: a bar, or a ring for a spinner.',
+      'Shows how far along a task is, or that something is loading, as a bar or a spinning ring.',
     pattern: {
       name: 'None; the progressbar role',
       url: 'https://www.w3.org/TR/wai-aria-1.2/#progressbar',
@@ -1169,7 +1170,7 @@ export const components = [
       },
     ],
     summary:
-      'Your own link, plus hints for new tabs, other sites, and downloads, and the current-page mark.',
+      'Wraps your own link and adds hints for new tabs, other sites, and downloads, plus a current-page mark.',
     pattern: { name: 'Link', url: 'https://www.w3.org/WAI/ARIA/apg/patterns/link/' },
     native: 'Your own <a href>, kept as written; aria-current and a hidden hint added inside it',
     forms: 'None',
@@ -1216,7 +1217,7 @@ export const components = [
     aliases: ['tile', 'panel'],
     related: [],
     summary:
-      'Groups a heading, an image, a description, and actions into one consistent box. You write the heading and link.',
+      'A box for a heading, an image, a description, and actions. The heading and its link are your own markup.',
     pattern: {
       name: 'None (its link follows Link)',
       url: 'https://www.w3.org/WAI/ARIA/apg/patterns/link/',
@@ -1513,7 +1514,7 @@ export const components = [
       },
     ],
     summary:
-      'A short label for a value, optionally with a remove button; tags sit in a named list that keeps focus in place when one is removed.',
+      'A short label with an optional remove button. Tags sit in a named list, and removing one moves focus to the next tag.',
     pattern: {
       name: 'None; the Button pattern for the remove control',
       url: 'https://www.w3.org/WAI/ARIA/apg/patterns/button/',
@@ -1546,7 +1547,7 @@ export const components = [
       { name: 'tag', rel: 'alternative', when: 'Tag for a label people can remove or act on' },
     ],
     summary:
-      'A small label for a count or a short status, in the shared tones, read as part of whatever it sits in.',
+      'A small label for a count or short status. Screen readers read it as part of the element it’s in.',
     pattern: {
       name: 'None (status text that isn’t color alone)',
       url: 'https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html',
@@ -1581,7 +1582,7 @@ export const components = [
       },
     ],
     summary:
-      'A person’s or team’s picture, with their initials while it loads or when there isn’t one, named once in every state.',
+      'A person’s or team’s picture. Their initials show while it loads or if there’s no picture, and screen readers read the name once either way.',
     pattern: {
       name: 'None (an image with a text alternative)',
       url: 'https://www.w3.org/WAI/tutorials/images/',
@@ -1638,7 +1639,7 @@ export const components = [
       { name: 'feed', rel: 'alternative', when: 'Feed when articles load as people scroll' },
     ],
     summary:
-      'Previous, the first, last, and nearby pages, and Next, as links or buttons, with the current page marked and a compact layout for narrow spaces.',
+      'Links or buttons for Previous, Next, and nearby pages, with the current page marked. A compact layout fits narrow spaces.',
     pattern: {
       name: 'None; its parts follow Link and Button, in a navigation landmark',
       url: 'https://www.w3.org/WAI/ARIA/apg/patterns/link/',

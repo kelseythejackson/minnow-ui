@@ -1,16 +1,11 @@
 # Minnow
 
-Accessible, platform-agnostic web components built with [Lit](https://lit.dev). Each component
-follows a [WAI-ARIA APG pattern](https://www.w3.org/WAI/ARIA/apg/patterns/), keeps native HTML
-semantics wherever a native element exists, and targets WCAG 2.2 AA. They are standard custom
-elements, so they work in plain HTML and in any framework.
+Accessible web components built with [Lit](https://lit.dev). They're standard custom elements,
+so they work in plain HTML and in any framework. Each one follows a
+[WAI-ARIA APG pattern](https://www.w3.org/WAI/ARIA/apg/patterns/), uses native HTML elements where
+they exist, and targets WCAG 2.2 AA.
 
-| Component  | Element               | Import              |
-| ---------- | --------------------- | ------------------- |
-| Button     | `<minnow-button>`     | `minnow/button`     |
-| Checkbox   | `<minnow-checkbox>`   | `minnow/checkbox`   |
-| Switch     | `<minnow-switch>`     | `minnow/switch`     |
-| Disclosure | `<minnow-disclosure>` | `minnow/disclosure` |
+See the [documentation](#documentation) for the full list of components.
 
 ## Install
 
@@ -19,6 +14,9 @@ npm install minnow
 ```
 
 Minnow's only runtime dependency is Lit, which npm installs with it.
+
+Minnow isn't on npm yet. Until it is, build it from this repository: `npm install`, then
+`npm run build:cdn`.
 
 ## Use in plain HTML
 
@@ -79,7 +77,7 @@ Once Minnow is published to npm, the same files come from any npm CDN. Pin a ver
 
 With Vite, Rollup, webpack, esbuild, or any bundler that understands package `exports`:
 
-```js
+```ts
 // Register every component:
 import 'minnow';
 

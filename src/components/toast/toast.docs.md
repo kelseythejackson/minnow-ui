@@ -527,8 +527,8 @@ default (`<minnow-toast>` elements). Part: `base`. Custom states: `:state(in-dia
   but the last; Firefox closes toasts at once. Showing a toast slides and fades in everywhere.
 - **No swipe to dismiss, and no countdown bar.** People close a toast with × or Escape.
 - **Not in non-modal popovers:** the region follows modal dialogs only.
-- **Screen reader announcements** from a live region inside a component are being confirmed in
-  each screen reader (Stage 9); the results are under Contract.
+- **Screen reader announcements** from a live region inside a component are still being checked in
+  each screen reader; results are under Contract.
 
 ## Do and don't
 

@@ -5,7 +5,7 @@ import { css } from 'lit';
  * src/tokens/tokens.css (CLAUDE.md section 4); system colors appear only as token values
  * inside the forced-colors block. Logical properties only. Positioning of the listbox comes
  * from `anchoredPopupStyles` (src/internal/anchored-popup.ts), applied before these styles,
- * with the list opt-ins from decision P: start alignment, anchor width, and scrolling.
+ * with the list opt-ins (decision P): start alignment, anchor width, and scrolling.
  *
  * State styling: `:host([open])`, `:host(:state(disabled))` (set by the shared mixin), and the
  * option part names (`option-active`, `option-selected`, `option-disabled`). Pointer hover on
