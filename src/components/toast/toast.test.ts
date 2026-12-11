@@ -479,9 +479,10 @@ describe('minnow-toast-region in a modal dialog (decision E)', () => {
 });
 
 describe('minnow-toast axe', () => {
+  // axe measures text blended with the page during a fade-in (CLAUDE.md section 5), so no motion.
   it('passes with toasts of every tone, a heading, actions, and an assertive one', async () => {
     const region = await setup(`
-      <minnow-toast-region max="6">
+      <minnow-toast-region max="6" style="--minnow-toast-motion-duration: 0s">
         <minnow-toast open>Neutral</minnow-toast>
         <minnow-toast open variant="info">Info</minnow-toast>
         <minnow-toast open variant="success"><span slot="heading">Done</span>Export ready.<button slot="actions">Download</button></minnow-toast>
@@ -495,7 +496,9 @@ describe('minnow-toast axe', () => {
   it('passes in a modal dialog', async () => {
     const wrapper = await fixture<HTMLElement>(
       html`<div>
-        <minnow-toast-region><minnow-toast open>Saved</minnow-toast></minnow-toast-region>
+        <minnow-toast-region style="--minnow-toast-motion-duration: 0s"
+          ><minnow-toast open>Saved</minnow-toast></minnow-toast-region
+        >
         <minnow-dialog label="Settings"><p>Body</p></minnow-dialog>
       </div>`,
     );

@@ -9,6 +9,20 @@ import {
   statusTick,
 } from './command-palette.js';
 
+/** Plain filler buttons, styled from tokens: Playwright's Linux WebKit draws a native button in a
+ * dark scheme as white on light gray, which fails axe (CLAUDE.md section 5, Linux). */
+const FILLER_BUTTONS = `button {
+  color: var(--minnow-color-text, CanvasText);
+  background: var(--minnow-color-surface, Canvas);
+  border: 1px solid currentColor;
+}`;
+
+function fillerButtonStyle(): HTMLStyleElement {
+  const style = document.createElement('style');
+  style.textContent = FILLER_BUTTONS;
+  return style;
+}
+
 // Sizes and colors come from tokens, so the whole file loads tokens.css (CLAUDE.md section 5,
 // "All (testing)"). One palette stays connected for the whole file, so WebKit re-evaluates the
 // shared stylesheet's media queries when a test emulates media (section 5, shadow stylesheet
@@ -1059,6 +1073,7 @@ describe('minnow-command-palette styling (Stage 6)', () => {
     ]) {
       const { wrapper, el } = await openFromInvoker(attrs, content);
       wrapper.setAttribute('data-minnow-theme', el.getAttribute('data-minnow-theme') ?? 'light');
+      wrapper.append(fillerButtonStyle());
       await expect(wrapper).to.be.accessible();
       el.hide();
     }

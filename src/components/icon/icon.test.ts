@@ -10,6 +10,20 @@ import {
 } from './icon.js';
 import '../button/button.js';
 
+/** Plain filler buttons, styled from tokens: Playwright's Linux WebKit draws a native button in a
+ * dark scheme as white on light gray, which fails axe (CLAUDE.md section 5, Linux). */
+const FILLER_BUTTONS = `button {
+  color: var(--minnow-color-text, CanvasText);
+  background: var(--minnow-color-surface, Canvas);
+  border: 1px solid currentColor;
+}`;
+
+function fillerButtonStyle(): HTMLStyleElement {
+  const style = document.createElement('style');
+  style.textContent = FILLER_BUTTONS;
+  return style;
+}
+
 // Tests for icon.spec.md (API, decisions A–K, amendments V1–V4) and icon.visual.md. Assertions
 // compare strings, numbers, or booleans, never DOM nodes (CLAUDE.md section 5).
 
@@ -857,9 +871,11 @@ describe('minnow-icon', () => {
             'background: var(--minnow-color-surface); color: var(--minnow-color-text); padding: 16px',
           );
         });
-        els[0].closest('div')!.setAttribute('data-minnow-theme', theme);
+        const wrapper = els[0].closest('div')!;
+        wrapper.setAttribute('data-minnow-theme', theme);
+        wrapper.append(fillerButtonStyle());
         await Promise.all(els.map((el) => el.updateComplete));
-        await expect(els[0].closest('div')!).to.be.accessible();
+        await expect(wrapper).to.be.accessible();
       });
     }
 

@@ -13,6 +13,20 @@ import '../button/button.js';
 import '../select/select.js';
 import type { MinnowButton } from '../button/button.js';
 
+/** Plain filler buttons, styled from tokens: Playwright's Linux WebKit draws a native button in a
+ * dark scheme as white on light gray, which fails axe (CLAUDE.md section 5, Linux). */
+const FILLER_BUTTONS = `button {
+  color: var(--minnow-color-text, CanvasText);
+  background: var(--minnow-color-surface, Canvas);
+  border: 1px solid currentColor;
+}`;
+
+function fillerButtonStyle(): HTMLStyleElement {
+  const style = document.createElement('style');
+  style.textContent = FILLER_BUTTONS;
+  return style;
+}
+
 /** The popover's shadow `<dialog>`. */
 const baseOf = (el: MinnowPopover) => el.shadowRoot!.querySelector('[part="base"]')!;
 
@@ -1158,6 +1172,7 @@ describe('minnow-popover styling (Stage 6)', () => {
     const page = getComputedStyle(wrapper).backgroundColor;
     await expect(contrast(cs.color, cs.backgroundColor) >= 4.5).to.equal(true);
     await expect(contrast(cs.borderTopColor, page) >= 3).to.equal(true);
+    wrapper.append(fillerButtonStyle());
     await expect(wrapper).to.be.accessible({ ignoredRules: ['region'] });
   });
 

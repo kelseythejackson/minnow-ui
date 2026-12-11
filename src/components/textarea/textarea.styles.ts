@@ -113,9 +113,20 @@ const own = css`
     resize: none;
   }
 
-  /* Below the field, at the inline end (decision B). */
+  /* One row below the field: the hint, then the count at the inline end, with or without a hint
+     (decision B). Hidden while it has neither, so the base's gap isn't doubled. */
+  .below {
+    display: flex;
+    align-items: baseline;
+    gap: var(--_gap);
+  }
+
+  .below[hidden] {
+    display: none;
+  }
+
   [part='count'] {
-    align-self: end;
+    margin-inline-start: auto;
     color: var(--_count-fg);
     font-size: var(--_count-font-size);
     line-height: var(--_count-line-height);

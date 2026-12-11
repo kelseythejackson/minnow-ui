@@ -501,7 +501,7 @@ export class MinnowTextarea extends TextFieldMixin(FormControlMixin(LitElement))
           <slot name="end" @slotchange=${this.handleSlotChange}></slot>
         </span>
       </div>
-      <div style="display:flex; justify-content: space-between;">
+      <div class="below" ?hidden=${!this.hasHint && !showCount}>
         <span part="hint" ?hidden=${!this.hasHint}>
           <slot name="hint" @slotchange=${this.handleSlotChange}>${this.hint ?? ''}</slot>
         </span>
@@ -511,7 +511,6 @@ export class MinnowTextarea extends TextFieldMixin(FormControlMixin(LitElement))
           ><span class="visually-hidden" data-described>${count?.described ?? ''}</span>
         </span>
       </div>
-
       ${this.renderError()}
       <div part="status" role="status">${this.statusText}</div>
     </div>`;

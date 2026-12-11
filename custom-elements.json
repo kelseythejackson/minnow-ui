@@ -37315,6 +37315,14 @@
         },
         {
           "kind": "js",
+          "name": "MinnowToolbarOverflow",
+          "declaration": {
+            "name": "MinnowToolbarOverflow",
+            "module": "./components/toolbar/toolbar.js"
+          }
+        },
+        {
+          "kind": "js",
           "name": "MinnowMenubar",
           "declaration": {
             "name": "MinnowMenubar",

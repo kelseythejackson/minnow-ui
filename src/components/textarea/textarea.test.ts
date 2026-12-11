@@ -689,6 +689,28 @@ describe('minnow-textarea styling', () => {
     await expect(visible.hasAttribute('dir')).to.equal(false);
   });
 
+  it('the hint and the count share a row; with neither, nothing is added below the field', async () => {
+    const both = await field(
+      `<minnow-textarea label="M" hint="Short" maxlength="40"></minnow-textarea>`,
+    );
+    const hint = part(both, 'hint')!.getBoundingClientRect();
+    const count = part(both, 'count')!.getBoundingClientRect();
+    const box = part(both, 'field')!.getBoundingClientRect();
+    await expect(
+      [
+        count.top < hint.bottom && hint.top < count.bottom,
+        Math.round(hint.left - box.left),
+        Math.round(box.right - count.right),
+      ].join(),
+    ).to.equal('true,0,0');
+    const plain = await field(`<minnow-textarea label="M"></minnow-textarea>`);
+    const below =
+      part(plain, 'base')!.getBoundingClientRect().bottom -
+      part(plain, 'field')!.getBoundingClientRect().bottom;
+    // The empty status region is out of flow, so the field ends the base.
+    await expect(Math.round(below)).to.equal(0);
+  });
+
   it('the count turns the limit color at maxlength, with 4.5:1 contrast in light and dark', async () => {
     for (const theme of ['light', 'dark']) {
       document.documentElement.setAttribute('data-minnow-theme', theme);

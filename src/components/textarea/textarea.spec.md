@@ -354,7 +354,8 @@ the limit. Nothing as `role` / `aria-*` attributes on the host.
 - **Layout:** the field aligns to the start, so adornments sit beside the first line (each at
   least one line tall); the typed text keeps the shared 16px floor.
 - **The count:**
-  - It sits below the field at the inline end, in `tabular-nums`.
+  - It sits below the field at the inline end, in `tabular-nums`, on the hint's row when there is
+    one (amended 2026-12-09).
   - It reads the body-sm type role through four new tokens (`--minnow-textarea-count-font-size`,
     `-line-height`, `-font-weight`, `-letter-spacing`), as CLAUDE.md section 4 asks of secondary
     text. The hint and error keep Input's styles until the type plan's phase moves every text
